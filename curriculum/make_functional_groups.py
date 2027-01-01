@@ -65,7 +65,7 @@ QUERIES = {group: Chem.MolFromSmarts(smarts) for group, smarts in PATTERNS.items
 DEGREES = {
     "primary alcohol": "[CX4;H2,H3][OX2H]", "secondary alcohol": "[CX4;H1]([#6])([#6])[OX2H]", "tertiary alcohol": "[CX4;H0]([#6])([#6])([#6])[OX2H]",
     "primary amine": "[NX3H2;!$(NC=O)]", "secondary amine": "[NX3H1;!$(NC=O)]", "tertiary amine": "[NX3H0;!$(NC=O)]",
-    "primary amide": "[NX3H2]C=O", "secondary amide": "[NX3H1;!R]C=O", "tertiary amide": "[NX3H0;!R]C=O",
+    "primary amide": "[NX3H2]C=O", "secondary amide": "[NX3H1;!R]C=O", "tertiary amide": "[NX3H0]C=O",
 }
 # A group that lies wholly inside one of these is part of it, such as the C=C of an enol.
 WITHIN = {
@@ -213,9 +213,7 @@ def main():
         assert needed == listed, f"{m['id']}: the deck lists {listed}, PATTERNS finds {needed}"
         check_degrees(m["id"], mol, {g["group_id"]: g["specific_names"] for g in m["groups"]})
         true = {g for g in PATTERNS if matches(mol, g)}
-        # The ring of adenine is aromatic too, though it is not a benzene ring.
-        assert all(g in true or (g == "fg.arene" and any(a.GetIsAromatic() for a in mol.GetAtoms()))
-                   for g in m["also_right"]), f"{m['id']}: also_right lists a group that is not there"
+        assert set(m["also_right"]) <= true, f"{m['id']}: also_right lists a group that is not there"
         assert not {n["group_id"] for n in m["notes"]} & {*listed, *m["also_right"]}, f"{m['id']}: note on a right answer"
     print(f"Structures passed: {len(groups)} groups and {len(molecules)} molecules match their SMILES, highlights and groups")
 

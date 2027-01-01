@@ -7,6 +7,7 @@ import Foundation
 /// - A name that is true but not the full answer, such as "carbonyl" for a ketone, asks for another try.
 /// - The name of another group, or another real term, is wrong.
 /// - Anything else asks for another try.
+/// In a molecule, its own names come first, so "enone" names both the alkene and the ketone of testosterone.
 public struct FunctionalGroupDeck: Sendable {
     public static let topicID = "functional_groups"
 
@@ -43,7 +44,7 @@ public struct FunctionalGroupDeck: Sendable {
     public struct Molecule: Identifiable, Hashable, Sendable {
         public struct Part: Hashable, Sendable {
             public let groupID: String
-            /// Narrower names that are right in this molecule only.
+            /// Narrower names that are right in this molecule only. One listed under two groups names both.
             public let specificNames: [String]
             /// The atoms of each occurrence, as positions in `structure.atoms`.
             public let occurrences: [Set<Int>]
@@ -56,6 +57,10 @@ public struct FunctionalGroupDeck: Sendable {
         public let parts: [Part]
         /// Groups that are there but not asked for. Naming one is never a mistake.
         public let alsoRight: [String]
+        /// True names that are not asked for and name no group in the deck, such as "purine". Never a mistake.
+        public let alsoRightNames: [String]
+        /// True of this molecule, but not the full answer.
+        public let partialNames: [String]
         /// Why a likely wrong answer is wrong here, by group.
         public let notes: [String: String]
         public let item: TypedItem
@@ -127,7 +132,8 @@ public struct FunctionalGroupDeck: Sendable {
                 parts: record.groups.map {
                     Molecule.Part(groupID: $0.groupId, specificNames: $0.specificNames, occurrences: $0.atoms.map(Set.init))
                 },
-                alsoRight: record.alsoRight, notes: Dictionary(record.notes.map { ($0.groupId, $0.note) }) { first, _ in first },
+                alsoRight: record.alsoRight, alsoRightNames: record.alsoRightNames, partialNames: record.partialNames,
+                notes: Dictionary(record.notes.map { ($0.groupId, $0.note) }) { first, _ in first },
                 item: try TypedItem(
                     id: id, cardID: id, skill: "functional_groups_in_molecule", format: "typed_list",
                     acceptedAnswers: [record.groups.compactMap { byID[$0.groupId]?.name }.joined(separator: ", ")]),
@@ -138,7 +144,7 @@ public struct FunctionalGroupDeck: Sendable {
             return Contrast(id: $0.id, groupIDs: Set($0.groupIds), note: $0.note)
         }
         answers = TypedAnswers(terms: loaded.flatMap { $0.names + $0.specificNames + $0.partialNames }
-            + file.molecules.flatMap { $0.groups.flatMap(\.specificNames) } + file.otherTerms + file.fragmentNames)
+            + file.molecules.flatMap { $0.groups.flatMap(\.specificNames) + $0.alsoRightNames + $0.partialNames } + file.otherTerms + file.fragmentNames)
         func item(_ names: [String]) throws -> TypedItem? {
             names.isEmpty ? nil : try TypedItem(id: "", skill: "", format: "typed", acceptedAnswers: names)
         }
@@ -173,7 +179,7 @@ public struct FunctionalGroupDeck: Sendable {
     /// Reads the answer to a structure → name card.
     public func read(_ text: String, for group: Group) -> Reading {
         switch find(text, among: [(group.id, group.specificNames)]) {
-        case .group(_, let answer, let isExact): .right(answer: answer, isExact: isExact)
+        case .groups(_, let answer, let isExact): .right(answer: answer, isExact: isExact)
         case .partial: .partial
         case .other(let id): .wrong(groupID: id)
         case .fragment: .wrong(groupID: nil)
@@ -184,8 +190,9 @@ public struct FunctionalGroupDeck: Sendable {
     /// The result of listing the groups in a molecule.
     public struct MoleculeResult: Hashable, Sendable {
         public enum Entry: Hashable, Sendable {
-            /// A group the card asks for, or one that is also there.
-            case right(groupID: String)
+            /// The groups it names, asked for or also there. More than one for a name such as "enone", and none for a true
+            /// name that is not a group in the deck.
+            case right(groupIDs: [String])
             case partial
             case wrong(groupID: String?)
             case unclear
@@ -210,38 +217,43 @@ public struct FunctionalGroupDeck: Sendable {
 
     /// Reads a list of groups, one name in each text. Blank texts are left out.
     public func read(_ texts: [String], for molecule: Molecule) -> MoleculeResult {
-        let asked = molecule.parts.map { ($0.groupID, $0.specificNames) }
-        let also = molecule.alsoRight.map { ($0, [String]()) }
+        let asked = molecule.parts.map { (Optional($0.groupID), $0.specificNames) }
+        let also = molecule.alsoRight.map { ($0, [String]()) } + [(nil, molecule.alsoRightNames)]
         let entries = texts.filter { !$0.allSatisfy(\.isWhitespace) }.map { text -> MoleculeResult.Entry in
-            switch find(text, among: asked + also) {
-            case .group(let id, _, _): .right(groupID: id)
+            switch find(text, among: asked + also, partial: molecule.partialNames) {
+            case .groups(let ids, _, _): .right(groupIDs: ids)
             case .partial: .partial
             case .other(let id): .wrong(groupID: id)
             // A "methyl" may well be there. It is not what the card asks for.
             case .fragment, .unclear: .unclear
             }
         }
+        let named = entries.flatMap { entry -> [String] in if case .right(let ids) = entry { ids } else { [] } }
         return MoleculeResult(
-            entries: entries, missing: molecule.parts.map(\.groupID).filter { !entries.contains(.right(groupID: $0)) }, item: molecule.item)
+            entries: entries, missing: molecule.parts.map(\.groupID).filter { !named.contains($0) }, item: molecule.item)
     }
 
-    private enum Found { case group(String, answer: String, isExact: Bool), partial, other(String?), fragment, unclear }
+    private enum Found { case groups([String], answer: String, isExact: Bool), partial, other(String?), fragment, unclear }
 
-    /// Exact names come before misspelled ones, and the groups in the drawing before all others.
-    private func find(_ text: String, among present: [(id: String, specific: [String])]) -> Found {
+    /// Exact names come before misspelled ones, and names of this drawing before general ones. `id` is `nil` for true
+    /// names that belong to no group.
+    private func find(_ text: String, among present: [(id: String?, specific: [String])], partial local: [String] = []) -> Found {
         let forms = Self.forms(of: text)
         guard !forms.isEmpty else { return .unclear }
-        let here = present.map { entry in
-            let specific = entry.specific.isEmpty ? nil
-                : try? TypedItem(id: entry.id, skill: "", format: "typed", acceptedAnswers: entry.specific)
-            return (id: entry.id, items: [readers[entry.id]?.names, specific].compactMap(\.self))
-        }
+        func item(_ names: [String]) -> TypedItem? { try? TypedItem(id: "", skill: "", format: "typed", acceptedAnswers: names) }
+        typealias Names = [(id: String?, item: TypedItem)]
+        let specific: Names = present.compactMap { entry in item(entry.specific).map { (entry.id, $0) } }
+        let general: Names = present.compactMap { entry in entry.id.flatMap { readers[$0] }.map { (entry.id, $0.names) } }
         let elsewhere = groups.filter { group in !present.contains { $0.id == group.id } }
 
-        for (id, items) in here {
-            for item in items { if let answer = exact(forms, item) { return .group(id, answer: answer, isExact: true) } }
+        func named(in names: Names) -> Found? {
+            let found = names.compactMap { name in exact(forms, name.item).map { (id: name.id, answer: $0) } }
+            return found.first.map { .groups(found.compactMap(\.id), answer: $0.answer, isExact: true) }
         }
-        let partials = present.compactMap { readers[$0.id]?.partial }
+        if let found = named(in: specific) { return found }
+        if let local = item(local), exact(forms, local) != nil { return .partial }
+        if let found = named(in: general) { return found }
+        let partials = present.compactMap { entry in entry.id.flatMap { readers[$0]?.partial } } + [item(local)].compactMap(\.self)
         if partials.contains(where: { exact(forms, $0) != nil }) { return .partial }
         for group in elsewhere {
             guard let readers = readers[group.id] else { continue }
@@ -258,16 +270,14 @@ public struct FunctionalGroupDeck: Sendable {
 
         // Small spelling mistakes.
         var isUnclear = false
-        for (id, items) in here {
-            for item in items {
-                for form in forms {
-                    switch answers.read(form, for: item) {
-                    case .right(let spelling): return .group(id, answer: spelling ?? item.acceptedAnswers[0], isExact: spelling == nil)
-                    case .unclear: isUnclear = true
-                    case .wrong: break
-                    }
-                }
+        for names in [specific, general] {
+            var found: [(id: String?, answer: String)] = []
+            for (id, item) in names {
+                let readings = forms.map { answers.read($0, for: item) }
+                let spelling = readings.lazy.compactMap { if case .right(let spelling) = $0 { spelling ?? item.acceptedAnswers[0] } else { nil } }.first
+                if let spelling { found.append((id, spelling)) } else if readings.contains(.unclear) { isUnclear = true }
             }
+            if let first = found.first { return .groups(found.compactMap(\.id), answer: first.answer, isExact: false) }
         }
         if isUnclear { return .unclear }
         func isSlip(of item: TypedItem?) -> Bool {
@@ -320,7 +330,7 @@ private struct DeckFile: Decodable {
         struct Note: Decodable { let groupId, note: String }
         let id, name: String
         let groups: [Part]
-        let alsoRight: [String]
+        let alsoRight, alsoRightNames, partialNames: [String]
         let notes: [Note]
     }
     struct Contrast: Decodable {

@@ -27,6 +27,7 @@ EXPECTED = {
 CORE = {
     "alcohol", "aldehyde", "ketone", "carboxylic_acid", "carboxylate", "ester", "amide", "amine", "ether", "thiol", "disulfide",
     "alkene", "arene", "phenol", "thioester", "anhydride", "hemiacetal", "acetal", "imine", "phosphate_ester", "phosphoanhydride", "sulfide",
+    "lactone", "lactam", "enol", "enamine", "cyanohydrin",
 }
 # molecule: (formula as drawn, how often each group occurs)
 MOLECULES = {
@@ -134,7 +135,7 @@ def check(deck, structures):
     groups, molecules, contrasts = deck["groups"], deck["molecules"], deck["contrasts"]
     need(deck["schema_version"] == structures["schema_version"] == 1, "unknown schema_version")
     need(deck["deck_id"] == "functional_groups", "wrong deck_id")
-    need(deck["content_status"] == "pending human review", "unexpected content_status")
+    need(deck["content_status"] == "source-checked", "unexpected content_status")
     ids = [x["id"] for x in groups + molecules + contrasts]
     need(len(set(ids)) == len(ids), "duplicate ID")
     need([g["id"] for g in groups] == list(dict.fromkeys(g["id"] for g in groups))
@@ -214,6 +215,10 @@ def check(deck, structures):
         also, notes = m["also_right"], [n["group_id"] for n in m["notes"]]
         need(set(listed + also + notes) <= known and len(set(listed + also + notes)) == len(listed + also + notes),
              f"{slug}: a group is unknown or listed twice")
+        # One name may count for two groups, but is never both right and partial.
+        right = [{n.lower() for n in g["specific_names"]} for g in m["groups"]] + [{n.lower() for n in m["also_right_names"]}]
+        need(all(len(r) == len(g["specific_names"]) for r, g in zip(right, m["groups"])) and not right[-1] & set().union(*right[:-1])
+             and not {n.lower() for n in m["partial_names"]} & set().union(*right), f"{slug}: a name is listed twice")
         need(all(n["note"].endswith(".") for n in m["notes"]), f"{slug}: empty note")
         need(re.fullmatch(r"[A-Z]{14}-[A-Z]{10}-N", m["inchikey_uncharged"]), f"{slug}: bad InChIKey")
         mol = parsed(slug, m["smiles"])

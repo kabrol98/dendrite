@@ -19,7 +19,7 @@ private func file(_ name: String) throws -> Data { try Data(contentsOf: folder.a
 
     @Test func everythingLoadsWithStableIDs() throws {
         #expect(deck.groups.count == 35 && deck.molecules.count == 15 && deck.contrasts.count == 32)
-        #expect(deck.groups.prefix(22).allSatisfy(\.isCore) && deck.groups.filter(\.isCore).count == 22)
+        #expect(deck.groups.prefix(27).allSatisfy(\.isCore) && deck.groups.filter(\.isCore).count == 27)
         #expect(Set(deck.cards.map(\.id)).count == 50)
         let ketone = try #require(deck.group("fg.ketone"))
         #expect(ketone.card.id == "fg.ketone.structure_to_name" && ketone.item.cardID == ketone.card.id)
@@ -80,12 +80,16 @@ private func file(_ name: String) throws -> Data { try Data(contentsOf: folder.a
     @Test(arguments: [
         ("carbonyl", "ketone"), ("carbonyl group", "aldehyde"), ("carbonil", "ester"), ("hydroxyl", "phenol"), ("ester", "lactone"),
         ("amide", "lactam"), ("ether", "epoxide"), ("carboxylic acid", "carboxylate"), ("carboxylate", "carboxylic_acid"), ("anhydride", "phosphoanhydride"),
+        ("benzene ring", "phenol"), ("phenyl ring", "phenol"), ("hydroxyl", "hemiacetal"), ("hydroxyl", "hemiketal"), ("ether", "hemiacetal"), ("ether", "acetal"),
+        ("ether", "ketal"), ("hydroxyl", "carboxylic_acid"), ("carboxy", "carboxylate"), ("phosphoryl", "phosphate_ester"), ("acid anhydride", "phosphoanhydride"),
+        ("secondary amide", "lactam"), ("carboxylic ester", "lactone"), ("tertiary amine", "enamine"), ("olefin", "enamine"), ("c=c", "enol"),
+        ("tertiary alcohol", "cyanohydrin"), ("cyanide", "cyanohydrin"), ("cyanide", "nitrile"), ("alkene", "quinone"), ("halide", "alkyl_halide"), ("alkoxy", "ether"),
     ]) func aTrueButIncompleteNameAsksAgain(_ typed: String, _ group: String) throws { #expect(try read(typed, group) == .partial) }
 
     @Test(arguments: [
         ("ether", "ester", "ether"), ("ester", "ether", "ester"), ("amine", "amide", "amine"), ("amide", "amine", "amide"), ("imine", "amine", "imine"),
         ("acetal", "hemiacetal", "acetal"), ("hemiacetal", "acetal", "hemiacetal"), ("ketal", "acetal", "ketal"), ("hemiketal", "hemiacetal", "hemiketal"),
-        ("alcohol", "phenol", "alcohol"), ("alcohol", "enol", "alcohol"), ("aldehyd", "ketone", "aldehyde"), ("secondary amine", "amine", "amine"),
+        ("alcohol", "phenol", "alcohol"), ("alcohol", "enol", "alcohol"), ("alcohol", "hemiacetal", "alcohol"), ("secondary amine", "enamine", "amine"), ("aldehyd", "ketone", "aldehyde"), ("secondary amine", "amine", "amine"),
         ("3° alcohol", "alcohol", "alcohol"), ("thiol", "sulfide", "thiol"), ("alkyne", "alkene", "alkyne"),
     ]) func anotherGroupIsWrong(_ typed: String, _ group: String, _ named: String) throws {
         #expect(try read(typed, group) == .wrong(groupID: "fg." + named))
@@ -107,7 +111,7 @@ private func file(_ name: String) throws -> Data { try Data(contentsOf: folder.a
     @Test func aFullListIsRightInAnyOrder() throws {
         let molecule = try molecule("aspirin"), texts = ["carboxylic acid", "Ester", "", "benzene ring"]
         let result = deck.read(texts, for: molecule)
-        #expect(result.entries == [.right(groupID: "fg.carboxylic_acid"), .right(groupID: "fg.ester"), .right(groupID: "fg.arene")])
+        #expect(result.entries == [.right(groupIDs: ["fg.carboxylic_acid"]), .right(groupIDs: ["fg.ester"]), .right(groupIDs: ["fg.arene"])])
         #expect(result.isRight && result.missing.isEmpty && !result.needsAnotherTry)
         let attempt = result.grade(texts)
         #expect(attempt.response.isIndependentSuccess && attempt.cardID == "fg.mol.aspirin.groups")
@@ -136,14 +140,71 @@ private func file(_ name: String) throws -> Data { try Data(contentsOf: folder.a
 
     /// True of the molecule, but not a group in this deck.
     @Test func piecesOfAMoleculeAskAgain() throws {
-        #expect(try deck.read(["acetyl", "methyl", "catechol", "glycoside"], for: molecule("aspirin")).entries.allSatisfy { $0 == .unclear })
+        #expect(try deck.read(["acetyl", "methyl", "catechol", "glycoside", "imidazole"], for: molecule("aspirin")).entries.allSatisfy { $0 == .unclear })
         #expect(try read("methyl", "ether") == .wrong(groupID: nil))
     }
 
     @Test func groupsThatAreThereButNotAskedForAreNeverMistakes() throws {
         #expect(try deck.read(["alcohol", "acetal", "ketal"], for: molecule("sucrose")).isRight)
-        #expect(try deck.read(["phosphate", "phosphoanhydride", "amine", "alcohol", "ether"], for: molecule("atp")).isRight)
+        #expect(try deck.read(["phosphate ester", "phosphoanhydride", "amine", "alcohol", "ether", "aromatic ring", "purine"], for: molecule("atp")).isRight)
         #expect(try !deck.read(["alcohol", "ketal"], for: molecule("sucrose")).isRight)
+    }
+
+    /// The reading of one name in a molecule.
+    private func entry(_ text: String, _ id: String) throws -> FunctionalGroupDeck.MoleculeResult.Entry {
+        try #require(deck.read([text], for: molecule(id)).entries.first)
+    }
+
+    @Test func everyNameListedForAMoleculeIsReadAsListed() throws {
+        for molecule in deck.molecules {
+            for part in molecule.parts {
+                for name in part.specificNames {
+                    let owners = molecule.parts.filter { $0.specificNames.contains(name) }.map(\.groupID)
+                    #expect(deck.read([name], for: molecule).entries == [.right(groupIDs: owners)], "\(name) in \(molecule.name)")
+                }
+            }
+            for name in molecule.alsoRightNames { #expect(deck.read([name], for: molecule).entries == [.right(groupIDs: [])], "\(name) in \(molecule.name)") }
+            for name in molecule.partialNames { #expect(deck.read([name], for: molecule).entries == [.partial], "\(name) in \(molecule.name)") }
+        }
+    }
+
+    @Test(arguments: [
+        ("testosterone", "enone", ["fg.alkene", "fg.ketone"]), ("phosphoenolpyruvate", "enol phosphate", ["fg.alkene", "fg.phosphate_ester"]),
+        ("acetoacetate", "β-keto carboxylate", ["fg.ketone", "fg.carboxylate"]), ("dopamine", "catechol", ["fg.phenol"]),
+        ("ascorbic_acid", "enediol", ["fg.enol"]), ("acetaminophen", "anilide", ["fg.amide"]), ("glutathione", "peptide bond", ["fg.amide"]),
+        ("sucrose", "glycosidic linkage", ["fg.acetal"]), ("aspirin", "acetate", ["fg.ester"]), ("penicillin_g", "tertiary amide", ["fg.amide"]),
+    ]) func aCombinedNameCountsForEachOfItsGroups(_ id: String, _ typed: String, _ groups: [String]) throws {
+        #expect(try entry(typed, id) == .right(groupIDs: groups))
+    }
+
+    @Test func aCombinedNameCanCompleteAList() throws {
+        #expect(try deck.read(["enone", "alcohol"], for: molecule("testosterone")).isRight)
+        #expect(try deck.read(["β-keto carboxylate"], for: molecule("acetoacetate")).isRight)
+        #expect(try deck.read(["enol phosphate"], for: molecule("phosphoenolpyruvate")).missing == ["fg.carboxylate"])
+        // Elsewhere the same name asks again.
+        #expect(try entry("enone", "aspirin") == .unclear)
+    }
+
+    /// ATP's rings are aromatic but hold nitrogen, and it has three phosphates.
+    @Test func atpHasNoBenzeneRingAndNoMonophosphate() throws {
+        for name in ["aromatic ring", "purine", "imidazole ring", "N,O-acetal"] { #expect(try entry(name, "atp") == .right(groupIDs: []), "\(name)") }
+        for name in ["arene", "phosphate", "diphosphate"] { #expect(try entry(name, "atp") == .partial, "\(name)") }
+        for name in ["phenyl", "benzene ring"] { #expect(try entry(name, "atp") == .wrong(groupID: "fg.arene"), "\(name)") }
+        #expect(try entry("monophosphate", "atp") == .unclear)
+        #expect(try entry("acetal", "atp") == .wrong(groupID: "fg.acetal"))
+        #expect(try molecule("atp").notes["fg.arene"] != nil)
+        #expect(try entry("benzene ring", "aspirin") == .right(groupIDs: ["fg.arene"]) && entry("benzene ring", "dopamine") == .right(groupIDs: []))
+    }
+
+    @Test func aSugarsRingOxygenMayBeCalledAnEther() throws {
+        #expect(try deck.read(["alcohol", "hemiacetal", "ether"], for: molecule("glucose")).isRight)
+        #expect(try deck.read(["alcohol", "acetal", "cyclic ether"], for: molecule("sucrose")).isRight)
+        #expect(try !deck.read(["alcohol", "ether"], for: molecule("glucose")).isRight)
+    }
+
+    /// Vitamin C has both alcohol and enol OH groups.
+    @Test func aHydroxylAsksAgainWhereItCouldBeTwoGroups() throws {
+        #expect(try entry("hydroxyl", "ascorbic_acid") == .partial && entry("hydroxyl", "glucose") == .right(groupIDs: ["fg.alcohol"]))
     }
 
     @Test func aMoleculeHighlightsOneGroupAtATime() throws {
