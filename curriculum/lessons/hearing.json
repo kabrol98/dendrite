@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.hearing",
+  "category": "6A",
+  "topic": "hearing",
+  "title": "Which place, and how much?",
+  "minutes": 8,
+  "goal": "Tell how the ear reports the pitch of a sound and how it reports loudness, and predict what changes when either one changes.",
+  "mix_up": "Mixing up pitch and loudness inside the ear. Pitch depends mostly on which place moves, and loudness on how much it moves.",
+  "conventions": [
+    "For low pitches, the timing of nerve firing also helps. We leave that out here.",
+    "Some books say that each place responds to only one frequency. This is roughly true for soft sounds. Loud ones move a wider stretch."
+  ],
+  "sources": [
+    {
+      "id": "os_psy_5_2",
+      "title": "Psychology 2e, 5.2 Waves and Wavelengths",
+      "url": "https://openstax.org/books/psychology-2e/pages/5-2-waves-and-wavelengths"
+    },
+    {
+      "id": "os_ap_14_1",
+      "title": "Anatomy and Physiology 2e, 14.1 Sensory Perception",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception"
+    },
+    {
+      "id": "lt_hp",
+      "title": "Human Physiology: A Student's Open Path, 10.4 Hearing (LibreTexts)",
+      "url": "https://bio.libretexts.org/Workbench/Human_Physiology:_A_Students_Open_Path_to_Understanding_the_Body/10:_The_Physiology_of_Sensory/10.04:_HearingTurning_Vibrations_into_Perception"
+    },
+    {
+      "id": "wp_as",
+      "title": "Auditory system (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Auditory_system"
+    },
+    {
+      "id": "wp_tt",
+      "title": "Temporal theory (hearing) (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Temporal_theory_(hearing)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.hearing.claim.two_properties",
+      "text": "The frequency of a sound wave goes with its pitch. The amplitude of the wave goes with its loudness.",
+      "sources": [
+        "os_psy_5_2"
+      ]
+    },
+    {
+      "id": "lesson.hearing.claim.place",
+      "text": "High frequencies move the basilar membrane most near its base. Low frequencies move it most near its tip. Hair cells there respond, and different hair cells respond as the frequency changes.",
+      "sources": [
+        "os_ap_14_1"
+      ]
+    },
+    {
+      "id": "lesson.hearing.claim.amount",
+      "text": "A louder sound moves the basilar membrane farther. The nerve fibers from that place fire faster, and more fibers join in.",
+      "sources": [
+        "lt_hp",
+        "wp_as"
+      ]
+    },
+    {
+      "id": "lesson.hearing.claim.spread",
+      "text": "A loud sound also moves the neighboring parts of the membrane, so fibers that respond best to other frequencies can fire too.",
+      "sources": [
+        "lt_hp",
+        "wp_tt"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "A strip that sorts sounds",
+      "teach": [
+        "Inside the cochlea, the coiled tube of the inner ear, lies a long strip called the basilar membrane. Hair cells sit along it. They turn movement into signals in nerve fibers.",
+        "Fast vibrations, which we hear as high pitch, move the strip most near its base, where sound enters. Slow vibrations move it most near the far tip. So which place moves tells the brain about pitch.",
+        "How far that place moves depends on how strong the vibration is. This goes with loudness."
+      ],
+      "claims": [
+        "lesson.hearing.claim.two_properties",
+        "lesson.hearing.claim.place",
+        "lesson.hearing.claim.amount"
+      ],
+      "question": {
+        "id": "lesson.hearing.turn_up_volume",
+        "prompt": "A steady tone is playing. You turn up the volume a little and leave the pitch alone. What changes most on the basilar membrane?",
+        "options": {
+          "a": "The place that moves most shifts toward the base",
+          "b": "The same place still moves most, and it moves farther",
+          "c": "The place that moves most shifts toward the tip",
+          "d": "The same place still moves most, but it vibrates faster"
+        },
+        "key": "b",
+        "hint": "You changed one property of the sound. Is it the one that picks the place, or the one that sets how far it moves?",
+        "replies": {
+          "a": "Not quite. Moving to a new place would mean a new frequency. Did you change how fast the sound vibrates?",
+          "b": "Yes. The frequency is the same, so the place is too. The stronger vibration pushes that place farther, and its fibers fire faster.",
+          "c": "Not quite. The tip is for slower vibrations. Did the tone's vibrations become slower, or only stronger?",
+          "d": "Not quite. The speed of vibration is the frequency of the tone. Which knob did you turn?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Describe a sound in two answers",
+      "teach": [
+        "For any simple tone, ask two separate questions. Which place? That comes from the frequency. How much? That comes from the strength. A change in one doesn't have to change the other.",
+        "Most sounds are mixtures of many frequencies. Then several places move at once, each by its own amount."
+      ],
+      "worked_example": [
+        "A whistle at 3,000 Hz fades from loud to soft. Then a soft hum at 150 Hz begins.",
+        "The whistle fades: the frequency is the same, so the place is the same. It moves less and less.",
+        "The hum begins: the frequency is much lower, so a place nearer the tip moves.",
+        "The hum is soft, so that place moves only a little.",
+        "The fade changed the amount. The change of sound changed the place."
+      ],
+      "claims": [
+        "lesson.hearing.claim.place",
+        "lesson.hearing.claim.amount"
+      ],
+      "question": {
+        "id": "lesson.hearing.two_notes",
+        "prompt": "Two tones are played together: a loud one at 200 Hz and a soft one at 8,000 Hz. What does the basilar membrane do?",
+        "options": {
+          "a": "One place halfway along moves, by a medium amount",
+          "b": "It moves a lot near the base and a little near the tip",
+          "c": "It moves only near the tip, since the loud tone wins",
+          "d": "It moves a lot near the tip and a little near the base"
+        },
+        "key": "d",
+        "hint": "Take the tones one at a time. For each, find the place first and then the amount.",
+        "replies": {
+          "a": "Not quite. The strip doesn't average the two tones. If it did, could you hear two notes at once?",
+          "b": "Not quite. Take the tones one at a time. Which end responds most to fast vibrations such as 8,000 Hz?",
+          "c": "Not quite. A loud sound can hide a soft one that is close to it in pitch. Are these two close?",
+          "d": "Yes. The slow 200 Hz tone moves the far end, and strongly because it is loud. The fast 8,000 Hz tone moves the base slightly. Each tone gets its own place and its own amount."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Read the nerve",
+      "teach": [
+        "Nerve fibers pick up signals from hair cells all along the strip. When a place moves farther, its fibers fire faster. So you can work backward: look at which fibers are most active, and then at how active they are.",
+        "Even in silence, most fibers fire now and then."
+      ],
+      "claims": [
+        "lesson.hearing.claim.amount",
+        "lesson.hearing.claim.place"
+      ],
+      "question": {
+        "id": "lesson.hearing.louder_or_higher",
+        "scenario": "Three tones are played one at a time. The table shows how many times per second fibers fire at three places along the strip.",
+        "table": {
+          "columns": [
+            "Sound",
+            "Near the tip",
+            "Middle",
+            "Near the base"
+          ],
+          "rows": [
+            [
+              "Silence",
+              "10",
+              "10",
+              "10"
+            ],
+            [
+              "Tone 1",
+              "10",
+              "60",
+              "10"
+            ],
+            [
+              "Tone 2",
+              "10",
+              "10",
+              "60"
+            ],
+            [
+              "Tone 3",
+              "10",
+              "150",
+              "15"
+            ]
+          ]
+        },
+        "prompt": "Which two tones are most likely to have the same pitch and a different loudness?",
+        "options": {
+          "a": "Tones 1 and 3, because the same place is the most active in both",
+          "b": "Tones 1 and 2, because their highest firing rates are the same",
+          "c": "Tones 2 and 3, because the firing near the tip is the same in both",
+          "d": "Tones 1 and 2, because one is near the base and one in the middle"
+        },
+        "key": "a",
+        "hint": "Which feature of the firing goes with pitch, and which goes with loudness? Check both for each pair.",
+        "replies": {
+          "a": "Yes. The middle fibers lead both times, so the pitch is about the same. They fire much faster for Tone 3, so it is louder.",
+          "b": "Not quite. Equal top rates suggest a similar strength. But do they come from the same place?",
+          "c": "Not quite. Near the tip, both are at the level seen in silence. Look at where the firing is well above that.",
+          "d": "Not quite. A different place means a different frequency. What should stay the same if the pitch is the same?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "One fiber isn't enough",
+      "teach": [
+        "Each fiber responds best to one frequency, but a loud sound can move a wider stretch of the strip. Then fibers that prefer a nearby frequency fire too.",
+        "So suppose one fiber fires faster. Perhaps the sound got louder. Or perhaps its pitch moved closer to the one this fiber prefers. That fiber alone can't settle it, but its neighbors can help."
+      ],
+      "claims": [
+        "lesson.hearing.claim.spread",
+        "lesson.hearing.claim.amount",
+        "lesson.hearing.claim.place"
+      ],
+      "question": {
+        "id": "lesson.hearing.one_busy_fiber",
+        "prompt": "A fiber that responds best to 1,000 Hz fires 50 times per second for a soft tone at 1,000 Hz. It also fires 50 times per second for a loud tone at 1,100 Hz. How could the brain tell the two tones apart?",
+        "options": {
+          "a": "By checking whether this fiber's action potentials are larger",
+          "b": "By waiting to see whether the fiber stops when the tone ends",
+          "c": "By comparing it with fibers that prefer other frequencies",
+          "d": "By using this fiber alone, since each pitch has its own fiber"
+        },
+        "key": "c",
+        "hint": "Where on the strip would the movement be greatest for 1,100 Hz? Is it exactly at this fiber?",
+        "replies": {
+          "a": "Not quite. An action potential in a fiber has about the same size whatever the sound. Where else could the brain look?",
+          "b": "Not quite. After either tone, the fiber goes back to the rate it has in silence. Would that tell you which tone had been playing?",
+          "c": "Yes. For the loud tone, fibers that prefer 1,100 Hz would be the busiest, and many neighbors would join in. For the soft one, this fiber would be among the busiest. The pattern tells them apart.",
+          "d": "Not quite. This fiber gave the same answer for two different tones. Can it be enough by itself?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Frequency goes with pitch. Amplitude, the strength of the vibration, goes with loudness.",
+    "High pitch: mostly the base of the basilar membrane. Low pitch: mostly the tip.",
+    "Louder: the same place moves farther, its fibers fire faster, and neighbors join in.",
+    "One fiber can't tell louder from closer in pitch. The pattern across many fibers can."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.hearing.claim.place",
+        "lesson.hearing.claim.amount"
+      ],
+      "question": {
+        "id": "lesson.hearing.more_current",
+        "prompt": "A cochlear implant has a row of tiny electrodes along the cochlea. Each one stimulates the nerve fibers nearest to it. One electrode, close to the base, is given slightly more current. What will the person most likely notice?",
+        "options": {
+          "a": "The same pitch as before, but lower in loudness",
+          "b": "About the same pitch as before, but louder",
+          "c": "A much higher pitch than before, equally loud",
+          "d": "A much lower pitch than before, equally loud"
+        },
+        "key": "b",
+        "hint": "Has the place changed, or the amount?",
+        "replies": {
+          "a": "Not quite. More current makes the nearby fibers fire more. Which way should loudness go?",
+          "b": "Yes. The same place is stimulated, so the pitch stays about the same. The nearby fibers fire more, so the sound is louder. The device uses the code that the ear uses.",
+          "c": "Not quite. To change pitch a lot, you would stimulate another place. Did the electrode move?",
+          "d": "Not quite. Low pitch comes from fibers near the tip. Which electrode was used?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.hearing.claim.place",
+        "lesson.hearing.claim.amount"
+      ],
+      "question": {
+        "id": "lesson.hearing.two_fibers_over_time",
+        "prompt": "A simple tone makes a band of fibers near the tip fire 90 times per second, and all the others fire 10. Later, a band of just as many fibers near the base fires 90 times per second, and all the others fire 10. What most likely changed?",
+        "options": {
+          "a": "The tone became higher in pitch, and about equally loud",
+          "b": "The tone became lower in pitch, and about equally loud",
+          "c": "The tone became much louder, and kept the same pitch",
+          "d": "The tone became much softer, and kept the same pitch"
+        },
+        "key": "a",
+        "hint": "Ask the two questions separately. Did the busiest place change? Did the highest firing rate change?",
+        "replies": {
+          "a": "Yes. The busiest place moved from near the tip to near the base, so the vibration became faster. Just as many fibers fire at the same rates, which suggests a similar loudness.",
+          "b": "Not quite. Which end of the strip responds most to slow vibrations, and when was that end busy?",
+          "c": "Not quite. If only the loudness had changed, which end would still be the busier one?",
+          "d": "Not quite. The fibers near the tip did slow down. But what did the ones near the base do, and would a softer tone explain it?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "6a.place_theory_ends",
+    "6a.sound_receptor_cells",
+    "6a.sound_path_in_ear"
+  ]
+}
