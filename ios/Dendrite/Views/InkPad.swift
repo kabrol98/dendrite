@@ -123,6 +123,7 @@ struct InkCanvas: UIViewRepresentable {
         canvas.tool = PKInkingTool(.pen, color: UIColor(Color.evergreen), width: 4)
         if let data: Data = study.load(key), let saved = try? PKDrawing(data: data) { canvas.drawing = saved }
         canvas.delegate = context.coordinator
+        study.openInk[key] = { [weak canvas] in canvas?.drawing.dataRepresentation() }
         if isCurrent() { onInk(!canvas.drawing.strokes.isEmpty) }
         let controller = controller
         Task { @MainActor in

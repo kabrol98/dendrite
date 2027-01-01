@@ -29,9 +29,22 @@ import PencilKit
     private let limits: Limits
 
     /// The longest waits: until the drawing goes out, then for the answer.
-    struct Limits { var sending = Duration.seconds(10), answer = Duration.seconds(20) }
+    struct Limits {
+        var sending = Duration.seconds(10), answer = Duration.seconds(20)
 
-    init(study: StudyModel, service: any DrawingService, network: Connectivity, limits: Limits = Limits()) {
+        /// In a Debug build, `-slowchecks` leaves minutes to look at a check under way. The fake provider then never answers one.
+        static var standard: Limits {
+            #if DEBUG
+            if isSlow { return Limits(answer: .seconds(600)) }
+            #endif
+            return Limits()
+        }
+        #if DEBUG
+        static var isSlow: Bool { ProcessInfo.processInfo.arguments.contains("-slowchecks") }
+        #endif
+    }
+
+    init(study: StudyModel, service: any DrawingService, network: Connectivity, limits: Limits = .standard) {
         (self.study, self.service, self.network, self.limits) = (study, service, network, limits)
     }
 
@@ -48,13 +61,19 @@ import PencilKit
         // PencilKit reports the last stroke a moment after the pen lifts.
         try? await Task.sleep(for: .milliseconds(300))
         guard !Task.isCancelled, study.generation == generation else { return .failed(Self.stopped) }
-        guard let data: Data = study.load(inkKey), let drawing = try? PKDrawing(data: data), let jpeg = Self.picture(of: drawing) else {
+        // What she sees, not what was saved: that can be older if saving failed. A pad that has closed since sends nothing.
+        let ink: Data? = if let open = study.openInk[inkKey] { open() } else { study.load(inkKey) }
+        guard let data = ink, let drawing = try? PKDrawing(data: data), let jpeg = Self.picture(of: drawing) else {
             return .failed("Your drawing couldn’t be read, so nothing was sent. Rate it yourself.")
         }
         let (states, state) = AsyncStream<State>.makeStream()
+        var isOver = false
         func stop(after limit: Duration, _ line: String) -> Task<Void, any Error> {
             Task {
                 try await Task.sleep(for: limit)
+                // The sleep can end just before it is cancelled. Then the drawing went out in time.
+                try Task.checkCancellation()
+                isOver = true
                 state.yield(.failed(line))
             }
         }
@@ -63,8 +82,8 @@ import PencilKit
         let work = Task {
             do {
                 let text = try await service.checkDrawing(check, jpeg: jpeg) { [study, limits] in
-                    // Erased or replaced data is never sent.
-                    guard !Task.isCancelled, study.generation == generation else { throw CancellationError() }
+                    // Nothing goes out once she was told so, and erased or replaced data never does.
+                    guard !isOver, !Task.isCancelled, study.generation == generation else { throw CancellationError() }
                     timer.cancel()
                     timer = stop(after: limits.answer, "The check took too long, so it was stopped. Rate it yourself.")
                 }

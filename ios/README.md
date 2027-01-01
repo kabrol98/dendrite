@@ -4,7 +4,7 @@ The native SwiftUI app. iPadOS 17 or later, iPad only, Swift 6. Built with Xcode
 
 Every build connects to the student's real ChatGPT account. Each request follows a button tap, except [question top-ups](../docs/tasks/007-question-top-ups.md), which run by themselves once the student turns them on. A request is never repeated by itself, with one exception: while [working on a gap](../docs/tutor.md#working-on-a-gap), a reply the app can't use is asked for once more.
 
-To work on the app without an account, launch a Debug build with the argument `-demo` (Xcode: Product → Scheme → Edit Scheme → Arguments). It uses a fake provider inside the app, labeled "demo", and made-up questions for study sessions, with the real sign-in sheet, loopback listener, ID token checks and Keychain. The two use separate Keychain items. Release builds do not contain the fake.
+To work on the app without an account, launch a Debug build with the argument `-demo` (Xcode: Product → Scheme → Edit Scheme → Arguments). It uses a fake provider inside the app, labeled "demo", and made-up questions for study sessions, with the real sign-in sheet, loopback listener, ID token checks and Keychain. The two use separate Keychain items. Release builds do not contain the fake. Add `-slowchecks` to keep a [check of a drawing](../docs/learning.md#checking-a-drawing-with-chatgpt) waiting, with time to look at it.
 
 ## Build and test
 

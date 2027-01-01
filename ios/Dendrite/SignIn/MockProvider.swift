@@ -49,7 +49,7 @@ final class MockProvider: Transport {
     }
     private var gapRequests = 0
     /// What checks of a drawing get, in turn. `nil` never arrives. Made up, whatever was drawn.
-    var drawingReplies: [String?] = [
+    var drawingReplies: [String?] = DrawingChecker.Limits.isSlow ? [nil] : [
         #"{"counted":"","drawn":"CC","verdict":"right","why":[]}"#,
         #"{"counted":"","drawn":"CC","verdict":"wrong","why":["Demo difference: an OH is missing on the second carbon."]}"#,
         #"{"counted":"","drawn":"CC","verdict":"unclear","why":[]}"#,

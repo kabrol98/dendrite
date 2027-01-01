@@ -235,7 +235,7 @@ import Testing
 /// An in-memory store that can refuse new observations, as when the iPad is full.
 final class FailingStore: StudyStore, @unchecked Sendable {
     private let store = InMemoryStudyStore()
-    var failsToAppend = false
+    var failsToAppend = false, failsToSaveSettings = false
 
     func append(_ observations: [StudyObservation], with setting: SettingChange?) throws {
         if failsToAppend { throw CocoaError(.fileWriteOutOfSpace) }
@@ -247,7 +247,10 @@ final class FailingStore: StudyStore, @unchecked Sendable {
     func deleteObservation(id: String) throws { try store.deleteObservation(id: id) }
     func deleteAll() throws { store.deleteAll() }
     func setting(_ key: String) throws -> Data? { store.setting(key) }
-    func saveSetting(_ key: String, _ value: Data?) throws { store.saveSetting(key, value) }
+    func saveSetting(_ key: String, _ value: Data?) throws {
+        if failsToSaveSettings { throw CocoaError(.fileWriteOutOfSpace) }
+        store.saveSetting(key, value)
+    }
     func messages(in conversationID: String) throws -> [ChatMessage] { store.messages(in: conversationID) }
     func saveMessages(_ messages: [ChatMessage]) throws { store.saveMessages(messages) }
     func deleteMessages(in conversationID: String) throws { store.deleteMessages(in: conversationID) }

@@ -79,6 +79,19 @@ final class MemoryStore: SecretStore, @unchecked Sendable {
     func close() { closeCount += 1 }
 }
 
+/// Lets nobody past until it opens, and ignores cancellation.
+@MainActor final class Gate {
+    private(set) var isOpen = false
+    private var waiting: [CheckedContinuation<Void, Never>] = []
+
+    func pass() async { if !isOpen { await withCheckedContinuation { waiting.append($0) } } }
+    func open() {
+        isOpen = true
+        waiting.forEach { $0.resume() }
+        waiting = []
+    }
+}
+
 final class Clock: @unchecked Sendable {
     private let lock = NSLock()
     private var offset: TimeInterval = 0

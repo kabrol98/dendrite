@@ -164,7 +164,7 @@ struct InferenceClient: Sendable {
             }
             log.ok(.models, "model list received", status: response.statusCode, count: models.count)
             return models
-        } catch let failure as Failure { throw await afterRejection(failure, token: token) }
+        } catch let failure as Failure { throw try await afterRejection(failure, token: token) }
     }
 
     /// Sends exactly one generation. Returns only after `response.completed`. `willSend` runs just before it goes out, and stops
@@ -185,7 +185,7 @@ struct InferenceClient: Sendable {
         log.info(.stream, "sending one request", detail: .model(model))
         do {
             return try await stream(request, onText)
-        } catch let failure as Failure { throw await afterRejection(failure, token: token) }
+        } catch let failure as Failure { throw try await afterRejection(failure, token: token) }
     }
 
     private func stream(_ request: URLRequest, _ onText: @MainActor (String) -> Void) async throws -> ModelReply {
@@ -236,8 +236,10 @@ struct InferenceClient: Sendable {
     }
 
     /// After a 401, tries a refresh to find out whether access was revoked. The original request is never sent again.
-    private func afterRejection(_ failure: Failure, token: String) async -> Failure {
+    private func afterRejection(_ failure: Failure, token: String) async throws -> Failure {
         guard case .provider(let error) = failure.kind, error.status == 401 else { return failure }
+        // Nobody waits for it any more, and Disconnect may be why.
+        try Task.checkCancellation()
         log.fail(failure)
         do {
             _ = try await vault.accessToken(rejected: token)

@@ -128,6 +128,77 @@ import Testing
         #expect(h.store.credentials == nil)
     }
 
+    /// Holds requests to `path` until the gate opens.
+    private func stall(_ h: Harness, _ path: String) -> Gate {
+        let gate = Gate()
+        h.provider.respond = { request in
+            if request.url!.path().hasSuffix(path) { await gate.pass() }
+            return nil
+        }
+        return gate
+    }
+
+    /// The server can refuse a request while Disconnect is still asking where to revoke access.
+    @Test func aRejectionDuringDisconnectNeverRenewsAccess() async throws {
+        let (h, old) = try await signedIn()
+        let before = h.requests("openid-configuration").count, gate = stall(h, "openid-configuration")
+        async let disconnected = h.vault.disconnect()
+        try await wait(for: "the revocation") { h.requests("openid-configuration").count > before }
+        #expect(await kind { _ = try await h.vault.accessToken(rejected: old.accessToken) } == .notSignedIn)
+        #expect(await kind { _ = try await h.vault.accessToken() } == .notSignedIn)
+        gate.open()
+        #expect(try await disconnected == .confirmed)
+        #expect(h.grants("refresh_token").isEmpty && h.store.credentials == nil)
+        // A later sign-in works, and a late rejection of the old token doesn't touch it.
+        let new = try await h.flow.signIn()
+        #expect(try await h.vault.accessToken(rejected: old.accessToken) == new.accessToken && h.grants("refresh_token").isEmpty)
+    }
+
+    @Test func disconnectWaitsForARenewalThatHadStarted() async throws {
+        let (h, old) = try await signedIn()
+        h.clock.advance(3600)
+        let gate = stall(h, "/oauth/token"), vault = h.vault
+        let caller = Task { try await vault.accessToken() }
+        try await wait(for: "the renewal") { h.grants("refresh_token").count == 1 }
+        async let disconnected = vault.disconnect()
+        try await Task.sleep(for: .milliseconds(50))
+        #expect(h.requests("/revoke").isEmpty)
+        gate.open()
+        #expect(try await disconnected == .confirmed)
+        // The renewed token is the one to revoke, and nobody gets to use it.
+        let revoked = try #require(h.requests("/revoke").first.map(MockProvider.fields))
+        #expect(revoked["token"]?.isEmpty == false && revoked["token"] != old.refreshToken)
+        #expect(await kind { _ = try await caller.value } == .notSignedIn)
+        #expect(h.store.credentials == nil && h.grants("refresh_token").count == 1)
+    }
+
+    @Test func signingInWorksAfterARevocationThatFailed() async throws {
+        let (h, _) = try await signedIn()
+        h.provider.respond = { $0.url!.path().hasSuffix("/revoke") ? (400, MockProvider.json(["error": "invalid_request"])) : nil }
+        #expect(try await h.vault.disconnect() == .notConfirmed)
+        let new = try await h.flow.signIn()
+        #expect(try await h.vault.accessToken() == new.accessToken)
+        h.clock.advance(3600)
+        #expect(try await h.vault.accessToken() != new.accessToken)
+    }
+
+    @Test func aCancelledRequestThatIsRejectedRenewsNothing() async throws {
+        let (h, old) = try await signedIn()
+        let gate = Gate()
+        h.provider.respond = { request in
+            guard request.url!.path().hasSuffix("/responses") else { return nil }
+            await gate.pass()
+            return (401, MockProvider.json(["error": ["code": "invalid_token"]]))
+        }
+        let inference = h.inference
+        let task = Task { try await inference.generate(.text, model: "m") { _ in } }
+        try await wait(for: "the request") { h.requests("/responses").count == 1 }
+        task.cancel()
+        gate.open()
+        await #expect(throws: CancellationError.self) { try await task.value }
+        #expect(h.grants("refresh_token").isEmpty && h.store.credentials == old)
+    }
+
     @Test func forgettingTheRegistrationKeepsTheHostID() async throws {
         let (h, saved) = try await signedIn()
         let host = h.store.registration?.hostID
