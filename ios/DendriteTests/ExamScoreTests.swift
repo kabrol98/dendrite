@@ -476,7 +476,9 @@ import UIKit
         func visit(_ object: NSObject, _ depth: Int) {
             guard depth < 80, seen.insert(ObjectIdentifier(object)).inserted else { return }
             if object.isAccessibilityElement || object is UITextField {
-                found.append(Control(label: object.accessibilityLabel ?? "", frame: window.convert(object.accessibilityFrame, from: nil), isButton: object.accessibilityTraits.contains(.button)))
+                // Late in a long run, a text field's accessibility frame can be empty, though the field itself isn't.
+                let frame = (object as? UITextField).map { $0.convert($0.bounds, to: window) } ?? window.convert(object.accessibilityFrame, from: nil)
+                found.append(Control(label: object.accessibilityLabel ?? "", frame: frame, isButton: object.accessibilityTraits.contains(.button)))
             }
             let count = object.accessibilityElementCount()
             if count != NSNotFound, count > 0 { for index in 0..<count { (object.accessibilityElement(at: index) as? NSObject).map { visit($0, depth + 1) } } }
@@ -517,9 +519,7 @@ import UIKit
         #expect(plan.scores.keep(draft, for: id))
         let window = try window(CGSize(width: width, height: 6000), ScoreSheet(plan: plan, examID: id).environment(Navigation()).dynamicTypeSize(type))
         defer { window.isHidden = true }
-        // A navigation stack draws its page a moment later, and later still on a busy machine.
-        var shown = controls(in: window)
-        for _ in 0..<40 where !shown.contains(where: { $0.label == "Delete these scores" }) { shown = controls(in: window) }
+        let shown = controls(in: window)
         for label in ExamSection.allCases.map({ "\($0.title) score" }) + ReportSubject.allCases.flatMap({ ["\($0.title), number right", "\($0.title), number of questions"] }) {
             #expect(shown.contains { $0.label == label && $0.frame.width >= 60 && $0.frame.height >= 20 }, "\(label)")
         }

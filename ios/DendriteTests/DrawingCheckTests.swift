@@ -24,6 +24,8 @@ import UIKit
         await account.load()
         let models = ScreenModels(study: study, account: account, network: Connectivity(isOffline: offline))
         let checker = DrawingChecker(study: study, service: service ?? account, network: models.network, limits: limits ?? patient)
+        // The daily review uses this one.
+        models.drawings = checker
         if consent { checker.consent() }
         let session = RecallSession(.topic, study: study, plan: models.plan, checker: checker)
         session.start(topicID: topicID, .draw, length: 3)
