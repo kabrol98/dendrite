@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.enzyme_purification",
+  "section": "CP",
+  "title": "Purifying an enzyme made of subunits",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_bio_6_5",
+      "title": "Biology 2e: 6.5 Enzymes",
+      "url": "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
+    },
+    {
+      "id": "os_org_26_4",
+      "title": "Organic Chemistry: 26.4 Peptides and Proteins",
+      "url": "https://openstax.org/books/organic-chemistry/pages/26-4-peptides-and-proteins"
+    },
+    {
+      "id": "os_org_26_2",
+      "title": "Organic Chemistry: 26.2 Amino Acids and the Henderson–Hasselbalch Equation: Isoelectric Points",
+      "url": "https://openstax.org/books/organic-chemistry/pages/26-2-amino-acids-and-the-henderson-hasselbalch-equation-isoelectric-points"
+    },
+    {
+      "id": "os_org_26_9",
+      "title": "Organic Chemistry: 26.9 Protein Structure",
+      "url": "https://openstax.org/books/organic-chemistry/pages/26-9-protein-structure"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "An enzyme that removes phosphate from sugar phosphates was purified from a yeast. The cells were broken open and the debris was spun out, leaving a crude extract. Proteins were then separated in three steps. First, ammonium sulfate was added until the enzyme came out of solution, and the solid was collected and dissolved again. Next, the sample was passed at pH 8.0 through an ion-exchange column whose beads carry positive charges. The enzyme stuck to the beads and was released by raising the concentration of NaCl. Last, the sample was passed through an affinity column, whose beads carry a molecule that resembles the substrate."
+    },
+    {
+      "kind": "text",
+      "text": "After each step, the total mass of protein and the total enzyme activity were measured. Both are given in Table 1. One unit of activity converts 1 µmol of substrate per minute under standard conditions."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Protein and activity at each stage",
+      "columns": [
+        "Stage",
+        "Total protein (mg)",
+        "Total activity (units)"
+      ],
+      "rows": [
+        [
+          "Crude extract",
+          "1,000",
+          "2,000"
+        ],
+        [
+          "Ammonium sulfate",
+          "250",
+          "1,500"
+        ],
+        [
+          "Ion exchange",
+          "30",
+          "1,200"
+        ],
+        [
+          "Affinity",
+          "4",
+          "1,000"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The purified enzyme has an isoelectric point of 6.2. To learn how it is built, the workers estimated its mass in three ways. On a size-exclusion column in a buffer that keeps proteins folded, it came out as a single peak of 120 kDa. In gel electrophoresis with the detergent SDS, which unfolds proteins and separates chains that are held together only by noncovalent forces, it gave a single band at 60 kDa. When the sample was treated with SDS and also with a reagent that breaks disulfide bonds, it gave a single band at 30 kDa."
+    },
+    {
+      "kind": "text",
+      "text": "The purified enzyme lost half of its activity in two days at 4 °C. Adding 10% glycerol extended this to three weeks. The workers stored it in small frozen portions and measured the activity again each time a portion was thawed. A second preparation, from cells grown with a different source of phosphate, gave the same bands but only a quarter as much enzyme."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.enzyme_purification.q1",
+      "topic": "separations",
+      "subtopic": "Judging a purification",
+      "needs_passage": true,
+      "prompt": "By what factor was the enzyme purified from the crude extract to the final stage, judged by activity per milligram of protein?",
+      "options": {
+        "a": "50",
+        "b": "125",
+        "c": "250",
+        "d": "500"
+      },
+      "key": "b",
+      "hint": "How many units are there for each milligram at the start, and at the end?",
+      "explanation": "Activity per milligram was 2,000 ÷ 1,000 = 2 units/mg in the crude extract and 1,000 ÷ 4 = 250 units/mg at the end. The ratio is 250 ÷ 2 = 125. The number 250 is the final activity per milligram, or the factor by which total protein fell. The number 50 is the percentage of the activity recovered.",
+      "sources": [
+        "os_bio_6_5"
+      ]
+    },
+    {
+      "id": "cp.p.enzyme_purification.q2",
+      "topic": "protein_structure",
+      "subtopic": "Subunits and disulfide bonds",
+      "needs_passage": true,
+      "prompt": "Which structure fits the three estimates of mass?",
+      "options": {
+        "a": "Four 30 kDa chains, joined in pairs by disulfide bonds, with the pairs held together noncovalently",
+        "b": "Two 60 kDa chains, each folded by disulfide bonds inside the chain and held together noncovalently",
+        "c": "Four 30 kDa chains, all joined to one another by disulfide bonds into a single unit",
+        "d": "Two 30 kDa chains, joined by disulfide bonds, that appear larger when the protein is folded"
+      },
+      "key": "a",
+      "hint": "What holds when SDS is present but disulfide bonds are intact? What is left when both are gone?",
+      "explanation": "The folded enzyme is 120 kDa. SDS alone breaks noncovalent contacts and leaves 60 kDa, so the whole is two 60 kDa units held together noncovalently. Breaking disulfide bonds cuts 60 kDa to 30 kDa, so each unit is two chains joined by disulfide bonds. If all four chains were linked by disulfide bonds, SDS alone would have left 120 kDa. Disulfide bonds within one chain can't be the reason a 60 kDa band becomes 30 kDa.",
+      "sources": [
+        "os_org_26_4"
+      ]
+    },
+    {
+      "id": "cp.p.enzyme_purification.q3",
+      "topic": "separations",
+      "subtopic": "Ion exchange and isoelectric point",
+      "needs_passage": true,
+      "prompt": "The ion-exchange step is repeated with the same beads, but at pH 5.0. What would the enzyme do?",
+      "options": {
+        "a": "Stick as before, because the beads keep the same charge",
+        "b": "Pass through, because it would carry no net charge",
+        "c": "Stick more tightly, because it would carry more negative charge",
+        "d": "Pass through, because it would carry a net positive charge"
+      },
+      "key": "d",
+      "hint": "Is pH 5.0 above or below the isoelectric point? What sign of charge do the beads hold on to?",
+      "explanation": "Below its isoelectric point of 6.2 a protein has a net positive charge, so at pH 5.0 the positive beads repel it and it flows through. At pH 8.0, above the isoelectric point, it was negative and stuck. Its net charge is zero only at pH 6.2. The charge on the beads is the same, but binding also needs an opposite charge on the protein.",
+      "sources": [
+        "os_org_26_2"
+      ]
+    },
+    {
+      "id": "cp.p.enzyme_purification.q4",
+      "topic": "enzymes",
+      "subtopic": "Total activity during purification",
+      "needs_passage": true,
+      "prompt": "In another preparation, total activity rises from 2,000 units in the crude extract to 2,600 units after the ammonium sulfate step. What is the most likely explanation?",
+      "options": {
+        "a": "More enzyme was made by the yeast during the ammonium sulfate step",
+        "b": "The enzyme was concentrated when it was dissolved in less liquid",
+        "c": "The extract contained an inhibitor that was removed in this step",
+        "d": "Removing other proteins raised the enzyme's activity per milligram"
+      },
+      "key": "c",
+      "hint": "Total activity doesn't depend on how much other protein or liquid is present. What could have been holding the enzyme back?",
+      "explanation": "Removing other proteins raises the activity per milligram, and using less liquid raises the activity per milliliter. Neither changes the total number of units. The total can rise only if the same enzyme works faster, as it would once an inhibitor has been left behind in the liquid. The cells had already been broken, so they weren't making more enzyme.",
+      "sources": [
+        "os_bio_6_5"
+      ]
+    },
+    {
+      "id": "cp.p.enzyme_purification.q5",
+      "topic": "protein_structure",
+      "subtopic": "Forces between subunits",
+      "needs_passage": true,
+      "prompt": "The enzyme is treated with the reagent that breaks disulfide bonds, but without SDS, and still comes out of the size-exclusion column at 120 kDa. What does this show?",
+      "options": {
+        "a": "Noncovalent forces are enough to hold all four chains together",
+        "b": "The reagent can't break disulfide bonds unless the chains are joined",
+        "c": "Each chain has a mass of 120 kDa when it is correctly folded",
+        "d": "The enzyme has no disulfide bonds between any of its chains"
+      },
+      "key": "a",
+      "hint": "Which bonds are gone in this experiment, and which forces are still at work?",
+      "explanation": "Without SDS the chains stay folded, and noncovalent forces between them remain. If breaking the disulfide bonds doesn't change the size, those forces must be enough to keep the four chains together. The bonds do exist, because in SDS the same reagent changes the band from 60 to 30 kDa.",
+      "sources": [
+        "os_org_26_9"
+      ]
+    }
+  ]
+}

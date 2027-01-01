@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.bark_extract",
+  "section": "CP",
+  "title": "Separating four compounds from bark",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_org_20_2",
+      "title": "Organic Chemistry: 20.2 Structure and Properties of Carboxylic Acids",
+      "url": "https://openstax.org/books/organic-chemistry/pages/20-2-structure-and-properties-of-carboxylic-acids"
+    },
+    {
+      "id": "os_org_17_2",
+      "title": "Organic Chemistry: 17.2 Properties of Alcohols and Phenols",
+      "url": "https://openstax.org/books/organic-chemistry/pages/17-2-properties-of-alcohols-and-phenols"
+    },
+    {
+      "id": "os_chem_14_6",
+      "title": "Chemistry 2e: 14.6 Buffers",
+      "url": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"
+    },
+    {
+      "id": "os_org_24_3",
+      "title": "Organic Chemistry: 24.3 Basicity of Amines",
+      "url": "https://openstax.org/books/organic-chemistry/pages/24-3-basicity-of-amines"
+    },
+    {
+      "id": "os_org_26_5",
+      "title": "Organic Chemistry: 26.5 Amino Acid Analysis of Peptides",
+      "url": "https://openstax.org/books/organic-chemistry/pages/26-5-amino-acid-analysis-of-peptides"
+    },
+    {
+      "id": "os_org_21_6",
+      "title": "Organic Chemistry: 21.6 Chemistry of Esters",
+      "url": "https://openstax.org/books/organic-chemistry/pages/21-6-chemistry-of-esters"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Ground bark was soaked in ether, and the liquid was filtered to remove solids. Thin-layer chromatography of the liquid showed four main compounds. Later work identified each by type. Compound J is a carboxylic acid with a pKa of 4.5. Compound K is a phenol with a pKa of 10.0. Compound L is an amine whose protonated form has a pKa of 9.5. Compound M is an ester with no acidic or basic group. All four have large hydrocarbon parts. When uncharged they dissolve well in ether and poorly in water, and as ions they do the reverse."
+    },
+    {
+      "kind": "text",
+      "text": "The ether solution was taken through three extractions in a separatory funnel. In each, it was shaken with an aqueous solution, the layers were allowed to separate, and the aqueous layer was drained and kept. Each extraction was done twice with fresh solution, and the matching aqueous layers were combined. The first solution was 1 M HCl. The second was sodium bicarbonate at pH 8.3, and gas was released during this step. The third was 1 M NaOH, at pH 14. Contact with the NaOH was kept to two minutes at 5 °C. The ether that remained was dried and evaporated."
+    },
+    {
+      "kind": "text",
+      "text": "The three aqueous layers were then treated separately to recover what they held. Each compound was obtained in better than 85% yield, and each gave one spot when it was examined again by thin-layer chromatography."
+    },
+    {
+      "kind": "text",
+      "text": "The chromatography used plates coated with silica, which is polar, and a mobile phase of three parts hexane to one part ethyl acetate. Before the extraction, compound M had traveled 0.70 of the distance covered by the solvent, K 0.35 and J 0.10. Compound L had stayed near the starting line and left a long streak, which the workers put down to its strong attraction to acidic sites on the silica."
+    },
+    {
+      "kind": "text",
+      "text": "In a trial of a shorter procedure, one worker left out the bicarbonate step and went directly from HCl to NaOH. Another carried out all three steps but left the ether in contact with the NaOH overnight at 40 °C."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.bark_extract.q1",
+      "topic": "separations",
+      "subtopic": "Acid–base extraction",
+      "needs_passage": true,
+      "prompt": "In the shorter procedure without bicarbonate, what would the NaOH layer contain?",
+      "options": {
+        "a": "K only",
+        "b": "K and M",
+        "c": "J and L",
+        "d": "J and K"
+      },
+      "key": "d",
+      "hint": "Which compounds are still in the ether after the HCl step? Which of them lose a proton at pH 14?",
+      "explanation": "HCl has already removed the amine L as its ammonium ion. At pH 14 both the carboxylic acid J (pKa 4.5) and the phenol K (pKa 10.0) lose a proton, and their ions move into water together. Bicarbonate is normally used first because it takes J and leaves K behind. The ester M has no proton that NaOH removes, so it stays in the ether.",
+      "sources": [
+        "os_org_20_2",
+        "os_org_17_2"
+      ]
+    },
+    {
+      "id": "cp.p.bark_extract.q2",
+      "topic": "acids_and_bases",
+      "subtopic": "Fraction ionized at a given pH",
+      "needs_passage": true,
+      "prompt": "About what percentage of a small amount of compound K would be ionized in water at the pH of the bicarbonate solution? (log 50 ≈ 1.7)",
+      "options": {
+        "a": "2%",
+        "b": "17%",
+        "c": "50%",
+        "d": "98%"
+      },
+      "key": "a",
+      "hint": "Is this pH above or below the pKa of K, and by how many units?",
+      "explanation": "The pH of 8.3 is 1.7 units below the pKa of 10.0, so the un-ionized form outnumbers the ion by 10 to the power 1.7, or about 50 to 1. That makes about 2% ionized, which is why K stays in the ether during this step. An answer of 98% has the ratio upside down.",
+      "sources": [
+        "os_chem_14_6"
+      ]
+    },
+    {
+      "id": "cp.p.bark_extract.q3",
+      "topic": "separations",
+      "subtopic": "Recovering an extracted amine",
+      "needs_passage": true,
+      "prompt": "How should compound L be recovered from the HCl layer?",
+      "options": {
+        "a": "Add NaOH until the pH is about 7.0, then extract with fresh ether",
+        "b": "Add NaOH until the pH is well above 9.5, then extract with fresh ether",
+        "c": "Add more HCl until the pH is below 1.0, then extract with fresh ether",
+        "d": "Leave the pH as it is, then extract several times with fresh ether"
+      },
+      "key": "b",
+      "hint": "What form is L in now? At what pH does it become mostly uncharged?",
+      "explanation": "In the HCl layer L is a positively charged ammonium ion, which stays in water. It moves into ether only when it is uncharged, and that needs a pH well above 9.5, the pKa of its protonated form. At pH 7 it is still more than 99% protonated, so neutral is not basic enough. Repeated extraction doesn't help while nearly all of it is charged.",
+      "sources": [
+        "os_org_24_3"
+      ]
+    },
+    {
+      "id": "cp.p.bark_extract.q4",
+      "topic": "separations",
+      "subtopic": "Thin-layer chromatography",
+      "needs_passage": true,
+      "prompt": "The plate is run again with a mobile phase of nine parts hexane to one part ethyl acetate. What happens to the spots of J, K and M?",
+      "options": {
+        "a": "All three travel a larger fraction of the solvent's distance",
+        "b": "Their order is reversed, so J travels farthest and M least",
+        "c": "All three travel a smaller fraction of the solvent's distance",
+        "d": "M travels a larger fraction, and J and K travel a smaller one"
+      },
+      "key": "c",
+      "hint": "Is the new mobile phase more or less polar? How well does it compete with silica for each compound?",
+      "explanation": "Raising the share of hexane makes the mobile phase less polar. It then competes less well with the polar silica, so each compound spends more of its time held on the plate and travels a smaller fraction of the distance. The order stays the same, because the phenol and the acid still hold to silica more tightly than the ester does.",
+      "sources": [
+        "os_org_26_5"
+      ]
+    },
+    {
+      "id": "cp.p.bark_extract.q5",
+      "topic": "acid_derivatives",
+      "subtopic": "Ester hydrolysis in base",
+      "needs_passage": true,
+      "prompt": "What would the worker who left the ether and NaOH together overnight most likely find?",
+      "options": {
+        "a": "The same amount of M, since it has no acidic group",
+        "b": "Less M, with unchanged M now dissolved in the aqueous layer",
+        "c": "Less M, with a new carboxylate in the aqueous layer",
+        "d": "More M, formed in the ether from compounds J and K"
+      },
+      "key": "c",
+      "hint": "M can't lose a proton to hydroxide. What else can hydroxide do to this functional group?",
+      "explanation": "Hydroxide attacks the carbonyl carbon of an ester and splits it into an alcohol and a carboxylate ion. Time and warmth allow this to happen to much of M, and the carboxylate moves into the water. The short, cold contact in the original procedure limited this loss. The lack of an acidic proton protects M from being extracted, not from being attacked. Esters don't form from acids and phenols in strong base.",
+      "sources": [
+        "os_org_21_6"
+      ]
+    }
+  ]
+}
