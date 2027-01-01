@@ -50,7 +50,7 @@
     },
     {
       "id": "lesson.ions_in_water.claim.rules",
-      "text": "Compounds of sodium, potassium or nitrate dissolve. Chlorides dissolve except with silver or lead, and sulfates except with barium, calcium, lead and a few others. Most carbonates and hydroxides don't dissolve.",
+      "text": "Compounds of sodium, potassium or nitrate dissolve. Chlorides dissolve, with a few exceptions such as silver and lead, and so do sulfates, with exceptions such as barium, calcium and lead. Most carbonates and hydroxides don't dissolve.",
       "sources": [
         "os_chem_4_2"
       ]
@@ -96,7 +96,7 @@
         "hint": "Write down the ions that each salt gives, and cross out nothing. Then compare the two lists.",
         "replies": {
           "a": "Yes. Each holds 0.1 mol of Na⁺, K⁺, Cl⁻ and NO₃⁻. Nobody could tell which beaker was which. A name like “sodium chloride solution” tells you what went in, not what is floating there.",
-          "b": "Not quite. The list of ions is right. But what holds a pair together once each ion has its own coat of water?",
+          "b": "Not quite. What holds a pair together once each ion has its own coat of water?",
           "c": "Not quite. That describes the jars that the salts came from. What does each salt turn into when it dissolves?",
           "d": "Not quite. All of these salts dissolve well. Does anything in either beaker leave the water or change?"
         }
@@ -195,7 +195,7 @@
         "hint": "How many moles of Sr²⁺ and of CO₃²⁻ went in? They leave one to one.",
         "replies": {
           "a": "Not quite. These two are spectators, so they stay. But did both of the other ions run out?",
-          "b": "Not quite. Three kinds stay, including two spectators. Check the third: which of the two reacting ions was there in the larger amount?",
+          "b": "Not quite. Sr²⁺ and CO₃²⁻ leave one to one. Which of them was there in the larger amount?",
           "c": "Not quite. These are the two that form the solid. What does that do to their numbers in the water?",
           "d": "Yes. All 0.1 mol of Sr²⁺ leaves with 0.1 mol of CO₃²⁻, and 0.2 mol of CO₃²⁻ remains. Check the charges: 0.6 of K⁺ against 0.2 of Cl⁻ and 2 × 0.2 of CO₃²⁻."
         }
@@ -215,7 +215,7 @@
       ],
       "question": {
         "id": "lesson.ions_in_water.nothing_happens",
-        "scenario": "Some rules: potassium, sodium and nitrate compounds dissolve. Sulfates dissolve, except with Ba²⁺, Ca²⁺ and a few others. Carbonates and hydroxides of Mg²⁺ and Ca²⁺ dissolve very little.",
+        "scenario": "Some rules: compounds of potassium and sodium dissolve, and so do MgCl₂, CaCl₂ and MgSO₄. Carbonates and hydroxides of Mg²⁺ and Ca²⁺ dissolve very little. CH₃COO⁻ is acetate.",
         "prompt": "In which mixture do all of the ions stay free?",
         "options": {
           "a": "CH₃COOK and HCl",
@@ -224,7 +224,7 @@
           "d": "NaOH and MgCl₂"
         },
         "key": "b",
-        "hint": "For each mixture, swap partners and check both new pairs. Use the rules in the story.",
+        "hint": "For each mixture, swap partners and check both new pairs against the rules.",
         "replies": {
           "a": "Not quite. No solid appears here, which makes it tempting. But what does acetate, CH₃COO⁻, do when it meets H₃O⁺?",
           "b": "Yes. The new pairs are K⁺ with Cl⁻ and Mg²⁺ with SO₄²⁻. Both dissolve, and neither makes a molecule. So there are still four kinds of free ions, just in more water.",
@@ -276,8 +276,8 @@
       ],
       "question": {
         "id": "lesson.ions_in_water.substitute_salt",
-        "scenario": "A lab removes sulfate from its waste water by adding barium nitrate, Ba(NO₃)₂, which dissolves. Solid BaSO₄ forms and is filtered off. One day, the barium nitrate runs out. Magnesium sulfate and sodium sulfate both dissolve.",
-        "prompt": "Which salt could take its place and form the same solid?",
+        "scenario": "A lab removes sulfate from its waste water by pumping in a clear 0.10 M solution of barium nitrate, Ba(NO₃)₂. Solid BaSO₄ forms and is filtered off. One day, the barium nitrate runs out. Magnesium sulfate and sodium sulfate both dissolve.",
+        "prompt": "Which salt could be made into a clear 0.10 M solution that forms the same solid?",
         "options": {
           "a": "Barium chloride, which dissolves",
           "b": "Barium carbonate, which is insoluble",
@@ -288,7 +288,7 @@
         "hint": "Which ion from Ba(NO₃)₂ does the work, and which only comes along?",
         "replies": {
           "a": "Yes. The work is done by free Ba²⁺, which takes SO₄²⁻ out as BaSO₄. Chloride is a spectator, just as nitrate was. Any barium salt that dissolves and adds nothing harmful would do.",
-          "b": "Not quite. It has the right ion in it. But the sulfate needs to meet that ion in the water. How many are free here?",
+          "b": "Not quite. What would you see if you stirred 0.10 mol of it into a liter of pure water?",
           "c": "Not quite. It shares nitrate with the old salt. Was nitrate the part that caught the sulfate?",
           "d": "Not quite. It dissolves and brings nitrate. But what does its positive ion do with sulfate?"
         }

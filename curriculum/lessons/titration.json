@@ -9,7 +9,7 @@
   "goal": "Keep count of what is in the flask at each stage of a titration, and find the equivalence point from amounts instead of from a neutral pH.",
   "mix_up": "Thinking that a titration is complete when the pH reaches 7. It is complete when the amounts of acid and base match, and the pH there needn't be 7.",
   "conventions": [
-    "HA is a made-up weak acid with one acidic proton, and A⁻ is its conjugate base. B is a made-up weak base that takes one proton.",
+    "HA stands for a weak acid with one acidic proton, not the same one in every question, and A⁻ is its conjugate base. B is a weak base that takes one proton.",
     "Solutions are at 25 °C. 1 mmol is 0.001 mol, so mL × M gives mmol."
   ],
   "sources": [
@@ -58,7 +58,7 @@
     },
     {
       "id": "lesson.titration.claim.jump",
-      "text": "The pH rises slowly at first and then very steeply around the equivalence point.",
+      "text": "In these titrations, the pH rises slowly while HA and A⁻ are both plentiful, and very steeply around the equivalence point.",
       "sources": [
         "os_chem_14_7"
       ]
@@ -96,17 +96,17 @@
         "prompt": "How does the student's value for the acid concentration come out?",
         "options": {
           "a": "Correct, because the solution was neutral when the student stopped",
-          "b": "Slightly too low, because a little HA had not reacted yet",
-          "c": "Slightly too high, because some NaOH was left over at the end",
-          "d": "Correct, because the same amounts of H₃O⁺ and OH⁻ were present"
+          "b": "Too low, because the NaOH added had not matched all the HA",
+          "c": "Too high, because some NaOH was left over at the end",
+          "d": "Too high, because the HA that was left also made H₃O⁺"
         },
         "key": "b",
         "hint": "Which comes first as base goes in: pH 7.0 or pH 8.7?",
         "replies": {
           "a": "Not quite. The solution was neutral. But is that what the calculation takes for granted about the amounts of acid and base?",
-          "b": "Yes. The pH passes 7.0 before it gets to 8.7, so the student stopped early. The volume was a little too small, and the amount of acid worked out from it was too small as well.",
+          "b": "Yes. The pH passes 7.0 before it gets to 8.7, so the student stopped early and some HA had not reacted. The volume was too small, and so was the amount of acid worked out from it.",
           "c": "Not quite. Left-over NaOH would mean going past the equivalence point. Was the student before or after it?",
-          "d": "Not quite. H₃O⁺ and OH⁻ are equal at pH 7.0. But the calculation compares two other amounts: NaOH added and acid at the start. Did they match?"
+          "d": "Not quite. The calculation uses only the volume of NaOH. Was that volume larger or smaller than the one at the equivalence point?"
         }
       }
     },
@@ -141,9 +141,9 @@
         "hint": "Work out the mmol of acid at the start and the mmol of base added. Then let them react.",
         "replies": {
           "a": "Yes. There were 50 × 0.080 = 4.0 mmol of HA, and 15 × 0.20 = 3.0 mmol of OH⁻ went in. That turned 3.0 mmol of HA into A⁻ and left 1.0 mmol.",
-          "b": "Not quite. The A⁻ is counted correctly. But each A⁻ was an HA before. Has the HA been reduced to match?",
-          "c": "Not quite. The HA is counted correctly. But what did the 3.0 mmol of OH⁻ do to the HA that is missing?",
-          "d": "Not quite. These are the right two substances, the wrong way around. How much HA does 3.0 mmol of OH⁻ use up?"
+          "b": "Not quite. Each A⁻ was an HA before. Add up the HA and A⁻ here. Is that what the flask started with?",
+          "c": "Not quite. Can HA and that much OH⁻ sit side by side? What do they turn into?",
+          "d": "Not quite. How much HA does 3.0 mmol of OH⁻ use up, and how much A⁻ does that make?"
         }
       }
     },

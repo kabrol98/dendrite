@@ -9,8 +9,9 @@
   "goal": "Work out whether two beams brighten or darken a spot, and find a wavelength from where the bright lines fall.",
   "mix_up": "Thinking that the distance light travels decides how bright a spot is. What counts is the difference between two paths, measured in wavelengths.",
   "conventions": [
-    "Both slits are lit by one beam, so their waves start in step: a crest leaves each slit at the same moment.",
-    "The waves from the two slits are equally strong, unless a question says otherwise."
+    "Light meets both slits head-on, so the two waves start in step: a crest leaves each slit at the same moment.",
+    "The waves from the two slits are equally strong, unless a question says otherwise.",
+    "Of the colors we can see, violet has the shortest wavelength and red has the longest."
   ],
   "sources": [
     {
@@ -32,7 +33,7 @@
   "claims": [
     {
       "id": "lesson.light.claim.add",
-      "text": "When waves overlap, their amplitudes add. Waves that arrive in step make a bigger wave, and identical waves half a wavelength out of step cancel.",
+      "text": "When waves overlap, their heights at each moment add. Waves that arrive in step make a bigger wave, and identical waves half a wavelength out of step cancel.",
       "sources": [
         "os_phys_27_3"
       ]
@@ -99,7 +100,7 @@
         "hint": "Follow each wave on its own for half a cycle. Then add the two heights.",
         "replies": {
           "a": "Not quite. In step doesn't mean frozen. Both waves keep moving, so what has each crest turned into half a cycle later?",
-          "b": "Not quite. Down is right, and 2 cm is what one wave would do. How many waves are at this spot?",
+          "b": "Not quite. Follow each wave by itself. Where is the first one half a cycle later, and where is the second?",
           "c": "Yes. Half a cycle after a crest comes a trough, for both waves. −2 and −2 make −4 cm. So waves that arrive in step give a big swing in both directions, and that swing is what a bright spot is.",
           "d": "Not quite. The water passes the flat level a quarter of a cycle after a crest. Go on for another quarter. Where is each wave then?"
         }
@@ -119,7 +120,7 @@
       ],
       "question": {
         "id": "lesson.light.three_spots",
-        "scenario": "The table gives the distance from each slit to three spots on a screen, in wavelengths.",
+        "scenario": "Three screens stand at different distances from the slits. The table gives the distance from each slit to one spot on each screen, in wavelengths.",
         "table": {
           "columns": [
             "Spot",
@@ -156,8 +157,8 @@
         "replies": {
           "a": "Yes. The paths to spot 1 differ by 3 whole wavelengths, so crests land on crests. The others differ by 0.5 and 2.5, so crests land on troughs. Spot 2 is nearest to the slits, and it is dark anyway.",
           "b": "Not quite. Spot 2 has the shortest paths, but short isn't the same as in step. How late does the second wave arrive there?",
-          "c": "Not quite. Spot 1 is right. For spot 3, does a wave that is 2.5 cycles late bring a crest or a trough?",
-          "d": "Not quite. Both of these have a half left over. What does half a wavelength do to the way crest meets crest?"
+          "c": "Not quite. Take spot 3 by itself. When a crest arrives there from slit 1, what arrives from slit 2, which is 2.5 cycles late?",
+          "d": "Not quite. Take spot 2 by itself. One wave arrives half a cycle late. What does each crest meet?"
         }
       }
     },
@@ -169,9 +170,9 @@
         "To check a spot, divide: path difference ÷ wavelength. A whole number means bright. A whole number plus one half means dark. Anything else is in between."
       ],
       "worked_example": [
-        "At one spot, the two paths differ by 1,500 nm. Is the spot bright in 500 nm light? In 600 nm light?",
-        "500 nm: 1,500 ÷ 500 = 3, a whole number. The waves arrive in step, so the spot is bright.",
-        "600 nm: 1,500 ÷ 600 = 2.5, a whole number plus one half. Crest meets trough, so the spot is dark.",
+        "At one spot, the two paths differ by 1,200 nm. Is the spot bright in 400 nm light? In 480 nm light?",
+        "400 nm: 1,200 ÷ 400 = 3, a whole number. The waves arrive in step, so the spot is bright.",
+        "480 nm: 1,200 ÷ 480 = 2.5, a whole number plus one half. Crest meets trough, so the spot is dark.",
         "The light traveled the same distance both times. Only the size of a wavelength changed."
       ],
       "claims": [
@@ -279,7 +280,7 @@
           "a": "Not quite. Two waves did reach it. Why did they leave it dark? What is left of that reason once one slit is covered?",
           "b": "Not quite. There is less light on the screen as a whole. But at this spot, what was the second wave doing to the first?",
           "c": "Yes. One wave is left, with no partner to cancel it. So less light on the whole screen means more light at this spot. That makes sense only if light is a wave that can add to zero.",
-          "d": "Not quite. You are right that it changes from dark to light. But how many waves reach the spot now, and how many made the center line?"
+          "d": "Not quite. How many waves reach this spot now, and how many made the center line?"
         }
       }
     }
@@ -337,9 +338,9 @@
         "hint": "What must the path difference be at the first bright line? Where on the screen is it small?",
         "replies": {
           "a": "Yes. The first bright line comes where the difference equals one wavelength. Violet has the shortest wavelength, so you reach that point first as you move out. Red's line comes last. At the center, the difference is zero for every color, so it stays white.",
-          "b": "Not quite. The reason would work for a color with a short wavelength. Is that red?",
-          "c": "Not quite. You have the right color. But two colors that land on the same spot travel the same distance. What differs between them?",
-          "d": "Not quite. The color and the reason both need another look. What sets the place of a bright line: the whole trip, or the difference between two trips?"
+          "b": "Not quite. What must the path difference be at a first bright line? Compare it for red and for violet.",
+          "c": "Not quite. Two colors that land on the same spot travel the same distance. So can total distance tell them apart?",
+          "d": "Not quite. What sets the place of a bright line: the whole trip, or the difference between two trips?"
         }
       }
     }

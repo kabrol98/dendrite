@@ -142,7 +142,7 @@
         "replies": {
           "a": "Not quite. The ratio is 3 to 1. But 3 + 1 makes only four hydrogens, and the molecule has more. What should you do to both parts?",
           "b": "Not quite. This splits the hydrogens equally between the signals. Do the two areas look equal?",
-          "c": "Yes. 45 to 15 is 3 to 1, which makes 4 parts. Eight hydrogens in 4 parts is 2 per part, so the signals come from 6 and 2. CH₃OCH₂OCH₃ fits: two matching CH₃ groups and one CH₂.",
+          "c": "Yes. 45 to 15 is 3 to 1, which makes 4 parts. Eight hydrogens in 4 parts is 2 per part, so the signals come from 6 and 2. Propane, CH₃CH₂CH₃, fits: two matching CH₃ groups and one CH₂.",
           "d": "Not quite. An area is in units that the instrument chooses. Only the ratio of the two areas means something. What is it?"
         }
       }
@@ -172,8 +172,8 @@
         "hint": "Use one fact for the signal's own hydrogens and the other for the neighbors. Which is which?",
         "replies": {
           "a": "Not quite. Four peaks don't mean four hydrogens. Which measurement counts the signal's own hydrogens?",
-          "b": "Not quite. You found the right two numbers. Now check which one belongs to the signal itself and which to its neighbors.",
-          "c": "Not quite. One is right. For the neighbors, remember that even a hydrogen with no neighbors gives one peak. So what does n + 1 = 4 mean?",
+          "b": "Not quite. Which measurement counts the signal's own hydrogens, and which one counts the neighbors?",
+          "c": "Not quite. Even a hydrogen with no neighbors gives one peak. So what does n + 1 = 4 mean?",
           "d": "Yes. The area says one hydrogen, and four peaks mean n + 1 = 4, so n = 3. A CH next to a CH₃ does this, as in CH₃CHCl₂. The neighbors can be all up, two up, one up or none up, which makes four fields."
         }
       }
@@ -220,9 +220,9 @@
         "prompt": "Which structure fits, and which fact shows it?",
         "options": {
           "a": "Ester 1, because its CH is next to two CH₃ groups",
-          "b": "Ester 1, because its CH is on the carbon bonded to oxygen",
+          "b": "Ester 1, because its CH carbon is bonded directly to oxygen",
           "c": "Ester 2, because its CH₃ has no hydrogens next to it",
-          "d": "Ester 2, because its CH₃ is on the carbon bonded to oxygen"
+          "d": "Ester 2, because its lone CH₃ is bonded directly to oxygen"
         },
         "key": "b",
         "hint": "First check whether area and splitting can separate the two. If they can't, which signal is farthest to the left?",
@@ -265,7 +265,7 @@
           "a": "Not quite. Three peaks aren't three hydrogens. What does the area say about each group, and what do three peaks say about its neighbors?",
           "b": "Not quite. A CH₃ beside a CH₂ is a triplet. But what would the CH₂ look like with three neighbors? And do the areas match?",
           "c": "Yes. Each comes from 2 hydrogens and needs 2 neighbors, so each CH₂ is the other's neighbor. They have different positions because their other sides differ, as in CH₃O–CO–CH₂CH₂Br.",
-          "d": "Not quite. Two hydrogens each is right. But which hydrogens would split them, if the next atom along is oxygen?"
+          "d": "Not quite. If the next atom along is oxygen, which hydrogens would be there to split the signal?"
         }
       }
     },
@@ -298,7 +298,6 @@
   "next_cards": [
     "4d.nmr_splitting",
     "4d.nmr_integration",
-    "4d.nmr_deshielding",
     "4d.carbonyl_ir_band",
     "4d.alcohol_ir_band",
     "4d.conjugation_uv"

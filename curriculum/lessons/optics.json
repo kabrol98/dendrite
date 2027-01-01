@@ -88,7 +88,7 @@
       "kind": "concept",
       "title": "An image is where the light meets again",
       "teach": [
-        "Each point on an object sends light out in all directions. Some of it enters a lens as a widening cone. A converging lens bends the cone so that it narrows again and comes to a point.",
+        "Each point on an object sends light out in all directions. Some of it enters a lens as a widening cone. If the object isn't too close, a converging lens bends the cone so that it narrows again and comes to a point.",
         "That point is the image of the point you started with. Put a sheet of paper there and you see a sharp picture. But the light doesn't stop at the image. Without the paper, the rays cross and go on."
       ],
       "claims": [
@@ -108,7 +108,7 @@
         "hint": "Draw the edges of the cone of light from the lens to 20 cm, and then 2 cm farther.",
         "replies": {
           "a": "Not quite. The image does exist without paper. But it is at 20 cm. What are the rays doing 2 cm beyond that?",
-          "b": "Not quite. A patch is right. But have these rays already passed the place where they meet, or are they still on their way?",
+          "b": "Not quite. Follow the rays from the lens to 20 cm, and then on to 22 cm. What happens on the way?",
           "c": "Yes. The cone closed to a point at 20 cm and then opened again. A blurred picture is just this: every point of the object drawn as a small patch, and the patches overlapping.",
           "d": "Not quite. Nothing stands at 20 cm to stop the light. What do rays do after they cross?"
         }
@@ -141,7 +141,7 @@
           "a": "Not quite. From farther away, the rays reach the lens spreading less. Would they meet sooner or later than before?",
           "b": "Yes. From a little closer, the rays spread more when they reach the lens, so they take longer to meet. Near the focal distance, a tiny move of the object shifts the image a lot.",
           "c": "Not quite. From exactly there, how do the rays leave the lens? Do they ever meet on a wall?",
-          "d": "Not quite. You are right to go closer. But what happens to the rays once the object is inside the focal distance?"
+          "d": "Not quite. From inside the focal distance, do the rays still come to a point after the lens?"
         }
       }
     },
@@ -176,9 +176,9 @@
         "hint": "Before you calculate, compare 8 cm with the focal length. Will the rays meet after the lens?",
         "replies": {
           "a": "Not quite. This adds 1/12 and 1/8. The equation has both distances on one side, so to find the image you must take one fraction from the other.",
-          "b": "Not quite. You have the right size. But 1/12 − 1/8 is negative. What does a negative image distance say about the side?",
+          "b": "Not quite. Work out the sign of 1/12 − 1/8. What does the sign of an image distance tell you?",
           "c": "Yes. 1/image distance = 1/12 − 1/8 = −1/24, so it is −24 cm. The stamp is inside the focal distance, so the rays never meet. You see the stamp's image by looking through the lens.",
-          "d": "Not quite. The side is right. But 4 is 12 − 8. You need to subtract the fractions 1/12 and 1/8 and then turn the result over."
+          "d": "Not quite. 4 is 12 − 8. You need to subtract the fractions 1/12 and 1/8 and then turn the result over."
         }
       }
     },
@@ -195,21 +195,21 @@
         "lesson.optics.claim.real"
       ],
       "question": {
-        "id": "lesson.optics.mirror_portrait",
-        "scenario": "You stand 1.5 m from a flat mirror, hold a camera beside your face and photograph your reflection.",
-        "prompt": "For what distance should the camera be focused to get a sharp picture of you?",
+        "id": "lesson.optics.parrot_in_the_mirror",
+        "scenario": "A parrot sits 2.0 m in front of a flat mirror. You stand right behind it, 3.0 m from the mirror, and photograph its reflection over its head.",
+        "prompt": "For what distance should the camera be focused to get a sharp picture of the reflection?",
         "options": {
-          "a": "1.5 m, because that is where the mirror is",
-          "b": "3.0 m, because the light spreads as if from there",
-          "c": "0 m, because you and the camera are in the same place",
+          "a": "3.0 m, because that is where the mirror is",
+          "b": "5.0 m, because the light spreads as if from there",
+          "c": "1.0 m, because that is how far away the parrot is",
           "d": "No distance works, because the image is virtual"
         },
         "key": "b",
-        "hint": "A camera focuses by how much the incoming light spreads. Where does the light from your reflection seem to start?",
+        "hint": "A camera focuses by how much the incoming light spreads. Where does the light from the reflection seem to start?",
         "replies": {
-          "a": "Not quite. That would make dust on the glass sharp. Does the light from your face start at the glass?",
-          "b": "Yes. Your image is 1.5 m behind the mirror, which is 1.5 + 1.5 = 3.0 m from you. The light really has traveled 3.0 m, and its spread matches. The camera's lens then makes a real image of the virtual one.",
-          "c": "Not quite. You are next to the camera, but the light it receives took a longer route. Which way did it go?",
+          "a": "Not quite. That would make dust on the glass sharp. Does the light from the parrot start at the glass?",
+          "b": "Yes. The image is 2.0 m behind the mirror, which is 3.0 + 2.0 = 5.0 m from you. The light really has traveled 5.0 m, and its spread matches. The camera's lens then makes a real image of the virtual one.",
+          "c": "Not quite. That is right for a picture of the parrot itself. But the light from its reflection took a longer route. Which way did it go?",
           "d": "Not quite. Paper couldn't catch the image. But a camera has a lens, as your eye does. What can a lens do with rays that are spreading?"
         }
       }
@@ -219,7 +219,7 @@
       "title": "Mirrors fold the light back",
       "teach": [
         "A concave mirror, shaped like the inside of a bowl, brings light together as a converging lens does. The same equation works. But the light turns around, so a real image is in front of the mirror, on the object's side. A virtual image is behind it, where no light goes.",
-        "A diverging lens and a convex mirror spread light even more. Rays from an object never meet after them, so they form virtual images only."
+        "A diverging lens and a convex mirror spread light even more. Rays from an object never meet after them, so they form virtual images only. In the equation, their focal length counts as negative."
       ],
       "claims": [
         "lesson.optics.claim.concave",
@@ -291,22 +291,22 @@
         "lesson.optics.claim.real"
       ],
       "question": {
-        "id": "lesson.optics.second_sharp_picture",
-        "scenario": "A flame and a sheet of paper are 80 cm apart and stay where they are. A lens with a focal length of 15 cm stands 20 cm from the flame and 60 cm from the paper, and the paper shows a sharp image.",
-        "prompt": "Where else could you put the lens and get a sharp image on the same paper?",
+        "id": "lesson.optics.sign_and_card_swapped",
+        "scenario": "A lens makes a sharp picture of a small lit sign on a card. Its focal length is 20 cm. The sign is 30 cm from the lens, and the card is 60 cm from it on the other side. You swap the sign and the card, and leave the lens in place.",
+        "prompt": "What does the card show now?",
         "options": {
-          "a": "15 cm from the flame, at the focal distance",
-          "b": "40 cm from the flame, halfway to the paper",
-          "c": "60 cm from the flame, 20 cm from the paper",
-          "d": "Nowhere else, because a lens has one image distance"
+          "a": "A blurred patch, because the card is too close to the lens",
+          "b": "Nothing, because the image of the sign is now virtual",
+          "c": "A sharp picture, because the rays meet 30 cm from the lens",
+          "d": "A blurred patch, because the rays still meet 60 cm from the lens"
         },
         "key": "c",
-        "hint": "Look at the equation. What happens to it if the two distances trade places?",
+        "hint": "How far is the sign from the lens now? Use the equation to find where its image is.",
         "replies": {
-          "a": "Not quite. With the flame at the focal distance, how do the rays leave the lens? Do they meet on the paper?",
-          "b": "Not quite. Halfway seems fair to both. Check it: what is 1/40 + 1/40, and does it equal 1/15?",
-          "c": "Yes. 1/20 + 1/60 = 1/15, and 1/60 + 1/20 is the same sum. So the distances can trade places. This time the image is smaller, because the lens is closer to the paper.",
-          "d": "Not quite. For one object distance, there is one image distance. But moving the lens changes both at once. Could another pair also add up to 1/15?"
+          "a": "Not quite. Closer than before doesn't have to mean too close. Where do the rays from the sign meet now?",
+          "b": "Not quite. Is the sign inside the focal distance now?",
+          "c": "Yes. 1/20 − 1/60 = 2/60, so the image is 30 cm from the lens, right at the card. The two distances can trade places. This time the picture is smaller than the sign.",
+          "d": "Not quite. The image was 60 cm away when the sign was at 30 cm. What happens to the image when the object moves farther from the lens?"
         }
       }
     },
@@ -330,8 +330,8 @@
         "hint": "Compare the insect's distance with the focal length, before and after. Can the reflected rays meet?",
         "replies": {
           "a": "Yes. From beyond 30 cm, the rays meet in front of the mirror, and that place moves far away as the insect nears 30 cm. Inside 30 cm the mirror can't undo the spread, so the rays only seem to come from behind it.",
-          "b": "Not quite. You have the two kinds of image. Now check the order: when the insect is farther than the focal distance, do the rays meet?",
-          "c": "Not quite. Before the mark, this mirror does bring the rays together. But does the meeting place come closer or move away as the insect gets near 30 cm? And what is left to meet inside it?",
+          "b": "Not quite. Start with the insect at 50 cm. Do the reflected rays from there meet?",
+          "c": "Not quite. Take the insect at 50 cm, and then at 10 cm. Compare each distance with the focal length. What do the reflected rays do?",
           "d": "Not quite. A flat mirror would do this. What can a concave mirror do to light from an insect that is 50 cm away?"
         }
       }

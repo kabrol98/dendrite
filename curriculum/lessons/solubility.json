@@ -5,9 +5,9 @@
   "category": "5A",
   "topic": "solubility",
   "title": "What does Ksp keep constant?",
-  "minutes": 8,
+  "minutes": 9,
   "goal": "Use Ksp to work out how much of one ion can stay dissolved beside another, and predict whether a solid will form, shrink or grow.",
-  "mix_up": "Reading Ksp as the amount that dissolves, or thinking that each ion has its own fixed limit. At a given temperature, only the product of the two concentrations is fixed.",
+  "mix_up": "Reading Ksp as the amount that dissolves, or as a limit for each ion. At a given temperature, it fixes only the product of the concentrations in a saturated solution.",
   "conventions": [
     "M⁺, X⁻ and the other ions here are made up. They form no other compounds, don't react with water, and the temperature stays constant.",
     "Concentrations are in mol/L (M), and Ksp is written without units, as most books do."
@@ -66,7 +66,7 @@
       "kind": "concept",
       "title": "Full doesn't mean still",
       "teach": [
-        "Drop a slightly soluble salt, MX, into water. Ions leave the crystals and drift away. As they pile up in the water, more of them bump into a crystal and stick again. Soon ions stick as fast as they leave. The solution is saturated.",
+        "Drop plenty of a slightly soluble salt, MX, into water. Ions leave the crystals and drift away. As they pile up in the water, more of them bump into a crystal and stick again. Soon ions stick as fast as they leave, with solid still there. The solution is saturated.",
         "From then on, the concentrations don't change, although ions are still coming and going. They depend on that balance, and not on how much solid is lying at the bottom."
       ],
       "claims": [
@@ -87,8 +87,8 @@
         "replies": {
           "a": "Not quite. They would double if every ion stayed in the water. But crowded ions hit the crystals more often. Where do the extra ones go?",
           "b": "Yes. Crowding makes ions stick faster than they leave, until the old concentration is back. Half the water can hold only half the ions, and the rest have joined the solid.",
-          "c": "Not quite. The concentration does return to its old value. But there is less water now. Can it still hold as many ions in total?",
-          "d": "Not quite. More solid is right. But does taking ions out go on past the point where sticking and leaving are in balance?"
+          "c": "Not quite. How many ions can half the water hold at balance, compared with all of it?",
+          "d": "Not quite. Ions stick faster than they leave at first. At what concentration does that stop?"
         }
       }
     },
@@ -171,7 +171,7 @@
         "replies": {
           "a": "Not quite. Multiply 0.010 by the concentration of A⁻. Is the result below both values in the table?",
           "b": "Not quite. One of the two products is above its Ksp. Is the other?",
-          "c": "Not quite. You are right that they behave differently. Check which salt allows less of its ion to stay in the water.",
+          "c": "Not quite. Work out how much of each positive ion fits with this much A⁻. Which salt allows less to stay in the water?",
           "d": "Yes. For MA, 1.0 × 10⁻¹⁰ ÷ 1.0 × 10⁻⁵ = 1.0 × 10⁻⁵ M, so 99.9% of M⁺ has gone into the solid. For NA, the product is 0.010 × 10⁻⁵ = 1.0 × 10⁻⁷, still below its Ksp. This is how one metal can be separated from another."
         }
       }
@@ -190,7 +190,7 @@
       ],
       "question": {
         "id": "lesson.solubility.crystal_in_a_stream",
-        "scenario": "Two equal crystals of MX, a slightly soluble salt, are placed in pure water at the same temperature. One lies in a small closed jar. The other lies in a stream that always brings fresh water.",
+        "scenario": "Two equal crystals of MX, a slightly soluble salt, are placed in pure water at the same temperature. One lies in a small closed jar, where the water is saturated within a day and most of the crystal is left. The other lies in a stream that always brings fresh water.",
         "prompt": "After a month, which crystal has lost more, and why?",
         "options": {
           "a": "The one in the jar, because still water has more time to dissolve it",
@@ -202,7 +202,7 @@
         "hint": "Picture the water right next to each crystal after the first hour. How many ions does it hold?",
         "replies": {
           "a": "Not quite. It does have time. But what happens to the dissolving once ions have collected in a small volume of water?",
-          "b": "Not quite. The stream does take more. But Ksp depends on the salt and the temperature. What else does moving water change?",
+          "b": "Not quite. Ksp depends only on the salt and the temperature. What else does moving water change?",
           "c": "Yes. In the jar, the product soon reaches Ksp, and the loss stops. In the stream, fresh water replaces the old, so the product next to the crystal stays below Ksp. A tiny solubility, repeated all month, adds up.",
           "d": "Not quite. The Ksp values match. But is the product of the ion concentrations the same around both crystals?"
         }
@@ -254,7 +254,7 @@
             ]
           ]
         },
-        "prompt": "In which of these solutions would some of the added MX dissolve?",
+        "prompt": "In which of these will the mass of solid MX go down?",
         "options": {
           "a": "Solution 1",
           "b": "Solution 2",
@@ -291,18 +291,15 @@
         "replies": {
           "a": "Yes. Halving both concentrations puts the product below Ksp, so solid dissolves until it is back. The ions that were poured away have been replaced from the crystals. Do this often enough, and no solid would be left.",
           "b": "Not quite. That is the bottle right after the water goes in. Is it at balance then, with solid still there?",
-          "c": "Not quite. The concentration does come back. But where did the new ions come from?",
-          "d": "Not quite. Some solid does dissolve. But when does it stop: halfway there, or when the balance is restored?"
+          "c": "Not quite. Right after the water goes in, is the product above or below Ksp? What does the solid do then?",
+          "d": "Not quite. Solid is still there at the end. What must the product equal once the bottle has settled?"
         }
       }
     }
   ],
   "next_cards": [
     "5a.always_soluble_cations",
-    "5a.common_ion_effect",
-    "5a.acid_and_solubility",
     "5a.complex_ion_solubility",
-    "5a.molarity_vs_molality",
     "5a.dilution_calc"
   ]
 }

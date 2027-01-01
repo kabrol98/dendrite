@@ -7,9 +7,9 @@
   "title": "Does the pitch keep rising as a siren gets closer?",
   "minutes": 10,
   "goal": "Predict the pitch you hear when a source of sound, a listener or both are moving, and calculate it for a moving source.",
-  "mix_up": "Thinking that the pitch rises because the source is near. What counts is how fast the gap is closing, not how small it is.",
+  "mix_up": "Thinking that the pitch rises because the source is near. What counts is motion toward you or away from you, not how small the gap is.",
   "conventions": [
-    "The air is still, everything moves more slowly than sound, and all motion is along the line between source and listener.",
+    "The air is still, everything moves more slowly than sound, and all motion is along the line between source and listener. Listeners and microphones stay still unless the question says that they move.",
     "A “crest” here is a patch of squeezed air, which books call a compression."
   ],
   "sources": [
@@ -35,28 +35,28 @@
     },
     {
       "id": "lesson.sound.claim.source_sets",
-      "text": "Speed equals frequency times wavelength. The source sets the frequency, so at a given speed a higher frequency means a shorter wavelength.",
+      "text": "Speed equals frequency times wavelength. A source at rest sets the frequency, so at a given speed a higher frequency means a shorter wavelength.",
       "sources": [
         "os_phys_17_2"
       ]
     },
     {
       "id": "lesson.sound.claim.moving_source",
-      "text": "A moving source shortens the wavelength ahead of it and lengthens it behind, so a listener ahead hears a higher frequency and one behind hears a lower one.",
+      "text": "A moving source shortens the wavelength ahead of it and lengthens it behind. A listener at rest hears a higher frequency ahead of it and a lower one behind it.",
       "sources": [
         "os_phys_17_4"
       ]
     },
     {
       "id": "lesson.sound.claim.source_formula",
-      "text": "For a moving source, observed frequency = source frequency × v ÷ (v ∓ source speed): minus when it approaches, plus when it moves away.",
+      "text": "For a moving source and a listener at rest, observed frequency = source frequency × v ÷ (v ∓ source speed): minus when it approaches, plus when it moves away.",
       "sources": [
         "os_phys_17_4"
       ]
     },
     {
       "id": "lesson.sound.claim.speed_not_distance",
-      "text": "The size of the shift depends on the relative speed along the line between source and listener.",
+      "text": "The shift depends on how fast source and listener move along the line between them, and not on the distance.",
       "sources": [
         "os_phys_17_4"
       ]
@@ -81,7 +81,7 @@
       "kind": "concept",
       "title": "The air sets the speed, the source sets the pitch",
       "teach": [
-        "A sound is a train of crests moving through the air. The source decides how many leave each second. That is the frequency, and we hear it as pitch. The air decides how fast they all travel, about 340 m/s.",
+        "A sound is a train of crests moving through the air. Take a source that stays still. It decides how many leave each second. That is the frequency, and we hear it as pitch. The air decides how fast they all travel, about 340 m/s.",
         "The distance between crests, the wavelength, is whatever is left over: speed = frequency × wavelength. If one of the three is fixed and another changes, the third has to make up for it."
       ],
       "claims": [
@@ -103,8 +103,8 @@
         "replies": {
           "a": "Not quite. Crests do leave more often. But that says how many are on the way, not how fast each one goes. What decides the speed?",
           "b": "Not quite. Its crests are farther apart. But a longer wavelength doesn't carry a sound along any faster. Do the two notes travel through different air?",
-          "c": "Not quite. Arriving together is right. Now put the same speed and two different frequencies into speed = frequency × wavelength.",
-          "d": "Yes. Same air, same speed, so they arrive together. At 340 m/s, the 100 Hz crests are 3.4 m apart and the 400 Hz crests 0.85 m. In the same air, a higher pitch always goes with a shorter wavelength."
+          "c": "Not quite. Put the speed and the frequency of each note into speed = frequency × wavelength. What do you get for the two?",
+          "d": "Yes. Same air, same speed, so they arrive together. At 340 m/s, the 100 Hz crests are 3.4 m apart and the 400 Hz crests 0.85 m. When nothing moves, a higher pitch always goes with a shorter wavelength."
         }
       }
     },
@@ -132,10 +132,10 @@
         "key": "b",
         "hint": "Picture two crests in a row that are heading for the pier. Where was the boat when it released each of them?",
         "replies": {
-          "a": "Not quite. You have the spacing right. But does the boat drag its sound backward, or does a crest forget the boat as soon as it leaves?",
+          "a": "Not quite. Once a crest has left the boat, what sets its speed?",
           "b": "Yes. Each new crest starts from a place a little farther away, so the spacing behind the boat is stretched. The speed belongs to the air, so it doesn't change. Fewer crests arrive each second, and the pitch is lower.",
-          "c": "Not quite. The speed is right. This spacing is what you would find on the other side of the boat. Which side is the pier on?",
-          "d": "Not quite. A crest doesn't keep any of the boat's motion once it has left. Ask instead where the second crest starts, compared with the first."
+          "c": "Not quite. Where was the boat when it released each crest? Is the pier ahead of it or behind it?",
+          "d": "Not quite. Once a crest has left, does it keep any of the boat's motion?"
         }
       }
     },
@@ -144,7 +144,7 @@
       "title": "How much higher or lower?",
       "teach": [
         "In one second, a source releases its usual number of crests. The first has gone as far as sound goes in a second, v. If the source is chasing its crests, they all fit into v minus the source's speed. If it is moving away from you, the crests that head your way are spread over v plus its speed.",
-        "So the pitch you hear = source frequency × v ÷ (v − source speed) when it approaches, and × v ÷ (v + source speed) when it moves away."
+        "So if you stand still, the pitch you hear = source frequency × v ÷ (v − source speed) when it approaches, and × v ÷ (v + source speed) when it moves away."
       ],
       "worked_example": [
         "A rally car drives straight at you at 40 m/s with its 600 Hz horn on. Sound travels at 340 m/s. What do you hear?",
@@ -169,7 +169,7 @@
         "key": "b",
         "hint": "Decide first whether the answer should be above or below 200 Hz. Then ask what length the crests are spread over.",
         "replies": {
-          "a": "Not quite. Lower is right. But this multiplies 200 by 255 ÷ 340. The speed of sound belongs on top. What length are the crests spread over when the plane flies away?",
+          "a": "Not quite. This multiplies 200 by 255 ÷ 340. The speed of sound belongs on top. What length are the crests spread over when the plane flies away?",
           "b": "Yes. The crests are spread over 340 + 85 = 425 m instead of 340 m, so you hear 200 × 340 ÷ 425 = 160 Hz. It is below 200, as it should be for something that moves away.",
           "c": "Not quite. This multiplies by 425 ÷ 340, so the pitch goes up. Are the crests that reach you crowded or spread out?",
           "d": "Not quite. This uses 340 − 85, which fits a plane that is coming toward you. Which way is this one going?"
@@ -229,10 +229,10 @@
         "key": "c",
         "hint": "Compare each pitch with 500 Hz, the drone's own note. Ignore the loudness until the end.",
         "replies": {
-          "a": "Not quite. You read the last row well. Now look at 5 s and 10 s. If the speed had been the same, could the pitch have changed?",
-          "b": "Not quite. Check both parts. What would the pitch be if the drone were moving away? And can the pitch rise while the speed stays the same?",
+          "a": "Not quite. Look at 5 s and 10 s. If the speed had been the same, could the pitch have changed?",
+          "b": "Not quite. Compare the first three readings. Can the pitch rise while the speed stays the same?",
           "c": "Yes. From 520 to 540 Hz the shift doubled, so it was coming faster. At 15 s you hear its own 500 Hz, so it is no longer coming or going. It is loudest there only because it is near.",
-          "d": "Not quite. Speeding up is right. But if it were flying away at 15 s, how would the pitch compare with the drone's own note?"
+          "d": "Not quite. Compare the pitch at 15 s with 500 Hz. How would a drone that is flying away sound?"
         }
       }
     },
@@ -261,9 +261,9 @@
         "hint": "Is anything different about the sound in the air, or only about how she passes through it?",
         "replies": {
           "a": "Yes. The air carries the same crests for everyone at the rink. She is running from them, so each one takes longer to catch her, and she hears a lower pitch. A moving source changes the spacing. A moving listener changes how often crests are met.",
-          "b": "Not quite. The pitch does drop for her. But the spacing was set when the crests left the loudspeaker. Was the loudspeaker moving?",
-          "c": "Not quite. You have the spacing right. Now picture one crest passing her and the next one chasing her. Does the wait between them change?",
-          "d": "Not quite. Two things to check. Did anything stretch the crests as they left? And does a listener who moves away get caught as often as one who waits?"
+          "b": "Not quite. The spacing was set when the crests left the loudspeaker. Was the loudspeaker moving?",
+          "c": "Not quite. Picture one crest passing her and the next one chasing her. How long does she wait for it?",
+          "d": "Not quite. Follow two crests from the loudspeaker to her. What sets the distance between them, and what sets the wait?"
         }
       }
     }
@@ -273,7 +273,7 @@
     "A moving source crowds the crests ahead of it and stretches them behind.",
     "Steady approach: the pitch is high but constant. Getting nearer makes it louder, not higher.",
     "A moving listener meets crests more or less often.",
-    "Ask whether the gap is closing, opening or staying the same, and how fast."
+    "Ask whether the gap is closing, opening or staying the same. Then you know if the pitch is higher, lower or unchanged."
   ],
   "transfer": [
     {
@@ -295,8 +295,8 @@
         "hint": "Split the fall into two parts. In each part, is the speed away from the listener changing?",
         "replies": {
           "a": "Not quite. This would be right if distance set the pitch. During the second part of the fall, what happens to the speed?",
-          "b": "Not quite. You are right that the change stops. But is the buzzer at rest once its speed is steady? What does motion away from a listener do?",
-          "c": "Not quite. The two stages are right. Check the direction: is the gap between the buzzer and the balloon closing or opening?",
+          "b": "Not quite. Is the buzzer at rest once its speed is steady? What does motion away from a listener do?",
+          "c": "Not quite. Is the gap between the buzzer and the balloon closing or opening? What does that do to the pitch?",
           "d": "Yes. The buzzer moves away faster and faster, so the pitch sinks. Then the speed is steady, so the pitch is steady too. It stays low because the buzzer is still moving away, however far it has gone."
         }
       }
@@ -309,7 +309,7 @@
       ],
       "question": {
         "id": "lesson.sound.three_listeners",
-        "scenario": "A fire truck drives north at 25 m/s with its siren on. A road worker stands 1 km ahead of it. A hiker stands 20 m behind it. A car follows 50 m behind it, also going north at 25 m/s.",
+        "scenario": "A fire truck drives north at 25 m/s with its siren on one steady note. A road worker stands 1 km ahead of it. A hiker stands 20 m behind it. A car follows 50 m behind it, also going north at 25 m/s.",
         "prompt": "Put the pitches they hear in order, from highest to lowest.",
         "options": {
           "a": "Worker, then driver, then hiker",
@@ -323,7 +323,7 @@
           "a": "Yes. The gap to the worker is closing, so that pitch is above normal. The driver keeps the same gap and hears the normal pitch. The gap to the hiker is opening. Being close to the siren makes it loud, not high.",
           "b": "Not quite. This puts the closest listener first. Distance sets how loud the siren is. What sets its pitch?",
           "c": "Not quite. The driver does move toward where the siren is now. But the siren moves too, at the same speed. Does the driver ever get any closer?",
-          "d": "Not quite. You have the right listener first. For the other two, compare a gap that is growing with one that stays the same."
+          "d": "Not quite. Compare the hiker and the driver. Whose gap to the truck is growing, and whose stays the same?"
         }
       }
     }
@@ -332,7 +332,6 @@
     "4d.doppler_direction",
     "4d.sound_wave_type",
     "4d.sound_speed_by_medium",
-    "4d.resonance_name",
     "4d.ultrasound_echoes"
   ]
 }

@@ -47,14 +47,14 @@
     },
     {
       "id": "lesson.nucleus_of_the_atom.claim.product",
-      "text": "A nucleus that decays becomes a different nucleus, called the daughter, which may be stable.",
+      "text": "In the decays used here, a nucleus becomes a different nucleus, called the daughter, which may be stable.",
       "sources": [
         "os_chem_21_3"
       ]
     },
     {
       "id": "lesson.nucleus_of_the_atom.claim.beta_mass",
-      "text": "Beta decay gives off an electron and doesn't change the mass number.",
+      "text": "Beta-minus decay gives off an electron and doesn't change the mass number.",
       "sources": [
         "os_chem_21_3"
       ]
@@ -134,7 +134,7 @@
       "kind": "concept",
       "title": "Decayed doesn't mean gone",
       "teach": [
-        "A nucleus that decays doesn't vanish. It becomes a daughter nucleus of another element. In beta decay, a neutron turns into a proton and the nucleus throws out an electron, which weighs next to nothing. The mass number stays the same.",
+        "A nucleus that decays doesn't vanish. Here, it becomes a daughter nucleus of another element. In beta-minus decay, a neutron turns into a proton and the nucleus throws out an electron, which weighs next to nothing. The mass number stays the same.",
         "So “half is left” means half of the original kind. The other half of the nuclei are still in the jar, as something else."
       ],
       "claims": [
@@ -144,7 +144,7 @@
       ],
       "question": {
         "id": "lesson.nucleus_of_the_atom.sealed_jar",
-        "scenario": "A sealed jar holds 80 g of pure X. X has a half-life of 5 days, and it becomes stable Y by beta decay.",
+        "scenario": "A sealed jar holds 80 g of pure X. X has a half-life of 5 days, and it becomes stable Y by beta-minus decay.",
         "prompt": "What is in the jar after 10 days?",
         "options": {
           "a": "About 40 g of X and no Y, with a total of 40 g",
@@ -155,10 +155,10 @@
         "key": "b",
         "hint": "Work out how much X is left. Then ask where the rest of the nuclei went.",
         "replies": {
-          "a": "Not quite. Check two things. How many half-lives are there in 10 days? And what did the decayed nuclei become?",
-          "b": "Yes. Two half-lives leave a quarter of X, 20 g. The other 60 g has become Y. The electrons that left the nuclei weigh almost nothing, so the jar weighs about the same.",
-          "c": "Not quite. You found the right amount of X. But 60 g can't disappear from a sealed jar. What does each X nucleus turn into?",
-          "d": "Not quite. This is the jar after one half-life. How many have passed in 10 days?"
+          "a": "Not quite. How many half-lives fit into 10 days? List how much X is left after each one.",
+          "b": "Yes. Two half-lives leave a quarter of X, 20 g. Each X that decayed left a Y nucleus of almost exactly the same mass, so there is about 60 g of Y.",
+          "c": "Not quite. The jar is sealed. What does each X nucleus turn into, and where does that go?",
+          "d": "Not quite. How many half-lives have passed in 10 days? Halve the X once for each of them."
         }
       }
     },
@@ -191,7 +191,7 @@
           "d": "48 million years"
         },
         "key": "a",
-        "hint": "Picture the smallest possible crystal with this ratio. How many atoms of P did it start with?",
+        "hint": "Take one atom of P that is left, together with its 7 atoms of D. How many atoms of P were these at the start?",
         "replies": {
           "a": "Yes. For each P left there are 7 D, so it began with 8 P. Halving goes 8, 4, 2, 1: three half-lives, or 3 × 6 = 18 million years. As a check, 1/8 is left and 7/8 has become D.",
           "b": "Not quite. This is three and a half half-lives, from halving 7. But 7 counts only the atoms that have decayed. How many were there at the start?",
@@ -204,7 +204,7 @@
       "kind": "data",
       "title": "What a detector sees",
       "teach": [
-        "We can't count nuclei directly. A detector counts decays. The number of decays each second is the sample's activity. Every nucleus has the same chance each second, so half as many nuclei give half the activity. Activity falls in the same steps as the sample.",
+        "A detector doesn't count nuclei. It picks up a fixed share of the decays. The number of decays each second is the sample's activity. Every nucleus has the same chance each second, so half as many nuclei give half the activity. So the detector's count falls in the same steps as the sample.",
         "A detector also picks up a little natural radiation from its surroundings. That part doesn't come from the sample, so it doesn't halve. Take it away before you look for the half-life."
       ],
       "claims": [
@@ -300,7 +300,7 @@
         "options": {
           "a": "Exactly 2, because half always decay in one half-life",
           "b": "Most likely 2, but it could be any number from 0 to 4",
-          "c": "Exactly 4, because so few nuclei hardly ever decay",
+          "c": "Most likely 4, because so few nuclei hardly ever decay",
           "d": "Most likely 0, because the last ones are the oldest"
         },
         "key": "b",
@@ -319,7 +319,6 @@
     "4e.beta_minus_change",
     "4e.alpha_decay_product",
     "4e.proton_to_neutron_decays",
-    "4e.gamma_decay_change",
-    "4e.mass_defect"
+    "4e.gamma_decay_change"
   ]
 }

@@ -9,8 +9,9 @@
   "goal": "Work out which photons an atom can take in or give out, and when light can knock an electron loose.",
   "mix_up": "Mixing up an electron's energy with the energy of a photon. A photon matches the gap between two levels, and weak photons can't add up to make a jump.",
   "conventions": [
-    "The atoms here are made up, so that the numbers are easy. Real atoms follow the same rules.",
-    "Energies are in electron volts (eV), a very small unit. An electron that has just been freed and isn't moving has zero energy, so electrons held in an atom have negative energy."
+    "The atoms here are made up, so that the numbers are easy. In them, an electron can jump between any two of the levels.",
+    "Energies are in electron volts (eV), a very small unit. An electron that has just been freed and isn't moving has zero energy, so electrons held in an atom have negative energy.",
+    "Of the light we can see, violet has the most energetic photons and red the least. Green is between them."
   ],
   "sources": [
     {
@@ -143,7 +144,7 @@
       "title": "Coming down in one step or several",
       "teach": [
         "An electron that has been lifted soon drops again. Each drop gives out one photon, with the energy of that gap. It may fall all the way at once or stop on the ledges between.",
-        "A glowing gas holds a huge number of atoms, and different atoms take different routes. So you see every possible gap at the same time, each as its own line of color."
+        "A glowing gas holds a huge number of atoms, and different atoms take different routes. So every possible gap shows up at the same time. Each different photon energy makes its own line, though some lie outside the light we can see."
       ],
       "worked_example": [
         "Atoms with levels at −9, −5 and −2 eV are heated until some electrons reach −2 eV. Which photons can come out?",
@@ -180,7 +181,7 @@
       "title": "When the electron leaves for good",
       "teach": [
         "Once an electron is free, it can move at any speed, so it has no more levels to match. A photon with more than enough energy will do, and what is left over becomes the electron's energy of motion.",
-        "Metals work like this. Freeing an electron from a given metal takes at least a certain energy. The fastest electrons come out with the photon's energy minus that amount. Brighter light frees more electrons, but each is still freed by one photon."
+        "Metals work like this. Freeing an electron from a given metal takes at least a certain energy, and photons with less free none. The fastest electrons come out with the photon's energy minus that amount. If a color can free electrons, more light of that color frees more, but each one still takes one photon."
       ],
       "claims": [
         "lesson.electronic_structure.claim.escape",
@@ -261,7 +262,7 @@
         "key": "a",
         "hint": "Which level does every jump have to start from in this gas?",
         "replies": {
-          "a": "Yes. Every electron starts at −11 eV, so the only jumps are to −6 (5 eV) and to −2 (9 eV). The 4 eV jump starts at −6, and nobody is there. When the same gas is hot and glowing, a 4 eV line can appear as well.",
+          "a": "Yes. Every electron starts at −11 eV, so the only jumps are to −6 (5 eV) and to −2 (9 eV). The 4 eV jump starts at −6, and nobody is there.",
           "b": "Not quite. One of these is a gap between the two upper levels. Is there an electron in a place to make that jump?",
           "c": "Not quite. You have found all the gaps. Now ask which of them an electron at −11 eV can use.",
           "d": "Not quite. These are the depths of the levels. What does a photon have to match?"
@@ -295,7 +296,6 @@
     }
   ],
   "next_cards": [
-    "4e.emission_photon",
     "4e.hydrogen_level_energy",
     "4e.threshold_frequency",
     "4e.photoelectron_energy",
