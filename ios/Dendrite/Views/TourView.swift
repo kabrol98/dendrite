@@ -14,14 +14,13 @@ struct TourView: View {
     @Environment(\.dynamicTypeSize) private var type
     /// Nothing is saved until the student says that the date is right.
     @State private var examDate: Date
-    @State private var backup: BackupModel
+    @Bindable var backup: BackupModel
     @State private var isChoosingBackup = false
     @AccessibilityFocusState private var isTitleFocused: Bool
 
-    init(tour: TourModel, study: StudyModel, account: AppModel, exams: ExamPlanModel, sessions: PracticeModel) {
-        (self.tour, self.study, self.account, self.exams, self.sessions) = (tour, study, account, exams, sessions)
+    init(tour: TourModel, study: StudyModel, account: AppModel, exams: ExamPlanModel, sessions: PracticeModel, backup: BackupModel) {
+        (self.tour, self.study, self.account, self.exams, self.sessions, self.backup) = (tour, study, account, exams, sessions, backup)
         _examDate = State(initialValue: study.preferences.examDate)
-        _backup = State(initialValue: BackupModel(study: study))
     }
 
     var body: some View {
@@ -88,7 +87,8 @@ struct TourView: View {
             if tour.step.content == .examDate, !saveExamDay() { return }
             if tour.isLast { tour.finish() } else { tour.next() }
         }
-        .buttonStyle(.primary).keyboardShortcut(.defaultAction)
+        // Not for the date: pressing Return twice would confirm one she hasn't read.
+        .buttonStyle(.primary).keyboardShortcut(tour.step.content == .examDate ? nil : .defaultAction)
     }
 
     private var primaryTitle: String {
@@ -140,7 +140,7 @@ struct TourView: View {
         case .features(let features):
             RowStack(items: features.filter { $0.place != .practice || sessions.hasQuestions }) { feature in
                 if let place = feature.place {
-                    LinkRow(title: feature.title, detail: feature.text, icon: feature.icon, color: .sage) { open(place) }
+                    LinkRow(title: feature.title, detail: feature.text, icon: feature.icon, color: .sage) { open(place, navigation) }
                 } else {
                     HStack(spacing: 15) {
                         IconTile(icon: feature.icon, color: .apricot)
@@ -173,9 +173,12 @@ struct TourView: View {
 
     private var chosenDay: LocalDay { LocalDay(containing: examDate, in: .current) }
 
+    /// On a new install the date is only the one Dendrite starts with.
+    private var isOwnDate: Bool { tour.opening != .new || !study.asksForExamDay }
+
     private var date: some View {
         VStack(alignment: .leading, spacing: 14) {
-            if let day = exams.mcatDay { Text("The saved date is \(day.noon.formatted(.dateTime.weekday(.wide).month(.wide).day().year())). Is that right?").font(.body.weight(.semibold)) }
+            if let day = exams.mcatDay { Text("\(isOwnDate ? "The saved date is" : "Dendrite is set to") \(day.noon.formatted(.dateTime.weekday(.wide).month(.wide).day().year())). Is that right?").font(.body.weight(.semibold)) }
             DatePicker("MCAT date", selection: $examDate, displayedComponents: .date).labelsHidden()
                 // The button doesn’t wrap, so at the largest sizes it would be wider than a narrow window. The line above has the full size.
                 .dynamicTypeSize(...DynamicTypeSize.accessibility3)
@@ -216,16 +219,20 @@ struct TourView: View {
         .card()
     }
 
-    private func open(_ place: TourFeature.Place) {
+    func open(_ place: TourFeature.Place, _ navigation: Navigation) {
         switch place {
         case .tab(let tab): navigation.destination = tab
         case .practice:
             sessions.closeReport()
+            // From the first page each time, so that Back never leads to a second copy.
+            navigation.destination = .today
             navigation.openPractice()
         case .exams:
+            tour.noteOpened()
             navigation.sheet = .exams
             return
         case .share:
+            tour.noteOpened()
             navigation.sheet = .share
             return
         }

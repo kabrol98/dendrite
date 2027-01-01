@@ -38,7 +38,9 @@ final class Navigation {
     }
 
     private struct Place { let tab: Destination; var screen: Screen? }
-    private var places = [Place(tab: .today)]
+    private var places = [Place(tab: .today)] { didSet { moves += 1 } }
+    /// Counts every time a screen is opened, even the one that is already showing.
+    private(set) var moves = 0
 
     /// Choosing any tab, even the one that is showing, opens its first page.
     var destination: Destination {

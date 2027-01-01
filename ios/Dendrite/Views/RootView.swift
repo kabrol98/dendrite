@@ -23,6 +23,8 @@ import SwiftUI
         // Answers that can't be read are still answers.
         !study.history.entries.isEmpty || study.schedule?.record.reviews.isEmpty != true || !practice.bank.record.uses.isEmpty
     }
+    /// Restoring from the tour's first step.
+    lazy var backup = BackupModel(study: study)
     /// Made again each time, since it holds a copy of the records.
     func share() -> ProgressShare { ProgressShare(study: study, sessions: practice, plan: plan, exams: exams) }
     let network: Connectivity
@@ -84,15 +86,14 @@ struct RootView: View {
     var body: some View {
         VStack(spacing: 0) {
             if tour.isShowing {
-                TourView(tour: tour, study: study, account: account, exams: exams, sessions: practice)
+                TourView(tour: tour, study: study, account: account, exams: exams, sessions: practice, backup: models.backup)
             } else {
                 if tour.isAside { TourBar(tour: tour) }
                 pages
             }
         }
         // Opening a screen from the tour, or from a sheet over it, makes way for that screen.
-        .onChange(of: navigation.destination) { tour.stepAside() }
-        .onChange(of: navigation.screen) { tour.stepAside() }
+        .onChange(of: navigation.moves) { tour.stepAside() }
         // When only a bar is left of the keyboard, its frame changes but it never hides.
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { isKeyboardUp = Self.isOnScreenKeyboard($0) }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in isKeyboardUp = false }

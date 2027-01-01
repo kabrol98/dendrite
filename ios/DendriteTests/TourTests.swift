@@ -201,6 +201,120 @@ import UIKit
         #expect(try launch("other").tour.number == 1 && launch("other").tour.isShowing)
     }
 
+    @Test func theFirstStepSaysTheSignInIsNotRestoredUnlessConnected() async throws {
+        let models = try launch()
+        #expect(!models.tour.welcome(isConnected: false).contains("backup"))
+        try await restore(export(launch("old").practice.study), into: models.practice.study)
+        let after = self.models(models.practice.study).tour
+        #expect(after.number == 1 && after.welcome(isConnected: false).contains("connect ChatGPT in Profile"))
+        #expect(after.welcome(isConnected: true).contains("comes from the backup") && !after.welcome(isConnected: true).contains("ChatGPT"))
+    }
+
+    // MARK: Opening things from it
+
+    @Test func openingAFeatureFromTheLastStepFinishesItButKeepsTheWayBack() throws {
+        let models = try launch()
+        models.tour.next()
+        models.tour.stepAside()
+        #expect(try launch().tour.number == 2, "Only the last step finishes it")
+        models.tour.comeBack()
+        while !models.tour.isLast { models.tour.next() }
+        models.tour.stepAside()
+        #expect(try models.tour.isAside && !launch().tour.isShowing && !launch().tour.isAside)
+        models.tour.comeBack()
+        #expect(try models.tour.isShowing && models.tour.isLast && !launch().tour.isShowing)
+        models.tour.replay()
+        #expect(try models.tour.number == 1 && launch().tour.isShowing)
+    }
+
+    /// The app's own window, which makes the screens again after a restore.
+    private struct Host: View {
+        let study: StudyModel
+        let navigation: Navigation
+        let models: (Int) -> ScreenModels
+        var body: some View { RootView(study: study, account: Harness().app(), navigation: navigation, models: models(study.generation)).id(study.generation) }
+    }
+    private func show(_ view: some View) throws -> UIWindow {
+        let window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
+        window.rootViewController = UIHostingController(rootView: view)
+        window.makeKeyAndVisible()
+        return window
+    }
+    private func settle(_ window: UIWindow, until isDone: () -> Bool = { false }) {
+        for _ in 0..<40 where !isDone() { window.layoutIfNeeded(); RunLoop.main.run(until: .now + 0.05) }
+    }
+
+    @Test func aGoalMakesWayEvenForTheScreenThatIsAlreadyOpen() throws {
+        let models = try launch(), navigation = Navigation()
+        models.tour.finish()
+        navigation.openReview()
+        let window = try show(RootView(study: models.practice.study, account: Harness().app(), navigation: navigation, models: models))
+        defer { window.isHidden = true }
+        settle(window) { false }
+        models.tour.replay()
+        settle(window) { false }
+        #expect(models.tour.isShowing && navigation.screen == .review)
+        navigation.openReview()
+        settle(window) { models.tour.isAside }
+        #expect(models.tour.isAside && navigation.screen == .review)
+    }
+
+    @Test func studySessionsOpenedTwiceAreOneStepFromToday() throws {
+        let models = try launch(), navigation = Navigation(), study = models.practice.study
+        let view = TourView(tour: models.tour, study: study, account: Harness().app(), exams: models.exams, sessions: models.practice, backup: models.backup)
+        for _ in 0..<2 {
+            view.open(.practice, navigation)
+            #expect(navigation.screen == .practice && models.tour.isAside)
+            models.tour.comeBack()
+        }
+        navigation.back()
+        #expect(navigation.screen == nil && navigation.destination == .today)
+    }
+
+    @Test func aRestoreFromTheFirstStepStartsTheScreensAgainOnTheRestoredTour() async throws {
+        let old = try launch("old")
+        old.practice.study.logLesson("Cell cycle")
+        let file = try await export(old.practice.study)
+        let first = try launch(), study = first.practice.study
+        var made = [0: first]
+        let window = try show(Host(study: study, navigation: Navigation()) { generation in
+            if made[generation] == nil { made[generation] = self.models(study) }
+            return made[generation]!
+        })
+        defer { window.isHidden = true }
+        settle(window) { false }
+        #expect(first.tour.isShowing && first.tour.opening == .new)
+        await first.backup.open(.success(file))
+        // The tour's own question, over its first step.
+        settle(window) { window.rootViewController?.presentedViewController != nil }
+        #expect(first.backup.pending != nil && window.rootViewController?.presentedViewController != nil)
+        first.backup.restore()
+        // The sheet closes with an animation, which needs the main thread to itself.
+        for _ in 0..<100 where made[1] == nil || window.rootViewController?.presentedViewController != nil { try await Task.sleep(for: .milliseconds(50)) }
+        let after = try #require(made[1]?.tour)
+        #expect(window.rootViewController?.presentedViewController == nil)
+        #expect(after.isShowing && after.number == 1 && after.opening == .restored)
+        #expect(study.lessons.count == 1)
+    }
+
+    /// Return moves on from every other step, but never confirms a date.
+    @Test func returnDoesNotConfirmTheDate() throws {
+        let models = try launch()
+        let window = try show(RootView(study: models.practice.study, account: Harness().app(), navigation: Navigation(), models: models))
+        defer { window.isHidden = true }
+        func takesReturn() -> Bool {
+            func commands(_ view: UIView) -> [UIKeyCommand] { (view.keyCommands ?? []) + view.subviews.flatMap(commands) }
+            let all = commands(window) + (window.rootViewController?.keyCommands ?? [])
+            return all.contains { $0.input == "\r" }
+        }
+        for number in 1...models.tour.tour.steps.count {
+            settle(window) { takesReturn() == (number != 2) }
+            #expect(takesReturn() == (number != 2), "step \(number)")
+            models.tour.next()
+        }
+        #expect(models.practice.study.asksForExamDay)
+    }
+
     // MARK: The screens
 
     @Test func everyStepHasItsOwnNameAndPlainText() {

@@ -123,7 +123,13 @@ final class TourModel {
         stage = .showing
     }
 
-    func stepAside() { if stage == .showing { stage = .aside } }
+    func stepAside() {
+        guard stage == .showing else { return }
+        noteOpened()
+        stage = .aside
+    }
+    /// Opening something from the last step finishes the tour, so the next launch doesn't bring it back. Until then she can return to it.
+    func noteOpened() { if isLast { save { $0.isFinished = true } } }
     func comeBack() { if stage == .aside { stage = .showing } }
 
     /// A place that can't be saved only means that the tour starts a little earlier next time, so nothing is reported.
