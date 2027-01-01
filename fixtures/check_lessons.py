@@ -37,6 +37,8 @@ SECONDS_PER_QUESTION = 25
 # Above this, a question reads like a bank question with its details changed. Real lessons stay under about 0.5.
 LIKENESS = 0.6
 SHARED_RUN = 8
+# A topic with fewer cards than this has to offer all of them.
+FEWEST_CARDS = 3
 COMMON = set("a an and are as at be been but by can do does for from had has have how if in into is it its more most no not of on one or "
              "so than that the their them then there these they this to two up was were what when which while who why will with would you your".split())
 
@@ -256,8 +258,10 @@ def lesson_problems(name, lesson, syllabus, cards):
 
     # Cards to do next
     next_cards = lesson["next_cards"]
-    if not 3 <= len(next_cards) <= 8 or len(set(next_cards)) != len(next_cards):
-        out.append(f"{name}: needs 3 to 8 different next_cards")
+    available = sum(t == topic or parents.get(t) == topic for t in cards.values())
+    if not min(FEWEST_CARDS, available) <= len(next_cards) <= 8 or len(set(next_cards)) != len(next_cards):
+        out.append(f"{name}: needs 3 to 8 different next_cards" if available >= FEWEST_CARDS
+                   else f"{name}: the topic has only {available} cards, so next_cards needs all of them, once each")
     for card in next_cards:
         if card not in cards:
             out.append(f"{name}: card {card} does not exist")
@@ -310,6 +314,7 @@ def self_test(syllabus):
     narrow = next(t["id"] for t in syllabus["topics"] if t["category"] == "1D" and t["parent"] not in categories)
     other = next(t["id"] for t in syllabus["topics"] if t["parent"] == "1A")
     cards = {"1d.one": topic, "1d.two": topic, "1d.three": topic, "1a.far": other}
+    parent_of = {t["id"]: t["parent"] for t in syllabus["topics"]}.get
     lid = f"lesson.{topic}"
     filler = ("zorb fizz quilt marsh bell crane dusk ember flint grove harp inlet jolt knoll lark mist " * 4).strip()
 
@@ -417,6 +422,13 @@ def self_test(syllabus):
     broken("3 to 6 points", lambda f: f["summary"].pop())
     broken("different next_cards", lambda f: f["next_cards"].pop())
     broken("different next_cards", lambda f: f["next_cards"].append("1d.one"))
+    few = {"1d.one": topic, "1d.two": narrow if parent_of(narrow) == topic else topic, "1a.far": other}
+    def with_few(next_cards):
+        return problems(syllabus, few, bank, {topic: dict(copy.deepcopy(good), next_cards=next_cards)})
+    assert with_few(["1d.one", "1d.two"]) == [] and problems(syllabus, {}, bank, {topic: dict(copy.deepcopy(good), next_cards=[])}) == []
+    for wrong in ([], ["1d.one"], ["1d.one", "1d.one"]):
+        assert any("has only 2 cards" in p for p in with_few(wrong)), wrong
+    assert any("belongs to" in p for p in with_few(["1d.one", "1a.far"]))
     broken("does not exist", lambda f: f["next_cards"].append("1d.none"))
     broken("belongs to", lambda f: f["next_cards"].append("1a.far"))
 
