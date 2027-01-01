@@ -17,6 +17,8 @@ final class RecallSession {
             var reviewID: String?
             /// She had gone over the card that day, so a right answer isn't in the score. `nil` is no.
             var isHeld: Bool?
+            /// She rated it “Partly”. It counts as a miss, and only the summary tells them apart. `nil` is no.
+            var isPartial: Bool?
             var isExtra: Bool { isRight && isHeld == true }
         }
         /// `yyyy-MM-dd`
@@ -199,6 +201,20 @@ final class RecallSession {
     var missed: [RecallCard] { round.missed.filter { counts($0) && !isSkipped($0) }.compactMap(study.cards.card) }
     /// Cards missed the first time that will come back in the daily review.
     var firstMisses: [RecallCard] { answered.filter { !$0.isRight }.compactMap { study.cards.card($0.id) }.filter { plan.schedule?.isScheduled($0) != false } }
+    /// How many of those she rated “Partly”.
+    var partialMisses: Int {
+        let partly = Set(answered.filter { $0.isPartial == true }.map(\.id))
+        return firstMisses.count { partly.contains($0.id) }
+    }
+    /// "The 2 you missed and the 1 you marked “Partly” will come back in your daily review." `nil` if none will.
+    var missesText: String? {
+        let partly = partialMisses, missed = firstMisses.count - partly
+        func the(_ count: Int, _ what: String) -> String? { count == 0 ? nil : "the \(count == 1 ? "one" : "\(count)") you \(what)" }
+        let parts = [the(missed, "missed"), the(partly, "marked “Partly”")].compactMap { $0 }
+        return parts.isEmpty ? nil : parts.joined(separator: " and ").capitalizedFirst + " will come back in your daily review."
+    }
+    /// "Retry 3 missed", or "Retry 3 cards" when she marked any “Partly”.
+    var retryTitle: String { partialMisses == 0 ? "Retry \(retryCount) missed" : "Retry \(TopicCatalog.items(retryCount, "card"))" }
     var progressText: String { "\(done) of \(total) done" }
     /// For the header of a question.
     var position: String {
@@ -628,10 +644,10 @@ final class RecallSession {
     func rate(_ grade: SelfGrade) {
         guard isRevealed, let card else { return }
         if !card.isStructure {
-            guard record(.rated(grade)) else { return }
+            guard record(.rated(grade), isPartial: grade == .partial) else { return }
         } else {
             guard canWrite, study.recordDrawing(card.id, topicID: card.topicID, grade: grade) else { return }
-            score(grade == .matched)
+            score(grade == .matched, isPartial: grade == .partial)
             clearInk()
         }
         advance()
@@ -652,7 +668,7 @@ final class RecallSession {
         return true
     }
 
-    private func record(_ response: FactReview.Response) -> Bool {
+    private func record(_ response: FactReview.Response, isPartial: Bool = false) -> Bool {
         guard let card, canWrite else { return false }
         let review = FactReview(id: UUID().uuidString, cardID: card.id, response: response, moment: study.now())
         // A miss always comes back, even on a card that was not in the reviews. An equation or pathway joins them with any answer.
@@ -665,15 +681,15 @@ final class RecallSession {
         guard saved else { return false }
         (round.reviewID, round.wasAdded) = (review.id, isAdded)
         if response.outcome == .miss { study.noteMissedDrill(card, reviewID: review.id, number: round.number) }
-        score(isRight)
+        score(isRight, isPartial: isPartial)
         return true
     }
 
-    private func score(_ isRight: Bool) {
+    private func score(_ isRight: Bool, isPartial: Bool = false) {
         guard let id = round.current else { return }
         (notice, hint) = (nil, nil)
         round.day = study.now().localDay.description
-        if !round.answered.contains(where: { $0.id == id }) { round.answered.append(.init(id: id, isRight: isRight, reviewID: round.reviewID, isHeld: study.schedule?.isHeld(id, at: study.now()) == true ? true : nil)) }
+        if !round.answered.contains(where: { $0.id == id }) { round.answered.append(.init(id: id, isRight: isRight, reviewID: round.reviewID, isHeld: study.schedule?.isHeld(id, at: study.now()) == true ? true : nil, isPartial: isPartial ? true : nil)) }
         round.missed.removeAll { $0 == id }
         if !isRight { round.missed.append(id) }
     }

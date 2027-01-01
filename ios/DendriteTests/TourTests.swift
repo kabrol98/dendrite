@@ -69,6 +69,35 @@ import UIKit
         #expect(try !launch().tour.isShowing)
     }
 
+    /// The first tour of a new install stays one after a relaunch. Someone who had an earlier version is not new, studied or not.
+    @Test func onlyANewInstallIsGreetedAsNew() throws {
+        let first = try launch()
+        _ = first.whatsNew
+        #expect(first.tour.opening == .new && first.tour.welcome(nil).hasPrefix("Check a few settings"))
+        let second = try launch()
+        #expect(second.tour.opening == .new, "closed on the first step")
+
+        try second.practice.study.store.saveSetting(WhatsNewModel.key, nil)
+        let updated = try launch()
+        _ = updated.whatsNew
+        #expect(updated.tour.isShowing && updated.tour.opening == .updated && updated.tour.welcome(nil).hasPrefix("Check a few settings"), "no history to speak of")
+
+        updated.practice.study.eraseEverything()
+        let erased = models(updated.practice.study)
+        #expect(erased.tour.opening == .new)
+    }
+
+    @Test func doneLeadsToTodayFromAnyPageSheLookedAt() throws {
+        let models = try launch(), navigation = Navigation()
+        let view = TourView(tour: models.tour, study: models.practice.study, account: Harness().app(), exams: models.exams, sessions: models.practice, backup: models.backup)
+        walkToTheEnd(models.tour)
+        view.open(.topic("circuits", .solve), navigation)
+        models.tour.comeBack()
+        #expect(navigation.destination == .recall)
+        view.finish(navigation)
+        #expect(navigation.destination == .today && navigation.screen == nil && models.tour.stage == .closed)
+    }
+
     @Test func closingMidwayKeepsThePlaceAndTheSettings() throws {
         let first = try launch()
         first.tour.next()

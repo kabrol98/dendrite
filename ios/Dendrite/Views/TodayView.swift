@@ -14,6 +14,7 @@ struct TodayView: View {
     let examLog: ExamLogPrompt
     let week: WeekModel
     let gaps: GapModel
+    let openWork: OpenWorkModel
     var passages: PassageModel?
     @Environment(Navigation.self) private var navigation
     @Environment(\.horizontalSizeClass) private var width
@@ -32,7 +33,7 @@ struct TodayView: View {
             // One tap away whatever is suggested above it.
             if step != .review { DailyReviewCard(plan: plan, review: review) }
             WeekCard(week: week, gaps: gaps)
-            Columns(ratio: 1) { oneTopic } trailing: { jumpBackIn }
+            Columns(ratio: 1) { oneTopic } trailing: { jumpBackIn(step) }
             NextExamCard(plan: exams)
             milestone
             ViewThatFits(in: .horizontal) {
@@ -69,7 +70,7 @@ struct TodayView: View {
     private var stacksArt: Bool { width == .compact || type.isAccessibilitySize }
 
     /// Works through every question and card, so read it once per screen update.
-    private var step: TodayStep { .next(lessons: lessons, sessions: sessions, plan: plan, examLog: examLog) }
+    private var step: TodayStep { .next(lessons: lessons, sessions: sessions, plan: plan, examLog: examLog, open: openWork.recent) }
 
     private func hero(_ step: TodayStep) -> some View {
         let heroText = heroText(step)
@@ -116,7 +117,8 @@ struct TodayView: View {
             let isReview = topicID == PracticeSession.allTopics
             let due = isReview ? 0 : sessions.dueCount
             return ("Study session", isReview ? "Finish your review" : "Finish your session", "You have a session open on \(sessions.name(of: topicID))."
-                    + (due == 0 ? "" : " You also have \(due) \(due == 1 ? "question" : "questions") due for review."), "Resume session")
+                    + (due == 0 ? "" : " You also have \(due) \(due == 1 ? "question" : "questions") due for review."), "Continue session")
+        case .open(let work): return words(for: work)
         case .logExam(let exam):
             let when = exam.day == exams.today ? "When you’re done, it" : "It"
             return ("Practice exam", "Log what you missed on \(exam.name)?", "\(when) takes a few taps for each question: the topic, and why you missed it.", "Log missed questions")
@@ -124,9 +126,9 @@ struct TodayView: View {
             return ("Due today", "\(count) \(count == 1 ? "question is" : "questions are") back", "Try \(count == 1 ? "it" : "them") again. A right answer without a hint settles a question.",
                     count == 1 ? "Review 1 question" : "Review all \(count) questions")
         case .lesson(.geneExpression, let hasStarted):
-            return ("Bio / Biochem  ·  5 min", "What controls gene expression?", introduction, "\(hasStarted ? "Resume" : "Start") lesson with \(study.preferences.tutorName)")
+            return ("Bio / Biochem  ·  5 min", "What controls gene expression?", introduction, "\(hasStarted ? "Continue" : "Start") lesson with \(study.preferences.tutorName)")
         case .lesson(let lesson, let hasStarted):
-            return ("Bio / Biochem", lesson.title, hasStarted ? "You’ve started this lesson but not finished it." : "\(lesson.steps.count) questions on how bacteria switch genes on and off.", "\(hasStarted ? "Resume" : "Start") lesson")
+            return ("Bio / Biochem", lesson.title, hasStarted ? "You’ve started this lesson but not finished it." : "\(lesson.steps.count) questions on how bacteria switch genes on and off.", "\(hasStarted ? "Continue" : "Start") lesson")
         case .review:
             let today = plan.today(isStarted: review.hasAnswers)
             return ("Due today", today.title, [today.line, today.note].compactMap { $0 }.joined(separator: "\n"), today.start ?? "Open review")
@@ -137,8 +139,32 @@ struct TodayView: View {
         }
     }
 
+    private func words(for work: OpenWork) -> (eyebrow: String, title: String, detail: String, button: String) {
+        switch work {
+        case .recall(let id): ("Recall", "Finish recalling \(plan.name(of: id).lowercasedFirst)", session.progressText + ".", "Continue recall")
+        case .passage: ("Science passage", "Finish your passage", passages?.openPassage.map { "“\($0.title)” is still open. Your answers so far are saved." } ?? "", "Continue passage")
+        case .guidedLesson(let id): ("Lesson", guided.model(id)?.lesson.title ?? "Finish your lesson", guided.model(id).map { "\($0.position)." } ?? "", "Continue lesson")
+        case .gap(let id): ("Your gaps", "Finish working on \(plan.name(of: id).lowercasedFirst)", gaps.open.map { "\($0.position)." } ?? "", "Continue")
+        // These have steps of their own.
+        case .session, .review, .lesson: words(for: TodayStep.continuing(work))
+        }
+    }
+
+    private func follow(_ work: OpenWork) {
+        switch work {
+        case .recall(let id): navigation.openSession(id)
+        case .passage: navigation.openPassages()
+        case .guidedLesson(let id): guided.model(id).map { navigation.open($0.lesson) }
+        case .gap(let id):
+            gaps.clearNotice()
+            gaps.open.map { navigation.continueGap($0, lesson: guided.lesson(on: id)) }
+        case .session, .review, .lesson: follow(TodayStep.continuing(work))
+        }
+    }
+
     private func follow(_ step: TodayStep) {
         switch step {
+        case .open(let work): follow(work)
         case .timedSection: navigation.openTimed()
         case .resumeSession: navigation.openPractice()
         case .logExam(let exam): navigation.sheet = .examLog(exam.id)
@@ -191,10 +217,10 @@ struct TodayView: View {
     private func rows(_ step: TodayStep) -> [Row] {
         var rows: [Row] = []
         let due = sessions.dueCount
-        var isOpen = false
-        switch step { case .resumeSession, .timedSection: isOpen = true; default: break }
-        // No other session can start until the open one is finished, so then only the exam's log is offered.
-        if isOpen, let exam = examLog.exam { rows.append(Row(title: "Log what you missed", detail: exam.name, icon: "square.and.pencil", color: .apricot) { navigation.sheet = .examLog(exam.id) }) }
+        // No other session can start until the open one is finished.
+        let isOpen = step == .timedSection || sessions.session.map { $0.ended == nil } == true
+        // Unfinished work goes ahead of it.
+        if let exam = examLog.exam, step != .logExam(exam) { rows.append(Row(title: "Log what you missed", detail: exam.name, icon: "square.and.pencil", color: .apricot) { navigation.sheet = .examLog(exam.id) }) }
         if !isOpen, due > 0, step != .reviewDue(due) {
             rows.append(Row(title: "Review questions", detail: "\(due) due · Works offline", icon: "arrow.counterclockwise", color: .apricot) { follow(.reviewDue(due)) })
         }
@@ -204,30 +230,30 @@ struct TodayView: View {
         return rows
     }
 
-    private var jumpBackIn: some View {
-        let paused = session.isPaused ? session.round.topicID : nil, lesson = guided.open.first, passage = passages?.openPassage
+    /// What else is unfinished, an open study session before the latest of the rest, then topics.
+    private func jumpBackIn(_ step: TodayStep) -> some View {
+        let open = openWork.waiting(besides: step).compactMap(row)
+        let recalled = session.isPaused ? session.round.topicID : nil
+        let topics = catalog.suggested(3 - open.count, except: recalled).map { topic in
+            Row(title: topic.name, detail: catalog.detail(topic.id), icon: topic.subject.icon, color: topic.subject.color) { navigation.openTopic(topic.id) }
+        }
         return VStack(alignment: .leading, spacing: 6) {
             Text("Jump back in").font(.display(25)).accessibilityAddTraits(.isHeader)
-            VStack(spacing: 0) {
-                if let paused, let topic = catalog.topic(paused) {
-                    LinkRow(title: "Continue \(topic.name)", detail: session.progressText, icon: topic.subject.icon, color: topic.subject.color) { navigation.openSession(paused) }
-                    Color.line.frame(height: 1)
-                }
-                if let passage {
-                    LinkRow(title: "Continue your passage", detail: passage.title, icon: "doc.text", color: .sage) { navigation.openPassages() }
-                    Color.line.frame(height: 1)
-                }
-                if let lesson {
-                    GuidedLessonRow(shelf: guided, lesson: lesson)
-                    Color.line.frame(height: 1)
-                }
-                RowStack(items: catalog.suggested(3 - [paused != nil, lesson != nil, passage != nil].count { $0 }, except: paused)) { topic in
-                    LinkRow(title: topic.name, detail: catalog.detail(topic.id), icon: topic.subject.icon, color: topic.subject.color) { navigation.openTopic(topic.id) }
-                }
-            }
+            RowStack(items: open + topics) { row in LinkRow(title: row.title, detail: row.detail, icon: row.icon, color: row.color, action: row.action) }
         }
         .frame(maxHeight: .infinity, alignment: .top)
         .card()
+    }
+
+    private func row(_ work: OpenWork) -> Row? {
+        switch work {
+        case .session(let id): Row(title: "Continue your session", detail: sessions.name(of: id).capitalizedFirst, icon: "checklist", color: .sage) { follow(work) }
+        case .recall(let id): catalog.topic(id).map { topic in Row(title: "Continue \(topic.name)", detail: session.progressText, icon: topic.subject.icon, color: topic.subject.color) { follow(work) } }
+        case .passage: passages?.openPassage.map { passage in Row(title: "Continue your passage", detail: passage.title, icon: "doc.text", color: .sage) { follow(work) } }
+        case .guidedLesson(let id): guided.model(id).map { model in Row(title: model.lesson.title, detail: guided.detail(model.lesson), icon: "book", color: .lilac) { follow(work) } }
+        case .lesson(let lesson): Row(title: lesson.title, detail: "Lesson not finished", icon: "book", color: .lilac) { follow(work) }
+        case .review, .gap: nil
+        }
     }
 
     private var milestone: some View {

@@ -26,6 +26,7 @@ import SwiftUI
     lazy var session = RecallSession(.topic, study: study, plan: plan, checker: drawings)
     lazy var topUps = TopUpModel(study: study, practice: practice, account: account)
     lazy var examLog = ExamLogPrompt(study: study, exams: exams)
+    lazy var openWork = OpenWorkModel(study: study, sessions: practice, passages: passages, guided: guided, lessons: lessons, gaps: gaps, review: review, recall: session)
     lazy var strengths = TopicStrengthModel(study: study, sessions: practice, exams: exams)
     lazy var week = WeekModel(study: study, exams: exams, sessions: practice, recall: plan, guided: guided, session: session, gaps: gaps)
     lazy var tour = TourModel(study: study) { [unowned self] in hasStudied }
@@ -118,7 +119,10 @@ struct RootView: View {
             }
         }
         // Opening a screen from the tour, or from a sheet over it, makes way for that screen.
-        .onChange(of: navigation.moves) { tour.stepAside() }
+        .onChange(of: navigation.moves) {
+            tour.stepAside()
+            models.openWork.opened(navigation.screen)
+        }
         // A section that ran out while the app was closed shows its results right away.
         .onChange(of: timed.screen) { _, screen in
             models.passages.reload()
@@ -350,7 +354,7 @@ struct RootView: View {
     @ViewBuilder private var firstPage: some View {
         switch navigation.destination {
         case .today:
-            TodayView(study: study, guided: models.guided, lessons: models.lessons, exams: exams, sessions: practice, plan: models.plan, review: models.review, session: models.session, catalog: models.catalog, examLog: models.examLog, week: models.week, gaps: models.gaps, passages: models.passages)
+            TodayView(study: study, guided: models.guided, lessons: models.lessons, exams: exams, sessions: practice, plan: models.plan, review: models.review, session: models.session, catalog: models.catalog, examLog: models.examLog, week: models.week, gaps: models.gaps, openWork: models.openWork, passages: models.passages)
         case .tutor: TutorHome(catalog: models.catalog, guided: models.guided, lessons: models.lessons)
         case .recall: RecallHome(study: study, plan: models.plan, review: models.review, session: models.session, catalog: models.catalog)
         case .progress: ProgressScreen(study: study, plan: models.plan, sessions: practice, strengths: models.strengths, gaps: models.gaps, guided: models.guided)

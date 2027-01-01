@@ -120,7 +120,14 @@ final class TopicCatalog {
         return Array(ids.filter { seen.insert($0).inserted }.compactMap(topic).prefix(count))
     }
 
-    func isNew(_ topic: Topic) -> Bool { topic.id == FunctionalGroupDeck.topicID && !recents.contains(topic.id) }
+    /// Until she opens it or answers one of its cards, also in the daily review.
+    func isNew(_ topic: Topic) -> Bool {
+        guard topic.id == FunctionalGroupDeck.topicID, !recents.contains(topic.id) else { return false }
+        return !study.history.entries.contains { entry in
+            guard entry.observation.topicID == topic.id else { return false }
+            return switch entry.observation.body { case .attempt, .drawingSelfGrade: true; default: false }
+        }
+    }
 
     // MARK: What a topic has
 

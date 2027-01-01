@@ -92,6 +92,18 @@ import UIKit
     }
 
     /// A new table must be named before it can be erased without a word.
+    /// Hosted in a window as wide as a card, like the page that shows it.
+    @Test func moleculesGrowWithTheTextAndStillFit() throws {
+        let structure = try #require(StudyModel.bundledGroups().groups.first).structure
+        func size(_ type: DynamicTypeSize, width: CGFloat) -> CGSize {
+            UIHostingController(rootView: MoleculeView(structure: structure, label: "").environment(\.dynamicTypeSize, type)).sizeThatFits(in: CGSize(width: width, height: 2_000))
+        }
+        let usual = size(.large, width: 900), largest = size(.accessibility5, width: 900), narrow = size(.accessibility5, width: 200)
+        #expect(size(.xSmall, width: 900) == usual, "never smaller than now")
+        #expect(largest.width > usual.width * 2.4 && largest.width < usual.width * 2.6 && largest.height > usual.height * 2.4)
+        #expect(narrow.width <= 200)
+    }
+
     @Test func theEraseWarningCoversEveryTable() throws {
         let folder = URL.temporaryDirectory.appending(path: UUID().uuidString)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
@@ -107,6 +119,7 @@ import UIKit
         while sqlite3_step(statement) == SQLITE_ROW { tables.insert(String(cString: sqlite3_column_text(statement, 0))) }
         #expect(tables.count > 10 && Set(EraseWarning.contents.flatMap(\.tables)) == tables)
         for part in EraseWarning.contents { #expect(EraseWarning.text.contains(part.name)) }
+        #expect(EraseWarning.text.hasPrefix("Save a backup first"))
     }
 
     @Test func aWrongAnswerIsCalledWrong() {

@@ -61,7 +61,7 @@ enum EraseWarning {
         ("practice exams, goals, drafts and settings", ["settings"]),
     ]
     static var text: String {
-        "This can’t be undone. It removes from this iPad your \(contents.map(\.name).joined(separator: ", ")). “Add new questions automatically” turns off. ChatGPT stays connected."
+        "Save a backup first if you might want this back. Erasing can’t be undone. It removes from this iPad your \(contents.map(\.name).joined(separator: ", ")). “Add new questions automatically” turns off. ChatGPT stays connected."
     }
 }
 
@@ -78,6 +78,7 @@ struct ProfileSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var examDate: Date
     @State private var confirmsErase = false
+    @State private var opensBackup = false
     @State private var confirmsForget = false
     /// Counts the copies, so tapping again confirms again.
     @State private var logCopies = 0
@@ -119,6 +120,7 @@ struct ProfileSheet: View {
                     copyLog
                     Button("Erase all study data", role: .destructive) { confirmsErase = true }
                         .confirmationDialog("Erase all study data?", isPresented: $confirmsErase, titleVisibility: .visible) {
+                            Button("Save a backup first") { opensBackup = true }
                             Button("Erase everything", role: .destructive) { study.eraseEverything() }
                         } message: { Text(EraseWarning.text) }
                 } header: { Text("Help and data") } footer: {
@@ -128,6 +130,7 @@ struct ProfileSheet: View {
             // Disconnecting puts the sign-in button where Disconnect was.
             .ignoresTapsAtFirst(account.connection)
             .navigationTitle("Profile").navigationBarTitleDisplayMode(.inline)
+            .navigationDestination(isPresented: $opensBackup) { BackupView(study: study) }
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
         }
     }
