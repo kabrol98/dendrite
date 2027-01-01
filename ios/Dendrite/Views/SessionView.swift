@@ -63,6 +63,7 @@ struct PlaceHeader<Leave: View>: View {
     let position: String
     let fraction: Double
     @ViewBuilder let leave: Leave
+    @Environment(\.horizontalSizeClass) private var width
 
     var body: some View {
         VStack(spacing: 10) {
@@ -73,7 +74,7 @@ struct PlaceHeader<Leave: View>: View {
             }
             ProgressView(value: fraction).tint(.ring).accessibilityHidden(true)
         }
-        .padding(.horizontal, 40).padding(.vertical, 12)
+        .padding(.horizontal, width == .compact ? 18 : 40).padding(.vertical, 12)
     }
 
     private var place: some View {

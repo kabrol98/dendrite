@@ -31,7 +31,7 @@ struct GuidedLessonPage: View {
             if !isCramped { header }
             ScrollViewReader { scroll in
                 Page {
-                    if isCramped { header.padding(.horizontal, -40) }
+                    if isCramped { header.padding(.horizontal, width == .compact ? -18 : -40) }
                     Group { if model.isOver { GuidedLessonEnd(model: model, topic: topic, session: session, isWide: isWide) } else { question } }
                         .id(Part.top).accessibilityFocused($focus, equals: .top)
                     if isCramped, !model.isOver { buttons }
@@ -158,7 +158,8 @@ private struct LessonQuestion: View {
                         .accessibilityFocused(focus, equals: .reply)
                     if model.isSettled, let picture = model.step?.picture, picture.afterAnswer { LessonPicture(picture: picture) }
                 }
-                .id(GuidedLessonPage.Part.reply)
+                // Keeps it clear of the buttons when it scrolls into view.
+                .padding(.bottom, 12).id(GuidedLessonPage.Part.reply)
             }
         }
         .fixedSize(horizontal: false, vertical: true)
@@ -176,7 +177,7 @@ private struct LessonQuestion: View {
         let isAnswer = model.isAnswer(option.id), wasWrong = model.wasWrong(option.id), isPicked = model.picked == option.id
         let icon = isAnswer ? "checkmark" : wasWrong ? "xmark" : isPicked ? "largecircle.fill.circle" : "circle"
         return Button { model.pick(option.id) } label: {
-            Label { StudyText(option.text) } icon: { Image(systemName: icon).foregroundStyle(wasWrong ? Color.sideChain : .ink) }
+            Label { StudyText(option.text) } icon: { Image(systemName: icon).foregroundStyle(wasWrong ? Color.sideChain : .ink).frame(minWidth: 20) }
                 .multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
         }
         .buttonStyle(.quiet(selected: isPicked || isAnswer))
@@ -201,13 +202,14 @@ private struct LessonNote: View {
     }
 }
 
-/// With large text there is no room for columns, so each row becomes a short list.
+/// Where there is no room for the columns, each row becomes a short list.
 private struct LessonTable: View {
     let table: GuidedLesson.Table
     @Environment(\.dynamicTypeSize) private var type
+    @Environment(\.horizontalSizeClass) private var width
 
     var body: some View {
-        Group { if type.isAccessibilitySize { lists } else { grid } }
+        Group { if type.isAccessibilitySize || width == .compact && table.columns.count > 3 { lists } else { grid } }
             .background(Color.paper).clipShape(.rect(cornerRadius: 14))
             .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(Color.line) }
     }
