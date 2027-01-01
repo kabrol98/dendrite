@@ -1591,8 +1591,8 @@
         "d": "It becomes less negative in cell 1 and more negative in cell 2"
       },
       "key": "d",
-      "hint": "Which way does each ion move when its channel opens?",
-      "explanation": "Na⁺ is more concentrated outside, so it enters cell 1 and makes the inside less negative. K⁺ is more concentrated inside, so it leaves cell 2 and makes the inside more negative. Both ions are positive, but they move in opposite directions. The receptor sets the effect, so one signal can excite one cell and quiet another.",
+      "hint": "Toward what voltage does each open channel move the inside of its cell?",
+      "explanation": "With the usual gradients, Na⁺ is at balance only when the inside is far more positive than −70 mV, so Na⁺ enters cell 1 and makes the inside less negative. K⁺ is at balance at a voltage more negative than −70 mV, so K⁺ leaves cell 2 and makes the inside more negative. Both ions are positive, but they move in opposite directions. The receptor sets the effect, so one signal can excite one cell and quiet another.",
       "sources": [
         "os_bio_9_1",
         "os_bio_9_2",
@@ -1622,17 +1622,18 @@
       "id": "3a.q.two_ways_to_open_airways",
       "topic": "nervous_system",
       "subtopic": "Autonomic effects",
-      "prompt": "Nerve signals during rest keep a person's airways slightly narrow. One drug widens the airways by copying norepinephrine on their muscle. A second drug acts on a different receptor and also widens them. What does the second drug most likely do?",
+      "prompt": "Nerve signals during rest keep a person's airways slightly narrow. One drug widens the airways by copying epinephrine on their muscle. A second drug acts on a different receptor and also widens them. What does the second drug most likely do?",
       "options": {
         "a": "It copies acetylcholine at its receptors",
         "b": "It blocks the receptors for acetylcholine",
-        "c": "It blocks the receptors for norepinephrine",
+        "c": "It blocks the receptors for epinephrine",
         "d": "It blocks the breakdown of acetylcholine"
       },
       "key": "b",
       "hint": "Which division narrows the airways, and what does it release onto their muscle?",
-      "explanation": "Parasympathetic fibers release acetylcholine, which makes the airway muscle contract. Blocking its receptors removes that signal, so the muscle relaxes and the airways widen. Copying acetylcholine, or keeping it from being broken down, would narrow them further. Blocking norepinephrine's receptors would remove a signal that widens them.",
+      "explanation": "Parasympathetic fibers release acetylcholine, which makes the airway muscle contract through muscarinic receptors. Blocking these receptors lets the muscle relax, so the airways widen. Copying acetylcholine, or keeping it from being broken down, would narrow them further. Epinephrine relaxes this muscle through β₂ receptors, so blocking those would work against widening.",
       "sources": [
+        "os_bio_37_3",
         "os_bio_39_1",
         "os_ap_15_4"
       ]
@@ -1747,7 +1748,7 @@
       },
       "key": "c",
       "hint": "How many of these 2 ms periods fit into one second?",
-      "explanation": "One second is 1,000 ms, and each action potential takes up at least 2 ms, so at most 1,000 ÷ 2 = 500 fit. This limit comes from the absolute refractory period, when Na⁺ channels are inactivated and can't reopen. A stronger stimulus can raise the firing rate toward the limit but not past it.",
+      "explanation": "One action potential can't start until at least 2 ms after the one before it. One second is 1,000 ms, so at most 1,000 ÷ 2 = 500 can start. This limit comes from the absolute refractory period, when too few Na⁺ channels are ready to open again. A stronger stimulus can raise the firing rate toward the limit but not past it.",
       "sources": [
         "os_ap_12_4"
       ]
@@ -1783,7 +1784,7 @@
       },
       "key": "d",
       "hint": "What sets the speed of a signal in an axon, and what sets how many axons can respond?",
-      "explanation": "Myelin keeps current from leaking out and speeds up conduction. Losing it makes signals late, as in patient 1. In patient 2, the remaining axons conduct at a normal speed, so their myelin works. Fewer of them respond, which suggests that many axons are gone. Losing more myelin would make the signals slower still.",
+      "explanation": "Myelin keeps current from leaking out and speeds up conduction. When most axons respond but their signals are late, as in patient 1, lost myelin fits best. In patient 2, the axons that respond conduct at a normal speed, but there are few of them, which suggests that many axons are gone. Severe loss of myelin can also block a signal completely, so these patterns are strong clues, not proof.",
       "sources": [
         "os_bio_35_2"
       ]
@@ -1811,7 +1812,7 @@
       "id": "3a.q.same_cell_but_larger",
       "topic": "nernst_and_concentration_cells",
       "subtopic": "Cell voltage and equilibrium",
-      "prompt": "Two silver concentration cells each use 1.0 M and 0.10 M Ag⁺. The large cell has ten times as much of each solution as the small one. Their electrodes are alike and have plenty of silver. Both light identical lamps. How do the cells compare?",
+      "prompt": "Two silver concentration cells at 25 °C each use 1.0 M and 0.10 M Ag⁺. The large cell has ten times as much of each solution as the small one. Both have plenty of silver. Each sends current through the same kind of resistor, and the cells' own resistance is too small to matter. How do they compare?",
       "options": {
         "a": "The large cell starts at a higher voltage, and both last equally long",
         "b": "They start at the same voltage, and both last equally long",
@@ -2054,16 +2055,16 @@
       "id": "3a.q.milk_that_stays_put",
       "topic": "endocrine_system",
       "subtopic": "Posterior pituitary",
-      "prompt": "A nursing rat has milk in its glands. Researchers numb the nerves from its nipples, and the pups then suck without getting any milk. An injection of oxytocin makes the milk flow at once. What did numbing the nerves prevent?",
+      "prompt": "A nursing rat has milk in its glands. Researchers numb the nerves from its nipples, and the pups then suck without getting any milk. An injection of oxytocin makes the milk flow at once. What did the numbing block directly?",
       "options": {
-        "a": "The making of milk in response to prolactin",
-        "b": "A signal to the milk glands that makes their cells contract",
-        "c": "A signal to the hypothalamus that leads to oxytocin release",
-        "d": "The arrival of oxytocin from the blood at the milk glands"
+        "a": "The effect of prolactin on the cells that make milk",
+        "b": "Nerve signals from the hypothalamus to the milk glands",
+        "c": "Nerve signals from the nipples to the hypothalamus",
+        "d": "The binding of oxytocin to cells around the milk glands"
       },
       "key": "c",
       "hint": "Which parts of the system did the injection show to be working?",
-      "explanation": "Sucking sends nerve signals to the hypothalamus, whose neurons then release oxytocin from the posterior pituitary. Oxytocin travels in the blood and makes cells around the milk glands contract. The injection worked, so the glands had milk and could respond to the hormone. What was missing was the signal that starts its release.",
+      "explanation": "Sucking sends nerve signals from the nipples to the hypothalamus, whose neurons then release oxytocin from the posterior pituitary. Oxytocin travels in the blood, not along nerves, and makes cells around the milk glands contract. The injection worked, so the glands had milk and could respond to the hormone. The numbing blocked the first step, and the lack of oxytocin followed from that.",
       "sources": [
         "os_ap_17_3",
         "os_bio_37_3"
@@ -2089,19 +2090,19 @@
       ]
     },
     {
-      "id": "3a.q.half_of_each_receptor",
+      "id": "3a.q.receptor_kept_outside",
       "topic": "hormone_action",
       "subtopic": "Receptors inside the cell",
-      "prompt": "Receptors for cortisol and estrogen each have one part that binds the hormone and another part that binds DNA. Researchers build a receptor with the hormone part from the estrogen receptor and the DNA part from the cortisol receptor. It is the only steroid receptor in some cells. What should turn on the cells' cortisol genes?",
+      "prompt": "Researchers change a steroid hormone's receptor so that it stays fixed to the outer face of the cell membrane. It still binds the hormone, and the cells have no other receptor for it. The hormone is added. What happens to the genes that it normally turns on?",
       "options": {
-        "a": "Neither hormone",
-        "b": "Either hormone",
-        "c": "Cortisol alone",
-        "d": "Estrogen alone"
+        "a": "They turn on, because any receptor outside the cell makes cAMP",
+        "b": "They turn on, because the hormone can enter and bind DNA alone",
+        "c": "They stay off, because the hormone can't reach the receptor",
+        "d": "They stay off, because the bound receptor can't reach the DNA"
       },
       "key": "d",
-      "hint": "Which part of the receptor chooses the hormone, and which part chooses the genes?",
-      "explanation": "The hormone part decides which hormone the receptor responds to, and here that is estrogen. The DNA part decides which genes it finds, and here those are the genes that cortisol normally controls. So estrogen turns on cortisol's genes. Cortisol can enter the cells, but there is no receptor part that fits it. A steroid doesn't choose the genes itself.",
+      "hint": "Which molecule actually binds to the DNA, and where is it now?",
+      "explanation": "A steroid can enter the cell, but it doesn't find genes by itself. Its receptor does that: once the hormone binds, the receptor attaches to certain stretches of DNA in the nucleus. Here the receptor binds the hormone but is stuck outside, so the genes stay off. Moving it to the surface doesn't let it make cAMP, because that takes a receptor that can activate a G protein.",
       "sources": [
         "os_bio_9_1",
         "os_bio_37_2"
@@ -2111,7 +2112,7 @@
       "id": "3a.q.message_without_protein",
       "topic": "hormone_action",
       "subtopic": "Fast and slow hormone effects",
-      "prompt": "A steroid hormone normally makes cells produce a certain enzyme. Cells are first treated with a drug that stops ribosomes, and then the hormone is added. An hour later, what should be found, compared with cells that got neither the hormone nor the drug?",
+      "prompt": "A steroid receptor that is already in the cell turns on the gene for a certain enzyme directly when the hormone binds. Cells are treated with a drug that stops ribosomes, and then the hormone is added. An hour later, what should be found, compared with cells that got neither the hormone nor the drug?",
       "options": {
         "a": "No extra mRNA for the enzyme, but extra enzyme",
         "b": "More mRNA for the enzyme, but no extra enzyme",
@@ -2146,21 +2147,21 @@
       ]
     },
     {
-      "id": "3a.q.pulses_or_a_steady_drip",
+      "id": "3a.q.receptors_nearly_full",
       "topic": "hormone_action",
       "subtopic": "Receptor number",
-      "prompt": "Gland cells get the same total dose of a hormone each day in two ways. Given as a short pulse every 90 minutes, it keeps working for weeks. Given as a steady drip, it works for a few days, and then the cells hardly respond. What most likely happens with the drip?",
+      "prompt": "In certain cells, the response to a hormone is proportional to the number of receptors that hold it. At the usual hormone level, 95% of the receptors hold the hormone. The level then rises tenfold, and the number of receptors stays the same. What happens to the response?",
       "options": {
-        "a": "The cells increase their number of receptors for the hormone",
-        "b": "The cells break down all of the hormone before it can bind",
-        "c": "The cells lose the gene for the hormone's receptor",
-        "d": "The cells reduce their number of receptors for the hormone"
+        "a": "It rises tenfold, because there is ten times as much hormone",
+        "b": "It falls by about 5%, because the extra hormone blocks receptors",
+        "c": "It doubles, because each receptor can now hold more hormone",
+        "d": "It rises by about 5%, because few receptors were still free"
       },
       "key": "d",
-      "hint": "How do cells react when a hormone is always there, and what might the gaps between pulses allow?",
-      "explanation": "Cells that are exposed to a hormone without a break often take away some of its receptors, so the response fades. Between pulses, the level drops, and the cells have time to recover. More receptors would make the response stronger. Cells don't lose the gene, so they can make receptors again once the drip stops.",
+      "hint": "How many receptors are left for the extra hormone to bind?",
+      "explanation": "Only 5% of the receptors were free, so the share in use can rise only from 95% to nearly 100%. That is a rise of about 5%, however much hormone is added. Once nearly all the receptors are in use, the number of receptors limits the response, not the amount of hormone.",
       "sources": [
-        "os_ap_17_2"
+        "os_bio_37_2"
       ]
     },
     {

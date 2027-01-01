@@ -104,11 +104,6 @@
       "url": "https://openstax.org/books/biology-2e/pages/27-2-features-used-to-classify-animals"
     },
     {
-      "id": "os_bio_29_1",
-      "title": "Biology 2e, 29.1 Chordates",
-      "url": "https://openstax.org/books/biology-2e/pages/29-1-chordates"
-    },
-    {
       "id": "os_bio_37_3",
       "title": "Biology 2e, 37.3 Regulation of Body Processes",
       "url": "https://openstax.org/books/biology-2e/pages/37-3-regulation-of-body-processes"
@@ -890,7 +885,7 @@
       "id": "2c.q.cyclin_that_stays",
       "topic": "cell_division",
       "subtopic": "Cyclins and Cdks",
-      "prompt": "One cyclin normally builds up in G1, helps the cell past the G1 checkpoint and is then broken down. In a mutant cell, this cyclin can't be broken down. What should the daughter cells do after the cell divides?",
+      "prompt": "In a model cell, a growth signal makes a G1 cyclin build up. The cyclin keeps its Cdk active for as long as it is present, and this active Cdk is the only switch that starts S phase. In a mutant, the cyclin can't be broken down. What should the daughter cells do after the cell divides?",
       "options": {
         "a": "Stay in G1 for good, because the checkpoint was already used",
         "b": "Divide at the normal times, because the Cdk level sets the pace",
@@ -899,7 +894,7 @@
       },
       "key": "c",
       "hint": "What does this cyclin switch on, and what normally makes that activity end?",
-      "explanation": "The cyclin switches on its Cdk, which pushes the cell past the G1 checkpoint. Normally, breaking down the cyclin ends this push until a new signal comes. Here the cyclin is still there after division, so the daughters' Cdk stays active and drives them into S phase without waiting. The amount of Cdk stays about the same through the cycle and doesn't set its pace.",
+      "explanation": "The cyclin switches on its Cdk, which starts S phase. Normally, breaking down the cyclin ends this push until a new growth signal comes. Here the cyclin is still there after division, so the daughters' Cdk stays active and starts S phase without waiting. Real cells have further controls. The amount of Cdk stays about the same through the cycle and doesn't set its pace.",
       "sources": [
         "os_bio_10_3"
       ]
@@ -908,7 +903,7 @@
       "id": "2c.q.condensed_too_soon",
       "topic": "cell_division",
       "subtopic": "Chromosomes and chromatids",
-      "prompt": "Cytoplasm from a cell in mitosis is injected into a cell in G1. The G1 cell's chromosomes condense at once. How do they differ from the chromosomes of a normal cell in metaphase?",
+      "prompt": "A drug makes the chromosomes of a cell in G1 condense at once. How do they differ from the chromosomes of a normal cell in metaphase?",
       "options": {
         "a": "There are half as many, because the two sets have been separated",
         "b": "Each is a single chromatid, because its DNA hasn't been copied",
@@ -963,7 +958,7 @@
       "id": "2c.q.one_copy_already_lost",
       "topic": "cell_division",
       "subtopic": "Oncogenes and tumor suppressors",
-      "prompt": "A certain tumor starts only in a cell that has lost both copies of a brake gene. Over a lifetime, each working copy in a cell has a 1 in 10⁵ chance of being lost, independent of the other. A person is born with one faulty copy in every cell. Compared with other people, how many times as likely is any one of their cells to start the tumor?",
+      "prompt": "A cell loses its brake on division only when both copies of a certain gene are lost. Over a lifetime, each working copy in a cell has a 1 in 10⁵ chance of being lost, independent of the other. Cell 1 is born with one faulty copy, and cell 2 with two working copies. How many times as likely as cell 2 is cell 1 to end up with no working copy?",
       "options": {
         "a": "2 times",
         "b": "50 times",
@@ -971,8 +966,8 @@
         "d": "10¹⁰ times"
       },
       "key": "c",
-      "hint": "How many losses does a cell of each person still need?",
-      "explanation": "Most people's cells need two separate losses, with a chance of 10⁻⁵ × 10⁻⁵ = 10⁻¹⁰. This person's cells need only one more, with a chance of 10⁻⁵. The ratio is 10⁻⁵/10⁻¹⁰ = 10⁵. An answer of 2 compares the number of losses needed, but the chances multiply. A cell with one good copy still has its brake, so the inherited copy alone doesn't start the tumor.",
+      "hint": "How many losses does each cell still need?",
+      "explanation": "Cell 2 needs two separate losses, with a chance of 10⁻⁵ × 10⁻⁵ = 10⁻¹⁰. Cell 1 needs only one more, with a chance of 10⁻⁵. The ratio is 10⁻⁵/10⁻¹⁰ = 10⁵. An answer of 2 compares the number of losses needed, but the chances multiply. A cell with one good copy still has its brake, so the faulty copy alone doesn't remove it.",
       "sources": [
         "os_bio_10_4",
         "os_ap_3_5"
@@ -998,37 +993,37 @@
       ]
     },
     {
-      "id": "2c.q.still_open_to_change",
+      "id": "2c.q.two_plans_three_dishes",
       "topic": "development",
       "subtopic": "How cells commit",
-      "prompt": "A patch of cells from a frog embryo is tested on two days. On day 5, it forms muscle when grown alone, but it forms skin when moved to a region that makes skin. On day 6, it forms muscle in both places. On neither day does it look like muscle yet. How would you describe the patch?",
+      "prompt": "Two kinds of embryonic cell look alike. Samples of each are grown with no added signal, with a signal for bone, and with a signal for fat. Cell X forms pigment cells, bone and fat, in that order. Cell Y forms pigment cells in all three dishes. What do the results show?",
       "options": {
-        "a": "On day 5 its plan could still change, and by day 6 its fate was set",
-        "b": "On both days its fate was set, because it formed muscle when alone",
-        "c": "On day 5 it had no plan, and by day 6 it was working muscle",
-        "d": "On day 5 its fate was set, and by day 6 its plan could still change"
+        "a": "Both were headed for pigment cells, but only Y's fate was set",
+        "b": "Only X's fate was set, because it responded to every signal",
+        "c": "Only Y was headed for pigment cells, and X had no plan at all",
+        "d": "Both were headed for pigment cells, and both had their fates set"
       },
       "key": "a",
-      "hint": "What does growing alone show, and what does moving to a new region show?",
-      "explanation": "Growing alone shows the plan that the cells already have. On both days it was muscle. Moving them shows whether new neighbors can change that plan. On day 5 they could, and on day 6 they couldn't, so the fate was set in between. It was set before the cells looked like muscle, so a fixed fate comes before the specialized form.",
+      "hint": "What does the dish with no signal show, and what do the other two dishes test?",
+      "explanation": "With no signal, both kinds form pigment cells, so that is the plan each already had. The other dishes test whether a signal can change the plan. It can for X, so X's fate was still open. Y keeps its plan whatever the signal, so its fate was set. They looked alike, so you can't tell a set fate from a cell's appearance.",
       "sources": [
         "os_bio_27_2"
       ]
     },
     {
-      "id": "2c.q.ten_years_in_the_freezer",
+      "id": "2c.q.two_speeds_one_limit",
       "topic": "development",
       "subtopic": "Telomeres and cell division",
-      "prompt": "In a dish, a line of normal human fibroblasts stops for good after about 50 divisions. Some of these cells are frozen after 20 divisions and stored for 10 years without dividing. They are thawed unharmed and grown again. About how many more divisions should they go through?",
+      "prompt": "A line of normal human cells stops for good after about 60 divisions. Two new dishes are started from it. In dish 1, the cells divide once a day. In dish 2, they are kept cooler and divide once every 3 days. After 30 days, about how many divisions does each dish have left?",
       "options": {
-        "a": "0",
-        "b": "20",
-        "c": "30",
-        "d": "50"
+        "a": "60 in both dishes",
+        "b": "30 in both dishes",
+        "c": "30 in dish 1 and 50 in dish 2",
+        "d": "50 in dish 1 and 30 in dish 2"
       },
       "key": "c",
-      "hint": "Does the limit depend on how much time has passed, or on something that changes with each division?",
-      "explanation": "The ends of the chromosomes get a little shorter each time the DNA is copied, and the cells stop when the ends are too short. Frozen cells don't copy their DNA, so the ends stay as they were. The cells have used 20 of about 50 divisions and have about 30 left. They would have 0 left if age in years set the limit, and 50 if freezing reset it.",
+      "hint": "Does the limit depend on how many days have passed, or on something that changes with each division?",
+      "explanation": "The ends of the chromosomes get a little shorter each time the DNA is copied, and the cells stop when the ends are too short. Dish 1 has divided 30 times, so 60 − 30 = 30 are left. Dish 2 has divided 30/3 = 10 times, so 60 − 10 = 50 are left. Both dishes would have the same number left if time set the limit.",
       "sources": [
         "os_bio_14_5"
       ]
@@ -1037,7 +1032,7 @@
       "id": "2c.q.two_embryo_cells",
       "topic": "development",
       "subtopic": "Stem cells",
-      "prompt": "A single cell from a four-cell mouse embryo can form a whole mouse and its placenta. A cell from the inner cell mass can't do this alone. When it is added to another embryo, though, its descendants appear in every tissue of the mouse's body. How should the two cells be described?",
+      "prompt": "A single cell from a two-cell mouse embryo can form a whole mouse and its placenta. A cell from the inner cell mass can't do this alone. When it is added to another embryo, though, its descendants appear in every tissue of the mouse's body. How should the two cells be described?",
       "options": {
         "a": "The first is totipotent, and the second is pluripotent",
         "b": "The first is totipotent, and the second is multipotent",
@@ -1073,7 +1068,7 @@
       "id": "2c.q.two_reasons_for_no_periods",
       "topic": "gametes_and_reproduction",
       "subtopic": "Hormone feedback",
-      "prompt": "Two people have stopped having periods, and both have low estrogen. Person 1 has very high FSH. Person 2 has very low FSH. Where is the problem most likely to be in each?",
+      "prompt": "Two people have stopped having periods, and both have low estrogen. In both, the hypothalamus sends normal pulses of its releasing hormone (GnRH) to the pituitary. Person 1 has very high FSH. Person 2 has very low FSH. Where is the problem most likely to be in each?",
       "options": {
         "a": "In the ovaries of person 1, and in the pituitary of person 2",
         "b": "In the pituitary of both, because both have abnormal FSH",
@@ -1081,8 +1076,8 @@
         "d": "In the ovaries of both, because both have low estrogen"
       },
       "key": "a",
-      "hint": "What does a healthy pituitary do when estrogen is low?",
-      "explanation": "Estrogen normally holds back FSH. When ovaries fail, estrogen falls and a healthy pituitary releases more FSH, as in person 1. In person 2, FSH stays low even though estrogen is low, so the fault is above the ovaries, in the pituitary or the hypothalamus. Low estrogen alone can't separate the two.",
+      "hint": "What does a healthy pituitary do when GnRH arrives and estrogen is low?",
+      "explanation": "Estrogen normally holds back FSH. When ovaries fail, estrogen falls and a healthy pituitary releases more FSH, as in person 1. In person 2, FSH stays low even though estrogen is low and GnRH arrives normally, so the pituitary itself isn't responding. Without the GnRH result, the fault could also be in the hypothalamus.",
       "sources": [
         "os_bio_37_3",
         "os_ap_28_4",
@@ -1159,7 +1154,7 @@
         "d": "By week 20, the uterus no longer needs progesterone"
       },
       "key": "b",
-      "hint": "Where does progesterone come from early on, and what has grown by week 20 that wasn't there at week 5?",
+      "hint": "Which tissues can supply progesterone, and how does the output of each one change during pregnancy?",
       "explanation": "At first, the corpus luteum in the ovary makes the progesterone that keeps the uterine lining in place. As the placenta grows, it takes over, and the corpus luteum breaks down. Progesterone is still needed at week 20, partly to keep the uterus from contracting. hCG keeps the corpus luteum working, but it can't replace progesterone in the uterus.",
       "sources": [
         "os_ap_28_4"
@@ -1184,21 +1179,21 @@
       ]
     },
     {
-      "id": "2c.q.second_rod",
+      "id": "2c.q.dye_in_the_graft",
       "topic": "embryogenesis",
       "subtopic": "Neurulation",
-      "prompt": "In an early chick embryo, researchers place a second notochord under ectoderm that would normally become skin. The ectoderm there can still respond to signals. What should form at that spot?",
+      "prompt": "In an early embryo, researchers place a graft of dyed mesoderm under undyed ectoderm that would normally become skin. The graft releases the signals that normally start the nervous system, and this ectoderm can still respond to them. What should form from the ectoderm above the graft?",
       "options": {
-        "a": "Skin as usual, because the graft is made of mesoderm",
-        "b": "Muscle in place of skin, because the graft is mesoderm",
-        "c": "A second neural plate, made by the ectoderm above the graft",
-        "d": "A second neural plate, made by the cells of the graft itself"
+        "a": "Skin without dye, because only mesoderm got the signals",
+        "b": "Skin with dye, because the graft's cells moved into it",
+        "c": "A neural plate without dye, made by the ectoderm",
+        "d": "A neural plate with dye, made by cells of the graft"
       },
       "key": "c",
-      "hint": "What does a notochord normally do to the ectoderm above it?",
-      "explanation": "The notochord signals the ectoderm above it to thicken into a neural plate, which folds into a neural tube. A second notochord should do the same where it is placed. It sends the signal but doesn't turn into nervous tissue. The notochord is mesoderm, yet the brain and spinal cord come from the ectoderm that it signals.",
+      "hint": "Which cells send the signals, and which cells change because of them?",
+      "explanation": "The graft sends the signals, and the ectoderm responds by thickening into a neural plate, which can fold into a neural tube. The plate is made of ectoderm, so it has no dye. The graft stays mesoderm. A tissue can change what its neighbors become without adding any cells to the new structure.",
       "sources": [
-        "os_bio_29_1",
+        "os_ap_13_1",
         "os_ap_28_2"
       ]
     },
@@ -1224,16 +1219,16 @@
       "id": "2c.q.seven_cells_are_enough",
       "topic": "embryogenesis",
       "subtopic": "Cleavage",
-      "prompt": "One cell is taken from an eight-cell human embryo for a genetic test. The other seven go on to form a complete, healthy baby. What does this show about the cells of an eight-cell embryo?",
+      "prompt": "One cell is taken from an eight-cell human embryo for a genetic test. The other seven go on to form a complete, healthy baby. Which explanation fits this outcome best?",
       "options": {
-        "a": "Their fates aren't set yet, so the others can make up for a lost one",
-        "b": "Each one holds only an eighth of the genes, so one isn't missed",
-        "c": "Each one is still growing, so the others get larger to fill the gap",
-        "d": "Their fates are set, but the cell that was taken had no role to play"
+        "a": "The cells' fates weren't all set, so together the others made up for the loss",
+        "b": "Each cell held only an eighth of the genes, so losing one hardly mattered",
+        "c": "Each cell was growing larger, so the others simply grew to fill the gap",
+        "d": "The cells' fates were all set, so each one still formed only its own part"
       },
       "key": "a",
       "hint": "If each cell already had its own fixed job, what would the baby be missing?",
-      "explanation": "If each cell were already set to form one part, losing it would leave a gap. The baby is complete, so the remaining cells could still take on any role. Each cell also has a full set of genes, because DNA is copied before every division. Cells don't grow during cleavage. They get smaller with each division.",
+      "explanation": "If each cell were already set to form one part, losing one would leave a gap. The baby is complete, so the other seven together could make up for the loss. This doesn't show what each of them could form alone. Each cell has a full set of genes, because DNA is copied before every division. Cells don't grow during cleavage. They get smaller with each division.",
       "sources": [
         "os_bio_27_2",
         "os_bio_27_1"

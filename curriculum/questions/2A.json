@@ -1005,7 +1005,7 @@
       "id": "2a.q.two_faulty_cell_lines",
       "topic": "organelles",
       "subtopic": "Peroxisomes",
-      "prompt": "Two cell lines each lack one working organelle. In line 1, worn-out mitochondria are wrapped in membrane but never broken down. Line 2 clears worn-out mitochondria normally, but it is badly harmed by a small amount of alcohol that normal cells can handle. Which organelles are faulty?",
+      "prompt": "Two human cell lines each lack one working organelle. In line 1, worn-out mitochondria are wrapped in membrane but never broken down. Line 2 clears worn-out mitochondria normally, but it can't shorten fatty acids that are 26 carbons long. Which organelles are faulty?",
       "options": {
         "a": "Lysosomes in line 1, and the Golgi in line 2",
         "b": "The Golgi in line 1, and peroxisomes in line 2",
@@ -1013,8 +1013,8 @@
         "d": "Lysosomes in line 1, and peroxisomes in line 2"
       },
       "key": "d",
-      "hint": "Which organelle digests large cell parts, and which one handles small harmful molecules?",
-      "explanation": "Lysosomes hold the enzymes that digest worn-out organelles, so line 1 lacks working lysosomes. Peroxisomes help make alcohol harmless, so they fit line 2. Both are small sacs of enzymes that protect the cell, which is why they are easy to mix up. A faulty Golgi would upset the export of proteins as well.",
+      "hint": "Which organelle digests worn-out parts, and where do cells start to break down very long fatty acids?",
+      "explanation": "Lysosomes hold the enzymes that digest worn-out organelles, so line 1 lacks working lysosomes. Peroxisomes shorten very long fatty acids before mitochondria finish the job, so they fit line 2. Both are small sacs of enzymes, which is why they are easy to mix up. A faulty Golgi would upset the sorting and export of proteins as well.",
       "sources": [
         "os_bio_4_3",
         "os_ap_3_2"
@@ -1080,10 +1080,10 @@
       "id": "2a.q.spindle_without_centrioles",
       "topic": "cytoskeleton",
       "subtopic": "Centrosomes and the spindle",
-      "prompt": "Plant cells have no centrioles, yet they form spindles and divide. When the centrosomes are removed from some animal cells with a laser, these cells can still divide too. What do the two results show about centrioles?",
+      "prompt": "The cells of flowering plants have no centrioles, yet they form spindles and divide. When the centrosomes are removed from some animal cells with a laser, these cells can still divide too. What do the two results show about centrioles?",
       "options": {
         "a": "They aren't always needed for building a spindle",
-        "b": "They are needed in animal cells but not in plants",
+        "b": "They are needed in animal cells but not in flowering plants",
         "c": "They pull the chromosomes but don't form the spindle",
         "d": "They are a part of the spindle that plants have lost"
       },

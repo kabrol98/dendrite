@@ -1700,16 +1700,16 @@
       "id": "1d.q.apart_when_warm",
       "topic": "bioenergetics",
       "subtopic": "Enthalpy and entropy",
-      "prompt": "Two proteins bind each other tightly at 5 °C and come apart when warmed to 45 °C. Assume that ΔH and ΔS of binding stay constant. What are their signs for binding?",
+      "prompt": "For the binding of two proteins, ΔG° is negative at 5 °C and positive at 45 °C. Assume that ΔH° and ΔS° stay constant between these temperatures. What are their signs?",
       "options": {
-        "a": "ΔH is positive, and ΔS is negative",
-        "b": "ΔH is positive, and ΔS is positive",
-        "c": "ΔH is negative, and ΔS is positive",
-        "d": "ΔH is negative, and ΔS is negative"
+        "a": "ΔH° is positive, and ΔS° is negative",
+        "b": "ΔH° is positive, and ΔS° is positive",
+        "c": "ΔH° is negative, and ΔS° is positive",
+        "d": "ΔH° is negative, and ΔS° is negative"
       },
       "key": "d",
-      "hint": "Which term of ΔG = ΔH − TΔS grows as the temperature rises, and which way must it push here?",
-      "explanation": "Warming turns binding from favorable to unfavorable, so the −TΔS term must work against binding. That means ΔS is negative. Since binding is favored in the cold, ΔH must be negative to outweigh it there. If both were positive, warming would help binding. If the signs were different, binding would be favored at every temperature or at none.",
+      "hint": "Which term of ΔG° = ΔH° − TΔS° grows as the temperature rises, and which way must it push here?",
+      "explanation": "ΔG° goes from negative to positive on warming, so the −TΔS° term must be positive and growing. That means ΔS° is negative. ΔG° is still negative at 5 °C, so ΔH° must be negative to outweigh that term. If both were positive, warming would make ΔG° fall. If the signs were different, ΔG° would have the same sign at every temperature.",
       "sources": [
         "os_chem_16_4"
       ]
@@ -1765,7 +1765,7 @@
       },
       "key": "c",
       "hint": "Under standard conditions, which way would the electrons go? What could reverse that in a cell?",
-      "explanation": "The higher potential belongs to pyruvate, so under standard conditions NADH would reduce pyruvate to lactate. The heart runs the reaction the other way. That needs a small ratio of products to reactants, and here the products are pyruvate and NADH. Mitochondria use up both. An enzyme speeds up a reaction but can't change ΔG°′.",
+      "explanation": "The higher potential belongs to pyruvate, so under standard conditions NADH would reduce pyruvate to lactate. The heart runs the reaction the other way. That needs a small ratio of products to reactants, and here the products are pyruvate and NADH. Mitochondria use up the pyruvate. Shuttles pass on the electrons from NADH, which can't easily enter mitochondria itself. An enzyme can't change ΔG°′.",
       "sources": [
         "os_chem_17_4",
         "os_chem_17_3",
@@ -1887,7 +1887,7 @@
       "id": "1d.q.phosphate_lost_to_water",
       "topic": "glucose_pathways",
       "subtopic": "ATP bookkeeping",
-      "prompt": "In a cell-free extract, a compound makes 1,3-bisphosphoglycerate lose a phosphate to water, which turns it into 3-phosphoglycerate. Every other step of glycolysis works. What is the net yield when one glucose becomes two pyruvate?",
+      "prompt": "In a cell-free extract, a compound makes all of the 1,3-bisphosphoglycerate lose a phosphate to water before it can react with ADP. This turns it into 3-phosphoglycerate. Every other step of glycolysis works. What is the net yield when one glucose becomes two pyruvate?",
       "options": {
         "a": "2 ATP and no NADH",
         "b": "No ATP and 2 NADH",
@@ -1905,16 +1905,16 @@
       "id": "1d.q.co2_without_mitochondria",
       "topic": "glucose_pathways",
       "subtopic": "Pentose phosphate pathway",
-      "prompt": "Red blood cells have no mitochondria, yet they release a little CO₂ from glucose, in a step that passes electrons to NADP⁺. A drug that oxidizes cell proteins makes this CO₂ output rise several times. What best explains the rise?",
+      "prompt": "Mature red blood cells are given glucose with a radioactive carbon at position 1. They release a little of the label as CO₂, in a step that passes electrons to NADP⁺. A drug that oxidizes glutathione makes the release of labeled CO₂ rise several times. What best explains the rise?",
       "options": {
-        "a": "Repairing the damage uses up NADPH, so more glucose enters the pathway that remakes it",
+        "a": "Restoring glutathione uses up NADPH, so more glucose enters the pathway that remakes it",
         "b": "The drug blocks lactate production, so pyruvate is broken down to CO₂ instead",
-        "c": "Repairing the damage uses up ATP, so more glucose goes through the citric acid cycle",
+        "c": "Restoring glutathione uses up ATP, so more glucose goes through the citric acid cycle",
         "d": "The drug takes electrons from NADH, so glycolysis speeds up and releases CO₂"
       },
       "key": "a",
-      "hint": "Which electron carrier do these cells use against oxidative damage, and which pathway makes it?",
-      "explanation": "NADPH keeps glutathione able to protect proteins. When the drug adds to the damage, NADPH is used faster and more NADP⁺ is free to accept electrons, so more glucose 6-phosphate enters the pentose phosphate pathway. That pathway releases the CO₂. The citric acid cycle can't be the source, because it runs in mitochondria. Glycolysis releases no CO₂.",
+      "hint": "Which electron carrier restores glutathione, and which pathway makes that carrier?",
+      "explanation": "NADPH restores glutathione that has been oxidized. The drug makes the cells use NADPH faster, so more NADP⁺ is free to accept electrons, and more glucose 6-phosphate enters the pentose phosphate pathway. That pathway removes carbon 1 as CO₂. The citric acid cycle can't be the source, because it runs in mitochondria, which these cells don't have. Glycolysis releases no CO₂.",
       "sources": [
         "os_chem_12_7",
         "os_bio_7_2"
@@ -1988,7 +1988,7 @@
       },
       "key": "d",
       "hint": "Which fuels reach acetyl CoA without going through pyruvate?",
-      "explanation": "Sugar and starch are broken down to pyruvate. With little working pyruvate dehydrogenase, the pyruvate can't become acetyl CoA, and much of it turns into lactate. Fatty acids give acetyl CoA directly, through β-oxidation, so they feed the cycle and bypass the weak enzyme. Fruit sounds healthy, but it adds sugar.",
+      "explanation": "Sugar and starch are broken down to pyruvate. When pyruvate dehydrogenase works poorly, less pyruvate becomes acetyl CoA and more of it turns into lactate. Fatty acids give acetyl CoA through β-oxidation, which doesn't use this enzyme, so they feed the cycle without adding pyruvate. Fruit sounds healthy, but it adds sugar.",
       "sources": [
         "os_ap_24_4",
         "os_ap_24_3"
@@ -2007,7 +2007,7 @@
       },
       "key": "c",
       "hint": "How many electron carriers does one pyruvate fill, and how many electrons does each one hold?",
-      "explanation": "One pyruvate gives 4 NADH (1 before the cycle and 3 in it) and 1 FADH₂. That is 5 carriers with 2 electrons each, or 10 electrons. Four pyruvate give 40 electrons, which need 40/4 = 10 O₂. An answer of 8 leaves out the NADH made before the cycle. The 12 CO₂ released don't match the O₂, because their oxygen doesn't come from O₂.",
+      "explanation": "One pyruvate gives 4 NADH (1 before the cycle and 3 in it) and 1 FADH₂. That is 5 carriers with 2 electrons each, or 10 electrons. Four pyruvate give 40 electrons, which need 40/4 = 10 O₂. An answer of 8 leaves out the NADH made before the cycle. An answer of 12 counts the CO₂ released. That number depends on the carbons, but the O₂ used depends on the electrons.",
       "sources": [
         "os_bio_7_3",
         "os_bio_7_4"
@@ -2128,16 +2128,16 @@
       "id": "1d.q.voltage_removed",
       "topic": "oxidative_phosphorylation",
       "subtopic": "Proton gradient and ATP synthase",
-      "prompt": "Pumping protons leaves the matrix negative and less acidic than the space outside it. A carrier is added that lets K⁺, but not H⁺, cross the inner membrane freely. K⁺ enters the matrix until the voltage is gone. If the pH difference is unchanged at that moment, what happens to ATP synthesis?",
+      "prompt": "Pumping protons leaves the matrix negative and less acidic than the space outside it. A carrier lets K⁺, but not H⁺, enter the matrix until the voltage is gone. The pH difference stays the same, and it is large enough to keep some ATP synthesis going by itself. What happens to ATP synthesis?",
       "options": {
-        "a": "It slows, because one of the two forces that drive protons in is gone",
+        "a": "It slows, because the voltage no longer helps to drive protons in",
         "b": "It speeds up, because K⁺ now passes through ATP synthase as well",
         "c": "It stays the same, because only the pH difference drives protons in",
         "d": "It stops, because protons move only toward a negative charge"
       },
       "key": "a",
-      "hint": "Which two differences across the membrane pull protons into the matrix?",
-      "explanation": "Protons are pulled into the matrix by its negative charge and by its lower H⁺ concentration. Entering K⁺ cancels the charge, so only the concentration difference is left. Protons still flow through ATP synthase, but with less force behind them, so ATP is made more slowly. It would stop if both differences were gone.",
+      "hint": "What sets how much energy a proton gives up when it enters the matrix?",
+      "explanation": "Protons are driven into the matrix by its negative charge and by its lower H⁺ concentration. K⁺ cancels the charge, so each proton gives up less energy as it enters. Here the pH difference still supplies enough energy to make ATP, so synthesis goes on more slowly. With a smaller pH difference, synthesis could stop, or ATP synthase could even run backward.",
       "sources": [
         "os_bio_7_4"
       ]
