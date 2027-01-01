@@ -261,12 +261,13 @@ final class StudyModel {
 
     // MARK: Practice
 
+    /// Saves `setting` with the answer, or neither.
     @discardableResult
-    func record(_ attempt: DendriteCore.Attempt, topicID: String, source: ObservationSource = .practice) -> Bool {
+    func record(_ attempt: DendriteCore.Attempt, topicID: String, source: ObservationSource = .practice, with setting: SettingChange? = nil) -> Bool {
         let isSaved = write {
             try addTopic(topicID)
             try store.append([StudyObservation(
-                id: UUID().uuidString, topicID: topicID, source: source, occurred: now(), body: .attempt(attempt))])
+                id: UUID().uuidString, topicID: topicID, source: source, occurred: now(), body: .attempt(attempt))], with: setting)
         }
         if isSaved { onAnswer() }
         return isSaved
@@ -276,8 +277,18 @@ final class StudyModel {
     private func addTopic(_ id: String) throws {
         guard !curriculum.topics.contains(where: { $0.id == id }), let topic = factCards?.syllabus.topics.first(where: { $0.id == id }) else { return }
         var updated = curriculum
-        updated.topics.append(Topic(id: id, aliases: [topic.name]))
+        updated.topics.append(Topic(id: id, aliases: [unusedName(topic.name)]))
         try store.saveCurriculum(updated)
+    }
+
+    /// She may have logged a topic of her own under this name. Her topic keeps it.
+    private func unusedName(_ name: String) -> String {
+        var (unused, count) = (name, 1)
+        while topic(named: unused) != nil {
+            unused = count == 1 ? "\(name) (lesson)" : "\(name) (lesson \(count))"
+            count += 1
+        }
+        return unused
     }
 
     @discardableResult

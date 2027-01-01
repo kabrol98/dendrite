@@ -282,7 +282,11 @@ private struct GuidedLessonEnd: View {
     }
 
     private var counting: String {
-        model.isRepeat ? "You had already answered these today, so only your answers from the first time count." : "Those count toward \(topic) in Progress. The step questions don’t."
+        switch model.counted {
+        case model.lesson.transfer.count: "Those count toward \(topic) in Progress. The step questions don’t."
+        case 0: "You had already answered these on the same day, so only your answers from the first time count."
+        case let counted: "Only \(counted) of them \(counted == 1 ? "counts" : "count") toward \(topic) in Progress, because you had already answered the rest on the same day."
+        }
     }
 
     private func about(_ count: Int) -> some View {
@@ -298,8 +302,7 @@ private struct GuidedLessonEnd: View {
 
     private var start: some View {
         Button("Start cards") {
-            model.startCards(in: session)
-            guard session.isPaused else { return }
+            guard model.startCards(in: session) else { return }
             // Ending the cards leads back to where the lesson was opened.
             navigation.back()
             navigation.openSession(model.lesson.topicID)

@@ -1,6 +1,7 @@
 import DendriteCore
 import DendriteStoreSQLite
 import Foundation
+import SQLite3
 import Testing
 import UIKit
 @testable import Dendrite
@@ -36,6 +37,13 @@ import UIKit
     private func share(_ models: ScreenModels, _ topicID: String = "enzymes") throws -> Tally {
         let overview = try #require(models.strengths.overview)
         return try #require((overview.labeled.values.flatMap { $0 } + overview.unlabeled.flatMap(\.rows)).first { $0.id == topicID }).standing.answers
+    }
+
+    private func run(_ sql: String) throws {
+        var database: OpaquePointer?
+        defer { sqlite3_close(database) }
+        try #require(sqlite3_open(folder.appending(path: "study.sqlite").path(percentEncoded: false), &database) == SQLITE_OK)
+        try #require(sqlite3_exec(database, sql, nil, nil, nil) == SQLITE_OK)
     }
 
     // MARK: Loading
@@ -141,6 +149,31 @@ import UIKit
         #expect(study.saveFailed && model.reply == nil && model.picked != nil)
     }
 
+    /// Either the answer and the place are both saved, or neither is.
+    @Test func anAnswerIsNotSavedWithoutItsPlace() async throws {
+        let study = try study(), model = try lesson(await models(study)), question = model.question.id
+        try run("CREATE TRIGGER full BEFORE INSERT ON settings WHEN NEW.key = 'lessons.open' BEGIN SELECT RAISE(ABORT, 'full'); END")
+        model.answer(true)
+        #expect(study.saveFailed && model.reply == nil && model.picked != nil && attempts(study).isEmpty)
+        #expect(attempts(try self.study()).isEmpty)
+
+        try run("DROP TRIGGER full")
+        model.check()
+        let again = try self.study(), resumed = try lesson(await models(again))
+        #expect(attempts(again).count == 1 && resumed.question.id == question && resumed.isSettled)
+    }
+
+    /// She logged "Nucleic acids" as her own topic before the lesson added the app's.
+    @Test func anAddedTopicNeverSharesAName() async throws {
+        let study = try study(), models = await models(study)
+        #expect(study.logLesson("nucleic acids") && study.logLesson("Nucleic acids (lesson)"))
+        let own = try #require(study.topic(named: "Nucleic acids")).id
+        try lesson(models, "nucleic_acids").answer(true)
+        #expect(own.hasPrefix("user.") && study.topic(named: "Nucleic acids")?.id == own)
+        #expect(study.title(of: "nucleic_acids") == "Nucleic acids (lesson 2)" && study.title(of: own) == "nucleic acids")
+        #expect(study.history.entries.last?.observation.topicID == "nucleic_acids")
+    }
+
     // MARK: On her own
 
     @Test func onlyTheFirstAnswersOnHerOwnCount() async throws {
@@ -156,18 +189,18 @@ import UIKit
         #expect(try share(models) == Tally(correct: 1, total: 2))
         #expect(!model.isOver)
         model.next()
-        #expect(model.isOver && model.right == 1 && !model.isRepeat && model.position == "Done" && model.fraction == 1)
+        #expect(model.isOver && model.right == 1 && model.counted == 2 && model.position == "Done" && model.fraction == 1)
         #expect(models.guided.open.isEmpty)
 
         model.leave()
         #expect(model.isFirstStep && model.reply == nil && !model.isOver, "fresh the next time")
         model.finish()
-        #expect(model.right == 2 && model.isRepeat)
+        #expect(model.right == 2 && model.counted == 0)
         #expect(try share(models) == Tally(correct: 1, total: 2), "not twice in a day")
         model.leave()
         clock.advance(days: 1)
         model.finish()
-        #expect(!model.isRepeat)
+        #expect(model.counted == 2)
         #expect(try share(models) == Tally(correct: 2, total: 2))
     }
 
@@ -183,9 +216,38 @@ import UIKit
         #expect(all == model.lesson.nextCardIDs)
         #expect(study.setMark(.known, all[0], true))
         #expect(model.cards.map(\.id) == Array(all.dropFirst()))
-        model.startCards(in: models.session)
+        #expect(model.startCards(in: models.session))
         #expect(models.session.isPaused && models.session.round.cards == Array(all.dropFirst()) && models.session.title == models.plan.name(of: "enzymes"))
         #expect(model.cards.allSatisfy { study.schedule?.isScheduled($0) == true })
+    }
+
+    @Test func cardsThatCannotBeAddedOpenNoOtherSession() async throws {
+        let study = try study(), models = await models(study)
+        let model = try #require(models.guided.lessons.lazy.compactMap { models.guided.model($0.id) }
+            .first { $0.cards.contains { study.schedule?.isScheduled($0) == false } })
+        models.session.start(topicID: FunctionalGroupDeck.topicID, .name, length: 5)
+        let before = models.session.round
+        #expect(models.session.isPaused)
+        try run("CREATE TRIGGER full BEFORE INSERT ON fact_marks BEGIN SELECT RAISE(ABORT, 'full'); END")
+        #expect(!model.startCards(in: models.session) && study.saveFailed && models.session.round == before)
+    }
+
+    /// Repeated at 23:50 and finished after midnight.
+    @Test func whatCountedStaysTheSameAfterMidnight() async throws {
+        clock.date = try Date("2026-12-31T04:40:00Z", strategy: .iso8601)
+        let study = try study(), models = await models(study), model = try lesson(models)
+        model.finish()
+        #expect(model.counted == 2)
+        model.leave()
+        clock.advance(minutes: 10)
+        model.finishSteps()
+        model.answer(true)
+        model.next()
+        model.answer(true)
+        clock.advance(minutes: 20)
+        model.next()
+        #expect(model.isOver && model.counted == 0)
+        #expect(try share(models).total == 2)
     }
 
     // MARK: Older data and privacy

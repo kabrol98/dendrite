@@ -72,9 +72,20 @@ final class GuidedLessonShelf {
     /// `nil` once it is finished, so it starts fresh the next time.
     fileprivate func save(_ place: Place?, for lessonID: String) {
         guard study.generation == generation else { return }
-        places = [place].compactMap { $0 } + places.filter { $0.lessonID != lessonID }
+        places = updated(place, lessonID)
         study.save(Self.key, places)
     }
+
+    /// Saves an answer and the place that shows it, or neither. Otherwise a relaunch could ask an answered question again.
+    fileprivate func save(_ place: Place, recording attempt: DendriteCore.Attempt, on topicID: String) -> Bool {
+        let updated = updated(place, place.lessonID)
+        guard study.generation == generation, let value = try? JSONEncoder().encode(updated),
+              study.record(attempt, topicID: topicID, with: (Self.key, value)) else { return false }
+        places = updated
+        return true
+    }
+
+    private func updated(_ place: Place?, _ lessonID: String) -> [Place] { [place].compactMap { $0 } + places.filter { $0.lessonID != lessonID } }
 }
 
 /// One guided lesson: short steps that each end with a question, then questions on her own. Everything in it is on the iPad,
@@ -174,9 +185,11 @@ final class GuidedLessonModel {
     func check() {
         guard canCheck, let picked, study.generation == generation else { return }
         let assistance: Assistance = !tries(question).isEmpty ? .afterReveal : hint != nil ? .hint : .none
-        guard let attempt = try? question.item.grade(.answer(picked, assistance: assistance)), study.record(attempt, topicID: lesson.topicID) else { return }
-        change { $0.tried[$1, default: []].append(picked) }
-        self.picked = nil
+        var answered = place
+        answered.tried[question.id, default: []].append(picked)
+        guard let attempt = try? question.item.grade(.answer(picked, assistance: assistance)),
+              shelf.save(answered, recording: attempt, on: lesson.topicID) else { return }
+        (place, self.picked) = (answered, nil)
     }
 
     func showHint() { if canShowHint { change { $0.hinted.insert($1) } } }
@@ -218,14 +231,16 @@ final class GuidedLessonModel {
     /// Questions at the end that she got right the first time.
     var right: Int { lesson.transfer.count { tries($0).first == $0.item.keyID } }
 
-    /// She had answered them earlier that day, so these answers don't count.
-    var isRepeat: Bool {
-        let today = study.now(), ids = Set(lesson.transfer.map(\.id))
-        let first = study.history.entries.count { entry in
-            guard case .attempt(let attempt) = entry.observation.body, ids.contains(attempt.itemID), case .answered(_, _, .none) = attempt.response else { return false }
-            return today.days(since: entry.observation.occurred) == 0
+    /// How many of this time's first answers count. One given again on the same day doesn't, even if the lesson ends after midnight.
+    var counted: Int {
+        lesson.transfer.count { question in
+            // The first answer is the only one without help, so the latest of those is from this time.
+            let first = study.history.entries.last { entry in
+                guard case .attempt(let attempt) = entry.observation.body, case .answered(_, _, .none) = attempt.response else { return false }
+                return attempt.itemID == question.id
+            }
+            return first.map { $0.evidence == .independentAnswer || $0.evidence == .delayedIndependentAnswer } ?? false
         }
-        return first > lesson.transfer.count
     }
 
     /// Its cards, without those she hid or skipped.
@@ -234,11 +249,13 @@ final class GuidedLessonModel {
         return lesson.nextCardIDs.compactMap(schedule.card).filter { !schedule.has(.known, $0.id) && !schedule.has(.flagged, $0.id) }
     }
 
-    /// Adds them to the daily review and starts a session with them.
-    func startCards(in session: RecallSession) {
+    /// Adds them to the daily review and starts a session with them. False if that could not be saved, and then no session started.
+    func startCards(in session: RecallSession) -> Bool {
         let cards = cards
-        for card in cards where study.schedule?.isScheduled(card) == false { guard study.setMark(.added, card.id, true) else { return } }
+        guard !cards.isEmpty, study.generation == generation else { return false }
+        for card in cards where study.schedule?.isScheduled(card) == false { guard study.setMark(.added, card.id, true) else { return false } }
         session.start(topicID: lesson.topicID, cards: cards)
+        return true
     }
 
     var sources: [SessionSource] {
