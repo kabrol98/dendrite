@@ -3,6 +3,13 @@ import Foundation
 import Testing
 @testable import Dendrite
 
+/// Waits for something that should happen soon. A slow machine can miss it, so this fails instead of hanging the whole run.
+@MainActor func wait(for what: Comment, until isReady: () -> Bool) async throws {
+    let deadline = ContinuousClock.now + .seconds(120)
+    while !isReady(), ContinuousClock.now < deadline { try await Task.sleep(for: .milliseconds(5)) }
+    try #require(isReady(), what)
+}
+
 /// In-memory store that can fail on demand.
 final class MemoryStore: SecretStore, @unchecked Sendable {
     private let lock = NSLock()
@@ -54,7 +61,7 @@ final class MemoryStore: SecretStore, @unchecked Sendable {
             edit(&items)
             callback.percentEncodedQuery = Encoding.form(items.map { ($0.name, $0.value ?? "") })
             callbacks.append(callback.url!)
-            Task { _ = await LoopbackServer.get(port: UInt16(callback.port!), target: callback.path + "?" + callback.percentEncodedQuery!) }
+            Task { _ = await LoopbackServer.get(port: UInt16(callback.port!), target: callback.path + "?" + callback.percentEncodedQuery!, timeout: .seconds(120)) }
         }
         return true
     }
@@ -90,6 +97,7 @@ final class Clock: @unchecked Sendable {
         receiver = CallbackReceiver(browser: browser, log: steps)
         flow = SignInFlow(oauth: oauth, vault: vault, receiver: receiver, now: { [clock] in clock.now })
         inference = InferenceClient(config: MockProvider.config, transport: provider, vault: vault, log: steps)
+        receiver.checkTimeout = .seconds(60)
         receiver.onListening = { [browser] server in browser.killListener = { server.stop() } }
     }
 

@@ -38,6 +38,8 @@ final class CallbackReceiver {
     private let browser: any AuthBrowser
     private let log: StepLog
     private var server: LoopbackServer?
+    /// How long the listener gets to answer a check. Tests on a busy machine allow more.
+    var checkTimeout = Duration.seconds(3)
     private var port: UInt16?
     private var waiting: CheckedContinuation<[URLQueryItem], any Error>?
     private var checking = false
@@ -85,7 +87,7 @@ final class CallbackReceiver {
         guard waiting != nil, let port, !checking else { return }
         checking = true
         defer { checking = false }
-        let alive = await LoopbackServer.isAlive(port: port)
+        let alive = await LoopbackServer.isAlive(port: port, timeout: checkTimeout)
         guard waiting != nil else { return }
         if alive {
             log.info(.callback, "returned to the app; listener still answering")
@@ -107,7 +109,7 @@ final class CallbackReceiver {
 
     private func browserEnded() async {
         guard waiting != nil, let port else { return }
-        let alive = await LoopbackServer.isAlive(port: port)
+        let alive = await LoopbackServer.isAlive(port: port, timeout: checkTimeout)
         finish(.failure(Failure(.callback, alive ? .userCancelled : .listenerStopped)))
     }
 

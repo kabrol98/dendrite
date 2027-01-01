@@ -47,9 +47,17 @@ import Testing
         let h = Harness()
         let app = h.app()
         app.signIn(); await app.task?.value
+        // The first answer waits until the second tap has been refused.
+        var isHeld = true
+        h.provider.respond = { _ in
+            while isHeld { try await Task.sleep(for: .milliseconds(5)) }
+            return nil
+        }
+        defer { isHeld = false }
         async let first: Void = app.reply(to: chat) { _ in }
-        while app.activity == nil { await Task.yield() }
+        try await wait(for: "the first answer to start") { app.activity != nil }
         #expect(await kind { try await app.reply(to: chat) { _ in } } == .busy)
+        isHeld = false
         try await first
         #expect(h.requests("/responses").count == 1)
     }

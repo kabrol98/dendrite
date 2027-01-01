@@ -27,12 +27,28 @@ jobs:
           # Brings the release tags, which check_questions.py compares released questions with.
           fetch-depth: 0
       - run: python3 fixtures/check.py && python3 fixtures/check_amino_acids.py && python3 fixtures/check_functional_groups.py && python3 fixtures/check_cards.py && python3 fixtures/check_questions.py && python3 fixtures/check_questions.py --self-test && python3 fixtures/check_lessons.py && python3 fixtures/check_lessons.py --self-test
-      - run: ios/test.sh "iPad Air 11-inch (M4)"
+      - run: ios/test.sh "iPad Air 11-inch (M4)" app
         # Under the job's limit, so a hang fails here and the logs still show.
         timeout-minutes: 32
       - name: Show logs
         if: failure()
-        run: tail -n 60 ios/DerivedData/*.log
+        run: |
+          # What the app was doing, if it hung, and the tests that started but never ended.
+          pid=$(pgrep -x Dendrite | head -1); [ -z "$pid" ] || sample "$pid" 3 2>/dev/null | head -n 120
+          sed -nE 's/.*◇ Test (.*) started\.$/\1/p' ios/DerivedData/app.log | sort > started.txt
+          sed -nE 's/.*[✔✘] Test (.*) (passed|failed) after.*/\1/p' ios/DerivedData/app.log | sort > ended.txt
+          echo "Never ended:"; comm -23 started.txt ended.txt
+          grep -E '✘' ios/DerivedData/app.log || true
+          tail -n 60 ios/DerivedData/*.log
+
+  package-tests:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: Packages/DendriteCore/test.sh
 
   release-build:
     runs-on: xcode-27
