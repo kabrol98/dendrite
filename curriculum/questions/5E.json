@@ -117,6 +117,21 @@
       "id": "os_chem_13_4",
       "title": "Chemistry 2e, 13.4 Equilibrium Calculations",
       "url": "https://openstax.org/books/chemistry-2e/pages/13-4-equilibrium-calculations"
+    },
+    {
+      "id": "os_chem_5_3",
+      "title": "Chemistry 2e, 5.3 Enthalpy",
+      "url": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy"
+    },
+    {
+      "id": "os_phys_14_5",
+      "title": "College Physics 2e, 14.5 Conduction",
+      "url": "https://openstax.org/books/college-physics-2e/pages/14-5-conduction"
+    },
+    {
+      "id": "os_phys_15_4",
+      "title": "College Physics 2e, 15.4 Carnot’s Perfect Heat Engine: The Second Law of Thermodynamics Restated",
+      "url": "https://openstax.org/books/college-physics-2e/pages/15-4-carnots-perfect-heat-engine-the-second-law-of-thermodynamics-restated"
     }
   ],
   "questions": [
@@ -666,6 +681,277 @@
       "explanation": "So little X reacts that [X] stays near its starting value C. With [Y] = [Z] = x, K = x²/C, so x = √(KC). Four times the starting concentration gives √4 = 2 times as much Y: 2.0 × 10⁻⁵ M in the first flask and 4.0 × 10⁻⁵ M in the second. K is the same in both, but that fixes a ratio and not [Y] itself.",
       "sources": [
         "os_chem_13_4"
+      ]
+    },
+    {
+      "id": "5e.q.ice_into_warm_water",
+      "topic": "thermodynamics",
+      "subtopic": "Calorimetry",
+      "prompt": "In an insulated cup, 50 g of ice at 0 °C is added to 150 g of water at 40 °C. What is the final temperature? Use 336 J/g for melting ice and 4.2 J/(g·°C) for liquid water.",
+      "options": {
+        "a": "0 °C",
+        "b": "10 °C",
+        "c": "20 °C",
+        "d": "30 °C"
+      },
+      "key": "b",
+      "hint": "Measure the heat against 0 °C. How much can the warm water give up, and how much of it does the ice need just to melt?",
+      "explanation": "Cooling the warm water to 0 °C would release 150 × 4.2 × 40 = 25,200 J. Melting the ice takes 50 × 336 = 16,800 J. The remaining 8,400 J warms all 200 g of water: 8,400 ÷ (200 × 4.2) = 10 °C. The value 30 °C treats the ice as if it were water at 0 °C and leaves out the heat needed to melt it.",
+      "sources": [
+        "os_phys_14_3",
+        "os_chem_5_2"
+      ]
+    },
+    {
+      "id": "5e.q.adding_up_a_route",
+      "topic": "thermodynamics",
+      "subtopic": "Hess's law",
+      "prompt": "Two reactions have known enthalpy changes: A → B has ΔH = −90 kJ, and C → B has ΔH = −150 kJ. What is ΔH for 2A → 2C?",
+      "options": {
+        "a": "−480 kJ",
+        "b": "−120 kJ",
+        "c": "+60 kJ",
+        "d": "+120 kJ"
+      },
+      "key": "d",
+      "hint": "Find a route from A to C that uses both reactions. Which one has to run backward?",
+      "explanation": "Go from A to B (−90 kJ), then from B to C, which is the second reaction in reverse (+150 kJ). That gives +60 kJ for A → C and twice as much, +120 kJ, for 2A → 2C. Adding the two values without reversing one gives −240 kJ for a single round, or −480 kJ. Taking the steps with the opposite signs gives −120 kJ.",
+      "sources": [
+        "os_chem_5_3"
+      ]
+    },
+    {
+      "id": "5e.q.wall_on_a_colder_night",
+      "topic": "thermodynamics",
+      "subtopic": "Heat transfer by conduction",
+      "prompt": "Heat leaves a room through a wall at 600 W when it is 20 °C inside and 0 °C outside. The wall is then made three times as thick with the same material. The next night it is 20 °C inside and −10 °C outside. At what rate does heat leave through the wall now?",
+      "options": {
+        "a": "200 W",
+        "b": "300 W",
+        "c": "450 W",
+        "d": "900 W"
+      },
+      "key": "b",
+      "hint": "Two things have changed. What does each one do to the rate by itself?",
+      "explanation": "The rate of conduction is proportional to the temperature difference and inversely proportional to the thickness. The difference goes from 20 to 30 °C, a factor of 1.5, and the thickness goes up by a factor of 3. So the rate is 600 × 1.5/3 = 300 W. The value 200 W leaves out the colder night, and 900 W leaves out the thicker wall.",
+      "sources": [
+        "os_phys_14_5"
+      ]
+    },
+    {
+      "id": "5e.q.two_ways_to_double",
+      "topic": "thermodynamics",
+      "subtopic": "First law of thermodynamics",
+      "prompt": "Two samples of the same ideal gas start in the same state, and each expands slowly to twice its volume while pushing a piston. Sample 1 is kept at constant temperature. Sample 2 is insulated, so no heat enters. How does sample 2 compare with sample 1 at the end?",
+      "options": {
+        "a": "It is at a lower pressure, and it has done less work",
+        "b": "It is at a lower pressure, and it has done more work",
+        "c": "It is at a higher pressure, and it has done more work",
+        "d": "It is at the same pressure, and it has done the same work"
+      },
+      "key": "a",
+      "hint": "Where does each gas get the energy for its work? What does that do to the temperature of sample 2, and so to its pressure?",
+      "explanation": "Sample 1 takes in heat to replace the energy it spends on work, so its temperature holds. Sample 2 gets no heat and pays for the work with its internal energy, so it cools. At the same volume, a cooler gas has a lower pressure. Its pressure is lower at every stage after the start, so its curve lies below the other on a pressure-volume graph. The area under it, the work, is smaller. Equal volume changes don't mean equal work.",
+      "sources": [
+        "os_phys_15_2"
+      ]
+    },
+    {
+      "id": "5e.q.engine_for_sale",
+      "topic": "thermodynamics",
+      "subtopic": "Heat engines",
+      "prompt": "An inventor describes an engine that runs in cycles. In each cycle it takes 1,000 J of heat from a source at 500 K, does 450 J of work and gives 550 J of heat to the air at 300 K. Could it work as described?",
+      "options": {
+        "a": "No, because between these temperatures it can't do more than 400 J",
+        "b": "Yes, because the energy going in equals the energy coming out",
+        "c": "No, because 1,000 J of heat must give 1,000 J of work",
+        "d": "Yes, because its efficiency is well below 100%"
+      },
+      "key": "a",
+      "hint": "The energy adds up, so the first law is satisfied. What limit does the second law set for these two temperatures?",
+      "explanation": "The best possible efficiency between two temperatures is 1 − 300/500 = 0.40, so 1,000 J of heat can give at most 400 J of work. Entropy shows the same thing: the source loses 1,000/500 = 2.0 J/K, but the air gains only 550/300 = 1.8 J/K, so the total would fall. Energy is conserved here, but that is only the first law, and staying below 100% isn't enough.",
+      "sources": [
+        "os_phys_15_4"
+      ]
+    },
+    {
+      "id": "5e.q.squeezed_to_half",
+      "topic": "reaction_kinetics",
+      "subtopic": "Rate laws from data",
+      "prompt": "A reaction between gases A and B follows the rate law rate = k[A][B]². The mixture is suddenly squeezed into half its volume at constant temperature. By what factor does the rate increase?",
+      "options": {
+        "a": "2",
+        "b": "4",
+        "c": "6",
+        "d": "8"
+      },
+      "key": "d",
+      "hint": "What happens to each concentration when the volume is halved? How does each one enter the rate law?",
+      "explanation": "Halving the volume doubles both concentrations. Doubling [A] doubles the rate, and doubling [B] raises it by 2² = 4. Together the factor is 2 × 4 = 8. The value 6 adds the two factors instead of multiplying them, and 4 counts only B. The rate constant k doesn't change, because the temperature is the same.",
+      "sources": [
+        "os_chem_12_3"
+      ]
+    },
+    {
+      "id": "5e.q.doubling_two_doses",
+      "topic": "reaction_kinetics",
+      "subtopic": "Half-life",
+      "prompt": "The body clears drug X at 10 mg per hour, however much is present. It clears drug Y by first-order kinetics, with a half-life of 3 hours. At a dose of 60 mg, each takes 3 hours to fall to half. If both doses are doubled to 120 mg, how long does each take to fall to half?",
+      "options": {
+        "a": "X takes 6 hours, and Y takes 6 hours",
+        "b": "X takes 6 hours, and Y takes 3 hours",
+        "c": "X takes 3 hours, and Y takes 6 hours",
+        "d": "X takes 3 hours, and Y takes 3 hours"
+      },
+      "key": "b",
+      "hint": "For each drug, is the same amount or the same fraction removed every hour?",
+      "explanation": "Drug X loses the same amount every hour. Half of 120 mg is 60 mg, which takes 6 hours at 10 mg per hour. This is zero-order kinetics, and the time to halve grows with the starting amount. Drug Y loses the same fraction every hour, so halving takes 3 hours from any starting amount. At 60 mg the two look alike, and only a second dose tells them apart.",
+      "sources": [
+        "os_chem_12_4"
+      ]
+    },
+    {
+      "id": "5e.q.fast_step_before_slow",
+      "topic": "reaction_kinetics",
+      "subtopic": "Mechanisms and the slow step",
+      "prompt": "A reaction takes place in two steps. Step 1 is fast and reversible and stays at equilibrium: A + B ⇌ I. Step 2 is slow: I + A → P. Which rate law does this mechanism predict, written without the intermediate I?",
+      "options": {
+        "a": "Rate = k[A]",
+        "b": "Rate = k[A]²[B]",
+        "c": "Rate = k[A]²[B]²",
+        "d": "Rate = k[A][B]"
+      },
+      "key": "b",
+      "hint": "Write the rate of the slow step first. Then use the equilibrium of step 1 to replace [I].",
+      "explanation": "The slow step sets the rate: rate = k₂[I][A]. Since step 1 is at equilibrium, [I] = K[A][B]. Putting this in gives rate = k₂K[A][B][A] = k[A]²[B]. The rate law k[A][B] would fit if step 1 were the slow one. Leaving [I] in the rate law isn't useful, because its concentration isn't set by the chemist.",
+      "sources": [
+        "os_chem_12_6"
+      ]
+    },
+    {
+      "id": "5e.q.hot_then_kept_cold",
+      "topic": "reaction_kinetics",
+      "subtopic": "Kinetic and thermodynamic control",
+      "prompt": "A starting material can form P, which forms faster, or Q, which is more stable. At 80 °C both reactions reverse easily. At −20 °C neither reverses to any real extent. The mixture is kept at 80 °C for a day, cooled quickly to −20 °C and left there for another day. What is the main product at the end?",
+      "options": {
+        "a": "An equal mixture, because each had one day to form",
+        "b": "P, because cooling turns Q back into P",
+        "c": "P, because the faster product always wins at low temperature",
+        "d": "Q, because it formed while hot and can't change back when cold"
+      },
+      "key": "d",
+      "hint": "What is in the flask at the end of the first day? What can happen to it on the second?",
+      "explanation": "After a day at 80 °C the mixture has reached equilibrium, so it is mostly Q, the more stable product. At −20 °C the barriers are too high for Q or P to go back, so the mixture is locked in as it was. Low temperature favors the faster product only when the starting material is still there to react. Here it has already been used up.",
+      "sources": [
+        "os_org_14_3"
+      ]
+    },
+    {
+      "id": "5e.q.twice_the_barrier",
+      "topic": "reaction_kinetics",
+      "subtopic": "Temperature and collisions",
+      "prompt": "Reaction 2 has twice the activation energy of reaction 1. At 300 K their rate constants are equal. Warming from 300 K to 310 K makes the rate constant of reaction 1 twice as large. By what factor does the rate constant of reaction 2 increase? In both, k = Ae^(−Ea/RT), and A doesn't change.",
+      "options": {
+        "a": "1.4",
+        "b": "2",
+        "c": "4",
+        "d": "8"
+      },
+      "key": "c",
+      "hint": "How does ln k change with temperature, and how does that change depend on Ea?",
+      "explanation": "The change in ln k on warming is proportional to Ea. For reaction 1 it is ln 2. With twice the activation energy it is 2 ln 2 = ln 4, so k becomes 4 times as large. A higher barrier makes a reaction more sensitive to temperature, because only the fastest few molecules can cross it and warming adds many to that group. The value 1.4, the square root of 2, would fit half the activation energy.",
+      "sources": [
+        "os_chem_12_5"
+      ]
+    },
+    {
+      "id": "5e.q.four_flasks_one_k",
+      "topic": "chemical_equilibrium",
+      "subtopic": "Reaction quotient",
+      "prompt": "For A + B ⇌ C in solution, K = 10. Four flasks start with the concentrations of A, B and C below, in that order, in mol/L. In which one does more C form?",
+      "options": {
+        "a": "0.20, 0.10 and 0.10",
+        "b": "0.50, 0.020 and 0.10",
+        "c": "0.10, 0.10 and 0.20",
+        "d": "0.10, 0.10 and 0.10"
+      },
+      "key": "a",
+      "hint": "Calculate Q = [C]/([A][B]) for each flask. What must Q be for the reaction to go forward?",
+      "explanation": "With 0.20, 0.10 and 0.10, Q = 0.10/0.020 = 5, which is below K, so more C forms. With three equal values, Q = 0.10/0.010 = 10, which is already equilibrium. So is the flask with 0.50 M A, where Q = 0.10/(0.50 × 0.020) = 10. A large excess of A doesn't help there, because there is so little B. With 0.20 M C, Q = 20, and C breaks down.",
+      "sources": [
+        "os_chem_13_2"
+      ]
+    },
+    {
+      "id": "5e.q.complex_diluted_with_water",
+      "topic": "chemical_equilibrium",
+      "subtopic": "Dilution",
+      "prompt": "In solution, colorless A and B form a red compound: A + B ⇌ C. A mixture at equilibrium is diluted with water to twice its volume and settles again at the same temperature. How does the concentration of the red compound compare with its value before?",
+      "options": {
+        "a": "Less than half, because some C breaks down",
+        "b": "Exactly half, because the volume has doubled",
+        "c": "More than half, because some extra C forms",
+        "d": "The same, because K hasn't changed"
+      },
+      "key": "a",
+      "hint": "Just after the water is added, every concentration is halved. What does that do to Q?",
+      "explanation": "Dilution first halves all three concentrations. Then Q = (½[C])/(½[A] × ½[B]), which is twice K. Q is too high, so C breaks down into A and B until Q equals K again. The concentration of C therefore ends below half. Exactly half would be right for a dye that doesn't react. K stays the same, but it fixes only the ratio, not the concentration of C.",
+      "sources": [
+        "os_chem_13_3"
+      ]
+    },
+    {
+      "id": "5e.q.rate_of_the_way_back",
+      "topic": "chemical_equilibrium",
+      "subtopic": "Dynamic equilibrium",
+      "prompt": "For the one-step reaction A ⇌ B, K = 4.0, and the rate constant for A → B is 0.40 per second. At equilibrium, [A] = 0.10 M. How fast is B turning into A at that moment?",
+      "options": {
+        "a": "0 M/s",
+        "b": "0.010 M/s",
+        "c": "0.040 M/s",
+        "d": "0.16 M/s"
+      },
+      "key": "c",
+      "hint": "You can find the forward rate directly. What must be true of the two rates at equilibrium?",
+      "explanation": "The forward rate is 0.40 × 0.10 = 0.040 M/s, and at equilibrium the reverse rate is the same. Check: [B] = 4.0 × 0.10 = 0.40 M, and the reverse rate constant is 0.40/4.0 = 0.10 per second, which gives 0.10 × 0.40 = 0.040 M/s. The amounts stay constant because the two rates cancel, not because both are zero. The value 0.010 multiplies the reverse rate constant by [A] instead of [B].",
+      "sources": [
+        "os_chem_13_1"
+      ]
+    },
+    {
+      "id": "5e.q.little_product_very_fast",
+      "topic": "chemical_equilibrium",
+      "subtopic": "Temperature",
+      "prompt": "A reaction gives off heat. At 200 °C it takes three days to reach equilibrium, with 90% of the starting material converted. At 400 °C it takes an hour, with 40% converted. What would a good catalyst most likely give at 200 °C?",
+      "options": {
+        "a": "40% converted, in much less than three days",
+        "b": "More than 90% converted, in much less than three days",
+        "c": "More than 90% converted, in about three days",
+        "d": "90% converted, in much less than three days"
+      },
+      "key": "d",
+      "hint": "Heating changed two things here: how fast and how far. Which of them can a catalyst change?",
+      "explanation": "A catalyst lowers the barrier in both directions, so equilibrium comes sooner. It doesn't change K, so at 200 °C the conversion at equilibrium is still 90%. The lower conversion at 400 °C comes from the temperature: K falls on heating when a reaction gives off heat. Heating bought speed at the cost of yield, and a catalyst avoids that trade, but it can't push the yield above its equilibrium value.",
+      "sources": [
+        "os_chem_13_3"
+      ]
+    },
+    {
+      "id": "5e.q.pulled_along_by_another",
+      "topic": "chemical_equilibrium",
+      "subtopic": "Free energy and K",
+      "prompt": "The reaction X → Y has ΔG° = +17.1 kJ/mol. An enzyme couples it to a second reaction with ΔG° = −28.5 kJ/mol, so that the two always take place together. What is K for the combined reaction? Use RT ln 10 = 5.7 kJ/mol.",
+      "options": {
+        "a": "0.0010",
+        "b": "0.010",
+        "c": "100",
+        "d": "100,000"
+      },
+      "key": "c",
+      "hint": "How do free energy changes combine when two reactions are added? How many times does 5.7 fit into the total?",
+      "explanation": "The combined ΔG° is 17.1 − 28.5 = −11.4 kJ/mol. Since ΔG° = −RT ln K, log K = 11.4/5.7 = 2, and K = 100. X → Y alone has K = 10⁻³, and the second reaction alone has K = 10⁵. The product of the two is 10², which agrees. Losing the sign of the total gives 0.010.",
+      "sources": [
+        "os_chem_16_4"
       ]
     }
   ]
