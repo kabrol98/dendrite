@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.two_routes_to_norleucine",
+  "section": "CP",
+  "title": "Two routes to a labeled amino acid",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_org_20_7",
+      "title": "Organic Chemistry: 20.7 Chemistry of Nitriles",
+      "url": "https://openstax.org/books/organic-chemistry/pages/20-7-chemistry-of-nitriles"
+    },
+    {
+      "id": "os_org_19_8",
+      "title": "Organic Chemistry: 19.8 Nucleophilic Addition of Amines: Imine and Enamine Formation",
+      "url": "https://openstax.org/books/organic-chemistry/pages/19-8-nucleophilic-addition-of-amines-imine-and-enamine-formation"
+    },
+    {
+      "id": "w_strecker",
+      "title": "Wikipedia: Strecker amino acid synthesis",
+      "url": "https://en.wikipedia.org/wiki/Strecker_amino_acid_synthesis"
+    },
+    {
+      "id": "os_org_26_3",
+      "title": "Organic Chemistry: 26.3 Synthesis of Amino Acids",
+      "url": "https://openstax.org/books/organic-chemistry/pages/26-3-synthesis-of-amino-acids"
+    },
+    {
+      "id": "os_org_22_7",
+      "title": "Organic Chemistry: 22.7 Alkylation of Enolate Ions",
+      "url": "https://openstax.org/books/organic-chemistry/pages/22-7-alkylation-of-enolate-ions"
+    },
+    {
+      "id": "os_chem_4_4",
+      "title": "Chemistry 2e: 4.4 Reaction Yields",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-4-reaction-yields"
+    },
+    {
+      "id": "os_org_5_8",
+      "title": "Organic Chemistry: 5.8 Racemic Mixtures and the Resolution of Enantiomers",
+      "url": "https://openstax.org/books/organic-chemistry/pages/5-8-racemic-mixtures-and-the-resolution-of-enantiomers"
+    },
+    {
+      "id": "os_org_11_3",
+      "title": "Organic Chemistry: 11.3 Characteristics of the SN2 Reaction",
+      "url": "https://openstax.org/books/organic-chemistry/pages/11-3-characteristics-of-the-sn2-reaction"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Norleucine, CH₃CH₂CH₂CH₂CH(NH₂)COOH, has a molar mass of 131 g/mol and isn't found in normal proteins. This makes it a convenient standard, since a known amount can be added to a protein sample before its amino acids are measured. A version that contains heavy isotopes is even better for work with a mass spectrometer. A laboratory compared two routes to it. In both, ¹³C and ¹⁵N are each one mass unit heavier than the common isotopes, and every atom not mentioned has its usual mass."
+    },
+    {
+      "kind": "text",
+      "text": "Route A starts with unlabeled pentanal, CH₃CH₂CH₂CH₂CHO. It is stirred with ¹⁵N-labeled ammonium chloride and with potassium cyanide whose carbon is ¹³C. Ammonia and the aldehyde form an imine, and cyanide adds to it to give an aminonitrile, RCH(NH₂)CN. Hot aqueous acid then turns the nitrile group into a COOH group and releases its nitrogen as ammonium."
+    },
+    {
+      "kind": "text",
+      "text": "Route B starts with a malonate diester, (EtOOC)₂CHNHCOCH₃, in which both C=O carbons of the ester groups are ¹³C. Nothing else is labeled. A strong base removes the hydrogen from the central carbon, and the resulting anion reacts with 1-bromobutane. Hot aqueous acid splits both esters and the amide, and one of the two COOH groups is lost as CO₂. Table 1 gives the yields."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Yield and optical rotation for each route",
+      "columns": [
+        "Route",
+        "First step (%)",
+        "Second step (%)",
+        "Rotation of product"
+      ],
+      "rows": [
+        [
+          "A",
+          "80",
+          "75",
+          "0°"
+        ],
+        [
+          "B",
+          "70",
+          "90",
+          "0°"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In route A the first step gives the aminonitrile, and in route B it gives the alkylated diester. The labeled compound in shortest supply sets the cost, so the other reactants were used in excess. In route A, each aminonitrile molecule takes up one ammonium ion. The product of each route was purified without separating its mirror-image forms, because a mass spectrometer can't tell them apart. The laboratory notes that neither product could be used to study an enzyme that accepts only one of the two forms, unless the forms were separated first."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.two_routes_to_norleucine.q1",
+      "topic": "amino_acid_synthesis",
+      "subtopic": "Tracing labels through a synthesis",
+      "needs_passage": true,
+      "prompt": "What is the molar mass of the norleucine made by route A?",
+      "options": {
+        "a": "131 g/mol",
+        "b": "132 g/mol",
+        "c": "133 g/mol",
+        "d": "134 g/mol"
+      },
+      "key": "c",
+      "hint": "Which atoms of the product come from ammonium, and which from cyanide? What happens to the nitrogen of the nitrile?",
+      "explanation": "The amino nitrogen comes from the labeled ammonium and adds one unit. The carbon of the cyanide becomes the carbon of the COOH group and adds another, for 131 + 2 = 133. The nitrogen of the cyanide wasn't labeled, and it leaves as ammonium in the second step in any case. Counting only one of the two labels gives 132.",
+      "sources": [
+        "os_org_20_7",
+        "os_org_19_8",
+        "w_strecker"
+      ]
+    },
+    {
+      "id": "cp.p.two_routes_to_norleucine.q2",
+      "topic": "amino_acid_synthesis",
+      "subtopic": "Carbon dioxide lost from a malonate",
+      "needs_passage": true,
+      "prompt": "In route B, where are the ¹³C atoms after the second step?",
+      "options": {
+        "a": "Half in the COOH group of norleucine and half in the CO₂",
+        "b": "Half in the COOH group and half on the carbon that holds NH₂",
+        "c": "All in the CO₂, with none in the norleucine",
+        "d": "All in the COOH group of norleucine, with none in the CO₂"
+      },
+      "key": "a",
+      "hint": "How many COOH groups does each molecule have after the esters are split? How many stay?",
+      "explanation": "Each alkylated diester has two labeled ester carbons on one central carbon. Splitting the esters gives two COOH groups, and one of them leaves as CO₂. The other stays as the COOH group of norleucine. Half of the label is therefore lost. The central carbon, which ends up holding the NH₂ group, was not labeled, and the carbons don't change places.",
+      "sources": [
+        "os_org_26_3",
+        "os_org_22_7"
+      ]
+    },
+    {
+      "id": "cp.p.two_routes_to_norleucine.q3",
+      "topic": "stoichiometry",
+      "subtopic": "Yield over two steps",
+      "needs_passage": true,
+      "prompt": "How much ¹⁵N-labeled ammonium chloride is needed to make 12 mmol of norleucine by route A, if it is the limiting reactant?",
+      "options": {
+        "a": "12 mmol",
+        "b": "15 mmol",
+        "c": "16 mmol",
+        "d": "20 mmol"
+      },
+      "key": "d",
+      "hint": "What fraction of the starting ammonium ends up in the product after both steps?",
+      "explanation": "The yields multiply: 0.80 × 0.75 = 0.60. Each molecule of product keeps one labeled nitrogen, so 12 mmol ÷ 0.60 = 20 mmol is needed. Dividing by only one yield gives 15 or 16 mmol. Check: 20 mmol gives 16 mmol of aminonitrile, and 75% of that is 12 mmol.",
+      "sources": [
+        "os_chem_4_4"
+      ]
+    },
+    {
+      "id": "cp.p.two_routes_to_norleucine.q4",
+      "topic": "amino_acid_synthesis",
+      "subtopic": "Why the product is racemic",
+      "needs_passage": false,
+      "prompt": "An achiral aldehyde, ammonia and cyanide give an aminonitrile, RCH(NH₂)CN, that shows no optical rotation. What is the reason?",
+      "options": {
+        "a": "The NH₂ group flips quickly between two shapes at the nitrogen atom",
+        "b": "Cyanide adds equally well to either face of the flat C=N group",
+        "c": "The carbon that holds the NH₂ group has two identical groups on it",
+        "d": "Cyanide adds from one face only, and a second cyanide then inverts the product"
+      },
+      "key": "b",
+      "hint": "What is the shape of the intermediate that cyanide attacks? Is there anything chiral near it?",
+      "explanation": "The imine carbon is sp² hybridized and flat. With nothing chiral in the mixture, cyanide approaches from both faces at the same rate, so both mirror-image products form in equal amounts and their rotations cancel. The carbon in the product holds four different groups, H, NH₂, CN and R, so it is a chirality center. Inversion at the nitrogen does happen, but it doesn't change the configuration at carbon.",
+      "sources": [
+        "os_org_26_3",
+        "os_org_5_8"
+      ]
+    },
+    {
+      "id": "cp.p.two_routes_to_norleucine.q5",
+      "topic": "amino_acid_synthesis",
+      "subtopic": "Choosing a route for a crowded side chain",
+      "needs_passage": true,
+      "prompt": "The laboratory now wants an amino acid whose side chain is a tert-butyl group, C(CH₃)₃. Which route is the better choice?",
+      "options": {
+        "a": "Route B, because its acid step would turn a straight chain into a branched one",
+        "b": "Route B, because its anion can replace bromide on a tertiary carbon",
+        "c": "Route A, because its cyanide can replace bromide on a tertiary carbon",
+        "d": "Route A, because its new bonds form at the carbon of an aldehyde"
+      },
+      "key": "d",
+      "hint": "Which starting material supplies the side chain in each route? By what kind of reaction does it join?",
+      "explanation": "Route A would start with (CH₃)₃CCHO. Ammonia and cyanide add to its C=O carbon, and the crowded carbon next to it isn't attacked. Route B needs the malonate anion to displace bromide from (CH₃)₃CBr. An SN2 reaction can't take place at a tertiary carbon, and the strong base would instead cause elimination. Route A uses no alkyl bromide at all.",
+      "sources": [
+        "os_org_11_3",
+        "os_org_26_3",
+        "os_org_19_8"
+      ]
+    }
+  ]
+}
