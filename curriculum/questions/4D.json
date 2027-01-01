@@ -959,7 +959,7 @@
       "id": "4d.q.two_echoes_from_one_layer",
       "topic": "sound",
       "subtopic": "Ultrasound echoes",
-      "prompt": "An ultrasound pulse enters the body and passes straight through a layer of tissue. A weak echo returns from the front of the layer after 26 μs, and a much stronger one from its back after 46 μs. Sound travels at 1500 m/s in the layer. How thick is it, and where do the materials on the two sides of a boundary differ more in acoustic impedance?",
+      "prompt": "An ultrasound pulse enters the body and passes straight through a layer of tissue. A weak echo returns from the front of the layer after 26 μs, and a much stronger one from its back after 46 μs. Sound travels at 1500 m/s in the layer. How thick is it, and at which boundary is the difference in acoustic impedance larger, as a fraction of the sum of the two impedances?",
       "options": {
         "a": "1.5 cm thick, with the larger difference at the back",
         "b": "3.0 cm thick, with the larger difference at the back",
@@ -968,7 +968,7 @@
       },
       "key": "a",
       "hint": "What path does the second echo travel that the first one doesn't? And what makes a boundary send back more of the sound?",
-      "explanation": "The second echo takes 20 μs longer, because it crosses the layer twice. The extra path is 1500 × 20 × 10⁻⁶ = 0.030 m, so the layer is half of that, 1.5 cm. More sound is reflected where the acoustic impedance changes more. The back sends the stronger echo even though some of the sound was already turned back at the front, so the change there is larger. The value 3.0 cm counts both crossings.",
+      "explanation": "The second echo takes 20 μs longer, because it crosses the layer twice. The extra path is 1500 × 20 × 10⁻⁶ = 0.030 m, so the layer is half of that, 1.5 cm. The value 3.0 cm counts both crossings. The share of the sound that a boundary reflects grows with the impedance difference divided by the sum. The back sends the stronger echo even though its sound travels farther and some was already turned back at the front, so that fraction is larger at the back.",
       "sources": [
         "os_phys_17_7"
       ]
@@ -1005,7 +1005,7 @@
       },
       "key": "d",
       "hint": "Look at where the largest swing is, before and after. Then look at how large it is.",
-      "explanation": "Both times the largest swing comes at 2 Hz, so the natural frequency hasn't moved. Its size fell from 9 to 3 cm, because damping takes energy out of the sign and less of it builds up. A new natural frequency would have moved the peak: at 2 Hz the swing would be small, and another frequency would give the largest one.",
+      "explanation": "Of the three frequencies tested, 2 Hz still gives the largest swing, so the natural frequency is still near 2 Hz. It may have shifted a little, which three readings can't rule out. The swing there fell from 9 to 3 cm, because damping takes energy out of the sign and less of it builds up. Removing damping would have made that swing larger. A natural frequency below 1 Hz would make the swing at 1 Hz the largest of the three, and one above 3 Hz would do the same for 3 Hz.",
       "sources": [
         "os_phys_16_8"
       ]
@@ -1070,7 +1070,7 @@
       "id": "4d.q.lemon_behind_two_filters",
       "topic": "light",
       "subtopic": "Color of objects",
-      "prompt": "White light passes through a filter that absorbs only blue light. It then passes through a second filter that absorbs only green light. What is left falls on a lemon, whose skin reflects red and green light and absorbs blue. What color does the lemon look?",
+      "prompt": "White light made of a red, a green and a blue beam passes through a filter that absorbs only blue light. It then passes through a second filter that absorbs only green light. What is left falls on a lemon, whose skin reflects red and green light and absorbs blue. What color does the lemon look?",
       "options": {
         "a": "Black",
         "b": "Red",
@@ -1078,7 +1078,7 @@
         "d": "Green"
       },
       "key": "b",
-      "hint": "Treat white light as a mix of three primary colors. What is left after each step?",
+      "hint": "Follow the three beams one step at a time. Which of them reach the lemon, and what does its skin do with them?",
       "explanation": "The first filter leaves red and green, and the second takes away the green. Only red light reaches the lemon. Its skin reflects red, so the lemon looks red. It looks yellow in white light because it reflects red and green together, but there is no green here to reflect. It would look black only if it absorbed the one color that reaches it.",
       "sources": [
         "os_phys_26_3"
@@ -1097,7 +1097,7 @@
       },
       "key": "a",
       "hint": "Is it the wavelength, the width of the opening, or how they compare that decides the spreading?",
-      "explanation": "The first dark direction is where sin θ = λ/D, so the spreading depends on the wavelength divided by the width. That ratio is 2/3 for the microwaves, 1/2 for the sound, 1/10 for the ultrasound and only 0.006 for the light. The slit for the light is the narrowest opening, and the sound has the longest wavelength, but neither fact is enough by itself.",
+      "explanation": "For a slit, the first dark direction is where sin θ = λ/D, so the spreading depends on the wavelength divided by the width. That ratio is 2/3 for the microwaves, 1/2 for the sound, 1/10 for the ultrasound and only 0.006 for the light. A round hole spreads a wave about 1.2 times as much as a slit of the same width, which still leaves the ultrasound far behind. The slit for the light is the narrowest opening, and the sound has the longest wavelength, but neither fact is enough by itself.",
       "sources": [
         "os_phys_27_5",
         "os_phys_27_2"
@@ -1208,7 +1208,7 @@
       },
       "key": "c",
       "hint": "Which two of the compounds have an O–H group? Do both kinds absorb in the same place?",
-      "explanation": "The C=O band is common to all three, so the O–H region has to decide. The O–H of a carboxylic acid gives a very broad band from about 2500 to 3300 cm⁻¹, which fits bottle 2. The O–H of an ordinary alcohol absorbs at 3400 cm⁻¹ or a little higher, so bottle 1 holds the hydroxy ketone. The ester has no O–H, which matches bottle 3.",
+      "explanation": "The C=O band is common to all three, so the O–H region has to decide. The O–H of a carboxylic acid gives a very broad band from about 2500 to 3300 cm⁻¹, which fits bottle 2. The O–H of an ordinary alcohol absorbs near 3400 cm⁻¹, so bottle 1 holds the hydroxy ketone. The ester has no O–H, which matches bottle 3.",
       "sources": [
         "os_org_20_8",
         "os_org_12_7"
@@ -1273,7 +1273,7 @@
       "id": "4d.q.red_and_blue_pulse_race",
       "topic": "optics",
       "subtopic": "Dispersion",
-      "prompt": "A red pulse and a blue pulse of light enter a straight glass fiber 3.0 km long at the same moment and travel along its axis. The index of refraction is 1.50 for the red light and 1.52 for the blue. Which pulse comes out first, and by how much? (c = 3.0 × 10⁸ m/s)",
+      "prompt": "A red pulse and a blue pulse of light enter a straight glass fiber 3.0 km long at the same moment and travel along its axis. Take the speed of each pulse as c/n, with n = 1.50 for the red light and 1.52 for the blue. Which pulse comes out first, and by how much? (c = 3.0 × 10⁸ m/s)",
       "options": {
         "a": "Red, by 15 μs",
         "b": "Neither, because both are light",
