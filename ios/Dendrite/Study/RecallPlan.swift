@@ -156,7 +156,10 @@ final class RecallPlan {
 
     /// Logged lessons, by topic and title.
     private static func lessons(_ study: StudyModel) -> [String: String] {
-        Dictionary(study.lessons.map { ($0.topicID, study.title(of: $0.topicID)) }) { first, _ in first }
+        // Runs many times while a screen is drawn, so it goes through the history and the topics only once.
+        let logged = Set(study.history.entries.lazy.filter { $0.observation.body == .exposure }.map(\.observation.topicID))
+        let titles = Dictionary(study.curriculum.topics.lazy.filter { logged.contains($0.id) }.map { ($0.id, $0.aliases.first ?? $0.id) }) { first, _ in first }
+        return logged.reduce(into: titles) { if $0[$1] == nil { $0[$1] = $1 } }
     }
 
     /// Today's list, by what was recorded before today. While something cannot be read it is empty and not kept, so it is worked
@@ -248,7 +251,8 @@ final class RecallPlan {
     /// Reviews that don't fit today.
     var waitingNote: String? {
         guard let count = offer?.waiting.count, count > 0 else { return nil }
-        let last = offer?.waiting.compactMap { reviewDays[$0] }.max() ?? 1
+        // Once, since there can be a thousand of them.
+        let days = reviewDays, last = offer?.waiting.compactMap { days[$0] }.max() ?? 1
         return "\(count) more \(last == 1 ? "will wait until tomorrow" : "\(count == 1 ? "is" : "are") spread over the next \(last) days"), the most useful first."
     }
 
