@@ -1,0 +1,352 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.chromosome_organization",
+  "category": "1B",
+  "topic": "chromosome_organization",
+  "title": "Packed away, but not lost",
+  "minutes": 9,
+  "goal": "Explain what holds DNA in its packing, and work out from data whether a stretch of it is open, closed or in use.",
+  "mix_up": "Thinking that packing is fixed, or that an open gene must be an active one. Packing can change, and it is only the first condition.",
+  "conventions": [
+    "Packed and open are shown here as two states. In cells there is a range between them."
+  ],
+  "sources": [
+    {
+      "id": "os_bio_14_2",
+      "title": "Biology 2e, 14.2 DNA Structure and Sequencing",
+      "url": "https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing"
+    },
+    {
+      "id": "os_bio_10_1",
+      "title": "Biology 2e, 10.1 Cell Division",
+      "url": "https://openstax.org/books/biology-2e/pages/10-1-cell-division"
+    },
+    {
+      "id": "os_bio_16_3",
+      "title": "Biology 2e, 16.3 Eukaryotic Epigenetic Gene Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/16-3-eukaryotic-epigenetic-gene-regulation"
+    },
+    {
+      "id": "os_bio_16_4",
+      "title": "Biology 2e, 16.4 Eukaryotic Transcription Gene Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/16-4-eukaryotic-transcription-gene-regulation"
+    },
+    {
+      "id": "lt_8_04",
+      "title": "Basic Cell and Molecular Biology, 8.4: Genes and Chromatin in Eukaryotes (LibreTexts)",
+      "url": "https://bio.libretexts.org/Bookshelves/Cell_and_Molecular_Biology/Basic_Cell_and_Molecular_Biology_(Bergtrom)/08%3A_DNA_Chromosomes_and_Chromatin/8.04%3A_Genes_and_Chromatin_in_Eukaryotes"
+    },
+    {
+      "id": "lt_3_01",
+      "title": "Fundamentals of Cell Biology, 3.1: Chromatin and Chromosomes (LibreTexts)",
+      "url": "https://bio.libretexts.org/Bookshelves/Cell_and_Molecular_Biology/Fundamentals_of_Cell_Biology_(Dalton_and_Young)/03%3A_DNA_Chromosomes_and_the_Interphase_Nucleus/3.01%3A_Chromatin_and_Chromosomes"
+    },
+    {
+      "id": "wp_nucleosome",
+      "title": "Nucleosome (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Nucleosome"
+    },
+    {
+      "id": "wp_hetero",
+      "title": "Heterochromatin (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Heterochromatin"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.chromosome_organization.claim.charge",
+      "text": "DNA is negatively charged because of its phosphates. Histones are rich in basic amino acids, and DNA wraps tightly around them.",
+      "sources": [
+        "os_bio_14_2"
+      ]
+    },
+    {
+      "id": "lesson.chromosome_organization.claim.salt",
+      "text": "Very salty water loosens DNA from histones in a test tube. Lowering the salt lets nucleosomes form again.",
+      "sources": [
+        "wp_nucleosome",
+        "lt_8_04"
+      ]
+    },
+    {
+      "id": "lesson.chromosome_organization.claim.slide",
+      "text": "Nucleosomes can slide along DNA and uncover a stretch of it.",
+      "sources": [
+        "os_bio_16_3"
+      ]
+    },
+    {
+      "id": "lesson.chromosome_organization.claim.reversible",
+      "text": "Chromatin packing is reversible and changes with gene expression and the cell cycle.",
+      "sources": [
+        "os_bio_10_1"
+      ]
+    },
+    {
+      "id": "lesson.chromosome_organization.claim.access",
+      "text": "In closed chromatin, RNA polymerase and transcription factors can't reach the DNA.",
+      "sources": [
+        "os_bio_16_3"
+      ]
+    },
+    {
+      "id": "lesson.chromosome_organization.claim.factors",
+      "text": "In eukaryotes, RNA polymerase also needs transcription factors before it can start.",
+      "sources": [
+        "os_bio_16_4"
+      ]
+    },
+    {
+      "id": "lesson.chromosome_organization.claim.two_kinds",
+      "text": "Some regions, such as those around centromeres, are packed in nearly all cells. Others hold genes and are packed only in cells that don't use them.",
+      "sources": [
+        "lt_3_01",
+        "wp_hetero"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Held by charge",
+      "teach": [
+        "DNA is long, thin and negatively charged, because every phosphate in its backbone carries a negative charge. Histones are small proteins with many positively charged amino acids. The two attract each other, and the DNA winds around a core of eight histones. One wound core is a nucleosome.",
+        "Most of this grip is on the backbone, which is the same from one end of the DNA to the other. The bases, which differ, face mostly inward."
+      ],
+      "claims": [
+        "lesson.chromosome_organization.claim.charge"
+      ],
+      "question": {
+        "id": "lesson.chromosome_organization.any_dna_will_do",
+        "prompt": "Human histones are mixed with DNA from a bacterium, which has no such histones of its own. Nucleosomes form. Why does this work?",
+        "options": {
+          "a": "Bacterial DNA contains the same genes as human DNA",
+          "b": "Bacterial DNA has the same charged backbone as human DNA",
+          "c": "Histones read the bases and find a matching sequence",
+          "d": "Histones form covalent bonds with any DNA they meet"
+        },
+        "key": "b",
+        "hint": "What part of the DNA do histones mostly hold on to? Does that part depend on where the DNA came from?",
+        "replies": {
+          "a": "Not quite. The sequences of the two are very different. What do all DNA molecules share, whatever their genes are?",
+          "b": "Yes. The histones mostly hold the negative phosphates, and these are the same in all DNA. So histones can package nearly any sequence, though they do sit more easily on some than on others.",
+          "c": "Not quite. If histones needed a matching sequence, could they package a whole genome? Look for something that is the same all along the DNA.",
+          "d": "Not quite. The winding can be undone without cutting anything. What kind of attraction acts between a positive protein and a negative backbone?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Three questions for a silent gene",
+      "teach": [
+        "A wound or tightly packed stretch of DNA is hard for other proteins to reach. But the packing can change. Nucleosomes can slide along the DNA, and whole regions can loosen or tighten again. The DNA isn't altered by this.",
+        "So if a gene makes no RNA in some cell, there are several possible reasons. Take them in order, as in the example."
+      ],
+      "worked_example": [
+        "A gene makes RNA in one cell type but not in another. Ask three questions about the silent cell.",
+        "Is the gene there, unchanged? Test the DNA: yes. Body cells nearly all keep the whole genome.",
+        "Can proteins reach its promoter? Test: no, a nucleosome sits on it. That is enough to explain the silence.",
+        "If the promoter could be reached, a third question would be left: are the right transcription factors present?"
+      ],
+      "claims": [
+        "lesson.chromosome_organization.claim.slide",
+        "lesson.chromosome_organization.claim.reversible",
+        "lesson.chromosome_organization.claim.access",
+        "lesson.chromosome_organization.claim.factors"
+      ],
+      "question": {
+        "id": "lesson.chromosome_organization.open_but_silent",
+        "prompt": "In another cell type, the same gene is intact and its promoter is exposed, just as in the cells that use it. Still, no RNA is made. What is the most likely reason?",
+        "options": {
+          "a": "The gene was deleted when the cell became specialized",
+          "b": "The promoter is wound too tightly for proteins to reach",
+          "c": "A transcription factor that the gene needs is missing",
+          "d": "The histones have been replaced by other proteins"
+        },
+        "key": "c",
+        "hint": "Go through the three questions in the example. Which ones does the prompt already answer?",
+        "replies": {
+          "a": "Not quite. The prompt says that the gene is intact. Which question comes after that one?",
+          "b": "Not quite. That would stop it. But what does the prompt say about the promoter in these cells?",
+          "c": "Yes. The gene is there and its promoter can be reached, so the third question is left. Polymerase needs the right transcription factors to start. An open gene can be used, but that doesn't mean it is in use.",
+          "d": "Not quite. Nothing in the prompt suggests that. If the promoter is exposed in the same way, does it matter here what the histones are like?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Which comes first?",
+      "teach": [
+        "You can measure openness with an enzyme that cuts DNA only where it can reach it. The more often a promoter is cut, the more open it is. Measure RNA from the same cells, and you can see the two change over time.",
+        "Two things that rise together might be cause and effect in either direction. To find out, look at what happens when one of them is blocked."
+      ],
+      "claims": [
+        "lesson.chromosome_organization.claim.access",
+        "lesson.chromosome_organization.claim.reversible",
+        "lesson.chromosome_organization.claim.slide",
+        "lesson.chromosome_organization.claim.factors"
+      ],
+      "question": {
+        "id": "lesson.chromosome_organization.opening_before_rna",
+        "scenario": "A hormone is added to cells at time 0. The table shows how often the promoter of one gene is cut, and how much RNA the gene makes. In the last column, a drug blocked RNA polymerase from the start.",
+        "table": {
+          "columns": [
+            "Minutes",
+            "Promoter cut",
+            "RNA made (% of maximum)",
+            "Promoter cut, polymerase blocked"
+          ],
+          "rows": [
+            [
+              "0",
+              "5%",
+              "0",
+              "5%"
+            ],
+            [
+              "20",
+              "60%",
+              "3",
+              "58%"
+            ],
+            [
+              "60",
+              "65%",
+              "100",
+              "64%"
+            ]
+          ]
+        },
+        "prompt": "What do the results show about this gene?",
+        "options": {
+          "a": "Transcription opens the promoter, so the two start together",
+          "b": "The promoter opens first, but only if RNA is being made",
+          "c": "The hormone makes RNA without any change in the promoter",
+          "d": "The promoter opens first, and it opens even without transcription"
+        },
+        "key": "d",
+        "hint": "Compare the two middle columns with the last one. Does opening need RNA to be made?",
+        "replies": {
+          "a": "Not quite. Look at the row for 20 minutes. Is there RNA yet? And how open is the promoter?",
+          "b": "Not quite. The first half fits. For the second half, look at the last column. What happened to the promoter when no RNA could be made?",
+          "c": "Not quite. RNA does appear. But read down the second column. Does the promoter stay as it was?",
+          "d": "Yes. At 20 minutes the promoter is already open and there is hardly any RNA. With polymerase blocked it opens just as much. So opening doesn't depend on transcription here, and it gives the other proteins a way in."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Always packed, or packed for now",
+      "teach": [
+        "Tightly packed DNA is called heterochromatin, and loosely packed DNA is euchromatin. But heterochromatin comes in two kinds.",
+        "Some of it is packed in nearly every cell. This is mostly repeated DNA with few genes, as around the centromeres, where chromosomes are held during cell division. The rest holds genes that this cell type isn't using. In another cell type, the same stretch may be open."
+      ],
+      "claims": [
+        "lesson.chromosome_organization.claim.two_kinds",
+        "lesson.chromosome_organization.claim.reversible"
+      ],
+      "question": {
+        "id": "lesson.chromosome_organization.two_packed_regions",
+        "prompt": "Region 1 is tightly packed in liver, muscle and nerve cells. Region 2 is tightly packed in liver and nerve cells but open in muscle cells. What is the best guess?",
+        "options": {
+          "a": "Region 1 is repeated DNA, and region 2 holds genes used in muscle",
+          "b": "Region 1 holds genes used in all cells, and region 2 is repeated DNA",
+          "c": "Region 1 was lost in liver cells, and region 2 was lost in muscle cells",
+          "d": "Region 1 and region 2 both hold genes that no cell uses"
+        },
+        "key": "a",
+        "hint": "One region changes from cell type to cell type and the other doesn't. What would each kind of DNA do?",
+        "replies": {
+          "a": "Yes. A region that is packed everywhere is likely to be structural, such as the repeats near a centromere. One that opens only in muscle most likely holds genes that muscle cells use.",
+          "b": "Not quite. Genes that every cell uses have to be reached in every cell. Would they be tightly packed in all three?",
+          "c": "Not quite. Packed DNA is still there. Does either region disappear in any of the cells?",
+          "d": "Not quite. That could fit a region that is always packed. What does it mean that the other one is open in muscle?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Histones are positive and DNA is negative. The grip is mostly on the backbone, so nearly any sequence can be wound up.",
+    "Packing hides DNA without changing it, and it can be undone.",
+    "An open promoter can be used. It also takes the right transcription factors to start.",
+    "Some DNA is packed in nearly all cells. Other regions are packed only where their genes aren't used."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.chromosome_organization.claim.charge",
+        "lesson.chromosome_organization.claim.salt"
+      ],
+      "question": {
+        "id": "lesson.chromosome_organization.histones_in_strong_salt",
+        "scenario": "In a test tube, chromatin is placed in very salty water, and its DNA comes loose from the histones. When the salt is slowly removed, nucleosomes form again on the same whole DNA.",
+        "prompt": "Why does strong salt have this effect?",
+        "options": {
+          "a": "Its ions crowd around the charges and weaken the attraction",
+          "b": "Its ions cut the DNA between one nucleosome and the next",
+          "c": "Its ions break the peptide bonds that join the histones' amino acids",
+          "d": "Its ions take the negative phosphates out of the backbone"
+        },
+        "key": "a",
+        "hint": "The DNA and the histones are unharmed afterward. What can salt do to an attraction between opposite charges?",
+        "replies": {
+          "a": "Yes. Positive ions gather around the phosphates, and negative ions around the histones. Each side then feels less of the other's charge. Take the salt away and the attraction returns, so the DNA winds up again.",
+          "b": "Not quite. If the DNA were cut, would it come back as the same long piece when the salt is removed?",
+          "c": "Not quite. If the histones fell apart into pieces, could they form nucleosomes again? What does salt do without breaking covalent bonds?",
+          "d": "Not quite. The phosphates are covalently bonded into the backbone. If they were gone, would the strand still be whole?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.chromosome_organization.claim.access",
+        "lesson.chromosome_organization.claim.slide",
+        "lesson.chromosome_organization.claim.reversible"
+      ],
+      "question": {
+        "id": "lesson.chromosome_organization.same_damage_slower_repair",
+        "scenario": "UV light causes the same amount of damage in two regions of a cell's DNA. Repair enzymes then remove it. A drug that loosens chromatin is given to some of the cells. It doesn't affect the repair enzymes themselves.",
+        "table": {
+          "columns": [
+            "Region",
+            "Damage left after 12 hours, untreated",
+            "Damage left after 12 hours, with the drug"
+          ],
+          "rows": [
+            [
+              "A",
+              "10%",
+              "9%"
+            ],
+            [
+              "B",
+              "55%",
+              "13%"
+            ]
+          ]
+        },
+        "prompt": "What best explains the difference between the two regions in untreated cells?",
+        "options": {
+          "a": "Region B was damaged more heavily than region A",
+          "b": "Region B is packed more tightly, so repair enzymes reach it less easily",
+          "c": "Region B contains genes that code for slower repair enzymes",
+          "d": "Region B has no repair, because packed DNA can't be reached at all"
+        },
+        "key": "b",
+        "hint": "Look at what the drug changes, and at which region it helps.",
+        "replies": {
+          "a": "Not quite. The scenario gives the same amount of damage in both. What else could make repair slower in one place?",
+          "b": "Yes. The drug loosens the packing, and the gap nearly disappears. So packing was what slowed repair in B. Packing gets in the way of any protein that needs to reach the DNA, and not only of transcription.",
+          "c": "Not quite. The same enzymes of the cell work on both regions. What is different about the place where they have to work?",
+          "d": "Not quite. Look at region B in untreated cells again. Is all of the damage still there after 12 hours?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "1b.dna_histone_unit",
+    "1b.loose_vs_dense_chromatin",
+    "1b.chromosome_end_repeats"
+  ]
+}

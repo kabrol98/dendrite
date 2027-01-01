@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.transcription",
+  "category": "1B",
+  "topic": "transcription",
+  "title": "In the gene, in the mRNA, or in the protein?",
+  "minutes": 8,
+  "goal": "Say which parts of a human gene end up in the mRNA and which in the protein, and predict what a change in each part does.",
+  "mix_up": "Thinking that transcription starts at the start codon and ends at the stop codon, or that everything in a gene reaches the protein.",
+  "conventions": [
+    "This lesson describes genes that RNA polymerase II transcribes. Some other genes, such as those for tRNA, have promoters inside the copied part.",
+    "Some books define exons as coding sequence only. Here, an exon is any part that stays in the mature mRNA, including the UTRs."
+  ],
+  "sources": [
+    {
+      "id": "os_bio_15_2",
+      "title": "Biology 2e, 15.2 Prokaryotic Transcription",
+      "url": "https://openstax.org/books/biology-2e/pages/15-2-prokaryotic-transcription"
+    },
+    {
+      "id": "os_bio_15_4",
+      "title": "Biology 2e, 15.4 RNA Processing in Eukaryotes",
+      "url": "https://openstax.org/books/biology-2e/pages/15-4-rna-processing-in-eukaryotes"
+    },
+    {
+      "id": "os_bio_15_1",
+      "title": "Biology 2e, 15.1 The Genetic Code",
+      "url": "https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code"
+    },
+    {
+      "id": "os_bio_16_5",
+      "title": "Biology 2e, 16.5 Eukaryotic Post-transcriptional Gene Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/16-5-eukaryotic-post-transcriptional-gene-regulation"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.transcription.claim.promoter",
+      "text": "RNA polymerase is brought to a promoter, which usually lies just before the place where transcription starts.",
+      "sources": [
+        "os_bio_15_2"
+      ]
+    },
+    {
+      "id": "lesson.transcription.claim.promoter_rate",
+      "text": "The promoter's sequence affects how often the gene is transcribed.",
+      "sources": [
+        "os_bio_15_2"
+      ]
+    },
+    {
+      "id": "lesson.transcription.claim.start_site",
+      "text": "The first nucleotide of the RNA comes from the transcription start site. DNA before it is called upstream.",
+      "sources": [
+        "os_bio_15_2"
+      ]
+    },
+    {
+      "id": "lesson.transcription.claim.utrs",
+      "text": "The mRNA has untranslated stretches before the start codon and after the stop codon.",
+      "sources": [
+        "os_bio_15_4",
+        "os_bio_16_5"
+      ]
+    },
+    {
+      "id": "lesson.transcription.claim.introns",
+      "text": "Introns are transcribed and then cut out of the RNA in the nucleus. The exons are joined.",
+      "sources": [
+        "os_bio_15_4"
+      ]
+    },
+    {
+      "id": "lesson.transcription.claim.codons",
+      "text": "From the start codon, the mRNA is read three bases at a time until a stop codon, which adds no amino acid.",
+      "sources": [
+        "os_bio_15_1"
+      ]
+    },
+    {
+      "id": "lesson.transcription.claim.end_signal",
+      "text": "In a human gene, the RNA is cut after the AAUAAA signal, which sets where the mRNA ends. A tail of A's is then added.",
+      "sources": [
+        "os_bio_15_4"
+      ]
+    },
+    {
+      "id": "lesson.transcription.claim.mostly_silent_introns",
+      "text": "Most of an intron's sequence can change without affecting the protein.",
+      "sources": [
+        "os_bio_15_4"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "The promoter stays behind",
+      "teach": [
+        "RNA polymerase doesn't start copying at the first DNA it touches. It is brought to a promoter, and it begins a little farther on, at the transcription start site. Everything before that site stays in the DNA.",
+        "So the promoter has two effects and no more. It sets where copying begins and how often it happens. Its own sequence isn't in the RNA, so it can't be in the protein either."
+      ],
+      "claims": [
+        "lesson.transcription.claim.promoter",
+        "lesson.transcription.claim.promoter_rate",
+        "lesson.transcription.claim.start_site"
+      ],
+      "question": {
+        "id": "lesson.transcription.stronger_promoter",
+        "scenario": "Gene A's promoter is replaced with a stronger one from gene B. The swapped DNA ends just before gene A's transcription start site. Transcription still begins at the same base.",
+        "prompt": "How will the RNA made from gene A change?",
+        "options": {
+          "a": "There will be more of it, with a new stretch at its front",
+          "b": "There will be more of it, with the same sequence",
+          "c": "There will be the same amount, with a new sequence",
+          "d": "There will be the same amount, and it will last longer"
+        },
+        "key": "b",
+        "hint": "Two things to check: how often copying starts, and where it starts.",
+        "replies": {
+          "a": "Not quite. More is right. For a new stretch to appear, copying would have to begin somewhere else. What does the scenario say about the start site?",
+          "b": "Yes. Polymerase starts more often, and at the same place, so there are more copies of the same RNA. The new promoter itself is never copied.",
+          "c": "Not quite. A new sequence would need a change in the DNA that gets copied. Which part of the DNA was replaced?",
+          "d": "Not quite. How long an RNA lasts depends on the RNA. Has the RNA itself changed? And what does a stronger promoter do?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "The mRNA is longer than its message",
+      "teach": [
+        "Transcription starts well before the start codon. So an mRNA opens with a stretch that isn't translated, called the 5' untranslated region, or 5' UTR. The ribosome begins at the start codon, somewhere inside the mRNA.",
+        "The other end is similar. The stop codon tells the ribosome to stop. It means nothing to RNA polymerase, which copies straight past it. The stretch after the stop codon is the 3' UTR. So “start” and “stop” codons are signals for translation only."
+      ],
+      "claims": [
+        "lesson.transcription.claim.utrs",
+        "lesson.transcription.claim.codons",
+        "lesson.transcription.claim.start_site",
+        "lesson.transcription.claim.end_signal"
+      ],
+      "question": {
+        "id": "lesson.transcription.insert_before_the_start_codon",
+        "scenario": "In a human gene, 45 base pairs are inserted between the transcription start site and the start codon. The insert has no ATG in it. Nothing else changes, and ribosomes still begin at the gene's usual start codon.",
+        "prompt": "What happens to the mRNA and the protein?",
+        "options": {
+          "a": "The mRNA is 45 bases longer, and the protein is unchanged",
+          "b": "The mRNA is 45 bases longer, and the protein is 15 amino acids longer",
+          "c": "The mRNA is unchanged, and the protein is unchanged",
+          "d": "The mRNA is unchanged, and the protein is 15 amino acids longer"
+        },
+        "key": "a",
+        "hint": "Place the insert on a line with the transcription start site and the start codon. Ask about the mRNA first, then about the protein.",
+        "replies": {
+          "a": "Yes. The insert lies after the transcription start site, so it is copied. It lies before the start codon, so the ribosome doesn't translate it. The reading frame is set by the AUG, which comes later.",
+          "b": "Not quite. The mRNA part is right. 45 bases would be 15 codons if they were read. Where does the ribosome start reading?",
+          "c": "Not quite. The protein part is right. But does copying begin before or after the insert?",
+          "d": "Not quite. An amino acid can come only from bases that are in the mRNA. So could the protein change while the mRNA doesn't?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Count down from gene to protein",
+      "teach": [
+        "Human genes have one more layer. Introns are copied into the RNA, and then they are cut out before the mRNA leaves the nucleus. The exons that stay are joined together.",
+        "Exons aren't all message, because the two UTRs are in them as well. So from gene to protein there are three subtractions: introns, UTRs and the stop codon."
+      ],
+      "worked_example": [
+        "A human gene's RNA is 5,000 bases long when first made. Its introns add up to 3,200. The 5' UTR has 150 bases and the 3' UTR has 450. How long is the protein? Leave out the added tail.",
+        "Take away the introns: 5,000 − 3,200 = 1,800 bases of mature mRNA.",
+        "Take away the UTRs: 1,800 − 150 − 450 = 1,200 bases from start codon to stop codon.",
+        "Divide by three: 1,200 ÷ 3 = 400 codons. The last is a stop codon, so there are 399 amino acids."
+      ],
+      "claims": [
+        "lesson.transcription.claim.introns",
+        "lesson.transcription.claim.utrs",
+        "lesson.transcription.claim.codons"
+      ],
+      "question": {
+        "id": "lesson.transcription.amino_acids_from_a_transcript",
+        "prompt": "Another RNA is 4,000 bases long when first made. Its introns add up to 2,500 bases. Its UTRs are 200 and 400 bases long. How many amino acids does the protein have?",
+        "options": {
+          "a": "299",
+          "b": "300",
+          "c": "499",
+          "d": "899"
+        },
+        "key": "a",
+        "hint": "Subtract what never gets translated. Then turn bases into codons, and check what the last codon does.",
+        "replies": {
+          "a": "Yes. 4,000 − 2,500 − 600 = 900 bases, which is 300 codons. The last one is a stop codon, so 299 amino acids are joined.",
+          "b": "Not quite. You are one step away. What does the last of these codons add to the chain?",
+          "c": "Not quite. This divides the whole mature mRNA into codons. Which parts of it does the ribosome not translate?",
+          "d": "Not quite. This counts the bases between start and stop as if each were an amino acid. How many bases make a codon?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Find the missing piece",
+      "teach": [
+        "Now run it backward. If you delete a piece of a gene, the products show where the piece was. No RNA at all points to the promoter. A shorter mRNA means that the piece was in an exon. A shorter protein means that it was between the start and stop codons.",
+        "Look at each product in turn, and keep the mRNA and the protein apart."
+      ],
+      "claims": [
+        "lesson.transcription.claim.promoter",
+        "lesson.transcription.claim.introns",
+        "lesson.transcription.claim.utrs",
+        "lesson.transcription.claim.codons",
+        "lesson.transcription.claim.mostly_silent_introns"
+      ],
+      "question": {
+        "id": "lesson.transcription.deletion_with_no_effect",
+        "scenario": "Three different 60-base-pair pieces are deleted from a human gene, one at a time. The table compares each product with that of the normal gene.",
+        "table": {
+          "columns": [
+            "Deletion",
+            "First RNA made",
+            "Mature mRNA",
+            "Protein"
+          ],
+          "rows": [
+            [
+              "1",
+              "None",
+              "None",
+              "None"
+            ],
+            [
+              "2",
+              "60 shorter",
+              "60 shorter",
+              "Normal"
+            ],
+            [
+              "3",
+              "60 shorter",
+              "Normal",
+              "Normal"
+            ]
+          ]
+        },
+        "prompt": "Deletion 3 removes 60 base pairs, as the others do. Where was this piece most likely?",
+        "options": {
+          "a": "In the promoter",
+          "b": "In the 5' or 3' UTR",
+          "c": "In the middle of an intron",
+          "d": "Between the start and stop codons of an exon"
+        },
+        "key": "c",
+        "hint": "The piece was transcribed but left no gap in the mature mRNA. What happens to an RNA between those two stages?",
+        "replies": {
+          "a": "Not quite. Deletion 1 may be a piece of the promoter. What happened to the RNA there, and is it the same for deletion 3?",
+          "b": "Not quite. That would leave the protein alone, which fits. But are the UTRs still in the mature mRNA?",
+          "c": "Yes. The first RNA is 60 bases shorter, so the piece was transcribed. The mature mRNA is normal, so the piece was going to be cut out anyway. That is an intron. Deleting one of its ends could have spoiled the splicing.",
+          "d": "Not quite. Losing 60 bases there would take 20 amino acids with it. Is the protein shorter?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "The promoter decides where and how often copying starts. It isn't copied into the RNA.",
+    "The first RNA holds everything from the transcription start site on: UTRs, coding stretches and introns.",
+    "Introns are cut out. The UTRs stay in the mRNA but aren't translated.",
+    "Start and stop codons are signals for the ribosome, and not for RNA polymerase."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.transcription.claim.codons",
+        "lesson.transcription.claim.utrs",
+        "lesson.transcription.claim.end_signal"
+      ],
+      "question": {
+        "id": "lesson.transcription.stop_codon_lost",
+        "scenario": "A mutation changes one base in a gene, turning the normal stop codon into a codon for serine. In the 3' UTR, 30 codons further on, there is another stop codon in the same reading frame.",
+        "prompt": "How do the mRNA and the protein compare with normal?",
+        "options": {
+          "a": "Both the mRNA and the protein are longer",
+          "b": "The mRNA is longer, and the protein is the same length",
+          "c": "The mRNA is the same length, and the protein is longer",
+          "d": "The mRNA is the same length, and the protein is shorter"
+        },
+        "key": "c",
+        "hint": "Which machine uses a stop codon? Ask what each of the two machines does when it reaches the changed spot.",
+        "replies": {
+          "a": "Not quite. You are right about the protein. But does RNA polymerase look for stop codons to know where to end?",
+          "b": "Not quite. Changing one base for another doesn't lengthen the DNA that is copied. And what does the ribosome do when its usual signal is missing?",
+          "c": "Yes. RNA polymerase never used the stop codon, so the mRNA ends where it always did. The ribosome reads on into the 3' UTR until it meets another stop codon in its frame.",
+          "d": "Not quite. A shorter protein would come from a stop codon that appears too early. What has happened to the stop codon here?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.transcription.claim.promoter",
+        "lesson.transcription.claim.introns",
+        "lesson.transcription.claim.utrs"
+      ],
+      "question": {
+        "id": "lesson.transcription.pairs_but_not_translated",
+        "scenario": "Researchers take mature mRNA from the cytoplasm of human cells. They find that a short piece of template DNA from the gene pairs perfectly with it, along the piece's whole length. Yet changing that piece of the gene has no effect on the protein's amino acids.",
+        "prompt": "Which piece did they most likely pick?",
+        "options": {
+          "a": "A piece of the promoter",
+          "b": "A piece just before the start codon",
+          "c": "A piece from the middle of an intron",
+          "d": "A piece just after the start codon"
+        },
+        "key": "b",
+        "hint": "Two things must be true. The sequence is still in the mature mRNA, and the ribosome doesn't translate it.",
+        "replies": {
+          "a": "Not quite. Is the promoter's sequence found in any RNA from this gene?",
+          "b": "Yes. A piece just before the start codon is in the 5' UTR. It stays in the mature mRNA, so the DNA can pair with it, but the ribosome starts after it. Not every exon base is part of the message.",
+          "c": "Not quite. It isn't translated, which fits. But what happened to introns before the mRNA reached the cytoplasm?",
+          "d": "Not quite. It would pair with the mRNA. But what does the ribosome do with the bases that come after the start codon?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "1b.transcription_start_site_binding",
+    "1b.transcribe_a_template",
+    "1b.mrna_processing_steps",
+    "1b.intron_removal_machine",
+    "1b.many_proteins_one_gene",
+    "1b.mrna_polymerase"
+  ]
+}

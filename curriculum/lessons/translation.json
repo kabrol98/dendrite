@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.translation",
+  "category": "1B",
+  "topic": "translation",
+  "title": "Which end of the protein comes first?",
+  "minutes": 8,
+  "goal": "Match each stretch of an mRNA to its place in the protein, and work out which parts exist at any moment during translation.",
+  "mix_up": "Losing track of direction: which end of the protein is made first, and where each new amino acid is added.",
+  "sources": [
+    {
+      "id": "os_bio_15_5",
+      "title": "Biology 2e, 15.5 Ribosomes and Protein Synthesis",
+      "url": "https://openstax.org/books/biology-2e/pages/15-5-ribosomes-and-protein-synthesis"
+    },
+    {
+      "id": "os_bio_15_1",
+      "title": "Biology 2e, 15.1 The Genetic Code",
+      "url": "https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code"
+    },
+    {
+      "id": "os_bio_3_4",
+      "title": "Biology 2e, 3.4 Proteins",
+      "url": "https://openstax.org/books/biology-2e/pages/3-4-proteins"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.translation.claim.direction",
+      "text": "Ribosomes read mRNA from 5' to 3' and build the protein from its amino end to its carboxyl end.",
+      "sources": [
+        "os_bio_15_5"
+      ]
+    },
+    {
+      "id": "lesson.translation.claim.in_order",
+      "text": "The order of codons in the mRNA matches the order of amino acids in the protein.",
+      "sources": [
+        "os_bio_15_1"
+      ]
+    },
+    {
+      "id": "lesson.translation.claim.new_bond",
+      "text": "The amino group of the incoming amino acid bonds to the carboxyl end of the chain.",
+      "sources": [
+        "os_bio_15_5"
+      ]
+    },
+    {
+      "id": "lesson.translation.claim.ends",
+      "text": "The two ends of a finished chain differ: one has a free amino group and the other a free carboxyl group.",
+      "sources": [
+        "os_bio_3_4"
+      ]
+    },
+    {
+      "id": "lesson.translation.claim.start_codon",
+      "text": "A start codon, found toward the mRNA's 5' end, is where translation begins.",
+      "sources": [
+        "os_bio_15_1"
+      ]
+    },
+    {
+      "id": "lesson.translation.claim.many_ribosomes",
+      "text": "Many ribosomes translate one mRNA at the same time.",
+      "sources": [
+        "os_bio_15_5"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Front of the message, front of the protein",
+      "teach": [
+        "A ribosome starts near the 5' end of an mRNA and moves toward the 3' end. It joins amino acids in the order of the codons it meets.",
+        "The first amino acid keeps its amino group free, so the end that is made first is called the amino end, or N-terminus. The last one keeps its carboxyl group free, and that end is the carboxyl end, or C-terminus. Keep one line in mind: 5' end of the message, amino end of the protein."
+      ],
+      "claims": [
+        "lesson.translation.claim.direction",
+        "lesson.translation.claim.in_order",
+        "lesson.translation.claim.ends"
+      ],
+      "question": {
+        "id": "lesson.translation.one_quarter_done",
+        "prompt": "A ribosome has joined 50 of a protein's 200 amino acids. Which part of the protein exists so far?",
+        "options": {
+          "a": "The carboxyl end, from codons nearest the 5' end",
+          "b": "The amino end, from codons nearest the 5' end",
+          "c": "The carboxyl end, from codons nearest the 3' end",
+          "d": "The amino end, from codons nearest the 3' end"
+        },
+        "key": "b",
+        "hint": "Where on the message does the ribosome begin? Then ask which group the very first amino acid leaves free.",
+        "replies": {
+          "a": "Not quite. You have the right part of the message. Now think of the first amino acid. Which of its two groups is used to join the second one?",
+          "b": "Yes. The ribosome began near the 5' end and has read the first 50 codons. The first amino acid still has its free amino group, so this piece is the amino end.",
+          "c": "Not quite. The ribosome moves toward the 3' end. Has it read those codons yet?",
+          "d": "Not quite. You have the right end of the protein. But which codons has the ribosome passed by the time it has joined 50?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "New ones join at the carboxyl end",
+      "teach": [
+        "Each new amino acid arrives on a tRNA. The tRNA is attached to its carboxyl group, so only its amino group is free to react. The ribosome joins that amino group to the carboxyl end of the chain.",
+        "So the chain can't grow at its amino end. Everything made early stays at one end, and everything made late is at the other. The new amino acid also brings the next carboxyl group, ready for the one after it."
+      ],
+      "claims": [
+        "lesson.translation.claim.new_bond",
+        "lesson.translation.claim.direction"
+      ],
+      "question": {
+        "id": "lesson.translation.no_amino_group",
+        "prompt": "An altered amino acid has no amino group but is still loaded onto a tRNA. That tRNA brings it to the ribosome at the 10th codon. What happens?",
+        "options": {
+          "a": "It joins, but the 11th amino acid can't be added to it",
+          "b": "It joins at the amino end of the chain instead",
+          "c": "It can't be joined, so the chain stays 9 amino acids long",
+          "d": "It joins as usual, because its carboxyl group is enough"
+        },
+        "key": "c",
+        "hint": "Which group on the new amino acid takes part in the bond that joins it to the chain?",
+        "replies": {
+          "a": "Not quite. To take the next one, it would need a carboxyl group, and it has that. Go back one step. What does it need in order to join in the first place?",
+          "b": "Not quite. The chain's amino end is at the far side of the chain, and the ribosome never adds there. Which group does the chain offer at its growing end?",
+          "c": "Yes. The new amino acid has to offer its amino group to the chain's carboxyl end. Without one there is no peptide bond, so the chain stops at 9.",
+          "d": "Not quite. Its carboxyl group is holding on to the tRNA. What does the chain's growing end need from the newcomer?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "What exists when?",
+      "teach": [
+        "Because the protein is made in a fixed order, you can say what exists at any moment. Number the amino acids from the amino end. Amino acid number 100 is the 100th to be joined.",
+        "So the time at which a part appears depends on its number. A part is complete only when its last amino acid, the one with the highest number, has been joined."
+      ],
+      "worked_example": [
+        "A ribosome joins 5 amino acids per second. It is making a protein of 300 amino acids. What exists after 20 seconds?",
+        "20 × 5 = 100, so amino acids 1 to 100 have been joined. These are the amino end.",
+        "Number 300, at the carboxyl end, is joined last: 300 ÷ 5 = 60 seconds after the start.",
+        "So at 20 seconds the front third of the protein exists, and the rest of it doesn't yet."
+      ],
+      "claims": [
+        "lesson.translation.claim.in_order",
+        "lesson.translation.claim.direction"
+      ],
+      "question": {
+        "id": "lesson.translation.when_is_the_site_complete",
+        "prompt": "At the same speed of 5 amino acids per second, a protein of 400 amino acids is made. A metal ion binds to a site made of amino acids 40 and 210. When are both parts of the site first present?",
+        "options": {
+          "a": "After 8 seconds",
+          "b": "After 34 seconds",
+          "c": "After 42 seconds",
+          "d": "After 80 seconds"
+        },
+        "key": "c",
+        "hint": "Which of the two is joined later? How long does the ribosome take to reach it?",
+        "replies": {
+          "a": "Not quite. That is when number 40 is joined. Is the other part of the site there yet?",
+          "b": "Not quite. This is the time between the two. When did the ribosome start counting?",
+          "c": "Yes. 210 ÷ 5 = 42 seconds. Number 40 has been there since 8 seconds, but the site needs both. The rest of the chain isn't needed for it.",
+          "d": "Not quite. That is when the whole chain is done. Do the amino acids after 210 belong to the site?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Order from unfinished chains",
+      "teach": [
+        "Many ribosomes read one mRNA at the same time, and each is at a different place. If you stop all of them at once, you get chains of every length.",
+        "All of those chains start at the amino end, and they stop at different points. That makes them useful. A part that is found in nearly every chain must be near the end that is made first."
+      ],
+      "claims": [
+        "lesson.translation.claim.many_ribosomes",
+        "lesson.translation.claim.direction"
+      ],
+      "question": {
+        "id": "lesson.translation.order_the_three_parts",
+        "scenario": "A drug stops every ribosome on the mRNAs for one protein at the same moment. The unfinished chains are collected and tested for three parts of the protein, P, Q and R. Each test detects a part only if all of that part has been made.",
+        "table": {
+          "columns": [
+            "Part",
+            "Share of unfinished chains that contain it"
+          ],
+          "rows": [
+            [
+              "P",
+              "21%"
+            ],
+            [
+              "Q",
+              "94%"
+            ],
+            [
+              "R",
+              "58%"
+            ]
+          ]
+        },
+        "prompt": "What is the order of the three parts, from the amino end to the carboxyl end?",
+        "options": {
+          "a": "P, Q, R",
+          "b": "Q, R, P",
+          "c": "P, R, Q",
+          "d": "R, P, Q"
+        },
+        "key": "b",
+        "hint": "Which part would you find even in a fairly short chain?",
+        "replies": {
+          "a": "Not quite. That is the order in the table. Use the percentages instead. Which part have most of the chains already made?",
+          "b": "Yes. 94% of the chains contain Q, so it is made early, near the amino end. R comes next, at 58%. Only 21% have got as far as P, so it is nearest the carboxyl end.",
+          "c": "Not quite. You have sorted them by percentage, but from the lowest up. Is a rare part made early or late?",
+          "d": "Not quite. R is in about half of the chains. Is there a part that is in more of them?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "The ribosome moves from 5' to 3' on the mRNA and makes the amino end of the protein first.",
+    "Each new amino acid uses its amino group to join the chain's carboxyl end.",
+    "An unfinished chain has its amino end already, and its carboxyl end is still to come.",
+    "To find when a part is complete, look at its highest-numbered amino acid."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.translation.claim.direction",
+        "lesson.translation.claim.in_order"
+      ],
+      "question": {
+        "id": "lesson.translation.tag_for_whole_proteins",
+        "scenario": "A lab makes a protein in bacteria. Some ribosomes fall off before they finish, so there are also shorter chains. The lab adds codons for a short tag that sticks to beads. Only chains with the tag will stick, and the lab wants only complete proteins.",
+        "prompt": "Where should the tag go, and why?",
+        "options": {
+          "a": "At the amino end, because the tag is then made first",
+          "b": "At the amino end, because unfinished chains lack that end",
+          "c": "At the carboxyl end, because the tag then slows the ribosome",
+          "d": "At the carboxyl end, because only finished chains have that end"
+        },
+        "key": "d",
+        "hint": "Draw a chain whose ribosome fell off halfway. Which end does it have?",
+        "replies": {
+          "a": "Not quite. It would be made first, that's true. So which chains would carry it: finished ones, unfinished ones, or both?",
+          "b": "Not quite. Check with a drawing. Which part of the protein has been made by the time a ribosome falls off halfway?",
+          "c": "Not quite. The right end, but the speed isn't what matters. Which chains would have a tag in that place?",
+          "d": "Yes. A ribosome that falls off early never reaches the codons for the carboxyl end. So a chain that sticks by its tag must be complete at that end. With the tag at the amino end, broken-off chains would stick too."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.translation.claim.start_codon",
+        "lesson.translation.claim.direction",
+        "lesson.translation.claim.in_order"
+      ],
+      "question": {
+        "id": "lesson.translation.message_cut_in_two",
+        "scenario": "An mRNA is cut once, in the middle of its coding stretch. Both pieces are added to a test-tube system with ribosomes and everything else needed for translation. The 3' piece contains no AUG, and in this system ribosomes begin only at AUG.",
+        "prompt": "What do the ribosomes make?",
+        "options": {
+          "a": "The amino half of the protein, from the 5' piece",
+          "b": "The carboxyl half of the protein, from the 3' piece",
+          "c": "Both halves of the protein, one from each piece",
+          "d": "Neither half, because each piece lacks something"
+        },
+        "key": "a",
+        "hint": "For each piece, ask whether a ribosome can begin on it.",
+        "replies": {
+          "a": "Yes. Only the 5' piece has the start codon. Ribosomes begin there and read to the cut, which gives the front of the protein: its amino half.",
+          "b": "Not quite. Those codons do stand for the carboxyl half. But what does a ribosome need before it can read them?",
+          "c": "Not quite. Both pieces hold codons. Do both of them have a place where a ribosome can begin?",
+          "d": "Not quite. One piece has no stop codon, and the other has no start codon. Which of these keeps a ribosome from making any chain at all?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "1b.ribosome_sites",
+    "1b.finding_the_start",
+    "1b.peptide_bond_catalyst",
+    "1b.trna_charging_enzyme",
+    "1b.signal_sequence_job",
+    "1b.bacterial_ribosome_size"
+  ]
+}

@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.biotechnology",
+  "category": "1B",
+  "topic": "biotechnology",
+  "title": "Two primers choose the target",
+  "minutes": 8,
+  "goal": "Work out from two primers what PCR will copy, and read what a band, a missing band or an early signal tells you.",
+  "mix_up": "Thinking that PCR copies all the DNA in the tube, or that both primers pair with the same strand.",
+  "conventions": [
+    "Real PCR falls a little short of doubling in each cycle, and it levels off in late cycles."
+  ],
+  "sources": [
+    {
+      "id": "os_org_28_8",
+      "title": "Organic Chemistry, 28.8 The Polymerase Chain Reaction",
+      "url": "https://openstax.org/books/organic-chemistry/pages/28-8-the-polymerase-chain-reaction"
+    },
+    {
+      "id": "os_bio_17_1",
+      "title": "Biology 2e, 17.1 Biotechnology",
+      "url": "https://openstax.org/books/biology-2e/pages/17-1-biotechnology"
+    },
+    {
+      "id": "os_bio_14_4",
+      "title": "Biology 2e, 14.4 DNA Replication in Prokaryotes",
+      "url": "https://openstax.org/books/biology-2e/pages/14-4-dna-replication-in-prokaryotes"
+    },
+    {
+      "id": "lt_suza_2",
+      "title": "Molecular Plant Breeding, 2: Markers and Sequencing (LibreTexts)",
+      "url": "https://bio.libretexts.org/Sandboxes/admin/Molecular_Plant_Breeding_(Suza_and_Lamkey)/02%3A_Markers_and_Sequencing"
+    },
+    {
+      "id": "wp_pcr_variants",
+      "title": "Variants of PCR (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Variants_of_PCR"
+    },
+    {
+      "id": "lt_11_04",
+      "title": "Bio-OER, 11.4: Quantitative Nucleic Acid Measurement (LibreTexts)",
+      "url": "https://bio.libretexts.org/Bookshelves/Biotechnology/Bio-OER_(CUNY)/11%3A_Gene_Expression/11.04%3A_Quantitative_Nucleic_Acid_Measurement"
+    },
+    {
+      "id": "wp_qpcr",
+      "title": "Real-time polymerase chain reaction (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Real-time_polymerase_chain_reaction"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.biotechnology.claim.specific",
+      "text": "PCR copies a chosen stretch of DNA, and the primers match the two ends of it.",
+      "sources": [
+        "os_bio_17_1"
+      ]
+    },
+    {
+      "id": "lesson.biotechnology.claim.extend",
+      "text": "DNA polymerase can only add nucleotides to the 3' end of a strand that is already paired, such as a primer.",
+      "sources": [
+        "os_bio_14_4",
+        "os_org_28_8"
+      ]
+    },
+    {
+      "id": "lesson.biotechnology.claim.two_strands",
+      "text": "Each of the two primers pairs with a different strand of the target.",
+      "sources": [
+        "os_org_28_8"
+      ]
+    },
+    {
+      "id": "lesson.biotechnology.claim.mismatch",
+      "text": "Under strict conditions, a primer whose 3' end doesn't match the DNA isn't extended.",
+      "sources": [
+        "lt_suza_2",
+        "wp_pcr_variants"
+      ]
+    },
+    {
+      "id": "lesson.biotechnology.claim.doubling",
+      "text": "While PCR runs well, the target roughly doubles in each cycle. So the cycle at which a signal appears shows how much target there was at the start.",
+      "sources": [
+        "lt_11_04",
+        "wp_qpcr"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Only the stretch between",
+      "teach": [
+        "A PCR tube may hold a whole genome. What gets copied depends on two primers, short pieces of DNA of about 20 bases each. Polymerase can't start a strand by itself. It can only lengthen a primer that is already paired.",
+        "The first copies start at a primer and run on past the target. But when such a copy is copied in turn, the new strand stops where the first one began, at the other primer. From then on, strands that start at one primer and end at the other double in every cycle, and they soon outnumber everything else."
+      ],
+      "claims": [
+        "lesson.biotechnology.claim.specific",
+        "lesson.biotechnology.claim.extend"
+      ],
+      "question": {
+        "id": "lesson.biotechnology.length_of_the_copies",
+        "scenario": "A tube holds the DNA of a bacterium with a genome of 5 million base pairs. Both primers pair inside one gene, which is 1,400 base pairs long. From the outer end of one primer to the outer end of the other is 250 base pairs.",
+        "prompt": "How long are nearly all the copies after 30 cycles?",
+        "options": {
+          "a": "250 base pairs",
+          "b": "1,400 base pairs",
+          "c": "5 million base pairs",
+          "d": "Many lengths, from 250 base pairs up"
+        },
+        "key": "a",
+        "hint": "Where does a new strand begin? If its template is itself a copy, where must it end?",
+        "replies": {
+          "a": "Yes. Each strand begins at one primer and, once copies are being copied, ends at the other. So the length is set by the outer ends of the primers, and the gene's own ends play no part.",
+          "b": "Not quite. How could polymerase know where a gene begins and ends? Look for what sets the two ends of a copy.",
+          "c": "Not quite. For that, polymerase would have to go around the whole chromosome within one short cycle. What kind of copy doubles in every cycle?",
+          "d": "Not quite. Strands that run on past the target do form, a few more in each cycle. But which strands double each time?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Facing each other",
+      "teach": [
+        "The two DNA strands run in opposite directions, and a primer is always lengthened at its 3' end. So if the two primers pair with opposite strands, they can be lengthened toward each other, across the target.",
+        "That is what makes doubling possible. Each new strand then contains the place where the other primer pairs. Picture the primers as two arrows with their heads at the 3' ends. The heads must point at each other."
+      ],
+      "claims": [
+        "lesson.biotechnology.claim.two_strands",
+        "lesson.biotechnology.claim.extend"
+      ],
+      "question": {
+        "id": "lesson.biotechnology.primers_facing_away",
+        "prompt": "A student orders two primers that pair with opposite strands of a long, linear DNA. By mistake, their 3' ends point away from each other. What happens to the stretch between them?",
+        "options": {
+          "a": "It is copied as usual, but in the opposite direction",
+          "b": "It is copied, but only half as fast as usual",
+          "c": "It isn't copied, because the primers pair with each other",
+          "d": "It isn't copied, because both primers are lengthened away from it"
+        },
+        "key": "d",
+        "hint": "Draw the two arrows on the DNA. From each arrowhead, continue the line in the direction it points.",
+        "replies": {
+          "a": "Not quite. Every new strand grows from 5' to 3'. From these primers, would a growing strand ever enter the stretch between them?",
+          "b": "Not quite. Half the speed would mean that one of the primers is lengthened across the stretch. In which direction does each one grow?",
+          "c": "Not quite. The mistake is in the direction. Nothing here says that the primers match each other. Where does the polymerase go from each 3' end?",
+          "d": "Yes. Polymerase adds only at the 3' ends, and both of them lead outward. New strands form on either side, but they don't include the other primer's site, so nothing doubles."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Write the two primers",
+      "teach": [
+        "You can work out both primers from the top strand alone, written from 5' to 3'. The left primer has the same sequence as the start of the top strand. It pairs with the bottom strand and is lengthened to the right.",
+        "The right primer has to pair with the end of the top strand. So take the partner of each base, and then turn the result around so that it reads from 5' to 3'."
+      ],
+      "worked_example": [
+        "The top strand of a target is 5'-GATCC … TTGAC-3'. Real primers are longer, but use five bases here.",
+        "Left primer: the same as the start, 5'-GATCC-3'.",
+        "Right primer: the partners of 5'-TTGAC-3' are 3'-AACTG-5'.",
+        "Turn that around: 5'-GTCAA-3'."
+      ],
+      "claims": [
+        "lesson.biotechnology.claim.two_strands",
+        "lesson.biotechnology.claim.extend"
+      ],
+      "question": {
+        "id": "lesson.biotechnology.write_the_right_primer",
+        "prompt": "The top strand of another target is 5'-CATGA … AGGCT-3'. What is the right primer?",
+        "options": {
+          "a": "5'-AGGCT-3'",
+          "b": "5'-TCCGA-3'",
+          "c": "5'-AGCCT-3'",
+          "d": "5'-TCGGA-3'"
+        },
+        "key": "c",
+        "hint": "Write the last five bases with their ends marked. Put the partners below them, and mark those ends too.",
+        "replies": {
+          "a": "Not quite. That is the top strand's own sequence. Would it pair with the top strand?",
+          "b": "Not quite. You have the right partners. Which end of the primer did you write first?",
+          "c": "Yes. The partners of 5'-AGGCT-3' are 3'-TCCGA-5'. Turned around, that is 5'-AGCCT-3'. Its 3' end points left, back across the target.",
+          "d": "Not quite. You turned the sequence around. Did you also take the partner of each base?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "An early signal means more",
+      "teach": [
+        "If a dye lights up as DNA builds up, you can watch PCR while it runs. Each tube gives a signal once its DNA passes a set level. A tube that starts with more target gets there in fewer cycles.",
+        "The amount of target doubles in each cycle. So a tube that needs one extra cycle began with half as much, and a tube that needs two extra began with a quarter."
+      ],
+      "claims": [
+        "lesson.biotechnology.claim.doubling"
+      ],
+      "question": {
+        "id": "lesson.biotechnology.target_left_after_a_week",
+        "scenario": "A saliva sample is kept warm, and its DNA slowly breaks down. The same volume is tested on three days with the same primers. Assume that the target doubles in every cycle.",
+        "table": {
+          "columns": [
+            "Sample",
+            "Cycle at which the signal appears"
+          ],
+          "rows": [
+            [
+              "Fresh",
+              "21"
+            ],
+            [
+              "After one day",
+              "22"
+            ],
+            [
+              "After one week",
+              "25"
+            ]
+          ]
+        },
+        "prompt": "About how much of the target was left after a week, compared with the fresh sample?",
+        "options": {
+          "a": "One quarter",
+          "b": "One fifth",
+          "c": "One sixteenth",
+          "d": "One twenty-fifth"
+        },
+        "key": "c",
+        "hint": "How many extra cycles did the one-week sample need? Halve once for each of them.",
+        "replies": {
+          "a": "Not quite. One quarter would mean two extra cycles. How many are there between the fresh sample and the one after a week?",
+          "b": "Not quite. Five cycles isn't the difference here, and each cycle counts as a halving. Subtract again, and then halve step by step.",
+          "c": "Yes. It needed 25 − 21 = 4 extra cycles. Halve four times: 1/2, 1/4, 1/8, 1/16. A small difference in cycles stands for a large difference in DNA.",
+          "d": "Not quite. 25 is the cycle number itself. What matters is the difference from the fresh sample."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "PCR copies the stretch from one primer to the other, and not the whole DNA in the tube.",
+    "The primers pair with opposite strands, and their 3' ends face each other.",
+    "The right primer is the partner of the top strand's end, turned around.",
+    "Each extra cycle before the signal appears means half as much target at the start."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.biotechnology.claim.mismatch",
+        "lesson.biotechnology.claim.extend"
+      ],
+      "question": {
+        "id": "lesson.biotechnology.which_version_is_there",
+        "scenario": "A test looks for a one-base variant in a gene that is present in two copies. The primer in tube N matches the normal base at its 3' end, and the one in tube V matches the variant. A mismatched primer isn't lengthened. The control tube copies a different stretch, found in all human DNA.",
+        "table": {
+          "columns": [
+            "Sample",
+            "Tube N",
+            "Tube V",
+            "Control tube"
+          ],
+          "rows": [
+            [
+              "1",
+              "Band",
+              "Band",
+              "Band"
+            ],
+            [
+              "2",
+              "No band",
+              "Band",
+              "Band"
+            ],
+            [
+              "3",
+              "No band",
+              "No band",
+              "No band"
+            ]
+          ]
+        },
+        "prompt": "What can be said about samples 2 and 3?",
+        "options": {
+          "a": "Sample 2 has one variant copy, and sample 3 has none",
+          "b": "Sample 2 has only the variant, and sample 3 can't be read",
+          "c": "Sample 2 has only the variant, and sample 3 has only the normal version",
+          "d": "Sample 2 can't be read, and sample 3 has neither version"
+        },
+        "key": "b",
+        "hint": "First look at the control tube of each sample. What does it tell you about the PCR itself?",
+        "replies": {
+          "a": "Not quite. With one variant copy, there would be a normal copy too. What would tube N show then? For sample 3, look at the control.",
+          "b": "Yes. In sample 2, PCR worked, and only the variant primer was lengthened, so there is no normal copy. In sample 3 even the control failed. Without DNA that can be copied, missing bands say nothing about the gene.",
+          "c": "Not quite. You have sample 2 right. If sample 3 had the normal version and the PCR worked, which tube would show a band?",
+          "d": "Not quite. Sample 2 has a band in its control tube, so the PCR worked there. What about the control tube for sample 3?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.biotechnology.claim.two_strands",
+        "lesson.biotechnology.claim.specific",
+        "lesson.biotechnology.claim.extend"
+      ],
+      "question": {
+        "id": "lesson.biotechnology.which_way_round",
+        "scenario": "A gene has been joined into a plasmid, and it can go in either way round. A lab wants a PCR test for the direction. “In the plasmid” means that a primer pairs with plasmid DNA. In each pair, the 3' ends face each other when the gene is the right way round.",
+        "prompt": "Which pair of primers gives a band only if the gene is the right way round?",
+        "options": {
+          "a": "Both in the plasmid, one on each side of the gene",
+          "b": "Both in the gene, one near each end",
+          "c": "One in the plasmid beside the gene, and one in the gene",
+          "d": "Both in the plasmid, far away from the gene"
+        },
+        "key": "c",
+        "hint": "Draw the plasmid twice, with the gene turned around in the second drawing. Which arrows change direction?",
+        "replies": {
+          "a": "Not quite. Turn the gene around in your drawing. Do these two primers still face each other, and at the same distance?",
+          "b": "Not quite. If the gene turns around, both of these primers turn with it. Do they stop facing each other?",
+          "c": "Yes. The plasmid primer always points toward the gene. The gene's primer turns with the gene, so the two face each other in one direction only. In the other, both pair with the same strand, and no band forms.",
+          "d": "Not quite. These would copy a piece of the plasmid. Does that piece change when the gene is turned around?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "1b.pcr_steps",
+    "1b.pcr_copy_number",
+    "1b.gel_fragment_speed",
+    "1b.dna_from_mrna",
+    "1b.gene_into_plasmid",
+    "1b.chain_terminating_nucleotides"
+  ]
+}
