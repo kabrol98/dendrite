@@ -237,9 +237,9 @@ final class FailingStore: StudyStore, @unchecked Sendable {
     private let store = InMemoryStudyStore()
     var failsToAppend = false
 
-    func append(_ observations: [StudyObservation]) throws {
+    func append(_ observations: [StudyObservation], with setting: SettingChange?) throws {
         if failsToAppend { throw CocoaError(.fileWriteOutOfSpace) }
-        try store.append(observations)
+        try store.append(observations, with: setting)
     }
     func snapshot() throws -> StudySnapshot { store.snapshot() }
     func saveCurriculum(_ curriculum: Curriculum) throws { try store.saveCurriculum(curriculum) }

@@ -216,7 +216,11 @@
         "With little ACTH, the adrenal cortex makes less cortisol of its own.",
         "The cortex isn't damaged. It is getting less of a signal."
       ],
-      "diagram_wanted": "A column: hypothalamus, pituitary, adrenal cortex. Arrows down labeled CRH, then ACTH. An arrow out of the cortex labeled cortisol, with two dashed lines back up to the hypothalamus and the pituitary, each marked with a minus sign.",
+      "picture": {
+        "name": "stress_cortisol_brake",
+        "alt": "Arrows lead from the hypothalamus to the pituitary, labeled CRH, and from the pituitary to the adrenal cortex, labeled ACTH. An arrow out of the cortex leads to cortisol. Two dashed lines run from cortisol back to the hypothalamus and the pituitary, each with a minus sign.",
+        "after_answer": false
+      },
       "claims": [
         "lesson.stress.claim.feedback",
         "lesson.stress.claim.slow"
