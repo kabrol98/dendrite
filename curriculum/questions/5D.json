@@ -642,7 +642,7 @@
       },
       "key": "b",
       "hint": "Look at the compound in the middle. What shape is the key carbon, and does the molecule still know which form it came from?",
-      "explanation": "Oxidation gives 2-butanone, whose C=O carbon is flat and has no configuration, so the R arrangement is lost. Hydride can then add to either face equally well, which gives R and S in equal amounts. An inversion would need an SN2 reaction, where one group is pushed off from behind. NaBH₄ does reduce ketones.",
+      "explanation": "Oxidation gives 2-butanone, whose C=O carbon is flat and has no configuration, so the R arrangement is lost. Nothing else in the flask favors one side, so hydride adds to either face equally well and gives R and S in equal amounts. Getting only one of them would need something that remembers or selects a side. NaBH₄ does reduce ketones.",
       "sources": [
         "os_org_5_11",
         "os_org_17_7",
@@ -921,7 +921,7 @@
       },
       "key": "d",
       "hint": "Decide which of the two can become an enolate. Then ask what that enolate is surrounded by in each case.",
-      "explanation": "Only acetaldehyde has α hydrogens, so only it can form an enolate. The enolate can attack either aldehyde. When acetaldehyde is scarce, nearly every aldehyde around the enolate is benzaldehyde, so the mixed product wins. Added all at once, acetaldehyde would mostly react with itself, because its C=O group is the more reactive of the two.",
+      "explanation": "Only acetaldehyde has α hydrogens, so only it can form an enolate. That enolate can attack either aldehyde. Slow addition keeps acetaldehyde scarce, so the enolate mostly meets benzaldehyde and the mixed product is favored. Adding it all at once gives acetaldehyde more chance to react with itself.",
       "sources": [
         "os_org_23_5"
       ]
@@ -930,7 +930,7 @@
       "id": "5d.q.how_much_enolate",
       "topic": "aldehydes_and_ketones",
       "subtopic": "Acidity of α hydrogens",
-      "prompt": "Acetone has a pKa of about 19. One portion is mixed with an equal amount of hydroxide, whose conjugate acid, water, has a pKa of about 16. Another gets an equal amount of LDA, whose conjugate acid has a pKa of 36. About how much acetone becomes enolate?",
+      "prompt": "Acetone has a pKa of about 19. In one flask it reacts with an equal number of moles of hydroxide, whose conjugate acid has a pKa of about 16. In another it reacts with an equal number of moles of LDA, whose conjugate acid has a pKa of 36. Ignore the solvent and side reactions. About how much acetone becomes enolate?",
       "options": {
         "a": "Less than 5% with hydroxide, and nearly all with LDA",
         "b": "Less than 5% of it with either base",
@@ -939,7 +939,7 @@
       },
       "key": "a",
       "hint": "An acid–base equilibrium favors the side with the weaker acid. Compare acetone with each conjugate acid.",
-      "explanation": "Acetone is a weaker acid than water by about 3 pKa units, so its reaction with hydroxide lies far to the left and only a few percent at most becomes enolate. Acetone is a stronger acid than LDA's conjugate acid by 17 units, so LDA takes the proton almost completely. Both are strong bases, but what counts is the difference in pKa.",
+      "explanation": "With hydroxide, the equilibrium constant is 10 to the power 16 − 19, or 0.001. Starting from equal amounts, the ratio of enolate to acetone is the square root of this, about 0.03, so only about 3% becomes enolate. With LDA the constant is 10 to the power 36 − 19, or 10¹⁷, so nearly all of it does. Both are strong bases, but what counts is the difference in pKa.",
       "sources": [
         "os_org_22_5"
       ]
@@ -1444,7 +1444,7 @@
       "id": "5d.q.acid_that_wont_brominate",
       "topic": "amino_acid_synthesis",
       "subtopic": "Bromination, then ammonia",
-      "prompt": "Four acids are each treated with Br₂ and PBr₃, and then water. Three of them gain a bromine and could be turned into amino acids with ammonia. Which one comes back without a bromine?",
+      "prompt": "Four acids are each treated with Br₂ and PBr₃, and then water. Three of them gain a bromine on the α carbon. Which one comes back without a bromine?",
       "options": {
         "a": "2-Methylpropanoic acid, (CH₃)₂CHCO₂H",
         "b": "Phenylacetic acid, C₆H₅CH₂CO₂H",
@@ -1702,22 +1702,21 @@
       ]
     },
     {
-      "id": "5d.q.who_can_recharge_adp",
+      "id": "5d.q.atp_prepares_an_acid",
       "topic": "nucleotide_roles",
       "subtopic": "ATP and coupled reactions",
-      "prompt": "Making ATP from ADP and phosphate has ΔG°′ = +30.5 kJ/mol. The ΔG°′ for splitting phosphate off each compound below with water is given. Which one could pass its phosphate to ADP in a reaction that is favorable under standard conditions?",
+      "prompt": "At pH 7, a fatty acid's CO₂⁻ group doesn't react with the thiol of coenzyme A. An enzyme first lets the CO₂⁻ attack ATP, and AMP becomes attached to the acid. The thiol then attacks the C=O carbon and a thioester forms. What does the AMP do for the second step?",
       "options": {
-        "a": "Phosphoenolpyruvate, −61.9 kJ/mol",
-        "b": "Fructose 6-phosphate, −15.9 kJ/mol",
-        "c": "Glucose 6-phosphate, −13.8 kJ/mol",
-        "d": "Glycerol 3-phosphate, −9.2 kJ/mol"
+        "a": "It gives the C=O carbon a group that can leave easily",
+        "b": "It gives the thiol a proton, so it attacks more strongly",
+        "c": "It gives off heat, which pushes the thiol onto the acid",
+        "d": "It gives the C=O carbon a second negative charge"
       },
       "key": "a",
-      "hint": "Add the two reactions together for each compound. What sign must the sum have?",
-      "explanation": "The transfer is the sum of losing phosphate and adding it to ADP. For phosphoenolpyruvate that is −61.9 + 30.5 = −31.4 kJ/mol, which is favorable. For the other three the sum is positive. Those compounds do release energy when they lose phosphate, but less than it takes to make ATP.",
+      "hint": "The thiol has to replace something on the C=O carbon. What would it have to push off before ATP reacts, and what after?",
+      "explanation": "Without ATP, the thiol would have to push off an oxygen that carries a full negative charge and leaves very poorly. Once AMP is attached, it can leave as a stable phosphate ion, and the C=O carbon is easier to attack. So ATP helps by joining the acid for a moment. Splitting ATP nearby would only release heat. A proton would make the thiol a weaker attacker, not a stronger one.",
       "sources": [
-        "os_org_29_1",
-        "os_org_29_5"
+        "os_org_21_3"
       ]
     },
     {
@@ -1752,7 +1751,7 @@
       },
       "key": "a",
       "hint": "How many tenfold steps separate the cell from standard conditions? Then ask whether few products or many would favor the reaction.",
-      "explanation": "A ratio of 0.001 is three tenfold steps below 1, so ΔG shifts by 3 × 6 = 18 kJ/mol. Little product and plenty of ATP favor the reaction, so the shift makes ΔG more negative: −30 − 18 = −48 kJ/mol. Shifting the wrong way gives −12. The value −30 holds only under standard conditions.",
+      "explanation": "A ratio of 0.001 is three tenfold steps below 1, so ΔG shifts by 3 × 6 = 18 kJ/mol. Little product and plenty of ATP favor the reaction, so the shift makes ΔG more negative: −30 − 18 = −48 kJ/mol. Shifting the wrong way gives −12. ΔG would be −30 only if the ratio were 1, as it is when all three are at 1 M.",
       "sources": [
         "os_chem_16_4",
         "os_bio_6_4"
@@ -1984,7 +1983,7 @@
       "id": "5d.q.still_high_weeks_later",
       "topic": "lipids",
       "subtopic": "Fat-soluble vitamins",
-      "prompt": "Two people each take a large excess of one vitamin for months and then stop. One person's level is back to normal within days. The other's stays high for weeks. Which pair of vitamins fits, in that order?",
+      "prompt": "Two people each take a large excess of one vitamin for months and then stop. One person's urine carries off most of the extra within days. The other's urine carries off very little, and the level stays high for weeks. Which pair of vitamins fits, in that order?",
       "options": {
         "a": "Vitamin D, then vitamin C",
         "b": "Vitamin C, then vitamin B₆",
@@ -1992,8 +1991,8 @@
         "d": "Vitamin D, then vitamin A"
       },
       "key": "c",
-      "hint": "Where could the body keep a store of each vitamin, and how would it get rid of the extra?",
-      "explanation": "Vitamin C dissolves in water, so the extra is carried off in the urine within a short time. Vitamin D dissolves in fat and builds up in the body's stored lipids, which release it slowly. That is also why too much of a fat-soluble vitamin is more likely to cause harm. Vitamin B₆ is water-soluble, like vitamin C.",
+      "hint": "Which kind of vitamin can leave easily in urine? Where does the other kind go?",
+      "explanation": "Vitamin C dissolves in water, so the extra is soon carried off in the urine. Vitamin D dissolves in fat and builds up in the body's stored lipids, which release it slowly. That is also why too much of a fat-soluble vitamin is more likely to cause harm. Vitamin B₆ dissolves in water. Tissues can hold some of it for weeks, but the extra leaves in the urine, so it doesn't fit the second person.",
       "sources": [
         "os_ap_24_7"
       ]
@@ -2259,21 +2258,21 @@
       ]
     },
     {
-      "id": "5d.q.link_that_hides_both_ends",
+      "id": "5d.q.two_products_from_one_sugar",
       "topic": "sugar_tautomerism",
       "subtopic": "Hemiacetals and acetals",
-      "prompt": "A disaccharide made of two glucose units doesn't reduce Ag⁺, and its optical rotation stays constant in water. After it is warmed with aqueous acid, the solution does reduce Ag⁺. Which carbons of the two units were joined?",
+      "prompt": "Pure α-glucose is warmed in dry methanol with a little HCl. Two main products form. Each has a six-membered ring and one OCH₃ group, and neither reduces a basic solution of Ag⁺. How do the two products differ?",
       "options": {
-        "a": "Carbon 1 of one and carbon 1 of the other",
-        "b": "Carbon 1 of one and carbon 4 of the other",
-        "c": "Carbon 4 of one and carbon 6 of the other",
-        "d": "Carbon 1 of one and carbon 6 of the other"
+        "a": "In the arrangement at carbon 1",
+        "b": "In the arrangement at carbon 2",
+        "c": "One is a hemiacetal, and the other is an acetal",
+        "d": "In which OH group gained the CH₃"
       },
       "key": "a",
-      "hint": "Which carbon must have a free OH for a glucose ring to open? Check both units.",
-      "explanation": "A glucose ring can open to an aldehyde only if carbon 1 is a hemiacetal. This sugar shows no sign of opening, so carbon 1 must be tied up in both units, and a link between the two carbon 1 atoms does that. In the other three, at least one unit keeps a free carbon 1 and would reduce Ag⁺. Acid breaks the link and frees both units.",
+      "hint": "Where must the OCH₃ be if neither product can open to an aldehyde? From which sides could methanol reach that carbon?",
+      "explanation": "Neither product can open to an aldehyde, so carbon 1 no longer has a free OH. In both, the OCH₃ is on carbon 1, which makes it an acetal. Acid first removes the OH there and leaves a flat carbon. Methanol can then attack from either side, which gives an α form and a β form. A hemiacetal could still open and reduce Ag⁺. Nothing happens at carbon 2.",
       "sources": [
-        "os_org_25_8"
+        "os_org_25_6"
       ]
     },
     {
@@ -2569,10 +2568,10 @@
       ]
     },
     {
-      "id": "5d.q.label_lost_from_leftover_ester",
+      "id": "5d.q.label_found_in_leftover_ester",
       "topic": "acid_derivatives",
       "subtopic": "Breaking esters with base",
-      "prompt": "An ester has ¹⁸O in its C=O group only. It is partly split by NaOH in ordinary water, and the ester that remains is collected. Some of it now has ordinary oxygen in its C=O group. What does this suggest?",
+      "prompt": "An ester has ¹⁸O only in its OR group. It is treated briefly with NaOH in water that contains ¹⁸O, and the ester that hasn't split is collected. Some of it now has ¹⁸O in its C=O group as well. What does this suggest?",
       "options": {
         "a": "The OR group leaves first, and hydroxide then joins the cation",
         "b": "Hydroxide adds to the C=O carbon, and that step can be reversed",
@@ -2580,8 +2579,8 @@
         "d": "Hydroxide attacks the alkyl carbon and pushes off the acid part"
       },
       "key": "b",
-      "hint": "The collected ester never finished reacting. What must have happened to it, and then been undone?",
-      "explanation": "Hydroxide adds to the C=O carbon and gives an intermediate with two oxygens that started as C=O and OH. After protons move between them, either one can be lost as the C=O forms again. If the ¹⁸O leaves, ordinary oxygen is left in the ester. In a one-step reaction, or one that starts with OR leaving, any ester that was attacked would have gone on to product.",
+      "hint": "Follow the two oxygen positions separately. Which one has changed, and where could the new oxygen have come from?",
+      "explanation": "Hydroxide from the labeled water adds to the C=O carbon and gives an intermediate that holds both the old C=O oxygen and a new ¹⁸O. After protons move between them, the old oxygen can leave as hydroxide while the ¹⁸O forms the new C=O. The OR group never left, so its own ¹⁸O is still there. If the OR group were lost first, or in the same step, the attacked ester would have gone on to product.",
       "sources": [
         "os_org_21_6",
         "os_org_21_2"
@@ -2864,19 +2863,19 @@
       ]
     },
     {
-      "id": "5d.q.second_way_in_for_electrons",
+      "id": "5d.q.protons_on_the_quinone",
       "topic": "phenols_and_quinones",
       "subtopic": "Quinones as electron carriers",
-      "prompt": "A poison blocks complex I, so mitochondria given only NADH stop using oxygen. A fuel that passes its electrons to complex II, by way of FADH₂, is then added. What should happen?",
+      "prompt": "To become a hydroquinone, ubiquinone needs two electrons and two H⁺. Suppose that it picks up both on the matrix side of the inner mitochondrial membrane, and turns back into the quinone on the other side. What does each round trip do?",
       "options": {
-        "a": "Oxygen use stays at zero, because ubiquinone accepts electrons only from complex I",
-        "b": "Oxygen use starts again, because complex II passes electrons straight to oxygen",
-        "c": "Oxygen use stays at zero, because complex II passes its electrons to complex I",
-        "d": "Oxygen use starts again, because ubiquinone also takes electrons from complex II"
+        "a": "It moves electrons but no H⁺, because H⁺ can't enter a membrane",
+        "b": "It moves H⁺ both ways equally, because the ring ends as it began",
+        "c": "It moves H⁺ into the matrix, because H⁺ follows the electrons to oxygen",
+        "d": "It moves H⁺ out of the matrix, because the ring gives it up on the far side"
       },
       "key": "d",
-      "hint": "Ubiquinone is a meeting point. Which complexes can hand electrons to it?",
-      "explanation": "Ubiquinone collects electrons from both complex I and complex II and delivers them to complex III. The poison closes one entrance and leaves the other open, so electrons reach oxygen again. Complex II sends its electrons around complex I, not through it, and it can't reduce oxygen directly.",
+      "hint": "Write down what the ring is carrying on the way across, and what it is carrying on the way back.",
+      "explanation": "On the way across, the ring carries two H⁺ as part of its two OH groups. When it becomes a quinone again, it loses them on the far side and returns without any. So each trip moves two H⁺ out of the matrix and helps to build the H⁺ gradient. The ring does end as it began, but the H⁺ it carried has changed sides. H⁺ can't cross alone, but it can cross as part of an uncharged molecule.",
       "sources": [
         "os_bio_7_4"
       ]
@@ -3211,7 +3210,7 @@
       },
       "key": "d",
       "hint": "How many oxygens are on that one carbon, and does either of them carry a hydrogen?",
-      "explanation": "The carbon holds two oxygens, each bonded to another carbon, so it is an acetal. Looking at one oxygen at a time would suggest two ethers, and ethers do resist dilute acid. In an acetal, acid and water undo the group and give back a C=O. This carbon has an H, so an aldehyde forms, along with methanol. A hemiacetal would have an OH in place of OCH₃.",
+      "explanation": "The carbon holds two oxygens, each bonded to another carbon, so it is an acetal. Looking at one oxygen at a time would suggest two ethers, and ethers do resist dilute acid. Acid and water remove methanol and leave a hemiacetal, which opens to an aldehyde, because this carbon has an H. The aldehyde's own OH can close the ring again, so the open and closed forms are in equilibrium.",
       "sources": [
         "os_org_19_10"
       ]
@@ -3220,7 +3219,7 @@
       "id": "5d.q.three_oxygen_bridges",
       "topic": "functional_groups",
       "subtopic": "Ethers, esters and acetals",
-      "prompt": "In each of three compounds, one oxygen joins two carbon groups. X reacts with plain water on standing. Y is split only when it is boiled with NaOH. Z isn't changed by either treatment. What are they?",
+      "prompt": "In each of three compounds, one oxygen joins two carbon groups. X reacts with plain water on standing. Y doesn't, but it is split when it is boiled with NaOH. Z isn't changed by either treatment. What are they?",
       "options": {
         "a": "X is an anhydride, Y is an ester and Z is an ether",
         "b": "X is an anhydride, Y is an ether and Z is an ester",
@@ -3229,7 +3228,7 @@
       },
       "key": "a",
       "hint": "Count how many of the two carbons beside the oxygen are part of a C=O group in each possible answer.",
-      "explanation": "In an anhydride the oxygen joins two C=O carbons. It is a good leaving group, so water alone can attack. An ester has one C=O beside the oxygen and needs hot base. An ether has none, so hydroxide has no C=O carbon to attack. The more C=O groups sit beside the bridging oxygen, the more easily the bridge is broken.",
+      "explanation": "In an anhydride, water can attack either C=O carbon, and a stable carboxylate can leave, so plain water is enough. An ester has one C=O group and reacts much more slowly in plain water, but hot base splits it quickly. An ether has no C=O carbon for hydroxide to attack, so neither treatment changes it.",
       "sources": [
         "os_org_21_2",
         "os_org_18_1",
@@ -3267,26 +3266,26 @@
         "d": "An enamine, with two hydrogens on its nitrogen"
       },
       "key": "a",
-      "hint": "The ketone's oxygen leaves with two hydrogens. Where did they come from, and what bond fills the gap?",
-      "explanation": "A primary amine and a ketone form a C=N bond and water. The water takes the ketone's oxygen and both of the nitrogen's hydrogens, so none is left on nitrogen. An amide would need a carboxylic acid or one of its derivatives, with a C=O that stays. An enamine is the usual product when the amine starts with only one hydrogen.",
+      "hint": "A neutral nitrogen has three bonds. How many of them go to carbon once the link has formed?",
+      "explanation": "A primary amine and a ketone form an imine and water. In the imine, nitrogen has a double bond to the old C=O carbon and a single bond to the group it came with. That uses all three of its bonds, so no hydrogen is left on it. An amide would still have a C=O group. An enamine is the usual product when the amine starts with only one hydrogen.",
       "sources": [
         "os_org_19_8"
       ]
     },
     {
-      "id": "5d.q.amides_that_boil_lower",
+      "id": "5d.q.amides_on_a_protein",
       "topic": "functional_groups",
       "subtopic": "Hydrogen bonds between groups",
-      "prompt": "Acetamide, CH₃CONH₂, boils at 221 °C. Replacing its N–H hydrogens with methyl groups, one at a time, makes the molecule heavier but lowers the boiling point to 205 °C and then 165 °C. What best explains the trend?",
+      "prompt": "Part of a protein holds CH₃CONH₂ by accepting one hydrogen bond from it. CH₃CONHCH₃ is held the same way. CH₃CON(CH₃)₂ fits into the same space but isn't held. What has the last amide lost?",
       "options": {
-        "a": "The amide turns into an amine, which has a lower boiling point",
-        "b": "The molecules have fewer hydrogens to give to hydrogen bonds",
-        "c": "The nitrogen becomes charged and repels its neighbors",
-        "d": "The C=O oxygen can no longer accept hydrogen bonds"
+        "a": "A positive charge on its nitrogen at neutral pH",
+        "b": "A hydrogen on nitrogen that it can give away in a hydrogen bond",
+        "c": "A nitrogen that is bonded to the C=O carbon",
+        "d": "A C=O oxygen that can accept a hydrogen bond"
       },
       "key": "b",
-      "hint": "Each molecule has a part that can give a hydrogen bond and a part that can accept one. Which part is changing?",
-      "explanation": "A hydrogen bond needs a hydrogen on N or O and a lone pair on another N or O. Each methyl group takes the place of an N–H hydrogen. With both gone, the molecules can still accept hydrogen bonds at the C=O oxygen but have none to give each other. They are still amides, because the nitrogen is still bonded to the C=O carbon.",
+      "hint": "In this pair, the protein accepts. What must the amide bring, and how much of it does each molecule have?",
+      "explanation": "The protein accepts the hydrogen bond, so the amide must supply a hydrogen on its nitrogen. The three amides have two, one and no such hydrogens. One is enough, which is why the second amide still binds. The last one can still accept a hydrogen bond at its C=O oxygen, but that is the wrong role here. All three are uncharged amides.",
       "sources": [
         "os_org_2_12"
       ]

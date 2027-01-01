@@ -290,16 +290,16 @@
       "id": "6b.q.end_of_the_list_lost",
       "topic": "memory",
       "subtopic": "Short-term memory",
-      "prompt": "People hear a list of 20 words. Group 1 writes down what it remembers at once. Group 2 first counts backward aloud by threes for 45 seconds. Both groups remember the first few words equally well. Where will Group 2 do worse, and why?",
+      "prompt": "Two groups hear a list of 20 words and then wait 15 seconds before they write down what they remember. During the wait, Group 1 silently taps along to a beat, and Group 2 counts the beats aloud. Both groups remember the first few words equally well. Where will Group 2 most likely do worse, and why?",
       "options": {
-        "a": "On the last words, because they were still only in short-term memory",
-        "b": "On no words, because all 20 had been stored once they were heard",
+        "a": "On the last words, because counting aloud stops people from repeating them",
+        "b": "On no words, because all 20 were stored as soon as they were heard",
         "c": "On the middle words, because counting uses up their memory for meaning",
         "d": "On all the words equally, because counting replaces the whole list"
       },
       "key": "a",
-      "hint": "Just after the list ends, which words are being held only for the moment? What does counting aloud prevent?",
-      "explanation": "The first words were repeated the most, and some had reached long-term memory. The last words were still in short-term memory, which lasts about 15 to 30 seconds without rehearsal. Counting aloud fills that time and stops people from repeating the words, so they are lost. Hearing a word isn't enough to store it for good.",
+      "hint": "What can each group do in its head with the words during the wait?",
+      "explanation": "The last words of a list are the ones people can still keep fresh by repeating them silently. Group 1 can do this while tapping. Counting aloud uses the same inner speech, so Group 2 loses some of the last words. It needn't lose all of them, because some may already be in long-term memory. The result for the first words shows that counting doesn't wipe out the whole list.",
       "sources": [
         "os_psy_8_1"
       ]
@@ -839,7 +839,7 @@
         "d": "Her brain has stopped sending breathing signals"
       },
       "key": "a",
-      "hint": "In which stage of sleep do healthy people become unable to move? Which part of that stage is she having?",
+      "hint": "Describe her awareness and her muscles separately. Where else do those two differ so much?",
       "explanation": "Sudden sleep attacks suggest narcolepsy. In this disorder, a strong emotion can bring on a loss of muscle tone, called cataplexy, which is like the paralysis of normal REM sleep. Here it arrives without the sleep. The opposite fault, paralysis that fails to come on during REM sleep, lets people act out their dreams. In deep sleep she wouldn't be hearing and remembering the scene.",
       "sources": [
         "os_psy_4_4"
@@ -876,7 +876,7 @@
       },
       "key": "a",
       "hint": "The groups had the same sleeping time and the same sounds. What was left to differ?",
-      "explanation": "Both groups slept equally long and heard the same sounds, so neither of those explains the result. The difference is how much deep, slow-wave sleep they got, and the group that kept it improved. This fits evidence that slow-wave sleep after learning helps performance. Vivid dreams come mostly in REM sleep, which wasn't the stage that was disturbed.",
+      "explanation": "Both groups slept equally long and heard the same sounds, so neither of those explains the result. The difference is which stage was disturbed, and only the group that kept its deep sleep improved. This fits evidence that slow-wave sleep after learning helps performance. Nobody was asked about dreams, so the results say nothing about dreaming.",
       "sources": [
         "os_psy_4_2"
       ]
@@ -1117,38 +1117,38 @@
       ]
     },
     {
-      "id": "6b.q.key_in_which_hand",
+      "id": "6b.q.pulses_in_one_hand",
       "topic": "language",
       "subtopic": "Split brain",
-      "prompt": "A patient's corpus callosum has been cut, and only the left half of the brain can speak. With their eyes closed, they are handed a key and asked to say what it is. In which hand must they hold it to answer, and why?",
+      "prompt": "A patient's corpus callosum has been cut, and only the left half of the brain can speak. A small buzzer, out of sight, pulses once or twice in one hand. In which hand must it be for the patient to say reliably how many pulses there were, and why?",
       "options": {
         "a": "The left, because the left half of the brain feels the left hand",
         "b": "The right, because the left half of the brain feels the right hand",
-        "c": "Neither one, because each half needs the other to recognize a key",
-        "d": "Either one, because the eyes aren't needed to feel a key"
+        "c": "Neither one, because counting needs both halves together",
+        "d": "Either one, because both hands can feel the pulses"
       },
       "key": "b",
       "hint": "Start from the half that can speak. Which hand sends its touch signals there?",
-      "explanation": "Touch from each hand goes to the opposite half of the brain. A key in the right hand is felt by the left half, which can also say its name. A key in the left hand is felt by the right half. That half may well recognize the key, but it can't speak, and with the connection cut it can't tell the half that can.",
+      "explanation": "Touch from each hand goes to the opposite half of the brain. Pulses in the right hand are felt by the left half, which can also say how many there were. Pulses in the left hand are felt by the right half. That half may well tell one from two, but it can't speak, and with the connection cut it can't easily pass the count to the half that can.",
       "sources": [
         "os_psy_3_4",
         "os_ap_14_2"
       ]
     },
     {
-      "id": "6b.q.cats_and_dogs_endings",
+      "id": "6b.q.maps_and_hums",
       "topic": "language",
       "subtopic": "Parts of language",
-      "prompt": "Say \"cats\" and \"dogs\" aloud. The ending of \"cats\" sounds like s, and the ending of \"dogs\" sounds like z. Both endings mean \"more than one.\" How should the two endings be described?",
+      "prompt": "In \"she maps\" and \"she hums,\" the last sound is s in one and z in the other. Both endings do the same job: they show that one other person is doing it now. How should the two endings be described?",
       "options": {
         "a": "Two different morphemes, because they are spelled the same",
         "b": "Two different morphemes that share one phoneme",
         "c": "The same morpheme, spoken with two different phonemes",
-        "d": "The same phoneme, because both endings have the same meaning"
+        "d": "The same phoneme, because both endings do the same job"
       },
       "key": "c",
-      "hint": "One of these terms is about meaning, and the other is about sound. Which of the two is shared here?",
-      "explanation": "A morpheme is a unit of meaning, and both endings carry the same one: \"more than one.\" A phoneme is a unit of sound, and s and z are different sounds. In English they can change a word, as in \"sip\" and \"zip.\" So one unit of meaning can take two forms in sound. Spelling doesn't decide either question.",
+      "hint": "One of these terms is about meaning or grammar, and the other is about sound. Which of the two is shared here?",
+      "explanation": "A morpheme is the smallest unit that carries meaning or does a job in grammar, and both endings do the same one. A phoneme is a unit of sound, and s and z are different sounds. In English they can change a word, as in \"sip\" and \"zip.\" So one morpheme can take two forms in sound. Spelling doesn't decide either question.",
       "sources": [
         "os_psy_7_2"
       ]
@@ -1157,7 +1157,7 @@
       "id": "6b.q.signing_from_thirteen",
       "topic": "language",
       "subtopic": "Critical period",
-      "prompt": "Two deaf adults began to learn sign language at 13 and have both used it for 20 years. Ana was born deaf and had no language before that. Ben heard and spoke English until he lost his hearing at 10. Ben's signing is far more grammatical than Ana's. What does this suggest?",
+      "prompt": "Two deaf adults began to learn American Sign Language (ASL) at 13 and have both used it for 20 years. Ana had no language before that. Ben grew up abroad with a different sign language from birth. Ben's ASL is far more grammatical than Ana's. What does this suggest?",
       "options": {
         "a": "Having a language early in life helps a person learn others later",
         "b": "Twenty years of practice makes up for a late start with any language",
@@ -1165,8 +1165,8 @@
         "d": "Sign language has no grammar that must be learned early in life"
       },
       "key": "a",
-      "hint": "The two are equal in starting age for signing and in years of practice. What did Ben have as a small child that Ana didn't?",
-      "explanation": "Ana and Ben match in when they began to sign and how long they have signed, so neither explains the gap. Ben had a full language in early childhood, and Ana had none. This fits the idea of a critical period for acquiring a first language, whether it is spoken or signed. It doesn't show that a second language is easy at any age, because nobody here is compared with a person who signed from early childhood.",
+      "hint": "They are equal in starting age for ASL and in years of practice. What did Ben have as a small child that Ana didn't?",
+      "explanation": "Ana and Ben match in when they began ASL and how long they have used it, so neither explains the gap. Ben had a full language from birth, and Ana had none until she was 13. This fits the idea of a critical period for a first language, whether it is spoken or signed. It doesn't show that a second language is easy at any age, because neither of them is compared with someone who learned ASL in early childhood.",
       "sources": [
         "os_psy_7_2"
       ]

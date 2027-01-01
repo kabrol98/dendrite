@@ -87,6 +87,11 @@
       "id": "os_phys_17_6",
       "title": "College Physics 2e, 17.6 Hearing",
       "url": "https://openstax.org/books/college-physics-2e/pages/17-6-hearing"
+    },
+    {
+      "id": "os_ap_16_4",
+      "title": "Anatomy and Physiology 2e, 16.4 The Sensory and Motor Exams",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-4-the-sensory-and-motor-exams"
     }
   ],
   "questions": [
@@ -309,19 +314,19 @@
       ]
     },
     {
-      "id": "6a.q.picture_that_moves_with_the_eye",
+      "id": "6a.q.symbol_that_fades",
       "topic": "sensation",
       "subtopic": "Sensory adaptation",
-      "prompt": "Our eyes make tiny movements all the time, even when we stare. In a laboratory, a small projector on a contact lens makes a picture move exactly with the eye. Within seconds the picture fades from view, though it is as bright as before. What does this suggest the tiny movements normally do?",
+      "prompt": "A headset shows pilots a small symbol that stays at exactly the same spot on the retina, and it soon fades from view. Engineers find two cures. One lets the symbol slide a little as the eyes make their tiny natural movements. The other makes the symbol tremble slightly, at the same brightness. Why do both cures work?",
       "options": {
-        "a": "They let more light into the eye, so dim things can be seen",
-        "b": "They keep the light on each receptor changing, so it doesn't fade",
-        "c": "They rest the eye muscles, so the lens can stay in focus",
-        "d": "They move the picture into the blind spot, where it is filled in"
+        "a": "Both send more light into the eye than a still symbol does",
+        "b": "Both keep the light on each receptor changing over time",
+        "c": "Both rest the eye muscles, so the lens stays in focus",
+        "d": "Both move the symbol out of the eye's blind spot"
       },
       "key": "b",
-      "hint": "With the picture fixed to the eye, what does each receptor receive from one second to the next?",
-      "explanation": "When the picture moves with the eye, each receptor gets the same light without a break. We stop perceiving a stimulus that stays constant, and that is sensory adaptation. Small movements normally slide the edges of the picture across the receptors, so their signals keep changing. The amount of light is the same in both cases, so brightness can't be the reason.",
+      "hint": "Before the cure, what does each receptor under the symbol get from one second to the next?",
+      "explanation": "A pattern that never moves on the retina gives each receptor the same light without a break, and the response to it dies down. This is adaptation. Both cures slide the symbol's edges back and forth across receptors, so their light keeps changing and the response is refreshed. The brightness is the same as before, so extra light can't be the reason.",
       "sources": [
         "os_psy_5_1",
         "os_bio_36_5"
@@ -546,21 +551,22 @@
       ]
     },
     {
-      "id": "6a.q.star_that_vanishes",
+      "id": "6a.q.star_in_the_simulator",
       "topic": "vision",
       "subtopic": "Rods and cones",
-      "prompt": "On a dark night, a hiker notices a very faint star near the edge of their view. When they look straight at it, it disappears. When they look slightly to one side, it comes back. What explains this?",
+      "prompt": "In a dark simulator, people can detect a fainter star when it appears 10° to the side than when they look straight at it. When the whole sky is made bright, the side no longer has this advantage. What explains both results?",
       "options": {
-        "a": "The center of the retina has mostly cones, which need more light than rods",
-        "b": "The lens can focus faint light only on the edges of the retina",
-        "c": "The star's image falls on the blind spot when they look straight at it",
-        "d": "The center of the retina adapts to the star within a second"
+        "a": "The side has many rods, which are more sensitive but work only in dim light",
+        "b": "The lens focuses faint light to the side, and bright light at the center",
+        "c": "At the center the star falls on the blind spot, except in bright light",
+        "d": "The center of the retina adapts to faint stars, and bright light prevents it"
       },
       "key": "a",
-      "hint": "Which part of the retina gets the star's image in each case, and what kind of cell is found there?",
-      "explanation": "Looking straight at something puts its image on the fovea, which is packed with cones. Cones give sharp vision but need plenty of light. Looking to one side moves the image onto a region rich in rods, which respond to very dim light. The blind spot is a tempting answer, but it lies off to the side of the fovea, so looking straight at a star doesn't use it.",
+      "hint": "Which kind of cell does the star's image reach in each place? What does a bright sky do to each kind?",
+      "explanation": "Looking straight at the star puts its image on the fovea, which is packed with cones. At 10° the image reaches many rods, which respond to much dimmer light. In bright light the rods' pigment is used up and they stop being useful, so the side loses its advantage. The blind spot is a tempting answer, but it lies to the side of the fovea, not at the center.",
       "sources": [
-        "os_bio_36_5"
+        "os_bio_36_5",
+        "os_ap_14_1"
       ]
     },
     {
@@ -576,7 +582,7 @@
       },
       "key": "d",
       "hint": "What are the photoreceptors doing to these bipolar cells before the drug arrives? Then take that away.",
-      "explanation": "In the dark, the photoreceptors' transmitter keeps these bipolar cells quiet. Light normally stops that release, and the bipolar cells become active because the brake is gone. The drug takes away the same brake without any light, so the retina sends a false report of light. It is tempting to think that silent photoreceptors mean a silent pathway, but here silence is the signal.",
+      "explanation": "In the dark, the photoreceptors' transmitter keeps these bipolar cells quiet. Light makes the photoreceptors release less of it, and the bipolar cells become more active as the brake is eased. The drug takes the brake away without any light, so the retina sends a false report of light. It is tempting to think that silent photoreceptors mean a silent pathway, but here less transmitter is the signal.",
       "sources": [
         "os_bio_36_5"
       ]
@@ -875,16 +881,16 @@
       "id": "6a.q.pressure_through_the_bones",
       "topic": "hearing",
       "subtopic": "The middle ear",
-      "prompt": "In a simple model of the ear, the eardrum has an area of 60 mm². The bones of the middle ear double the force it receives and press it onto an oval window of 3 mm². How many times greater is the pressure on the oval window than on the eardrum?",
+      "prompt": "In a simple model of the ear, with made-up sizes, the eardrum has an area of 50 mm². The bones of the middle ear make the force it receives 4 times greater and press it onto an oval window of 5 mm². How many times greater is the pressure on the oval window than on the eardrum?",
       "options": {
-        "a": "2 times",
-        "b": "20 times",
-        "c": "22 times",
+        "a": "4 times",
+        "b": "10 times",
+        "c": "14 times",
         "d": "40 times"
       },
       "key": "d",
       "hint": "Pressure is force divided by area. How does each of the two changes affect it?",
-      "explanation": "The force is 2 times greater, and it is spread over an area 20 times smaller (60 ÷ 3). Pressure is force divided by area, so it rises 2 × 20 = 40 times. The two effects multiply. Adding them, which gives 22, would be a mistake. This extra pressure helps airborne sound move the fluid in the cochlea.",
+      "explanation": "The force is 4 times greater, and it is spread over an area 10 times smaller (50 ÷ 5). Pressure is force divided by area, so it rises 4 × 10 = 40 times. The two effects multiply, so adding them, which gives 14, is a mistake. In a real ear the numbers differ, but the same two effects help airborne sound move the fluid in the cochlea.",
       "sources": [
         "os_phys_17_6"
       ]
@@ -902,7 +908,7 @@
       },
       "key": "c",
       "hint": "In this test, one possible source of pitch is held constant and the other is changed. Which is which?",
-      "explanation": "The same spot is stimulated both times, so the place can't explain the change in pitch. Only the timing of the signals changed, and temporal theory says that timing carries pitch. This fits low frequencies. At very high frequencies neurons can't fire fast enough to follow the sound, and only the place on the basilar membrane can carry the pitch.",
+      "explanation": "The same spot is stimulated both times, so the place can't explain the change in pitch. Only the timing of the signals changed, and temporal theory says that timing carries pitch. This fits low frequencies. At very high frequencies neurons can't keep up with every cycle of the sound, and pitch then depends much more on which place on the basilar membrane responds.",
       "sources": [
         "os_psy_5_4"
       ]
@@ -1091,10 +1097,10 @@
       ]
     },
     {
-      "id": "6a.q.buzzing_the_biceps",
+      "id": "6a.q.false_length_signal",
       "topic": "other_senses",
       "subtopic": "Muscle sense",
-      "prompt": "A blindfolded person holds one elbow still at a right angle. A small vibrator on the biceps makes its stretch receptors fire as if the muscle were being lengthened. Where will the person feel that the forearm is?",
+      "prompt": "A patient sits with closed eyes and one elbow held still at a right angle by a brace. An implant that carries signals from the biceps has a fault, and it reports that the muscle is longer than it really is. Where will the patient feel that the forearm is?",
       "options": {
         "a": "Exactly where it is, because the joint hasn't moved",
         "b": "More bent than it is, because an active biceps bends the elbow",
@@ -1103,7 +1109,7 @@
       },
       "key": "c",
       "hint": "The brain believes the message it gets. In what arm position would the biceps really be long?",
-      "explanation": "Muscle spindles report how stretched a muscle is. The biceps is stretched when the elbow is straight, so the false message \"the biceps is long\" is felt as a straighter arm. The biceps does bend the elbow when it contracts, but these receptors report length, not effort. The joint really is still. The error shows that the sense of position is built from such signals.",
+      "explanation": "The brain works out the position of a limb partly from how stretched its muscles are. The biceps is long when the elbow is straight, so the false report is felt as a straighter arm. The biceps does bend the elbow when it contracts, but this signal is about length, not effort. The joint really is still. The error shows that the sense of position is built from such signals.",
       "sources": [
         "os_bio_36_2"
       ]
@@ -1120,7 +1126,7 @@
         "d": "The person is remembering the cut, so no pain signals are involved"
       },
       "key": "a",
-      "hint": "Pain can start in damaged tissue or in the system that carries the message. Which one is still damaged?",
+      "hint": "What does it tell you that a light touch, which is normally harmless, now hurts?",
       "explanation": "Pain that reports damaged or swollen tissue usually goes away as the tissue heals. Here the tissue is fine, but the nerve was hurt. An injured nerve can send exaggerated pain signals by itself, and this is called neuropathic pain. It is real pain with a physical cause, even though it no longer warns of an injury to the skin.",
       "sources": [
         "os_psy_5_5"
@@ -1138,7 +1144,7 @@
         "d": "24"
       },
       "key": "c",
-      "hint": "Each receptor type is either on or off. Count the possible patterns, and leave out the one in which nothing is on.",
+      "hint": "Each receptor type is either on or off. How many patterns are possible, and does every one of them count as an odor?",
       "explanation": "Each type has two states, so there are 2 × 2 × 2 × 2 = 16 patterns. One of them has every type off, which means no smell, so 15 are left. If each odor had its own receptor, the animal could detect only 4. Reading combinations is how about 350 types of receptor in people can serve for thousands of smells.",
       "sources": [
         "os_bio_36_3"
@@ -1166,7 +1172,7 @@
       "id": "6a.q.split_between_the_legs",
       "topic": "other_senses",
       "subtopic": "Touch and pain pathways",
-      "prompt": "After an accident, a patient can't feel light touch in the right leg and can't feel pain in the left leg. Pain in the right leg and light touch in the left leg are normal. Where is the injury most likely to be?",
+      "prompt": "After an accident, a patient can't feel vibration in the right leg and can't feel pain in the left leg. Pain in the right leg and vibration in the left leg are normal. Where is the injury most likely to be?",
       "options": {
         "a": "In the thalamus on the right side of the brain",
         "b": "In the right half of the spinal cord, above where the leg nerves enter",
@@ -1175,9 +1181,9 @@
       },
       "key": "b",
       "hint": "For each lost feeling, decide which side of the cord its fibers travel on. Where do the two overlap?",
-      "explanation": "Touch fibers go up the cord on the side they entered and cross only in the brain stem. Pain fibers cross soon after they enter. So the right half of the cord carries touch from the right leg and pain from the left leg, and one injury there removes both. An injury to the thalamus comes after both crossings. It would take touch and pain from the same leg.",
+      "explanation": "Vibration signals go up the cord on the side they entered and cross only in the brain stem. Pain signals cross soon after they enter. So the right half of the cord carries vibration from the right leg and pain from the left leg, and one injury there removes both. An injury to the thalamus comes after both crossings. It would affect vibration and pain from the same leg.",
       "sources": [
-        "os_ap_14_2"
+        "os_ap_16_4"
       ]
     },
     {
@@ -1428,7 +1434,7 @@
         "d": "With one eye closed, the brain compares that eye's view with memory of the other"
       },
       "key": "b",
-      "hint": "The painting gives one message about depth. What message do two open eyes give about the canvas itself?",
+      "hint": "Which depth cues would still work in a photograph seen with one eye? Which wouldn't?",
       "explanation": "Lines that come together are a depth cue that works with one eye, so the painting can suggest distance. But two open eyes also compare their views, and that comparison says every part of the canvas is at nearly the same distance. Closing one eye removes this contrary evidence and leaves the painted cue alone. No new depth cues are gained.",
       "sources": [
         "os_psy_5_3"
@@ -1446,7 +1452,7 @@
         "d": "A clearly printed 5 is read correctly among letters"
       },
       "key": "a",
-      "hint": "If the mark leaned toward one reading by itself, what would people say when they saw it alone?",
+      "hint": "How could you separate a mark that leans toward one reading from an effect of what is around it?",
       "explanation": "If the mark is read both ways equally often when it stands alone, the information reaching the eye doesn't favor either reading. The surrounding characters must then tip the balance, and that is knowledge guiding perception from the top down. A clear 5 read correctly among letters shows the opposite case, where the mark itself is strong enough to decide.",
       "sources": [
         "os_psy_5_1",
@@ -1657,7 +1663,7 @@
       "id": "6a.q.asked_to_sniff",
       "topic": "attention",
       "subtopic": "Inattention and adaptation",
-      "prompt": "A kitchen smells faintly of burnt toast, and neither cook has mentioned it. Lena has been there for an hour. Omar came in two minutes ago, staring at his phone. Each is asked to sniff the air. Lena still smells nothing, and Omar smells it at once. What had kept each of them from noticing?",
+      "prompt": "Lena smelled burnt toast when she walked into a kitchen an hour ago. The smell is still just as strong. Omar came in two minutes ago, staring at his phone. Neither of them notices it now. Each is asked to sniff the air. Lena smells nothing, and Omar smells it at once. What had kept each of them from noticing?",
       "options": {
         "a": "Adaptation for Lena, and lack of attention for Omar",
         "b": "Adaptation in both of them",
@@ -1666,7 +1672,7 @@
       },
       "key": "a",
       "hint": "Being asked to sniff turns a person's attention to the smell. Whom does that help, and whom doesn't it help?",
-      "explanation": "The request turns both cooks' attention to the air. Omar then smells the toast at once, so his nose was working and only his attention was elsewhere. Lena attends and still smells nothing, because after an hour of the same steady smell she has adapted. Both had failed to notice the smell, but turning attention to it can undo only one of the two causes.",
+      "explanation": "The request turns both people's attention to the air. Omar then smells the toast at once, so his nose was working and only his attention was elsewhere. Lena could smell it an hour ago and can't now, though it is just as strong and she is attending to it. She has adapted to it. Both had failed to notice the smell, but turning attention to it can undo only one of the two causes.",
       "sources": [
         "os_psy_5_1"
       ]
