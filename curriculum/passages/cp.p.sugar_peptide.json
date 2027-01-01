@@ -87,16 +87,16 @@
       "id": "cp.p.sugar_peptide.q1",
       "topic": "sugar_tautomerism",
       "subtopic": "Ring and open-chain forms of sugars",
-      "needs_passage": true,
-      "prompt": "Why did methyl glucoside fail to react with the peptide?",
+      "needs_passage": false,
+      "prompt": "Glucose reacts slowly with the amine groups of proteins at neutral pH. Methyl glucoside, a glucose ring with OCH₃ in place of the OH on carbon 1, doesn't. Why?",
       "options": {
-        "a": "Its ring opens so quickly that the amine has no time to add to carbon 1",
-        "b": "Its carbon 1 is part of a ketone, which amines attack more slowly",
-        "c": "Its OCH₃ group is attacked by the amine first, which uses up the peptide",
-        "d": "Its ring is locked as an acetal, so it can't open to give a free aldehyde"
+        "a": "Its carbon 1 is part of a ketone, which amines attack more slowly",
+        "b": "Its ring opens so quickly that the amine has no time to add to carbon 1",
+        "c": "Its ring is locked as an acetal, so it can't open to give a free aldehyde",
+        "d": "Its OCH₃ group is attacked by the amine first, which uses up the protein"
       },
-      "key": "d",
-      "hint": "What does an amine need on carbon 1 of a sugar? What has changed at that carbon in methyl glucoside?",
+      "key": "c",
+      "hint": "What does an amine need on carbon 1 of a sugar? What has changed at that carbon?",
       "explanation": "The amine adds to the C=O of the open-chain form. Glucose's ring is a hemiacetal, which opens and closes in water. Replacing its OH on carbon 1 by OCH₃ makes an acetal, which is stable in neutral water, so no aldehyde appears. Table 1 agrees: no open-chain form was found, and the rate was zero.",
       "sources": [
         "os_org_25_6"
@@ -107,16 +107,16 @@
       "topic": "aldehydes_and_ketones",
       "subtopic": "Imines from amines and aldehydes",
       "needs_passage": true,
-      "prompt": "What is the mass of product 1?",
+      "prompt": "The peptide is mixed with ribose, which has a mass of 150 Da, in place of glucose. What mass is expected for the product that corresponds to product 2?",
       "options": {
-        "a": "1,020 Da",
-        "b": "1,362 Da",
-        "c": "1,380 Da",
-        "d": "1,398 Da"
+        "a": "1,314 Da",
+        "b": "1,332 Da",
+        "c": "1,348 Da",
+        "d": "1,350 Da"
       },
       "key": "b",
-      "hint": "What small molecule leaves when an amine and an aldehyde join to form a C=N bond?",
-      "explanation": "A C=N bond forms when a primary amine adds to an aldehyde and the intermediate loses water. The mass is 1,200 + 180 − 18 = 1,362 Da. Adding the two masses gives 1,380 Da, which is the intermediate before water leaves.",
+      "hint": "What small molecule is lost when the C=N bond forms? Does the change from product 1 to product 2 alter the mass?",
+      "explanation": "Forming the C=N bond joins the peptide and the sugar and releases water: 1,200 + 150 − 18 = 1,332 Da. Product 2 has the same mass as product 1, so this is the answer for both. Losing a second water would give 1,314 Da, and simply adding the masses gives 1,350 Da.",
       "sources": [
         "os_org_19_8"
       ]
@@ -126,16 +126,16 @@
       "topic": "sugar_tautomerism",
       "subtopic": "Moving a hydrogen and a double bond",
       "needs_passage": true,
-      "prompt": "Which kind of change turns product 1 into product 2?",
+      "prompt": "Which change turns product 1 into product 2?",
       "options": {
-        "a": "Hydrogens change places and a double bond moves, much as an aldose turns into a ketose",
-        "b": "Oxygen from the air oxidizes carbon 2, much as an alcohol turns into a ketone",
-        "c": "A second glucose adds to carbon 2, and the first one then leaves",
-        "d": "Water adds to the C=N bond, which splits the sugar from the peptide"
+        "a": "Reduction, as when an imine turns into an amine",
+        "b": "Oxidation, as when a secondary alcohol turns into a ketone",
+        "c": "Addition of water, as when an aldehyde turns into a hydrate",
+        "d": "Isomerization, as when an aldose turns into a ketose"
       },
-      "key": "a",
-      "hint": "Compare the masses of the two products. Which kinds of change does that rule in?",
-      "explanation": "The masses are identical, so nothing was added or lost overall, and product 2 is an isomer of product 1. The C=N bond at carbon 1 becomes a C–N single bond while the C–OH at carbon 2 becomes C=O. This happens as hydrogens shift through an enol-like intermediate, the way an aldose and a ketose interconvert. Oxidation of the OH group at carbon 2 would lower the mass by two hydrogens.",
+      "key": "d",
+      "hint": "Compare the masses of the two products, and then the bonds at carbons 1 and 2.",
+      "explanation": "The masses are identical, so nothing was added or lost overall. The C=N bond at carbon 1 becomes C–N while the C–OH at carbon 2 becomes C=O. Hydrogens have shifted from one place to another through an enol-like intermediate, as they do between an aldose and a ketose. Looking at carbon 2 alone suggests oxidation and looking at carbon 1 alone suggests reduction, but each would change the mass by two hydrogens.",
       "sources": [
         "os_org_22_1"
       ]
@@ -145,16 +145,16 @@
       "topic": "aldehydes_and_ketones",
       "subtopic": "Reducing an imine",
       "needs_passage": true,
-      "prompt": "Sodium borohydride is added after a few hours, when product 1 is the main product. The free glucose is then removed. What is most likely seen?",
+      "prompt": "Sodium borohydride is added after a few hours, when most of the peptide is product 1, and is given time to react fully. The free sugar is then removed. What mass does most of the peptide now have?",
       "options": {
-        "a": "The sugar comes off, because borohydride turns the lysine amine into an amide",
-        "b": "Product 2 forms at once, because borohydride makes the C=O group at carbon 2",
-        "c": "The sugar comes off, because the C=N bond has been broken by the added hydride",
-        "d": "The sugar stays attached, because the C=N bond has become a C–N single bond"
+        "a": "1,200 Da",
+        "b": "1,362 Da",
+        "c": "1,364 Da",
+        "d": "1,380 Da"
       },
-      "key": "d",
-      "hint": "Product 1 comes apart by the reverse of its formation. Which bond does that need, and what does hydride do to it?",
-      "explanation": "Product 1 falls apart because water can add to its C=N bond and reverse the steps that made it. Borohydride gives hydride to the carbon of that bond and leaves an ordinary amine with a C–N single bond, which water doesn't split. The sugar is therefore fixed to the peptide. Borohydride reduces C=O groups and doesn't make them.",
+      "key": "c",
+      "hint": "Which bond in product 1 does borohydride reduce? What does that do to the mass, and to the reaction that lets the sugar come off?",
+      "explanation": "Product 1 is 1,200 + 180 − 18 = 1,362 Da and has a C=N bond. Borohydride reduces it to CH–NH, which adds two hydrogens: 1,364 Da. The sugar is now held by an ordinary C–N single bond, so it stays on. Without borohydride, product 1 would come apart when the sugar is removed, and leave the peptide at 1,200 Da.",
       "sources": [
         "os_org_24_6"
       ]

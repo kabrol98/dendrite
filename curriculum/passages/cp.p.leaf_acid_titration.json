@@ -142,14 +142,14 @@
       "needs_passage": true,
       "prompt": "From Figure 1, what is the approximate pKa of HX⁻?",
       "options": {
-        "a": "2.9",
-        "b": "4.3",
+        "a": "4.3",
+        "b": "5.2",
         "c": "5.7",
-        "d": "9.0"
+        "d": "6.2"
       },
       "key": "c",
       "hint": "At what volume is half of the HX⁻ converted to X²⁻?",
-      "explanation": "HX⁻ is converted to X²⁻ between 20.0 and 40.0 mL. Halfway, at 30.0 mL, the two are present in equal amounts and the pH equals the pKa. Figure 1 shows a pH of 5.7 there. A pH of 2.9, at 10.0 mL, is close to the pKa of H₂X itself. The values 4.3 and 9.0 are at the two equivalence points, not halfway between them.",
+      "explanation": "HX⁻ is converted to X²⁻ between 20.0 and 40.0 mL. Halfway, at 30.0 mL, the two are present in equal amounts and the pH equals the pKa. Figure 1 shows a pH of 5.7 there. The value 4.3 is the pH at 20.0 mL, where the conversion has only begun. At 25 and 35 mL the pH is 5.2 and 6.2, but the two forms aren't equal.",
       "sources": [
         "os_chem_14_7"
       ]
@@ -158,17 +158,17 @@
       "id": "cp.p.leaf_acid_titration.q3",
       "topic": "titration",
       "subtopic": "Choosing an indicator",
-      "needs_passage": true,
-      "prompt": "Which indicator suits the second endpoint, and why is the solution at that pH there?",
+      "needs_passage": false,
+      "prompt": "A weak acid with two acidic protons, pKa 2.8 and 5.7, is titrated with NaOH. Which indicator suits the second endpoint, and why?",
       "options": {
-        "a": "Phenolphthalein, because X²⁻ takes protons from water and makes the solution basic",
-        "b": "Phenolphthalein, because a large excess of OH⁻ is needed to finish the reaction",
-        "c": "Bromothymol blue, because all the acid has been neutralized and the solution is neutral",
-        "d": "Methyl orange, because HX⁻ is the main species there and gives protons to water"
+        "a": "Methyl orange (pH 3.1 to 4.4), because the ion left gives protons to water",
+        "b": "Phenolphthalein (pH 8.3 to 10.0), because excess OH⁻ is needed to finish the reaction",
+        "c": "Phenolphthalein (pH 8.3 to 10.0), because the ion left takes protons from water",
+        "d": "Bromothymol blue (pH 6.0 to 7.6), because a neutralized solution has a pH of 7"
       },
-      "key": "a",
-      "hint": "What is the main species left at 40.0 mL, and how does it react with water?",
-      "explanation": "At 40.0 mL essentially all the H₂X has become X²⁻, the conjugate base of a weak acid. It takes some protons from water and leaves OH⁻, so the pH is about 9, inside the range for phenolphthalein. No excess of base has been added at that point. A neutral endpoint is expected only for a strong acid with a strong base.",
+      "key": "c",
+      "hint": "What is the main species once both protons are gone, and how does it react with water?",
+      "explanation": "At the second endpoint both protons have been removed, and the ion left is the conjugate base of a weak acid. It takes some protons from water and leaves OH⁻, so the pH is about 9. No excess of base is needed to reach that point. A neutral endpoint is expected only for a strong acid with a strong base.",
       "sources": [
         "os_chem_14_7"
       ]
@@ -180,8 +180,8 @@
       "needs_passage": true,
       "prompt": "If the analyst had used the third sample without noticing the problem, how would the results for H₂X have been affected?",
       "options": {
-        "a": "The molar mass would be too high, and the pKa values would be too high",
-        "b": "The molar mass would be too low, and the pKa values would be about right",
+        "a": "The molar mass would be too low, and the pKa values would be about right",
+        "b": "The molar mass would be too high, and the pKa values would be too high",
         "c": "The molar mass would be about right, and the pKa values would be too low",
         "d": "The molar mass would be too high, and the pKa values would be about right"
       },
@@ -200,9 +200,9 @@
       "prompt": "What is the approximate ratio of HX⁻ to X²⁻ after 25.0 mL of NaOH has been added?",
       "options": {
         "a": "3 to 1",
-        "b": "4 to 1",
+        "b": "1 to 1",
         "c": "1 to 3",
-        "d": "1 to 1"
+        "d": "4 to 1"
       },
       "key": "a",
       "hint": "How much base has been added beyond 20.0 mL, and what has it done?",

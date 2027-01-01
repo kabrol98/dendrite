@@ -20,11 +20,6 @@
       "id": "os_org_5_3",
       "title": "Organic Chemistry: 5.3 Optical Activity",
       "url": "https://openstax.org/books/organic-chemistry/pages/5-3-optical-activity"
-    },
-    {
-      "id": "os_org_21_6",
-      "title": "Organic Chemistry: 21.6 Chemistry of Esters",
-      "url": "https://openstax.org/books/organic-chemistry/pages/21-6-chemistry-of-esters"
     }
   ],
   "blocks": [
@@ -131,16 +126,16 @@
       "topic": "stereochemistry",
       "subtopic": "Resolving enantiomers",
       "needs_passage": true,
-      "prompt": "About what percentage of the ester remaining after 4 hours was the S enantiomer?",
+      "prompt": "About what percentage of the ester remaining after 2 hours was the S enantiomer?",
       "options": {
-        "a": "48%",
-        "b": "50%",
-        "c": "94%",
-        "d": "97%"
+        "a": "49%",
+        "b": "61%",
+        "c": "80%",
+        "d": "94%"
       },
       "key": "c",
-      "hint": "Figure 1 gives each enantiomer as a percentage of all the ester at the start. What is the total left at 4 hours?",
-      "explanation": "At 4 hours, 48 units of S ester and 3 units of R ester remain, out of 100 at the start. The S share of what remains is 48 ÷ 51, or about 94%. The 48% on the graph is a share of the starting ester, half of which has been used up.",
+      "hint": "Figure 1 gives each enantiomer as a percentage of all the ester at the start. What is the total left at that time?",
+      "explanation": "At 2 hours, 49 units of S ester and 12 of R ester remain out of 100, a total of 61. The S share is 49 ÷ 61, or about 80%. The 49% on the graph is a share of the starting ester, and 61% is all the ester left. The share reaches 94% only at 4 hours.",
       "sources": [
         "os_org_5_8"
       ]
@@ -149,12 +144,12 @@
       "id": "cp.p.ester_resolution.q2",
       "topic": "stereochemistry",
       "subtopic": "Enantiomers in a chiral environment",
-      "needs_passage": true,
-      "prompt": "Why could the enzyme hydrolyze one enantiomer so much faster than the other?",
+      "needs_passage": false,
+      "prompt": "An enzyme hydrolyzes the R enantiomer of a racemic ester much faster than the S enantiomer. Why is this possible?",
       "options": {
         "a": "The R ester has a weaker bond between its acyl carbon and oxygen, so it is easier to hydrolyze",
-        "b": "The enzyme turns the S ester into the R ester before it hydrolyzes either of them",
-        "c": "The S ester dissolves less readily in the buffer, so less of it can reach the enzyme",
+        "b": "The S ester dissolves less readily in the buffer, so less of it can reach the enzyme",
+        "c": "The enzyme turns the S ester into the R ester before it hydrolyzes either of them",
         "d": "The active site is chiral, so the two enantiomers fit it differently and face different energy barriers"
       },
       "key": "d",
@@ -169,16 +164,16 @@
       "topic": "stereochemistry",
       "subtopic": "Enantiomeric excess",
       "needs_passage": true,
-      "prompt": "Another batch of the alcohol, free of other compounds, has a specific rotation of −16° under the same conditions. What percentage of it is the R alcohol?",
+      "prompt": "Another batch of the alcohol, free of other compounds, has a specific rotation of −12° under the same conditions. What percentage of it is the R alcohol?",
       "options": {
         "a": "20%",
-        "b": "80%",
-        "c": "90%",
-        "d": "95%"
+        "b": "40%",
+        "c": "60%",
+        "d": "80%"
       },
-      "key": "c",
-      "hint": "What rotation would a 50:50 mixture give? Which part of the sample accounts for the −16°?",
-      "explanation": "The rotation is 16/20, or 80%, of the value for pure R, so the excess of R over S is 80%. The other 20% is racemic and adds no rotation, and half of it is R. The total is 80% + 10% = 90% R. Check: 0.90(−20°) + 0.10(+20°) = −16°. Stopping at 80% mistakes the excess of R for its whole share.",
+      "key": "d",
+      "hint": "What is the rotation of pure R? Which part of the sample accounts for the rotation that is left?",
+      "explanation": "Pure R rotates light by −20°, so −12° is 60% of the full value, and R exceeds S by 60%. The other 40% is racemic, and half of it is R. The total is 60% + 20% = 80% R. Check: 0.80(−20°) + 0.20(+20°) = −12°. Stopping at 60% mistakes the excess of R for its whole share.",
       "sources": [
         "os_org_5_3"
       ]
@@ -186,40 +181,39 @@
     {
       "id": "cp.p.ester_resolution.q4",
       "topic": "stereochemistry",
-      "subtopic": "Products from achiral reagents",
+      "subtopic": "Resolving enantiomers",
       "needs_passage": true,
-      "prompt": "Suppose the racemic ester had been hydrolyzed halfway with warm aqueous NaOH and no enzyme. What would the alcohol formed be?",
+      "prompt": "The S ester is wanted with no more than 3% of the R ester in it. Which of the sampling times gives this with the least S ester lost?",
       "options": {
-        "a": "Racemic, because hydroxide attacks both enantiomers at the same rate",
-        "b": "Mostly S, because the R ester would be left behind unreacted",
-        "c": "Mostly R, because the R ester is naturally the more reactive one",
-        "d": "Mostly S, because hydroxide inverts the R chirality center"
+        "a": "2 h",
+        "b": "4 h",
+        "c": "6 h",
+        "d": "8 h"
       },
-      "key": "a",
-      "hint": "Is hydroxide chiral? What does that mean for the barrier each enantiomer faces?",
-      "explanation": "Hydroxide is achiral, so its reactions with the two enantiomers have equal energy barriers and equal rates. Equal amounts of R and S alcohol form at every stage. The R ester reacts faster only in the chiral site of the enzyme. Hydroxide attacks the carbonyl carbon, so the chirality center isn't inverted.",
+      "key": "c",
+      "hint": "At each time, what part of the remaining ester is R? What keeps happening to the S ester?",
+      "explanation": "At 4 hours the remaining ester is 3 parts R to 48 parts S, or about 6% R, which is too much. At 6 hours it is 1 part to 47, or about 2%. By 8 hours the R ester is gone, but a little more S ester has been used up. The 3 on the graph at 4 hours is a percentage of the starting ester, not of what remains.",
       "sources": [
-        "os_org_21_6",
         "os_org_5_8"
       ]
     },
     {
       "id": "cp.p.ester_resolution.q5",
-      "topic": "acid_derivatives",
-      "subtopic": "Which bond breaks in ester hydrolysis",
+      "topic": "stereochemistry",
+      "subtopic": "Enantiomeric excess",
       "needs_passage": true,
-      "prompt": "What do the oxygen-18 result and the configuration of the product show about the hydrolysis?",
+      "prompt": "What specific rotation is expected for the alcohol separated after 4 hours in the larger run?",
       "options": {
-        "a": "Both C–O bonds to the ester oxygen break, and the alcohol takes its oxygen from water",
-        "b": "The bond between the chirality center and oxygen breaks, and a flat carbocation forms",
-        "c": "The bond between the chirality center and oxygen breaks, and water attacks from the front",
-        "d": "The bond between the acyl carbon and oxygen breaks, so the chirality center keeps all its bonds"
+        "a": "About −18°",
+        "b": "About −20°",
+        "c": "About −10°",
+        "d": "About +18°"
       },
-      "key": "d",
-      "hint": "Where does the oxygen from water end up? Which C–O bond must then have been left alone?",
-      "explanation": "The heavy oxygen from water ends up in the acetate, so the new bond forms at the acyl carbon and the alcohol keeps its original oxygen. The bond between that oxygen and the chirality center never breaks, so R ester must give R alcohol. A carbocation at the chirality center would have put heavy oxygen in the alcohol and given a mixture of R and S.",
+      "key": "a",
+      "hint": "How much of each ester had been turned into alcohol by then? Each gives the alcohol of its own configuration.",
+      "explanation": "By 4 hours, R ester had fallen from 50 to 3 and S ester from 50 to 48, so the alcohol is 47 parts R and 2 parts S. R exceeds S by 45 parts in 49, or 92%, which gives 0.92 × −20°, or about −18°. A value of −20° would need an enzyme that leaves the S ester completely alone, and Figure 1 shows that it doesn't.",
       "sources": [
-        "os_org_21_6"
+        "os_org_5_3"
       ]
     }
   ]

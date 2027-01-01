@@ -89,17 +89,17 @@
       "id": "cp.p.binding_heat.q2",
       "topic": "thermodynamics",
       "subtopic": "Sources of entropy in binding",
-      "needs_passage": true,
-      "prompt": "What best accounts for the favorable entropy term of ligand 2?",
+      "needs_passage": false,
+      "prompt": "A ligand binds with a nonpolar group against a nonpolar patch of a protein, and the entropy change of binding is favorable. What best accounts for this?",
       "options": {
-        "a": "The CH₃ group forms hydrogen bonds with the pocket that are stronger than those of OH",
-        "b": "The heat released on binding warms the protein and lets its side chains move more",
-        "c": "The ligand becomes free to tumble and rotate in the pocket once it has bound",
-        "d": "Ordered water molecules leave the nonpolar patch and become free to move in the solution"
+        "a": "Ordered water molecules leave the patch and become free to move in the solution",
+        "b": "The nonpolar group forms hydrogen bonds with the patch as water is pushed out",
+        "c": "The heat released on binding warms the protein and lets its side chains move more",
+        "d": "The ligand becomes free to tumble and rotate in the pocket once it has bound"
       },
-      "key": "d",
-      "hint": "Which particles gain freedom when ligand 2 covers the patch?",
-      "explanation": "Binding takes freedom away from the ligand, so the gain has to come from something else. The crystal structures show that ordered water covers the nonpolar patch before binding and is gone afterward. Water released into the bulk liquid can move in many more ways, which raises the entropy. CH₃ can't form ordinary hydrogen bonds, and stronger bonds would show up in ΔH°. The temperature is held at 300 K.",
+      "key": "a",
+      "hint": "Which particles gain freedom when the ligand covers the patch?",
+      "explanation": "Binding takes freedom away from the ligand, so the gain has to come from something else. Water next to a nonpolar surface is more ordered than water in the bulk liquid. When the ligand covers the patch, this water is released and can move in many more ways. Nonpolar groups don't form hydrogen bonds of any strength, and bonds would affect the enthalpy. The crystal structures with ligand 2 fit this picture.",
       "sources": [
         "os_org_6_7"
       ]
@@ -111,12 +111,12 @@
       "needs_passage": true,
       "prompt": "Assume that ΔH° and ΔS° don't change with temperature. How do the two ligands compare at 330 K, where the protein is still folded?",
       "options": {
-        "a": "Ligand 2 binds more tightly than ligand 1",
-        "b": "Ligand 1 binds more tightly than ligand 2",
+        "a": "Ligand 1 binds more tightly than ligand 2",
+        "b": "Neither binds, because both ΔG° values are positive",
         "c": "Both bind equally tightly, as they do at 300 K",
-        "d": "Neither binds, because both ΔG° values are positive"
+        "d": "Ligand 2 binds more tightly than ligand 1"
       },
-      "key": "a",
+      "key": "d",
       "hint": "Which term in ΔG° = ΔH° − TΔS° grows as T rises? What sign does it have for each ligand?",
       "explanation": "The −TΔS° term is proportional to T, so at 330 K it is 1.1 times as large. For ligand 1 it becomes +22, and ΔG° is −60 + 22 = −38 kJ/mol. For ligand 2 it becomes −33, and ΔG° is −10 − 33 = −43 kJ/mol. The ligands are equal only at 300 K. Ligand 2, with the favorable entropy term, gains from the warming.",
       "sources": [
@@ -126,20 +126,20 @@
     {
       "id": "cp.p.binding_heat.q4",
       "topic": "thermodynamics",
-      "subtopic": "Correcting for a side effect",
+      "subtopic": "Free energy and binding strength",
       "needs_passage": true,
-      "prompt": "Which measurement would give the correction for the heat of dilution?",
+      "prompt": "A trace of the protein is added at 300 K to a solution that contains 1 mM of each ligand, enough to fill nearly every pocket. About what share of the pockets holds ligand 1?",
       "options": {
-        "a": "Inject the buffer with no ligand into the protein solution in the cell",
-        "b": "Inject the ligand solution into protein whose pockets are already half full",
-        "c": "Inject a more concentrated ligand solution into the same protein solution",
-        "d": "Inject the ligand solution into the same buffer with no protein in the cell"
+        "a": "One-half",
+        "b": "Six-sevenths",
+        "c": "One-sixth",
+        "d": "Nearly all"
       },
-      "key": "d",
-      "hint": "Which run keeps the dilution of the ligand but leaves out the binding?",
-      "explanation": "Heat from diluting the ligand should be measured with binding made impossible and everything else unchanged. Injecting the ligand into buffer alone does this. Injecting buffer into protein dilutes the protein, but the concentrated ligand solution is never diluted. Half-filled pockets and a stronger ligand solution both leave binding heat in the signal.",
+      "key": "a",
+      "hint": "Which column of Table 1 decides how tightly a ligand is held?",
+      "explanation": "The binding constant depends on ΔG°, and Table 1 gives −40 kJ/mol for both ligands at 300 K. They bind equally tightly, so at equal concentrations each fills half of the pockets. Ligand 1 releases six times as much heat, which might suggest a share of six-sevenths, but its unfavorable entropy term cancels that advantage.",
       "sources": [
-        "os_chem_5_2"
+        "os_chem_16_4"
       ]
     }
   ]

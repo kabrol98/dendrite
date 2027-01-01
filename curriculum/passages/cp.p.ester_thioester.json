@@ -20,6 +20,11 @@
       "id": "os_chem_14_6",
       "title": "Chemistry 2e: 14.6 Buffers",
       "url": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"
+    },
+    {
+      "id": "os_chem_12_3",
+      "title": "Chemistry 2e: 12.3 Rate Laws",
+      "url": "https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws"
     }
   ],
   "blocks": [
@@ -77,16 +82,16 @@
       "topic": "acid_derivatives",
       "subtopic": "Comparing nucleophiles",
       "needs_passage": true,
-      "prompt": "Which statement do the data in Table 1 support?",
+      "prompt": "For which nucleophile does replacing the ester by the thioester change the rate constant least, and by what factor?",
       "options": {
-        "a": "The advantage of the thioester is largest for hydroxide, the strongest base of the three",
-        "b": "The thioester reacts faster than the ester by about the same factor with every nucleophile",
-        "c": "The advantage of the thioester over the ester depends on the nucleophile, and is largest for thiolate",
-        "d": "The ester reacts with the amine faster than the thioester reacts with the amine"
+        "a": "Hydroxide, by a factor of 2",
+        "b": "Primary amine, by a factor of 2",
+        "c": "Hydroxide, by a factor of 100",
+        "d": "Thiolate, by a factor of 5"
       },
-      "key": "c",
-      "hint": "Divide the thioester value by the ester value in each row. How do the three ratios compare?",
-      "explanation": "The ratios are 2 for hydroxide, 100 for the amine and 500 for thiolate. The thioester is always faster, but by very different factors. Hydroxide reacts fastest with the ester, yet it gains the least from the change to sulfur.",
+      "key": "a",
+      "hint": "Divide the thioester value by the ester value in each row. Which ratio is closest to 1?",
+      "explanation": "The ratios in Table 1 are 0.20 ÷ 0.10 = 2 for hydroxide, 0.020 ÷ 0.0002 = 100 for the amine, and 0.50 ÷ 0.0010 = 500 for thiolate. Hydroxide gains least, even though it is the fastest of the three with the ester. A general statement that thioesters are far more reactive than esters would miss this.",
       "sources": [
         "os_org_21_2"
       ]
@@ -98,12 +103,12 @@
       "needs_passage": false,
       "prompt": "Sulfur and carbon have nearly equal electronegativity. Why is the carbonyl group of a thioester still less stabilized than that of an ester?",
       "options": {
-        "a": "Sulfur's larger 3p orbital overlaps poorly with carbon's 2p orbital, so it shares its lone pair less",
-        "b": "Sulfur has no lone pairs left after bonding, so it can't donate electrons to the carbonyl group",
-        "c": "Sulfur forms a shorter bond to carbon, which pushes its lone pairs away from the carbonyl group",
-        "d": "Sulfur pulls electrons from the carbonyl carbon through the σ bond more strongly than oxygen does"
+        "a": "Sulfur forms a shorter bond to carbon, which pushes its lone pairs away from the carbonyl group",
+        "b": "Sulfur pulls electrons from the carbonyl carbon through the σ bond more strongly than oxygen does",
+        "c": "Sulfur has no lone pairs left after bonding, so it can't donate electrons to the carbonyl group",
+        "d": "Sulfur's larger 3p orbital overlaps poorly with carbon's 2p orbital, so it shares its lone pair less"
       },
-      "key": "a",
+      "key": "d",
       "hint": "An ester is stabilized when its single-bonded oxygen shares a lone pair with C=O. What does good sharing require of the two orbitals?",
       "explanation": "An ester is stabilized by resonance: a lone pair on oxygen spreads onto the carbonyl group. Good overlap needs orbitals of similar size. Sulfur's valence orbitals are in the third shell and are larger than carbon's, so the overlap is weaker and the stabilization smaller. Sulfur does have lone pairs, it's less electronegative than oxygen, and its bond to carbon is longer.",
       "sources": [
@@ -118,11 +123,11 @@
       "prompt": "What is ΔG°′ for the reaction thioester + ROH → ester + RSH?",
       "options": {
         "a": "−52 kJ/mol",
-        "b": "−12 kJ/mol",
-        "c": "+12 kJ/mol",
-        "d": "+52 kJ/mol"
+        "b": "−32 kJ/mol",
+        "c": "−20 kJ/mol",
+        "d": "−12 kJ/mol"
       },
-      "key": "b",
+      "key": "d",
       "hint": "Can this reaction be written as one of the hydrolysis reactions followed by the other one in reverse?",
       "explanation": "Hydrolysis of the thioester releases 32 kJ/mol and gives acetate and RSH. Making the ester from acetate and ROH is the reverse of ester hydrolysis, so it costs 20 kJ/mol. The sum is −32 + 20 = −12 kJ/mol, and the acetate and water cancel. A result of −52 kJ/mol comes from adding both values without reversing one of them.",
       "sources": [
@@ -136,35 +141,35 @@
       "needs_passage": true,
       "prompt": "The thiol is mixed with the thioester at pH 7.4. What is the approximate rate constant if it is based on the total thiol, and not on thiolate alone?",
       "options": {
-        "a": "0.0050 M⁻¹ s⁻¹",
-        "b": "0.050 M⁻¹ s⁻¹",
-        "c": "0.50 M⁻¹ s⁻¹",
-        "d": "50 M⁻¹ s⁻¹"
+        "a": "1.0 × 10⁻⁵ M⁻¹ s⁻¹",
+        "b": "0.0050 M⁻¹ s⁻¹",
+        "c": "0.050 M⁻¹ s⁻¹",
+        "d": "0.50 M⁻¹ s⁻¹"
       },
-      "key": "a",
+      "key": "b",
       "hint": "How many units below the pKa is this pH? What fraction of the thiol is then ionized?",
-      "explanation": "The pH is 2.0 units below the pKa of 9.4, so about 1 thiol in 100 is present as thiolate. The uncharged thiol is a much weaker nucleophile, so the constant for the total is about 0.50 ÷ 100 = 0.0050 M⁻¹ s⁻¹. The value 0.50 applies only if all of the thiol is ionized.",
+      "explanation": "The pH is 2.0 units below the pKa of 9.4, so about 1 thiol in 100 is present as thiolate. The uncharged thiol is a much weaker nucleophile, so the constant for the total is about 0.50 ÷ 100 = 0.0050 M⁻¹ s⁻¹. The value 0.50 applies only if all of the thiol is ionized, and 1.0 × 10⁻⁵ comes from the ester's constant.",
       "sources": [
         "os_chem_14_6"
       ]
     },
     {
       "id": "cp.p.ester_thioester.q5",
-      "topic": "chemical_equilibrium",
-      "subtopic": "Exchange between similar compounds",
+      "topic": "reaction_kinetics",
+      "subtopic": "Two reactions in competition",
       "needs_passage": true,
-      "prompt": "The thioester, at 10 mM, is mixed with 10 mM of a different thiol whose structure and acidity closely resemble those of RSH. Hydrolysis is negligible. What should be present at equilibrium?",
+      "prompt": "A trace of the thioester is added to a solution that contains 0.50 M free amine and 0.010 M thiolate. Ignoring hydroxide, what happens to it at first?",
       "options": {
-        "a": "About 10 mM of the original thioester, with almost no exchange",
-        "b": "Almost no thioester, with 10 mM free acetate",
-        "c": "About 10 mM of the new thioester, with none of the original",
-        "d": "About 5 mM of each of the two thioesters"
+        "a": "About two-thirds reacts with the amine",
+        "b": "About one-third reacts with the amine",
+        "c": "Nearly all reacts with the thiolate",
+        "d": "Nearly all reacts with the amine"
       },
-      "key": "d",
-      "hint": "How do the bonds broken compare with the bonds formed? What does that suggest about ΔG° and K?",
-      "explanation": "The exchange breaks one thioester bond and forms another that is nearly the same, so ΔG° is close to zero and K is close to 1. With equal starting amounts, the acyl group ends up shared about equally between the two thiols, 5 mM each. Table 1 shows that thiolate attacks thioesters readily, so exchange isn't blocked. Acetate would form only through hydrolysis.",
+      "key": "a",
+      "hint": "The rate of each reaction depends on a rate constant and a concentration. Multiply them for both nucleophiles.",
+      "explanation": "For each nucleophile, the rate is its constant times its concentration times the thioester. For the amine, 0.020 × 0.50 = 0.010 s⁻¹. For thiolate, 0.50 × 0.010 = 0.0050 s⁻¹. The amine takes 0.010 of a total of 0.015, or two-thirds. Thiolate has the larger constant, but there is 50 times as much amine. Neither rate is small enough to ignore.",
       "sources": [
-        "os_chem_16_4"
+        "os_chem_12_3"
       ]
     }
   ]

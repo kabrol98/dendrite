@@ -80,14 +80,14 @@
       "needs_passage": true,
       "prompt": "What is the apparent solubility product of calcium oxalate in the medium with NaCl only?",
       "options": {
-        "a": "4.0 × 10⁻¹²",
+        "a": "1.0 × 10⁻¹⁰",
         "b": "1.0 × 10⁻⁸",
-        "c": "1.0 × 10⁻⁴",
-        "d": "2.0 × 10⁻⁴"
+        "c": "2.0 × 10⁻⁸",
+        "d": "4.0 × 10⁻⁸"
       },
       "key": "b",
       "hint": "How much oxalate dissolves along with each calcium ion? Convert to moles per liter first.",
-      "explanation": "Table 1 gives 100 µM, or 1.0 × 10⁻⁴ M, dissolved calcium. Each formula unit releases one Ca²⁺ and one C₂O₄²⁻, so both are 1.0 × 10⁻⁴ M. Their product is 1.0 × 10⁻⁸. The value 1.0 × 10⁻⁴ is the solubility itself, and 4.0 × 10⁻¹² comes from 4s³, which applies to salts with a 1:2 ratio of ions.",
+      "explanation": "Table 1 gives 100 µM, or 1.0 × 10⁻⁴ M, dissolved calcium. Each formula unit releases one Ca²⁺ and one C₂O₄²⁻, so both are 1.0 × 10⁻⁴ M. Their product is 1.0 × 10⁻⁸. Squaring the calcium value for the medium with added oxalate gives 1.0 × 10⁻¹⁰, and squaring the value for citrate gives 4.0 × 10⁻⁸. Neither works, because calcium and oxalate aren't both free and equal in those media.",
       "sources": [
         "os_chem_15_1"
       ]
@@ -97,16 +97,16 @@
       "topic": "solubility",
       "subtopic": "Complex ions and solubility",
       "needs_passage": true,
-      "prompt": "What do Table 1 and the electrode together show about the citrate medium?",
+      "prompt": "What share of the dissolved calcium in the citrate medium was free Ca²⁺, and how did the product [Ca²⁺][C₂O₄²⁻] compare with that in NaCl only?",
       "options": {
-        "a": "Citrate bound oxalate instead of calcium, so the free calcium rose above its value in NaCl",
-        "b": "Most of its dissolved calcium was free, and the product of the free ions was four times as large",
-        "c": "Citrate removed calcium from solution as a second solid, so less calcium oxalate dissolved",
-        "d": "Most of its dissolved calcium was bound to citrate, and the product of the free ions was unchanged"
+        "a": "25% was free, and the product was half as large",
+        "b": "50% was free, and the product was the same",
+        "c": "50% was free, and the product was twice as large",
+        "d": "25% was free, and the product was the same"
       },
       "key": "d",
-      "hint": "Compare total calcium with free calcium. How much oxalate must have dissolved with all that calcium?",
-      "explanation": "Total dissolved calcium was 200 µM but only 50 µM was free, so 150 µM was held by citrate. Every calcium that dissolved brought one oxalate with it, so oxalate was 200 µM. The product is (5.0 × 10⁻⁵)(2.0 × 10⁻⁴) = 1.0 × 10⁻⁸, the same as in NaCl. Citrate raises solubility by keeping free Ca²⁺ low, which lets more solid dissolve. It doesn't change the solubility product.",
+      "hint": "Compare the electrode reading with Table 1. How much oxalate dissolved along with all that calcium?",
+      "explanation": "Table 1 gives 200 µM dissolved calcium, and the electrode read 50 µM free, or 25%. The 50 µM is half of the 100 µM in NaCl only, not half of the calcium in this medium. Every calcium that dissolved brought one oxalate, so oxalate is 200 µM and the product is (5.0 × 10⁻⁵)(2.0 × 10⁻⁴) = 1.0 × 10⁻⁸, as in NaCl. Citrate lowers free Ca²⁺, which lets more solid dissolve.",
       "sources": [
         "os_chem_15_3"
       ]
@@ -118,12 +118,12 @@
       "needs_passage": false,
       "prompt": "The pH of pure water above an excess of each solid is lowered from 7 to 2 with nitric acid. The dissolved amount of which salt changes least?",
       "options": {
-        "a": "Ca₃(PO₄)₂",
-        "b": "Ag₂CO₃",
-        "c": "AgBr",
-        "d": "CaF₂"
+        "a": "AgBr",
+        "b": "CaF₂",
+        "c": "Ca₃(PO₄)₂",
+        "d": "Ag₂CO₃"
       },
-      "key": "c",
+      "key": "a",
       "hint": "Added H⁺ matters only if it reacts with an ion of the salt. Which anion holds H⁺ most weakly?",
       "explanation": "Lowering the pH dissolves more of a salt when H⁺ can take up its anion and pull the dissolving process forward. Fluoride, carbonate and phosphate are conjugate bases of weak acids, so they are protonated at pH 2. Bromide is the conjugate base of HBr, a strong acid, and stays as Br⁻. Silver bromide's solubility therefore barely changes.",
       "sources": [
@@ -135,16 +135,16 @@
       "topic": "solubility",
       "subtopic": "What sets the concentration of a saturated solution",
       "needs_passage": true,
-      "prompt": "The experiment with NaCl only is repeated with twice the volume of liquid and the same mass of crystals. Some solid again remains after 24 hours. What is the dissolved calcium concentration?",
+      "prompt": "The run with added sodium oxalate is repeated with twice the volume of the same medium and the same mass of crystals. Some solid again remains. What is the dissolved calcium concentration?",
       "options": {
-        "a": "50 µM",
-        "b": "100 µM",
-        "c": "200 µM",
-        "d": "400 µM"
+        "a": "5 µM",
+        "b": "10 µM",
+        "c": "20 µM",
+        "d": "100 µM"
       },
       "key": "b",
-      "hint": "Is the solution still saturated? What does the presence of leftover solid tell you?",
-      "explanation": "Solid remains, so the solution is saturated and the product of its ion concentrations must equal the same solubility product. The concentration is again 100 µM. Twice the mass of solid has dissolved, because there is twice the volume. Dilution to 50 µM would happen only if no solid were left to dissolve.",
+      "hint": "Is the solution still saturated? Which row of the table applies?",
+      "explanation": "Solid remains, so the solution is saturated and has the same calcium concentration as before, 10 µM in Table 1. More solid has dissolved in all, because there is more liquid. Halving to 5 µM would happen only if no solid were left to dissolve. The value 100 µM belongs to the medium without added oxalate.",
       "sources": [
         "os_chem_11_3"
       ]
@@ -152,20 +152,20 @@
     {
       "id": "cp.p.oxalate_crystals.q5",
       "topic": "solubility",
-      "subtopic": "Showing that equilibrium was reached",
+      "subtopic": "pH and solubility",
       "needs_passage": true,
-      "prompt": "Which additional result would best show that the values in Table 1 are equilibrium values, and not just stages of slow dissolving?",
+      "prompt": "What was the approximate concentration of fully deprotonated oxalate, C₂O₄²⁻, in the medium at pH 3.5?",
       "options": {
-        "a": "Solutions that start with too much dissolved salt deposit solid until they reach the same values",
-        "b": "The same values are found when a second laboratory repeats the 24-hour measurements",
-        "c": "Crystals ground more finely give higher values than coarse ones after the first hour",
-        "d": "The liquid above the crystals contains no solid particles after it has been filtered"
+        "a": "60 µM",
+        "b": "100 µM",
+        "c": "110 µM",
+        "d": "170 µM"
       },
       "key": "a",
-      "hint": "An equilibrium can be approached from two sides. Which side did the experiment leave out?",
-      "explanation": "Dissolving approaches equilibrium from below. If solutions that begin above the limit fall to the same concentrations, both directions meet at one point, which is what equilibrium requires. Repeating the 24-hour measurement shows only that it is reproducible, and a process that is still unfinished at 24 hours could be equally reproducible.",
+      "hint": "The product of the free ions is the same in every saturated solution here. What does the calcium value then require?",
+      "explanation": "In this medium all the dissolved calcium, 170 µM, is free. The product in NaCl only is (1.0 × 10⁻⁴)² = 1.0 × 10⁻⁸, so C₂O₄²⁻ is 1.0 × 10⁻⁸ ÷ 1.7 × 10⁻⁴, or about 6 × 10⁻⁵ M. The total oxalate is 170 µM, but the other 110 µM carries a proton. That loss of C₂O₄²⁻ is what lets more solid dissolve.",
       "sources": [
-        "os_chem_15_1"
+        "os_chem_15_3"
       ]
     }
   ]

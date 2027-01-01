@@ -156,12 +156,12 @@
       "needs_passage": true,
       "prompt": "The run that started with S is repeated with twice as much enzyme. What is the percentage of P after 3 minutes, and what is it at the end?",
       "options": {
-        "a": "70% after 3 minutes, and 80% at the end",
-        "b": "80% after 3 minutes, and 100% at the end",
-        "c": "60% after 3 minutes, and 80% at the end",
-        "d": "70% after 3 minutes, and 90% at the end"
+        "a": "35% after 3 minutes, and 67% at the end",
+        "b": "70% after 3 minutes, and 80% at the end",
+        "c": "70% after 3 minutes, and 90% at the end",
+        "d": "35% after 3 minutes, and 80% at the end"
       },
-      "key": "a",
+      "key": "b",
       "hint": "How long did it take to reach each point with the original amount of enzyme? What does an enzyme leave unchanged?",
       "explanation": "The rate in each direction is proportional to the enzyme, so with twice as much every point is reached in half the time. Figure 1 shows 70% at 6 minutes, which now comes at 3 minutes. The enzyme speeds the forward and reverse reactions equally and doesn't change their energies, so the mixture still settles at 80% P.",
       "sources": [
@@ -176,12 +176,12 @@
       "needs_passage": true,
       "prompt": "What do the results at 45 °C show about the conversion of S to P?",
       "options": {
-        "a": "It can't be judged, because the enzyme had lost activity at 45 °C",
+        "a": "It releases heat, because warming lowers the share of P at equilibrium",
         "b": "It absorbs heat, because P changed back to S as the mixture was warmed",
         "c": "It absorbs heat, because the reaction was faster at the higher temperature",
-        "d": "It releases heat, because warming lowers the share of P at equilibrium"
+        "d": "It can't be judged, because the enzyme had lost activity at 45 °C"
       },
-      "key": "d",
+      "key": "a",
       "hint": "Does the equilibrium constant rise or fall on warming? Is heat then acting like a reactant or a product?",
       "explanation": "The share of P at equilibrium falls from 80% to 67% on warming, so the equilibrium constant falls from 4 to about 2. This happens when the forward reaction releases heat. A faster reaction at higher temperature says nothing about the sign of the heat. Loss of enzyme activity would change only the speed, and adding fresh enzyme made no difference.",
       "sources": [
@@ -196,11 +196,11 @@
       "prompt": "If the measured amounts are the free concentrations, which way does the reaction run overall in these cells?",
       "options": {
         "a": "From S to P, because the equilibrium constant is greater than 1",
-        "b": "From P to S, because the ratio of P to S is above its equilibrium value",
-        "c": "From S to P, because there is more P than S in the cell",
-        "d": "In neither direction, because a living cell holds the reaction at equilibrium"
+        "b": "From S to P, because there is more P than S in the cell",
+        "c": "In neither direction, because a living cell holds the reaction at equilibrium",
+        "d": "From P to S, because the ratio of P to S is above its equilibrium value"
       },
-      "key": "b",
+      "key": "d",
       "hint": "Compare the ratio of P to S in the cell with the ratio at equilibrium.",
       "explanation": "In the cell [P]/[S] is 6.0/1.0 = 6.0, above the equilibrium value of 4 (80% to 20%). The reaction quotient exceeds K, so ΔG for S to P is positive and the net change is from P to S. An equilibrium constant above 1 means that P is favored from equal amounts of the two, but it doesn't settle the direction when there is already a large excess of P.",
       "sources": [
@@ -211,17 +211,17 @@
       "id": "cp.p.isomerase_balance.q5",
       "topic": "chemical_equilibrium",
       "subtopic": "Evidence that equilibrium was reached",
-      "needs_passage": true,
-      "prompt": "Why was it useful to include the run that started with P?",
+      "needs_passage": false,
+      "prompt": "An enzyme interconverts isomers S and P. One run starts with only S and another with only P, and both settle at the same mixture. What does the second run add?",
       "options": {
-        "a": "It showed that the total amount of S and P stays the same while the reaction is running",
-        "b": "It showed that the enzyme binds P more tightly than S, and so works better in reverse",
-        "c": "It showed that the change from S to P also takes place slowly when no enzyme is present",
-        "d": "It showed that 80% P is a true equilibrium, and not just the point where the enzyme stopped working"
+        "a": "It shows that the change from S to P also takes place slowly when no enzyme is present",
+        "b": "It shows that the mixture is a true equilibrium, and not just the point where the enzyme stopped working",
+        "c": "It shows that the total amount of S and P stays the same while the reaction is running",
+        "d": "It shows that the enzyme binds P more tightly than S, and so works better in reverse"
       },
-      "key": "d",
-      "hint": "If the enzyme had died early in both runs, where would each curve have stopped?",
-      "explanation": "If the enzyme had simply lost its activity, the run from S would have stopped below the equilibrium share and the run from P above it. Both runs met at 80% P, which is expected only if that is the balance point. The run from P can't show how tightly each compound binds, and the reaction without enzyme was tested in separate controls.",
+      "key": "b",
+      "hint": "If the enzyme had died early in both runs, where would each one have stopped?",
+      "explanation": "If the enzyme had simply lost its activity, the run from S would have stopped with too little P and the run from P with too much. Two runs that meet at one composition from opposite sides are what equilibrium predicts. The second run says nothing direct about how tightly each isomer binds, and the reaction without enzyme needs its own control.",
       "sources": [
         "os_chem_13_2"
       ]

@@ -87,17 +87,17 @@
       "id": "cp.p.lactone_opening.q1",
       "topic": "reaction_kinetics",
       "subtopic": "Making a reaction behave as first order",
-      "needs_passage": true,
-      "prompt": "Why was the lactone kept at 0.050 mM, far below the hydroxide concentration?",
+      "needs_passage": false,
+      "prompt": "The reaction of a lactone with hydroxide is followed in several runs, each with 0.050 mM lactone and between 2 and 10 mM NaOH. Why is so little lactone used?",
       "options": {
-        "a": "So that the lactone reacted more slowly and the rate constant for hydroxide was lowered",
-        "b": "So that hydroxide stayed almost constant and the decay in each run was first order in lactone",
-        "c": "So that the reaction reached equilibrium quickly and the lactone was only partly opened",
-        "d": "So that hydroxide was used up first and the lactone that remained could be measured"
+        "a": "So that the lactone reacts more slowly and the rate constant for hydroxide is lowered",
+        "b": "So that hydroxide stays almost constant and the decay in each run is first order in lactone",
+        "c": "So that the reaction reaches equilibrium quickly and the lactone is only partly used",
+        "d": "So that hydroxide is used up first and the lactone that remains can be measured"
       },
       "key": "b",
       "hint": "What fraction of the hydroxide could 0.050 mM lactone use up? What does that do to the rate law during one run?",
-      "explanation": "Even in 2 mM NaOH, 0.050 mM lactone can use up only 2.5% of the hydroxide. Its concentration is then effectively a constant within a run, and the rate depends on the lactone alone. That gives the exponential decay the chemists saw and one observed rate constant for each run. Rate constants don't change with concentration.",
+      "explanation": "Even in 2 mM NaOH, 0.050 mM lactone can use up only 2.5% of the hydroxide. Its concentration is then nearly constant within a run, and the rate depends on the lactone alone. That gives a simple exponential decay and one observed rate constant for each run. Rate constants don't change with concentration.",
       "sources": [
         "os_chem_12_3"
       ]
@@ -110,13 +110,13 @@
       "prompt": "Which rate law fits Figure 1, with concentrations in M and time in s?",
       "options": {
         "a": "Rate = (1.0 × 10⁻³ + 0.50[OH⁻])[lactone]",
-        "b": "Rate = (1.0 × 10⁻³)[OH⁻][lactone]",
-        "c": "Rate = 0.50[OH⁻][lactone]",
-        "d": "Rate = (1.0 × 10⁻³ + 0.50[OH⁻]²)[lactone]"
+        "b": "Rate = 0.60[OH⁻][lactone]",
+        "c": "Rate = (2.0 × 10⁻³ + 0.40[OH⁻])[lactone]",
+        "d": "Rate = (2.0 × 10⁻³ + 0.50[OH⁻])[lactone]"
       },
       "key": "a",
       "hint": "What are the slope and intercept of the line? Convert mM to M before finding the slope.",
-      "explanation": "The observed constant rises from 2.0 × 10⁻³ to 6.0 × 10⁻³ s⁻¹ as hydroxide goes from 2 to 10 mM. The slope is 4.0 × 10⁻³ s⁻¹ ÷ 8.0 × 10⁻³ M = 0.50 M⁻¹ s⁻¹. Extending the line back to zero gives 1.0 × 10⁻³ s⁻¹, the part that doesn't need hydroxide. A rate law with only a hydroxide term would pass through the origin, and a squared term would curve upward.",
+      "explanation": "The observed constant rises from 2.0 × 10⁻³ to 6.0 × 10⁻³ s⁻¹ as hydroxide goes from 2 to 10 mM. The slope is 4.0 × 10⁻³ s⁻¹ ÷ 8.0 × 10⁻³ M = 0.50 M⁻¹ s⁻¹. Extending the line back to zero gives 1.0 × 10⁻³ s⁻¹, the part that doesn't need hydroxide. The first point, 2.0 × 10⁻³, was measured at 2 mM and isn't the intercept. A value of 0.60 fits the last point only if the line passes through the origin.",
       "sources": [
         "os_chem_12_3"
       ]
@@ -131,11 +131,11 @@
         "a": "120 s",
         "b": "350 s",
         "c": "700 s",
-        "d": "1,000 s"
+        "d": "1,400 s"
       },
       "key": "c",
       "hint": "Where on Figure 1 would you find the rate constant for this route alone?",
-      "explanation": "The line extended to zero hydroxide gives 1.0 × 10⁻³ s⁻¹ for this route. The half-life of a first-order process is 0.70 ÷ k, or 0.70 ÷ 0.0010 = 700 s. The value 350 s comes from the point at 2 mM, where the hydroxide route already supplies half of the rate. The value 1,000 s is 1 ÷ k, which is the time to fall to about 37%.",
+      "explanation": "The line extended to zero hydroxide gives 1.0 × 10⁻³ s⁻¹ for this route. The half-life of a first-order process is 0.70 ÷ k, or 0.70 ÷ 0.0010 = 700 s. The value 350 s comes from the point at 2 mM, where the hydroxide route already supplies half of the rate. The value 1,400 s uses the slope, 0.50, as if it were the intercept.",
       "sources": [
         "os_chem_12_4"
       ]
@@ -143,20 +143,20 @@
     {
       "id": "cp.p.lactone_opening.q4",
       "topic": "reaction_kinetics",
-      "subtopic": "Effect of starting concentration",
+      "subtopic": "Two reactions in competition",
       "needs_passage": true,
-      "prompt": "The run with 10 mM hydroxide is repeated with 0.10 mM lactone. What happens to the initial rate and the half-life?",
+      "prompt": "At 25 °C and pH 11, where hydroxide is 1.0 mM, about what share of the lactone is opened by hydroxide itself?",
       "options": {
-        "a": "The initial rate and the half-life are both unchanged",
-        "b": "The initial rate is unchanged, and the half-life doubles",
-        "c": "The initial rate doubles, and the half-life is halved",
-        "d": "The initial rate doubles, and the half-life is unchanged"
+        "a": "One-tenth",
+        "b": "Nearly all",
+        "c": "One-half",
+        "d": "One-third"
       },
       "key": "d",
-      "hint": "Hydroxide is still in large excess. In a first-order decay, which of these quantities depends on how much you start with?",
-      "explanation": "The rate is the observed rate constant times the lactone concentration, so twice the lactone gives twice the initial rate. Hydroxide is still 100 times as concentrated as the lactone, so the observed rate constant stays at 6.0 × 10⁻³ s⁻¹. The half-life of a first-order decay depends only on that constant. More molecules react each second, but there are more to get through.",
+      "hint": "Work out the observed rate constant at 1.0 mM from the line. How much of it is there without any hydroxide?",
+      "explanation": "The slope of Figure 1 is 0.50 × 10⁻³ s⁻¹ for each mM, so at 1.0 mM the hydroxide route adds 0.50 × 10⁻³ s⁻¹. The line extended to zero hydroxide gives 1.0 × 10⁻³ s⁻¹ for the other route. Hydroxide's share is 0.50 ÷ 1.50, or one-third. The two routes are equal only at 2 mM. Even in this basic solution, most of the loss doesn't need hydroxide.",
       "sources": [
-        "os_chem_12_4"
+        "os_chem_12_3"
       ]
     }
   ]

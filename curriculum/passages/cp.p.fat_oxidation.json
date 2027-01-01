@@ -20,11 +20,6 @@
       "id": "os_org_27_1",
       "title": "Organic Chemistry: 27.1 Waxes, Fats, and Oils",
       "url": "https://openstax.org/books/organic-chemistry/pages/27-1-waxes-fats-and-oils"
-    },
-    {
-      "id": "os_org_17_2",
-      "title": "Organic Chemistry: 17.2 Properties of Alcohols and Phenols",
-      "url": "https://openstax.org/books/organic-chemistry/pages/17-2-properties-of-alcohols-and-phenols"
     }
   ],
   "blocks": [
@@ -176,19 +171,19 @@
   "questions": [
     {
       "id": "cp.p.fat_oxidation.q1",
-      "topic": "phenols_and_quinones",
-      "subtopic": "Reading an induction period",
+      "topic": "reaction_kinetics",
+      "subtopic": "Reading rates from a graph",
       "needs_passage": true,
-      "prompt": "What best explains the shape of the curve for phenol Y in Figure 1?",
+      "prompt": "Over the first 6 h, by about what factor did phenol Y lower the average rate of oxygen uptake?",
       "options": {
-        "a": "Y begins to start new chains at about 6 h, and oxidation then runs faster than without Y",
-        "b": "Y slows each step of the chain by the same factor at all times, so the curve stays a straight line",
-        "c": "Y traps the radicals as they form until it is used up at about 6 h, and oxidation then runs at its usual rate",
-        "d": "Y removes the oxygen from the water for about 6 h, and oxidation then runs faster than without Y"
+        "a": "3",
+        "b": "4",
+        "c": "16",
+        "d": "24"
       },
       "key": "c",
-      "hint": "Compare the slope after 6 h with the slope without an additive. What does the match suggest about Y?",
-      "explanation": "Before 6 h uptake is only about 0.25 mmol/L each hour. From 6 to 10 h it is 4 mmol/L each hour, the same as without an additive. A return to exactly the usual rate suggests that Y is no longer acting, which fits a compound consumed by a steady supply of radicals. If Y were starting chains, the later slope would be steeper than 4. The water was kept saturated with air, so oxygen wasn't used up.",
+      "hint": "How much oxygen was taken up by 6 h in each run?",
+      "explanation": "By 6 h, the run without an additive had taken up 24 mmol/L and the run with phenol Y 1.5 mmol/L, so the average rate was 24 ÷ 1.5 = 16 times lower. Comparing the totals at 8 h gives about 3, but by then the protection has ended. The value 24 is the uptake without an additive, and 4 is its rate in mmol/L each hour.",
       "sources": [
         "os_org_17_9"
       ]
@@ -201,11 +196,11 @@
       "prompt": "Why is a hydrogen atom removed most easily from a CH₂ group that lies between two C=C bonds?",
       "options": {
         "a": "The two C=C bonds pull the CH₂ group apart and strain its C–H bonds",
-        "b": "The radical left behind is spread over both double bonds by resonance",
+        "b": "The CH₂ group has the fewest neighbors, so radicals reach it most easily",
         "c": "The CH₂ hydrogens are acidic and leave as H⁺ when a base is present",
-        "d": "The CH₂ group has the fewest neighbors, so radicals reach it most easily"
+        "d": "The radical left behind is spread over both double bonds by resonance"
       },
-      "key": "b",
+      "key": "d",
       "hint": "Think about the species that remains after the hydrogen atom has gone. What makes one radical more stable than another?",
       "explanation": "Removing a hydrogen atom leaves an unpaired electron on that carbon. Next to one double bond, the electron is shared by resonance over three carbons. Between two double bonds, it is shared over five, which makes this radical more stable still and its C–H bond weaker. The hydrogen leaves as an atom with one electron, not as H⁺.",
       "sources": [
@@ -234,20 +229,20 @@
     {
       "id": "cp.p.fat_oxidation.q4",
       "topic": "phenols_and_quinones",
-      "subtopic": "Role of the OH group",
+      "subtopic": "Predicting an induction period",
       "needs_passage": true,
-      "prompt": "The methyl ether of phenol Y is added at 0.10 mM in place of Y. Which curve in Figure 1 should the result most resemble?",
+      "prompt": "The run with 0.10 mM phenol Y is repeated with the ester that has three C=C bonds, and the same supply of radicals. What is expected?",
       "options": {
-        "a": "Phenol Y, because the bulky groups still keep radicals away from the fat",
-        "b": "Phenol Y, because OCH₃ gives up a hydrogen atom as easily as OH does",
-        "c": "No additive, because the ether has no O–H hydrogen to give to a peroxyl radical",
-        "d": "Phenol X, because the ether now has just one group that donates electrons"
+        "a": "Slow uptake until about 3 h, then about 8 mmol/L each hour",
+        "b": "Slow uptake until about 6 h, then about 4 mmol/L each hour",
+        "c": "Slow uptake until about 6 h, then about 8 mmol/L each hour",
+        "d": "Slow uptake until about 3 h, then about 4 mmol/L each hour"
       },
       "key": "c",
-      "hint": "Which atom does a phenol hand over when it stops a chain? Is that atom still there?",
-      "explanation": "A phenol stops a chain by giving its O–H hydrogen to a peroxyl radical. Changing OH to OCH₃ removes that hydrogen. The C–H bonds of a methoxy group are much harder to break this way, so the ether should give little protection. The bulky groups help only by keeping the phenoxyl radical from reacting further, and no such radical forms here.",
+      "hint": "What uses up Y, and does that depend on the fat? What does Table 1 say about the rate once Y is gone?",
+      "explanation": "Y is used up by trapping radicals, which the added compound supplies at the same steady rate as before. It therefore lasts about 6 h again. After that, oxidation runs at the rate of the unprotected ester. Table 1 shows that the ester with three C=C bonds is oxidized twice as fast as the one with two, so the rate is about 2 × 4 = 8 mmol/L each hour.",
       "sources": [
-        "os_org_17_2"
+        "os_org_27_1"
       ]
     },
     {
@@ -255,16 +250,16 @@
       "topic": "phenols_and_quinones",
       "subtopic": "Amount of inhibitor and length of protection",
       "needs_passage": true,
-      "prompt": "The experiment is repeated with 0.20 mM phenol Y. At about what time should rapid oxygen uptake begin?",
+      "prompt": "The experiment is repeated with 0.15 mM phenol Y. At about what time should rapid oxygen uptake begin?",
       "options": {
-        "a": "3 h",
+        "a": "4 h",
         "b": "6 h",
-        "c": "12 h",
-        "d": "24 h"
+        "c": "9 h",
+        "d": "12 h"
       },
       "key": "c",
-      "hint": "Radicals are supplied at a steady rate. How long should twice as much Y last?",
-      "explanation": "Radicals form at a steady rate, so Y is used up at a steady rate, 0.10 mM in about 6 h. Twice as much Y should last about twice as long, or 12 h. A start at 6 h would mean that the length of protection doesn't depend on the amount, which doesn't fit a compound that is consumed.",
+      "hint": "Radicals are supplied at a steady rate. How long did the original amount of Y last?",
+      "explanation": "Radicals form at a steady rate, so Y is used up at a steady rate. In Figure 1, 0.10 mM lasts about 6 h, so 0.15 mM should last about 1.5 times as long, or 9 h. A start at 6 h would mean that the amount doesn't matter, which doesn't fit a compound that is consumed.",
       "sources": [
         "os_org_17_9"
       ]
