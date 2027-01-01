@@ -8,7 +8,7 @@ struct BackupView: View {
 
     init(study: StudyModel) { _model = State(initialValue: BackupModel(study: study)) }
 
-    private static let contents = "your lessons, answers, ratings, drawings, exam mistakes, settings and drafts"
+    private static let contents = "your lessons, answers, ratings, drawings, exam mistakes and scores, settings and drafts"
         + (StudyBackup.includesConversations ? ", and your conversations with your tutor" : ". Conversations with your tutor are not included")
 
     var body: some View {
@@ -98,6 +98,7 @@ struct RestoreSheet: View {
                         row("Drawings rated", \.drawings)
                         row("Fact cards rated", \.ratings)
                         row("Exam mistakes logged", \.mistakes)
+                        row("Practice exams with scores", \.scoredExams)
                         row("Tutor messages", \.messages)
                     }
                 } footer: {

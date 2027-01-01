@@ -29,7 +29,7 @@ Today shows one main suggestion. It is the first of these that applies, worked o
 8. **What follows that lesson** (`LessonNextStep`): questions on its topic, or else the operon lesson.
 9. **Any topic with new questions**, or else Recall, to pick a topic.
 
-Today's review has its own card below when it isn't the suggestion. Then comes today's part of [Your week](#your-week), which is the one place on Today for extra work, such as [work on a gap](#working-on-a-gap). The other ways in are short rows: a [science passage](tasks/009-passages.md) still open, recall, questions or the tutor for one topic, and the topics used last, with the latest [guided lesson](#guided-lessons) still open. The lessons in points 5, 7 and 8 are the two older ones on gene regulation.
+One quiet line can come right below the suggestion: the offer to [add practice exam scores](#practice-exam-scores). Today's review has its own card below when it isn't the suggestion. Then comes today's part of [Your week](#your-week), which is the one place on Today for extra work, such as [work on a gap](#working-on-a-gap). The other ways in are short rows: a [science passage](tasks/009-passages.md) still open, recall, questions or the tutor for one topic, and the topics used last, with the latest [guided lesson](#guided-lessons) still open. The lessons in points 5, 7 and 8 are the two older ones on gene regulation.
 
 ## Working on a gap
 
@@ -203,7 +203,7 @@ Bold is what the app does. Every second would take half of what the other topics
 
 Start the trainer with reviewed data for all 20 standard amino acids. Include names, one- and three-letter codes, side-chain classes, reference drawings and charge under stated conditions. Review content before distribution. Do not generate answer keys at runtime for this deck.
 
-Progress shows coverage of mapped topics with an explicit denominator, independent first-attempt accuracy, delayed recall, assisted attempts and unfamiliar application separately. Display sample counts, time range and unknown states. Keep CARS passage skills separate. Store dated external exam scores with source and section. No scaled-score inference from generated quizzes.
+Progress shows coverage of mapped topics with an explicit denominator, independent first-attempt accuracy, delayed recall, assisted attempts and unfamiliar application separately. Display sample counts, time range and unknown states. Keep CARS passage skills separate. Scores from her course's practice exams are [entered by hand](#practice-exam-scores) and kept apart from all of these. No scaled-score inference from generated quizzes.
 
 Example milestone — recall all 20 one-letter codes in both directions independently across two different days. Show remaining items and allow editing. A missed reverse card leaves the forward card intact.
 
@@ -380,6 +380,18 @@ Its answers count like any others, so one answer never labels a topic. The resul
 | Getting there | Getting there |
 | Look fine | Strong, Right so far, or Getting there with at least 80% right |
 | Not enough yet | Not enough yet, with how many more answers it takes |
+
+## Practice exam scores
+
+From the exam's own day, the student can enter the four section scores from her course's report, each from 118 to 132. Any of them can stay empty. The app adds up the total (472 to 528) only when all four are there. She can also enter how many questions she got right, out of how many, in biology, biochemistry, general chemistry, organic chemistry, physics, psychology and sociology.
+
+**Recorded and shown only.** Scores change no topic label, card, goal, suggestion or part of Your week. The app makes no prediction from them and gives no target, percentile, readiness claim, praise or alarm. They are never sent to ChatGPT, and the files she can share leave them out. The app never asks for the course's questions.
+
+**Progress** shows each section's latest score, a small chart of its scores on one scale for all four, and how far it moved since the last exam that has that section. It names the lowest section of the latest exam with at least two section scores. Sections that tie are all named, and if all are equal it says so. For a science section it links to the [topics to work on](#what-to-work-on) there, and to a timed section if enough unused questions are left. For CARS it says that the course covers it.
+
+**Today** offers it in one line below the suggestion, from 17:00 on the exam's day until she saves scores, closes the line or two weeks pass. Only the latest exam taken counts, and an exam moved to another day asks again. `ExamScorePrompt` is the rule.
+
+**With its exam.** Scores follow an exam that is renamed or moved. Deleting an exam with scores asks first, then deletes both together. If the exam plan can't be read and she starts a new one, the scores stay, and Progress shows them as not in her exam plan. Scores that can't be read, or come from a newer version, are left as they are until she chooses to start over. What is typed is kept until she saves or cancels.
 
 ## Mistakes on a practice exam
 

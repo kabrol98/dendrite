@@ -1,0 +1,321 @@
+import DendriteCore
+import Foundation
+import Observation
+
+extension ReportSubject {
+    var title: String {
+        switch self {
+        case .biology: "Biology"
+        case .biochemistry: "Biochemistry"
+        case .generalChemistry: "General chemistry"
+        case .organicChemistry: "Organic chemistry"
+        case .physics: "Physics"
+        case .psychology: "Psychology"
+        case .sociology: "Sociology"
+        }
+    }
+}
+
+/// An exam's scores as typed, so an unfinished entry looks the same when she comes back to it.
+struct ScoreDraft: Codable, Equatable {
+    /// By raw value. An empty field has no entry.
+    private var sections: [String: String] = [:]
+    private var right: [String: String] = [:]
+    private var total: [String: String] = [:]
+
+    init() {}
+    init(_ result: ExamResult) {
+        for (section, score) in result.sections { self[section] = "\(score)" }
+        for (subject, count) in result.subjects { (self[right: subject], self[total: subject]) = ("\(count.right)", "\(count.total)") }
+    }
+
+    subscript(section: ExamSection) -> String {
+        get { sections[section.rawValue] ?? "" }
+        set { sections[section.rawValue] = Self.digits(newValue) }
+    }
+    subscript(right subject: ReportSubject) -> String {
+        get { right[subject.rawValue] ?? "" }
+        set { right[subject.rawValue] = Self.digits(newValue) }
+    }
+    subscript(total subject: ReportSubject) -> String {
+        get { total[subject.rawValue] ?? "" }
+        set { total[subject.rawValue] = Self.digits(newValue) }
+    }
+
+    /// Three at most. `nil` for none.
+    private static func digits(_ text: String) -> String? {
+        let digits = text.compactMap(\.wholeNumberValue).filter { $0 < 10 }.prefix(3).map(String.init).joined()
+        return digits.isEmpty ? nil : digits
+    }
+
+    private func score(_ section: ExamSection) -> Int? { Int(self[section]).flatMap { ExamResult.scoreRange.contains($0) ? $0 : nil } }
+    private func count(_ subject: ReportSubject) -> ExamResult.Count? {
+        guard let right = Int(self[right: subject]), let total = Int(self[total: subject]) else { return nil }
+        let count = ExamResult.Count(right: right, total: total)
+        return count.isValid ? count : nil
+    }
+
+    /// Why a field can't be saved. While she is still typing in it, only what more typing can't fix.
+    func problem(_ section: ExamSection, isTyping: Bool) -> String? {
+        let text = self[section]
+        guard !text.isEmpty, score(section) == nil, !isTyping || text.count == 3 else { return nil }
+        return "A section score is from \(ExamResult.scoreRange.lowerBound) to \(ExamResult.scoreRange.upperBound)."
+    }
+    func problem(_ subject: ReportSubject, isTyping: Bool) -> String? {
+        let (right, total) = (self[right: subject], self[total: subject])
+        guard !(right.isEmpty && total.isEmpty), count(subject) == nil, !isTyping else { return nil }
+        if right.isEmpty || total.isEmpty { return "Enter both numbers, or leave both empty." }
+        return Int(total) == 0 ? "The total has to be at least 1." : "The number right can’t be more than the total."
+    }
+
+    var isValid: Bool {
+        ExamSection.allCases.allSatisfy { problem($0, isTyping: false) == nil } && ReportSubject.allCases.allSatisfy { problem($0, isTyping: false) == nil }
+    }
+    var hasSubjects: Bool { !right.isEmpty || !total.isEmpty }
+    /// What can be used so far.
+    func result(on exam: LoggedExam) -> ExamResult {
+        ExamResult(
+            exam: exam, sections: Dictionary(uniqueKeysWithValues: ExamSection.allCases.compactMap { section in score(section).map { (section, $0) } }),
+            subjects: Dictionary(uniqueKeysWithValues: ReportSubject.allCases.compactMap { subject in count(subject).map { (subject, $0) } }))
+    }
+}
+
+/// The scores she entered for practice exams. They are only shown: nothing else in the app reads them, no request to ChatGPT holds them,
+/// and `SharedProgress` has no field for them.
+@MainActor @Observable
+final class ExamScoresModel {
+    static let draftsKey = "exam.scoreDrafts"
+
+    private let study: StudyModel
+    /// Erasing or restoring all data ends this model.
+    @ObservationIgnored private let generation: Int
+    private(set) var scores = ExamScores()
+    /// Damaged or from a newer version. They are left alone until she starts over.
+    private(set) var isUnreadable = false
+    /// Unfinished entries by exam.
+    private var drafts: [String: ScoreDraft] = [:]
+
+    init(study: StudyModel) {
+        self.study = study
+        generation = study.generation
+        read()
+        drafts = study.load(Self.draftsKey) ?? [:]
+    }
+
+    private func read() {
+        do {
+            scores = try study.store.setting(ExamScores.key).map { try ExamScores($0) } ?? ExamScores()
+            isUnreadable = false
+        } catch { isUnreadable = true }
+    }
+
+    /// A read can fail once and work the next time.
+    func refresh() { if isUnreadable, study.generation == generation { read() } }
+
+    func result(_ examID: String) -> ExamResult? { scores.result(of: examID) }
+
+    /// False if it could not be saved. Then nothing changed.
+    func save(_ result: ExamResult) -> Bool {
+        guard result.isValid else { return false }
+        var updated = scores
+        updated.save(result)
+        return write(updated, clearing: result.id)
+    }
+
+    func delete(_ examID: String) -> Bool {
+        var updated = scores
+        updated.delete(examID)
+        return write(updated, clearing: examID)
+    }
+
+    /// Replaces scores that can't be read. She has confirmed it.
+    func startOver() -> Bool {
+        guard isUnreadable, study.generation == generation, (try? study.store.saveSetting(ExamScores.key, nil)) != nil else { return false }
+        (scores, isUnreadable) = (ExamScores(), false)
+        return true
+    }
+
+    /// Her entry and the draft it came from are saved together.
+    private func write(_ updated: ExamScores, clearing examID: String) -> Bool {
+        guard study.generation == generation, !isUnreadable else { return false }
+        let left = drafts.filter { $0.key != examID }
+        do { try study.store.saveSettings([Self.change(updated), Self.change(left)]) } catch { return false }
+        (scores, drafts) = (updated, left)
+        return true
+    }
+
+    private static func change(_ scores: ExamScores) throws -> SettingChange { (ExamScores.key, scores.results.isEmpty ? nil : try scores.data()) }
+    private static func change(_ drafts: [String: ScoreDraft]) throws -> SettingChange { (draftsKey, drafts.isEmpty ? nil : try JSONEncoder().encode(drafts)) }
+
+    // MARK: Drafts
+
+    func draft(_ examID: String) -> ScoreDraft? { drafts[examID] }
+
+    /// Keeps an unfinished entry through a closed app. `nil` clears it.
+    func keep(_ draft: ScoreDraft?, for examID: String) -> Bool {
+        guard study.generation == generation else { return false }
+        guard draft != drafts[examID] else { return true }
+        var updated = drafts
+        updated[examID] = draft
+        guard let change = try? Self.change(updated), (try? study.store.saveSettings([change])) != nil else { return false }
+        drafts = updated
+        return true
+    }
+
+    // MARK: Following the plan
+
+    /// What to save together with deleting an exam, so that both go or neither does.
+    func changes(removing examID: String) throws -> [SettingChange] {
+        var (updated, left) = (scores, drafts)
+        updated.delete(examID)
+        left[examID] = nil
+        return (isUnreadable || updated == scores ? [] : [try Self.change(updated)]) + (left == drafts ? [] : [try Self.change(left)])
+    }
+    func removed(_ examID: String) {
+        scores.delete(examID)
+        drafts[examID] = nil
+    }
+
+    /// Copies an exam's new name or day, and clears entries started for exams that are gone. Tried again each time the plan is refreshed.
+    func keepUp(with exams: [PracticeExam]) {
+        guard study.generation == generation else { return }
+        let known = Set(exams.map(\.id)), left = drafts.filter { known.contains($0.key) || result($0.key) != nil }
+        if left != drafts, !isUnreadable, let change = try? Self.change(left), (try? study.store.saveSettings([change])) != nil { drafts = left }
+        guard !isUnreadable else { return }
+        var updated = scores
+        for exam in exams { updated.update(LoggedExam(id: exam.id, name: exam.name, day: exam.day)) }
+        if updated != scores, let change = try? Self.change(updated), (try? study.store.saveSettings([change])) != nil { scores = updated }
+    }
+}
+
+extension ExamPlanModel {
+    /// From the exam's own day. Scores already entered stay open to change if the exam is moved.
+    func canEnterScores(_ exam: PracticeExam) -> Bool { !scores.isUnreadable && (exam.day <= today || scores.result(exam.id) != nil) }
+
+    /// The exam as it is now, or as it was when its scores were entered.
+    func scoredExam(_ id: String) -> LoggedExam? { exam(id).map { LoggedExam(id: $0.id, name: $0.name, day: $0.day) } ?? scores.result(id)?.exam }
+
+    /// The latest exam taken, if it has no scores yet.
+    var examToScore: PracticeExam? { exams.last { $0.day <= today }.flatMap { canEnterScores($0) && scores.result($0.id) == nil ? $0 : nil } }
+}
+
+/// One exam's open entry. What is typed is kept until it is saved or discarded.
+@MainActor @Observable
+final class ScoreEditor: Identifiable {
+    enum Problem { case save, delete }
+    let scores: ExamScoresModel
+    let exam: LoggedExam
+    let original: ExamResult?
+    var draft: ScoreDraft { didSet { if draft != oldValue, !isFinished { isKept = scores.keep(hasUnsaved ? draft : nil, for: exam.id) } } }
+    /// False while the entry could not be kept, so closing the app would lose it.
+    private(set) var isKept = true
+    /// Set when saving or deleting failed. What was typed is still there.
+    var problem: Problem?
+    @ObservationIgnored private var isFinished = false
+
+    /// `nil` for an exam that is gone.
+    init?(_ plan: ExamPlanModel, examID: String) {
+        guard let exam = plan.scoredExam(examID) else { return nil }
+        (scores, self.exam, original) = (plan.scores, exam, plan.scores.result(examID))
+        draft = plan.scores.draft(examID) ?? original.map(ScoreDraft.init) ?? ScoreDraft()
+    }
+
+    private var result: ExamResult { draft.result(on: exam) }
+    var hasUnsaved: Bool { draft != original.map(ScoreDraft.init) ?? ScoreDraft() }
+    var canSave: Bool { hasUnsaved && draft.isValid && result.isValid }
+
+    /// The total, or what it waits for.
+    var totalText: String { result.total.map(String.init) ?? "Needs all four" }
+
+    /// True if the sheet is done.
+    func save() -> Bool {
+        guard canSave else { return false }
+        guard scores.save(result) else { problem = .save; return false }
+        isFinished = true
+        return true
+    }
+    func delete() -> Bool {
+        guard scores.delete(exam.id) else { problem = .delete; return false }
+        isFinished = true
+        return true
+    }
+    func discard() {
+        isFinished = true
+        _ = scores.keep(nil, for: exam.id)
+    }
+}
+
+// MARK: Wording
+
+extension ExamScores {
+    /// How a section's latest score compares with the one before it. Only the difference, without saying whether that is good.
+    func change(_ section: ExamSection) -> String? {
+        let points = points(section)
+        guard points.count > 1, let last = points.last else { return nil }
+        let before = points[points.count - 2], difference = last.score - before.score
+        return difference == 0 ? "Same as \(before.exam.name)" : "\(abs(difference)) \(difference > 0 ? "higher" : "lower") than \(before.exam.name)"
+    }
+
+    var lowestText: String? {
+        guard let lowest else { return nil }
+        let names = lowest.sections.map(\.title).formatted(.list(type: .and)), hasAll = lowest.scored == ExamSection.allCases.count
+        if lowest.isAll { return "On \(lowest.exam.name), \(hasAll ? "all four sections" : "the \(lowest.scored) sections you entered") were the same, at \(lowest.score)." }
+        return "On \(lowest.exam.name), your lowest \(lowest.sections.count == 1 ? "section was" : "sections were") \(names), at \(lowest.score)."
+            + (hasAll ? "" : " This compares only the \(lowest.scored) sections you entered.")
+    }
+}
+
+extension ExamResult {
+    /// "Chem/Phys 124 · CARS 126"
+    var sectionText: String { ExamSection.allCases.compactMap { section in sections[section].map { "\(section.title) \($0)" } }.joined(separator: " · ") }
+    /// "Biology 20 of 28, Physics 9 of 15"
+    var subjectText: String? {
+        let parts = ReportSubject.allCases.compactMap { subject in subjects[subject].map { "\(subject.title) \($0.right) of \($0.total)" } }
+        return parts.isEmpty ? nil : parts.joined(separator: ", ")
+    }
+    var missingText: String? {
+        let missing = ExamSection.allCases.filter { sections[$0] == nil }
+        return missing.isEmpty ? nil : "No total without \(missing.map(\.title).formatted(.list(type: .and)))"
+    }
+}
+
+// MARK: Today
+
+/// Offers once, below Today's suggestion, to enter the latest exam's scores: from 5 PM on its day, until they are entered, she closes
+/// it, or two weeks pass.
+@MainActor @Observable
+final class ExamScorePrompt {
+    static let key = "today.examScoresDismissed"
+    private static let evening = 17, days = 14
+    private let study: StudyModel
+    private let exams: ExamPlanModel
+    /// The day each exam had when she closed it, as `yyyy-MM-dd`. An exam moved to another day asks again.
+    private var dismissed: [String: String]
+    /// As of `refresh`.
+    private var isEvening = false
+
+    init(study: StudyModel, exams: ExamPlanModel) {
+        (self.study, self.exams) = (study, exams)
+        dismissed = study.load(Self.key) ?? [:]
+        refresh()
+    }
+
+    /// The time of day passes without anything else changing.
+    func refresh() {
+        let now = study.now()
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: now.timeZoneID) ?? .current
+        isEvening = calendar.component(.hour, from: now.instant) >= Self.evening
+    }
+
+    var exam: PracticeExam? {
+        guard let exam = exams.examToScore, exams.today <= exam.day.adding(days: Self.days), exam.day < exams.today || isEvening else { return nil }
+        return dismissed[exam.id] == exam.day.description ? nil : exam
+    }
+
+    func dismiss(_ exam: PracticeExam) {
+        var updated = dismissed.filter { exams.exam($0.key) != nil }
+        updated[exam.id] = exam.day.description
+        if study.save(Self.key, updated) { dismissed = updated }
+    }
+}

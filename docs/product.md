@@ -14,7 +14,7 @@ Dendrite is the practice layer beside the student's MCAT course. The course teac
 - **Your week:** a few small items a day for the next 7 days, chosen by plain rules to fit the same 30 minutes. She can skip or swap any of them.
 - **Short check-up:** up to 10 questions, each on a topic with too few answers, to find weak spots. Optional, and no score.
 - **Sharing:** she can send a summary of her progress, and what she marked as wrong, when she chooses to.
-- **Exam plan:** practice exams, goals before each one and logged mistakes shape what comes next.
+- **Exam plan:** practice exams, goals before each one and logged mistakes shape what comes next. She can record her scores too, which only shows them.
 
 The rules behind these are in [learning.md](learning.md).
 

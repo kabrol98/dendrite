@@ -7,7 +7,7 @@ import UIKit
 @testable import Dendrite
 
 /// Replies with a script, one entry per request, and with the demo's good reply once it is used up.
-@MainActor private final class GapTutor: TutorService {
+@MainActor final class GapTutor: TutorService {
     enum Reply { case text(String), fields([String: Any]), failure(any Error), hang }
     var script: [Reply] = []
     var signInID: String?

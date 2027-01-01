@@ -148,6 +148,13 @@ final class TopicStrengthModel {
             openSession: open.map(sessions.name))
     }
 
+    /// The topics to work on that belong to one exam section, in the same order as all of them.
+    func toWorkOn(in section: ExamSection) -> [String] {
+        guard let syllabus, let strengths else { return [] }
+        let categories = Set(syllabus.categories.filter { $0.section == section.rawValue }.map(\.id))
+        return strengths.toWorkOn.filter { !categories.isDisjoint(with: [$0.topic.categoryID] + $0.topic.alsoIn) }.map(\.id)
+    }
+
     // MARK: Wording
 
     private func details(_ standing: TopicStrengths.Standing) -> [String] {

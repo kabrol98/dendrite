@@ -169,6 +169,8 @@ import Testing
             INSERT INTO settings VALUES
                 ('preferences', CAST('{"tutorName":"\(m)","style":"coach","examDay":"2027-05-01"}' AS BLOB)),
                 ('exam.plan', CAST('{"version":1,"exams":[{"id":"\(m)","name":"\(m)","day":"2027-02-01","goals":[{"id":"\(m)","title":"\(m)","why":"\(m)","isTicked":false,"isDismissed":false}]}]}' AS BLOB)),
+                ('exam.scores', CAST('{"version":1,"results":[{"exam":"\(m)","name":"\(m)","day":"2027-02-01","sections":{"CP":131},"subjects":{"physics":{"right":737,"total":797}}}]}' AS BLOB)),
+                ('exam.scoreDrafts', CAST('{"\(m)":{"sections":{"CP":"\(m)"},"right":{},"total":{}}}' AS BLOB)),
                 ('draft.\(m)', CAST('"\(m)"' AS BLOB)), ('ink.\(m)', CAST('\(m)' AS BLOB)), ('mistake.drafts', CAST('{"\(m)":"\(m)"}' AS BLOB)), ('\(m)', CAST('\(m)' AS BLOB));
             INSERT INTO messages (id, conversation_id, role, text, status, sent_ms, sent_zone, sent_day) VALUES ('\(m)', '\(m)', 'student', '\(m) chat', 'complete', \(time));
             INSERT INTO bank_questions SELECT '\(m).q', topic_id, 'generated', 0, '\(m)', 'A question ChatGPT wrote', options, key_id, '\(m)', '\(m)', sources FROM bank_questions LIMIT 1;
@@ -200,11 +202,13 @@ import Testing
         sqlite3_close(db)
 
         let models = try launch(), share = share(models)
+        #expect(models.exams.scores.scores.results.count == 1 && !models.exams.scores.isUnreadable)
         #expect(models.practice.study.preferences.tutorName == m && models.exams.exams.count == 1 && models.exams.mistakes.log.mistakes.count == 5)
         await share.prepare()
         let (text, json) = try read(#require(share.files)), progress = try #require(share.progress)
         #expect(!text.lowercased().contains(m) && !json.lowercased().contains(m))
         #expect(!text.contains("2027-05-01") && !json.contains("2027-05-01") && !json.contains("Trial") && !text.contains("Trial"))
+        #expect(!["737", "797"].contains { text.contains(" \($0) ") || json.contains(": \($0)") })
         // The records themselves are there.
         #expect(progress.examMistakes.count == 5 && progress.features.factCardAnswers == 1 && progress.loggedLessons.count == 2)
         #expect(progress.answers.contains { $0.item == fact.id && $0.result == .saidItWasRight })

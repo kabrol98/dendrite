@@ -188,6 +188,33 @@ struct TopicStrengthRow: View {
     }
 }
 
+/// The topics to work on in one exam section.
+struct SectionTopicsSheet: View {
+    let model: TopicStrengthModel
+    let section: ExamSection
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            List {
+                if let overview = model.overview {
+                    let all = overview.labeled.values.flatMap { $0 } + overview.unlabeled.flatMap(\.rows), byID = Dictionary(all.map { ($0.id, $0) }) { first, _ in first }
+                    let rows = model.toWorkOn(in: section).compactMap { byID[$0] }
+                    Section {
+                        RewatchNotice(model: model)
+                        BlockedNote(overview: overview, rows: rows)
+                        Text(rows.isEmpty ? "Nothing left to work on here right now." : "From answers you gave without help, and mistakes you logged from practice exams.").font(.subheadline).foregroundStyle(Color.quiet)
+                    }
+                    ForEach(rows) { TopicStrengthRow(model: model, row: $0, openSession: overview.openSession, isFull: true).padding(.vertical, 4) }
+                }
+            }
+            .ignoresTapsAtFirst(model.notice)
+            .navigationTitle("\(section.title) topics").navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+        }
+    }
+}
+
 /// Every broad topic. Those without a label stay folded by exam category.
 private struct AllTopicsSheet: View {
     let model: TopicStrengthModel

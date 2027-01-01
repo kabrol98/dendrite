@@ -22,8 +22,10 @@ public struct StudySummary: Hashable, Sendable {
     public var messages = 0
     /// Questions logged as missed on practice exams.
     public var mistakes = 0
+    /// Practice exams with scores.
+    public var scoredExams = 0
     public var latestActivity: StudyMoment?
-    /// Study session, passage, fact card and exam mistake records this version cannot read. They are kept but not shown.
+    /// Study session, passage, fact card and exam mistake records, and practice exam scores, this version cannot read. They are kept but not shown.
     public var unreadable = 0
 }
 
@@ -131,10 +133,11 @@ extension SQLiteStudyStore {
     }
 
     public func summary() throws -> StudySummary {
-        let (snapshot, messages, bank, facts, log, passages) = try database.read { db in
+        let (snapshot, messages, bank, facts, log, passages, scores) = try database.read { db in
             (
                 try Self.snapshot(db), try Row.fetchAll(db, sql: "SELECT * FROM messages").map(Self.message), try Self.bank(db),
-                try Self.facts(db), try Self.mistakeLog(db), try Self.passages(db)
+                try Self.facts(db), try Self.mistakeLog(db), try Self.passages(db),
+                try Data.fetchOne(db, sql: "SELECT value FROM settings WHERE key = ?", arguments: [ExamScores.key])
             )
         }
         var summary = StudySummary(messages: messages.count)
@@ -148,6 +151,7 @@ extension SQLiteStudyStore {
         }
         summary.unreadable = bank.unreadable + facts.unreadable + log.unreadable + passages.unreadable
         summary.mistakes = log.mistakes.count
+        if let scores { if let scores = try? ExamScores(scores) { summary.scoredExams = scores.results.count } else { summary.unreadable += 1 } }
         for review in facts.reviews {
             switch review.response {
             case .typed: summary.answers += 1
