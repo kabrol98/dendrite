@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.twins_and_preferences",
+  "section": "PS",
+  "title": "Twins, Crowds and Strong Flavors",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_11_6",
+      "title": "Psychology 2e, 11.6 Biological Approaches",
+      "url": "https://openstax.org/books/psychology-2e/pages/11-6-biological-approaches"
+    },
+    {
+      "id": "os_psy_3_1",
+      "title": "Psychology 2e, 3.1 Human Genetics",
+      "url": "https://openstax.org/books/psychology-2e/pages/3-1-human-genetics"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Researchers studied why people differ in two preferences: how much they like being in crowds, and how much they like strong flavors. They gave the same questionnaire to adults who belonged to four kinds of pair: identical twins raised together, identical twins raised in different homes since infancy, fraternal twins raised together, and unrelated children adopted into the same home. Adoption agencies in the region had placed children without regard to the background of the new family. Whether twins were identical was settled by comparing their DNA, not by appearance."
+    },
+    {
+      "kind": "text",
+      "text": "Table 1 gives the correlation within each kind of pair. A value near 1 means that the two members of a pair are very alike, and a value near 0 means that they are no more alike than two strangers. All of the scores were adjusted for age."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Correlations within pairs for each preference",
+      "columns": [
+        "Kind of pair",
+        "Number of pairs",
+        "Crowds",
+        "Strong flavors"
+      ],
+      "rows": [
+        [
+          "Identical, together",
+          "240",
+          "0.52",
+          "0.53"
+        ],
+        [
+          "Identical, apart",
+          "60",
+          "0.50",
+          "0.08"
+        ],
+        [
+          "Fraternal, together",
+          "260",
+          "0.26",
+          "0.51"
+        ],
+        [
+          "Adoptive, together",
+          "110",
+          "0.03",
+          "0.49"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In a second analysis, the researchers looked at one variant of a gene for a dopamine receptor and at how closely people's parents had supervised them. Among people who carried the variant, the average score for liking crowds was 62 with loose supervision and 56 with close supervision. Among people without the variant, it was 55 with loose supervision and 49 with close supervision. The variant was equally common in loosely and closely supervised homes, and supervision was rated by people who did not know the scores."
+    },
+    {
+      "kind": "text",
+      "text": "The researchers warned that their sample came from one region, and that the results might differ where homes vary more or less than they do there."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.twins_and_preferences.q1",
+      "topic": "biology_of_behavior",
+      "subtopic": "Twin studies",
+      "needs_passage": true,
+      "prompt": "For which preference does growing up in the same home appear to make people more alike?",
+      "options": {
+        "a": "Neither crowds nor strong flavors",
+        "b": "Crowds, but not strong flavors",
+        "c": "Strong flavors, but not crowds",
+        "d": "Both crowds and strong flavors"
+      },
+      "key": "c",
+      "hint": "Use the pairs that share a home but no family background, and the pairs that share their genes but no home.",
+      "explanation": "Adoptive pairs share a home but aren't related. They were alike in liking strong flavors, at 0.49, but not in liking crowds, at 0.03. Identical twins raised apart show the reverse, 0.08 for flavors and 0.50 for crowds. So a shared home goes with similar tastes in flavor, and shared genes with similar feelings about crowds. Identical twins raised together are alike in both, so that row alone can't separate the two.",
+      "sources": [
+        "os_psy_3_1"
+      ]
+    },
+    {
+      "id": "ps.p.twins_and_preferences.q2",
+      "topic": "biology_of_behavior",
+      "subtopic": "Twin studies",
+      "needs_passage": true,
+      "prompt": "The study had no fraternal twins raised apart. What correlation for strong flavors would be expected in such pairs?",
+      "options": {
+        "a": "About 0.05",
+        "b": "About 0.25",
+        "c": "About 0.50",
+        "d": "About 0.75"
+      },
+      "key": "a",
+      "hint": "How alike were the twins who shared even more of their genes but no home?",
+      "explanation": "Identical twins raised apart share all of their genes, yet their correlation for flavors was only 0.08. Fraternal twins share fewer genes, so without a shared home they shouldn't be more alike than that. The answer 0.25 would suit liking crowds, where genes seem to matter and fraternal twins share about half. The answer 0.50 assumes that fraternal twins are as alike apart as together.",
+      "sources": [
+        "os_psy_3_1"
+      ]
+    },
+    {
+      "id": "ps.p.twins_and_preferences.q3",
+      "topic": "biology_of_behavior",
+      "subtopic": "Genes and environment",
+      "needs_passage": true,
+      "prompt": "How do the variant and supervision relate to scores for liking crowds?",
+      "options": {
+        "a": "Supervision goes with a difference only in people who have the variant",
+        "b": "The variant goes with a difference only in loosely supervised homes",
+        "c": "Supervision goes with a difference only in people without the variant",
+        "d": "Each goes with its own fixed difference, whatever the other one is"
+      },
+      "key": "d",
+      "hint": "Find the effect of supervision twice: once with the variant and once without it. Are the two answers different?",
+      "explanation": "Loose supervision went with scores 6 points higher both with the variant, 62 and 56, and without it, 55 and 49. The variant went with scores 7 points higher under either kind of supervision. The two differences simply add up, so there is no sign of an interaction between gene and environment here. An interaction would show as a difference that changes from one group to the other.",
+      "sources": [
+        "os_psy_3_1"
+      ]
+    },
+    {
+      "id": "ps.p.twins_and_preferences.q4",
+      "topic": "personality",
+      "subtopic": "Heritability of traits",
+      "needs_passage": false,
+      "prompt": "What does a heritability of 50% mean for a trait in a sample of people?",
+      "options": {
+        "a": "About half of a person's score would stay the same if their surroundings changed",
+        "b": "About half of the variation among these people is linked to genetic differences",
+        "c": "About half of these people carry the genes that are responsible for the trait",
+        "d": "About half of each person's score is produced by genes and half by upbringing"
+      },
+      "key": "b",
+      "hint": "Does heritability describe one person, or the differences among many?",
+      "explanation": "Heritability is the share of the differences among people that goes with genetic differences. It describes a group in its own setting. It can't be used to split one person's score into parts, and it doesn't say how far a score would move if surroundings changed.",
+      "sources": [
+        "os_psy_11_6"
+      ]
+    }
+  ]
+}

@@ -17,14 +17,14 @@
       "url": "https://openstax.org/books/biology-2e/pages/35-5-nervous-system-disorders"
     },
     {
-      "id": "os_psy_15_8",
-      "title": "Psychology 2e, 15.8 Schizophrenia",
-      "url": "https://openstax.org/books/psychology-2e/pages/15-8-schizophrenia"
-    },
-    {
       "id": "os_psy_16_2",
       "title": "Psychology 2e, 16.2 Types of Treatment",
       "url": "https://openstax.org/books/psychology-2e/pages/16-2-types-of-treatment"
+    },
+    {
+      "id": "os_psy_2_3",
+      "title": "Psychology 2e, 2.3 Analyzing Findings",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
     },
     {
       "id": "os_psy_3_2",
@@ -35,7 +35,7 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "Many medications for schizophrenia act on D2 receptors, one of the types of receptor that respond to dopamine. Researchers asked how much of the receptor supply has to be occupied for a medication to help, and how much is too much. They enrolled 240 adults with schizophrenia who were having hallucinations or delusions. All of them gave consent and continued to receive their usual support, including counseling and help with housing and work."
+      "text": "Many medications for schizophrenia act on D2 receptors, one of the types of receptor that respond to dopamine. Researchers asked how much of the receptor supply has to be occupied for a new compound to help, and how much is too much. They enrolled 240 adults with schizophrenia who were having hallucinations or delusions. All of them gave consent and continued to receive their usual support, including counseling and help with housing and work."
     },
     {
       "kind": "text",
@@ -62,27 +62,27 @@
           "points": [
             {
               "x": 40,
-              "y": 14
+              "y": 21
             },
             {
               "x": 50,
-              "y": 20
+              "y": 40
             },
             {
               "x": 60,
-              "y": 38
+              "y": 61
             },
             {
               "x": 70,
-              "y": 62
+              "y": 64
             },
             {
               "x": 80,
-              "y": 66
+              "y": 65
             },
             {
               "x": 90,
-              "y": 67
+              "y": 66
             }
           ]
         },
@@ -95,19 +95,19 @@
             },
             {
               "x": 50,
-              "y": 2
-            },
-            {
-              "x": 60,
               "y": 3
             },
             {
+              "x": 60,
+              "y": 7
+            },
+            {
               "x": 70,
-              "y": 6
+              "y": 18
             },
             {
               "x": 80,
-              "y": 20
+              "y": 31
             },
             {
               "x": 90,
@@ -119,11 +119,11 @@
     },
     {
       "kind": "text",
-      "text": "In the placebo group, hallucinations and delusions eased in 6 of the 40 people, and one person had movement effects. The clinicians also rated social withdrawal and low motivation in everyone who took compound R. Those ratings changed little, whatever the occupancy."
+      "text": "In the placebo group, hallucinations and delusions eased in 8 of the 40 people, and one person had movement effects. No one's dose was changed during the six weeks."
     },
     {
       "kind": "text",
-      "text": "In a smaller follow-up, 50 other people took compound S, which binds to the same receptors and activates them weakly. Its average occupancy was 85%. Hallucinations and delusions eased in 64% of these people, and 4% had movement effects."
+      "text": "In a follow-up, 50 other people took compound S. It binds to the same receptors and activates them, but only about one twentieth as strongly as dopamine does. Its average occupancy was 85%. Hallucinations and delusions eased in 33 of these people, and 19 had movement effects."
     }
   ],
   "questions": [
@@ -137,34 +137,32 @@
         "a": "About 50%",
         "b": "About 60%",
         "c": "About 70%",
-        "d": "About 90%"
+        "d": "About 80%"
       },
-      "key": "c",
+      "key": "b",
       "hint": "Rule out the values that break the limit on movement effects first.",
-      "explanation": "At 70% occupancy, symptoms eased in 62% of people and 6% had movement effects. Going down to 60% cuts the benefit to 38%. Going up to 90% adds little benefit, 67% instead of 62%, while movement effects climb to 45%. Most of the benefit arrives before most of the harm.",
+      "explanation": "At 60% occupancy, symptoms eased in 61% of people and 7% had movement effects. At 70%, the benefit is only 3 points higher, and movement effects reach 18%, which breaks the limit. At 50%, movement effects are rarer, at 3%, but symptoms eased in only 40%.",
       "sources": [
         "os_psy_16_2"
       ]
     },
     {
       "id": "ps.p.receptor_occupancy.q2",
-      "topic": "biology_of_behavior",
-      "subtopic": "Drugs at the synapse",
+      "topic": "psychological_disorders",
+      "subtopic": "Dopamine in Parkinson's disease and schizophrenia",
       "needs_passage": true,
-      "prompt": "What most likely produces the stiffness and slowness seen at high occupancy?",
+      "prompt": "What is the lowest occupancy shown at which compound R clearly did better than the placebo at easing symptoms?",
       "options": {
-        "a": "Less dopamine signaling in the pathway from the substantia nigra to the striatum",
-        "b": "Less dopamine signaling in the limbic areas linked to hallucinations and delusions",
-        "c": "Gradual death of the dopamine neurons whose cell bodies lie in the substantia nigra",
-        "d": "Greater release of dopamine from the substantia nigra onto cells of the striatum"
+        "a": "40%",
+        "b": "50%",
+        "c": "60%",
+        "d": "70%"
       },
-      "key": "a",
-      "hint": "Which condition has the same movement effects, and what is missing at its synapses?",
-      "explanation": "The effects resemble Parkinson's disease, in which the striatum gets too little dopamine from the substantia nigra. Compound R blocks the receptors there, so the signal is weak even though dopamine is still released. In Parkinson's disease the neurons themselves die, but here the effect rises with receptor occupancy, which points to blocked receptors. Less signaling in limbic areas is thought to ease the hallucinations.",
+      "key": "b",
+      "hint": "Turn the placebo result into a percentage before you look at the figure.",
+      "explanation": "Symptoms eased in 8 of 40 people on the placebo, which is 20%. At 40% occupancy the share was 21%, almost the same, so that group did no better than people without the compound. At 50% it was 40%, twice the placebo rate. Calling 40% occupancy effective because one fifth of people improved ignores how many improve on a placebo.",
       "sources": [
-        "os_bio_35_5",
-        "os_ap_13_2",
-        "os_psy_3_2"
+        "os_psy_2_3"
       ]
     },
     {
@@ -172,57 +170,38 @@
       "topic": "biology_of_behavior",
       "subtopic": "Drugs at the synapse",
       "needs_passage": true,
-      "prompt": "Compound S occupied 85% of the receptors but caused few movement effects. What is the most likely reason?",
+      "prompt": "Compared with compound R at a similar occupancy, what did the weak activation by compound S appear to do?",
       "options": {
-        "a": "It leaves more receptors open to dopamine than compound R does",
-        "b": "It keeps some signaling going at the receptors that it occupies",
-        "c": "It binds to the receptors in limbic areas but not in the striatum",
-        "d": "It makes neurons release enough extra dopamine to displace it"
+        "a": "It made easing of symptoms more common but left movement effects alike",
+        "b": "It made movement effects rarer but also reduced easing of symptoms",
+        "c": "It made movement effects rarer without reducing easing of symptoms",
+        "d": "It made little difference to easing of symptoms or to movement effects"
       },
-      "key": "b",
-      "hint": "How does compound S differ from compound R once it has bound?",
-      "explanation": "Compound R binds without activating, so at 85% occupancy most of the signal is lost. Compound S activates the receptor weakly, so each occupied receptor still passes on part of the signal, and movement is largely spared. It doesn't leave more receptors open: 85% occupancy is in the range where compound R caused movement effects in 20% to 45% of people.",
+      "key": "d",
+      "hint": "Turn the counts for compound S into percentages. Which two points on the figure lie on either side of its occupancy?",
+      "explanation": "With compound S, symptoms eased in 33 of 50 people, or 66%, and 19 of 50, or 38%, had movement effects. Compound R gave 65% to 66% and 31% to 45% between 80% and 90% occupancy, so the two are alike. A compound that partly activates a receptor can leave more signaling in place than a pure blocker does, but this one activates so weakly that no advantage showed.",
       "sources": [
         "os_psy_3_2"
       ]
     },
     {
       "id": "ps.p.receptor_occupancy.q4",
-      "topic": "psychological_disorders",
-      "subtopic": "Symptoms of schizophrenia",
-      "needs_passage": true,
-      "prompt": "Which experience would compound R be least likely to change?",
+      "topic": "biology_of_behavior",
+      "subtopic": "Drugs at the synapse",
+      "needs_passage": false,
+      "prompt": "A medication that blocks dopamine receptors can cause stiffness and slowness. What most likely produces these effects?",
       "options": {
-        "a": "Believing that news reports hold secret messages",
-        "b": "Hearing a voice when nobody else is present",
-        "c": "Believing that a stranger controls one's thoughts",
-        "d": "Having little wish to spend time with friends"
+        "a": "Less dopamine signaling in the limbic areas linked to hallucinations and delusions",
+        "b": "Less dopamine signaling in the pathway from the substantia nigra to the striatum",
+        "c": "Greater release of dopamine from the substantia nigra onto cells of the striatum",
+        "d": "Gradual death of the dopamine neurons whose cell bodies lie in the substantia nigra"
       },
-      "key": "d",
-      "hint": "Sort the four experiences into things that are added and things that are reduced.",
-      "explanation": "Social withdrawal is a negative symptom, a reduction in something usually present, and the ratings of withdrawal and motivation changed little at any occupancy. Hearing a voice is a hallucination, and the two beliefs are delusions. Those are positive symptoms, which eased in up to 67% of people.",
+      "key": "b",
+      "hint": "Which condition has the same movement effects, and what is missing at its synapses?",
+      "explanation": "The effects resemble Parkinson's disease, in which the striatum gets too little dopamine from the substantia nigra. A medication that blocks the receptors there weakens the same signal, even though dopamine is still released. In Parkinson's disease the neurons themselves die, which the medication doesn't do. Less signaling in limbic areas is thought to ease hallucinations and delusions.",
       "sources": [
-        "os_psy_15_8"
-      ]
-    },
-    {
-      "id": "ps.p.receptor_occupancy.q5",
-      "topic": "psychological_disorders",
-      "subtopic": "Dopamine in Parkinson's disease and schizophrenia",
-      "needs_passage": true,
-      "prompt": "At 80% to 90% occupancy, hallucinations and delusions did not clearly ease in about one third of people. What is the best interpretation?",
-      "options": {
-        "a": "They probably took the compound less often than they were asked to",
-        "b": "Still higher doses of compound R would probably have eased their symptoms",
-        "c": "Processes other than D2 signaling probably contribute to their symptoms",
-        "d": "Dopamine probably has no part in the symptoms of schizophrenia"
-      },
-      "key": "c",
-      "hint": "What did the scans show about these people, and what does the top curve do between 70% and 90%?",
-      "explanation": "The scans show that the compound had reached most of these people's receptors, so missed doses are unlikely. The benefit is nearly flat from 70% to 90%, so a higher dose offers little. That leaves causes that blocking D2 receptors doesn't touch. It would go too far to say that dopamine has no part, because about two thirds improved, compared with 6 of 40 people, or 15%, on placebo.",
-      "sources": [
-        "os_psy_15_8",
-        "os_bio_35_5"
+        "os_bio_35_5",
+        "os_ap_13_2"
       ]
     }
   ]
