@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.pulsed_field",
+  "section": "CP",
+  "title": "Opening cell membranes with electric pulses",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_bio_1_1",
+      "title": "Biology 2e, 1.1 The Science of Biology",
+      "url": "https://openstax.org/books/biology-2e/pages/1-1-the-science-of-biology"
+    },
+    {
+      "id": "os_phys_19_1",
+      "title": "College Physics 2e, 19.1 Electric Potential Energy: Potential Difference",
+      "url": "https://openstax.org/books/college-physics-2e/pages/19-1-electric-potential-energy-potential-difference"
+    },
+    {
+      "id": "os_phys_19_2",
+      "title": "College Physics 2e, 19.2 Electric Potential in a Uniform Electric Field",
+      "url": "https://openstax.org/books/college-physics-2e/pages/19-2-electric-potential-in-a-uniform-electric-field"
+    },
+    {
+      "id": "os_phys_19_7",
+      "title": "College Physics 2e, 19.7 Energy Stored in Capacitors",
+      "url": "https://openstax.org/books/college-physics-2e/pages/19-7-energy-stored-in-capacitors"
+    },
+    {
+      "id": "os_phys_20_4",
+      "title": "College Physics 2e, 20.4 Electric Power and Energy",
+      "url": "https://openstax.org/books/college-physics-2e/pages/20-4-electric-power-and-energy"
+    },
+    {
+      "id": "os_phys_21_1",
+      "title": "College Physics 2e, 21.1 Resistors in Series and Parallel",
+      "url": "https://openstax.org/books/college-physics-2e/pages/21-1-resistors-in-series-and-parallel"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A short, strong electric pulse can make a cell membrane briefly leaky, so that molecules which normally stay outside can enter. Researchers studied how the strength of the pulse and the size of the cell affect this."
+    },
+    {
+      "kind": "text",
+      "text": "Cells were suspended in a salt solution in a cuvette, a small chamber with flat metal plates on two opposite sides. The plates were 0.20 cm apart, so the field between them was nearly uniform. A capacitor was charged to a chosen voltage and then connected across the plates, and it discharged completely through the solution. A dye that glows inside cells but can't cross an intact membrane was present throughout. Ten minutes later, the researchers counted the cells that glowed."
+    },
+    {
+      "kind": "text",
+      "text": "The membrane is only about 5 nm thick, yet when a field is applied, almost all of the voltage across a cell appears across its membrane and very little across the cytoplasm. At the two ends of the cell that face the plates, the voltage added across the membrane is proportional to the applied field multiplied by the radius of the cell."
+    },
+    {
+      "kind": "text",
+      "text": "Two cell lines with similar membranes were used. Large cells had a mean radius of 10 µm, and small cells had a mean radius of 5 µm. They were tested separately, in the same solution. Figure 1 shows the results."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Cells that took up dye after one pulse",
+      "style": "line",
+      "x": {
+        "label": "Applied field",
+        "unit": "kV/cm",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Cells with dye",
+        "unit": "%",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Large cells",
+          "points": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 0.2,
+              "y": 4
+            },
+            {
+              "x": 0.4,
+              "y": 20
+            },
+            {
+              "x": 0.6,
+              "y": 62
+            },
+            {
+              "x": 0.8,
+              "y": 86
+            },
+            {
+              "x": 1.0,
+              "y": 93
+            },
+            {
+              "x": 1.2,
+              "y": 95
+            }
+          ]
+        },
+        {
+          "name": "Small cells",
+          "points": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 0.4,
+              "y": 4
+            },
+            {
+              "x": 0.8,
+              "y": 20
+            },
+            {
+              "x": 1.2,
+              "y": 62
+            },
+            {
+              "x": 1.6,
+              "y": 86
+            },
+            {
+              "x": 2.0,
+              "y": 93
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In both lines, more than 90% of the cells that took up dye at the middle of the range were still dividing a day later. At the highest fields, many were not. Because current flows through the solution during a pulse, the sample also warms slightly, by an amount that grows with the energy released. A reviewer therefore asked whether heat, and not the field, had opened the membranes."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.pulsed_field.q1",
+      "topic": "electrostatics",
+      "subtopic": "Field between parallel plates",
+      "needs_passage": true,
+      "prompt": "The large cells are moved to a cuvette with plates 0.30 cm apart. What voltage across the plates should make about 62% of them take up dye?",
+      "options": {
+        "a": "20 V",
+        "b": "120 V",
+        "c": "180 V",
+        "d": "200 V"
+      },
+      "key": "c",
+      "hint": "Find the field that gives this result. Then link field, voltage and plate separation.",
+      "explanation": "For large cells, 62% took up dye at 0.6 kV/cm, or 600 V/cm. Between parallel plates, voltage equals field times separation, so 600 V/cm × 0.30 cm = 180 V. The value 120 V is right for the original 0.20 cm gap. Dividing the field or the gap the wrong way gives the other values.",
+      "sources": [
+        "os_phys_19_2"
+      ]
+    },
+    {
+      "id": "cp.p.pulsed_field.q2",
+      "topic": "electrostatics",
+      "subtopic": "Membrane voltage and cell size",
+      "needs_passage": true,
+      "prompt": "A third line has a similar membrane and a mean radius of 20 µm. At about what field should 62% of its cells take up dye?",
+      "options": {
+        "a": "0.3 kV/cm",
+        "b": "0.6 kV/cm",
+        "c": "1.2 kV/cm",
+        "d": "2.4 kV/cm"
+      },
+      "key": "a",
+      "hint": "Compare field times radius for the two lines at the same percentage.",
+      "explanation": "The added membrane voltage is proportional to field times radius. At 62%, this product is 0.6 × 10 = 6 for large cells and 1.2 × 5 = 6 for small ones, so the same membrane voltage gives the same result. A 20 µm cell reaches it at 6 ÷ 20 = 0.3 kV/cm. Bigger cells need a weaker field, not a stronger one.",
+      "sources": [
+        "os_phys_19_1"
+      ]
+    },
+    {
+      "id": "cp.p.pulsed_field.q3",
+      "topic": "circuits",
+      "subtopic": "Voltage across resistances in series",
+      "needs_passage": false,
+      "prompt": "During a pulse, why does almost all of the voltage across a cell appear across its membrane?",
+      "options": {
+        "a": "The current through the membrane is far larger than the current through the cytoplasm",
+        "b": "The membrane's resistance is far greater than that of the cytoplasm in series with it",
+        "c": "The membrane's thickness is far smaller than that of the cytoplasm next to it",
+        "d": "The charge on the ions in the cytoplasm is far smaller than the charge in the membrane"
+      },
+      "key": "b",
+      "hint": "Treat the membrane and the cytoplasm as two parts that a small current passes through, one after the other. What decides how they share the voltage?",
+      "explanation": "Parts in series carry the same current, so each takes a share of the voltage in proportion to its resistance. The fatty membrane conducts ions very poorly, while the salty cytoplasm conducts well, so nearly all of the voltage falls across the membrane. Being thin would by itself lower the membrane's resistance. It is the poor conduction that matters.",
+      "sources": [
+        "os_phys_21_1"
+      ]
+    },
+    {
+      "id": "cp.p.pulsed_field.q4",
+      "topic": "circuits",
+      "subtopic": "Energy stored in a capacitor",
+      "needs_passage": true,
+      "prompt": "With the same cuvette and capacitor, the applied field is raised from 0.4 to 1.2 kV/cm. By what factor does the energy released in the solution change?",
+      "options": {
+        "a": "It stays the same",
+        "b": "It rises 6 times",
+        "c": "It rises 3 times",
+        "d": "It rises 9 times"
+      },
+      "key": "d",
+      "hint": "How must the capacitor's voltage change to give the new field? Then ask how its stored energy depends on that voltage.",
+      "explanation": "The plates stay 0.20 cm apart, so tripling the field takes three times the voltage. The capacitor discharges completely, so the energy released is all that it stored, ½CV², which rises 3² = 9 times. The charge rises 3 times, and each unit of charge also carries 3 times the energy, so counting only one of these gives too small an answer.",
+      "sources": [
+        "os_phys_19_7"
+      ]
+    },
+    {
+      "id": "cp.p.pulsed_field.q5",
+      "topic": "circuits",
+      "subtopic": "Testing field against heat",
+      "needs_passage": true,
+      "prompt": "Which result would argue most strongly against the reviewer's suggestion?",
+      "options": {
+        "a": "With the same fields, a solution that warmed half as much gave the same dye uptake",
+        "b": "With the same fields, cells counted after twenty minutes still contained the dye",
+        "c": "With stronger fields, the solution warmed more and the dye uptake was greater",
+        "d": "With no pulse at all, cells kept at room temperature took up almost no dye"
+      },
+      "key": "a",
+      "hint": "The field and the heat normally rise together. Which result pulls them apart?",
+      "explanation": "If heat opened the membranes, less warming should mean less dye uptake. Keeping the field the same while halving the warming, with no change in uptake, points to the field as the cause. A result in which field and heat rise together fits both ideas. The other two results are about cells without a pulse, or about the dye staying inside, and say nothing about what opened the membrane.",
+      "sources": [
+        "os_bio_1_1",
+        "os_phys_20_4"
+      ]
+    }
+  ]
+}

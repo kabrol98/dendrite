@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.magnesium_screw",
+  "section": "CP",
+  "title": "Corrosion of magnesium bone screws",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_chem_14_2",
+      "title": "Chemistry 2e, 14.2 pH and pOH",
+      "url": "https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh"
+    },
+    {
+      "id": "os_chem_17_2",
+      "title": "Chemistry 2e, 17.2 Galvanic Cells",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-2-galvanic-cells"
+    },
+    {
+      "id": "os_chem_17_6",
+      "title": "Chemistry 2e, 17.6 Corrosion",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-6-corrosion"
+    },
+    {
+      "id": "os_chem_4_3",
+      "title": "Chemistry 2e, 4.3 Reaction Stoichiometry",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-3-reaction-stoichiometry"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Most metal screws used to repair bone are made of titanium and stay in the body for life or need a second operation to remove. Screws made of magnesium slowly corrode and disappear as the bone heals. In salt water at body temperature, the two half-reactions are Mg → Mg²⁺ + 2e⁻ and 2H₂O + 2e⁻ → H₂ + 2OH⁻. The standard reduction potential of Mg²⁺/Mg is −2.37 V."
+    },
+    {
+      "kind": "text",
+      "text": "Surgeons sometimes want to use magnesium screws to hold a titanium plate. Titanium is covered by a thin, stable oxide and doesn't itself corrode in body fluid, but electrons can still pass between the metal and the liquid. To see how the two metals affect each other, researchers placed identical magnesium screws in a salt solution at 37 °C for seven days under four conditions. The solution was stirred and contained a weak buffer. The hydrogen that formed was collected in a tube above each sample, and its volume was corrected for water vapor. Under the conditions of collection, one mole of gas occupied 25 L. Table 1 gives the volumes."
+    },
+    {
+      "kind": "text",
+      "text": "In the second and third conditions, the screw passed through a hole in a titanium plate. In the third, a thin plastic sleeve kept the screw from touching the plate, although both were still in the same solution. In the fourth, the screw had been given a dense oxide coating and then touched the plate directly."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Hydrogen collected in seven days",
+      "columns": [
+        "Condition",
+        "H₂ (mL)"
+      ],
+      "rows": [
+        [
+          "Screw alone",
+          "5.0"
+        ],
+        [
+          "Screw touching plate",
+          "25"
+        ],
+        [
+          "Screw and plate with sleeve",
+          "5.5"
+        ],
+        [
+          "Coated screw touching plate",
+          "10"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The titanium plates lost no measurable mass in any condition. In the second condition, most of the pits in the magnesium were close to where the screw met the plate. Small bubbles were seen on the surface of the titanium as well as on the screw. The researchers also noted that a pocket of gas in tissue could slow healing."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.magnesium_screw.q1",
+      "topic": "stoichiometry",
+      "subtopic": "Gas volume to mass",
+      "needs_passage": true,
+      "prompt": "What mass of magnesium (24 g/mol) was lost in seven days from the screw that touched the plate without a coating?",
+      "options": {
+        "a": "12 mg",
+        "b": "24 mg",
+        "c": "48 mg",
+        "d": "600 mg"
+      },
+      "key": "b",
+      "hint": "Turn the gas volume into moles. Then compare the electrons given up and taken in by the two half-reactions.",
+      "explanation": "The 25 mL of hydrogen is 0.025 L ÷ 25 L/mol = 1.0 mmol. Each Mg gives up 2 electrons and each H₂ takes 2, so 1.0 mmol of Mg was lost, and 1.0 mmol × 24 g/mol = 24 mg. Counting two magnesium atoms for each H₂ gives 48 mg, and counting half an atom gives 12 mg.",
+      "sources": [
+        "os_chem_4_3"
+      ]
+    },
+    {
+      "id": "cp.p.magnesium_screw.q2",
+      "topic": "electrochemistry",
+      "subtopic": "Anode, cathode and electron flow",
+      "needs_passage": true,
+      "prompt": "Which description fits what happens when the bare screw touches the titanium plate?",
+      "options": {
+        "a": "Magnesium is the anode, and electrons pass through the contact to titanium, where water is reduced",
+        "b": "Magnesium is the cathode, and electrons pass through the solution to titanium, where water is oxidized",
+        "c": "Titanium is the anode, and electrons pass through the contact to magnesium, where water is reduced",
+        "d": "Titanium is the cathode, and its ions pass through the solution to magnesium, where they are reduced"
+      },
+      "key": "a",
+      "hint": "Which metal loses mass? Then look at where the bubbles formed.",
+      "explanation": "Magnesium loses mass and forms Mg²⁺, so it is oxidized, which makes it the anode. Its electrons travel through the metal contact to the titanium, where water takes them and makes hydrogen; that is why bubbles appear on the plate. Free electrons don't travel through the solution, and titanium lost no mass, so it released no ions.",
+      "sources": [
+        "os_chem_17_2",
+        "os_chem_17_6"
+      ]
+    },
+    {
+      "id": "cp.p.magnesium_screw.q3",
+      "topic": "electrochemistry",
+      "subtopic": "Need for metal contact",
+      "needs_passage": true,
+      "prompt": "Which conclusion does the condition with the plastic sleeve best support?",
+      "options": {
+        "a": "The sleeve slows the corrosion by keeping the salt solution away from the screw",
+        "b": "The sleeve slows the corrosion by using up the hydrogen that forms at the plate",
+        "c": "Titanium speeds the corrosion by releasing ions that attack the screw",
+        "d": "Titanium speeds the corrosion only if electrons can reach it directly from the screw"
+      },
+      "key": "d",
+      "hint": "Which result in the table does the sleeve condition nearly match? What did the sleeve take away, and what did it leave?",
+      "explanation": "With the sleeve, 5.5 mL of hydrogen formed, close to the 5.0 mL for a screw alone and far below the 25 mL with contact. The plate was still in the same solution, so anything it released could have reached the screw. What was missing was the direct path for electrons. The screw stayed wet, because it still corroded as fast as an uncovered one.",
+      "sources": [
+        "os_chem_17_6"
+      ]
+    },
+    {
+      "id": "cp.p.magnesium_screw.q4",
+      "topic": "acids_and_bases",
+      "subtopic": "pH change from a half-reaction",
+      "needs_passage": true,
+      "prompt": "If the solution had no buffer and wasn't stirred, how would the pH close to the titanium plate change in the second condition?",
+      "options": {
+        "a": "It would rise, because Mg²⁺ ions take up OH⁻ there",
+        "b": "It would stay at 7, because hydrogen gas is neutral",
+        "c": "It would rise, because reducing water leaves OH⁻ behind",
+        "d": "It would fall, because reducing water leaves H⁺ behind"
+      },
+      "key": "c",
+      "hint": "Which half-reaction takes place on the plate, and what does it make besides the gas?",
+      "explanation": "On the plate, water takes electrons and forms H₂ and OH⁻. Without a buffer or stirring, the OH⁻ builds up there and the pH rises. Ions that took up OH⁻ would lower the pH, not raise it. The gas escapes, but the OH⁻ made with it stays in the liquid.",
+      "sources": [
+        "os_chem_14_2"
+      ]
+    },
+    {
+      "id": "cp.p.magnesium_screw.q5",
+      "topic": "electrochemistry",
+      "subtopic": "Comparing reduction potentials",
+      "needs_passage": true,
+      "prompt": "Judging only by standard reduction potentials, which metal would corrode in place of the magnesium if it touched the screw?",
+      "options": {
+        "a": "Zinc (Zn²⁺/Zn, −0.76 V)",
+        "b": "Calcium (Ca²⁺/Ca, −2.87 V)",
+        "c": "Silver (Ag⁺/Ag, +0.80 V)",
+        "d": "Aluminum (Al³⁺/Al, −1.66 V)"
+      },
+      "key": "b",
+      "hint": "The metal that corrodes first is the one that gives up electrons more easily. How does that show in a reduction potential?",
+      "explanation": "A more negative reduction potential means the ion is harder to reduce, so the metal is easier to oxidize. Only calcium, at −2.87 V, lies below magnesium at −2.37 V, so calcium would be the anode. The other three lie above magnesium, so the magnesium would be the one to corrode.",
+      "sources": [
+        "os_chem_17_6"
+      ]
+    }
+  ]
+}

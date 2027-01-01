@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.dry_electrodes",
+  "section": "CP",
+  "title": "Skin contact and wearable heart electrodes",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_bio_1_1",
+      "title": "Biology 2e, 1.1 The Science of Biology",
+      "url": "https://openstax.org/books/biology-2e/pages/1-1-the-science-of-biology"
+    },
+    {
+      "id": "os_phys_21_1",
+      "title": "College Physics 2e, 21.1 Resistors in Series and Parallel",
+      "url": "https://openstax.org/books/college-physics-2e/pages/21-1-resistors-in-series-and-parallel"
+    },
+    {
+      "id": "os_phys_21_4",
+      "title": "College Physics 2e, 21.4 DC Voltmeters and Ammeters",
+      "url": "https://openstax.org/books/college-physics-2e/pages/21-4-dc-voltmeters-and-ammeters"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "The beating heart produces small voltages that can be measured between two points on the chest. In a clinic, the electrodes are coated with a salty gel that helps current pass from the skin into the metal. The gel dries out within a day, so makers of wearable monitors would prefer electrodes that work without it. Such electrodes touch the skin less well."
+    },
+    {
+      "kind": "text",
+      "text": "Engineers modeled the system as a simple circuit. The body acts as a source of voltage. The current leaves it through one electrode contact, passes through the input of an amplifier and returns through the second contact, so the two contacts and the amplifier's input are in series. The amplifier reports only the voltage across its own input resistance. The resistance of the tissue between the contacts was small enough to ignore."
+    },
+    {
+      "kind": "text",
+      "text": "To test the model, they applied a known signal of 1.00 mV beneath the skin of an artificial chest. Three types of electrode were placed on it, always as a matched pair. Two amplifiers were used. Amplifier 1 had an input resistance of 1,000 kΩ, and amplifier 2 had an input resistance of 100,000 kΩ. Table 1 shows the voltages reported."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Reported voltage for a 1.00 mV signal",
+      "columns": [
+        "Electrode",
+        "Resistance of each contact (kΩ)",
+        "Amplifier 1 (mV)",
+        "Amplifier 2 (mV)"
+      ],
+      "rows": [
+        [
+          "Gel",
+          "5",
+          "0.99",
+          "1.00"
+        ],
+        [
+          "Silver cloth",
+          "125",
+          "0.80",
+          "1.00"
+        ],
+        [
+          "Bare steel",
+          "500",
+          "0.50",
+          "0.99"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The engineers then recorded a volunteer running on a treadmill for 20 minutes, using bare steel electrodes and amplifier 1. The height of the main peak in each heartbeat rose steadily, from 0.6 mV at the start to 0.9 mV at the end. One member of the team suggested that the heart's own signal had become stronger with exercise. Another pointed out that the volunteer had begun to sweat after a few minutes, and that sweat contains salt. The electrodes had not been moved, and the same amplifier settings had been used throughout the run."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.dry_electrodes.q1",
+      "topic": "circuits",
+      "subtopic": "Resistances in series",
+      "needs_passage": true,
+      "prompt": "A new type of electrode is tested in the same way with amplifier 1, which reports 0.25 mV. What is the resistance of each contact?",
+      "options": {
+        "a": "750 kΩ",
+        "b": "1,500 kΩ",
+        "c": "3,000 kΩ",
+        "d": "4,000 kΩ"
+      },
+      "key": "b",
+      "hint": "What fraction of the whole circuit's resistance must the amplifier have? Then remember how many contacts there are.",
+      "explanation": "The amplifier gets 0.25 of the signal, so its 1,000 kΩ must be a quarter of the total. The total is 4,000 kΩ, which leaves 3,000 kΩ for two equal contacts, or 1,500 kΩ each. Stopping at 3,000 kΩ gives the pair, not each contact.",
+      "sources": [
+        "os_phys_21_1"
+      ]
+    },
+    {
+      "id": "cp.p.dry_electrodes.q2",
+      "topic": "circuits",
+      "subtopic": "Input resistance of a meter",
+      "needs_passage": true,
+      "prompt": "Why does amplifier 2 report nearly the full signal even with bare steel electrodes?",
+      "options": {
+        "a": "It adds energy to the signal to replace what the contacts removed",
+        "b": "It lowers the resistance of the contacts to nearly that of gel",
+        "c": "So little current flows that the contacts take up hardly any of the voltage",
+        "d": "So much current flows that the contacts can't hold back the signal"
+      },
+      "key": "c",
+      "hint": "What does a larger input resistance do to the current in the whole loop? Then apply Ohm's law to the contacts.",
+      "explanation": "Amplifier 2's input resistance is 100 times larger, so the current around the loop is much smaller. The voltage lost in each contact is current times resistance, and with 1,000 kΩ of contacts in a total of 101,000 kΩ it is only about 1% of the signal. The contacts themselves are unchanged. An amplifier can magnify what reaches its input, but it can't restore the share lost before it.",
+      "sources": [
+        "os_phys_21_4",
+        "os_phys_21_1"
+      ]
+    },
+    {
+      "id": "cp.p.dry_electrodes.q3",
+      "topic": "circuits",
+      "subtopic": "Resistances in parallel",
+      "needs_passage": true,
+      "prompt": "At each of the two sites, a second silver cloth electrode is added and joined by wire to the first, so that they work in parallel. What would amplifier 1 now report for the 1.00 mV signal?",
+      "options": {
+        "a": "0.67 mV",
+        "b": "0.80 mV",
+        "c": "0.89 mV",
+        "d": "1.00 mV"
+      },
+      "key": "c",
+      "hint": "Find the resistance of each site first. Does adding a second path make it larger or smaller?",
+      "explanation": "Two equal 125 kΩ contacts in parallel act as 62.5 kΩ. The two sites together are 125 kΩ, in series with 1,000 kΩ, so the amplifier gets 1,000 ÷ 1,125 = 0.89 of the signal. Adding the resistances at each site, as if they were in series, gives 0.67 mV.",
+      "sources": [
+        "os_phys_21_1"
+      ]
+    },
+    {
+      "id": "cp.p.dry_electrodes.q4",
+      "topic": "circuits",
+      "subtopic": "Separating signal from contact",
+      "needs_passage": true,
+      "prompt": "Which addition to the treadmill test would best show whether the heart's own signal had grown?",
+      "options": {
+        "a": "Recording the same runner with amplifier 1 set to magnify its output twice as much",
+        "b": "Recording the same heartbeats with gel electrodes and amplifier 2 at the same time",
+        "c": "Recording the same runner again with steel electrodes and amplifier 1 on another day",
+        "d": "Recording a second runner with steel electrodes and amplifier 1 for the same time"
+      },
+      "key": "b",
+      "hint": "The reading depends on the heart and on the contacts. Which setup makes the contacts stop mattering?",
+      "explanation": "With gel electrodes and amplifier 2, the contacts take almost none of the signal, so sweat can't change the reading much. If that recording stays flat while the steel one rises, the change came from the contacts; if both rise, the heart's signal grew. Running again with steel, or with another runner, would bring back the same mixture of sweat and heart. More magnification enlarges both parts alike.",
+      "sources": [
+        "os_phys_21_4",
+        "os_bio_1_1"
+      ]
+    }
+  ]
+}
