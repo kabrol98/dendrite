@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.ion_rings",
+  "section": "CP",
+  "title": "Ring molecules that hold metal ions",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_chem_6_5",
+      "title": "Chemistry 2e, 6.5 Periodic Variations in Element Properties",
+      "url": "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties"
+    },
+    {
+      "id": "os_chem_11_2",
+      "title": "Chemistry 2e, 11.2 Electrolytes",
+      "url": "https://openstax.org/books/chemistry-2e/pages/11-2-electrolytes"
+    },
+    {
+      "id": "os_phys_18_3",
+      "title": "College Physics 2e, 18.3 Coulomb’s Law",
+      "url": "https://openstax.org/books/college-physics-2e/pages/18-3-coulombs-law"
+    },
+    {
+      "id": "os_orgo_18_6",
+      "title": "Organic Chemistry, 18.6 Crown Ethers",
+      "url": "https://openstax.org/books/organic-chemistry/pages/18-6-crown-ethers"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Some bacteria make ring-shaped molecules that carry metal ions across membranes. To learn what makes such a ring choose one ion over another, chemists made a simpler one, called ring R. It has six oxygen atoms that point inward around a hole. Each oxygen has a partial negative charge. The hole fits an ion with a radius of about 150 pm."
+    },
+    {
+      "kind": "text",
+      "text": "They measured how tightly ring R binds six ions. K is the equilibrium constant for M + R ⇌ MR, where M is the ion, so a larger K means tighter binding. Table 1 gives the results. Measurements were made in water and in a dry solvent whose molecules are only weakly attracted to ions. Hydration energy is the energy given off when one mole of gaseous ions dissolves in water."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Binding of six metal ions to ring R at 25 °C",
+      "columns": [
+        "Ion",
+        "Radius (pm)",
+        "Hydration energy (kJ/mol)",
+        "K in water",
+        "K in dry solvent"
+      ],
+      "rows": [
+        [
+          "Li⁺",
+          "76",
+          "520",
+          "1",
+          "1,000"
+        ],
+        [
+          "Na⁺",
+          "102",
+          "405",
+          "4",
+          "3,000"
+        ],
+        [
+          "K⁺",
+          "138",
+          "320",
+          "40",
+          "20,000"
+        ],
+        [
+          "Rb⁺",
+          "152",
+          "295",
+          "90",
+          "30,000"
+        ],
+        [
+          "Cs⁺",
+          "167",
+          "265",
+          "30",
+          "6,000"
+        ],
+        [
+          "Ba²⁺",
+          "135",
+          "1,305",
+          "900",
+          "Not measured"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "An ion in water is surrounded by water molecules, whose oxygen atoms face a positive ion. To enter the ring, the ion has to give up most of this water. The chemists therefore treated binding as a contest between the oxygen atoms of the ring and those of the solvent."
+    },
+    {
+      "kind": "text",
+      "text": "They next plan to study ring S, which has the same number of oxygen atoms as ring R and a smaller hole, made for an ion with a radius of about 105 pm. They also hope to learn whether rings like these could take up radioactive cesium from contaminated water. Water of that kind usually contains far more sodium than cesium. The salts they used did not affect the results, since the negative ions stayed in solution and did not bind to the ring."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.ion_rings.q1",
+      "topic": "periodic_table",
+      "subtopic": "Comparing ions of different charge",
+      "needs_passage": true,
+      "prompt": "Which pair of ions in Table 1 best shows the effect of charge, apart from the effect of size?",
+      "options": {
+        "a": "Cs⁺ and Ba²⁺",
+        "b": "K⁺ and Ba²⁺",
+        "c": "Li⁺ and Ba²⁺",
+        "d": "K⁺ and Rb⁺"
+      },
+      "key": "b",
+      "hint": "To see the effect of one property, what should be the same in both ions?",
+      "explanation": "K⁺ and Ba²⁺ have nearly the same radius, 138 and 135 pm, and differ in charge. In water, K is 40 for K⁺ and 900 for Ba²⁺, so the higher charge goes with tighter binding at about the same fit. Li⁺ and Cs⁺ differ from Ba²⁺ in both size and charge. K⁺ and Rb⁺ have the same charge.",
+      "sources": [
+        "os_chem_6_5"
+      ]
+    },
+    {
+      "id": "cp.p.ion_rings.q2",
+      "topic": "electrostatics",
+      "subtopic": "Losing water to enter a ring",
+      "needs_passage": true,
+      "prompt": "For which ion does changing from water to the dry solvent multiply K by the largest factor, and why?",
+      "options": {
+        "a": "K⁺, because it is attracted to the ring's oxygen atoms most strongly",
+        "b": "Cs⁺, because water holds it least strongly of the ions measured in both",
+        "c": "Li⁺, because water holds it most strongly of the ions measured in both",
+        "d": "Rb⁺, because it fits the hole of the ring most closely"
+      },
+      "key": "c",
+      "hint": "Divide one K by the other for each ion, and compare the order with another column.",
+      "explanation": "The factors are 1,000 for Li⁺, 750 for Na⁺, 500 for K⁺, 333 for Rb⁺ and 200 for Cs⁺. They follow the hydration energies. An ion that attracts water strongly pays the most to lose it, so it gains the most when there is no water to lose. Rb⁺ has the largest K in both solvents, and the largest rise in K, but not the largest factor.",
+      "sources": [
+        "os_chem_11_2"
+      ]
+    },
+    {
+      "id": "cp.p.ion_rings.q3",
+      "topic": "electrostatics",
+      "subtopic": "Testing a simple idea",
+      "needs_passage": true,
+      "prompt": "Someone proposes that, when a solvent hardly competes, a ring binds an ion more tightly the closer the ion's charge can get to an oxygen atom. Which result argues most directly against this as a full account?",
+      "options": {
+        "a": "In the dry solvent, Rb⁺ is bound more tightly than Na⁺",
+        "b": "In water, Rb⁺ is bound more tightly than Na⁺",
+        "c": "In the dry solvent, Rb⁺ is bound more tightly than Cs⁺",
+        "d": "In water, Ba²⁺ is bound more tightly than K⁺"
+      },
+      "key": "a",
+      "hint": "Which ions can get closest to an oxygen atom? Which solvent is the idea about?",
+      "explanation": "By Coulomb's law a smaller ion can come closer to an oxygen atom and be attracted more. The idea then predicts that Na⁺ beats Rb⁺ where the solvent hardly competes. It doesn't: K is 3,000 for Na⁺ and 30,000 for Rb⁺. Rb⁺ fills the hole and can touch all six oxygens at once, while Na⁺ can't. Rb⁺ over Cs⁺ is what the idea predicts. In water, competition from the solvent could explain the order.",
+      "sources": [
+        "os_phys_18_3"
+      ]
+    },
+    {
+      "id": "cp.p.ion_rings.q4",
+      "topic": "periodic_table",
+      "subtopic": "Predicting from a pattern",
+      "needs_passage": true,
+      "prompt": "Which ion should ring S bind most tightly in the dry solvent, if fit to the hole matters as it does for ring R?",
+      "options": {
+        "a": "Rb⁺",
+        "b": "Li⁺",
+        "c": "K⁺",
+        "d": "Na⁺"
+      },
+      "key": "d",
+      "hint": "How did the radius of the best-held ion compare with the hole of ring R?",
+      "explanation": "Ring R has a hole for a radius of about 150 pm and binds Rb⁺ (152 pm) best in the dry solvent. Ring S is made for about 105 pm, and Na⁺, at 102 pm, is the closest match. Li⁺ is smaller than the hole and couldn't touch all six oxygen atoms at once. K⁺ and Rb⁺ are too large for it.",
+      "sources": [
+        "os_orgo_18_6"
+      ]
+    },
+    {
+      "id": "cp.p.ion_rings.q5",
+      "topic": "periodic_table",
+      "subtopic": "Ions with equal numbers of electrons",
+      "needs_passage": false,
+      "prompt": "Rb⁺ and Sr²⁺ have the same number of electrons. Why is Rb⁺ larger?",
+      "options": {
+        "a": "It has more protons to attract them",
+        "b": "It has more filled shells of electrons",
+        "c": "It has fewer protons to attract them",
+        "d": "It has lost fewer shells of electrons"
+      },
+      "key": "c",
+      "hint": "The electrons are the same in both. What else in the atom acts on them?",
+      "explanation": "Both ions have 36 electrons in the same arrangement, so the number of shells is equal. Rb has 37 protons and Sr has 38. The smaller nuclear charge of Rb⁺ pulls the same electrons in less strongly, which leaves the ion larger. More protons would make it smaller.",
+      "sources": [
+        "os_chem_6_5"
+      ]
+    }
+  ]
+}

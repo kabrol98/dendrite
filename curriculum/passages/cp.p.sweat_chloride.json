@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.sweat_chloride",
+  "section": "CP",
+  "title": "A two-electrode cell for sweat chloride",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_chem_17_4",
+      "title": "Chemistry 2e, 17.4 Potential, Free Energy, and Equilibrium",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-4-potential-free-energy-and-equilibrium"
+    },
+    {
+      "id": "os_chem_17_2",
+      "title": "Chemistry 2e, 17.2 Galvanic Cells",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-2-galvanic-cells"
+    },
+    {
+      "id": "os_chem_15_1",
+      "title": "Chemistry 2e, 15.1 Precipitation and Dissolution",
+      "url": "https://openstax.org/books/chemistry-2e/pages/15-1-precipitation-and-dissolution"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Sweat with an unusually high concentration of chloride is a sign of cystic fibrosis. A laboratory built a small cell to measure it. Each of its two compartments holds a silver wire coated with solid silver chloride. The reaction at each wire is AgCl(s) + e⁻ ⇌ Ag(s) + Cl⁻(aq). One compartment, the reference, always contains 100 mM chloride. The other holds the sample. A salt bridge joins the two, and a meter reads the potential of the sample wire relative to the reference wire."
+    },
+    {
+      "kind": "text",
+      "text": "The laboratory filled the sample compartment with sodium chloride solutions of known concentration at 25 °C. The meter drew almost no current. Figure 1 shows the readings. A straight line fits them, with a slope of 59 mV for each tenfold change in concentration."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Potential of the sample wire relative to the reference wire at 25 °C",
+      "style": "line",
+      "x": {
+        "label": "Chloride in sample",
+        "unit": "mM",
+        "scale": "log"
+      },
+      "y": {
+        "label": "Potential",
+        "unit": "mV",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Standard solutions",
+          "points": [
+            {
+              "x": 1,
+              "y": 118
+            },
+            {
+              "x": 3,
+              "y": 90
+            },
+            {
+              "x": 10,
+              "y": 59
+            },
+            {
+              "x": 30,
+              "y": 31
+            },
+            {
+              "x": 100,
+              "y": 0
+            },
+            {
+              "x": 300,
+              "y": -28
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Sweat is collected in very small amounts, so samples may be diluted with water before the measurement. To look for other substances that could mislead the meter, the laboratory added sodium salts to a solution that contained 30 mM chloride. Adding 10 mM nitrate left the reading at 31 mV. Adding 1 mM bromide changed it to −35 mV, and the surface of the wire was then found to contain silver bromide, which is much less soluble than silver chloride."
+    },
+    {
+      "kind": "text",
+      "text": "In a separate demonstration, the sample compartment held 10 mM chloride and the two wires were joined through a resistor instead of a meter. A small current flowed for several hours, and the potential between the wires, measured from time to time, slowly fell. The coatings on both wires were thick enough to last."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.sweat_chloride.q1",
+      "topic": "nernst_and_concentration_cells",
+      "subtopic": "Reading a concentration from a potential",
+      "needs_passage": true,
+      "prompt": "A sweat sample is diluted tenfold with pure water, and the diluted sample reads 90 mV at 25 °C. What was the chloride concentration in the sweat?",
+      "options": {
+        "a": "0.3 mM",
+        "b": "3 mM",
+        "c": "30 mM",
+        "d": "300 mM"
+      },
+      "key": "c",
+      "hint": "Read the concentration of the diluted sample from Figure 1, then undo the dilution.",
+      "explanation": "On the line, 90 mV corresponds to 3 mM. This is the diluted sample, so the sweat held ten times as much, 30 mM. Stopping at 3 mM ignores the dilution, and dividing by 10 instead of multiplying gives 0.3 mM.",
+      "sources": [
+        "os_chem_17_4"
+      ]
+    },
+    {
+      "id": "cp.p.sweat_chloride.q2",
+      "topic": "nernst_and_concentration_cells",
+      "subtopic": "Direction of a concentration cell",
+      "needs_passage": true,
+      "prompt": "In the demonstration with the resistor, what happened at the wire in the 10 mM compartment?",
+      "options": {
+        "a": "Ag was oxidized, and the chloride concentration there fell",
+        "b": "AgCl was reduced, and the chloride concentration there rose",
+        "c": "AgCl was reduced, and the chloride concentration there fell",
+        "d": "Ag was oxidized, and the chloride concentration there rose"
+      },
+      "key": "b",
+      "hint": "The reading for 10 mM is positive. Which wire does this make the cathode?",
+      "explanation": "In Figure 1 the sample wire is at +59 mV at 10 mM, so it has the higher potential and is the cathode. Reduction there, AgCl + e⁻ → Ag + Cl⁻, releases chloride. At the other wire chloride is used up. The two concentrations move toward each other, which is why the potential fell.",
+      "sources": [
+        "os_chem_17_2"
+      ]
+    },
+    {
+      "id": "cp.p.sweat_chloride.q3",
+      "topic": "nernst_and_concentration_cells",
+      "subtopic": "An interfering ion",
+      "needs_passage": true,
+      "prompt": "How would a small amount of bromide in a patient's sweat affect the result, if the laboratory didn't know it was there?",
+      "options": {
+        "a": "Chloride would be reported correctly, as with nitrate",
+        "b": "Chloride would be reported as higher or lower, depending on dilution",
+        "c": "Chloride would be reported as lower than it is",
+        "d": "Chloride would be reported as higher than it is"
+      },
+      "key": "d",
+      "hint": "Find the new reading on the line in Figure 1. Which way along the concentration axis did it move?",
+      "explanation": "Bromide moved the reading from 31 to −35 mV. On the line, readings below 0 belong to solutions with more than 100 mM chloride, so a sample with 30 mM would be reported as well over 100 mM. A lower reading is easily mistaken for less chloride, but the line slopes down. Nitrate doesn't form an insoluble silver salt, so it isn't a guide to bromide.",
+      "sources": [
+        "os_chem_15_1"
+      ]
+    },
+    {
+      "id": "cp.p.sweat_chloride.q4",
+      "topic": "nernst_and_concentration_cells",
+      "subtopic": "Temperature in the Nernst equation",
+      "needs_passage": true,
+      "prompt": "Sweat with 10 mM chloride is measured with the whole cell at 37 °C, but the concentration is read from Figure 1. What error results?",
+      "options": {
+        "a": "The result is slightly low, because the potential is larger than at 25 °C",
+        "b": "The result is slightly low, because the potential is smaller than at 25 °C",
+        "c": "There is no error, because both wires are at the same temperature",
+        "d": "The result is slightly high, because the potential is larger than at 25 °C"
+      },
+      "key": "a",
+      "hint": "Where does temperature appear in the Nernst equation? Then use the slope of the line.",
+      "explanation": "The potential is (RT/F) ln(100 ÷ 10), which is proportional to the kelvin temperature. Going from 298 to 310 K raises it by 4%, from 59 to about 61 mV. On the 25 °C line, a larger potential belongs to a lower concentration, a little over 9 mM. Equal temperatures at the two wires don't cancel the effect, because T multiplies the whole logarithm.",
+      "sources": [
+        "os_chem_17_4"
+      ]
+    },
+    {
+      "id": "cp.p.sweat_chloride.q5",
+      "topic": "electrochemistry",
+      "subtopic": "Standard potential of a concentration cell",
+      "needs_passage": false,
+      "prompt": "What is the standard cell potential, E°, of a cell whose two half-cells use the same half-reaction at different concentrations?",
+      "options": {
+        "a": "Zero, because the concentrations soon become equal",
+        "b": "Zero, because the two electrodes have the same standard potential",
+        "c": "Positive, because the cell can deliver a current",
+        "d": "Positive, because one solution is more dilute than the other"
+      },
+      "key": "b",
+      "hint": "How is E° for a cell found from two standard electrode potentials?",
+      "explanation": "E° for a cell is the standard potential of the cathode minus that of the anode. Both half-cells have the same one, so E° is zero. The cell still gives a potential because its concentrations aren't standard and aren't equal. That contribution comes from the other term of the Nernst equation, and it reaches zero only when the concentrations match.",
+      "sources": [
+        "os_chem_17_4"
+      ]
+    }
+  ]
+}
