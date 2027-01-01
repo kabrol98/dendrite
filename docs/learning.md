@@ -28,7 +28,25 @@ Today shows one main suggestion. It is the first of these that applies, worked o
 7. **What follows that lesson** (`LessonNextStep`): questions on its topic, or else the operon lesson.
 8. **Any topic with new questions**, or else Recall, to pick a topic.
 
-Today's review has its own card below when it isn't the suggestion. The other ways in are short rows: recall, questions or the tutor for one topic, and the topics used last, with the latest [guided lesson](#guided-lessons) still open. The lessons in points 4, 6 and 7 are the two older ones on gene regulation.
+Today's review has its own card below when it isn't the suggestion. Under it is [one topic to work on](#working-on-a-gap), or the work in progress. The other ways in are short rows: recall, questions or the tutor for one topic, and the topics used last, with the latest [guided lesson](#guided-lessons) still open. The lessons in points 4, 6 and 7 are the two older ones on gene regulation.
+
+## Working on a gap
+
+One weak topic at a time: find the mix-up, fix it, then answer new questions without help. The app picks the topic, runs the steps, grades and sets the label. [The tutor](tutor.md#working-on-a-gap) only writes the text of a step.
+
+**Which topic.** Today offers the topic with the lowest share right among those that need work and have something to go over and a question left. Without one, it offers a topic missed on a practice exam with too few answers for a label, and asks up to 3 new questions first. Progress and the topic's page in Tutor offer the same for any such topic. **Not today** hides it on Today until tomorrow. A topic finished today isn't offered again that day.
+
+**Ways.** With the tutor, with the topic's guided lesson, or going over what she missed alone. The last two work offline and signed out. She can leave the tutor for the last one at any step.
+
+**New questions.** Up to 3 that she has never used: first on the same idea as the one she missed, then on other ideas she missed, then any on the topic. Ideas come from `curriculum/ideas/`. Without tags, any question on the topic will do. Her first checked answer counts like any other.
+
+**What changes in her record:**
+
+- What she went over is held back until the next day, also in the daily review. An answer to it that day doesn't count. A lesson holds nothing back, because it doesn't show what she missed.
+- A new question she gets right comes back once after a week, to check that it stuck. This is on top of the topic's two checks.
+- The label moves only by [the usual rules](#working-out-a-label-by-hand). Talking with the tutor never changes it.
+
+**Saved** at every step, as the setting `gaps.open`, so it continues after a relaunch or a restored backup. Only one can be open, and none can start or ask questions while a study session is open.
 
 ## Guided lessons
 
@@ -184,6 +202,7 @@ These don't count:
 - an answer after a hint, or after the answer was shown
 - a skip, or a rating the student gave, including "I was right"
 - fact cards that aren't in the reviews: skipped with "I know this already", or removed
+- an answer on the day she [went over that question or card](#working-on-a-gap) with the right answer in view, if it came after
 - anything hidden with "Looks wrong", and questions or cards that no longer ship
 
 An answer is marked by the question's current key. A question with corrected wording keeps its answers; one that asks something else has a new ID and starts empty.

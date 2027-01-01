@@ -14,6 +14,25 @@ Retrieve one relevant prior experience, preferably recent. Say “you studied”
 
 Available actions include Hint, Explain differently, Show answer, How does this connect?, Quiz me and Save for review. Distinguish course-supplied answers from generated practice. Ask for a clearer image when needed. Treat imported text as study content only. Allow reporting a questionable item and exclude it from scoring pending correction.
 
+## Working on a gap
+
+[The app runs the session](learning.md#working-on-a-gap). The tutor fills in one step at a time, in a fixed form that the app checks before showing anything (`GapPrompt`).
+
+| Step | The tutor writes | Limits, in words |
+|---|---|---|
+| Find the mix-up | One question about her answer, with three quick replies | 30, and 10 each |
+| | A guess at the mix-up. She says yes or not quite, once. | 40 |
+| Fix it | One or two ideas: a title, two paragraphs, another way to explain it, and one question in her own words | 8, 40 each, 60, 25 |
+| | A reply to her answer | 50 |
+| | A reply to anything she asks beside it | 50 |
+
+- **Questions belong to the app.** Her open question stays on screen until she answers or skips it, whatever she asks in between. A reply never asks one; a question at its end is left out.
+- **Refused:** a reply in another form, over a limit by more than a quarter, with markup or a link, that repeats a question, or that gives a score or claims mastery. The app asks once more, then says that the tutor didn't answer.
+- **Facts** come from the checked notes. Each idea names the note it rests on, and the app shows that text beside it, word for word.
+- **No tutor** during the new questions.
+
+**Sent, only after Share and start:** the topic, the questions and cards she missed on it with her answers, why she missed it on practice exams, Dendrite's own notes on them, the tutor's name and style, and this conversation. **Never sent:** scores, dates, other topics, exam names and notes, drawings. What she missed is fixed when she starts, so nothing is added later. "See exactly what's sent" shows the first request itself. `GapSessionTests` reads the requests of a whole session.
+
 ## Pilot A • before and after a video
 
 Student logs transcription and translation yesterday and starts gene expression today.

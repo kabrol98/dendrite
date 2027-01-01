@@ -63,7 +63,7 @@ struct GapTodayCard: View {
     var body: some View {
         let offer = gaps.open == nil ? gaps.suggestion : nil
         Group {
-            if let notice = gaps.notice { Label(notice, systemImage: "info.circle").foregroundStyle(Color.sideChain).frame(minHeight: 44).accessibilityIdentifier("gap-notice") }
+            if let notice = gaps.notice { Label(notice, systemImage: "checkmark.circle").foregroundStyle(Color.ring).frame(minHeight: 44).accessibilityIdentifier("gap-notice") }
             if let open = gaps.open {
                 GapContinue(gaps: gaps, guided: guided, session: open).card()
             } else if let offer {
@@ -82,7 +82,7 @@ struct GapTodayCard: View {
                 VStack(alignment: .leading, spacing: 10) { title(offer); notToday(offer) }
             }
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: 16) { GapEvidence(offer: offer).frame(minWidth: 300, maxWidth: .infinity, alignment: .leading); start(offer) }
+                HStack(spacing: 16) { IconTile(icon: "leaf", color: .mint); GapEvidence(offer: offer).frame(minWidth: 300, maxWidth: .infinity, alignment: .leading); start(offer) }
                 VStack(alignment: .leading, spacing: 14) { GapEvidence(offer: offer); start(offer) }
             }
         }

@@ -22,22 +22,23 @@ struct StepNumber: View {
 private struct GapHeader: View {
     let steps: [String]
     let index: Int
-    let leave: String
+    /// The last step has its own way out.
+    private var canClose: Bool { index < steps.count - 1 }
     let close: () -> Void
     @Environment(\.horizontalSizeClass) private var width
 
     var body: some View {
         ViewThatFits(in: .horizontal) {
-            HStack { button.fixedSize(); Spacer(minLength: 16); labels.fixedSize(); Spacer(minLength: 16); button.fixedSize().hidden() }
-            HStack(spacing: 16) { button.fixedSize(); current.fixedSize(); Spacer(minLength: 0) }
-            VStack(alignment: .leading, spacing: 8) { button; current }.frame(maxWidth: .infinity, alignment: .leading)
+            HStack { if canClose { button.fixedSize() }; Spacer(minLength: 16); labels.fixedSize(); Spacer(minLength: 16); if canClose { button.fixedSize().hidden() } }
+            HStack(spacing: 16) { if canClose { button.fixedSize() }; current.fixedSize(); Spacer(minLength: 0) }
+            VStack(alignment: .leading, spacing: 8) { if canClose { button }; current }.frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(.horizontal, width == .compact ? 18 : 40).padding(.vertical, 12)
         .overlay(alignment: .bottom) { Color.line.frame(height: 1) }
     }
 
     private var button: some View {
-        Button(leave, systemImage: "xmark", action: close).buttonStyle(.quiet).accessibilityHint(index == steps.count - 1 ? "" : "Your place is saved.")
+        Button("Close", systemImage: "xmark", action: close).buttonStyle(.quiet).accessibilityHint("Your place is saved.")
     }
 
     private var labels: some View {
@@ -55,6 +56,11 @@ private struct GapHeader: View {
     private var current: some View {
         Text("\(Text(steps[index]).bold()) · Step \(index + 1) of \(steps.count)").fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("gap-step")
     }
+}
+
+private extension EnvironmentValues {
+    /// The page's scroll view, for the fields deep inside it.
+    @Entry var pageScroll: ScrollViewProxy?
 }
 
 /// The open session on her gaps.
@@ -90,6 +96,7 @@ struct GapSessionPage: View {
                     if isCramped { header.padding(.horizontal, width == .compact ? -18 : -40) }
                     content.id("top").accessibilityFocused($isAtTop)
                 }
+                .environment(\.pageScroll, scroll)
                 .onChange(of: moment) { scroll.scrollTo("top", anchor: .top); isAtTop = true }
             }
         }
@@ -99,8 +106,7 @@ struct GapSessionPage: View {
     }
 
     private var header: some View {
-        GapHeader(steps: session.steps, index: session.stepIndex, leave: "Close") {
-            if session.place.step == .end { navigation.back(); return }
+        GapHeader(steps: session.steps, index: session.stepIndex) {
             gaps.closed()
             navigation.destination = .today
         }
@@ -109,7 +115,7 @@ struct GapSessionPage: View {
     @ViewBuilder private var content: some View {
         switch session.place.step {
         case .mixUp: columns { missed } trailing: { MixUpCard(session: session, canReach: canReach, help: help) }
-        case .fix: columns { IdeaCard(session: session, canReach: canReach, help: help) } trailing: { OwnWordsCard(session: session, canReach: canReach, help: help) }
+        case .fix: columns { IdeaCard(session: session, canReach: canReach, isStacked: !isWide, help: help) } trailing: { OwnWordsCard(session: session, canReach: canReach, help: help) }
         case .review: narrow { review }
         case .lesson: narrow { lesson }
         case .questions: questions
@@ -267,6 +273,7 @@ private struct GapField: View {
     let id: String
     let send: () -> Void
     @FocusState private var isTyping: Bool
+    @Environment(\.pageScroll) private var scroll
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -284,6 +291,7 @@ private struct GapField: View {
                 Label("That’s \(text.count.formatted()) characters. Shorten it to \(GapSession.maximumDraft.formatted()) to send it.", systemImage: "exclamationmark.circle").font(.footnote).foregroundStyle(Color.sideChain)
             }
         }
+        .keptAboveKeyboard(isTyping: isTyping, hint: nil, scroll, id: id + "-field")
     }
 }
 
@@ -293,7 +301,7 @@ private struct MissedView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Written(text: item.isCard ? "A card you missed" : "A question you missed")
+            Text(item.isCard ? "A card you missed" : "A question you missed").font(.footnote.weight(.semibold)).foregroundStyle(Color.quiet)
             StudyText(item.prompt).accessibilityAddTraits(.isHeader)
             if let chosen = item.chosen { box(item.isCard ? "You typed" : "You chose", chosen, Color.apricot) } else if item.sawAnswer { Text("You asked to see the answer.").foregroundStyle(Color.quiet) }
             if !item.answer.isEmpty { box("Right answer", item.answer, Color(hex: 0xEBF3E9)) }
@@ -358,6 +366,8 @@ private struct MixUpCard: View {
 private struct IdeaCard: View {
     @Bindable var session: GapSession
     let canReach: Bool
+    /// The open question is further down, and could be out of view after a side question.
+    let isStacked: Bool
     let help: GapHelp
     @State private var asks = false
 
@@ -372,6 +382,9 @@ private struct IdeaCard: View {
                 ForEach(Array(work.asked.enumerated()), id: \.offset) { _, exchange in
                     YouSaid(exchange.asked)
                     TutorSays(paragraphs: [exchange.reply])
+                }
+                if isStacked, !work.asked.isEmpty, work.reply == nil, !isAside {
+                    StudyText("Your question is still open: \(idea.question)").font(.subheadline.weight(.semibold)).accessibilityIdentifier("gap-still-open")
                 }
                 if isAside {
                     if let pending = session.pendingText { YouSaid(pending) }
@@ -490,11 +503,16 @@ private struct RunCard: View {
     private func option(_ option: SessionOption, _ content: SessionQuestion, _ answer: QuestionUse?) -> some View {
         let isPicked = (answer?.optionID ?? run.picked) == option.id, isKey = answer != nil && option.id == content.keyID
         let icon = isKey ? "checkmark.circle.fill" : answer != nil && isPicked ? "xmark.circle" : isPicked ? "largecircle.fill.circle" : "circle"
+        let isWrong = answer != nil && isPicked && !isKey
         return Button { run.pick(option.id) } label: {
-            Label { StudyText(option.text) } icon: { Image(systemName: icon).foregroundStyle(answer != nil && isPicked && !isKey ? Color.sideChain : .ink) }
-                .multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
+            VStack(alignment: .leading, spacing: 3) {
+                if answer != nil, isPicked { Text("Your answer").font(.footnote.weight(.semibold)).foregroundStyle(isWrong ? Color.sideChain : .ring) }
+                Label { StudyText(option.text) } icon: { Image(systemName: icon).foregroundStyle(isWrong ? Color.sideChain : .ink) }
+            }
+            .multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
         }
-        .buttonStyle(.quiet(selected: isPicked || isKey))
+        .buttonStyle(.quiet(selected: isKey || isPicked && !isWrong))
+        .overlay { if isWrong { RoundedRectangle(cornerRadius: 14).strokeBorder(Color.sideChain).allowsHitTesting(false) } }
         // Not disabled once answered, because that would fade the text being read.
         .allowsHitTesting(answer == nil)
         .accessibilityLabel(option.text + (answer == nil ? "" : isKey ? ", correct" + (isPicked ? ", your answer" : "") : isPicked ? ", your answer, not right" : ""))
