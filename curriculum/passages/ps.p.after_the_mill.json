@@ -25,54 +25,65 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "A paper mill was the largest employer in its town until it closed. Eighteen months later, sociologists interviewed 400 of its former workers. They asked the 360 who had found a new job how they had first heard about it, what it paid, and whether it was in a different industry from the mill. Table 1 shows the answers."
+      "text": "A paper mill was the largest employer in its town until it closed. Eighteen months later, sociologists interviewed 360 former workers who had found a new job by hearing about it from another person. They asked who that person was, how long the search had taken, and how the new pay compared with pay at the mill. Table 1 shows the answers separately for former supervisors and former production workers."
     },
     {
       "kind": "table",
       "label": "Table 1",
-      "caption": "How former mill workers first heard of their new job",
+      "caption": "New jobs by the source of the news",
       "columns": [
-        "Source",
         "Workers",
-        "Median pay change",
-        "In a new industry"
+        "Source",
+        "Number",
+        "Median search (weeks)",
+        "Median pay change"
       ],
       "rows": [
         [
-          "Close friend or relative",
-          "130",
-          "−20%",
-          "15%"
+          "Supervisors",
+          "Friend or relative",
+          "40",
+          "9",
+          "−8%"
         ],
         [
+          "Supervisors",
           "Acquaintance",
-          "140",
-          "+4%",
-          "60%"
+          "60",
+          "13",
+          "+6%"
         ],
         [
-          "Advertisement",
-          "90",
-          "−12%",
-          "35%"
+          "Production",
+          "Friend or relative",
+          "140",
+          "12",
+          "−5%"
+        ],
+        [
+          "Production",
+          "Acquaintance",
+          "120",
+          "20",
+          "−18%"
         ]
       ]
     },
     {
       "kind": "text",
-      "text": "The sociologists also asked about the people named as sources. Close friends and relatives mostly knew one another, and most had worked at the mill themselves. Acquaintances were people such as a former neighbor, a child's coach or a supplier's driver. Few of them knew each other, and they worked in many different places."
+      "text": "The sociologists also asked about these contacts. Supervisors and production workers named similar numbers of acquaintances who worked outside the mill, with medians of 12 and 11. In both groups, most of these acquaintances did not know one another. Supervisors had met theirs through suppliers, customers and a regional business club, and many were managers at growing firms. Production workers had met theirs through neighborhood and sports clubs, and many worked in shops, kitchens and warehouses that paid less than the mill."
     },
     {
       "kind": "text",
-      "text": "The 100 former supervisors and the 300 former production workers were then compared. Before the mill closed, supervisors had dealt with suppliers, customers and a regional business club. They named a median of 12 acquaintances who worked outside the mill, while production workers named 4. Supervisors found work after a median of 10 weeks, compared with 26 weeks for production workers. The sociologists had given both groups the same tests of reading, arithmetic and technical skill. The gap in weeks was nearly as large when they compared only workers with similar scores."
+      "text": "Close friends and relatives of production workers had often worked at the mill too. Before it closed, however, a number of them had moved to a packaging plant in the next valley. The plant used similar skills and paid almost as much as the mill, and it filled most openings by asking its own employees to suggest people."
     },
     {
       "kind": "text",
-      "text": "Production workers often described strong support at home. Relatives lent them money, looked after their children and kept their spirits up. But when these workers asked relatives about jobs, they mostly heard of openings that they already knew about. One said, “Everyone I trust was looking for the same job that I was.”"
+      "text": "The two groups of workers had similar scores on tests of reading, arithmetic and technical skill. The sociologists did not measure how confident workers felt when they dealt with managers, or how they presented themselves in interviews."
     },
     {
       "kind": "text",
-      "text": "The town is planning a program for people who have lost their jobs. Its budget will pay for only one kind of activity."
+      "text": "The town is now planning a program for people who have lost their jobs. An adviser has suggested that it should simply encourage everyone to rely on acquaintances instead of friends and relatives."
     }
   ],
   "questions": [
@@ -81,35 +92,35 @@
       "topic": "social_structure_of_interaction",
       "subtopic": "Strong and weak ties",
       "needs_passage": true,
-      "prompt": "Which explanation best accounts for the difference in Table 1 between jobs found through acquaintances and through close ties?",
+      "prompt": "According to Table 1, for which workers did hearing of a job from an acquaintance, and not from a friend or relative, go with both a longer search and a better change in pay?",
       "options": {
-        "a": "Acquaintances cared more about the workers, so they searched harder for openings that paid well",
-        "b": "Close friends and relatives had few contacts of any kind, so they rarely heard about openings",
-        "c": "Acquaintances moved in other circles, so they knew of openings the workers hadn't heard about",
-        "d": "Close friends and relatives wanted the workers to stay nearby, so they hid openings elsewhere"
+        "a": "Supervisors only",
+        "b": "Both groups of workers",
+        "c": "Neither group of workers",
+        "d": "Production workers only"
       },
-      "key": "c",
-      "hint": "Who knew whom? Think about whose information would be new to the worker.",
-      "explanation": "Close ties mostly knew one another and had worked at the mill, so their news overlapped with what the worker already knew. Acquaintances were spread over many workplaces, so they could pass on new information. That fits the 60% who moved to a new industry. Close ties gave plenty of help, which shows that they cared, and the passage says nothing about hiding openings.",
+      "key": "a",
+      "hint": "Compare the two sources within each group, one column at a time.",
+      "explanation": "Searches that ended through an acquaintance were longer in both groups: 13 and 9 weeks for supervisors, 20 and 12 for production workers. Pay changes went opposite ways. For supervisors, acquaintances went with +6% and close ties with −8%. For production workers, acquaintances went with −18% and close ties with −5%.",
       "sources": [
         "os_soc_21_2"
       ]
     },
     {
       "id": "ps.p.after_the_mill.q2",
-      "topic": "social_class",
-      "subtopic": "Social and cultural capital",
+      "topic": "social_structure_of_interaction",
+      "subtopic": "Strong and weak ties",
       "needs_passage": true,
-      "prompt": "Which resource best explains why supervisors found work sooner than production workers with similar test scores?",
+      "prompt": "What best explains why production workers' pay held up better when the news came from friends and relatives?",
       "options": {
-        "a": "Ascribed status",
-        "b": "Absolute poverty",
-        "c": "Cultural capital",
-        "d": "Social capital"
+        "a": "These contacts were more numerous than the workers' outside acquaintances",
+        "b": "These contacts belonged to many circles that had no connection to the mill",
+        "c": "Some of these contacts were managers of firms that were growing at the time",
+        "d": "Some of these contacts worked at a plant that paid about as much as the mill"
       },
       "key": "d",
-      "hint": "The skills were alike. What did the supervisors have three times as many of?",
-      "explanation": "Social capital is the value that a person can draw from a network of relationships. Supervisors had a median of 12 outside acquaintances, compared with 4. Cultural capital is knowledge, tastes and credentials that a society rewards. The passage gives no sign of a difference in those, and skills were similar. Supervisor is a position that people achieve, not one given at birth, and poverty is never measured.",
+      "hint": "Where did each kind of contact work by the time the mill closed?",
+      "explanation": "Several friends and relatives of production workers had moved to a packaging plant with similar skills and pay, and the plant hired people whom its employees suggested. Managers at growing firms were the supervisors' acquaintances. Close ties had mostly worked at the mill, so they weren't spread over many circles. The passage doesn't say how many close ties people had.",
       "sources": [
         "os_soc_18_3"
       ]
@@ -117,39 +128,39 @@
     {
       "id": "ps.p.after_the_mill.q3",
       "topic": "social_class",
-      "subtopic": "Testing what ties cause",
+      "subtopic": "Social capital",
       "needs_passage": true,
-      "prompt": "Which finding would most weaken the claim that hearing of a job from an acquaintance leads to better pay?",
+      "prompt": "Jobs found through acquaintances went with a pay gain for supervisors and a large pay loss for production workers. Which possible reason for this difference do the data rule out?",
       "options": {
-        "a": "Workers who used acquaintances had been asked the same questions as other workers",
-        "b": "Workers who used acquaintances had already held better-paid jobs in other industries",
-        "c": "Workers who used acquaintances had close friends and relatives who also lived in town",
-        "d": "Workers who used acquaintances had taken about as long to find work as other workers"
+        "a": "Supervisors had many more outside acquaintances",
+        "b": "Supervisors presented themselves more effectively in interviews",
+        "c": "Supervisors had acquaintances in better-paying workplaces",
+        "d": "Supervisors felt more at ease when they dealt with managers"
       },
-      "key": "b",
-      "hint": "The workers weren't assigned a source. What else could raise the pay of those who used acquaintances?",
-      "explanation": "People who had already worked elsewhere for higher pay would be likely to have outside acquaintances and also to be hired into better-paid jobs. Their experience, not the source of the news, could then explain the pay. Taking equally long to find work, being asked the same questions and having close ties in town are all ways in which the groups were alike, so they offer no other explanation.",
+      "key": "a",
+      "hint": "Three of these either fit the data or were never measured.",
+      "explanation": "The groups named nearly the same number of outside acquaintances, 12 and 11, so the number can't explain the difference. Where the acquaintances worked did differ, which suggests that social capital depends on what contacts can offer and not only on how many there are. Ease with managers and behavior in interviews weren't measured, so they remain possible.",
       "sources": [
-        "os_psy_2_3"
+        "os_soc_18_3"
       ]
     },
     {
       "id": "ps.p.after_the_mill.q4",
       "topic": "social_class",
-      "subtopic": "Social and cultural capital",
-      "needs_passage": true,
-      "prompt": "Based on the findings, which activity should the town choose to help former production workers find better jobs?",
+      "subtopic": "Testing what ties cause",
+      "needs_passage": false,
+      "prompt": "A survey finds that people who heard of their new job from an acquaintance gained more pay than people who answered advertisements. Which further finding would most weaken the claim that the source of the news caused the gain?",
       "options": {
-        "a": "Regular meetings at which former mill workers support one another",
-        "b": "Payments to families who lend money to a relative without a job",
-        "c": "Payments to relatives who look after the children of job seekers",
-        "d": "Regular meetings with people employed in many different industries"
+        "a": "Those who used acquaintances had been asked the same questions in the survey",
+        "b": "Those who used acquaintances had more years of training for the new work",
+        "c": "Those who used acquaintances had taken about as long to find their new work",
+        "d": "Those who used acquaintances had been paid about the same before the search"
       },
-      "key": "d",
-      "hint": "What did production workers already have plenty of, and what did they lack?",
-      "explanation": "Production workers had strong support from relatives but few acquaintances outside the mill, and acquaintances were the source that went with better pay and new industries. Meeting people from many workplaces would build such ties. The other three activities add to support that the workers already had, among people who know of the same openings.",
+      "key": "b",
+      "hint": "Nobody was assigned a source. Look for something else that could raise pay.",
+      "explanation": "Extra training could lead to better pay whatever the source of the news, and trained people may also know more people in the field. That offers another cause. The other findings say that the two groups were alike in search time, earlier pay and the questions that they were asked. Similarities make the claim stronger, not weaker.",
       "sources": [
-        "os_soc_18_3"
+        "os_psy_2_3"
       ]
     }
   ]

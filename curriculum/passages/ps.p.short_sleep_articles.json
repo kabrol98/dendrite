@@ -17,11 +17,6 @@
       "url": "https://openstax.org/books/introduction-sociology-3e/pages/19-5-theoretical-perspectives-on-health-and-medicine"
     },
     {
-      "id": "os_soc_1_3",
-      "title": "Theoretical Perspectives in Sociology, Introduction to Sociology 3e",
-      "url": "https://openstax.org/books/introduction-sociology-3e/pages/1-3-theoretical-perspectives-in-sociology"
-    },
-    {
       "id": "os_soc_2_1",
       "title": "Approaches to Sociological Research, Introduction to Sociology 3e",
       "url": "https://openstax.org/books/introduction-sociology-3e/pages/2-1-approaches-to-sociological-research"
@@ -30,7 +25,7 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "Sociologists studied how general magazines explained why some people sleep too little. They drew a random sample of 300 articles from each of four years between 1950 and 2010. Two trained coders, who did not know the purpose of the study, read each article separately and placed it in one of three categories, according to the main cause that it gave. The coders agreed on 90% of the articles."
+      "text": "Sociologists studied how general magazines explained why some people sleep too little. They drew a random sample of 300 articles from each of four years between 1950 and 2010. Two trained coders, who did not know the purpose of the study, read each article separately and placed it in one of three categories, according to the main cause that it gave."
     },
     {
       "kind": "text",
@@ -65,7 +60,7 @@
             },
             {
               "x": 1990,
-              "y": 25
+              "y": 20
             },
             {
               "x": 2010,
@@ -82,15 +77,15 @@
             },
             {
               "x": 1970,
-              "y": 25
+              "y": 35
             },
             {
               "x": 1990,
-              "y": 50
+              "y": 60
             },
             {
               "x": 2010,
-              "y": 70
+              "y": 30
             }
           ]
         },
@@ -103,15 +98,15 @@
             },
             {
               "x": 1970,
-              "y": 30
+              "y": 20
             },
             {
               "x": 1990,
-              "y": 25
+              "y": 20
             },
             {
               "x": 2010,
-              "y": 20
+              "y": 60
             }
           ]
         }
@@ -119,11 +114,11 @@
     },
     {
       "kind": "text",
-      "text": "National surveys that asked the same question every ten years found that the share of adults who slept less than six hours a night was almost constant, at 20% to 22%. During the same period, the number of sleep clinics in the country rose from 4 to 600. After 1985, companies that sold sleep remedies became major advertisers in these magazines."
+      "text": "National surveys asked adults the same question throughout this period. The share who slept less than six hours a night was 14% in 1950, 22% in 1970, 22% in 1990 and 22% in 2010. Advertising for sleep remedies took up 1% of the magazines' pages in 1970, 4% in 1990 and 9% in 2010."
     },
     {
       "kind": "text",
-      "text": "The sociologists also interviewed 40 adults who had recently been diagnosed with a sleep disorder. Many were relieved. One said that her family had called her lazy for years, and that they now reminded her to keep her appointments and excused her from early chores. Others were doubtful. A baker who started work at three in the morning said, “They gave me pills for my sleep. Nobody asked about my shifts.”"
+      "text": "The sociologists also interviewed 40 adults who had recently been diagnosed with a sleep disorder. One worked at a bakery. Her family had called her lazy for years. After the diagnosis they apologized, took over her early chores and reminded her to keep her appointments. Her manager was kind but firm. “He told me that it wasn't my fault and that I should see the doctor,” she said, “and that he still expected me at four every morning, like everyone else.”"
     }
   ],
   "questions": [
@@ -132,75 +127,73 @@
       "topic": "social_institutions",
       "subtopic": "Medicalization",
       "needs_passage": true,
-      "prompt": "Which conclusion do Figure 1 and the national surveys support when they are taken together?",
+      "prompt": "According to Figure 1, how did the most common explanation of short sleep change between 1990 and 2010?",
       "options": {
-        "a": "Short sleep became more common because magazines described it as a medical matter",
-        "b": "Short sleep became less common because more clinics were able to treat it",
-        "c": "Short sleep was increasingly described as a medical matter because it had become more common",
-        "d": "Short sleep was increasingly described as a medical matter, though it had not become more common"
+        "a": "From a social explanation to a medical one",
+        "b": "From a medical explanation to a social one",
+        "c": "From a medical explanation to a moral one",
+        "d": "From a moral explanation to a medical one"
       },
-      "key": "d",
-      "hint": "Did the behavior change, or did the way people talked about it?",
-      "explanation": "Articles that described short sleep as a disorder rose from 15% to 70%, while the share of adults sleeping less than six hours stayed between 20% and 22%. The behavior was stable and its meaning changed, which is what sociologists call medicalization. A steady rate rules out the explanations in which short sleep became more or less common.",
+      "key": "b",
+      "hint": "Find the highest series in each of the two years, and then name the kind of cause that it stands for.",
+      "explanation": "In 1990 the largest category was disorder, at 60%. By 2010 it was living conditions, at 60%, and disorder had fallen to 30%. So a medical explanation gave way to a social one. The earlier change, from character to disorder, ran from a moral explanation to a medical one, and sociologists call that medicalization. Character continued to decline after 1990.",
       "sources": [
-        "os_soc_19_3",
         "os_soc_19_5"
       ]
     },
     {
       "id": "ps.p.short_sleep_articles.q2",
       "topic": "social_institutions",
-      "subtopic": "The sick role",
+      "subtopic": "Medicalization",
       "needs_passage": true,
-      "prompt": "Which description of how the family treated the woman after her diagnosis fits both the passage and the idea of the sick role?",
+      "prompt": "Articles that described short sleep as a disorder became more common in some periods. In which period could a rise in short sleep itself help to explain this?",
       "options": {
-        "a": "They stopped blaming her but expected her to seek care and to do the same duties as before",
-        "b": "They stopped blaming her and excused her from some duties, and left it to her to seek care",
-        "c": "They stopped blaming her and excused her from some duties, but expected her to seek care",
-        "d": "They went on blaming her but excused her from some duties as long as she was seeking care"
+        "a": "Neither 1950 to 1970 nor 1970 to 1990",
+        "b": "1970 to 1990 only",
+        "c": "Both 1950 to 1970 and 1970 to 1990",
+        "d": "1950 to 1970 only"
       },
-      "key": "c",
-      "hint": "The sick role has both exemptions and obligations. Look for each one in what the family did.",
-      "explanation": "The sick role is a set of expectations about how a sick person should behave and be treated. The person isn't blamed for being ill and is excused from some ordinary duties, but is expected to try to get well. The family stopped calling her lazy, excused her from early chores and reminded her to keep her appointments. The reminders show that seeking care wasn't simply left up to her.",
+      "key": "d",
+      "hint": "For each period, check the surveys as well as the figure.",
+      "explanation": "Disorder articles rose from 15% to 35% between 1950 and 1970, when short sleep also rose, from 14% to 22% of adults. They rose again to 60% by 1990, but short sleep stayed at 22%. So a change in behavior might have contributed to the first rise but not to the second, when only the way of describing short sleep changed.",
       "sources": [
-        "os_soc_19_5"
+        "os_soc_19_3"
       ]
     },
     {
       "id": "ps.p.short_sleep_articles.q3",
       "topic": "sociological_theories",
-      "subtopic": "Comparing theoretical perspectives",
+      "subtopic": "Testing a theoretical claim",
       "needs_passage": true,
-      "prompt": "Which statement about the findings would a conflict theorist be most likely to make?",
+      "prompt": "A conflict theorist claims that magazines called short sleep a disorder more often as they earned more from sleep remedies. How well do the data fit this claim?",
       "options": {
-        "a": "Magazines help society to stay stable by teaching its members shared ideas about sleep",
-        "b": "Companies and clinics that profit from treating short sleep help to define it as a disorder",
-        "c": "People learn what short sleep means through everyday talk with family and doctors",
-        "d": "Clinics help society to run smoothly by returning tired people to their usual duties"
+        "a": "They do not fit in any period for which there are data",
+        "b": "They fit up to 1990, but not between 1990 and 2010",
+        "c": "They fit from 1990 to 2010, but not before 1990",
+        "d": "They fit in every period for which there are data"
       },
       "key": "b",
-      "hint": "Which statement asks who gains money or power?",
-      "explanation": "Conflict theory looks at how groups with money and power shape society to their advantage. Advertisers and clinics gain when more people are seen as needing treatment. Keeping society running smoothly and holding shared ideas are functionalist themes. Meanings that are formed in everyday talk are the interest of symbolic interactionism.",
+      "hint": "Compare the direction of the advertising share with the direction of the disorder series.",
+      "explanation": "Between 1970 and 1990, advertising rose from 1% to 4% of pages and disorder articles rose from 35% to 60%, as the claim predicts. Between 1990 and 2010, advertising rose again, to 9%, but disorder articles fell to 30%. An interest in profit is the kind of cause that conflict theory looks for, but here it can't explain the whole pattern.",
       "sources": [
-        "os_soc_19_5",
-        "os_soc_1_3"
+        "os_soc_19_5"
       ]
     },
     {
       "id": "ps.p.short_sleep_articles.q4",
       "topic": "social_institutions",
-      "subtopic": "Medicalization",
+      "subtopic": "The sick role",
       "needs_passage": true,
-      "prompt": "Which general criticism of medicalization does the baker's remark illustrate?",
+      "prompt": "Which part of the sick role did the woman's manager refuse to grant her?",
       "options": {
-        "a": "It can draw attention away from social causes by treating a problem as an individual's",
-        "b": "It can lower the number of people who seek help by treating a problem as shameful",
-        "c": "It can weaken doctors' influence by treating a problem as a matter for employers",
-        "d": "It can make people feel more to blame by treating a problem as a flaw in character"
+        "a": "Freedom from blame for her condition",
+        "b": "The expectation that she seek treatment",
+        "c": "Release from her normal duties",
+        "d": "Acceptance that she was really ill"
       },
-      "key": "a",
-      "hint": "What did the baker think was the cause, and what was treated?",
-      "explanation": "The baker's short sleep came from starting work at three in the morning, yet the treatment was aimed at the baker's body. Defining the problem as a disorder left the working hours unexamined. A medical view tends to reduce blame for character, as the relieved patients show. It also gives doctors more influence over the problem, not less.",
+      "key": "c",
+      "hint": "Go through what the manager said, one statement at a time.",
+      "explanation": "In the sick role, people aren't blamed for being ill and are released from some duties, but are expected to seek help and try to get well. The manager said that it wasn't her fault and told her to see the doctor, so he accepted her illness, freed her from blame and expected treatment. He still wanted her at work at four every morning. Her family, in contrast, took over her early chores.",
       "sources": [
         "os_soc_19_5"
       ]
@@ -209,17 +202,17 @@
       "id": "ps.p.short_sleep_articles.q5",
       "topic": "sociological_theories",
       "subtopic": "Reliability and validity",
-      "needs_passage": true,
-      "prompt": "The coders agreed on 90% of the articles. What does this agreement show?",
+      "needs_passage": false,
+      "prompt": "Two coders separately sort the same 300 articles into categories, and they agree on 90% of them. What does this agreement show?",
       "options": {
-        "a": "The causes that the articles gave for short sleep were correct",
-        "b": "The categories covered every cause that an article could give",
-        "c": "Most readers of the magazines believed what the articles said",
-        "d": "Different people applied the categories in much the same way"
+        "a": "The coders applied the categories in much the same way",
+        "b": "The claims made in the articles were mostly accurate",
+        "c": "The categories covered every idea found in the articles",
+        "d": "The articles were a fair sample of what people believed"
       },
-      "key": "d",
-      "hint": "What did the two coders have in common, and what did they never measure?",
-      "explanation": "Two people who worked separately placed most articles in the same category, so the coding was consistent, or reliable. Agreement doesn't show what readers believed, because no readers were studied. It also doesn't show that the articles were right about sleep, or that three categories were enough. Coders can agree and still miss something.",
+      "key": "a",
+      "hint": "What was compared with what?",
+      "explanation": "Two people who worked separately reached the same result most of the time, so the coding was consistent, or reliable. Agreement says nothing about what the public believed, whether another category was needed, or whether the articles were right. Coders can agree and still miss something.",
       "sources": [
         "os_soc_2_1"
       ]

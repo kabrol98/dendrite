@@ -24,7 +24,7 @@
     },
     {
       "kind": "text",
-      "text": "Two scores were calculated from the answers, each from 0 to 10. The exploration score reflects how actively a person is trying out different jobs, beliefs and social groups. The commitment score reflects how settled a person feels about who they are and what they will do. Figure 1 shows the means."
+      "text": "Two scores were calculated from the answers, each from 0 to 10. The exploration score reflects how actively a person is trying out different jobs, beliefs and social groups. The commitment score reflects how settled a person says they are about who they are and what they will do. Figure 1 shows the means."
     },
     {
       "kind": "chart",
@@ -51,15 +51,15 @@
             },
             {
               "x": 16,
-              "y": 4
+              "y": 2
             },
             {
               "x": 19,
-              "y": 3
+              "y": 8
             },
             {
               "x": 22,
-              "y": 2
+              "y": 4
             }
           ]
         },
@@ -72,11 +72,11 @@
             },
             {
               "x": 16,
-              "y": 7
+              "y": 8
             },
             {
               "x": 19,
-              "y": 8
+              "y": 4
             },
             {
               "x": 22,
@@ -97,11 +97,11 @@
             },
             {
               "x": 19,
-              "y": 8
+              "y": 5
             },
             {
               "x": 22,
-              "y": 5
+              "y": 3
             }
           ]
         },
@@ -114,15 +114,15 @@
             },
             {
               "x": 16,
-              "y": 3
-            },
-            {
-              "x": 19,
               "y": 4
             },
             {
+              "x": 19,
+              "y": 6
+            },
+            {
               "x": 22,
-              "y": 7
+              "y": 8
             }
           ]
         }
@@ -130,15 +130,15 @@
     },
     {
       "kind": "text",
-      "text": "Interviews added detail. In the trade region, two thirds of 19-year-olds with high commitment scores said that they had never thought about any other path, and many of these said that their parents had decided for them. A smaller group had considered leaving, or had left for a time, before choosing the family business. In the study region, many 19-year-olds described changing courses, friends or beliefs. Most did not see this as a problem. They said that people of their age were expected to be undecided, and that a person who had settled everything by 19 would seem odd."
+      "text": "Interviews added detail. In the trade region, most 16-year-olds with high commitment scores said that their parents had chosen their work, and that they had never thought about any other path. Many 19-year-olds there had left the business for a time, or were thinking of leaving. Most 22-year-olds with high scores had either returned after trying something else or settled into a different trade. In the study region, most 19- and 22-year-olds with high scores said that they had compared several courses and jobs before choosing."
     },
     {
       "kind": "text",
-      "text": "Participants aged 19 and 22 also described their closest relationship. In both regions, those who had considered several paths before committing themselves described more open and lasting relationships than those who were still undecided. Those who had committed without considering other paths fell in between."
+      "text": "Participants aged 22 also described their closest relationship, and trained raters scored how open and trusting it was, from 0 to 10. In both regions, the mean was about 7.5 among those who had explored several paths and then committed themselves. It was also about 7.5 among the smaller number who had committed without exploring. Among those who were still undecided, it was about 4."
     },
     {
       "kind": "text",
-      "text": "The researchers proposed that the age at which identity is settled depends partly on the social timetable of a community, such as when its members are expected to leave school, work and marry. They noted, however, that each age group in the survey was made up of different people."
+      "text": "The researchers proposed that the timing of identity development depends partly on a community's social timetable. They noted, however, that the people at each age were different people."
     }
   ],
   "questions": [
@@ -154,9 +154,9 @@
         "c": "16-year-olds in the trade region",
         "d": "19-year-olds in the study region"
       },
-      "key": "d",
+      "key": "b",
       "hint": "At each age, compare the two scores for the same region and note which one is higher.",
-      "explanation": "In the study region at 19, exploration is 8 and commitment is 4, a gap of 4 points. At 16 in the same region the gap is 3 (6 and 3). In the trade region the gaps at 16 and 19 run the other way, with commitment above exploration. At 19 that gap is wide, 5 points, but it is in the wrong direction.",
+      "explanation": "In the trade region at 19, exploration is 8 and commitment is 4, a gap of 4 points. In the study region at 16, the gap is 2 points (6 and 4), and by 19 commitment is higher (5 and 6). In the trade region at 16 the gap is wide, 6 points, but commitment is the higher score.",
       "sources": [
         "os_psy_9_2"
       ]
@@ -166,16 +166,16 @@
       "topic": "identity_formation",
       "subtopic": "Erikson on identity",
       "needs_passage": true,
-      "prompt": "Many 19-year-olds in the trade region had high commitment scores, although their parents had chosen their path and they had never considered another. What would Erikson's account suggest about them?",
+      "prompt": "Four groups had fairly high commitment scores. In Erikson's account, for which one is the score the weakest evidence of a well-formed identity?",
       "options": {
-        "a": "Their sense of self should be strong because of their high scores",
-        "b": "Their sense of self may be weak in spite of their high scores",
-        "c": "They have settled the conflict of intimacy versus isolation early",
-        "d": "They have returned to the conflict of industry versus inferiority"
+        "a": "22-year-olds in the study region",
+        "b": "16-year-olds in the trade region",
+        "c": "22-year-olds in the trade region",
+        "d": "19-year-olds in the study region"
       },
       "key": "b",
-      "hint": "Does Erikson ask only whether a person has settled, or also how they got there?",
-      "explanation": "Erikson saw adolescence as a time to try out possible selves. He thought that teenagers who don't search, or who are pressed into their parents' plans, risk a weak sense of self and role confusion. A high commitment score shows that the question feels closed, not that it was worked through. Intimacy concerns close relationships, and industry versus inferiority belongs to earlier childhood.",
+      "hint": "Erikson cared about how people reach a commitment. What did the interviews say about each group?",
+      "explanation": "Erikson thought that young people who don't search, or who are pressed into their parents' plans, risk a weak sense of self. Most committed 16-year-olds in the trade region had followed their parents' choice without considering anything else. In the other three groups, most people with high scores had tried or compared alternatives first.",
       "sources": [
         "os_psy_9_2"
       ]
@@ -183,39 +183,39 @@
     {
       "id": "ps.p.exploring_identity.q3",
       "topic": "identity_formation",
-      "subtopic": "Erikson on identity",
-      "needs_passage": true,
-      "prompt": "Which finding most challenges the idea that the conflict over identity is usually settled by about age 18?",
+      "subtopic": "Age differences and cohorts",
+      "needs_passage": false,
+      "prompt": "On one day, a survey finds that 22-year-olds are more settled than 19-year-olds. Which study would best test whether individuals become more settled over those three years?",
       "options": {
-        "a": "Commitment in the study region was still low at 19 and was much higher at 22",
-        "b": "Exploration in the study region was higher at 16 than it had been at 13",
-        "c": "Commitment in the trade region was already high at 16 and changed little by 22",
-        "d": "Exploration in the trade region was lower at 22 than it had been at 16"
+        "a": "Survey the same people at 19 and again when they are 22",
+        "b": "Survey 22-year-olds about how they remember being 19",
+        "c": "Survey a larger number of people who are 19 or 22 now",
+        "d": "Survey people who are 19 or 22 now in several regions"
       },
       "key": "a",
-      "hint": "Look for evidence that a whole group settles the question later than 18.",
-      "explanation": "In the study region, mean commitment was only 4 at age 19 and reached 7 at 22, so typical young people there settled after 18. In the trade region, commitment was high by 16, which fits the usual ages. Exploration that rises between 13 and 16 is also what the stage would predict.",
+      "hint": "The first survey compared different people. What can't that show?",
+      "explanation": "The first survey was cross-sectional, so the 22-year-olds may differ because they were born earlier, not because they are older. Following the same people, a longitudinal design, shows change within individuals. A larger sample or more regions would keep the same weakness, and memories of an earlier self may be inaccurate.",
       "sources": [
-        "os_psy_9_2"
+        "os_psy_2_2"
       ]
     },
     {
       "id": "ps.p.exploring_identity.q4",
       "topic": "identity_formation",
-      "subtopic": "Age differences and cohorts",
+      "subtopic": "Identity and close relationships",
       "needs_passage": true,
-      "prompt": "Which study would best test whether individuals in the study region really become more committed between 19 and 22?",
+      "prompt": "Erikson held that people need a settled identity before they can form close relationships. What do the ratings of 22-year-olds' relationships add to this idea?",
       "options": {
-        "a": "Survey people who are 19 or 22 now in several regions",
-        "b": "Survey 22-year-olds about how they remember being 19",
-        "c": "Survey the same people at 19 and again when they are 22",
-        "d": "Survey a larger number of people who are 19 or 22 now"
+        "a": "Having explored went with closeness, whether or not people were now settled",
+        "b": "Neither being settled nor having explored was clearly related to closeness",
+        "c": "Being settled went with closeness only among people who had explored first",
+        "d": "Being settled went with closeness, whether or not people had explored first"
       },
-      "key": "c",
-      "hint": "The survey compared different people on one day. What can't that show?",
-      "explanation": "The survey was cross-sectional, so the 22-year-olds may differ from the 19-year-olds because they were born earlier, not because they are older. Following the same people over time, a longitudinal design, shows change within individuals. A larger sample or more regions would keep the same weakness, and memories of an earlier self may be inaccurate.",
+      "key": "d",
+      "hint": "Compare the three means. Which two are equal, and what do those two groups share?",
+      "explanation": "The mean was about 7.5 both for people who had explored and then committed and for people who had committed without exploring. It was about 4 for those still undecided. Closeness therefore went with being settled, and having explored made no visible difference. The data fit Erikson's order, but they show a link at one age, not a cause.",
       "sources": [
-        "os_psy_2_2"
+        "os_psy_9_2"
       ]
     }
   ]

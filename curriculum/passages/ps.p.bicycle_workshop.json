@@ -34,57 +34,84 @@
     },
     {
       "kind": "text",
-      "text": "In the side-by-side version, teammates shared a room and tools, but each person repaired their own bicycle. In the shared-goal version, each team rebuilt bicycles for a children's clinic. The deadline was so tight that the three people from one district could not have met it without the other three. All jobs were rotated. The unequal version had the same goal and deadline, but jobs were fixed. A coin toss decided which district's members gave instructions, and the other three fetched parts and cleaned."
+      "text": "In the separate version, teammates shared a room and tools, but each person repaired their own bicycle. In the other two versions, each team rebuilt bicycles for a children's clinic. The deadline was so tight that the three people from one district could not have met it without the other three, and everyone took turns at every job. These two versions differed in one way. In the districts version, members wore badges with the name of their district, and each session began with a short talk about life there. In the one-team version, members wore badges with a team name that they had chosen, and were asked not to mention where they lived."
     },
     {
       "kind": "text",
-      "text": "Before and after the workshop, participants privately rated how warmly they felt toward people from the other district, from 0 to 100. Before it began, the mean was 40 in every version. Afterward, the mean was 41 in the side-by-side version, 60 in the shared-goal version and 43 in the unequal version. Participants also rated their own teammates from the other district. These means were 45, 75 and 64."
+      "text": "Before and after the workshop, participants privately rated how warmly they felt toward people from the other district in general, from 0 to 100. Before it began, the mean was 40 in every version. At the end, they also rated their own teammates from the other district. Three months later, all participants were invited to a street fair on the other side of the river. Table 1 shows the results."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Results by version of the workshop",
+      "columns": [
+        "Version",
+        "Warmth, teammates",
+        "Warmth, other district",
+        "Went to the fair"
+      ],
+      "rows": [
+        [
+          "Separate",
+          "46",
+          "41",
+          "10%"
+        ],
+        [
+          "Districts",
+          "66",
+          "59",
+          "35%"
+        ],
+        [
+          "One-team",
+          "77",
+          "43",
+          "15%"
+        ]
+      ]
     },
     {
       "kind": "text",
-      "text": "In the unequal version, people who had given instructions became more likely to agree that residents of the other district “need to be told what to do.” Those who had received instructions did not change their views about who was capable."
-    },
-    {
-      "kind": "text",
-      "text": "The researchers also listened to recordings of the shared-goal teams. In some teams, members often talked about their own districts while they worked. In others, the districts were hardly mentioned. Warmth toward teammates was the same in both kinds of team, but warmth toward the other district as a whole was 68 in the first kind and 52 in the second."
+      "text": "In interviews, members of one-team groups often spoke fondly of a teammate and then added that the person was “not really like people from over there.” Members of the districts groups said this less often."
     }
   ],
   "questions": [
     {
       "id": "ps.p.bicycle_workshop.q1",
       "topic": "prejudice",
-      "subtopic": "Contact between groups",
+      "subtopic": "From individuals to the group",
       "needs_passage": true,
-      "prompt": "Which conclusion is best supported by comparing the side-by-side version with the shared-goal version?",
+      "prompt": "Which version did most to improve feelings about the other district as a whole, and which did most for feelings about teammates?",
       "options": {
-        "a": "Working for a charity reduces distrust only if one district gives the instructions",
-        "b": "Spending time in the same room does little unless people also depend on one another",
-        "c": "Working for a charity reduces distrust even when people don't need one another",
-        "d": "Spending time in the same room reduces distrust if people also share a set of tools"
+        "a": "The districts version for both the other district and the teammates",
+        "b": "The districts version for the district, and the one-team version for teammates",
+        "c": "The one-team version for the district, and the districts version for teammates",
+        "d": "The one-team version for both the other district and the teammates"
       },
       "key": "b",
-      "hint": "Both versions brought people together for six weeks. What did only one of them have?",
-      "explanation": "Both versions put people from the two districts in one room with the same tools, yet warmth toward the other district rose by only 1 point in one and by 20 in the other. The shared-goal teams had a task that neither half could finish alone. The side-by-side teams also shared tools, so sharing them wasn't enough. In no version did people work for charity without needing one another.",
+      "hint": "Read one column at a time.",
+      "explanation": "Warmth toward the other district rose from 40 to 59 in the districts version, but only to 43 in the one-team version. Warmth toward teammates was highest in the one-team version (77, compared with 66). Playing down the districts went with closer teams, but the good feeling didn't extend to other people from across the river.",
       "sources": [
-        "os_psy_13_3",
-        "os_psy_12_6"
+        "os_psy_12_6",
+        "os_psy_12_5"
       ]
     },
     {
       "id": "ps.p.bicycle_workshop.q2",
       "topic": "prejudice",
-      "subtopic": "From individuals to the group",
+      "subtopic": "Feelings and later behavior",
       "needs_passage": true,
-      "prompt": "In the unequal version, what do the two warmth ratings together suggest?",
+      "prompt": "Across the three versions in Table 1, how was going to the fair related to the two warmth ratings?",
       "options": {
-        "a": "Participants disliked their teammates but did not blame the district they came from",
-        "b": "Participants disliked their teammates and so came to dislike the district even more",
-        "c": "Participants liked their teammates and so came to trust the district they came from",
-        "d": "Participants liked their teammates but treated them as exceptions to their district"
+        "a": "It followed neither rating closely, because it was about equally common in each version",
+        "b": "It followed warmth toward the other district more closely than warmth toward teammates",
+        "c": "It followed both ratings closely, because the two put the versions in the same order",
+        "d": "It followed warmth toward teammates more closely than warmth toward the other district"
       },
-      "key": "d",
-      "hint": "Compare the rating of teammates with the rating of the whole district, and each with the starting point of 40.",
-      "explanation": "Teammates were rated 64, well above the starting mean for their district, but the district as a whole was rated only 43. Good feelings toward particular people didn't spread to the group that they belonged to. That is what we would expect if teammates were seen as exceptions. Warmth did spread in the shared-goal version, where the district's rating reached 60.",
+      "key": "b",
+      "hint": "For which rating do the two low values belong to the same versions as the two low attendance figures?",
+      "explanation": "Attendance was 10%, 35% and 15%. Warmth toward the other district has the same shape: 41, 59 and 43, with one version well above the others. Warmth toward teammates was highest in the one-team version, where only 15% went. Liking particular people wasn't enough to bring participants across the river.",
       "sources": [
         "os_psy_12_5"
       ]
@@ -92,18 +119,18 @@
     {
       "id": "ps.p.bicycle_workshop.q3",
       "topic": "prejudice",
-      "subtopic": "Stereotype, prejudice and discrimination",
+      "subtopic": "Treating people as exceptions",
       "needs_passage": false,
-      "prompt": "Someone who has met a few people from a district concludes that its residents “need to be told what to do.” Which term describes this statement most precisely?",
+      "prompt": "Someone who distrusts a group becomes friends with one of its members and says, “She's not really like the rest of them.” What does this way of thinking do?",
       "options": {
-        "a": "A stereotype, because it is a belief applied to all of a group's members",
-        "b": "Scapegoating, because it blames a group for somebody else's problems",
-        "c": "Ethnocentrism, because it judges a group by the customs of another one",
-        "d": "Discrimination, because it is an action taken against a group's members"
+        "a": "It turns a stereotype into discrimination against the friend",
+        "b": "It weakens a stereotype by showing that the group's members differ",
+        "c": "It lets a stereotype survive by treating the friend as an exception",
+        "d": "It turns a stereotype about the group into a belief about the friend"
       },
-      "key": "a",
-      "hint": "Is this a belief, a feeling or an action?",
-      "explanation": "A stereotype is a general belief about people based on the group that they belong to. Discrimination is treating people unfairly, and here nothing has been done to anyone. Scapegoating means blaming a group for one's own frustrations, and ethnocentrism means judging another culture by the standards of one's own. The statement mentions neither.",
+      "key": "c",
+      "hint": "After this remark, what does the speaker still believe about the group?",
+      "explanation": "The friend doesn't fit the stereotype. The speaker could have changed the belief, but sets the friend apart from the group instead, so the belief about everybody else stays as it was. Discrimination would be unfair treatment, and the remark describes none. The stereotype isn't applied to the friend, either, since she is said to be different.",
       "sources": [
         "os_psy_12_5"
       ]
@@ -113,17 +140,18 @@
       "topic": "prejudice",
       "subtopic": "Contact between groups",
       "needs_passage": true,
-      "prompt": "From the recordings, the researchers conclude that talking about the districts causes warmth to spread to the whole district. What is the main weakness of this conclusion?",
+      "prompt": "Why can't the comparison of the separate and districts versions show that needing one another was what raised warmth?",
       "options": {
-        "a": "Teams were asked about their warmth toward the other district both before and after the workshop",
-        "b": "Teams were assigned to the three versions of the workshop at random, not by their own choice",
-        "c": "Teams that chose to talk about their districts may have differed from the others at the start",
-        "d": "Teams that talked about their districts did not feel more warmly toward their own teammates"
+        "a": "The districts teams already felt more warmly before the workshop began",
+        "b": "The separate teams had fewer people from the other side of the river",
+        "c": "The separate teams were made up of people who had asked to work alone",
+        "d": "The districts teams also differed by working for a clinic and hearing talks"
       },
-      "key": "c",
-      "hint": "Which part of the study was decided by the researchers, and which by the teams themselves?",
-      "explanation": "Teams were randomly assigned to versions, but within the shared-goal version nobody assigned them to talk about their districts. Members who were more open to the other side from the start may have talked more freely and also warmed more. Random assignment to versions and repeated ratings are strengths. Equal warmth toward teammates is a result, and it doesn't undermine the claim about the district.",
+      "key": "d",
+      "hint": "List everything that differed between these two versions, and everything that was kept the same.",
+      "explanation": "The districts teams needed one another, but they also had a shared cause, a deadline, badges and talks about each district. Any of these could have added to warmth. The other explanations conflict with the design: every version started at a mean of 40, every team had three people from each district, and teams were assigned at random.",
       "sources": [
+        "os_psy_13_3",
         "os_psy_2_3"
       ]
     }

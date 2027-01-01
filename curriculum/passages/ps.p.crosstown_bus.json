@@ -7,11 +7,6 @@
   "data": "invented",
   "sources": [
     {
-      "id": "os_psy_12_1",
-      "title": "What Is Social Psychology?, Psychology 2e",
-      "url": "https://openstax.org/books/psychology-2e/pages/12-1-what-is-social-psychology"
-    },
-    {
       "id": "os_psy_16_5",
       "title": "The Sociocultural Model and Therapy Utilization, Psychology 2e",
       "url": "https://openstax.org/books/psychology-2e/pages/16-5-the-sociocultural-model-and-therapy-utilization"
@@ -30,15 +25,11 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "Eastgate and Millrow are two low-income districts on the edge of a city. Decades ago, a highway was built between them and the center, where the only public hospital stands. By car the journey takes 15 minutes. Without one, it used to take 90 minutes and two changes of bus, and about half of the households in each district have no car."
+      "text": "Eastgate and Millrow are two low-income districts on the edge of a city. A highway built decades ago cuts them off from the center, where the only public hospital stands. Without a car, the journey used to take 90 minutes, and about half of the households in each district have no car. Residents of both districts missed many hospital appointments, all of which were on weekdays between 9 a.m. and 4 p.m."
     },
     {
       "kind": "text",
-      "text": "Residents of both districts missed many hospital appointments. In a survey, most of the hospital's staff gave reasons such as “people there don't take their health seriously.” Residents more often mentioned the journey, and bosses who would not give them half a day off."
-    },
-    {
-      "kind": "text",
-      "text": "At the start of year 4 of a study, the city opened a direct bus from Eastgate to the hospital. Millrow did not get one. Nothing else about the hospital's services changed in either district. Figure 1 shows the percentage of appointments missed by residents of each district."
+      "text": "At the start of year 4 of a study, the city opened a direct bus from Eastgate to the hospital, and the journey fell to 20 minutes. Millrow did not get a bus. Nothing else about the hospital's services changed. Figure 1 shows the percentage of appointments missed by all residents of each district."
     },
     {
       "kind": "chart",
@@ -73,15 +64,15 @@
             },
             {
               "x": 4,
-              "y": 21
+              "y": 27
             },
             {
               "x": 5,
-              "y": 19
+              "y": 25
             },
             {
               "x": 6,
-              "y": 17
+              "y": 23
             }
           ]
         },
@@ -118,11 +109,15 @@
     },
     {
       "kind": "text",
-      "text": "The bus had other effects. Eastgate became attractive to people who worked in the center, and its average rent rose by 30% between years 3 and 6, compared with 5% in Millrow. About a quarter of the households that had lived in Eastgate in year 3 had left by year 6. Most of the newcomers had higher incomes, and many had cars."
+      "text": "The bus had other effects. Eastgate became attractive to people who worked in the center, and its average rent rose by 30% between years 3 and 6, compared with 5% in Millrow. About a quarter of the people who had lived in Eastgate in year 3 had left by year 6. Most of those who replaced them had higher incomes."
     },
     {
       "kind": "text",
-      "text": "The researchers therefore also followed 500 adults who lived in Eastgate throughout the study. This group missed 30% of its appointments in year 3 and 23% in year 6. A similar group of long-term residents in Millrow went from 28% to 26%."
+      "text": "The researchers therefore also followed 500 adults in each district who lived there throughout the study. In Eastgate, this group missed 30% of its appointments in year 3 and 28% in year 6. In Millrow, the figures were 28% and 26%. Most of the long-term residents of Eastgate said that the bus was fast and cheap."
+    },
+    {
+      "kind": "text",
+      "text": "In year 7, the hospital began to offer evening appointments to residents of Millrow only. Long-term residents of Millrow then missed 17% of their appointments. Long-term residents of Eastgate, who had the bus but no evening appointments, missed 27%."
     }
   ],
   "questions": [
@@ -133,14 +128,14 @@
       "needs_passage": true,
       "prompt": "Using all residents in Figure 1, by how many percentage points did missed appointments fall in Eastgate from year 3 to year 6, beyond the fall in Millrow?",
       "options": {
-        "a": "9",
-        "b": "11",
-        "c": "13",
-        "d": "15"
+        "a": "3",
+        "b": "5",
+        "c": "7",
+        "d": "9"
       },
       "key": "b",
       "hint": "Find each district's change over the same years, then compare the two changes.",
-      "explanation": "Eastgate fell from 30% to 17%, a drop of 13 points. Millrow fell from 28% to 26%, a drop of 2 points, without a new bus. The extra fall in Eastgate is 13 − 2 = 11 points. Counting only Eastgate's own drop gives 13, and comparing the two districts in year 6 alone gives 9. Adding the two drops gives 15.",
+      "explanation": "Eastgate fell from 30% to 23%, a drop of 7 points. Millrow fell from 28% to 26%, a drop of 2 points, without a new bus. The extra fall in Eastgate is 7 − 2 = 5 points. Counting only Eastgate's own drop gives 7, comparing the two districts in year 6 alone gives 3, and adding the two drops gives 9.",
       "sources": [
         "os_psy_2_3"
       ]
@@ -150,54 +145,54 @@
       "topic": "spatial_inequality",
       "subtopic": "When residents change",
       "needs_passage": true,
-      "prompt": "Why did the researchers also follow adults who lived in Eastgate throughout the study?",
+      "prompt": "What best explains the extra fall in missed appointments among all residents of Eastgate by year 6?",
       "options": {
-        "a": "The newcomers had probably missed more appointments than earlier residents had",
-        "b": "The district's figures could improve partly because different people lived there",
-        "c": "The newcomers had probably been left out of the district's figures altogether",
-        "d": "The district's figures could improve partly because residents were getting older"
+        "a": "A change across the region that reached both districts",
+        "b": "A change in which people lived in the district",
+        "c": "A change in the hours at which the hospital saw patients",
+        "d": "A shorter journey for people who had long lived there"
       },
       "key": "b",
-      "hint": "Who left, who arrived, and how might that change an average?",
-      "explanation": "About a quarter of Eastgate's earlier households left, and the newcomers tended to have higher incomes and cars. They would be less likely to miss appointments, so the district's average would fall even if nobody's own situation had changed. Long-term residents show what happened to the same people: a smaller fall, from 30% to 23%. The newcomers are included in the figures for all residents.",
+      "hint": "Compare the long-term residents of the two districts with each other.",
+      "explanation": "Long-term residents improved by 2 points in both districts, so those in Eastgate gained nothing extra after the bus opened. The extra fall among all residents must therefore come mostly from the newcomers, who replaced about a quarter of the population and mostly had higher incomes. A change across the region would also show up in Millrow, and the hours didn't change until year 7.",
       "sources": [
         "os_soc_20_2"
       ]
     },
     {
       "id": "ps.p.crosstown_bus.q3",
-      "topic": "attribution",
-      "subtopic": "Blaming people or circumstances",
+      "topic": "health_inequality",
+      "subtopic": "Finding the barrier to care",
       "needs_passage": true,
-      "prompt": "Which result most directly counts against the explanation that most of the hospital's staff gave?",
+      "prompt": "Which barrier to keeping appointments do the results for long-term residents point to most strongly?",
       "options": {
-        "a": "Long-term residents of Eastgate missed fewer appointments once they had a direct bus",
-        "b": "All residents of Eastgate faced higher rents once the city had opened the direct bus",
-        "c": "All residents of both districts missed a similar share of appointments in year 1",
-        "d": "Long-term residents of Millrow missed about as many appointments as they had before"
+        "a": "The value that residents put on their health",
+        "b": "The price of traveling to the hospital",
+        "c": "The length of the journey to the hospital",
+        "d": "The times at which appointments were offered"
       },
-      "key": "a",
-      "hint": "The staff blamed what people are like. What changed for the same people, and what didn't?",
-      "explanation": "The staff explained missed appointments by residents' attitudes. Among people who stayed in Eastgate, missed appointments fell from 30% to 23% when the journey became easier, and nothing else about the services had changed. That points to the circumstances. Overlooking such circumstances is typical of the fundamental attribution error. Little change in Millrow and similar rates in year 1 would fit either explanation.",
+      "key": "d",
+      "hint": "Two things were changed during the study. After which one did long-term residents miss far fewer appointments?",
+      "explanation": "The bus made the journey short and cheap, yet long-term residents of Eastgate improved no more than those of Millrow. When evening appointments began, missed appointments among long-term residents of Millrow fell from 26% to 17%, while Eastgate's barely moved. Daytime appointments were a larger obstacle than distance or price. If residents cared little about their health, a change of hours would not be expected to help so much.",
       "sources": [
-        "os_psy_12_1"
+        "os_psy_16_5"
       ]
     },
     {
       "id": "ps.p.crosstown_bus.q4",
       "topic": "health_inequality",
-      "subtopic": "Who benefits from better access",
+      "subtopic": "Who benefits from a new service",
       "needs_passage": true,
-      "prompt": "The city plans a direct bus for Millrow. Which additional step would most help Millrow's current low-income residents to keep the benefit of the bus?",
+      "prompt": "The city can pay for one more measure. Based on the study, which would most reduce missed appointments among people who already live in Eastgate?",
       "options": {
-        "a": "Limiting how fast rents may rise along the new route",
-        "b": "Advertising the new route to people who work in the center",
-        "c": "Building more parking for residents who have a car at home",
-        "d": "Teaching residents why hospital appointments are important"
+        "a": "More frequent buses from Eastgate to the hospital",
+        "b": "A second bus that connects Eastgate with Millrow",
+        "c": "Evening appointments for residents of Eastgate",
+        "d": "Free travel on the bus for residents of Eastgate"
       },
-      "key": "a",
-      "hint": "What made some of Eastgate's residents lose the benefit of their new bus?",
-      "explanation": "In Eastgate, rents rose by 30% after the bus opened, and about a quarter of the earlier households left. Slowing the rise in rents would help current residents to stay and use the service. Advertising to commuters would add to the demand for homes. Parking helps people who have cars, and the results suggest that the journey, not a lack of understanding, was the main obstacle.",
+      "key": "c",
+      "hint": "What had Eastgate's long-term residents already received, and what had they not?",
+      "explanation": "Long-term residents of Eastgate already had a fast, cheap bus and still missed 27% of their appointments. More buses or free travel would add to something that hadn't helped them much. Evening appointments were followed by a large fall among similar residents of Millrow, and Eastgate hadn't been offered them. This assumes that Eastgate's residents would respond as Millrow's did.",
       "sources": [
         "os_psy_16_5"
       ]

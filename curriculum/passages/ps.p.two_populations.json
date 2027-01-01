@@ -137,19 +137,15 @@
     },
     {
       "kind": "text",
-      "text": "In country P, towns received clean piped water from year 10, and factories spread soon afterward. School became compulsory in year 40. Until then, many children had worked on farms or in mills. Women's paid employment rose steadily from year 30. Few people moved into or out of the country during the century."
+      "text": "In country P, towns received clean piped water from year 10, and factories spread soon afterward. Few people moved into or out of the country during the century. Country Q built water systems and clinics from about year 35. Farming remained the main occupation there until year 80. At year 100, people were leaving Q to work abroad, and the country lost 5 people per 1,000 each year through migration."
     },
     {
       "kind": "text",
-      "text": "Country Q built water systems and clinics from about year 35, mostly in its cities. Farming remained the main occupation until year 80. At year 100, people were leaving Q to work abroad, and the country lost 5 people per 1,000 each year through migration."
+      "text": "The two populations also differ in age. At year 100, 19% of people in P were under 15 and 17% were 65 or older. At year 75, 9% had been 65 or older. In Q at year 100, 42% were under 15 and 4% were 65 or older. In both countries, people of every age were less likely to die in year 100 than people of the same age in year 75."
     },
     {
       "kind": "text",
-      "text": "The two populations also differ in age. At year 100, 15% of people in P are under 15 and 24% are 65 or older. In Q, 42% are under 15 and 4% are 65 or older. In both countries, people of every age were less likely to die in year 100 than people of the same age in year 75."
-    },
-    {
-      "kind": "text",
-      "text": "The demographers disagree about why births fell in P. Some point to compulsory school, which turned children from a source of family income into an expense. Others point to the fall in child deaths, since parents who expect their children to survive may choose to have fewer. A third group points to women's employment. Records of family size exist for every district of P, and districts opened their schools in different years between 40 and 55."
+      "text": "The demographers disagree about why births fell in P. Some point to compulsory school, which turned children from a source of family income into an expense. Others point to women's paid employment. A third group points to the survival of children, since parents who expect their children to live may choose to have fewer. To compare these views, the demographers studied records from the districts of P. Districts opened their schools at different times between years 40 and 55, but family size began to fall before any of them opened. Family size fell first in the districts where child deaths had dropped first, about ten years after the drop. This was so whether or not many women there had paid jobs."
     }
   ],
   "questions": [
@@ -177,16 +173,16 @@
       "topic": "demographic_change",
       "subtopic": "Demographic transition",
       "needs_passage": true,
-      "prompt": "According to Figure 1, which stage of the demographic transition best describes country Q at year 50?",
+      "prompt": "Which stages of the demographic transition best describe the two countries at year 50 in Figure 1?",
       "options": {
-        "a": "Stage 4, because births and deaths are both low and nearly equal",
-        "b": "Stage 3, because births have fallen sharply toward the level of deaths",
-        "c": "Stage 1, because births and deaths are both as high as they were at the start",
-        "d": "Stage 2, because deaths have fallen sharply but births remain high"
+        "a": "P in Stage 2 and Q in Stage 3",
+        "b": "P in Stage 3 and Q in Stage 2",
+        "c": "P in Stage 3 and Q in Stage 1",
+        "d": "P in Stage 4 and Q in Stage 2"
       },
-      "key": "d",
-      "hint": "Compare year 50 with year 0 for each of Q's two lines.",
-      "explanation": "By year 50, Q's deaths had dropped from 34 to 20 per 1,000, while births had hardly moved, from 41 to 40. Falling deaths with high births define Stage 2. In Stage 1 deaths would still be high, and in Stage 3 births would be falling clearly. Stage 4 has low rates for both, which fits P at year 100.",
+      "key": "b",
+      "hint": "For each country, ask whether deaths have begun to fall, and then whether births have.",
+      "explanation": "By year 50, births in P had fallen from 38 to 27 per 1,000 after an earlier drop in deaths, which fits Stage 3. In Q, deaths had dropped from 34 to 20 while births had hardly moved, from 41 to 40, which fits Stage 2. In Stage 1 Q's deaths would still be high. In Stage 4 P's births and deaths would both be low and close together, as they are at year 100.",
       "sources": [
         "os_soc_20_1"
       ]
@@ -196,16 +192,16 @@
       "topic": "demographics",
       "subtopic": "Age structure and death rates",
       "needs_passage": true,
-      "prompt": "In country P, the death rate rose from 8 to 10 per 1,000 between years 75 and 100. What is the best explanation?",
+      "prompt": "Which changes best account for the movement of P's death rate between years 75 and 100?",
       "options": {
-        "a": "A fall in births meant that fewer young people were alive to care for older people",
-        "b": "A larger share of the population had reached the ages at which most deaths occur",
-        "c": "A rise in migration meant that many healthy adults of working age had left",
-        "d": "A larger share of the population was dying young because health had become worse"
+        "a": "The risk of death rose at each age, but a smaller share of people were old",
+        "b": "The risk of death fell at each age, but a larger share of people were old",
+        "c": "The risk of death rose at each age, and a larger share of people were old",
+        "d": "The risk of death fell at each age, and a smaller share of people were old"
       },
       "key": "b",
-      "hint": "What does the passage say about the risk of death at each age? What else can change the overall rate?",
-      "explanation": "At every age, people in P were less likely to die in year 100 than in year 75, so health hadn't become worse. The overall rate can still rise if more people are old, because older people have a higher risk of death. After births had fallen for decades, 24% of P's population was 65 or older. Few people moved out of P, so migration can't explain it, and no lack of care is described.",
+      "hint": "Read which way the rate moved. Then find what the passage says about risk and about age.",
+      "explanation": "P's death rate rose from 8 to 10 per 1,000, although people of every age were less likely to die than before. The share aged 65 or older grew from 9% to 17%. Older people have a higher risk of death, so a population with more of them can have more deaths per 1,000 even while each age group does better. If risk had fallen and fewer people had been old, the rate would have dropped.",
       "sources": [
         "os_soc_20_1"
       ]
@@ -214,17 +210,17 @@
       "id": "ps.p.two_populations.q4",
       "topic": "demographic_change",
       "subtopic": "Age structure and future growth",
-      "needs_passage": true,
-      "prompt": "Suppose that after year 100, couples in country Q have only enough children to replace themselves, and migration stops. What will most likely happen to Q's population over the next 20 years?",
+      "needs_passage": false,
+      "prompt": "In one country, 42% of people are under 15 and 4% are 65 or older. Couples begin to have only enough children to replace themselves, and nobody moves in or out. What will most likely happen to the population over the next 20 years?",
       "options": {
-        "a": "It will keep growing, because many people are about to reach the age of having children",
-        "b": "It will begin to shrink, because smaller families mean fewer births than deaths",
-        "c": "It will stop growing at once, because each couple is only replacing itself from now on",
-        "d": "It will begin to shrink, because most of its people will soon reach old age"
+        "a": "It will begin to shrink, because the share of older people will soon be large",
+        "b": "It will stay the same size, because each couple is now only replacing itself",
+        "c": "It will keep growing, because many people will soon reach the age of having children",
+        "d": "It will begin to shrink, because smaller families mean fewer births than deaths"
       },
-      "key": "a",
-      "hint": "How many future parents are already alive, compared with the number of older people?",
-      "explanation": "In Q, 42% of people are under 15 and only 4% are 65 or older. Even with small families, the large young generation will have many children in total as it reaches adulthood, while few people are at the ages when most deaths occur. Births will exceed deaths for some time. Growth stops at once only if the age structure is already balanced.",
+      "key": "c",
+      "hint": "Compare the number of future parents with the number of people near the end of life.",
+      "explanation": "The large young generation will have many children in total as it reaches adulthood, even with small families. Few people are at the ages when most deaths occur, so births will exceed deaths for some time. Replacing each couple keeps a population level only once its age groups have evened out.",
       "sources": [
         "os_soc_20_1"
       ]
@@ -234,16 +230,35 @@
       "topic": "demographic_change",
       "subtopic": "Testing why births fall",
       "needs_passage": true,
-      "prompt": "Which pattern in the district records of country P would best support the view that compulsory school lowered births?",
+      "prompt": "Which explanation for the fall in births in P do the district records support best?",
       "options": {
-        "a": "Births began to fall in each district soon after its schools opened, whatever the year",
-        "b": "Births began to fall first in the districts where most women already had paid employment",
-        "c": "Births began to fall in every district in the same year, whenever its schools had opened",
-        "d": "Births began to fall first in the districts where child deaths had been lowest for longest"
+        "a": "The movement of people abroad",
+        "b": "Paid employment for women",
+        "c": "The survival of more children",
+        "d": "Compulsory school for children"
       },
-      "key": "a",
-      "hint": "Districts opened schools in different years. What should follow if schools were the cause?",
-      "explanation": "If schools lowered births, the fall should follow the opening of schools in each district, earlier where schools came earlier. A fall in the same year everywhere would point to something that affected the whole country at once. Falls that came first where child deaths were low or where women were employed would support the other two explanations.",
+      "key": "c",
+      "hint": "For each explanation, check whether its timing across districts matches the fall in family size.",
+      "explanation": "Family size fell first where child deaths had dropped first, about ten years later. It began to fall before any district opened its schools, so schools can't have started the fall. The pattern was the same whether or not many women had paid jobs. Few people left P. The records show an order of events, so they support the survival explanation without proving it.",
+      "sources": [
+        "os_soc_20_1"
+      ]
+    },
+    {
+      "id": "ps.p.two_populations.q6",
+      "topic": "demographic_change",
+      "subtopic": "Growth, births, deaths and migration",
+      "needs_passage": true,
+      "prompt": "In which year shown in Figure 1 was the natural increase of country Q (births minus deaths) greatest?",
+      "options": {
+        "a": "25",
+        "b": "50",
+        "c": "75",
+        "d": "100"
+      },
+      "key": "c",
+      "hint": "The year with the most births need not be the year with the widest gap.",
+      "explanation": "Q's births minus deaths were 9 per 1,000 at year 25, 20 at year 50, 25 at year 75 and 23 at year 100. Births were highest at year 25 among these years, but deaths were still high then. Deaths were lowest at year 100, but births had fallen by more than deaths had since year 75.",
       "sources": [
         "os_soc_20_1"
       ]

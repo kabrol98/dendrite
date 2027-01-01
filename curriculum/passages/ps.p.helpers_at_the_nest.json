@@ -3,7 +3,7 @@
   "content_status": "source-checked",
   "id": "ps.p.helpers_at_the_nest",
   "section": "PS",
-  "title": "Helpers at the nest in a woodland bird",
+  "title": "Adults that guard the eggs of others",
   "data": "invented",
   "sources": [
     {
@@ -15,46 +15,46 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "In one species of woodland bird, some adults do not breed in a given year. Instead, they bring food to chicks in another pair's nest. Helping takes energy and lowers a helper's chance of breeding later. Biologists asked whether helping depends on how closely the helper is related to the chicks."
+      "text": "In one species of desert lizard, females lay eggs in burrows and leave them. Some adults that are not breeding then guard the burrow of a particular female for weeks, and chase off snakes. Guarding takes time and energy. Biologists asked why these adults guard eggs that are not their own."
     },
     {
       "kind": "text",
-      "text": "They used the idea that helping a relative can spread copies of the helper's own genes. On this view, helping is favored when r × B is greater than C. Here r is the relatedness between helper and chicks, B is the number of extra chicks that survive because of the help, and C is the number of future chicks that the helper gives up. Field data gave B = 0.8 in all years. C was 0.3 in ordinary years, and it fell to 0.05 when the biologists supplied extra food to the adults."
+      "text": "They began with the idea that helping a relative can spread copies of one's own genes. On this view, guarding is favored when r × B is greater than C. Here r is the relatedness between the guard and the female, B is the number of additional surviving offspring that the female gains, and C is the number of offspring of its own that the guard loses by helping. In ordinary years, B was 2.0 and C was 0.4."
     },
     {
       "kind": "text",
-      "text": "For non-breeding adults, the team recorded the relatedness between each adult and the chicks in the nearest nest, and whether the adult helped there. Figure 1 shows the results."
+      "text": "The team used genetic tests to measure relatedness and recorded which adults became guards. They compared ordinary years with years after floods, when most burrows had collapsed and adults without one could rarely breed. Figure 1 shows the results."
     },
     {
       "kind": "chart",
       "label": "Figure 1",
-      "caption": "Non-breeding adults that helped at the nearest nest",
+      "caption": "Non-breeding adults that guarded a neighbor's eggs",
       "style": "line",
       "x": {
-        "label": "Relatedness to chicks",
+        "label": "Relatedness to the female",
         "unit": "",
         "scale": "linear"
       },
       "y": {
-        "label": "Adults that helped",
+        "label": "Adults that guarded",
         "unit": "%",
         "scale": "linear"
       },
       "series": [
         {
-          "name": "Ordinary food",
+          "name": "Ordinary years",
           "points": [
             {
               "x": 0,
-              "y": 2
-            },
-            {
-              "x": 0.125,
               "y": 4
             },
             {
+              "x": 0.125,
+              "y": 6
+            },
+            {
               "x": 0.25,
-              "y": 10
+              "y": 42
             },
             {
               "x": 0.5,
@@ -63,23 +63,23 @@
           ]
         },
         {
-          "name": "Extra food",
+          "name": "Years after floods",
           "points": [
             {
               "x": 0,
-              "y": 6
+              "y": 50
             },
             {
               "x": 0.125,
-              "y": 40
+              "y": 48
             },
             {
               "x": 0.25,
-              "y": 64
+              "y": 54
             },
             {
               "x": 0.5,
-              "y": 80
+              "y": 62
             }
           ]
         }
@@ -87,7 +87,11 @@
     },
     {
       "kind": "text",
-      "text": "The biologists then asked how a bird could recognize its relatives. In one experiment, they exchanged whole clutches of eggs between distant nests just after laying. The chicks that hatched were therefore not related to the parents who raised them. When these chicks became adults, they helped the pair that had raised them as often as other birds do, although that pair's later chicks were not related to them. They ignored the distant nest where their genetic parents were raising chicks. Calls that a bird had heard while it was a chick also drew adults toward a nest, even when the calls were played from a loudspeaker."
+      "text": "After floods, 20 guards that were unrelated to the female were followed for a year. Fourteen of them took over the burrow that they had guarded once the female moved on, and most of these bred there. Only 3 of 20 unrelated adults that had not guarded obtained a burrow. No female was ever seen guarding for an adult that had once guarded for her."
+    },
+    {
+      "kind": "text",
+      "text": "The biologists also asked how lizards recognize relatives. They moved newly laid eggs to the burrows of unrelated females far away, and later returned the young to the area where their genetic mother lived. As adults in ordinary years, these lizards guarded their genetic mother's burrow about as often as lizards that had never been moved. When scent from her skin was spread at the entrance of an empty burrow, they guarded that burrow too."
     }
   ],
   "questions": [
@@ -96,16 +100,16 @@
       "topic": "social_behavior",
       "subtopic": "Kin selection",
       "needs_passage": true,
-      "prompt": "For an ordinary year, what is the lowest relatedness shown in Figure 1 at which the rule in the passage predicts that helping is favored?",
+      "prompt": "For an ordinary year, what is the lowest relatedness shown in Figure 1 at which the rule in the passage predicts that guarding is favored?",
       "options": {
         "a": "0",
         "b": "0.125",
         "c": "0.25",
         "d": "0.5"
       },
-      "key": "d",
-      "hint": "Work out r × B for each value and compare it with the cost in an ordinary year.",
-      "explanation": "With B = 0.8, r × B is 0.1 at 0.125, 0.2 at 0.25 and 0.4 at 0.5. The cost in an ordinary year is 0.3, so only 0.4 exceeds it. The figure agrees, since helping is rare until relatedness reaches 0.5. At 0.25, helping would be favored with extra food, where the cost is only 0.05.",
+      "key": "c",
+      "hint": "Work out r × B for each value and compare it with the cost.",
+      "explanation": "With B = 2.0, r × B is 0.25 at a relatedness of 0.125, 0.5 at 0.25 and 1.0 at 0.5. The cost is 0.4, so 0.25 is the lowest relatedness at which the product exceeds it. The figure agrees: in ordinary years, guarding jumps from 6% to 42% at that point.",
       "sources": [
         "os_bio_45_7"
       ]
@@ -113,18 +117,18 @@
     {
       "id": "ps.p.helpers_at_the_nest.q2",
       "topic": "social_behavior",
-      "subtopic": "Kin selection",
+      "subtopic": "Limits of kin selection",
       "needs_passage": true,
-      "prompt": "Why did extra food increase helping most among adults that were distant relatives of the chicks?",
+      "prompt": "Which result in Figure 1 is hardest to explain by kin selection?",
       "options": {
-        "a": "It raised the survival of helped chicks, so each visit was worth more",
-        "b": "It lowered the cost of helping, so a small genetic benefit was enough",
-        "c": "It lowered the number of adults that could find a nest with relatives in it",
-        "d": "It raised the relatedness between the adults and chicks in nearby nests"
+        "a": "How often the closest relatives guarded after floods",
+        "b": "How often the closest relatives guarded in ordinary years",
+        "c": "How often unrelated adults guarded after floods",
+        "d": "How often unrelated adults guarded in ordinary years"
       },
-      "key": "b",
-      "hint": "Which term of the rule did the extra food change?",
-      "explanation": "Extra food cut the cost from 0.3 to 0.05, while the benefit stayed at 0.8. At a relatedness of 0.125, r × B is 0.1, which is less than 0.3 but more than 0.05. Helping distant relatives therefore went from unfavorable to favorable, and it rose from 4% to 40%. Close relatives were already above the threshold, so they had less room to change. Food can't alter how related two birds are.",
+      "key": "c",
+      "hint": "What does the rule predict when r is 0, whatever the values of B and C?",
+      "explanation": "If r is 0, then r × B is 0, and helping that has any cost shouldn't be favored. Yet half of the unrelated adults guarded after floods. In ordinary years only 4% of them did, which is close to what the rule predicts. Frequent guarding by close relatives, 60% and 62%, is also what kin selection predicts.",
       "sources": [
         "os_bio_45_7"
       ]
@@ -132,18 +136,18 @@
     {
       "id": "ps.p.helpers_at_the_nest.q3",
       "topic": "social_behavior",
-      "subtopic": "How animals recognize kin",
+      "subtopic": "Direct benefits of helping",
       "needs_passage": true,
-      "prompt": "What does the exchange of eggs show about how helpers choose a nest?",
+      "prompt": "Which explanation of guarding by unrelated adults after floods is best supported?",
       "options": {
-        "a": "They follow cues learned while growing up, which usually lead them to relatives",
-        "b": "They choose at random, so most helpers end up at nests without any of their relatives",
-        "c": "They detect their genetic relatedness to chicks, which always leads them to relatives",
-        "d": "They choose the nearest nest, so the calls and adults that they remember don't matter"
+        "a": "Guards spread copies of their own genes through the female's offspring",
+        "b": "Guards mistake the female for a relative because her scent is familiar",
+        "c": "Guards are repaid later, when the female that they helped guards for them",
+        "d": "Guards improve their own chance of getting a burrow in which to breed"
       },
-      "key": "a",
-      "hint": "After the exchange, were the birds drawn to their true relatives or to something familiar?",
-      "explanation": "The exchanged birds helped the pair that had raised them, whose later chicks were unrelated to them, and ignored true relatives at a distant nest. They couldn't have been sensing relatedness itself. Familiar adults and calls drew them. In nature, birds normally grow up beside their relatives, so familiarity is a good guide, and it can evolve even though it can be fooled. Helping at the familiar nest as often as usual isn't random.",
+      "key": "d",
+      "hint": "Look at what happened to the 20 unrelated guards over the following year.",
+      "explanation": "Of 20 unrelated guards, 14 took over the burrow, compared with 3 of 20 unrelated adults that hadn't guarded. When burrows were scarce, guarding went with a direct gain. Females were never seen to return the favor. Unrelated lizards rarely guarded in ordinary years, so they don't generally mistake strangers for kin, and they share no recent ancestry with the female's young.",
       "sources": [
         "os_bio_45_7"
       ]
@@ -151,18 +155,18 @@
     {
       "id": "ps.p.helpers_at_the_nest.q4",
       "topic": "social_behavior",
-      "subtopic": "Testing explanations of helping",
+      "subtopic": "How animals recognize kin",
       "needs_passage": true,
-      "prompt": "Which finding would most weaken the conclusion that helping in this species evolved through kin selection?",
+      "prompt": "What do the moved eggs and the scent test suggest about how these lizards recognize their mother?",
       "options": {
-        "a": "Helpers are more often siblings of the chicks than they are cousins of the chicks",
-        "b": "Helpers sometimes feed unrelated chicks that were moved into a nest that is familiar to them",
-        "c": "Helpers later take over the territory where they helped, whether or not they are related",
-        "d": "Helpers bring more food to nests with many chicks than they bring to nests with few chicks"
+        "a": "They use her scent, and need not have hatched in her burrow to respond to it",
+        "b": "They use the place where they hatched, and her scent only helps them to find it",
+        "c": "They use the place where they hatched, and her scent has no effect of its own",
+        "d": "They use her scent, and must have hatched in her burrow in order to learn it"
       },
-      "key": "c",
-      "hint": "Look for a benefit that doesn't depend on shared genes.",
-      "explanation": "If helpers gain a territory whether or not they are related to the chicks, then helping could pay off directly, and shared genes wouldn't be needed to explain it. Feeding chicks moved into a familiar nest shows that the recognition cue can be fooled, and the egg exchange already found this. More help from siblings than from cousins is what kin selection predicts.",
+      "key": "a",
+      "hint": "Where did the moved lizards hatch, and whose burrow did they later guard?",
+      "explanation": "The moved lizards hatched in the burrow of an unrelated female, yet they guarded for their genetic mother about as often as lizards that had never been moved. The hatching place therefore wasn't the cue. They also guarded an empty burrow that carried her scent, so scent was enough to draw them. In many animals kin are recognized by growing up together, but that doesn't fit these results.",
       "sources": [
         "os_bio_45_7"
       ]

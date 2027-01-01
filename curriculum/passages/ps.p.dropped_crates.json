@@ -10,64 +10,95 @@
       "id": "os_psy_12_1",
       "title": "What Is Social Psychology?, Psychology 2e",
       "url": "https://openstax.org/books/psychology-2e/pages/12-1-what-is-social-psychology"
+    },
+    {
+      "id": "os_psy_2_3",
+      "title": "Analyzing Findings, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
     }
   ],
   "blocks": [
     {
       "kind": "text",
-      "text": "How do people decide whether an accident was caused by the person or by the circumstances? One proposal is that the judgment has two steps. First, an observer quickly and effortlessly sees the behavior as a sign of what the person is like. Then, with some mental effort, the observer corrects this impression by taking the situation into account."
+      "text": "A company asked psychologists to find out why its reviewers so often blamed workers for accidents. In the first study, 240 adults read a report about a warehouse worker who had dropped a stack of crates. Every reader was given the same facts, but the order differed. In half of the reports, chosen at random, the description of the worker came first. In the other half, the description of the warehouse, including its wet floor and a broken lift, came first."
     },
     {
       "kind": "text",
-      "text": "To test the proposal, researchers asked 320 adults to read a report about a warehouse worker who dropped a stack of crates. In one version, most of the other workers on the same shift had also dropped crates. In the other version, none of them had. Half of the readers of each version gave the report their full attention. The other half had to keep an eight-digit number in mind while they read and made their judgment. Readers were assigned to the four conditions at random."
-    },
-    {
-      "kind": "text",
-      "text": "Readers then rated the cause on a scale from −5 (entirely the situation) to +5 (entirely the worker). Table 1 shows the mean ratings. Afterward, all readers took a quiz on the facts of the report, including how many other workers had dropped crates. Scores were high, and they were the same in all four conditions."
+      "text": "Half of the readers in each condition had worked in a warehouse for at least a year, and the other half never had. Readers rated the cause on a scale from −5 (entirely the situation) to +5 (entirely the worker). Table 1 shows the means. On a quiz given afterward, all four groups remembered the facts equally well."
     },
     {
       "kind": "table",
       "label": "Table 1",
-      "caption": "Mean rating of the cause, from −5 (situation) to +5 (worker)",
+      "caption": "First study: mean rating of the cause",
       "columns": [
-        "Version of the report",
-        "Full attention",
-        "Holding a number"
+        "Readers",
+        "Worker first",
+        "Warehouse first"
       ],
       "rows": [
         [
-          "Most others dropped crates",
-          "−2.0",
-          "+1.0"
+          "No warehouse experience",
+          "+2.0",
+          "−1.2"
         ],
         [
-          "No others dropped crates",
-          "+2.5",
-          "+2.7"
+          "Warehouse experience",
+          "+2.3",
+          "+2.1"
         ]
       ]
     },
     {
       "kind": "text",
-      "text": "In a second study, the researchers interviewed 60 warehouse workers who had each dropped crates in the past year and had also seen a coworker do so. On the same scale, the workers' mean rating was −2.6 for their own accident and +1.4 for their coworker's. When describing their own accident, they mentioned wet floors, rushed deadlines and badly wrapped loads. When describing the coworker's, they more often mentioned carelessness. The two sets of accidents were similar in cost and in where they happened."
+      "text": "Asked to explain their ratings, many readers with experience said that they had worked on wet floors for years and had never dropped a stack."
+    },
+    {
+      "kind": "text",
+      "text": "In the second study, 60 warehouse workers each described four events from the past year: an accident of their own, a coworker's accident, an unusually fast job of their own, and a coworker's unusually fast job. They rated the cause of each event on the same scale, with the worker in question at the positive end. Table 2 shows the means. Explaining their own fast jobs, workers often mentioned a dry floor, a light load or a good team."
+    },
+    {
+      "kind": "table",
+      "label": "Table 2",
+      "caption": "Second study: mean rating of the cause by warehouse workers",
+      "columns": [
+        "Event",
+        "Own",
+        "Coworker's"
+      ],
+      "rows": [
+        [
+          "Accident",
+          "−2.6",
+          "+1.4"
+        ],
+        [
+          "Fast job",
+          "−1.7",
+          "+1.6"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The company now plans to change how its accident reports are written and who reviews them."
     }
   ],
   "questions": [
     {
       "id": "ps.p.dropped_crates.q1",
       "topic": "attribution",
-      "subtopic": "Correcting for the situation",
+      "subtopic": "Order of information and judgment",
       "needs_passage": true,
-      "prompt": "Which comparison in Table 1 best supports the claim that taking the situation into account requires mental effort?",
+      "prompt": "Whose ratings in Table 1 depended clearly on the order of the report?",
       "options": {
-        "a": "Most others and no others, when readers were holding a number",
-        "b": "Full attention and holding a number, when no others dropped crates",
-        "c": "Most others and no others, when readers gave their full attention",
-        "d": "Full attention and holding a number, when most others dropped crates"
+        "a": "Neither group of readers to any clear degree",
+        "b": "Both groups of readers to about the same degree",
+        "c": "Readers with warehouse experience only",
+        "d": "Readers without warehouse experience only"
       },
       "key": "d",
-      "hint": "Find the version that points to the situation. Then ask what should change when effort is used up elsewhere.",
-      "explanation": "When most workers dropped crates, the circumstances were a likely cause. Readers with full attention said so (−2.0), but readers busy with a number leaned toward blaming the worker (+1.0). Losing mental effort removed the correction. When no one else dropped crates, there was little to correct for, and the ratings barely differed. Comparing the two versions shows that readers used the information, not that using it takes effort.",
+      "hint": "Compare the two columns separately for each row.",
+      "explanation": "Without experience, the mean was +2.0 when the worker came first and −1.2 when the warehouse came first, a difference of 3.2 points on either side of zero. With experience, the means were +2.3 and +2.1. Those readers put the cause mostly in the worker whichever description they read first.",
       "sources": [
         "os_psy_12_1"
       ]
@@ -75,18 +106,18 @@
     {
       "id": "ps.p.dropped_crates.q2",
       "topic": "attribution",
-      "subtopic": "Correcting for the situation",
+      "subtopic": "Experience and judgment",
       "needs_passage": true,
-      "prompt": "What do the quiz scores add to the interpretation of the first study?",
+      "prompt": "Which expectation is contradicted by the first study's results?",
       "options": {
-        "a": "Busy readers knew the facts about the situation but did not use them fully",
-        "b": "Busy readers tried harder than others to remember how the accident began",
-        "c": "Busy readers forgot the facts about the situation before they gave a rating",
-        "d": "Busy readers paid more attention to the worker than to the other workers"
+        "a": "People who have done a job make more allowance for its conditions when judging others",
+        "b": "People who remember the same facts can still disagree about the cause of an accident",
+        "c": "People who have not done a job can change their view when conditions are described first",
+        "d": "People who read about a worker first lean toward blaming the worker for an accident"
       },
       "key": "a",
-      "hint": "If the busy readers had missed the key fact, what would their quiz scores look like?",
-      "explanation": "A simple alternative is that holding a number kept readers from noticing or remembering what the other workers did. Their quiz scores were as high as everyone else's, so they had the information. What they failed to do was apply it when judging the cause. Equal scores give no sign of extra attention to the worker or of extra effort to remember.",
+      "hint": "Check each expectation against the table and the quiz. Three of them hold.",
+      "explanation": "Experienced readers might be expected to sympathize with someone who was working on a wet floor. Instead, they blamed the worker in both versions (+2.3 and +2.1), and many said that they themselves had never dropped a stack. The other expectations fit: blame was high with the worker first, inexperienced readers moved to −1.2 with the warehouse first, and memory was equal although ratings differed.",
       "sources": [
         "os_psy_12_1"
       ]
@@ -96,16 +127,16 @@
       "topic": "attribution",
       "subtopic": "Actor-observer and self-serving biases",
       "needs_passage": true,
-      "prompt": "The workers' ratings of their own accidents fit both the actor-observer bias and the self-serving bias. Which additional rating would best tell the two apart?",
+      "prompt": "Which bias do the results in Table 2 fit better, and why?",
       "options": {
-        "a": "How they explain another accident that happened to them",
-        "b": "How they explain an accident that happened to a stranger",
-        "c": "How they explain an unusually fast and careful job of their own",
-        "d": "How they explain an unusually costly mistake by a coworker"
+        "a": "The self-serving bias, because workers gave coworkers little credit for their fast jobs",
+        "b": "The actor-observer bias, because workers took personal credit for their own fast jobs",
+        "c": "The actor-observer bias, because workers pointed to the situation for their own fast jobs too",
+        "d": "The self-serving bias, because workers pointed to the situation for their own accidents only"
       },
       "key": "c",
-      "hint": "Both biases predict excuses for one's own failures. Where do they predict different things?",
-      "explanation": "For a person's own failure, both biases predict blaming the situation. For a person's own success, they differ. The self-serving bias predicts taking the credit, while the actor-observer bias predicts pointing to circumstances again. Another accident of one's own repeats the same test, and accidents or mistakes by others don't show how people explain their own successes.",
+      "hint": "Both biases predict excuses for one's own failures. Which row separates them?",
+      "explanation": "For their own accidents, workers blamed the situation (−2.6), as both biases predict. The self-serving bias predicts that people take credit for their own successes, but the mean for their own fast jobs was −1.7, toward the situation. Coworkers' accidents and fast jobs were both put down to the coworker. What mattered was whose act it was, not whether it went well.",
       "sources": [
         "os_psy_12_1"
       ]
@@ -113,18 +144,18 @@
     {
       "id": "ps.p.dropped_crates.q4",
       "topic": "attribution",
-      "subtopic": "Culture and attribution",
-      "needs_passage": false,
-      "prompt": "Two groups of adults read about a stranger's mistake at work. One group grew up in a strongly individualistic culture, the other in a strongly collectivistic one. What does research on attribution predict?",
+      "subtopic": "Order of information and judgment",
+      "needs_passage": true,
+      "prompt": "The company wants reviewers to give more weight to conditions in the warehouse. Which plan do the results support?",
       "options": {
-        "a": "The two groups will put equal weight on the situation and on the stranger",
-        "b": "The collectivistic group will more often overlook the effects of the situation",
-        "c": "The individualistic group will more often blame themselves for the mistake",
-        "d": "The individualistic group will more often overlook the effects of the situation"
+        "a": "Describe the worker first, and use reviewers who have worked in one",
+        "b": "Describe the warehouse first, and use reviewers who have never worked in one",
+        "c": "Describe the worker first, and use reviewers who have never worked in one",
+        "d": "Describe the warehouse first, and use reviewers who have worked in one"
       },
-      "key": "d",
-      "hint": "Which kind of culture puts the individual at the center of its explanations?",
-      "explanation": "The fundamental attribution error is giving too much weight to a person's character and too little to the situation. It is more common among people from individualistic cultures, which focus on the person. People from collectivistic cultures, which focus on relationships, are less prone to it. The mistake was a stranger's, so neither group has a reason to blame itself.",
+      "key": "b",
+      "hint": "Which cell of Table 1 has the rating nearest to the situation end?",
+      "explanation": "Only one of the four combinations had a mean on the situation side of zero: inexperienced readers who read about the warehouse first (−1.2). With experienced reviewers, changing the order would be expected to do little. It may seem wise to choose people who know the work, but in this study they blamed the worker most.",
       "sources": [
         "os_psy_12_1"
       ]
@@ -132,20 +163,20 @@
     {
       "id": "ps.p.dropped_crates.q5",
       "topic": "attribution",
-      "subtopic": "Correcting for the situation",
+      "subtopic": "What random assignment supports",
       "needs_passage": true,
-      "prompt": "A manager reads accident reports while answering phone calls. Based on the first study, in which case is the manager's judgment of the worker most likely to be unfair?",
+      "prompt": "Which cause-and-effect claim does the design of the first study support most strongly?",
       "options": {
-        "a": "Many workers slipped on the same ramp during the week",
-        "b": "One worker slipped on a ramp that no one else slipped on",
-        "c": "One worker slipped on several different ramps in a week",
-        "d": "Many workers used the same ramp, and only one slipped"
+        "a": "Putting the warehouse first lowered the blame given by readers without experience",
+        "b": "Working in a warehouse raised the blame that readers gave after any kind of report",
+        "c": "Working in a warehouse improved readers' memory for the facts of the accident",
+        "d": "Remembering the facts well raised the blame given by readers in all of the groups"
       },
       "key": "a",
-      "hint": "Unfair blame needs two things: a distracted judge, and a real cause that lies outside the person.",
-      "explanation": "The phone calls use up mental effort, as holding a number did. That matters most when the situation is the likely cause, because then a correction is needed and isn't made. Many people slipping on one ramp points to the ramp. In the other cases only one person slips, which points toward that person anyway, so skipping the correction changes little.",
+      "hint": "What did the psychologists assign, and what did readers bring with them?",
+      "explanation": "The order of the report was assigned at random, so the large difference between the two orders among inexperienced readers can be traced to the order. Nobody was assigned to have warehouse experience. People who stay in such work may differ in other ways, so its effect is less certain. Memory was the same in all groups, so it can't account for differences between them.",
       "sources": [
-        "os_psy_12_1"
+        "os_psy_2_3"
       ]
     }
   ]

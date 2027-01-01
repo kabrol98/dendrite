@@ -20,11 +20,11 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "Schools in one region respond to minor vandalism, such as writing on walls, in different ways. Some open a formal record. The pupil appears before a panel, parents and all teachers are notified, and a file follows the pupil to later schools. Others deal with the same acts informally, usually with a private talk and a repair task."
+      "text": "Schools in one region respond to minor vandalism, such as writing on walls, in three ways. Some open a public record: the pupil appears before a panel, and all teachers and parents of classmates are told. Some open a private record: the pupil appears before the same panel, but nobody else is told. Others respond informally, usually with a talk and a repair task."
     },
     {
       "kind": "text",
-      "text": "Researchers identified 200 pupils who received a formal record at age 13. They matched each one with a pupil of the same age at an informal school who reported the same number of rule-breaking acts in the past year. The pairs were also matched on family income and grades. Every year until age 17, all pupils completed an anonymous questionnaire about their own behavior, which teachers and parents never saw. Figure 1 shows the mean number of acts that pupils reported for the previous year."
+      "text": "Researchers identified 200 pupils who were given a public record at age 13. They matched each one with a pupil given a private record and a pupil treated informally. All three were the same age, had reported the same number of rule-breaking acts in the past year, and were alike in family income and grades. Every year until age 17, pupils completed an anonymous questionnaire about their own behavior. Figure 1 shows the mean number of acts reported for the previous year."
     },
     {
       "kind": "chart",
@@ -43,7 +43,7 @@
       },
       "series": [
         {
-          "name": "Formal record",
+          "name": "Public record",
           "points": [
             {
               "x": 13,
@@ -64,6 +64,31 @@
             {
               "x": 17,
               "y": 8
+            }
+          ]
+        },
+        {
+          "name": "Private record",
+          "points": [
+            {
+              "x": 13,
+              "y": 4
+            },
+            {
+              "x": 14,
+              "y": 4
+            },
+            {
+              "x": 15,
+              "y": 4
+            },
+            {
+              "x": 16,
+              "y": 3
+            },
+            {
+              "x": 17,
+              "y": 4
             }
           ]
         },
@@ -96,15 +121,46 @@
     },
     {
       "kind": "text",
-      "text": "At age 15, pupils also answered questions about themselves. Of those with a formal record, 60% agreed that teachers saw them as troublemakers, and 45% agreed that they were troublemakers. The figures for pupils treated informally were 20% and 12%. These answers had not differed at age 13, before the schools responded."
+      "text": "At age 15, pupils also answered questions about themselves and their friends. Table 1 shows the results. None of these answers had differed between the groups at age 13, before the schools responded."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Answers at age 15",
+      "columns": [
+        "Measure",
+        "Public record",
+        "Private record",
+        "Informal"
+      ],
+      "rows": [
+        [
+          "Agrees “I am a troublemaker”",
+          "45%",
+          "44%",
+          "12%"
+        ],
+        [
+          "Close friends with a record (mean)",
+          "3.1",
+          "0.9",
+          "0.8"
+        ],
+        [
+          "Hours of homework a week (mean)",
+          "5",
+          "5",
+          "5"
+        ]
+      ]
     },
     {
       "kind": "text",
-      "text": "Friendships changed as well. By age 15, pupils with a formal record named a mean of 3.1 close friends who also had one, up from 0.8 at age 13. Some said that other parents had stopped inviting them. Several described learning from new friends where to get paint and how to avoid cameras."
+      "text": "In interviews, some pupils with a public record said that classmates' parents had stopped inviting them. They had then spent more time with other pupils who were known to have records. Several pupils with a private record said that the panel had made them feel like “a bad kid,” but that nothing else in their lives had changed."
     },
     {
       "kind": "text",
-      "text": "In 50 of the 200 matched pairs, the formal school had a policy of erasing the file after one year and telling teachers that the matter was closed. At age 17, these pupils reported a mean of 3 acts per year. The remaining 150 pupils with formal records reported a mean of about 10."
+      "text": "The schools were not chosen at random. Each school had set its own policy years earlier, and pupils usually attended the school nearest to their home."
     }
   ],
   "questions": [
@@ -113,16 +169,16 @@
       "topic": "norms_and_deviance",
       "subtopic": "Labeling and secondary deviance",
       "needs_passage": true,
-      "prompt": "Between ages 13 and 15, many pupils with a formal record came to describe themselves as troublemakers, and their rule-breaking increased. In labeling theory, what does this change represent?",
+      "prompt": "In Figure 1 and Table 1, how do the results for pupils with a private record compare with what is meant by secondary deviance?",
       "options": {
-        "a": "Primary deviance that stays at a steady level",
-        "b": "Strain between accepted goals and blocked means",
-        "c": "A move from secondary to primary deviance",
-        "d": "A move from primary to secondary deviance"
+        "a": "Both their self-image and their rule-breaking changed as the idea describes",
+        "b": "Their self-image changed as the idea describes, but their rule-breaking did not rise",
+        "c": "Neither their self-image nor their rule-breaking changed as the idea describes",
+        "d": "Their rule-breaking rose as the idea describes, but their self-image did not change"
       },
-      "key": "d",
-      "hint": "What happened to these pupils' view of themselves after other people reacted?",
-      "explanation": "Primary deviance is rule-breaking that leaves a person's self-image intact, as at age 13, when the two groups saw themselves alike. Secondary deviance follows when people take on the label that others have given them and act on it. Self-description and behavior both changed after the formal response. Strain theory is about blocked paths to goals, and the pairs had similar incomes.",
+      "key": "b",
+      "hint": "Secondary deviance has two parts. Check one in the table and the other in the figure.",
+      "explanation": "Secondary deviance involves a change in both self-concept and behavior after a person is labeled. By 15, 44% of these pupils called themselves troublemakers, compared with 12% of those treated informally, so self-image had changed. Their rule-breaking stayed at about 4 acts a year. Both parts appear together in the public-record group.",
       "sources": [
         "os_soc_7_2"
       ]
@@ -130,18 +186,18 @@
     {
       "id": "ps.p.school_records.q2",
       "topic": "norms_and_deviance",
-      "subtopic": "Evidence about labeling",
+      "subtopic": "Comparing theories of deviance",
       "needs_passage": true,
-      "prompt": "A critic suggests that pupils with a formal record did not really break more rules, but were watched more closely and so were caught more often. Which feature of the study best answers this criticism?",
+      "prompt": "Across the three groups, which measure at age 15 matches the pattern of rule-breaking at age 17 most closely?",
       "options": {
-        "a": "The pairs were matched on family income and on grades",
-        "b": "The pupils were followed every year until they were 17",
-        "c": "The acts were counted from pupils' own anonymous reports",
-        "d": "The groups reported the same number of acts at age 13"
+        "a": "The share who agreed that they were troublemakers",
+        "b": "The number of hours spent on homework each week",
+        "c": "The share of pupils who had gone before a panel",
+        "d": "The number of close friends who had a record"
       },
-      "key": "c",
-      "hint": "Being watched changes who gets caught. Which measure doesn't depend on being caught?",
-      "explanation": "Closer watching would raise the number of acts that schools detect. The study didn't use detected acts. It used pupils' own reports, which teachers and parents never saw. Matching and equal starting points deal with differences between the groups before the schools responded, not with how acts were detected afterward.",
+      "key": "d",
+      "hint": "One group broke many more rules than the other two. Which measure singles out the same group?",
+      "explanation": "At 17, the public-record group stood out with 8 acts, compared with 4 and 2. The number of friends with records stands out in the same way: 3.1, compared with 0.9 and 0.8. Calling oneself a troublemaker and going before a panel were as common with a private record, where rule-breaking didn't rise. Homework was the same in all groups. This fits the idea that deviance is learned from close contacts, though it doesn't prove it.",
       "sources": [
         "os_soc_7_2"
       ]
@@ -150,17 +206,17 @@
       "id": "ps.p.school_records.q3",
       "topic": "norms_and_deviance",
       "subtopic": "Differential association",
-      "needs_passage": true,
-      "prompt": "Which observation fits differential association theory most directly?",
+      "needs_passage": false,
+      "prompt": "A theory says that people learn to break rules from others who are close to them. Which result would best support it as the reason why some pupils broke more rules after they were punished?",
       "options": {
-        "a": "Pupils with records learned from new friends how to avoid cameras",
-        "b": "Pupils with erased files reported fewer acts than others with records",
-        "c": "Pupils with records thought that teachers saw them as troublemakers",
-        "d": "Pupils with records were no longer invited by some other parents"
+        "a": "Rule-breaking rose most among those who felt that the punishment was unfair",
+        "b": "Rule-breaking rose most among those whose families had the least money",
+        "c": "Rule-breaking rose equally among those with new friends and with old ones",
+        "d": "Rule-breaking rose only among those who then made friends who broke rules"
       },
-      "key": "a",
-      "hint": "This theory says that deviance is learned. From whom?",
-      "explanation": "Differential association holds that deviance is learned from people one is close to, through the examples they set and the chances they offer. Picking up methods from friends is a direct case. Believing that teachers see them as troublemakers and doing better once the file is gone both concern the label. Losing invitations may push pupils toward new friends, but by itself it isn't learning to break rules.",
+      "key": "d",
+      "hint": "If the theory is right, what has to come between the punishment and the extra rule-breaking?",
+      "explanation": "Differential association says that deviance is learned in close relationships. If it explains the rise, the rise should depend on gaining friends who break rules. A rise that didn't depend on friends would count against it. Feelings of unfairness and lack of money point to other explanations.",
       "sources": [
         "os_soc_7_2"
       ]
@@ -168,18 +224,18 @@
     {
       "id": "ps.p.school_records.q4",
       "topic": "norms_and_deviance",
-      "subtopic": "Evidence about labeling",
+      "subtopic": "Ruling out other explanations",
       "needs_passage": true,
-      "prompt": "Which additional finding would most weaken the conclusion that the formal response itself caused the later difference in rule-breaking?",
+      "prompt": "Which alternative explanation for the later rule-breaking of pupils with a public record does the study leave open?",
       "options": {
-        "a": "Pupils at both types of school believed that their answers would be kept private",
-        "b": "Formal schools were mostly in areas where rule-breaking by teenagers was already rising",
-        "c": "Pupils with a formal record changed schools as often as pupils treated informally did",
-        "d": "Formal schools and informal schools had pupils with similar average family incomes"
+        "a": "They may have been breaking more rules before the schools responded",
+        "b": "They may have been caught more often because teachers watched them",
+        "c": "Their neighborhoods may have offered more chances to break rules",
+        "d": "Their families may have had lower incomes when they were 13"
       },
-      "key": "b",
-      "hint": "The pupils were matched, not assigned at random. What else could differ between the schools?",
-      "explanation": "Matching covered past acts, age, income and grades, but not the surroundings. If formal schools were in areas where teenage rule-breaking was already rising, those pupils might have broken more rules whatever the school did. The other findings describe ways in which the groups were alike, so they would remove alternative explanations instead of adding one.",
+      "key": "c",
+      "hint": "For each possibility, look for the step in the study that deals with it.",
+      "explanation": "Pupils usually went to the nearest school, and schools weren't assigned at random, so the groups may have lived in different kinds of neighborhood. Income and past rule-breaking were matched. Being caught more often can't raise the counts, because they came from pupils' own anonymous reports and not from school files.",
       "sources": [
         "os_psy_2_3"
       ]
@@ -189,16 +245,16 @@
       "topic": "norms_and_deviance",
       "subtopic": "Labeling and secondary deviance",
       "needs_passage": true,
-      "prompt": "Compare the pupils whose files were erased with the groups in Figure 1. How do their results bear on labeling theory?",
+      "prompt": "According to Figure 1, how did rule-breaking at age 17 compare with rule-breaking at age 13?",
       "options": {
-        "a": "They challenge it, because the label was formal but did not affect how pupils behaved",
-        "b": "They support it, because rule-breaking was lower where no label had ever been applied",
-        "c": "They challenge it, because these pupils had been labeled and then broke fewer rules",
-        "d": "They support it, because rule-breaking was lower where the label had been withdrawn"
+        "a": "It had doubled with a public record, was unchanged with a private one and had halved without one",
+        "b": "It had doubled with a public record, had halved with a private one and was unchanged without one",
+        "c": "It had halved with both kinds of record and was unchanged among pupils treated informally",
+        "d": "It had doubled with both kinds of record and was unchanged among pupils treated informally"
       },
-      "key": "d",
-      "hint": "What did erasing the file and telling teachers do to the label?",
-      "explanation": "These pupils got the same formal response at 13, but after a year the label was officially taken away. By 17 they reported 3 acts a year, close to the 2 for informal treatment and far below the 10 or so for pupils whose files stayed open. That is what labeling theory would expect if a lasting label sustains deviance. They had been labeled at first, so they don't show what happens without any label.",
+      "key": "a",
+      "hint": "Read the first and last points of each series.",
+      "explanation": "All groups began at 4 acts a year. At 17 the means were 8 with a public record, 4 with a private record and 2 with an informal response. So rule-breaking had doubled, stayed the same and halved. The two kinds of record had different results, even though both involved the same panel.",
       "sources": [
         "os_soc_7_2"
       ]

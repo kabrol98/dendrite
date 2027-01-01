@@ -25,54 +25,61 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "After a wrist fracture, people are usually asked to exercise the hand at home for several weeks, and many stop early. A clinic randomly assigned 150 adults to one of three eight-week programs, with 50 in each. Everyone was asked to complete 56 sessions, and everyone had the same number of short calls with a therapist."
+      "text": "After a wrist fracture, people are usually asked to exercise the hand at home for several weeks, and many stop early. A clinic randomly assigned 200 adults to one of four eight-week programs, with 50 in each. Everyone was asked to complete 56 sessions of equal length, and everyone had the same number of short calls with a therapist."
     },
     {
       "kind": "text",
-      "text": "The standard program used a fixed set of exercises. The praise program used the same set, and the therapist added general encouragement in each call, such as “you are a strong and impressive person.” In the graded program, patients started with movements that they could already do, and moved to a harder version only after succeeding three times in a row. Their calls reviewed what they had managed to do."
+      "text": "The standard program used a fixed set of exercises. The praise program used the same set, and the therapist added general encouragement in each call, such as “you are a strong and impressive person.” The film program also used the same set, and patients first watched a film of a person with a similar injury who struggled with the exercises and then mastered them. In the graded program, patients started with much easier movements. They moved to a harder version only after succeeding three times in a row, and most of them reached the standard set in week 6."
     },
     {
       "kind": "text",
-      "text": "At the end of week 2, patients rated how confident they were that they could carry out the exercises, from 0 to 100. They also completed a scale of general self-esteem, from 0 to 40. Table 1 shows these scores and the number of sessions that patients completed, which was recorded by a sensor in the grip device."
+      "text": "At the end of week 2, patients rated how confident they were that they could carry out their exercises, from 0 to 100. They also completed a scale of general self-esteem, from 0 to 40. A sensor in the grip device counted sessions. At the end of week 8, the clinic measured grip strength in the injured hand as a percentage of that in the other hand. Table 1 shows the means. The groups had been alike on every measure at the start."
     },
     {
       "kind": "table",
       "label": "Table 1",
-      "caption": "Week 2 scores and sessions completed, by program (means)",
+      "caption": "Results by program (means)",
       "columns": [
         "Program",
-        "Exercise confidence",
+        "Confidence",
         "Self-esteem",
-        "Sessions of 56"
+        "Sessions of 56",
+        "Grip strength"
       ],
       "rows": [
         [
           "Standard",
           "55",
           "30",
-          "30"
+          "30",
+          "68%"
         ],
         [
           "Praise",
           "56",
-          "34",
-          "31"
+          "35",
+          "30",
+          "68%"
+        ],
+        [
+          "Film",
+          "70",
+          "30",
+          "40",
+          "77%"
         ],
         [
           "Graded",
-          "78",
+          "79",
           "30",
-          "44"
+          "45",
+          "69%"
         ]
       ]
     },
     {
       "kind": "text",
-      "text": "On a further question, over 90% of patients in each program agreed that recovery depends mainly on what the patient does, and not on luck or on the therapist. At the end of week 8, grip strength in the injured hand had reached 68% of that in the other hand with the standard program, 69% with praise, and 80% with the graded program."
-    },
-    {
-      "kind": "text",
-      "text": "Within each program, patients with higher exercise confidence at week 2 went on to complete more of the remaining sessions. Self-esteem at week 2 was unrelated to the number of sessions completed later. The programs did not differ in patients' confidence about unrelated tasks, such as learning a language."
+      "text": "Within each program, patients with higher confidence at week 2 completed more of the remaining sessions. Self-esteem at week 2 was unrelated to the number of sessions completed later."
     }
   ],
   "questions": [
@@ -81,38 +88,38 @@
       "topic": "self_concept",
       "subtopic": "Self-efficacy and self-esteem",
       "needs_passage": true,
-      "prompt": "What do the results for the praise program in Table 1 suggest?",
+      "prompt": "The clinic wants evidence that raising self-efficacy leads to more sessions when patients have identical exercises. Which comparison provides it?",
       "options": {
-        "a": "Feeling better about oneself in general makes a person more confident at each task",
-        "b": "Encouragement from a therapist has no effect on how patients feel about themselves",
-        "c": "Encouragement from a therapist helps a patient only if the exercises are kept easy",
-        "d": "Feeling better about oneself in general does little for persistence at a specific task"
+        "a": "Graded and film",
+        "b": "Praise and standard",
+        "c": "Graded and standard",
+        "d": "Film and standard"
       },
       "key": "d",
-      "hint": "Which score did the praise program raise, and which did it leave alone?",
-      "explanation": "Praise raised self-esteem from 30 to 34, so it did affect how patients felt about themselves. Exercise confidence stayed level (56 and 55), and so did sessions (31 and 30). General self-esteem and belief in one's ability to do a particular task are different things, and only the second went with persistence here. Praise was never combined with easier exercises, so the study can't say whether that would help.",
+      "hint": "Two things must hold: the exercises are the same, and confidence differs.",
+      "explanation": "Film and standard patients had the same exercises. Confidence was 70 with the film and 55 without it, and sessions were 40 and 30. Graded patients had easier exercises at first, which could itself explain their extra sessions, so neither comparison that includes them will do. Praise patients had the same exercises as standard patients, but nearly the same confidence.",
       "sources": [
         "os_psy_10_1",
-        "os_psy_11_4"
+        "os_psy_2_3"
       ]
     },
     {
       "id": "ps.p.wrist_exercises.q2",
       "topic": "self_concept",
-      "subtopic": "Sources of self-efficacy",
+      "subtopic": "What self-efficacy can and cannot explain",
       "needs_passage": true,
-      "prompt": "Which feature of the graded program most likely explains its effect on exercise confidence?",
+      "prompt": "Which explanation best fits the grip strength of the graded group in Table 1?",
       "options": {
-        "a": "Patients received more attention from a therapist during the calls",
-        "b": "Patients built up a record of their own successes at the exercises",
-        "c": "Patients came to believe that recovery was under their own control",
-        "d": "Patients were told more often that they were strong and capable"
+        "a": "Its members felt less able than others to carry out their exercises",
+        "b": "Its members spent many of their sessions on less demanding movements",
+        "c": "Its members completed fewer sessions than people in the other programs",
+        "d": "Its members thought less of themselves in general than others did"
       },
       "key": "b",
-      "hint": "Compare the three programs. What did only the graded patients experience?",
-      "explanation": "Having already succeeded at a task, or at one like it, is a strong basis for believing that one can do it. Graded patients started with what they could do and moved on after repeated success. The other explanations don't separate the programs: nearly everyone believed that recovery depended on the patient, the number of calls was the same, and general encouragement was part of the praise program.",
+      "hint": "First see how this group's grip compares with the others. Then check each explanation against the table.",
+      "explanation": "Graded patients did the most sessions (45), yet their grip strength (69%) was close to that of standard patients (68%) and below that of film patients (77%). Most of them reached the standard exercises only in week 6, so much of their practice was easier. Their confidence was the highest of all, and their self-esteem matched that of the standard and film groups.",
       "sources": [
-        "os_psy_10_1"
+        "os_psy_11_4"
       ]
     },
     {
@@ -122,13 +129,13 @@
       "needs_passage": false,
       "prompt": "A patient says, “If I did these exercises, my hand would recover. But I know I'd never manage to do them.” Which description fits best?",
       "options": {
-        "a": "External locus of control and low self-efficacy",
-        "b": "Internal locus of control and low self-efficacy",
-        "c": "External locus of control and high self-efficacy",
-        "d": "Internal locus of control and high self-efficacy"
+        "a": "Internal locus of control and low self-efficacy",
+        "b": "Internal locus of control and high self-efficacy",
+        "c": "External locus of control and low self-efficacy",
+        "d": "External locus of control and high self-efficacy"
       },
-      "key": "b",
-      "hint": "Take the two sentences separately. One is about what controls the outcome, and the other is about ability.",
+      "key": "a",
+      "hint": "Take the two sentences separately. What is each one about?",
       "explanation": "The first sentence says that the outcome depends on the patient's own actions, which is an internal locus of control. The second expresses doubt about being able to carry them out, which is low self-efficacy. Someone with an external locus of control would say that recovery is up to luck or to other people.",
       "sources": [
         "os_psy_11_4"
@@ -137,20 +144,20 @@
     {
       "id": "ps.p.wrist_exercises.q4",
       "topic": "self_concept",
-      "subtopic": "Testing what self-efficacy causes",
+      "subtopic": "Self-efficacy and self-esteem",
       "needs_passage": true,
-      "prompt": "Graded patients may have completed more sessions because their exercises were easier at first, and not because they were more confident. Which study would best separate these explanations?",
+      "prompt": "Suppose that the therapist's general encouragement is added to the film program. Compared with the film alone, what do the results suggest will happen?",
       "options": {
-        "a": "Give everyone the graded exercises, and compare patients who choose to have more or fewer calls",
-        "b": "Give everyone the standard exercises, but randomly vary whether the calls include general praise",
-        "c": "Give everyone the graded exercises, but randomly vary whether the calls stress progress or setbacks",
-        "d": "Give everyone the standard exercises, and check whether confidence still goes with more sessions"
+        "a": "Self-esteem and sessions will both rise by a clear amount",
+        "b": "Sessions will rise, and self-esteem will stay about the same",
+        "c": "Self-esteem will rise, and sessions will stay about the same",
+        "d": "Self-esteem and sessions will both stay about the same"
       },
       "key": "c",
-      "hint": "To test one explanation, hold the other one constant. Which one should vary, and who should decide?",
-      "explanation": "If everyone has the same graded exercises, difficulty can't explain a difference. Randomly varying the feedback should change confidence alone, so any gap in sessions could be traced to it. Letting patients choose brings in differences between the people who choose. Finding that confidence goes with sessions would repeat a correlation that the study already has, and general praise didn't change confidence.",
+      "hint": "What did this encouragement change when it was added to the standard program?",
+      "explanation": "Adding encouragement to the standard exercises went with higher self-esteem (35 compared with 30) but the same number of sessions (30) and almost the same confidence. Self-esteem also didn't predict later sessions within any program. If the encouragement works the same way alongside the film, self-esteem should rise and sessions should stay near 40.",
       "sources": [
-        "os_psy_2_3"
+        "os_psy_11_4"
       ]
     }
   ]
