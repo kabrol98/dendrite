@@ -80,7 +80,7 @@
       "kind": "concept",
       "title": "Repair needs something that looks wrong",
       "teach": [
-        "Repair enzymes don't know what a gene is supposed to say. They notice DNA that has the wrong shape or the wrong fit: two bases that don't pair, or a base with something stuck to it. Then they cut out a stretch of one strand and rebuild it, using the other strand as the pattern.",
+        "Repair enzymes have no record of the correct sequence. They bind to DNA that has the wrong shape or the wrong fit: two bases that don't pair, or a base with something stuck to it. Then they cut out a stretch of one strand and rebuild it, using the other strand as the pattern.",
         "A mutation is different. It is a change in the sequence itself, with an ordinary base on each strand and a proper pair between them. Nothing about it looks wrong."
       ],
       "claims": [
@@ -90,7 +90,7 @@
       ],
       "question": {
         "id": "lesson.dna_repair.nothing_to_notice",
-        "prompt": "Four places in a cell's DNA all started as an ordinary A–T pair. Which one would repair enzymes have no way to notice now?",
+        "prompt": "Four places in a cell's DNA all started as an ordinary A–T pair. Which one could repair enzymes no longer recognize as a fault?",
         "options": {
           "a": "One where A now sits across from C",
           "b": "One where the pair is now an ordinary G–C",
@@ -98,11 +98,11 @@
           "d": "One where the A now has a bulky chemical attached"
         },
         "key": "b",
-        "hint": "For each place, ask whether an enzyme that knows nothing about the past could see a fault.",
+        "hint": "For each place, ask whether anything about the DNA as it is now has the wrong shape or fit.",
         "replies": {
           "a": "Not quite. A and C don't pair properly. What would that do to the fit between the strands?",
           "b": "Yes. G and C pair perfectly, so the helix has its normal shape here. Only someone who knew the old sequence could tell that it has changed. This is a mutation, and the other three are faults that can still be repaired.",
-          "c": "Not quite. Two bases joined to each other can't lie normally in the helix. Would that be hard or easy to notice?",
+          "c": "Not quite. Two bases joined to each other can't lie normally in the helix. What would that do to its shape?",
           "d": "Not quite. The pairing may still be right. But is the base itself normal?"
         }
       }
