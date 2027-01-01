@@ -295,7 +295,10 @@ final class GapSession {
     }
 
     private func askAgain(_ reason: Sharing, _ now: GapMaterial) {
-        (trouble, draft, sideDraft) = (nil, "", "")
+        trouble = nil
+        // Her own words outlast Dendrite's: what she had just sent, or was typing, waits in the box that comes next. Nothing sends it but her.
+        // Without anything left to go over no box comes, and after signing out the next account can be another one.
+        if reason != .signedOut, !now.missed.isEmpty { giveBack() } else { (draft, sideDraft) = ("", "") }
         change { $0 = $0.startingOver(with: now, reason) }
         // Nothing is left to go over.
         if now.missed.isEmpty {
@@ -470,14 +473,19 @@ final class GapSession {
         round += 1
         task?.cancel()
         isWaiting = false
-        switch place.pending {
         // There is nothing to go back to.
-        case .opening: trouble = .stopped; return
+        if place.pending == .opening { trouble = .stopped; return }
+        giveBack()
+        change { $0.pending = nil }
+    }
+
+    /// Puts what she sent without getting a reply back in its box, unless she has typed something new there.
+    private func giveBack() {
+        switch place.pending {
         case .guess(let text), .reply(let text), .ideas(.instead(let text)): if draft.isEmpty { draft = text }
         case .answer(let text): if sideDraft.isEmpty { sideDraft = text }
-        case .ideas, nil: break
+        case .opening, .ideas, nil: break
         }
-        change { $0.pending = nil }
     }
 
     /// The screens are going away for good.
@@ -527,7 +535,7 @@ final class GapSession {
     func send() {
         guard let text = typed(draft) else { return }
         answer(text)
-        draft = ""
+        if place.pending != nil { draft = "" }
     }
 
     /// One of the quick replies. What she typed stays.
@@ -552,7 +560,7 @@ final class GapSession {
     func askAside() {
         guard place.step == .fix, idea != nil, let text = typed(sideDraft) else { return }
         ask(.answer(text))
-        sideDraft = ""
+        if place.pending != nil { sideDraft = "" }
     }
 
     /// The next idea, or the new questions. Also how she skips the question, and gives up on a reply.
