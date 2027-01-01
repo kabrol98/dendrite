@@ -48,7 +48,7 @@ struct Preferences: Codable, Equatable {
 /// The student's saved history and everything derived from it. All screens read the same observations.
 @MainActor @Observable
 final class StudyModel {
-    static let lessonTopic = "gene_regulation"
+    nonisolated static let lessonTopic = "gene_regulation"
     private static let renamedLessonTopic = "topics.lessonTopicRenamed"
     static let startingCurriculum = Curriculum(
         topics: [
@@ -57,6 +57,7 @@ final class StudyModel {
             Topic(id: lessonTopic, aliases: ["Gene regulation", "Gene expression"]),
             Topic(id: AminoAcidDeck.topicID, aliases: ["Amino acids"]),
             Topic(id: "protein_structure", aliases: ["Protein structure"]),
+            Topic(id: FunctionalGroupDeck.topicID, aliases: ["Functional groups"]),
         ],
         edges: [
             TopicEdge(from: lessonTopic, predicate: "can_control", to: "transcription"),
@@ -68,17 +69,19 @@ final class StudyModel {
     let deck: AminoAcidDeck
     /// `nil` if the shipped questions could not be read. The saved bank is then left as it is.
     let starter: StarterBank?
-    /// `nil` if no fact card file could be read. The saved answers are then left as they are.
-    let factCards: CardLibrary?
+    /// Everything there is to recall. Fact cards are missing if no file could be read, and their saved answers are then left as they are.
+    let cards: RecallCards
+    var factCards: CardLibrary? { cards.library }
+    var groups: FunctionalGroupDeck? { cards.groups }
     let store: any StudyStore
     /// The switch and limits of question top-ups. Not study data: erasing only turns it off, and restoring leaves it alone.
     let topUps: TopUpLedger
     private(set) var curriculum = Curriculum()
     private(set) var history = StudyHistory([])
-    /// Typed cards only.
-    private(set) var queue = ReviewQueue(history: StudyHistory([]))
-    /// Drawings, scheduled from the student's own ratings. Kept apart so neither kind counts towards the other's retries.
-    private(set) var drawingQueue = ReviewQueue(reviews: [])
+    /// Every card's reviews, the one source for what is due. `nil` while the answers to fact cards cannot be read.
+    private(set) var schedule: CardSchedule? { didSet { changes += 1 } }
+    /// Counts every change to `schedule`.
+    private(set) var changes = 0
     private(set) var preferences = Preferences()
     /// Set when a write failed. Nothing was saved in that case.
     var saveFailed = false
@@ -91,22 +94,27 @@ final class StudyModel {
     /// Runs after an answer or a mark is saved, so a goal it finishes is saved as finished.
     @ObservationIgnored var onAnswer: () -> Void = {}
 
-    init(store: any StudyStore, deck: AminoAcidDeck, starter: StarterBank? = nil, factCards: CardLibrary? = nil, topUps: TopUpLedger = TopUpLedger(), now: @escaping () -> StudyMoment = { StudyMoment(.now, in: .current) }) throws {
+    init(store: any StudyStore, deck: AminoAcidDeck, groups: FunctionalGroupDeck? = nil, starter: StarterBank? = nil, factCards: CardLibrary? = nil, topUps: TopUpLedger = TopUpLedger(), now: @escaping () -> StudyMoment = { StudyMoment(.now, in: .current) }) throws {
         self.store = store
         self.deck = deck
         self.starter = starter
-        self.factCards = factCards
+        cards = RecallCards(library: factCards, aminoAcids: deck, groups: groups)
         self.topUps = topUps
         self.now = now
         try prepare()
     }
 
+    private static func bundled(_ name: String) throws -> Data {
+        guard let url = Bundle.main.url(forResource: name, withExtension: "json") else { throw CocoaError(.fileNoSuchFile) }
+        return try Data(contentsOf: url)
+    }
+
     static func bundledDeck() throws -> AminoAcidDeck {
-        func data(_ name: String) throws -> Data {
-            guard let url = Bundle.main.url(forResource: name, withExtension: "json") else { throw CocoaError(.fileNoSuchFile) }
-            return try Data(contentsOf: url)
-        }
-        return try AminoAcidDeck(deck: data("amino_acids"), structures: data("amino_acid_structures"))
+        try AminoAcidDeck(deck: bundled("amino_acids"), structures: bundled("amino_acid_structures"))
+    }
+
+    static func bundledGroups() throws -> FunctionalGroupDeck {
+        try FunctionalGroupDeck(deck: bundled("functional_groups"), structures: bundled("functional_group_structures"))
     }
 
     /// The student's database, encrypted by iPadOS whenever the iPad has not been unlocked since starting.
@@ -118,17 +126,17 @@ final class StudyModel {
         try? FileManager.default.removeItem(at: BackupModel.workFolder)
         let path = folder.appending(path: "study.sqlite").path(percentEncoded: false)
         let starter = StarterBank.standard()
-        return try StudyModel(store: SQLiteStudyStore(path: path), deck: bundledDeck(), starter: starter, factCards: .bundled(starter?.syllabus), topUps: .standard())
+        return try StudyModel(store: SQLiteStudyStore(path: path), deck: bundledDeck(), groups: try? bundledGroups(), starter: starter, factCards: .bundled(starter?.syllabus), topUps: .standard())
     }
 
     /// Adds topics, cards and questions this version needs and keeps every edit already made.
     private func prepare() throws {
-        try Self.addMissing(to: store, deck, starter)
+        try Self.addMissing(to: store, cards, starter)
         preferences = Self.load("preferences", from: store) ?? Preferences()
         try refresh()
     }
 
-    private static func addMissing(to store: any StudyStore, _ deck: AminoAcidDeck, _ starter: StarterBank?) throws {
+    private static func addMissing(to store: any StudyStore, _ cards: RecallCards, _ starter: StarterBank?) throws {
         var saved = try store.snapshot().curriculum
         let isNew = saved.topics.isEmpty
         let known = Set(saved.topics.map(\.id))
@@ -141,7 +149,7 @@ final class StudyModel {
         if let renamed { saved.topics[renamed].aliases.reverse() }
         if saved.topics.count != known.count || renamed != nil { try store.saveCurriculum(saved) }
         if !isRenamed { try store.saveSetting(renamedLessonTopic, Data("true".utf8)) }
-        try store.saveCards(deck.cards)
+        try store.saveCards((cards.aminoAcids?.cards ?? []) + (cards.groups?.cards ?? []))
         // Study history, chats and backups must open even if the question bank cannot be updated. The next launch tries again.
         if let starter { try? store.saveStarterQuestions(starter.questions) }
     }
@@ -151,9 +159,13 @@ final class StudyModel {
     private func show(_ snapshot: StudySnapshot) {
         curriculum = snapshot.curriculum
         history = StudyHistory(snapshot.observations)
-        queue = ReviewQueue(history: history)
-        drawingQueue = ReviewQueue(reviews: history.selfRatings.map(\.review))
+        reschedule((try? store.facts()))
     }
+
+    private func reschedule(_ record: FactRecord?) { schedule = record.map { CardSchedule(cards: cards, record: $0, history: history) } }
+
+    /// Tries again after the answers to fact cards could not be read.
+    func readFactsAgain() { if schedule == nil, let record = try? store.facts() { reschedule(record) } }
 
     /// Runs one write. On failure nothing is saved and the student is told.
     @discardableResult
@@ -260,12 +272,31 @@ final class StudyModel {
     }
 
     @discardableResult
-    func recordDrawing(_ aminoAcid: AminoAcidDeck.AminoAcid, grade: SelfGrade) -> Bool {
-        write {
+    func recordDrawing(_ itemID: String, topicID: String, grade: SelfGrade) -> Bool {
+        let isSaved = write {
             try store.append([StudyObservation(
-                id: UUID().uuidString, topicID: AminoAcidDeck.topicID, source: .practice, occurred: now(),
-                body: .drawingSelfGrade(itemID: aminoAcid.drawingItemID, grade: grade))])
+                id: UUID().uuidString, topicID: topicID, source: .practice, occurred: now(), body: .drawingSelfGrade(itemID: itemID, grade: grade))])
         }
+        if isSaved { onAnswer() }
+        return isSaved
+    }
+
+    /// Changes fact card answers and marks. What is shown changes only after the store has it.
+    func writeFacts(_ change: () throws -> Void, then update: (inout FactRecord) -> Void) -> Bool {
+        guard var record = schedule?.record else { return false }
+        do { try change() } catch {
+            saveFailed = true
+            return false
+        }
+        update(&record)
+        reschedule(record)
+        onAnswer()
+        return true
+    }
+
+    func setMark(_ mark: FactMark, _ cardID: String, _ isOn: Bool) -> Bool {
+        let moment = isOn ? now() : nil
+        return writeFacts({ try store.setMark(mark, cardID, moment) }, then: { $0.set(mark, cardID, moment) })
     }
 
     struct Milestone: Equatable {
@@ -295,15 +326,18 @@ final class StudyModel {
         Dictionary(history.selfRatings.map { ($0.itemID, $0.grade) }) { _, latest in latest }
     }
 
-    /// Where the drawings stand by the student's own latest ratings, in deck order. `nil` holds those never drawn.
-    var drawingStanding: [SelfGrade?: [AminoAcidDeck.AminoAcid]] {
-        let grades = drawingGrades
-        return Dictionary(grouping: deck.aminoAcids) { grades[$0.drawingItemID] }
+    struct Drawing: Identifiable { let id, name, topicID: String }
+
+    /// Every side chain and functional group there is to draw.
+    var drawings: [Drawing] {
+        deck.aminoAcids.map { Drawing(id: $0.drawingItemID, name: $0.name, topicID: AminoAcidDeck.topicID) }
+            + (groups?.groups ?? []).map { Drawing(id: $0.drawingItemID, name: $0.name, topicID: FunctionalGroupDeck.topicID) }
     }
 
-    /// Typed cards that can be practiced now: due, waiting for a retry, or new. `DrawingModel` counts drawings.
-    func readyCount(_ exercise: AminoAcidDeck.Exercise) -> Int {
-        queue.offeredCardIDs(at: now(), from: (deck.questions[exercise] ?? []).map(\.id)).count
+    /// Where the drawings stand by the student's own latest ratings. `nil` holds those never drawn.
+    var drawingStanding: [SelfGrade?: [Drawing]] {
+        let grades = drawingGrades
+        return Dictionary(grouping: drawings) { grades[$0.id] }
     }
 
     // MARK: Erasing and restoring
@@ -329,7 +363,7 @@ final class StudyModel {
     /// sees the new generation.
     func restore(_ backup: StudyBackup) throws {
         guard let store = store as? SQLiteStudyStore else { throw BackupError.unavailable }
-        try Self.addMissing(to: backup.store, deck, starter)
+        try Self.addMissing(to: backup.store, cards, starter)
         let snapshot = try backup.store.snapshot()
         let restored: Preferences? = Self.load("preferences", from: backup.store)
         try store.replaceEverything(with: backup)

@@ -1,0 +1,97 @@
+import DendriteCore
+import Foundation
+import Observation
+
+enum Destination: String, CaseIterable, Identifiable {
+    case today = "Today", tutor = "Tutor", recall = "Recall", progress = "Progress"
+    var id: Self { self }
+    var icon: String {
+        switch self {
+        case .today: "house"
+        case .tutor: "text.bubble"
+        case .recall: "rectangle.on.rectangle"
+        case .progress: "chart.bar"
+        }
+    }
+}
+
+/// Which screen and sheet are showing. Opening a screen remembers the one before it, so Back always returns there.
+@MainActor @Observable
+final class Navigation {
+    enum Sheet: Hashable, Identifiable { case log, profile, exams, examLog(String), question(AnsweredQuestion); var id: Self { self } }
+
+    /// A screen opened from a tab's first page.
+    enum Screen: Hashable {
+        /// Study sessions.
+        case practice
+        /// Topic connections.
+        case connections
+        /// One subject's topics, in Recall or Tutor.
+        case subject(Subject)
+        /// A topic in Recall, with the exercise to pick if it was opened for one.
+        case topic(String, RecallExercise? = nil)
+        case review, session
+        case tutorTopic(String)
+        case lesson(Lesson)
+    }
+
+    private struct Place { let tab: Destination; var screen: Screen? }
+    private var places = [Place(tab: .today)]
+
+    /// Choosing any tab, even the one that is showing, opens its first page.
+    var destination: Destination {
+        get { places.last!.tab }
+        set {
+            places = [Place(tab: newValue)]
+            (recallSearch, tutorSearch) = ("", "")
+        }
+    }
+    /// `nil` on a tab's first page.
+    var screen: Screen? { places.last!.screen }
+    /// Kept while a result is open.
+    var recallSearch = ""
+    var tutorSearch = ""
+    var sheet: Sheet?
+
+    private func open(_ screen: Screen, in tab: Destination) { places.append(Place(tab: tab, screen: screen)) }
+
+    func back() {
+        if places.count > 1 { places.removeLast() } else { destination = destination }
+    }
+
+    /// The name of the screen that Back returns to.
+    var backTitle: String {
+        guard places.count > 1 else { return destination.rawValue }
+        let place = places[places.count - 2]
+        return switch place.screen {
+        case nil: place.tab == .tutor ? "All topics" : place.tab.rawValue
+        case .subject(let subject): subject.title
+        case .practice: "Study session"
+        case .connections: "Topic connections"
+        case .lesson(let lesson): lesson.title
+        case .topic, .tutorTopic, .review, .session: "Back"
+        }
+    }
+
+    func openPractice() { open(.practice, in: .today) }
+    func openConnections() { open(.connections, in: .progress) }
+    func open(_ subject: Subject) { open(.subject(subject), in: destination) }
+    func openTopic(_ id: String, _ exercise: RecallExercise? = nil) { open(.topic(id, exercise), in: .recall) }
+    func open(_ lesson: Lesson) { open(.lesson(lesson), in: .tutor) }
+    func openReview() { open(.review, in: .recall) }
+
+    /// The topic's session, over its page so that ending it leads there.
+    func openSession(_ topicID: String) {
+        if case .topic(topicID, _) = screen {} else { openTopic(topicID) }
+        open(.session, in: .recall)
+    }
+
+    /// Back leads to the tutor's topics, so that the two pages about a topic never pile up.
+    func askTutor(about topicID: String) {
+        destination = .tutor
+        open(.tutorTopic(topicID), in: .tutor)
+    }
+
+    /// From the tutor's own pages.
+    func openTutorTopic(_ id: String) { open(.tutorTopic(id), in: .tutor) }
+}

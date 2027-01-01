@@ -1,3 +1,4 @@
+import DendriteCore
 import SwiftUI
 
 /// Text from a question or card, with units and formulas such as "45 kJ/mol", "C–C" and "2-butanone" kept on one line.
@@ -27,4 +28,28 @@ extension String {
         // A number and its unit.
         (#"(?<=\d) (?=(?:[kKMmcnµμ]?(?:J|Pa|L|M|mol|m|g|V|A|Hz|N|s|W|T|C|eV)|K|kcal|atm|Ω|°C|min)(?![\p{L}\d]))"#, "\u{00A0}"),
     ]
+}
+
+/// Sets the deck's plain-text formulas with subscripts and signs, such as "-CH2-COO-" as "–CH₂–COO⁻".
+enum ChemicalText {
+    static func typeset(_ text: String) -> String {
+        var result = text
+        for (pattern, replacement) in [
+            (#"(COO|O)-(?![A-Za-z])"#, "$1⁻"), (#"(NH[23]?)\+"#, "$1⁺"), (#"(?<=[CNO]H)2|(?<=\))2"#, "₂"), (#"(?<=[CNO]H)3|(?<=\))3"#, "₃"),
+            (#"(?<= )-(?=\d)"#, "−"), (#"(?<=[()₂₃ ])-(?=[A-Z(])|(?<=[A-Z])-(?=[CNOS]H|CO)"#, "–"),
+        ] {
+            result = result.replacingOccurrences(of: pattern, with: replacement, options: .regularExpression)
+        }
+        return result
+    }
+}
+
+extension LocalDay {
+    /// For example "January 2". Formatted without a time zone shift.
+    var friendly: String {
+        guard let date = try? Date(description + "T12:00:00Z", strategy: .iso8601) else { return description }
+        var style = Date.FormatStyle.dateTime.month(.wide).day()
+        style.timeZone = .gmt
+        return date.formatted(style)
+    }
 }

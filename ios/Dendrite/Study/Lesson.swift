@@ -19,6 +19,10 @@ enum Lesson: String, CaseIterable {
         case .operons: "bacterial operon control: negative or positive (repressor or activator), and inducible or repressible (what the small molecule does to transcription)"
         }
     }
+    /// The syllabus topic it teaches.
+    var topicID: String { StudyModel.lessonTopic }
+    /// Shown in lists of lessons.
+    var detail: String { self == .geneExpression ? "2 questions · about 5 min" : "\(steps.count) questions" }
     /// Syllabus topics whose bank questions follow on from the lesson, the closest first.
     var practiceTopicIDs: [String] {
         switch self {

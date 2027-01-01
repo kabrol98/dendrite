@@ -3,12 +3,13 @@ import SwiftUI
 
 struct TodayView: View {
     let study: StudyModel
-    let tutor: TutorModel
-    let operons: TutorModel
-    let drawing: DrawingModel
+    let lessons: [TutorModel]
     let exams: ExamPlanModel
     let sessions: PracticeModel
-    let facts: FactModel
+    let plan: RecallPlan
+    let review: RecallSession
+    let session: RecallSession
+    let catalog: TopicCatalog
     let examLog: ExamLogPrompt
     @Environment(Navigation.self) private var navigation
     @Environment(\.horizontalSizeClass) private var width
@@ -23,13 +24,17 @@ struct TodayView: View {
             }
             if study.asksForExamDay { ExamDayPrompt(study: study) }
             hero(step)
-            Columns { practice } trailing: { milestone }
+            // One tap away whatever is suggested above it.
+            if step != .review { ReviewCard(plan: plan, review: review) }
+            Columns(ratio: 1) { oneTopic } trailing: { jumpBackIn }
             NextExamCard(plan: exams)
+            milestone
             ViewThatFits(in: .horizontal) {
                 HStack { countdown; Spacer(); customize }
                 VStack(alignment: .leading) { countdown; customize }
             }
         }
+        .onAppear { review.refresh(); session.refresh() }
         // Confirming the MCAT date moves the suggestion's button under the finger.
         .ignoresTapsAtFirst(study.asksForExamDay)
     }
@@ -56,7 +61,7 @@ struct TodayView: View {
     private var stacksArt: Bool { width == .compact || type.isAccessibilitySize }
 
     /// Works through every question and card, so read it once per screen update.
-    private var step: TodayStep { .next(lessons: [tutor, operons], sessions: sessions, facts: facts, examLog: examLog) }
+    private var step: TodayStep { .next(lessons: lessons, sessions: sessions, plan: plan, examLog: examLog) }
 
     private func hero(_ step: TodayStep) -> some View {
         let heroText = heroText(step)
@@ -113,12 +118,13 @@ struct TodayView: View {
             return ("Bio / Biochem  ·  5 min", "What controls gene expression?", introduction, "\(hasStarted ? "Resume" : "Start") lesson with \(study.preferences.tutorName)")
         case .lesson(let lesson, let hasStarted):
             return ("Bio / Biochem", lesson.title, hasStarted ? "You’ve started this lesson but not finished it." : "\(lesson.steps.count) questions on how bacteria switch genes on and off.", "\(hasStarted ? "Resume" : "Start") lesson")
-        case .factCards(let due):
-            return ("Due today", "\(due) fact \(due == 1 ? "card is" : "cards are") back", facts.summary + ".", "Practice fact cards")
+        case .review:
+            let today = plan.today(isStarted: review.hasAnswers)
+            return ("Due today", today.title, [today.line, today.note].compactMap { $0 }.joined(separator: "\n"), today.start ?? "Open review")
         case .practice(let topicID):
             return ("After your lesson", "Practice \(sessions.name(of: topicID).lowercasedFirst)", "You’ve finished the lesson. Now try some questions on it.", "Practice this topic")
         case .chooseTopic: return ("Study session", "Practice a topic", "Pick a topic and a time.", "Choose a topic")
-        case .recall: return ("Recall", "Practice amino acids", "Name each one from its structure.", "Start recall")
+        case .recall: return ("Recall", "Pick a topic to recall", "Flashcards, structures and drawing for every topic.", "Pick a topic")
         }
     }
 
@@ -130,12 +136,12 @@ struct TodayView: View {
             sessions.startReview()
             navigation.openPractice()
         case .lesson(let lesson, _): navigation.open(lesson)
-        case .factCards: navigation.practiceFacts()
+        case .review: navigation.openReview()
         case .practice(let topicID):
             sessions.suggest(topicID)
             navigation.openPractice()
         case .chooseTopic: chooseTopic()
-        case .recall: navigation.practice(.structure)
+        case .recall: navigation.destination = .recall
         }
     }
 
@@ -147,75 +153,63 @@ struct TodayView: View {
 
     /// Mentions earlier study only when it was logged.
     private var introduction: String {
-        guard let prior = tutor.priorLessons else {
+        guard let prior = lessons.first?.priorLessons else {
             return "Explore how cells control the amount of protein they make, even when they have the same DNA."
         }
         return "\(prior.when) you studied \(prior.titles.formatted(.list(type: .and))). Now explore how two cells with the same DNA make different proteins."
     }
 
-    /// Everything the suggestion above leaves out. Not private, so a test can measure it.
-    var practice: some View {
-        let step = step, due = sessions.dueCount
+    /// Not private, so a test can measure it.
+    var oneTopic: some View {
+        let step = step
         return VStack(alignment: .leading, spacing: 6) {
-            Text("Quick practice").font(.display(25)).accessibilityAddTraits(.isHeader)
-            if case .resumeSession = step {
-                // No other session can start until the open one is finished, so only the exam's log is offered.
-                if let exam = examLog.exam {
-                    row("Log what you missed", exam.name, "square.and.pencil", .apricot) { navigation.sheet = .examLog(exam.id) }
-                    line
-                }
-            } else {
-                if due > 0, step != .reviewDue(due) {
-                    row("Review questions", "\(due) due · Works offline", "arrow.counterclockwise", .apricot) { follow(.reviewDue(due)) }
-                    line
-                }
-                if sessions.hasQuestions, step != .chooseTopic {
-                    row("Study session", "Pick a topic and a time · Works offline", "checklist", .sage, action: chooseTopic)
-                    line
-                }
-            }
-            if step != .recall {
-                let ready = study.readyCount(.structure)
-                row("Amino acid recall", ready == 0 ? "Nothing due · Works offline" : "\(ready) ready · Works offline", "flask", .apricot) { navigation.practice(.structure) }
-                line
-            }
-            if case .factCards = step {} else if facts.hasCards {
-                row("Fact cards", [facts.summary + " · Works offline", facts.todayReason].compactMap { $0 }.joined(separator: "\n"), "rectangle.stack", .chosen) { navigation.practiceFacts() }
-                line
-            } else if facts.isUnreadable {
-                Text(FactModel.unreadableNote).font(.subheadline).padding(.vertical, 10)
-                line
-            }
-            // Finished lessons stay in Tutor.
-            ForEach([tutor, operons].filter { !$0.isAtEnd && !isSuggested($0.lesson, step) }, id: \.lesson) { model in
-                let (solved, total) = (model.solvedCount, model.lesson.steps.count)
-                row(model.lesson.title, (solved == 0 ? "\(total) questions" : "\(solved) of \(total) done") + " · Works offline", "switch.2", .mint) { navigation.open(model.lesson) }
-                line
-            }
-            row("Draw a side chain", "\(drawing.status) · Apple Pencil or touch", "scribble.variable", .lilac) { navigation.practice(.drawing) }
+            Text("Work on one topic").font(.display(25)).accessibilityAddTraits(.isHeader)
+            RowStack(items: rows(step)) { row in LinkRow(title: row.title, detail: row.detail, icon: row.icon, color: row.color, action: row.action) }
         }
         .frame(maxHeight: .infinity, alignment: .top)
         .card()
     }
 
-    private var line: some View { Color.line.frame(height: 1) }
+    private struct Row: Identifiable {
+        let title, detail, icon: String
+        let color: Color
+        let action: () -> Void
+        var id: String { title }
+    }
 
-    private func isSuggested(_ lesson: Lesson, _ step: TodayStep) -> Bool { if case .lesson(lesson, _) = step { true } else { false } }
-
-    private func row(_ title: String, _ detail: String, _ icon: String, _ color: Color, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            HStack(spacing: 15) {
-                Image(systemName: icon).font(.title3).frame(width: 48, height: 48).background(color, in: .rect(cornerRadius: 15))
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(title).font(.body.weight(.semibold))
-                    Text(detail).font(.subheadline).foregroundStyle(Color.quiet)
-                }
-                Spacer(minLength: 0)
-                Image(systemName: "chevron.right").font(.footnote.weight(.semibold))
-            }
-            .multilineTextAlignment(.leading).padding(.vertical, 10).contentShape(.rect)
+    /// What is waiting first, then the three ways to work on a topic.
+    private func rows(_ step: TodayStep) -> [Row] {
+        var rows: [Row] = []
+        let due = sessions.dueCount
+        var isOpen = false
+        if case .resumeSession = step { isOpen = true }
+        // No other session can start until the open one is finished, so then only the exam's log is offered.
+        if isOpen, let exam = examLog.exam { rows.append(Row(title: "Log what you missed", detail: exam.name, icon: "square.and.pencil", color: .apricot) { navigation.sheet = .examLog(exam.id) }) }
+        if !isOpen, due > 0, step != .reviewDue(due) {
+            rows.append(Row(title: "Review questions", detail: "\(due) due · Works offline", icon: "arrow.counterclockwise", color: .apricot) { follow(.reviewDue(due)) })
         }
-        .buttonStyle(.plain).hoverEffect()
+        rows.append(Row(title: "Recall a topic", detail: "Flashcards, structures and drawing", icon: "rectangle.on.rectangle", color: .apricot) { navigation.destination = .recall })
+        if !isOpen, sessions.hasQuestions { rows.append(Row(title: "Study session", detail: "Practice questions", icon: "checklist", color: .sage, action: chooseTopic)) }
+        rows.append(Row(title: "Ask your tutor", detail: "About any topic", icon: "text.bubble", color: .lilac) { navigation.destination = .tutor })
+        return rows
+    }
+
+    private var jumpBackIn: some View {
+        let paused = session.isPaused ? session.round.topicID : nil
+        return VStack(alignment: .leading, spacing: 6) {
+            Text("Jump back in").font(.display(25)).accessibilityAddTraits(.isHeader)
+            VStack(spacing: 0) {
+                if let paused, let topic = catalog.topic(paused) {
+                    LinkRow(title: "Continue \(topic.name)", detail: session.progressText, icon: topic.subject.icon, color: topic.subject.color) { navigation.openSession(paused) }
+                    Color.line.frame(height: 1)
+                }
+                RowStack(items: catalog.suggested(paused == nil ? 3 : 2, except: paused)) { topic in
+                    LinkRow(title: topic.name, detail: catalog.detail(topic.id), icon: topic.subject.icon, color: topic.subject.color) { navigation.openTopic(topic.id) }
+                }
+            }
+        }
+        .frame(maxHeight: .infinity, alignment: .top)
+        .card()
     }
 
     private var milestone: some View {
@@ -295,9 +289,4 @@ struct StructureMilestone: View {
 
 struct TrailingIcon: LabelStyle {
     func makeBody(configuration: Configuration) -> some View { HStack(spacing: 10) { configuration.title; configuration.icon } }
-}
-
-private extension String {
-    /// "Gene regulation" inside a heading.
-    var lowercasedFirst: String { prefix(1).lowercased() + dropFirst() }
 }

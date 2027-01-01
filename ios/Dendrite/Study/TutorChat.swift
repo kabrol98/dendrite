@@ -18,6 +18,8 @@ class TutorChat {
     @ObservationIgnored let study: StudyModel
     @ObservationIgnored private let service: any TutorService
     private(set) var conversationID: String
+    /// Changes when the conversation is cleared, so a late reply to the old one is dropped.
+    @ObservationIgnored private var round = 0
     private(set) var messages: [ChatMessage] = []
     private(set) var notice: String?
     private(set) var isReplying = false
@@ -52,6 +54,8 @@ class TutorChat {
     var disclosure: String { "" }
     /// Whether notes from the study history are sent too.
     var usesHistory: Bool { false }
+    /// Questions to start with, one tap each.
+    var starters: [String] { [] }
 
     /// The rules every conversation shares.
     func instructions(subject: String, material: String = "", record: String) -> String {
@@ -81,7 +85,7 @@ class TutorChat {
         let typed = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         let image = screenshot
         let question = typed.isEmpty ? "Help me understand this screenshot." : typed
-        let conversation = conversationID
+        let (conversation, round) = (conversationID, round)
         let history = messages.filter { $0.status == .complete }.suffix(Self.maximumHistory).map { ChatPrompt.Turn(isStudent: $0.role == .student, text: $0.text) }
         let prompt = ChatPrompt(instructions: instructions, turns: history + [.init(isStudent: true, text: question)], jpeg: image)
 
@@ -95,7 +99,7 @@ class TutorChat {
             var failure: String?
             do {
                 try await service.reply(to: prompt) { [self] text in
-                    guard !wasErased, conversationID == conversation else { return }
+                    guard !wasErased, conversationID == conversation, self.round == round else { return }
                     answer.text += text
                     if messages.last?.id == answer.id { messages[messages.count - 1] = answer } else { messages.append(answer) }
                 }
@@ -107,14 +111,14 @@ class TutorChat {
             } catch {
                 failure = "Something went wrong. Your message is still here."
             }
-            finish(student, answer, draft: typed, image: image, failure: failure)
+            finish(student, answer, round: round, draft: typed, image: image, failure: failure)
         }
     }
 
-    private func finish(_ student: ChatMessage, _ answer: ChatMessage, draft typed: String, image: Data?, failure: String?) {
+    private func finish(_ student: ChatMessage, _ answer: ChatMessage, round: Int, draft typed: String, image: Data?, failure: String?) {
         isReplying = false
         guard !wasErased else { messages = []; return }
-        guard conversationID == student.conversationID else { return }
+        guard conversationID == student.conversationID, self.round == round else { return }
         var student = student
         messages.removeAll { $0.id == student.id || $0.id == answer.id }
         if failure == nil, !answer.text.isEmpty {
@@ -141,6 +145,7 @@ class TutorChat {
     /// Leaves the old conversation, which the caller has deleted, for an empty one.
     func startOver(as newID: String) {
         cancel()
+        round += 1
         draft = ""
         (messages, notice, screenshot) = ([], nil, nil)
         conversationID = newID

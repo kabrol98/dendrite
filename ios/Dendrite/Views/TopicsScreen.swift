@@ -26,7 +26,7 @@ struct TopicsScreen: View {
 
     var body: some View {
         Page {
-            Button("Progress", systemImage: "chevron.left") { navigation.destination = .progress }.buttonStyle(.quiet)
+            BackButton()
                 .accessibilityLabel("Back to Progress")
             ViewThatFits(in: .horizontal) {
                 HStack { title; Spacer(minLength: 16); addButton }
@@ -155,10 +155,6 @@ struct TopicsScreen: View {
         .background(Color.sage)
         .overlay(alignment: .top) { Color.line.frame(height: 1) }
     }
-}
-
-private extension String {
-    var capitalizedFirst: String { prefix(1).uppercased() + dropFirst() }
 }
 
 private struct RenameSheet: View {

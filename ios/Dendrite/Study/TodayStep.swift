@@ -9,19 +9,21 @@ enum TodayStep: Equatable {
     case logExam(PracticeExam)
     case reviewDue(Int)
     case lesson(Lesson, hasStarted: Bool)
-    case factCards(due: Int)
+    /// Today's review has something due.
+    case review
     case practice(topicID: String)
     case chooseTopic
+    /// Recall, to pick a topic.
     case recall
 
     /// The first lesson is the one to start with, and the one whose next step counts once it is finished.
-    @MainActor static func next(lessons: [TutorModel], sessions: PracticeModel, facts: FactModel, examLog: ExamLogPrompt) -> TodayStep {
+    @MainActor static func next(lessons: [TutorModel], sessions: PracticeModel, plan: RecallPlan, examLog: ExamLogPrompt) -> TodayStep {
         if let open = sessions.session, open.ended == nil { return .resumeSession(topicID: open.topicID) }
         if let exam = examLog.exam { return .logExam(exam) }
         let missed = sessions.dueCount
         if missed > 0 { return .reviewDue(missed) }
         if let begun = lessons.first(where: { $0.progress.hasStarted && !$0.isAtEnd }) { return .lesson(begun.lesson, hasStarted: true) }
-        if let due = facts.offer?.due.count, due > 0 { return .factCards(due: due) }
+        if plan.offer?.due.isEmpty == false { return .review }
         guard let first = lessons.first else { return .recall }
         guard first.isAtEnd else { return .lesson(first.lesson, hasStarted: false) }
         switch LessonNextStep.after(first.lesson, lessons: lessons, sessions: sessions) {

@@ -2,7 +2,8 @@ import DendriteCore
 import PhotosUI
 import SwiftUI
 
-struct TutorView: View {
+/// One step-by-step lesson with its own chat.
+struct LessonPage: View {
     let study: StudyModel
     let account: AppModel
     let tutor: TutorModel
@@ -17,11 +18,11 @@ struct TutorView: View {
     var body: some View {
         ScrollViewReader { scroll in
             Page {
+                BackButton()
                 ViewThatFits(in: .horizontal) {
                     HStack { title; Spacer(); controls.fixedSize(horizontal: true, vertical: false) }
                     VStack(alignment: .leading, spacing: 12) { title; controls }
                 }
-                picker
                 Columns(ratio: 1.3) { lesson.ignoresTapsAtFirst(tutor.progress) } trailing: { scratchpad }
                 Conversation(study: study, account: account, tutor: tutor, connect: { navigation.sheet = .profile }) { withAnimation { scroll.scrollTo(Conversation.composerID, anchor: .bottom) } }
             }
@@ -54,17 +55,6 @@ struct TutorView: View {
                 } message: { Text("This clears the page, scratchpad and conversation. Your answers stay in your history.") }
         }
         .buttonStyle(.quiet)
-    }
-
-    private var picker: some View {
-        Flow(spacing: 8) {
-            ForEach(Lesson.allCases, id: \.self) { lesson in
-                let isSelected = tutor.lesson == lesson
-                Button(lesson.title) { navigation.open(lesson) }
-                    .buttonStyle(.quiet(selected: isSelected))
-                    .accessibilityAddTraits(isSelected ? .isSelected : [])
-            }
-        }
     }
 
     @ViewBuilder private var lesson: some View {
@@ -208,10 +198,15 @@ struct Conversation: View {
     let account: AppModel
     @Bindable var tutor: TutorChat
     @Environment(Navigation.self) private var navigation
+    @Environment(Connectivity.self) private var network
     @State private var photo: PhotosPickerItem?
     @State private var photoFailed = false
     @FocusState private var isTyping: Bool
+    /// Otherwise the tutor's own name.
+    var title: String?
     let connect: () -> Void
+    /// Shown once there is something to clear.
+    var clear: (() -> Void)?
     /// Brings the text field, and the reply above it, into view.
     let showComposer: () -> Void
     static let composerID = "composer"
@@ -221,31 +216,34 @@ struct Conversation: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack {
-                Text("Ask \(study.preferences.tutorName)").font(.display(25)).accessibilityAddTraits(.isHeader)
+                Text(title ?? "Ask \(study.preferences.tutorName)").font(.display(25)).accessibilityAddTraits(.isHeader)
                 if account.mode == .mock {
                     Text("Demo replies").font(.caption.weight(.semibold)).padding(.horizontal, 10).padding(.vertical, 5).background(Color.lilac, in: .capsule)
                 }
             }
             ForEach(tutor.messages) { MessageRow(message: $0, tutorName: study.preferences.tutorName, isStreaming: tutor.isReplying && $0.id == tutor.messages.last?.id) }
             if let notice = tutor.notice { Label(notice, systemImage: "info.circle").foregroundStyle(Color.sideChain).accessibilityIdentifier("tutor-notice") }
+            if tutor.messages.isEmpty, !tutor.starters.isEmpty { starters }
             composer.id(Self.composerID)
             // Another conversation's reply may still be coming in.
-            if isConnected, !tutor.isReplying, account.activity == .generation {
+            if canReach, !tutor.isReplying, account.activity == .generation {
                 Label("Another reply is still coming in. You can send this when it finishes.", systemImage: "hourglass").foregroundStyle(Color.quiet)
             }
             if tutor.isTooLong {
                 Label("That’s \(tutor.draft.count.formatted()) characters. Shorten it to \(TutorChat.maximumDraft.formatted()) to send it.", systemImage: "exclamationmark.circle").foregroundStyle(Color.sideChain)
             }
-            if isConnected {
+            if network.isOffline {
+                Label("You’re offline. Everything else here still works, and your draft is saved.", systemImage: "wifi.slash").foregroundStyle(Color.quiet).accessibilityIdentifier("offline")
+            } else if isConnected {
                 Text(account.mode == .mock
                     ? "Demo mode. Nothing leaves this iPad."
                     : tutor.disclosure)
                     .font(.footnote).foregroundStyle(Color.quiet)
             } else {
-                Label("Connect ChatGPT to ask questions. Everything else works without it, and your draft is saved.", systemImage: "bolt.horizontal.circle").foregroundStyle(Color.quiet)
+                Label("Connect ChatGPT to chat with your tutor. Everything else works without it, and your draft is saved.", systemImage: "bolt.horizontal.circle").foregroundStyle(Color.quiet)
                 Button("Connect ChatGPT", action: connect).buttonStyle(.quiet)
             }
-            if tutor.usesHistory { Button("See which topics \(study.preferences.tutorName) can use", systemImage: "point.3.connected.trianglepath.dotted") { navigation.openTopics() }.buttonStyle(.quiet) }
+            if tutor.usesHistory { Button("See which topics \(study.preferences.tutorName) can use", systemImage: "point.3.connected.trianglepath.dotted") { navigation.openConnections() }.buttonStyle(.quiet) }
         }
         .card()
         .onChange(of: tutor.messages.last?.text) { showComposer() }
@@ -263,7 +261,18 @@ struct Conversation: View {
         }
     }
 
-    private var canPress: Bool { tutor.isReplying || (isConnected && tutor.canSend && account.activity == nil) }
+    /// One tap sends it. Without a connection it waits as the draft, so nothing tapped is lost.
+    private var starters: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            ForEach(tutor.starters, id: \.self) { starter in
+                Button { tutor.draft = starter; if canPress { tutor.send() } } label: { Text(starter).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading) }
+                    .buttonStyle(.quiet).disabled(tutor.isReplying || !(tutor.draft.isEmpty || tutor.starters.contains(tutor.draft)))
+            }
+        }
+    }
+
+    private var canReach: Bool { isConnected && !network.isOffline }
+    private var canPress: Bool { tutor.isReplying || (canReach && tutor.canSend && account.activity == nil) }
 
     private var composer: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -290,7 +299,11 @@ struct Conversation: View {
             }
             .background(.white, in: .rect(cornerRadius: 14))
             .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(Color(hex: 0xC9D2C6)) }
-            PhotosPicker(selection: $photo, matching: .images) { Label("Add screenshot", systemImage: "photo") }.buttonStyle(.quiet).disabled(tutor.isReplying)
+            Flow {
+                PhotosPicker(selection: $photo, matching: .images) { Label("Add screenshot", systemImage: "photo") }.disabled(tutor.isReplying)
+                if let clear, !tutor.messages.isEmpty { Button("Clear chat", systemImage: "trash", action: clear).disabled(tutor.isReplying) }
+            }
+            .buttonStyle(.quiet)
         }
     }
 }

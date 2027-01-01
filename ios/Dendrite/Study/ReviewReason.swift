@@ -78,7 +78,7 @@ enum ReviewReason: Hashable {
         let back = count == 1 ? (isReady ? "it’s back" : "it will be back") : (isReady ? "they’re back" : "they’ll be back")
         return switch self {
         case .check(let miss, let kind, let days): "You \(miss.several(count, kind)) \(Self.ago(days)), so \(back) for a check."
-        case .retry(let miss, let kind, let days): "You \(miss.several(count, kind)) \(Self.ago(days)). \(count == 1 ? "It comes" : "They come") back after a few other \(kind == .drawing ? "drawings" : "cards")."
+        case .retry(let miss, let kind, let days): "You \(miss.several(count, kind)) \(Self.ago(days)). \(count == 1 ? "It comes" : "They come") back after a few other cards."
         case .routine(let days, let interval, .claimed): "You said you had \(Self.items(count, .claimed)) right \(Self.ago(days)). The next check is \(Self.after(interval))."
         case .routine(let days, let interval, let kind) where kind != .typed && kind != .question: "You marked \(Self.items(count, kind)) “Got it” \(Self.ago(days)). The next check is \(Self.after(interval))."
         case .routine(let days, let interval, let kind): "You got \(kind == .question ? Self.items(count, kind) : "\(count)") right \(Self.ago(days)) without help. The next check is \(Self.after(interval))."
@@ -133,19 +133,17 @@ extension StudyModel {
     static let newDrawingReason = "You haven’t drawn this one yet."
 
     /// Works before the answer only: recording one changes the schedule.
-    func reviewReason(for cardID: String) -> String {
-        queue.pending.first { $0.cardID == cardID }.map(reviewReason) ?? Self.newCardReason
-    }
-
-    /// Works before the rating only.
-    func reviewReason(forDrawing aminoAcid: AminoAcidDeck.AminoAcid) -> String {
-        drawingQueue.pending.first { $0.cardID == aminoAcid.drawingItemID }.map(reviewReason) ?? Self.newDrawingReason
-    }
-
-    private func reviewReason(_ review: PendingReview) -> String {
-        reviewReason(review) { moment in
-            ReviewReason(review, observation: history.entries.first { $0.observation.id == review.reasonObservationID }?.observation, now: moment)
+    func reviewReason(for card: RecallCard) -> String {
+        guard let review = schedule?.queue.pending.first(where: { $0.cardID == card.id }) else {
+            return card.exercise == .draw ? Self.newDrawingReason : Self.newCardReason
         }
+        return reviewReason(review) { self.reason(review, now: $0) }
+    }
+
+    /// Structure cards are in the study history, which also knows about hints and skips.
+    private func reason(_ review: PendingReview, now: StudyMoment) -> ReviewReason {
+        if let fact = schedule?.record.reviews.last(where: { $0.id == review.reasonObservationID }) { return ReviewReason(review, fact: fact, now: now) }
+        return ReviewReason(review, observation: history.entries.first { $0.observation.id == review.reasonObservationID }?.observation, now: now)
     }
 
     /// For any kind of card. `reason` is only asked when the review is due.
@@ -158,29 +156,21 @@ extension StudyModel {
         return reason(moment).sentence
     }
 
-    private var typedCardIDs: Set<String> { Set(deck.questions.values.joined().map(\.id)) }
-
-    var newCardCount: Int { typedCardIDs.subtracting(queue.pending.map(\.cardID)).count }
-
-    var upcomingReviews: [ReviewDay] { upcomingReviews(with: nil) }
-
-    /// Reviews by day, soonest first, drawings, fact cards and session questions included. New cards are never due, so they are left out.
-    func upcomingReviews(with facts: FactModel?, questions: [QuestionBank.Review] = []) -> [ReviewDay] {
-        let (moment, items) = (now(), typedCardIDs.union(deck.aminoAcids.map(\.drawingItemID)))
+    /// Reviews by day, soonest first, session questions included. New cards are never due, so they are left out.
+    /// `expected` holds the day each card is likely to be offered, when that is later than its due day.
+    func upcomingReviews(expected: [String: Int], questions: [QuestionBank.Review] = []) -> [ReviewDay] {
+        let moment = now()
         let observations = Dictionary(history.entries.map { ($0.observation.id, $0.observation) }) { first, _ in first }
+        let facts = Dictionary((schedule?.record.reviews ?? []).map { ($0.id, $0) }) { first, _ in first }
         var days: [Int: [ReviewReason: Int]] = [:]
-        func add(_ review: PendingReview, _ reason: ReviewReason, on day: Int? = nil) {
+        for review in schedule?.pending ?? [] {
+            let id = review.reasonObservationID
+            let reason = facts[id].map { ReviewReason(review, fact: $0, now: moment) } ?? ReviewReason(review, observation: observations[id], now: moment)
             // A waiting retry can be practiced today.
-            let away = day ?? (review.cardsUntilRetry != nil ? 0 : review.daysUntilDue(at: moment))
+            let away = expected[review.cardID] ?? (review.cardsUntilRetry != nil ? 0 : review.daysUntilDue(at: moment))
             days[away, default: [:]][reason, default: 0] += 1
         }
-        for review in queue.pending + drawingQueue.pending where items.contains(review.cardID) {
-            add(review, ReviewReason(review, observation: observations[review.reasonObservationID], now: moment))
-        }
         for review in questions { days[review.daysAway, default: [:]][ReviewReason(review, now: moment), default: 0] += 1 }
-        guard let facts, let schedule = facts.schedule else { return Self.reviewDays(days, from: moment) }
-        let (answers, expected) = (Dictionary(schedule.record.reviews.map { ($0.id, $0) }) { first, _ in first }, facts.reviewDays)
-        for review in schedule.pending { add(review, ReviewReason(review, fact: answers[review.reasonObservationID], now: moment), on: expected[review.cardID]) }
         return Self.reviewDays(days, from: moment)
     }
 
