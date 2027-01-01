@@ -772,7 +772,7 @@
       "use": "Finds the force between two point charges.",
       "applies": "The charges are at rest and small compared with the distance between them, with air or vacuum in between.",
       "mistake": "Forgetting to square the distance. Twice the distance means a quarter of the force.",
-      "setup": "Two small charged spheres are held apart in air. Find the size of the force.",
+      "setup": "Two small charged spheres are held apart in air. Find sizes only, without signs.",
       "subject": "F",
       "variables": [
         {"id": "F", "symbol": "F", "meaning": "size of the electric force", "unit": "N", "min": 0.001, "max": 500},
@@ -798,7 +798,7 @@
       "use": "Finds how hard a field pushes on a charge.",
       "applies": "E is the field from the other charges, at the place where q is.",
       "mistake": "Giving a negative charge a force along the field. It is pushed the opposite way.",
-      "setup": "A charged bead is in an even electric field. Find the size of the force.",
+      "setup": "A charged bead is in an even electric field. Find sizes only, without signs.",
       "subject": "F",
       "variables": [
         {"id": "F", "symbol": "F", "meaning": "size of the electric force", "unit": "N", "min": 0.0001, "max": 10},
@@ -1986,7 +1986,7 @@
       "use": "Finds how strong the electric field is at a distance from a point charge.",
       "applies": "The charge is small compared with the distance, with air or vacuum around it. The field points away from a positive charge and towards a negative one.",
       "mistake": "Forgetting to square the distance, or mixing up the charge that makes the field with the one that feels it.",
-      "setup": "A small charged sphere stands alone in air. Find the size of the field.",
+      "setup": "A small charged sphere stands alone in air. Find sizes only, without signs.",
       "subject": "E",
       "variables": [
         {"id": "E", "symbol": "E", "meaning": "electric field strength", "unit": "N/C", "min": 10, "max": 20000},
@@ -2057,7 +2057,7 @@
       "topic": "acids_and_bases",
       "name": "Ion product of water",
       "equation": "Kw = [H⁺][OH⁻]",
-      "use": "Links the hydrogen and hydroxide ion concentrations in any water solution.",
+      "use": "Links the hydrogen and hydroxide ion concentrations in a dilute water solution.",
       "applies": "Kw is 10⁻¹⁴ at 25 °C. It grows as water gets warmer.",
       "mistake": "Thinking that a base has no H⁺. It has little, but the product stays the same.",
       "setup": "A water solution is at 25 °C.",

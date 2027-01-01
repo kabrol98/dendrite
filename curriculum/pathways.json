@@ -799,7 +799,7 @@
           "location": "cytosol (partly in the mitochondrion)",
           "activators": ["cortisol", "glucagon"],
           "inhibitors": ["insulin"],
-          "note": "Oxaloacetate can’t cross the inner mitochondrial membrane. It leaves as malate and is turned back in the cytosol, unless PEPCK in the mitochondrion uses it first. These hormones change how much of the enzyme is made.",
+          "note": "Oxaloacetate can’t cross the inner mitochondrial membrane. It leaves as malate or aspartate and is turned back in the cytosol. PEPCK in the mitochondrion can also turn it into phosphoenolpyruvate first. These hormones change how much of the enzyme is made.",
           "sources": ["os_29_8_o", "lt_gng", "wiki_gng", "lt_gngreg"]
         },
         {
@@ -940,14 +940,7 @@
           "products": ["branched glycogen"],
           "enzyme": {
             "name": "glycogen branching enzyme",
-            "accepted": [
-              "glycogen branching enzyme",
-              "branching enzyme",
-              "amylo-1,4-1,6-transglycosylase",
-              "1,4-α-glucan branching enzyme",
-              "amylo-α(1,4) to α(1,6) transglycosylase",
-              "GBE1"
-            ],
+            "accepted": ["glycogen branching enzyme", "branching enzyme", "amylo-1,4-1,6-transglycosylase", "1,4-α-glucan branching enzyme", "amylo-α(1,4) to α(1,6) transglycosylase", "GBE1", "glycosyl-(4→6)-transferase", "glycosyl (4→6) transferase", "glycosyl 4:6 transferase", "4:6 transferase", "amylo (1→4) to (1→6) transglycosylase"],
             "asked": true
           },
           "reversible": null,
@@ -990,7 +983,7 @@
           "products": ["free glucose", "unbranched chain"],
           "enzyme": {
             "name": "glycogen debranching enzyme",
-            "accepted": ["glycogen debranching enzyme", "debranching enzyme", "α-1,6-glucosidase"],
+            "accepted": ["glycogen debranching enzyme", "debranching enzyme", "AGL"], "incomplete": ["α-1,6-glucosidase", "amylo-α-1,6-glucosidase", "amylo-1,6-glucosidase", "4-α-glucanotransferase"],
             "asked": true
           },
           "reversible": null,
@@ -1156,7 +1149,7 @@
           "reversible": null,
           "uses": ["ATP"],
           "makes": ["AMP", "pyrophosphate"],
-          "location": "cytosol, on the outer mitochondrial membrane",
+          "location": "cytosol, on the outer mitochondrial membrane (long-chain fatty acids)",
           "activators": [],
           "inhibitors": [],
           "note": "This costs as much as two ATP, because ATP becomes AMP and the pyrophosphate is split too.",
@@ -1170,16 +1163,7 @@
           "products": ["acylcarnitine", "coenzyme A"],
           "enzyme": {
             "name": "carnitine palmitoyltransferase I",
-            "accepted": [
-              "carnitine palmitoyltransferase I",
-              "carnitine palmitoyltransferase 1",
-              "carnitine palmitoyl transferase I",
-              "carnitine palmitoyl transferase 1",
-              "CPT I",
-              "CPT1",
-              "carnitine acyltransferase I",
-              "carnitine acyltransferase 1"
-            ],
+            "accepted": ["carnitine palmitoyltransferase I", "carnitine palmitoyltransferase 1", "carnitine palmitoyl transferase I", "carnitine palmitoyl transferase 1", "CPT I", "CPT1", "carnitine acyltransferase I", "carnitine acyltransferase 1", "CPT1A", "CPT1B", "carnitine palmitoyltransferase 1A", "carnitine palmitoyltransferase 1B"],
             "asked": true,
             "incomplete": ["carnitine palmitoyltransferase", "carnitine palmitoyl transferase", "carnitine acyltransferase", "CPT"]
           },
@@ -1438,15 +1422,7 @@
           "products": ["HMG-CoA"],
           "enzyme": {
             "name": "HMG-CoA synthase",
-            "accepted": [
-              "HMG-CoA synthase",
-              "3-hydroxy-3-methylglutaryl-CoA synthase",
-              "hydroxymethylglutaryl-CoA synthase",
-              "HMG-CoA synthetase",
-              "mitochondrial HMG-CoA synthase",
-              "HMG-CoA synthase 2",
-              "HMGCS2"
-            ],
+            "accepted": ["HMG-CoA synthase", "3-hydroxy-3-methylglutaryl-CoA synthase", "hydroxymethylglutaryl-CoA synthase", "HMG-CoA synthetase", "mitochondrial HMG-CoA synthase", "HMG-CoA synthase 2", "HMGCS2", "β-hydroxy-β-methylglutaryl-CoA synthase", "3-hydroxy-3-methylglutaryl-CoA synthetase"],
             "asked": true
           },
           "reversible": null,
@@ -1547,18 +1523,7 @@
           "products": ["acetoacetyl-CoA", "succinate"],
           "enzyme": {
             "name": "thiophorase",
-            "accepted": [
-              "thiophorase",
-              "SCOT",
-              "succinyl-CoA:3-ketoacid CoA transferase",
-              "succinyl-CoA-acetoacetate CoA transferase",
-              "β-ketoacyl-CoA transferase",
-              "3-ketoacyl-CoA transferase",
-              "succinyl-CoA:3-oxoacid CoA-transferase",
-              "succinyl-CoA:acetoacetate CoA-transferase",
-              "3-oxoacid CoA-transferase",
-              "OXCT1"
-            ],
+            "accepted": ["thiophorase", "SCOT", "succinyl-CoA:3-ketoacid CoA transferase", "succinyl-CoA-acetoacetate CoA transferase", "β-ketoacyl-CoA transferase", "3-ketoacyl-CoA transferase", "succinyl-CoA:3-oxoacid CoA-transferase", "succinyl-CoA:acetoacetate CoA-transferase", "3-oxoacid CoA-transferase", "OXCT1", "3-ketoacid CoA-transferase", "succinyl-CoA transferase", "acetoacetate succinyl-CoA transferase"],
             "asked": true,
             "incomplete": ["CoA transferase"]
           },
@@ -1902,7 +1867,7 @@
           "location": "axon membrane",
           "activators": [],
           "inhibitors": [],
-          "note": "This is repolarization. No new spike can start yet, however strong the stimulus. That is the absolute refractory period.",
+          "note": "This is repolarization. At first the inactivated Na⁺ channels prevent a new spike, however strong the stimulus. That is the absolute refractory period. Once enough of them recover, a stronger stimulus can start one.",
           "sources": ["os_12_4_a"]
         },
         {

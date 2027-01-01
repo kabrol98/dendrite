@@ -109,11 +109,19 @@ func loadPathways() throws -> PathwayDeck { try PathwayDeck(curriculumFile("path
         for (step, names) in [
             ("beta_oxidation.cpt1", ["carnitine palmitoyltransferase", "carnitine palmitoyl transferase", "carnitine acyltransferase", "CPT", "the CPT"]),
             ("urea_cycle.cps1", ["carbamoyl phosphate synthetase", "carbamoyl phosphate synthase", "CPS"]), ("ketone_use.coa_transferase", ["CoA transferase", "coenzyme A transferase"]),
+            // One of the enzyme's two jobs.
+            ("glycogen_breakdown.debranching", ["α-1,6-glucosidase", "alpha-1,6-glucosidase", "amylo-α-1,6-glucosidase", "amylo-1,6-glucosidase", "4-α-glucanotransferase", "4-alpha-glucanotransferase"]),
         ] { for name in names { #expect(try read(name, step) == .incomplete, "\(name)") } }
         #expect(try read("carnitine palmitoyltransferase II", "beta_oxidation.cpt1") == .wrong(named: "carnitine palmitoyltransferase II"))
         for name in ["carbamoyl phosphate synthetase II", "CPS II"] { #expect(try read(name, "urea_cycle.cps1") == .wrong(named: nil), "\(name)") }
         for name in ["CPT-1", "CPT 1"] { #expect(try read(name, "beta_oxidation.cpt1") == .right(spelling: nil), "\(name)") }
         #expect(try read("CPS 1", "urea_cycle.cps1") == .right(spelling: nil))
+        for (step, names) in [
+            ("glycogen_breakdown.debranching", ["AGL", "debranching enzyme"]), ("beta_oxidation.cpt1", ["CPT1A", "carnitine palmitoyltransferase 1B"]),
+            ("glycogen_synthesis.branching", ["4:6 transferase", "glycosyl-(4→6)-transferase", "amylo (1→4) to (1→6) transglycosylase"]),
+            ("ketone_use.coa_transferase", ["3-ketoacid CoA-transferase", "succinyl-CoA transferase", "succinyl CoA transferase"]),
+            ("ketone_synthesis.hmg_coa_synthase", ["β-hydroxy-β-methylglutaryl-CoA synthase", "beta-hydroxy-beta-methylglutaryl CoA synthase", "3-hydroxy-3-methylglutaryl-CoA synthetase"]),
+        ] { for name in names { #expect(try read(name, step) == .right(spelling: nil), "\(name)") } }
         for name in ["succinyl-CoA:3-ketoacid coenzyme A transferase", "3-oxoacid CoA transferase"] { #expect(try read(name, "ketone_use.coa_transferase") == .right(spelling: nil), "\(name)") }
     }
 

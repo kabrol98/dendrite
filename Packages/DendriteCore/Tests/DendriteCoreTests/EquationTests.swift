@@ -38,6 +38,39 @@ func loadEquations() throws -> EquationDeck { try EquationDeck(curriculumFile("e
         }
     }
 
+    /// The number in "C = 1.6 μF", as she reads it.
+    private func shown(_ text: String, _ unit: String) throws -> Double { try #require(NumberAnswer.number(String(text.split(separator: " = ")[1]), unit: unit), "\(text)") }
+
+    /// Working from what the screen shows gives an answer that counts, however the numbers were made. A total rounded for the
+    /// screen, such as 2.0 μF for 100 μF and 2 μF in series, would leave C₁ without an answer.
+    @Test func theNumbersShownLeadToTheAnswer() throws {
+        for equation in deck.equations {
+            for solution in equation.solutions {
+                var random = SeededRandom(seed: 7)
+                for _ in 0..<200 {
+                    let problem = try #require(deck.problem(for: equation, unknown: solution.id, using: &random))
+                    var used = Dictionary(uniqueKeysWithValues: equation.constants.map { ($0.id, $0.value) })
+                    for constant in problem.constants { used[constant.id] = try shown(constant.text, constant.unit) }
+                    for given in problem.givens { used[given.id] = given.variable.unit.converted(try shown(given.text, given.variable.unit.shown)) }
+                    let result = problem.unknown.unit.shown(try #require(solution.formula.value(used)))
+                    #expect(result.isFinite && problem.answer.accepts(result), "\(equation.id), \(solution.id): \(problem.givens.map(\.text)) gives \(result), not \(problem.answer.text)")
+                }
+            }
+        }
+    }
+
+    /// Only pairs with a total that is exact as shown.
+    @Test func capacitorsInSeriesHaveACleanTotal() throws {
+        let equation = try #require(deck.equation("eq.capacitors_series"))
+        var random = SeededRandom(seed: 3), pairs = Set<[Double]>()
+        for _ in 0..<2_000 {
+            let problem = try #require(deck.problem(for: equation, unknown: "Cs", using: &random)), (a, b) = (problem.givens[0].value, problem.givens[1].value)
+            pairs.insert([a, b])
+            #expect(abs(try shown("C = " + problem.answer.text, "μF") - a * b / (a + b)) < 1e-9, "\(a) and \(b)")
+        }
+        #expect(pairs.count > 50 && !pairs.contains([100, 2]) && !pairs.contains([60, 2]))
+    }
+
     /// Fixed on purpose. If this fails, an update would change the problem a student has open.
     @Test func aCardShowsTheSameProblemUntilItIsAnswered() throws {
         let equation = try #require(deck.equation("eq.ohm")), again = try loadEquations()
@@ -82,7 +115,7 @@ func loadEquations() throws -> EquationDeck { try EquationDeck(curriculumFile("e
         var lines = "", random = SeededRandom(cardID: "\(equation.id).\(unknown)", number: 0)
         for _ in 0..<1_000 {
             let problem = try #require(deck.problem(for: equation, unknown: unknown, using: &random))
-            let givens = problem.givens.map { "\"\($0.id)\": \($0.value)" }.joined(separator: ", "), answer = problem.answer
+            let givens = try problem.givens.map { "\"\($0.id)\": \(try shown($0.text, $0.variable.unit.shown))" }.joined(separator: ", "), answer = problem.answer
             let (kind, size) = switch answer.tolerance { case .relative(let size): ("relative", size); case .absolute(let size): ("absolute", size) }
             lines += "[\"\(equation.id)\", \"\(unknown)\", {\(givens)}, \(answer.value), \"\(answer.text)\", \"\(kind)\", \(size)]\n"
         }
