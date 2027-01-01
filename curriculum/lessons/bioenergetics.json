@@ -1,0 +1,384 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.bioenergetics",
+  "category": "1D",
+  "topic": "bioenergetics",
+  "title": "Favorable isn’t the same as fast",
+  "minutes": 9,
+  "goal": "Use ΔG to say which way a reaction can go, use the energy barrier to say how fast, and explain what ATP and enzymes each change.",
+  "mix_up": "Thinking that a very negative ΔG makes a reaction fast, or that an enzyme can make an unfavorable reaction go.",
+  "conventions": [
+    "Every ΔG here is for the conditions in the question, not for standard conditions, unless it says so."
+  ],
+  "sources": [
+    {
+      "id": "os_bio_6_2",
+      "title": "Biology 2e, 6.2 Potential, Kinetic, Free, and Activation Energy",
+      "url": "https://openstax.org/books/biology-2e/pages/6-2-potential-kinetic-free-and-activation-energy"
+    },
+    {
+      "id": "os_bio_6_5",
+      "title": "Biology 2e, 6.5 Enzymes",
+      "url": "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
+    },
+    {
+      "id": "os_bio_6_4",
+      "title": "Biology 2e, 6.4 ATP: Adenosine Triphosphate",
+      "url": "https://openstax.org/books/biology-2e/pages/6-4-atp-adenosine-triphosphate"
+    },
+    {
+      "id": "os_org_6_7",
+      "title": "Organic Chemistry, 6.7 Describing a Reaction: Equilibria, Rates, and Energy Changes",
+      "url": "https://openstax.org/books/organic-chemistry/pages/6-7-describing-a-reaction-equilibria-rates-and-energy-changes"
+    },
+    {
+      "id": "os_org_29_1",
+      "title": "Organic Chemistry, 29.1 An Overview of Metabolism and Biochemical Energy",
+      "url": "https://openstax.org/books/organic-chemistry/pages/29-1-an-overview-of-metabolism-and-biochemical-energy"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.bioenergetics.claim.direction",
+      "text": "A reaction with a negative ΔG can go forward on its own. One with a positive ΔG can’t.",
+      "sources": [
+        "os_bio_6_2",
+        "os_org_29_1"
+      ]
+    },
+    {
+      "id": "lesson.bioenergetics.claim.not_speed",
+      "text": "How favorable a reaction is doesn’t tell you how fast it goes.",
+      "sources": [
+        "os_bio_6_2",
+        "os_org_6_7"
+      ]
+    },
+    {
+      "id": "lesson.bioenergetics.claim.barrier",
+      "text": "Molecules must pass through a high-energy transition state. The energy needed to reach it is the activation energy.",
+      "sources": [
+        "os_bio_6_2"
+      ]
+    },
+    {
+      "id": "lesson.bioenergetics.claim.enzyme",
+      "text": "An enzyme lowers the activation energy. It doesn’t change the free energy of the reactants or products, so ΔG stays the same.",
+      "sources": [
+        "os_bio_6_5"
+      ]
+    },
+    {
+      "id": "lesson.bioenergetics.claim.both_ways",
+      "text": "Most reactions can run in both directions. One direction releases free energy and the other needs it.",
+      "sources": [
+        "os_bio_6_2"
+      ]
+    },
+    {
+      "id": "lesson.bioenergetics.claim.coupling",
+      "text": "A favorable reaction can drive an unfavorable one only if the two are linked through a shared intermediate.",
+      "sources": [
+        "os_org_29_1"
+      ]
+    },
+    {
+      "id": "lesson.bioenergetics.claim.phosphate_moves",
+      "text": "ATP usually does work by passing a phosphate to another molecule. This makes an unstable intermediate that then reacts or changes shape.",
+      "sources": [
+        "os_bio_6_4"
+      ]
+    },
+    {
+      "id": "lesson.bioenergetics.claim.lost_as_heat",
+      "text": "If ATP breaks down without being linked to other work, the free energy is lost as heat.",
+      "sources": [
+        "os_bio_6_4"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Downhill, but over a hump",
+      "teach": [
+        "ΔG compares two ends: the free energy of the products minus that of the reactants. If it is negative, the reaction is downhill and can go forward. That is all it tells you.",
+        "In between, the molecules must be bent into an awkward, high-energy shape, called the transition state. Few molecules have enough energy to get there. The height of that hump is the activation energy. It sets the speed, and ΔG says nothing about it."
+      ],
+      "diagram_wanted": "Free energy on the vertical axis, progress on the horizontal. Reactants on a ledge, a hump, then products on a lower ledge. Label only the ledges and the top of the hump, without numbers.",
+      "claims": [
+        "lesson.bioenergetics.claim.direction",
+        "lesson.bioenergetics.claim.not_speed",
+        "lesson.bioenergetics.claim.barrier"
+      ],
+      "question": {
+        "id": "lesson.bioenergetics.wool_sweater",
+        "scenario": "Wool is made of protein. Splitting a protein’s bonds with water has a negative ΔG in the wash. Yet a wool sweater can go through a hundred washes without falling apart into amino acids.",
+        "prompt": "What best explains this?",
+        "options": {
+          "a": "The reaction is unfavorable when it happens in a washing machine",
+          "b": "The reaction is favorable, but almost no molecules get over the hump",
+          "c": "The reaction has already reached equilibrium inside the wool fibers",
+          "d": "The reaction gives off too little energy to break the next protein bond"
+        },
+        "key": "b",
+        "hint": "The direction is given. Which part of the energy picture decides the speed?",
+        "replies": {
+          "a": "Not quite. The scenario says that ΔG is negative in the wash. What else does a reaction need, besides a downhill direction?",
+          "b": "Yes. The products are lower in free energy, so the direction is right. But without an enzyme the activation energy is high, and at washing temperature hardly any bonds get past it.",
+          "c": "Not quite. At equilibrium ΔG would be zero, and here it is negative. So the reaction still has a long way to go. What holds it up?",
+          "d": "Not quite. The energy given off isn’t what starts the next split. Where do molecules get the energy to reach the transition state?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Two differences on one picture",
+      "teach": [
+        "Read two differences from the energy picture. ΔG is products minus reactants, from one ledge to the other. Activation energy is top minus reactants, from the starting ledge to the hump.",
+        "An enzyme lowers the hump. It doesn’t move either ledge."
+      ],
+      "worked_example": [
+        "Reactants are at 30 kJ/mol, the top is at 120, and the products are at 15.",
+        "ΔG = 15 − 30 = −15 kJ/mol. The reaction is downhill.",
+        "Activation energy = 120 − 30 = 90 kJ/mol.",
+        "An enzyme brings the top down to 70.",
+        "Now the activation energy is 70 − 30 = 40 kJ/mol. ΔG is still 15 − 30 = −15."
+      ],
+      "claims": [
+        "lesson.bioenergetics.claim.barrier",
+        "lesson.bioenergetics.claim.enzyme",
+        "lesson.bioenergetics.claim.direction"
+      ],
+      "question": {
+        "id": "lesson.bioenergetics.second_reaction",
+        "scenario": "The table gives the free energy of another reaction at three places, in kJ/mol.",
+        "table": {
+          "columns": [
+            "Place",
+            "No enzyme",
+            "With enzyme"
+          ],
+          "rows": [
+            [
+              "Reactants",
+              "40",
+              "40"
+            ],
+            [
+              "Top of the hump",
+              "115",
+              "75"
+            ],
+            [
+              "Products",
+              "60",
+              "60"
+            ]
+          ]
+        },
+        "prompt": "Which description fits this reaction once the enzyme is there?",
+        "options": {
+          "a": "Molecules climb 15, and the reaction is uphill by 20",
+          "b": "Molecules climb 75, and the reaction is uphill by 20",
+          "c": "Molecules climb 35, and the reaction is uphill by 20",
+          "d": "Molecules climb 35, and the reaction is downhill by 20"
+        },
+        "key": "c",
+        "hint": "Draw the two ledges first. Which one do the reactants stand on?",
+        "replies": {
+          "a": "Not quite. Uphill by 20 is right. But 15 is the climb from the products up to the top. Where does the forward reaction start?",
+          "b": "Not quite. Uphill by 20 is right. But 75 is how high the top is, not how far the molecules must climb. Where do they start from?",
+          "c": "Yes. The activation energy is the climb, 75 − 40 = 35. Without the enzyme it was 75. ΔG is 60 − 40 = +20 both times. The enzyme made the hump lower, but this reaction still leads uphill.",
+          "d": "Not quite. The climb is right. Check the order of the subtraction for ΔG. Are the products higher or lower than the reactants?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "An enzyme can’t push uphill",
+      "teach": [
+        "A lower hump is lower from both sides. So an enzyme speeds up both the forward and the reverse reaction. It favors neither.",
+        "So an enzyme can’t make an uphill reaction go. Whichever direction is downhill under the conditions is the direction that wins."
+      ],
+      "claims": [
+        "lesson.bioenergetics.claim.enzyme",
+        "lesson.bioenergetics.claim.both_ways",
+        "lesson.bioenergetics.claim.direction"
+      ],
+      "question": {
+        "id": "lesson.bioenergetics.enzyme_bought_for_joining",
+        "scenario": "An enzyme is sold as a tool for joining A and B into AB. Under a lab’s conditions, joining them has a ΔG of +18 kJ/mol. A student puts the enzyme into a solution that holds plenty of AB and only a trace of A and B.",
+        "prompt": "What will mostly happen?",
+        "options": {
+          "a": "The enzyme will split AB, because that direction is downhill",
+          "b": "The enzyme will join more A and B, because that is its job",
+          "c": "Nothing at all, because the enzyme only works on A and B",
+          "d": "Nothing at all, because a positive ΔG stops both directions"
+        },
+        "key": "a",
+        "hint": "Write ΔG for joining. Then write ΔG for the reverse reaction.",
+        "replies": {
+          "a": "Yes. Joining is +18, so splitting is −18. The enzyme lowers the same hump for both, and the net change goes downhill. Its name only tells you which reaction it was sold for.",
+          "b": "Not quite. An enzyme has no preferred direction. It makes the hump lower. Which way is downhill here?",
+          "c": "Not quite. AB has to fit the same enzyme, since it forms there. If AB can be made in the active site, what else can happen to it there?",
+          "d": "Not quite. A positive ΔG is for one direction, joining. What is ΔG for the opposite reaction?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "ATP has to take part",
+      "teach": [
+        "To get an uphill reaction to go, a cell links it to a downhill one, usually the breakdown of ATP. The link is physical. ATP passes a phosphate to one of the molecules, which makes it less stable and ready to react.",
+        "If ATP breaks down without passing anything on, the energy just becomes heat. Heat spread through the water doesn’t join two molecules."
+      ],
+      "claims": [
+        "lesson.bioenergetics.claim.coupling",
+        "lesson.bioenergetics.claim.phosphate_moves",
+        "lesson.bioenergetics.claim.lost_as_heat"
+      ],
+      "question": {
+        "id": "lesson.bioenergetics.four_tubes",
+        "scenario": "Joining X and Y into XY is uphill under these conditions. Four tubes all contain X and Y. Enzyme 1 only splits ATP with water. Enzyme 2 moves a phosphate from ATP to X, and then joins X to Y.",
+        "table": {
+          "columns": [
+            "Tube",
+            "Also added",
+            "XY made?",
+            "ATP used?"
+          ],
+          "rows": [
+            [
+              "1",
+              "Enzyme 2",
+              "No",
+              "None present"
+            ],
+            [
+              "2",
+              "ATP",
+              "No",
+              "Almost none"
+            ],
+            [
+              "3",
+              "ATP and enzyme 1",
+              "No",
+              "Yes"
+            ],
+            [
+              "4",
+              "ATP and enzyme 2",
+              "Yes",
+              "Yes"
+            ]
+          ]
+        },
+        "prompt": "ATP is used up in both tube 3 and tube 4. Why is XY made only in tube 4?",
+        "options": {
+          "a": "In tube 3, splitting ATP releases less free energy than in tube 4",
+          "b": "In tube 3, the ATP is split too slowly to warm up the X and Y",
+          "c": "In tube 4, enzyme 2 makes the joining of X and Y downhill by itself",
+          "d": "In tube 4, the phosphate passes to X, which links the two reactions"
+        },
+        "key": "d",
+        "hint": "Follow the phosphate in each tube. Which molecule does it end up on?",
+        "replies": {
+          "a": "Not quite. The free energy released by splitting ATP is the same in the same conditions. What differs is where it goes.",
+          "b": "Not quite. Warming isn’t how ATP does this work. Look at what enzyme 2 does to X.",
+          "c": "Not quite. Tube 1 has enzyme 2 and no ATP, and nothing is made there. So the enzyme isn’t enough. What does ATP add?",
+          "d": "Yes. X with a phosphate is an unstable intermediate that can react with Y. In tube 3 the phosphate goes to water, so nothing connects the two reactions and the energy is lost as heat."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "ΔG is products minus reactants. Negative means that the reaction can go forward, not that it goes fast.",
+    "Activation energy is the climb to the top. It sets the speed.",
+    "An enzyme lowers the climb in both directions. It doesn’t change ΔG.",
+    "ATP drives an uphill reaction by taking part in it, usually by passing on a phosphate."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.bioenergetics.claim.not_speed",
+        "lesson.bioenergetics.claim.barrier",
+        "lesson.bioenergetics.claim.direction"
+      ],
+      "question": {
+        "id": "lesson.bioenergetics.two_reactions_race",
+        "scenario": "Two reactions start at the same time at 37 °C, each with the same concentration of reactant and no enzyme. They are alike except for the energies shown.",
+        "table": {
+          "columns": [
+            "Reaction",
+            "ΔG",
+            "Activation energy"
+          ],
+          "rows": [
+            [
+              "M",
+              "−6 kJ/mol",
+              "45 kJ/mol"
+            ],
+            [
+              "N",
+              "−90 kJ/mol",
+              "130 kJ/mol"
+            ]
+          ]
+        },
+        "prompt": "Which reaction makes more product in the first minute, and which could do more work for each mole that reacts?",
+        "options": {
+          "a": "N makes more at first, and N could do more work",
+          "b": "M makes more at first, and N could do more work",
+          "c": "N makes more at first, and M could do more work",
+          "d": "M makes more at first, and M could do more work"
+        },
+        "key": "b",
+        "hint": "Use one column for speed and the other for work.",
+        "replies": {
+          "a": "Not quite. N is the one that could do more work. But the speed doesn’t come from ΔG. Which column does it come from?",
+          "b": "Yes. M has the lower climb, so more of its molecules get over each second. N releases much more free energy per mole, but without an enzyme hardly any of it reacts.",
+          "c": "Not quite. You have the two columns swapped. Which one is about the climb, and which one is about the drop?",
+          "d": "Not quite. M is faster, because its climb is lower. Now compare how much free energy each releases per mole."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.bioenergetics.claim.coupling",
+        "lesson.bioenergetics.claim.phosphate_moves",
+        "lesson.bioenergetics.claim.lost_as_heat"
+      ],
+      "question": {
+        "id": "lesson.bioenergetics.mutant_pump",
+        "scenario": "A pump moves an ion out of a cell, which is uphill. Normally ATP passes a phosphate to the pump, and the pump changes shape. In a mutant, water takes the phosphate from ATP before it can reach the pump. ATP is still split as quickly.",
+        "prompt": "What happens in the mutant?",
+        "options": {
+          "a": "The ion is pumped at the normal rate, as ATP is split just as fast",
+          "b": "The ion is pumped faster, as the phosphate no longer slows the pump",
+          "c": "The ion isn’t pumped, and the free energy from ATP turns into heat",
+          "d": "The ion isn’t pumped, and the free energy stays stored in the ADP"
+        },
+        "key": "c",
+        "hint": "What connects ATP to the pump, and is that connection still there?",
+        "replies": {
+          "a": "Not quite. Splitting ATP isn’t enough by itself. What does the phosphate normally do to the pump?",
+          "b": "Not quite. The phosphate isn’t a brake. It is what makes this pump change shape. What happens when it never arrives?",
+          "c": "Yes. The phosphate never joins the pump, so nothing links splitting ATP to moving the ion. The ATP is spent, and its free energy warms the surroundings.",
+          "d": "Not quite. You are right that pumping stops. But ADP and phosphate have less free energy than ATP had. Where did the difference go?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "1d.delta_g_vs_rate",
+    "1d.spontaneous_sign",
+    "1d.actual_vs_standard",
+    "1d.atp_coupling_mechanism",
+    "1d.high_energy_bond_misconception",
+    "1d.positive_standard_forward"
+  ]
+}
