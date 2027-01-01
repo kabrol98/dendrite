@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.ion_drift",
+  "section": "CP",
+  "title": "Timing ions that drift through water",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_chem_11_2",
+      "title": "Chemistry 2e: 11.2 Electrolytes",
+      "url": "https://openstax.org/books/chemistry-2e/pages/11-2-electrolytes"
+    },
+    {
+      "id": "os_bio_2_2",
+      "title": "Biology 2e: 2.2 Water",
+      "url": "https://openstax.org/books/biology-2e/pages/2-2-water"
+    },
+    {
+      "id": "os_chem_11_4",
+      "title": "Chemistry 2e: 11.4 Colligative Properties",
+      "url": "https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties"
+    },
+    {
+      "id": "os_chem_10_2",
+      "title": "Chemistry 2e: 10.2 Properties of Liquids",
+      "url": "https://openstax.org/books/chemistry-2e/pages/10-2-properties-of-liquids"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Ions in water drift when an electric field is applied. To compare them one at a time, researchers filled a glass capillary with a dilute salt solution at 25 °C and injected a narrow band of a second ion at very low concentration. A field of 1,000 V/m was applied along the capillary, and a detector timed the band. The speeds in Table 1 have been corrected for any flow of the water itself."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Crystal radius and drift speed of four ions at 1,000 V/m",
+      "columns": [
+        "Ion",
+        "Radius in crystals (pm)",
+        "Drift speed (µm/s)"
+      ],
+      "rows": [
+        [
+          "Li⁺",
+          "76",
+          "40"
+        ],
+        [
+          "Na⁺",
+          "102",
+          "52"
+        ],
+        [
+          "K⁺",
+          "138",
+          "75"
+        ],
+        [
+          "Mg²⁺",
+          "72",
+          "50"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "An ion reaches a steady speed almost at once, when the electric force on it is balanced by drag from the water. The electric force is proportional to the ion's charge. In a simple model, the drag is proportional to the speed multiplied by the radius of whatever moves as a unit, which need not be the radius of the bare ion. The model lets each speed be turned into an effective radius."
+    },
+    {
+      "kind": "text",
+      "text": "Two further experiments were done. In the first, a ring-shaped molecule with six ether oxygen atoms around a central hole was added in excess to the solution in the capillary. The molecule has no charge. The speed of K⁺ fell from 75 to 45 µm/s, while the speed of Li⁺ stayed at 40 µm/s."
+    },
+    {
+      "kind": "text",
+      "text": "In the second, Mg²⁺ was timed in two solutions of equal ionic strength, one of sodium chloride and one of sodium sulfate. Its average speed was 50 µm/s in the chloride solution and 30 µm/s in the sulfate solution. The band stayed narrow in both. The authors suggested that in sulfate each Mg²⁺ spends part of its time in a pair with one SO₄²⁻, touching or separated by a layer of water. Pairs form and break thousands of times during a run, so every Mg²⁺ in the band moves at the same average speed. They noted a second possibility, which their data can't exclude: the sulfate solution may slow every ion, for example by being slightly more viscous."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.ion_drift.q1",
+      "topic": "ions_in_water",
+      "subtopic": "Size of a hydrated ion",
+      "needs_passage": true,
+      "prompt": "According to the model, how does the effective radius of Mg²⁺ in water compare with that of K⁺?",
+      "options": {
+        "a": "0.5 times as large",
+        "b": "0.7 times as large",
+        "c": "1.5 times as large",
+        "d": "3.0 times as large"
+      },
+      "key": "d",
+      "hint": "Set the electric force equal to the drag. Which two properties of an ion then decide its radius?",
+      "explanation": "Force balance makes charge proportional to speed × radius, so the radius is proportional to charge ÷ speed. For Mg²⁺ this is 2 ÷ 50 and for K⁺ it is 1 ÷ 75 (Table 1), a ratio of 3.0. Leaving out the charge gives 75 ÷ 50 = 1.5. The ratio of the crystal radii, about 0.5, describes the bare ions and not what moves through the water.",
+      "sources": [
+        "os_chem_11_2",
+        "os_bio_2_2"
+      ]
+    },
+    {
+      "id": "cp.p.ion_drift.q2",
+      "topic": "ions_in_water",
+      "subtopic": "Water held by small ions",
+      "needs_passage": false,
+      "prompt": "A bare Li⁺ ion is smaller than a bare K⁺ ion, yet Li⁺ drifts more slowly through water in the same field. What best explains this?",
+      "options": {
+        "a": "Its outer electron is held more tightly, so the ion carries a smaller net charge than K⁺ does",
+        "b": "Its smaller radius lets it fit into gaps between water molecules, where it stays trapped for longer",
+        "c": "Its charge is spread over a smaller surface, so it holds nearby water more strongly and drags more along",
+        "d": "Its smaller mass gives it less momentum, so each collision with a water molecule stops it more completely"
+      },
+      "key": "c",
+      "hint": "How strong is the field at the surface of each bare ion, and what does that do to polar molecules?",
+      "explanation": "Both ions have a charge of +1, but on Li⁺ it lies closer to the surrounding water. Ion–dipole attraction is stronger at a shorter distance, so Li⁺ holds its water more firmly and moves as a larger unit that meets more drag. Mass doesn't matter at a steady speed, where the electric force and the drag balance. The net charge of the two ions is the same.",
+      "sources": [
+        "os_chem_11_2"
+      ]
+    },
+    {
+      "id": "cp.p.ion_drift.q3",
+      "topic": "ions_in_water",
+      "subtopic": "Share of ions in pairs",
+      "needs_passage": true,
+      "prompt": "Assume that the authors' suggestion is right and that a pair has no net charge. What share of its time does a Mg²⁺ ion spend in pairs in the sulfate solution?",
+      "options": {
+        "a": "20%",
+        "b": "40%",
+        "c": "60%",
+        "d": "67%"
+      },
+      "key": "b",
+      "hint": "How fast does a pair drift in the field? What average of fast and stopped periods gives the measured speed?",
+      "explanation": "A pair of Mg²⁺ and SO₄²⁻ has no net charge, so the field doesn't pull it along. The average speed is then 50 µm/s multiplied by the share of time spent unpaired. Since 30 ÷ 50 = 0.60, the ion is free for 60% of the time and paired for 40%. The value of 60% is the free share, and 67% comes from dividing the 20 µm/s lost by 30 instead of 50.",
+      "sources": [
+        "os_chem_11_4"
+      ]
+    },
+    {
+      "id": "cp.p.ion_drift.q4",
+      "topic": "intermolecular_forces",
+      "subtopic": "Ion–dipole attraction in a ring",
+      "needs_passage": true,
+      "prompt": "Which conclusion about the ring-shaped molecule is best supported by the first of the two further experiments?",
+      "options": {
+        "a": "It binds K⁺ through its oxygen atoms, and the ion moves together with the bulky ring",
+        "b": "It takes up the charge of K⁺, so that the field no longer pulls on the ion",
+        "c": "It binds both ions, but Li⁺ was already so slow that the ring could not slow it further",
+        "d": "It makes the solution more viscous, which matters most for the ion that moves fastest"
+      },
+      "key": "a",
+      "hint": "What would each idea predict for Li⁺, and for the speed of a particle without charge?",
+      "explanation": "Only K⁺ slowed, so the effect is specific to that ion. The partly negative ether oxygens attract a cation that fits the ring, and the larger unit meets more drag. A more viscous solution would slow Li⁺ by the same percentage as K⁺. Binding would slow Li⁺ as well, since the ring is bulky. If the charge were lost, K⁺ would stop instead of moving at 45 µm/s.",
+      "sources": [
+        "os_chem_11_2"
+      ]
+    },
+    {
+      "id": "cp.p.ion_drift.q5",
+      "topic": "ions_in_water",
+      "subtopic": "Testing for ion pairs",
+      "needs_passage": true,
+      "prompt": "Which added measurement would best separate the authors' suggestion from the second possibility they mention?",
+      "options": {
+        "a": "The speed of Mg²⁺ in the same two solutions at twice the field strength",
+        "b": "The speed of an uncharged dye, in the same two solutions and the same field",
+        "c": "The speed of Mg²⁺ in a sodium sulfate solution that is twice as concentrated",
+        "d": "The speed of an ion that hardly pairs with sulfate, in the same two solutions"
+      },
+      "key": "d",
+      "hint": "For each measurement, work out what both ideas predict. Look for one where the predictions differ.",
+      "explanation": "If the sulfate solution slows everything, an ion that doesn't pair would be slower there too. If pairing is the cause, that ion would keep its speed. Doubling the field doubles both speeds under either idea. More sulfate would mean more pairs and also a more viscous solution, so both ideas predict a slower ion. An uncharged dye doesn't drift in the field at all, so it tells nothing.",
+      "sources": [
+        "os_chem_11_4",
+        "os_chem_10_2"
+      ]
+    }
+  ]
+}

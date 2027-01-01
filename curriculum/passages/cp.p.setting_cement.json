@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.setting_cement",
+  "section": "CP",
+  "title": "A bone cement that hardens with water",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_chem_4_3",
+      "title": "Chemistry 2e: 4.3 Reaction Stoichiometry",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-3-reaction-stoichiometry"
+    },
+    {
+      "id": "os_chem_4_4",
+      "title": "Chemistry 2e: 4.4 Reaction Yields",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-4-reaction-yields"
+    },
+    {
+      "id": "os_chem_4_1",
+      "title": "Chemistry 2e: 4.1 Writing and Balancing Chemical Equations",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations"
+    },
+    {
+      "id": "os_chem_12_2",
+      "title": "Chemistry 2e: 12.2 Factors Affecting Reaction Rates",
+      "url": "https://openstax.org/books/chemistry-2e/pages/12-2-factors-affecting-reaction-rates"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Small gaps in bone can be filled with a paste that hardens in place. One such cement starts as a powder of reactive tricalcium phosphate, Ca₃(PO₄)₂, which has a molar mass of 310 g/mol. Mixed with water, it slowly turns into needle-like crystals of a calcium-deficient apatite: 3Ca₃(PO₄)₂ + H₂O → Ca₉(HPO₄)(PO₄)₅(OH). The needles lock together, and the paste becomes solid without a large release of heat."
+    },
+    {
+      "kind": "text",
+      "text": "The water taken up becomes part of the crystals. It stays there when a sample is dried at 100 °C, while water that has not reacted evaporates. The gain in dry mass therefore shows how much of the powder has reacted. Neither solid loses or gains anything else on drying."
+    },
+    {
+      "kind": "text",
+      "text": "Researchers mixed 9.30 g portions of powder with 3.60 g of water and kept the pastes in sealed molds at 37 °C. They compared a coarse powder with one that had been ground finely. At each time, one mold was used to measure the force needed to crush the cement and another was dried and weighed (Table 1)."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Dry mass and strength of cements made from 9.30 g of powder",
+      "columns": [
+        "Powder",
+        "Time (days)",
+        "Dry mass (g)",
+        "Strength (MPa)"
+      ],
+      "rows": [
+        [
+          "Coarse",
+          "1",
+          "9.34",
+          "5"
+        ],
+        [
+          "Coarse",
+          "3",
+          "9.39",
+          "13"
+        ],
+        [
+          "Coarse",
+          "7",
+          "9.44",
+          "24"
+        ],
+        [
+          "Fine",
+          "1",
+          "9.44",
+          "25"
+        ],
+        [
+          "Fine",
+          "3",
+          "9.47",
+          "33"
+        ],
+        [
+          "Fine",
+          "7",
+          "9.48",
+          "36"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Far more water was used than the reaction needs, because a drier mixture could not be pushed through a syringe. Water that is left over sits between the needles, and after drying the space it filled remains as pores. In separate tests on fully set cements, strength fell as the volume of pores rose."
+    },
+    {
+      "kind": "text",
+      "text": "The authors note that crushing strength is measured in only one direction, and that a real implant is also bent and twisted. Their cements were kept still while they set, whereas blood and movement at the site of an injury could wash powder out of the paste."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.setting_cement.q1",
+      "topic": "stoichiometry",
+      "subtopic": "Reactant in excess",
+      "needs_passage": true,
+      "prompt": "How does the mass of water in the mixture compare with the mass needed to react with all of the powder?",
+      "options": {
+        "a": "2.2 times as large",
+        "b": "6.7 times as large",
+        "c": "20 times as large",
+        "d": "60 times as large"
+      },
+      "key": "c",
+      "hint": "How many moles of powder are in 9.30 g? How many of them react with each mole of water?",
+      "explanation": "The powder is 9.30 ÷ 310 = 0.030 mol. Three moles react with one mole of water, so 0.010 mol of water is needed, or 0.18 g. The mixture has 3.60 g, which is 20 times as much. Assuming one water for each Ca₃(PO₄)₂ gives 0.54 g and a ratio of 6.7. Turning the ratio upside down, with three waters for each, gives 2.2.",
+      "sources": [
+        "os_chem_4_3",
+        "os_chem_4_4"
+      ]
+    },
+    {
+      "id": "cp.p.setting_cement.q2",
+      "topic": "stoichiometry",
+      "subtopic": "Extent of reaction from mass",
+      "needs_passage": true,
+      "prompt": "About what share of the coarse powder had reacted after 3 days?",
+      "options": {
+        "a": "1%",
+        "b": "3%",
+        "c": "17%",
+        "d": "50%"
+      },
+      "key": "d",
+      "hint": "What is the gain in dry mass at 3 days? What gain would you expect if all of the powder had reacted?",
+      "explanation": "The dry mass rose from 9.30 to 9.39 g, a gain of 0.09 g (Table 1). Complete reaction of 0.030 mol of powder binds 0.010 mol of water, or 0.18 g, so about half had reacted. The fine powder levels off at 9.48 g, which agrees with this maximum. Dividing 0.09 g by the mass of the powder gives 1%, and dividing by the 3.60 g of water added gives 3%. Neither is the share of powder that reacted.",
+      "sources": [
+        "os_chem_4_3",
+        "os_chem_4_4"
+      ]
+    },
+    {
+      "id": "cp.p.setting_cement.q3",
+      "topic": "stoichiometry",
+      "subtopic": "Calcium to phosphate ratio",
+      "needs_passage": false,
+      "prompt": "Three moles of Ca₃(PO₄)₂ are to be turned into one mole of hydroxyapatite, Ca₁₀(PO₄)₆(OH)₂, with no by-product. What else has to be supplied?",
+      "options": {
+        "a": "1 mol of Ca(OH)₂",
+        "b": "2 mol of H₂O",
+        "c": "1 mol of CaHPO₄",
+        "d": "2 mol of Ca(OH)₂"
+      },
+      "key": "a",
+      "hint": "Count the calcium, phosphate and hydroxide on each side. What is missing?",
+      "explanation": "Three moles of Ca₃(PO₄)₂ hold 9 mol of calcium and 6 mol of phosphate. Hydroxyapatite needs 10 mol of calcium, 6 mol of phosphate and 2 mol of hydroxide. One mole of Ca(OH)₂ supplies exactly the missing calcium and hydroxide. Water alone brings no calcium, and CaHPO₄ would bring a seventh phosphate.",
+      "sources": [
+        "os_chem_4_1"
+      ]
+    },
+    {
+      "id": "cp.p.setting_cement.q4",
+      "topic": "reaction_kinetics",
+      "subtopic": "Extent of reaction or elapsed time",
+      "needs_passage": true,
+      "prompt": "Which comparison in Table 1 best supports the view that strength depends on how much powder has reacted, and not on the age of the cement or the size of its particles?",
+      "options": {
+        "a": "Fine at 1 day and fine at 7 days",
+        "b": "Coarse at 7 days and fine at 1 day",
+        "c": "Coarse at 1 day and coarse at 7 days",
+        "d": "Coarse at 3 days and fine at 3 days"
+      },
+      "key": "b",
+      "hint": "Look for two samples in which the amount reacted is the same and the other two factors are not.",
+      "explanation": "Coarse at 7 days and fine at 1 day have the same dry mass, 9.44 g, so the same amount has reacted. Their strengths are almost equal, at 24 and 25 MPa, although both age and particle size differ. In each of the other pairs the amount reacted changes together with age or particle size, so the change in strength could come from either. The finer powder reaches a given extent sooner because more of its surface touches the water.",
+      "sources": [
+        "os_chem_12_2"
+      ]
+    },
+    {
+      "id": "cp.p.setting_cement.q5",
+      "topic": "stoichiometry",
+      "subtopic": "Changing the reactant in excess",
+      "needs_passage": true,
+      "prompt": "The fine powder is mixed with 2.70 g of water instead of 3.60 g, and is packed without trapping air. Which result is most likely after 7 days?",
+      "options": {
+        "a": "Dry mass 9.44 g and strength above 36 MPa",
+        "b": "Dry mass 9.48 g and strength below 36 MPa",
+        "c": "Dry mass 9.48 g and strength above 36 MPa",
+        "d": "Dry mass 9.44 g and strength below 36 MPa"
+      },
+      "key": "c",
+      "hint": "Is there still enough water for all of the powder? What becomes of the rest?",
+      "explanation": "The powder needs only 0.18 g of water, so it can still react completely and reach 9.48 g. Less water is left over, so fewer pores form, and the passage says that strength falls as the volume of pores rises. The cement should therefore be stronger than 36 MPa. A lower dry mass would mean that water had limited the reaction, but it is still present in 15-fold excess.",
+      "sources": [
+        "os_chem_4_4"
+      ]
+    }
+  ]
+}
