@@ -74,7 +74,7 @@
     },
     {
       "kind": "text",
-      "text": "The Ca²⁺ channel drug was also given to living rats for a week, at a dose that had little effect on the heart. It widened their arterioles, and their blood pressure fell. Their hind paws swelled slightly. The amount of protein in their plasma did not change, and their veins appeared normal. The researchers didn't measure the flow of lymph in these animals."
+      "text": "The Ca²⁺ channel drug was also given to living rats for a week, at a dose that had little effect on the heart. It widened their arterioles. Their arterial pressure fell, but the pressure in the capillaries of their hind paws rose. The paws swelled slightly. The amount of protein in their plasma did not change, and their veins appeared normal. The researchers didn't measure the flow of lymph in these animals."
     }
   ],
   "questions": [
@@ -158,17 +158,17 @@
       "id": "bb.p.pumping_lymph_vessels.q5",
       "topic": "lymphatic_system",
       "subtopic": "Fat transport in lymph",
-      "needs_passage": false,
-      "prompt": "Lymph that leaves the intestine after a fatty meal carries much of the absorbed fat. Which part of the blood circulation does this fat enter first?",
+      "needs_passage": true,
+      "prompt": "Which added treatment would best test whether weak lymph pumping contributes to the swelling in the rats?",
       "options": {
-        "a": "Large veins near the heart",
-        "b": "The vein that runs to the liver",
-        "c": "Arteries that supply the intestine",
-        "d": "Capillaries in the intestinal wall"
+        "a": "One that restores contractions only in lymph vessels",
+        "b": "One that restores the tone of the arterioles only",
+        "c": "One that raises the protein concentration in plasma",
+        "d": "One that lowers the pressure in the veins of the paw"
       },
       "key": "a",
-      "hint": "Where do the largest lymph vessels empty?",
-      "explanation": "Absorbed long-chain fats are packed into chylomicrons, which enter lymph vessels of the intestine. This lymph flows through the thoracic duct into the veins near the heart, where the jugular and subclavian veins meet. The fat therefore skips the liver at first. Sugars and amino acids take the other route: they enter intestinal capillaries and reach the liver through the portal vein.",
+      "hint": "Which treatment would leave filtration from the capillaries alone?",
+      "explanation": "If only the lymph vessels contract again, filtration from the capillaries stays as it was with the drug. Any drop in swelling must then come from better drainage. The other three treatments change the forces that move fluid through capillary walls. They could reduce the swelling even if weak pumping played no part in it.",
       "sources": [
         "os_ap_21_1"
       ]
