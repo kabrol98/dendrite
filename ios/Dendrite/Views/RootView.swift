@@ -167,6 +167,8 @@ struct RootView: View {
             refreshCards()
             topUps.run()
             Task { await account.returnedToForeground() }
+            // A restore that could not read everything yet.
+            Task { await models.gaps.load() }
         }
     }
 

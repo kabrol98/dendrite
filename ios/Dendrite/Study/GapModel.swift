@@ -90,11 +90,12 @@ final class GapModel {
     var isReady: Bool { !isMarked || hasRebuilt }
 
     /// Looks up by ID what a session from a backup was about. The marker stays until all of it is saved: without it, a relaunch would
-    /// take what is saved for a session she agreed to share here.
+    /// take what is saved for a session she agreed to share here. While something it needs can't be read, nothing changes: what she missed
+    /// would look like nothing. The next `load` tries again.
     private func finishRestore() {
         guard isMarked, study.generation == generation else { return }
         if !hasRebuilt {
-            guard strengths.strengths != nil, let saved = try? study.store.setting(GapSession.key) ?? Data() else { return }
+            guard strengths.canRead(), let saved = try? study.store.setting(GapSession.key) ?? Data() else { return }
             let place = try? JSONDecoder().decode(GapSession.Place.self, from: saved)
             // Before it is opened, since it reads them.
             restoredDraftsGone = clearDrafts()
@@ -175,7 +176,7 @@ final class GapModel {
 
     /// What is left of something she agreed to share. `nil` if her record can't be read, and then nothing may be sent.
     func keeping(_ material: GapMaterial, isRebuilt: Bool = false) -> GapMaterial? {
-        strengths.strengths == nil ? nil : material.keeping(self.material(material.topicID), isRebuilt: isRebuilt)
+        !strengths.canRead() ? nil : material.keeping(self.material(material.topicID), isRebuilt: isRebuilt)
     }
 
     /// The first request, exactly as Share and start sends it.
@@ -197,11 +198,12 @@ final class GapModel {
     func start(_ material: GapMaterial, _ way: GapSession.Way) -> Bool {
         guard study.generation == generation, isReady, blocking == nil, !material.missed.isEmpty else { return false }
         // First, so that nothing is shared or shown that could come back today as if it were fresh.
-        if way == .tutor, !practice.goOver(material.missed.map(\.id)) { return false }
+        let shown = way == .tutor ? material.missed : way == .alone ? Array(material.missed.prefix(1)) : []
+        if !shown.isEmpty, !practice.goOver(shown.map(\.id)) { return false }
         let before = standing(material.topicID)?.answers
         let place = GapSession.Place(
             id: PracticeSession.newGapID(UUID().uuidString), material: material, rightBefore: before?.correct ?? 0, answeredBefore: before?.total ?? 0, started: today,
-            way: way, step: way == .tutor ? .mixUp : way == .alone ? .review : .lesson)
+            way: way, step: way == .tutor ? .mixUp : way == .alone ? .review : .lesson, signIn: way == .tutor ? service.signInID : nil)
         session?.stop()
         for key in [GapSession.draftKey, GapSession.sideDraftKey] { study.save(key, String?.none) }
         study.save(GapSession.key, place)

@@ -39,6 +39,8 @@ final class AppModel {
     /// What the provider lists, in its order. Asked for once per sign-in.
     private var models: [Model] = []
     private(set) var notice = ""
+    /// Of the sign-in as last read. Always up to date when `willSend` runs.
+    private(set) var signInID: String?
     let mode: Mode
 
     @ObservationIgnored private(set) var task: Task<Void, Never>?
@@ -149,6 +151,7 @@ final class AppModel {
         defer { background.end() }
         let result: T
         do {
+            signInID = try await backend.vault.credentials()?.signInID
             if models.isEmpty { models = try await backend.inference.models() }
             guard let model = pick(models) else { throw Failure(.models, models.isEmpty ? .malformed : .noSuitableModel) }
             result = try await work(model.slug)
@@ -241,6 +244,7 @@ final class AppModel {
         do {
             if let credentials = try await backend.vault.credentials() {
                 connection = .signedIn(plan: credentials.hasPlan)
+                signInID = credentials.signInID
             } else {
                 connection = .signedOut(registered: try await backend.vault.registration()?.clientID != nil)
             }
