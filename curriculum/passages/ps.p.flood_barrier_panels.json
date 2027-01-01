@@ -15,14 +15,14 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "Residents of a river town were invited to advise on an expensive flood barrier. Each person first rated the plan in private, from 0 (strongly against) to 100 (strongly in favor). Researchers then formed five-person panels of three kinds. Some contained only people in favor, some contained only people against, and some were mixed. Each panel talked for 40 minutes, and then every member gave a second private rating. Table 1 shows the average rating and the average gap between the highest and lowest rating in a panel."
+      "text": "Residents of a river town were invited to advise on an expensive flood barrier. Each person first rated the plan in private, from 0 (strongly against) to 100 (strongly in favor). Researchers then formed five-person panels of three kinds, called A, B and C. Each panel talked for 40 minutes, and then every member gave a second private rating. Table 1 shows the average rating and the average gap between the highest and lowest rating in a panel. In two of the three kinds of panel, all of the members had begun on the same side of 50."
     },
     {
       "kind": "table",
       "label": "Table 1",
       "caption": "Private ratings before and after discussion",
       "columns": [
-        "Panel",
+        "Panels",
         "Average before",
         "Average after",
         "Gap before",
@@ -30,35 +30,35 @@
       ],
       "rows": [
         [
-          "In favor",
-          "68",
-          "67",
-          "18",
-          "6"
+          "A",
+          "50",
+          "51",
+          "58",
+          "30"
         ],
         [
-          "Against",
+          "B",
+          "68",
+          "80",
+          "18",
+          "16"
+        ],
+        [
+          "C",
           "32",
           "20",
           "19",
           "18"
-        ],
-        [
-          "Mixed",
-          "50",
-          "62",
-          "58",
-          "56"
         ]
       ]
     },
     {
       "kind": "text",
-      "text": "In some other mixed panels, members stated a rating aloud, one after another, just before they wrote the second private one. The researchers looked at cases in which the first four speakers had all given similar ratings and the fifth person had begun with a very different view. On average, the fifth person's spoken rating was 15 points closer to the group than their first private rating had been. Their second private rating was 14 points closer. Asked why, most said that the others had known things about the river that they had not."
+      "text": "In some other panels with mixed views, members stated a rating aloud, one after another, and then wrote a second private one. They were told that nobody on the panel would ever see it. The researchers looked at cases in which the first four speakers had all given similar ratings and the fifth person had begun with a very different view. On average, the fifth person's spoken rating was 15 points closer to the group than their first private rating had been. Their second private rating was 14 points closer. Asked why, most said that the others had known things about the river that they had not."
     },
     {
       "kind": "text",
-      "text": "The panels in favor were run in one of two ways. In half of them, the chair opened by praising the plan and asked for a quick, united answer. In the other half, the chair gave no opinion and asked for concerns. Before the talk, members in both halves had privately written down about five doubts each. During the talk, members mentioned an average of 4.1 doubts each in the first kind of panel and 4.0 in the second. The two kinds of panel took about the same time to finish."
+      "text": "The B panels were run in one of two ways. In half of them (B1), the chair gave no opinion and asked for concerns. In the other half (B2), the chair opened by praising the plan and asked for a quick, united answer. Before the talk, members in both halves had privately written down about five doubts each. During the talk, members mentioned an average of 4.0 doubts each in B1 and 1.2 in B2. The two kinds of panel took about the same time to finish."
     }
   ],
   "questions": [
@@ -69,14 +69,14 @@
       "needs_passage": true,
       "prompt": "Which panels showed group polarization?",
       "options": {
-        "a": "Both the panels in favor and the panels against",
-        "b": "Only the mixed panels",
-        "c": "Only the panels against the plan",
-        "d": "Only the panels in favor of the plan"
+        "a": "A and C",
+        "b": "A only",
+        "c": "B and C",
+        "d": "B only"
       },
       "key": "c",
       "hint": "Group polarization needs a shared starting view. Which way must the average then move?",
-      "explanation": "Group polarization is a shift toward a more extreme form of the view that members already share. The panels against the plan went from 32 to 20, farther from the middle. The panels in favor stayed at about 68, so like-minded panels didn't always polarize here. Mixed panels moved by 12 points too, but they had no shared view at the start to strengthen.",
+      "explanation": "Group polarization is a shift toward a more extreme form of the view that members already share. The B panels went from 68 to 80 and the C panels from 32 to 20, so both moved farther from the middle. It isn't only a shift toward favoring a plan, which is why C counts as well. The A panels held mixed views, and their average hardly moved.",
       "sources": [
         "os_psy_12_4"
       ]
@@ -86,16 +86,16 @@
       "topic": "group_decisions",
       "subtopic": "Group polarization",
       "needs_passage": true,
-      "prompt": "What happened in the mixed panels during discussion?",
+      "prompt": "What happened in the A panels during discussion?",
       "options": {
-        "a": "The average stayed in place, and members stayed as far apart",
-        "b": "The average moved, but members stayed about as far apart",
-        "c": "The average moved, and members moved closer together as well",
-        "d": "The average stayed in place, but members moved closer together"
+        "a": "The average stayed in place, and the highest and lowest ratings stayed as far apart",
+        "b": "The average stayed in place, while the highest and lowest ratings moved closer together",
+        "c": "The average moved, and the highest and lowest ratings moved closer together as well",
+        "d": "The average moved, while the highest and lowest ratings stayed about as far apart"
       },
       "key": "b",
       "hint": "The table gives two kinds of number for each panel. Check whether each one changed.",
-      "explanation": "The average rose from 50 to 62, while the gap between the highest and lowest ratings went only from 58 to 56. So members shifted in the same direction without coming together. Talking is often expected to bring a divided group to a compromise, which would have shrunk the gap. That happened in the panels in favor, where the gap fell from 18 to 6.",
+      "explanation": "The average hardly changed, from 50 to 51, while the average gap between the highest and lowest ratings fell from 58 to 30. An average alone can hide a change like this, because shifts in opposite directions cancel out. The table doesn't show how each member moved. The B and C panels did the reverse: their averages moved by 12 points, and their gaps hardly changed.",
       "sources": [
         "os_psy_12_4"
       ]
@@ -105,7 +105,7 @@
       "topic": "social_influence",
       "subtopic": "Reasons for conforming",
       "needs_passage": true,
-      "prompt": "Which kind of influence do the results for the fifth speaker suggest?",
+      "prompt": "Which kind of influence do the results for the fifth speaker fit best?",
       "options": {
         "a": "Normative, because their private view stayed much as it had been",
         "b": "Normative, because they gave their rating after hearing four others",
@@ -114,7 +114,7 @@
       },
       "key": "d",
       "hint": "Each kind of influence predicts something different for what people write in private.",
-      "explanation": "The second private rating was 14 points closer to the group, almost as much as the spoken one, and people said that the others knew more. They had accepted the group's view as information. With normative influence, people go along in public to fit in, and the private rating would have stayed near its start. A spoken rating that moves toward the group is expected with either kind.",
+      "explanation": "The second private rating was 14 points closer to the group, almost as much as the spoken one, and people said that the others knew more. That fits accepting the group's view as information. With normative influence, people go along in public to fit in, and a rating that nobody would see should have stayed near its start. A spoken rating that moves toward the group is expected with either kind. Wanting to be consistent with what they had just said may also have played a part.",
       "sources": [
         "os_psy_12_4"
       ]
@@ -124,16 +124,16 @@
       "topic": "group_decisions",
       "subtopic": "Recognizing groupthink",
       "needs_passage": true,
-      "prompt": "Did the chair who praised the plan lead members to hold back their doubts, as groupthink would predict?",
+      "prompt": "Which of the B panels showed the clearer sign of groupthink?",
       "options": {
-        "a": "No, because members voiced about as many doubts as in the other panels",
-        "b": "Yes, because members voiced far fewer doubts than in the other panels",
-        "c": "Yes, because members had all been in favor of the plan at the start",
-        "d": "No, because members had written down few doubts before the talk"
+        "a": "B2, because its members voiced fewer of the doubts that they had",
+        "b": "B1, because its members voiced fewer of the doubts that they had",
+        "c": "B2, because its members had fewer doubts when the talk began",
+        "d": "B1, because its members had more doubts when the talk began"
       },
       "key": "a",
-      "hint": "Compare the two kinds of panel on what members thought beforehand and on what they said.",
-      "explanation": "Members in both kinds of panel had about five doubts and voiced about four, 4.1 and 4.0. A chair who pushes for a quick, united answer is a known risk for groupthink, but here it didn't silence people. Agreeing with a plan at the start isn't groupthink. Holding back known objections to protect the agreement would be.",
+      "hint": "Groupthink is about what happens to disagreement. Compare what members thought with what they said.",
+      "explanation": "Members in both halves had written down about five doubts. They voiced 4.0 in B1 and only 1.2 in B2, where the chair had praised the plan. Agreeing with a plan early isn't groupthink. Holding back known objections to protect the agreement is a sign of it, and a chair who pushes for a quick, united answer raises the risk.",
       "sources": [
         "os_psy_12_4"
       ]

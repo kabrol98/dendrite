@@ -85,7 +85,7 @@
       },
       "key": "a",
       "hint": "In the row for these listeners, compare the gap between strong and weak arguments with the gap between the speakers.",
-      "explanation": "For people counting beeps, strong arguments beat weak ones by 2.8 points, while the engineer beat the student by only 0.2. They were weighing the arguments, which is the central route. A second task can push people toward the peripheral route, and arithmetic did so here, but counting soft beeps was evidently too easy to have that effect.",
+      "explanation": "For people counting beeps, strong arguments beat weak ones by 2.8 points, while the engineer beat the student by only 0.2. They were weighing the arguments, which is the central route. Distraction usually pushes people toward the peripheral route, and arithmetic did so here, but counting soft beeps was evidently too easy to have that effect.",
       "sources": [
         "os_psy_12_3"
       ]
@@ -95,16 +95,16 @@
       "topic": "persuasion",
       "subtopic": "Source, message and audience",
       "needs_passage": true,
-      "prompt": "The strong version, read by the student, will be played to people who are counting beeps. About how much would support be expected to change if the speaker were introduced as the engineer instead?",
+      "prompt": "Averaged over strong and weak arguments, how much more did the engineer raise support than the student did among people counting beeps?",
       "options": {
-        "a": "It would rise by about 0.2 points",
-        "b": "It would rise by about 1.2 points",
-        "c": "It would rise by about 2.2 points",
-        "d": "It would rise by about 2.8 points"
+        "a": "About 0.2 points",
+        "b": "About 1.5 points",
+        "c": "About 2.2 points",
+        "d": "About 2.8 points"
       },
       "key": "a",
       "hint": "Pick the right row first, and then the two columns that differ only in the speaker.",
-      "explanation": "In the row for counting beeps, the engineer's average was 1.6 and the student's was 1.4, a gap of 0.2. The gap of 2.2 belongs to people doing arithmetic, who leaned on the speaker. The gap of 2.8 is the effect of stronger arguments on people counting beeps. This estimate assumes that the speaker matters about as much with strong arguments as it does on average.",
+      "explanation": "In the row for counting beeps, the average change was 1.6 with the engineer and 1.4 with the student, a gap of 0.2. The gap of 2.2 belongs to people doing arithmetic, who leaned on the speaker. The gap of 2.8 is the effect of stronger arguments on people counting beeps, and 1.5 is the average change in that row, not a difference. The table doesn't show whether the speaker mattered equally with strong and with weak arguments.",
       "sources": [
         "os_psy_12_3"
       ]
@@ -116,10 +116,10 @@
       "needs_passage": true,
       "prompt": "Two groups raised their ratings by similar amounts: people counting beeps who heard strong arguments, and people doing arithmetic who heard the engineer. Whose change would be expected to last longer, and why?",
       "options": {
-        "a": "The people doing arithmetic, because the harder task made them concentrate",
-        "b": "The people doing arithmetic, because they had been persuaded by an expert",
-        "c": "Neither group's, because both of them had been doing a second task",
-        "d": "The people counting beeps, because they had been persuaded by the arguments"
+        "a": "The people counting beeps, because they had relied on the speaker",
+        "b": "The people doing arithmetic, because they had weighed the arguments",
+        "c": "Neither group's, because neither of them had weighed the arguments",
+        "d": "The people counting beeps, because they had weighed the arguments"
       },
       "key": "d",
       "hint": "Use the whole row for each group to work out what had moved them.",
@@ -142,7 +142,7 @@
       },
       "key": "c",
       "hint": "Each half had 50 people. Compare the two counts.",
-      "explanation": "At the front door 29 of 50 signed, and at the meeting 28 of 50 did, which is almost the same. Private ratings stayed in favor, so attitudes hadn't changed either. Pressure from a group often keeps people from acting on what they think, and a large drop at the meeting would have shown it. This study found none.",
+      "explanation": "At the front door 29 of 50 signed, and at the meeting 28 of 50 did, which is almost the same. Private ratings stayed in favor, so attitudes hadn't changed either. Pressure from a group usually makes some people hold back from acting on what they think, and a large drop at the meeting would have shown it. This study is unusual in finding almost none.",
       "sources": [
         "os_psy_12_4"
       ]

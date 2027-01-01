@@ -20,11 +20,11 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "An online project asks volunteers to copy handwritten weather diaries so that scientists can search them. Its organizers wondered whether paying people would help, or whether it would spoil their interest. They followed 200 regular volunteers, assigned by chance to four groups of 50, for nine weeks. Nothing changed in weeks 1 to 3."
+      "text": "An online project asks volunteers to copy handwritten weather diaries so that scientists can search them. Its organizers wondered whether rewards would help, or whether they would spoil people's interest. They followed 200 regular volunteers, assigned by chance to four groups of 50, for nine weeks. Nothing changed in weeks 1 to 3."
     },
     {
       "kind": "text",
-      "text": "In weeks 4 to 6, the paid group earned a small sum for every page, as they had been told beforehand. The praised group received a short personal note each week about the accuracy of their work. The surprise group was treated like the unpaid group until the end of week 6, when its members received a thank-you payment that no one had mentioned before. It equaled the average total earned by the paid group. In weeks 7 to 9, no one was offered anything, and everyone had been told so. Figure 1 shows the average number of pages copied."
+      "text": "Group 1 worked as usual throughout. In weeks 4 to 6, group 2 earned a small sum for every page, as they had been told beforehand, and group 3 received a short personal note each week about the accuracy of their work. Group 4 was treated like group 1 until the end of week 6, when its members received a thank-you payment that no one had mentioned before. It equaled the average total earned by group 2. In weeks 7 to 9, no one was offered anything, and everyone had been told so. Figure 1 shows the average number of pages copied."
     },
     {
       "kind": "chart",
@@ -43,7 +43,7 @@
       },
       "series": [
         {
-          "name": "Unpaid",
+          "name": "Group 1",
           "points": [
             {
               "x": 1,
@@ -84,7 +84,7 @@
           ]
         },
         {
-          "name": "Paid",
+          "name": "Group 2",
           "points": [
             {
               "x": 1,
@@ -112,20 +112,20 @@
             },
             {
               "x": 7,
-              "y": 21
+              "y": 15
             },
             {
               "x": 8,
-              "y": 20
+              "y": 14
             },
             {
               "x": 9,
-              "y": 20
+              "y": 15
             }
           ]
         },
         {
-          "name": "Praised",
+          "name": "Group 3",
           "points": [
             {
               "x": 1,
@@ -153,20 +153,20 @@
             },
             {
               "x": 7,
-              "y": 20
+              "y": 25
             },
             {
               "x": 8,
-              "y": 20
+              "y": 25
             },
             {
               "x": 9,
-              "y": 19
+              "y": 24
             }
           ]
         },
         {
-          "name": "Surprise",
+          "name": "Group 4",
           "points": [
             {
               "x": 1,
@@ -194,15 +194,15 @@
             },
             {
               "x": 7,
-              "y": 25
+              "y": 21
             },
             {
               "x": 8,
-              "y": 26
+              "y": 20
             },
             {
               "x": 9,
-              "y": 25
+              "y": 20
             }
           ]
         }
@@ -210,7 +210,7 @@
     },
     {
       "kind": "text",
-      "text": "The organizers also studied 60 people who were new to the project. All of them took the same four-hour training, which was repetitive and dull. Half, chosen by chance, were asked to give up a free Saturday for it, were told that they could refuse, and agreed. The others completed it during hours already set aside for the project. A week later, everyone rated how worthwhile the project was, from 0 to 10. The average was 4.6 in the Saturday group and 6.3 in the other group. The two groups did equally well on a test of copying skill."
+      "text": "The organizers also studied 60 people who were new to the project. All of them took the same four-hour training, which was repetitive and dull. Team X, half of them chosen by chance, completed it during hours already set aside for the project. Team Y were asked to give up a free Saturday for it, were told that they could refuse, and agreed. A week later, everyone rated how worthwhile the project was, from 0 to 10. The average was 4.6 in team X and 6.3 in team Y. The two teams did equally well on a test of copying skill."
     }
   ],
   "questions": [
@@ -219,16 +219,16 @@
       "topic": "motivation",
       "subtopic": "Rewards and intrinsic motivation",
       "needs_passage": true,
-      "prompt": "Did paying people by the page undermine their interest in copying, as the overjustification effect predicts?",
+      "prompt": "Which result is the best evidence that a reward undermined people's interest in copying?",
       "options": {
-        "a": "Yes, because their output fell by about ten pages after the payments",
-        "b": "No, because their output returned to its starting level after the payments",
-        "c": "No, because their output stayed at its raised level after the payments",
-        "d": "Yes, because their output fell below its starting level after the payments"
+        "a": "Group 3 copied fewer pages in weeks 7 to 9 than in weeks 1 to 3",
+        "b": "Group 2 copied fewer pages in weeks 7 to 9 than in weeks 1 to 3",
+        "c": "Group 4 copied fewer pages in weeks 7 to 9 than in weeks 1 to 3",
+        "d": "Group 2 copied fewer pages in weeks 7 to 9 than in weeks 4 to 6"
       },
       "key": "b",
-      "hint": "Which weeks should weeks 7 to 9 be compared with?",
-      "explanation": "The test for lost interest is whether people do less than they did before they were ever paid. The paid group copied about 20 pages a week in weeks 1 to 3 and again in weeks 7 to 9. Output did fall by about ten pages when the payments stopped, but that only undid the rise. Overjustification would have shown as weeks below 20.",
+      "hint": "Interest is what people show when no reward is on offer. Which weeks should be compared?",
+      "explanation": "The test for lost interest is whether people do less than they did before they were ever rewarded. Group 2 copied about 20 pages a week in weeks 1 to 3 and only about 15 in weeks 7 to 9, when nobody was paid in either period. This is the overjustification effect. The fall from 30 pages is weaker evidence, because simply losing the extra pages would have brought the group back to 20. Groups 3 and 4 didn't end below their starting levels.",
       "sources": [
         "os_psy_10_1"
       ]
@@ -240,14 +240,14 @@
       "needs_passage": true,
       "prompt": "Which group or groups copied clearly more pages in weeks 7 to 9 than in weeks 1 to 3?",
       "options": {
-        "a": "The paid and praised groups",
-        "b": "The praised group only",
-        "c": "The surprise group only",
-        "d": "The praised and surprise groups"
+        "a": "Group 4 only",
+        "b": "Group 2 only",
+        "c": "Group 3 only",
+        "d": "Groups 2 and 3"
       },
       "key": "c",
       "hint": "Ignore weeks 4 to 6, and compare the two ends of each line.",
-      "explanation": "The surprise group went from about 20 pages to about 25. The paid and praised groups both rose while they were being paid or praised, and both went back to about 20 afterward. Praise is often expected to have a lasting effect, and here it didn't. The surprise payment came after the work, so it couldn't have become the reason for doing that work.",
+      "explanation": "Group 3, which received notes about its accuracy, went from about 20 pages to about 25 and stayed there after the notes stopped. Group 2 rose while it was being paid and then fell below its starting level. Group 4 stayed at about 20 throughout. Its payment came after the work, so it couldn't have become the reason for doing that work.",
       "sources": [
         "os_psy_10_1"
       ]
@@ -257,16 +257,16 @@
       "topic": "attitudes",
       "subtopic": "Justification of effort",
       "needs_passage": true,
-      "prompt": "Do the ratings after the training fit the idea that people justify an effort by valuing what it was for?",
+      "prompt": "Which team, if either, gave ratings that fit the idea that people justify an effort by valuing what it was for?",
       "options": {
-        "a": "No, because the group that gave up more rated the project lower",
-        "b": "Yes, because the group that gave up more rated the project higher",
-        "c": "No, because both groups gave the project about the same rating",
-        "d": "Yes, because both groups did equally well on the test of skill"
+        "a": "Team Y, because its members rated the project higher than team X did",
+        "b": "Team X, because its members rated the project higher than team Y did",
+        "c": "Neither team, because those who gave up more rated the project lower",
+        "d": "Neither team, because their ratings of the project were about the same"
       },
       "key": "a",
-      "hint": "According to this idea, which group should have given the higher rating?",
-      "explanation": "Freely giving up a Saturday for something dull should create dissonance, and raising one's opinion of the project would reduce it. That predicts a higher rating in the Saturday group. Theirs was lower, 4.6 against 6.3, so the results go against the idea. Equal skill shows only that the training worked equally well for both groups.",
+      "hint": "Find out which team had freely given up more. Then check which rating was higher.",
+      "explanation": "Freely giving up something for dull training should create dissonance, and raising one's opinion of the project would reduce it. Team Y chose to give up a Saturday, and it rated the project higher, 6.3 against 4.6. Team X gave up nothing extra, so it had less to justify. Equal skill shows that better learning isn't the reason for the difference.",
       "sources": [
         "os_psy_12_3"
       ]
@@ -276,16 +276,16 @@
       "topic": "motivation",
       "subtopic": "Rewards and intrinsic motivation",
       "needs_passage": false,
-      "prompt": "Children enjoy drawing in their free time. According to research on motivation, which step would be most likely to reduce how much they draw later on?",
+      "prompt": "A club pays its members to solve puzzles. Which measure would best show whether they still enjoy puzzles for their own sake?",
       "options": {
-        "a": "Telling them now and then that their drawings are interesting to see",
-        "b": "Giving them a prize that they had not expected after they have drawn",
-        "c": "Giving them a wider choice of paper and pens to use when they draw",
-        "d": "Promising them a prize for each drawing, and then ending the prizes"
+        "a": "How many points they earn when their scores are posted for everyone",
+        "b": "How many puzzles they solve each week while they are paid a fixed fee",
+        "c": "How hard the puzzles are that they pick when a prize is on offer",
+        "d": "How long they spend on puzzles in private after all rewards have ended"
       },
       "key": "d",
-      "hint": "Which of these could come to seem like the reason for drawing?",
-      "explanation": "A reward that is promised in advance can replace enjoyment as the reason for doing something. When it ends, the reason is gone. This is the overjustification effect. A surprise prize can't have been the reason, because nobody knew about it, and praise tends to do less harm than prizes and money.",
+      "hint": "Which situation leaves people with no outside reason to go on?",
+      "explanation": "Intrinsic motivation comes from the activity itself, so it shows best when pay, prizes and an audience are all gone. In each of the other situations, people might keep going for money, recognition or a prize even if they found the puzzles dull.",
       "sources": [
         "os_psy_10_1"
       ]
