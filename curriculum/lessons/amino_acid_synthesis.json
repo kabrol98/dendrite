@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.amino_acid_synthesis",
+  "category": "5D",
+  "topic": "amino_acid_synthesis",
+  "title": "Which reagent brings which piece?",
+  "minutes": 7,
+  "goal": "Trace each group on the α carbon of an amino acid back to the reagent that supplied it, for two laboratory routes.",
+  "mix_up": "Learning each synthesis as a list of reagents, and so mixing up which one brings the nitrogen, the acid carbon and the side chain.",
+  "conventions": [
+    "The malonate route here is the general idea. In the Gabriel version, the nitrogen arrives protected as phthalimide. Other versions protect it as an amide."
+  ],
+  "sources": [
+    {
+      "id": "wp_strecker",
+      "title": "Wikipedia, Strecker amino acid synthesis",
+      "url": "https://en.wikipedia.org/wiki/Strecker_amino_acid_synthesis"
+    },
+    {
+      "id": "lt_roberts_25_6",
+      "title": "Basic Principles of Organic Chemistry, 25.6 Synthesis of α-Amino Acids",
+      "url": "https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Basic_Principles_of_Organic_Chemistry_(Roberts_and_Caserio)/25%3A_Amino_Acids_Peptides_and_Proteins/25.06%3A_Synthesis_of_-Amino_Acids"
+    },
+    {
+      "id": "os_org_19_8",
+      "title": "Organic Chemistry, 19.8 Nucleophilic Addition of Amines: Imine and Enamine Formation",
+      "url": "https://openstax.org/books/organic-chemistry/pages/19-8-nucleophilic-addition-of-amines-imine-and-enamine-formation"
+    },
+    {
+      "id": "os_org_19_6",
+      "title": "Organic Chemistry, 19.6 Nucleophilic Addition of HCN: Cyanohydrin Formation",
+      "url": "https://openstax.org/books/organic-chemistry/pages/19-6-nucleophilic-addition-of-hcn-cyanohydrin-formation"
+    },
+    {
+      "id": "os_org_20_7",
+      "title": "Organic Chemistry, 20.7 Chemistry of Nitriles",
+      "url": "https://openstax.org/books/organic-chemistry/pages/20-7-chemistry-of-nitriles"
+    },
+    {
+      "id": "os_org_26_3",
+      "title": "Organic Chemistry, 26.3 Synthesis of Amino Acids",
+      "url": "https://openstax.org/books/organic-chemistry/pages/26-3-synthesis-of-amino-acids"
+    },
+    {
+      "id": "os_org_17_4",
+      "title": "Organic Chemistry, 17.4 Alcohols from Carbonyl Compounds: Reduction",
+      "url": "https://openstax.org/books/organic-chemistry/pages/17-4-alcohols-from-carbonyl-compounds-reduction"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.amino_acid_synthesis.claim.strecker",
+      "text": "In the Strecker synthesis, an aldehyde, ammonia and cyanide give an aminonitrile, which is then hydrolyzed to an amino acid.",
+      "sources": [
+        "wp_strecker",
+        "lt_roberts_25_6"
+      ]
+    },
+    {
+      "id": "lesson.amino_acid_synthesis.claim.imine",
+      "text": "Ammonia or an amine turns the C=O group of an aldehyde into C=N.",
+      "sources": [
+        "os_org_19_8",
+        "wp_strecker"
+      ]
+    },
+    {
+      "id": "lesson.amino_acid_synthesis.claim.cyanide",
+      "text": "Cyanide attacks the C=O carbon of an aldehyde. If no ammonia is present, the product is a cyanohydrin, which has OH and C≡N on one carbon.",
+      "sources": [
+        "os_org_19_6"
+      ]
+    },
+    {
+      "id": "lesson.amino_acid_synthesis.claim.nitrile",
+      "text": "Hot aqueous acid turns C≡N into CO₂H, and the nitrile’s nitrogen leaves as ammonia or ammonium.",
+      "sources": [
+        "os_org_20_7",
+        "os_org_19_6"
+      ]
+    },
+    {
+      "id": "lesson.amino_acid_synthesis.claim.malonate",
+      "text": "In the malonate route, a diester that already carries a protected nitrogen becomes an enolate and attacks a primary alkyl halide. Warm aqueous acid then gives the amino acid.",
+      "sources": [
+        "os_org_26_3",
+        "lt_roberts_25_6"
+      ]
+    },
+    {
+      "id": "lesson.amino_acid_synthesis.claim.reductive",
+      "text": "An α-keto acid and ammonia form an imine, which NaBH₄ reduces to an amino acid.",
+      "sources": [
+        "os_org_26_3"
+      ]
+    },
+    {
+      "id": "lesson.amino_acid_synthesis.claim.hydride",
+      "text": "NaBH₄ delivers hydride to the carbon of a C=O group.",
+      "sources": [
+        "os_org_17_4"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Four things on one carbon",
+      "teach": [
+        "An amino acid is built around its α carbon. That carbon holds four things: a nitrogen, a CO₂H group, a side chain and a hydrogen. To understand a synthesis, ask who brings each one.",
+        "The Strecker synthesis starts with an aldehyde, R–CHO. Ammonia replaces the oxygen and gives a C=N group. That carbon is short of electrons, so cyanide, ⁻C≡N, attacks it. The product is R–CH(NH₂)–C≡N, called an aminonitrile."
+      ],
+      "diagram_wanted": "An α carbon in the middle with four empty boxes around it, labeled nitrogen, CO₂H, side chain and hydrogen. No reagents shown.",
+      "claims": [
+        "lesson.amino_acid_synthesis.claim.strecker",
+        "lesson.amino_acid_synthesis.claim.imine"
+      ],
+      "question": {
+        "id": "lesson.amino_acid_synthesis.follow_the_aldehyde_carbon",
+        "scenario": "Acetaldehyde, CH₃–CHO, has a heavy carbon, ¹³C, in its CHO group only. The Strecker synthesis turns it into alanine.",
+        "prompt": "Alanine is CH₃–CH(NH₂)–CO₂H. Which of its carbons is ¹³C?",
+        "options": {
+          "a": "The carbon of the CO₂H group",
+          "b": "The carbon of the CH₃ group",
+          "c": "The α carbon, in the middle",
+          "d": "None. It was lost as CO₂"
+        },
+        "key": "c",
+        "hint": "Look at what becomes attached to the heavy carbon, first from ammonia and then from cyanide.",
+        "replies": {
+          "a": "Not quite. Both have a C=O, so they look related. But the aldehyde’s oxygen was replaced early on. Which carbon arrived later, as part of another reagent?",
+          "b": "Not quite. The CH₃ group is the aldehyde’s other carbon. It takes no part. Where did the attacks happen?",
+          "c": "Yes. The aldehyde’s C=O carbon takes the nitrogen and then the cyanide, and it already had the CH₃ and the H. That makes four things, so it is the α carbon.",
+          "d": "Not quite. No carbon is lost on this route. Count them: two in acetaldehyde, one in cyanide, three in alanine."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "From C≡N to CO₂H",
+      "teach": [
+        "The aminonitrile isn’t an amino acid yet. Where the acid group should be, it has C≡N. Heating it in aqueous acid fixes that.",
+        "The carbon stays where it is, and only its partners change."
+      ],
+      "worked_example": [
+        "Follow the last carbon of CH₃–CH(NH₂)–C≡N in hot aqueous acid.",
+        "It starts with three bonds to nitrogen and one to the α carbon.",
+        "Water attacks it, and then water attacks again. Its bonds to nitrogen are replaced by bonds to oxygen.",
+        "That nitrogen leaves as NH₄⁺. The carbon is now CO₂H.",
+        "The other nitrogen, on the α carbon, isn’t touched. It came from ammonia."
+      ],
+      "claims": [
+        "lesson.amino_acid_synthesis.claim.nitrile",
+        "lesson.amino_acid_synthesis.claim.cyanide",
+        "lesson.amino_acid_synthesis.claim.strecker"
+      ],
+      "question": {
+        "id": "lesson.amino_acid_synthesis.forgot_the_ammonia",
+        "prompt": "Propanal, CH₃CH₂–CHO, is mixed with cyanide and a little acid, but someone forgets the ammonia. The product is then heated in aqueous acid. What forms?",
+        "options": {
+          "a": "CH₃CH₂–CH(OH)–CO₂H",
+          "b": "CH₃CH₂–CH(NH₂)–CO₂H",
+          "c": "CH₃CH₂–CH(NH₂)–CHO",
+          "d": "CH₃CH₂–CH₂–CO₂H"
+        },
+        "key": "a",
+        "hint": "Cyanide can still attack. What is left on that carbon if nothing has replaced the oxygen?",
+        "replies": {
+          "a": "Yes. Cyanide attacks the C=O carbon directly, and the oxygen stays as OH. Cyanide still becomes CO₂H. So the nitrogen on the α carbon must come from ammonia, and not from cyanide.",
+          "b": "Not quite. There is some nitrogen in the flask, in cyanide. But what happens to that nitrogen when C≡N is heated in aqueous acid?",
+          "c": "Not quite. Nothing here would make a new CHO group. Follow the nitrile carbon: which atoms replace its nitrogen?",
+          "d": "Not quite. The acid group is right. But what happened to the aldehyde’s oxygen? Nothing here takes it away."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Reading the labels backward",
+      "teach": [
+        "Chemists can check a route by using heavy atoms, which react in the same way but can be found in the product. Each heavy atom shows which reagent supplied that position.",
+        "To read such a result, go one position at a time and ask who brings it."
+      ],
+      "claims": [
+        "lesson.amino_acid_synthesis.claim.strecker",
+        "lesson.amino_acid_synthesis.claim.imine",
+        "lesson.amino_acid_synthesis.claim.nitrile"
+      ],
+      "question": {
+        "id": "lesson.amino_acid_synthesis.which_bottles_were_heavy",
+        "scenario": "Alanine, CH₃–CH(NH₂)–CO₂H, was made by the Strecker synthesis. Some of the starting atoms were heavy.",
+        "table": {
+          "columns": [
+            "Position in alanine",
+            "Heavy?"
+          ],
+          "rows": [
+            [
+              "Nitrogen",
+              "Yes, ¹⁵N"
+            ],
+            [
+              "CO₂H carbon",
+              "Yes, ¹³C"
+            ],
+            [
+              "α carbon",
+              "No"
+            ],
+            [
+              "CH₃ carbon",
+              "No"
+            ]
+          ]
+        },
+        "prompt": "Which starting materials were heavy?",
+        "options": {
+          "a": "Ammonia, and acetaldehyde at its CHO carbon",
+          "b": "Cyanide, at both its carbon and its nitrogen",
+          "c": "Ammonia, and acetaldehyde at its CH₃ carbon",
+          "d": "Ammonia, and cyanide at its carbon only"
+        },
+        "key": "d",
+        "hint": "Take the nitrogen first. Two reagents contain nitrogen. Which one’s nitrogen is still there at the end?",
+        "replies": {
+          "a": "Not quite. Ammonia is right. Now check the heavy carbon. Which position in alanine did the CHO carbon turn into?",
+          "b": "Not quite. Cyanide does bring a carbon to the right place. But does its nitrogen stay in the product?",
+          "c": "Not quite. Ammonia is right. But the table shows an ordinary CH₃ carbon. Which reagent brings the last carbon?",
+          "d": "Yes. The nitrogen on the α carbon comes from ammonia, and the CO₂H carbon from cyanide. Heavy nitrogen in the cyanide would have ended up in NH₄⁺, and not in alanine."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "The malonate route shares the work differently",
+      "teach": [
+        "In the second route, one reagent brings nearly everything. It is a malonate, with two ester groups on one carbon, and that carbon also holds a protected nitrogen. This carbon becomes the α carbon.",
+        "Base takes its H, and it can now attack a primary halide, R–Br. The halide brings only the side chain. Warm aqueous acid then frees the nitrogen and leaves one CO₂H group."
+      ],
+      "claims": [
+        "lesson.amino_acid_synthesis.claim.malonate",
+        "lesson.amino_acid_synthesis.claim.strecker"
+      ],
+      "question": {
+        "id": "lesson.amino_acid_synthesis.count_the_borrowed_carbons",
+        "prompt": "Each route makes CH₃CH₂CH₂–CH(NH₂)–CO₂H. How many of its carbons come from the aldehyde in the Strecker route, and how many from the bromide in the malonate route?",
+        "options": {
+          "a": "3 from the aldehyde, 3 from the bromide",
+          "b": "4 from the aldehyde, 3 from the bromide",
+          "c": "3 from the aldehyde, 4 from the bromide",
+          "d": "5 from the aldehyde, 4 from the bromide"
+        },
+        "key": "b",
+        "hint": "The side chain has three carbons. In each route, who supplies the α carbon?",
+        "replies": {
+          "a": "Not quite. Both do bring the whole side chain. But in one of the routes, that reagent brings one more carbon as well.",
+          "b": "Yes. The aldehyde brings the side chain and the α carbon: butanal, with 4. The bromide brings only the side chain, 3 carbons, because the malonate already has the α carbon.",
+          "c": "Not quite. The two numbers are right, but check which goes where. Which carbon in the aldehyde does cyanide attack, and what does it become?",
+          "d": "Not quite. The product has 5 carbons, and the aldehyde can’t bring all of them. Which reagent brings the CO₂H carbon?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "An α carbon holds a nitrogen, a CO₂H group, a side chain and a hydrogen. Ask who brings each.",
+    "Strecker: the aldehyde brings the α carbon, its H and the side chain. Ammonia brings the nitrogen. Cyanide’s carbon becomes CO₂H.",
+    "Cyanide’s own nitrogen doesn’t stay. It leaves as NH₄⁺.",
+    "Malonate route: the malonate brings the α carbon, the nitrogen and the CO₂H carbon. The halide brings only the side chain."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.amino_acid_synthesis.claim.imine",
+        "lesson.amino_acid_synthesis.claim.strecker",
+        "lesson.amino_acid_synthesis.claim.nitrile"
+      ],
+      "question": {
+        "id": "lesson.amino_acid_synthesis.an_amine_for_ammonia",
+        "prompt": "Formaldehyde, H₂C=O, is treated with methylamine, CH₃NH₂, and cyanide. The product is heated in aqueous acid. What forms?",
+        "options": {
+          "a": "H₂N–CH(CH₃)–CO₂H",
+          "b": "CH₃NH–CH₂–CO₂H",
+          "c": "H₂N–CH₂–CO–NHCH₃",
+          "d": "CH₃NH–CH₂–CH₂–CO₂H"
+        },
+        "key": "b",
+        "hint": "Methylamine does ammonia’s job here. Put it where ammonia’s nitrogen would be, and keep what is attached to it.",
+        "replies": {
+          "a": "Not quite. Here the CH₃ has become a side chain. In methylamine, it is attached to nitrogen. Does anything in this route break that bond?",
+          "b": "Yes. Formaldehyde’s carbon becomes the α carbon, with two H. Methylamine brings the nitrogen and its CH₃. Cyanide’s carbon becomes CO₂H. The product is an amino acid with a methyl group on nitrogen.",
+          "c": "Not quite. This needs two different nitrogens in the product. Which reagent’s nitrogen leaves during the heating?",
+          "d": "Not quite. Count the carbons between nitrogen and CO₂H. Formaldehyde brings only one."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.amino_acid_synthesis.claim.reductive",
+        "lesson.amino_acid_synthesis.claim.hydride"
+      ],
+      "question": {
+        "id": "lesson.amino_acid_synthesis.the_fourth_thing",
+        "scenario": "A third route starts with pyruvic acid, CH₃–CO–CO₂H. With ammonia, the C=O in the middle becomes C=N. Then NaBD₄, which delivers D⁻ in place of H⁻, turns C=N into a single bond. The product is alanine.",
+        "prompt": "Where does the deuterium end up, and what does it stand in for?",
+        "options": {
+          "a": "On nitrogen, in place of ammonia’s H",
+          "b": "On the CO₂H carbon, in place of its OH",
+          "c": "On the CH₃ carbon, in place of one H",
+          "d": "On the α carbon, in place of the usual H"
+        },
+        "key": "d",
+        "hint": "Name the four things on alanine’s α carbon. Which three are already in place before the last step?",
+        "replies": {
+          "a": "Not quite. NaBD₄ delivers D with two electrons, so it goes to an atom that is short of them. In C=N, which atom is that?",
+          "b": "Not quite. The CO₂H group is already finished and isn’t changed here. Look at the double bond that the last step removes.",
+          "c": "Not quite. The CH₃ group takes no part. Look at the double bond that the last step removes.",
+          "d": "Yes. The keto acid brings the CH₃, the α carbon and the CO₂H, and ammonia brings the nitrogen. Only the hydrogen is missing. D⁻ attacks the carbon of C=N and supplies it."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "5d.strecker_carbon_source",
+    "5d.gabriel_nitrogen_source"
+  ]
+}

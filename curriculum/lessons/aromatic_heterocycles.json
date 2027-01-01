@@ -1,0 +1,351 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.aromatic_heterocycles",
+  "category": "5D",
+  "topic": "aromatic_heterocycles",
+  "title": "Does this lone pair count?",
+  "minutes": 8,
+  "goal": "Count the π electrons of a ring that contains nitrogen or oxygen, and predict whether its nitrogen can take a proton.",
+  "mix_up": "Counting every lone pair in the ring as part of the aromatic system, or counting none of them.",
+  "conventions": [
+    "“Lone pair in the ring system” means a pair in a p orbital that is shared around the ring. An “outside” pair lies flat in the plane of the ring and points away from it."
+  ],
+  "sources": [
+    {
+      "id": "os_org_15_3",
+      "title": "Organic Chemistry, 15.3 Aromaticity and the Hückel 4n + 2 Rule",
+      "url": "https://openstax.org/books/organic-chemistry/pages/15-3-aromaticity-and-the-huckel-4n-2-rule"
+    },
+    {
+      "id": "os_org_15_5",
+      "title": "Organic Chemistry, 15.5 Aromatic Heterocycles: Pyridine and Pyrrole",
+      "url": "https://openstax.org/books/organic-chemistry/pages/15-5-aromatic-heterocycles-pyridine-and-pyrrole"
+    },
+    {
+      "id": "os_org_24_9",
+      "title": "Organic Chemistry, 24.9 Heterocyclic Amines",
+      "url": "https://openstax.org/books/organic-chemistry/pages/24-9-heterocyclic-amines"
+    },
+    {
+      "id": "os_org_24_3",
+      "title": "Organic Chemistry, 24.3 Basicity of Amines",
+      "url": "https://openstax.org/books/organic-chemistry/pages/24-3-basicity-of-amines"
+    },
+    {
+      "id": "os_org_15_6",
+      "title": "Organic Chemistry, 15.6 Polycyclic Aromatic Compounds",
+      "url": "https://openstax.org/books/organic-chemistry/pages/15-6-polycyclic-aromatic-compounds"
+    },
+    {
+      "id": "os_org_28_1",
+      "title": "Organic Chemistry, 28.1 Nucleotides and Nucleic Acids",
+      "url": "https://openstax.org/books/organic-chemistry/pages/28-1-nucleotides-and-nucleic-acids"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.aromatic_heterocycles.claim.rule",
+      "text": "A ring is aromatic only if it is flat, has a p orbital on every ring atom and holds 4n + 2 π electrons, such as 2, 6 or 10. Flat rings with 4 or 8 can’t be aromatic.",
+      "sources": [
+        "os_org_15_3"
+      ]
+    },
+    {
+      "id": "lesson.aromatic_heterocycles.claim.double",
+      "text": "A ring nitrogen in a double bond gives one π electron. Its lone pair lies in the plane of the ring, outside the π system.",
+      "sources": [
+        "os_org_15_5"
+      ]
+    },
+    {
+      "id": "lesson.aromatic_heterocycles.claim.single",
+      "text": "A ring nitrogen with only single bonds, as in pyrrole, gives both electrons of its lone pair to the π system.",
+      "sources": [
+        "os_org_15_5"
+      ]
+    },
+    {
+      "id": "lesson.aromatic_heterocycles.claim.five_ring",
+      "text": "Imidazole is a five-membered ring with one nitrogen of each kind and six π electrons.",
+      "sources": [
+        "os_org_15_5"
+      ]
+    },
+    {
+      "id": "lesson.aromatic_heterocycles.claim.proton",
+      "text": "Protonating pyrrole’s nitrogen would destroy its aromaticity, so pyrrole isn’t basic. Pyridine is a much stronger base.",
+      "sources": [
+        "os_org_24_9"
+      ]
+    },
+    {
+      "id": "lesson.aromatic_heterocycles.claim.pka",
+      "text": "The pKa values of the protonated rings are about 5.3 for pyridine, 0.4 for pyrrole and 7.0 for imidazole. A higher value means a stronger base.",
+      "sources": [
+        "os_org_24_3"
+      ]
+    },
+    {
+      "id": "lesson.aromatic_heterocycles.claim.purine",
+      "text": "Adenine is built on purine. Purine has three nitrogens like pyridine’s and one like pyrrole’s.",
+      "sources": [
+        "os_org_24_9",
+        "os_org_15_6"
+      ]
+    },
+    {
+      "id": "lesson.aromatic_heterocycles.claim.sugar",
+      "text": "In a nucleoside, the sugar is attached to a nitrogen of the base.",
+      "sources": [
+        "os_org_28_1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "One nitrogen, two kinds of electrons",
+      "teach": [
+        "In an aromatic ring, every atom has a p orbital standing above and below the ring. The electrons in those orbitals are the π electrons. Their number has to be 2, 6, 10 and so on.",
+        "In pyridine, a ring of five carbons and one nitrogen, each atom puts one electron into its p orbital. Nitrogen also has a lone pair, but its p orbital is already in use. So the pair sits in a different orbital, flat in the plane of the ring and pointing outward."
+      ],
+      "diagram_wanted": "Pyridine seen from the side and a little above. Six vertical p orbitals, one on each ring atom. On nitrogen, one extra orbital lying flat in the plane and pointing out, holding two dots.",
+      "claims": [
+        "lesson.aromatic_heterocycles.claim.rule",
+        "lesson.aromatic_heterocycles.claim.double"
+      ],
+      "question": {
+        "id": "lesson.aromatic_heterocycles.the_count_of_eight",
+        "scenario": "A student says: “Pyridine has three double bonds, which makes 6 π electrons. Nitrogen’s lone pair adds 2 more. That is 8, so pyridine isn’t aromatic.”",
+        "prompt": "What is wrong with this argument?",
+        "options": {
+          "a": "The lone pair lies in the ring’s plane, so it isn’t a π pair",
+          "b": "Nitrogen gives no π electrons, so the total is only five",
+          "c": "Eight is an allowed number, so the ring is aromatic after all",
+          "d": "The lone pair counts as one electron, so the total is seven"
+        },
+        "key": "a",
+        "hint": "The student added up two sets of electrons. Do both sets sit above and below the ring?",
+        "replies": {
+          "a": "Yes. Only electrons in the p orbitals count, and nitrogen has one of those. The total is 6, so pyridine is aromatic. The lone pair is real, but it is somewhere else.",
+          "b": "Not quite. Five would break the rule as well. Look at the double bond that nitrogen is part of. Who supplies its two π electrons?",
+          "c": "Not quite. The allowed numbers go up by four, starting from 2. Is 8 one of them? Check the counting first.",
+          "d": "Not quite. A lone pair is always two electrons. The question is where those two sit."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "When the lone pair is needed",
+      "teach": [
+        "Now take a ring atom that has only single bonds within the ring. It has no double bond to put an electron in its p orbital. So a lone pair goes there instead, and it gives two electrons.",
+        "Ask each nitrogen, oxygen or sulfur one question: is it in a double bond of the ring? If so, count 1. If not, count 2."
+      ],
+      "worked_example": [
+        "Oxazole is a flat five-membered ring with one oxygen, one nitrogen and three carbons. It has a C=N bond and a C=C bond.",
+        "Carbons: three, each in a double bond, so 3 electrons.",
+        "Nitrogen: in the C=N bond, so 1. Its lone pair stays outside.",
+        "Oxygen: only single bonds, so 2, from one of its two lone pairs.",
+        "Total: 3 + 1 + 2 = 6. Oxazole is aromatic."
+      ],
+      "claims": [
+        "lesson.aromatic_heterocycles.claim.single",
+        "lesson.aromatic_heterocycles.claim.double",
+        "lesson.aromatic_heterocycles.claim.rule",
+        "lesson.aromatic_heterocycles.claim.five_ring"
+      ],
+      "question": {
+        "id": "lesson.aromatic_heterocycles.work_back_to_the_nitrogens",
+        "prompt": "Pyrazole is flat and aromatic, with three carbons and two nitrogens in a ring. Its π electrons add up to 6, and each carbon supplies one. What are the nitrogens like?",
+        "options": {
+          "a": "Each is double-bonded to a neighbor",
+          "b": "Each has single bonds only",
+          "c": "One is double-bonded, the other has single bonds only",
+          "d": "One is double-bonded, the other is triple-bonded"
+        },
+        "key": "c",
+        "hint": "How many electrons are left for the two nitrogens to supply? What can each kind of nitrogen give?",
+        "replies": {
+          "a": "Not quite. Two nitrogens like that would give 1 + 1. Add that to the carbons. Does the ring reach 6?",
+          "b": "Not quite. Two nitrogens like that would give 2 + 2. Add that to the carbons. Is the total still 6?",
+          "c": "Yes. The carbons give 3, so the nitrogens must give 3, which is 1 + 2. Any ring like this has one nitrogen of each kind. The one with single bonds usually carries an H.",
+          "d": "Not quite. A flat five-membered aromatic ring has no triple bonds. Use the two kinds of nitrogen that you know, and make the total 6."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Which lone pair can take a proton?",
+      "teach": [
+        "To hold H⁺, a nitrogen must share two electrons with it. An outside pair is free to do this, and the π electrons aren’t disturbed.",
+        "A pair inside the ring system is already busy. If it bonded to H⁺, it would leave the p orbitals, and the ring would no longer be aromatic. That costs a lot of energy, so such a nitrogen hardly takes a proton at all."
+      ],
+      "claims": [
+        "lesson.aromatic_heterocycles.claim.proton",
+        "lesson.aromatic_heterocycles.claim.double",
+        "lesson.aromatic_heterocycles.claim.rule"
+      ],
+      "question": {
+        "id": "lesson.aromatic_heterocycles.pyridine_after_a_proton",
+        "prompt": "Pyridine takes up H⁺ and becomes the pyridinium ion, with an N–H bond and a charge of 1+. How many π electrons does its ring have now?",
+        "options": {
+          "a": "4, because the proton took two of them",
+          "b": "5, because the ring has a positive charge",
+          "c": "6, because the proton used another pair",
+          "d": "8, because the N–H bond adds two more"
+        },
+        "key": "c",
+        "hint": "Which pair of electrons now holds the proton? Was that pair part of your count before?",
+        "replies": {
+          "a": "Not quite. The proton does use two electrons. But which two? Go back to where pyridine’s lone pair was pointing.",
+          "b": "Not quite. The charge comes from adding a proton, H⁺. Has any electron left the molecule?",
+          "c": "Yes. H⁺ bonds to the outside pair, in the plane of the ring. The six electrons in the p orbitals stay as they were, so pyridinium is still aromatic.",
+          "d": "Not quite. The N–H bond lies in the plane of the ring. Do electrons there count as π electrons?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Put numbers on it",
+      "teach": [
+        "The pKa of the protonated ring measures how well a nitrogen holds H⁺. When the pH is lower than this pKa, most of the rings carry the proton. When it is higher, most don’t.",
+        "The pattern follows the lone pairs. Rings with an outside pair have values that matter in water. A ring whose only pair is inside has a value near zero."
+      ],
+      "claims": [
+        "lesson.aromatic_heterocycles.claim.pka",
+        "lesson.aromatic_heterocycles.claim.proton"
+      ],
+      "question": {
+        "id": "lesson.aromatic_heterocycles.charged_at_ph_four",
+        "table": {
+          "columns": [
+            "Ring",
+            "Its nitrogens",
+            "pKa of the protonated ring"
+          ],
+          "rows": [
+            [
+              "1, pyridine",
+              "One, in C=N",
+              "5.3"
+            ],
+            [
+              "2, pyrrole",
+              "One, with only single bonds",
+              "0.4"
+            ],
+            [
+              "3, imidazole",
+              "One of each kind",
+              "7.0"
+            ]
+          ]
+        },
+        "prompt": "All three are dissolved in water at pH 4.0. Which are mostly positively charged?",
+        "options": {
+          "a": "Ring 2 only",
+          "b": "Rings 1 and 3",
+          "c": "Ring 3 only",
+          "d": "Rings 1, 2 and 3"
+        },
+        "key": "b",
+        "hint": "Compare pH 4.0 with each pKa. At which side of the pKa does the proton stay on?",
+        "replies": {
+          "a": "Not quite. This turns the rule around. A low pKa means that the ring gives its proton up easily. At pH 4, would it keep one?",
+          "b": "Yes. Both values are above 4, so most of these rings hold a proton. Each has a nitrogen with an outside pair. Ring 2 would need a pH near 0 to be half charged, because its only pair is part of the ring system.",
+          "c": "Not quite. Ring 3 holds its proton the best, but it isn’t the only one. Compare the pH with the other values too.",
+          "d": "Not quite. Having a lone pair isn’t enough. What is ring 2’s only pair doing?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Count only electrons in p orbitals, above and below the ring.",
+    "A nitrogen in a ring double bond gives 1 electron. Its lone pair is outside and can take a proton.",
+    "An atom with only single bonds in the ring gives 2 electrons from a lone pair. That pair is busy and hardly takes a proton.",
+    "Then check the total: 2, 6 or 10 can be aromatic. 4 or 8 can’t."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.aromatic_heterocycles.claim.rule",
+        "lesson.aromatic_heterocycles.claim.single"
+      ],
+      "question": {
+        "id": "lesson.aromatic_heterocycles.a_seven_membered_ring",
+        "scenario": "1H-Azepine is a ring of seven atoms: six carbons, in three C=C bonds, and one N–H.",
+        "prompt": "If this ring were perfectly flat, with nitrogen’s lone pair in a p orbital, would it be aromatic?",
+        "options": {
+          "a": "Yes, because its three double bonds give 6 π electrons",
+          "b": "Yes, because every atom in it has a p orbital",
+          "c": "No, because a ring of seven atoms is never aromatic",
+          "d": "No, because it would hold 8 π electrons"
+        },
+        "key": "d",
+        "hint": "Count the double bonds first. Then decide what this nitrogen adds.",
+        "replies": {
+          "a": "Not quite. The double bonds do give 6. But this nitrogen isn’t in any of them. What would its lone pair add?",
+          "b": "Not quite. That is one of the conditions, and it would be met. What else does the rule ask for?",
+          "c": "Not quite. The rule counts electrons, not atoms. Work out the number for this ring.",
+          "d": "Yes. Three double bonds give 6, and a nitrogen with only single bonds adds 2. That makes 8, which isn’t allowed. Having an N–H in the ring helps only when the total comes out right, as in a five-membered ring."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.aromatic_heterocycles.claim.purine",
+        "lesson.aromatic_heterocycles.claim.sugar",
+        "lesson.aromatic_heterocycles.claim.double",
+        "lesson.aromatic_heterocycles.claim.single"
+      ],
+      "question": {
+        "id": "lesson.aromatic_heterocycles.adenine_in_dna",
+        "scenario": "The double ring of adenine is flat and aromatic. It holds four nitrogens, numbered 1, 3, 7 and 9. In DNA, N9 is attached to the sugar.",
+        "table": {
+          "columns": [
+            "Nitrogen",
+            "Bonds"
+          ],
+          "rows": [
+            [
+              "N1",
+              "One double, one single"
+            ],
+            [
+              "N3",
+              "One double, one single"
+            ],
+            [
+              "N7",
+              "One double, one single"
+            ],
+            [
+              "N9",
+              "Three single"
+            ]
+          ]
+        },
+        "prompt": "How many of these four nitrogens have a lone pair that points outward, in the plane of the rings?",
+        "options": {
+          "a": "One",
+          "b": "Two",
+          "c": "Three",
+          "d": "Four"
+        },
+        "key": "c",
+        "hint": "Sort the four nitrogens by your one question. Which answer leaves the pair outside?",
+        "replies": {
+          "a": "Not quite. One is the number of nitrogens of the other kind. Which kind keeps its lone pair out of the π system?",
+          "b": "Not quite. Go through the table row by row, and ask of each nitrogen whether it is in a double bond of the ring.",
+          "c": "Yes. N1, N3 and N7 are each in a C=N bond, so their lone pairs are outside. They can hold a proton or a hydrogen bond. N9 has only single bonds, and its pair is part of the ring system.",
+          "d": "Not quite. All four have a lone pair, but one of them is needed for the π electrons. Which nitrogen has no double bond?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "5d.aromatic_electron_rule",
+    "5d.pyridine_vs_pyrrole_basicity"
+  ]
+}
