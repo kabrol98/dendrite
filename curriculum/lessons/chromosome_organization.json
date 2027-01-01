@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "content_status": "awaiting-blind-check",
+  "content_status": "source-checked",
   "id": "lesson.chromosome_organization",
   "category": "1B",
   "topic": "chromosome_organization",
@@ -158,7 +158,7 @@
       "question": {
         "id": "lesson.chromosome_organization.was_opening_needed",
         "scenario": "A gene is intact but silent in one cell type, and a nucleosome sits on its promoter. Researchers move the nucleosome away, and there is still no RNA. Then they also add a transcription factor that these cells lack, and RNA appears.",
-        "prompt": "Which further test would show whether the gene needed its promoter to be opened at all?",
+        "prompt": "Which further test would show whether moving the nucleosome was needed at all?",
         "options": {
           "a": "Move the nucleosome in silent cells, without adding the factor",
           "b": "Read the gene's sequence after both treatments",
@@ -166,11 +166,11 @@
           "d": "Take the factor away again after both treatments"
         },
         "key": "c",
-        "hint": "List the treatments that have been tried so far. Which one hasn't been tried alone?",
+        "hint": "To find out whether a step is needed, what would you compare?",
         "replies": {
           "a": "Not quite. What happened the first time the nucleosome was moved by itself?",
           "b": "Not quite. A sequence shows whether the gene has changed. Would it show whether RNA is made?",
-          "c": "Yes. If the factor alone gives RNA, the opening wasn't needed. If it gives none, the gene needs both. The two treatments together can't tell you that.",
+          "c": "Yes. If the factor alone gives RNA, moving the nucleosome wasn't needed, perhaps because the factor can open the promoter itself. If it gives none, the gene needs both. The two treatments together can't tell you that.",
           "d": "Not quite. That shows whether the factor has to stay. What would it tell you about the nucleosome?"
         }
       }
