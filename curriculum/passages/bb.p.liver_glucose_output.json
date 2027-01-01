@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.liver_glucose_output",
+  "section": "BB",
+  "title": "What limits glucose output from liver cells",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_ap_24_2",
+      "title": "Anatomy and Physiology 2e, 24.2 Carbohydrate Metabolism",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-2-carbohydrate-metabolism"
+    },
+    {
+      "id": "os_ap_24_3",
+      "title": "Anatomy and Physiology 2e, 24.3 Lipid Metabolism",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-3-lipid-metabolism"
+    },
+    {
+      "id": "os_bio_7_7",
+      "title": "Biology 2e, 7.7 Regulation of Cellular Respiration",
+      "url": "https://openstax.org/books/biology-2e/pages/7-7-regulation-of-cellular-respiration"
+    },
+    {
+      "id": "os_bio_9_3",
+      "title": "Biology 2e, 9.3 Response to the Signal",
+      "url": "https://openstax.org/books/biology-2e/pages/9-3-response-to-the-signal"
+    },
+    {
+      "id": "os_org_17_7",
+      "title": "Organic Chemistry, 17.7 Oxidation of Alcohols",
+      "url": "https://openstax.org/books/organic-chemistry/pages/17-7-oxidation-of-alcohols"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Between meals, the liver makes glucose from smaller molecules and releases it into the blood. Lactate enters this pathway by being oxidized to pyruvate, which is then turned into oxaloacetate and phosphoenolpyruvate. Glycerol is given a phosphate group and then oxidized to dihydroxyacetone phosphate, which enters further along. Both routes then share the same steps to glucose."
+    },
+    {
+      "kind": "text",
+      "text": "Researchers isolated liver cells from mice that had gone without food long enough to use up their glycogen. They gave the cells one fuel at a time and measured how much glucose appeared in the medium over six hours. Some cells also received glucagon, either alone or with one of two compounds, M and N, that each interfere with the pathway in a different way. The cells stayed alive and used oxygen in every trial. Table 1 shows the results."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Glucose released (µmol per gram of cells per hour)",
+      "columns": [
+        "Fuel",
+        "No addition",
+        "Glucagon",
+        "Glucagon + M",
+        "Glucagon + N"
+      ],
+      "rows": [
+        [
+          "None",
+          "2",
+          "2",
+          "2",
+          "2"
+        ],
+        [
+          "Lactate",
+          "20",
+          "50",
+          "4",
+          "18"
+        ],
+        [
+          "Pyruvate",
+          "20",
+          "48",
+          "4",
+          "46"
+        ],
+        [
+          "Glycerol",
+          "24",
+          "40",
+          "40",
+          "20"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "With lactate as the fuel, output rose by a small amount within minutes of adding glucagon. Most of the rise came after the first hour. When the cells were first treated with a drug that blocks translation, the small early rise still took place but the later one did not. An inhibitor of protein kinase A removed both."
+    },
+    {
+      "kind": "text",
+      "text": "In a last experiment, cells were given lactate and glucagon together with a drug that stops fatty acids from entering the mitochondria. Glucose output fell from 50 to 25 µmol per gram per hour, and the level of ATP in the cells also fell. Making one molecule of glucose from lactate uses 4 ATP and 2 GTP, which count together as 6 ATP equivalents."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.liver_glucose_output.q1",
+      "topic": "glucose_pathways",
+      "subtopic": "Gluconeogenesis",
+      "needs_passage": true,
+      "prompt": "Based on Table 1, which step is compound M most likely to block?",
+      "options": {
+        "a": "Oxaloacetate to phosphoenolpyruvate",
+        "b": "Fructose 1,6-bisphosphate to fructose 6-phosphate",
+        "c": "Lactate to pyruvate",
+        "d": "Glucose 6-phosphate to glucose"
+      },
+      "key": "a",
+      "hint": "Which fuels can still be turned into glucose, and where does each one join the pathway?",
+      "explanation": "M nearly stops glucose output from lactate and pyruvate but has no effect on output from glycerol. So the blocked step comes before glycerol joins, which rules out the last steps to glucose, shared by all three fuels. It must also come after pyruvate, because cells given pyruvate directly are blocked too. Turning oxaloacetate into phosphoenolpyruvate is the only step listed that lies in this stretch.",
+      "sources": [
+        "os_ap_24_2"
+      ]
+    },
+    {
+      "id": "bb.p.liver_glucose_output.q2",
+      "topic": "glucose_pathways",
+      "subtopic": "NAD⁺ and redox balance",
+      "needs_passage": true,
+      "prompt": "Which action of compound N would best explain its effects in Table 1?",
+      "options": {
+        "a": "It blocks the step that turns pyruvate into oxaloacetate",
+        "b": "It blocks the step that removes phosphate from glucose 6-phosphate",
+        "c": "It blocks the carrier that brings lactate into the cell",
+        "d": "It turns most of the NAD⁺ in the cytoplasm into NADH"
+      },
+      "key": "d",
+      "hint": "Which fuels must be oxidized before they can join the pathway?",
+      "explanation": "N lowers output from lactate and glycerol but hardly changes output from pyruvate. Lactate and glycerol both have to be oxidized on their way in, and those steps pass electrons to NAD⁺. If most NAD⁺ has become NADH, both are held back, while pyruvate has no such step to pass. Blocking the lactate carrier would not affect glycerol. Blocking either of the other two steps would lower output from pyruvate as well.",
+      "sources": [
+        "os_ap_24_2",
+        "os_org_17_7"
+      ]
+    },
+    {
+      "id": "bb.p.liver_glucose_output.q3",
+      "topic": "metabolic_regulation",
+      "subtopic": "Hormone control of metabolism",
+      "needs_passage": true,
+      "prompt": "What best explains most of the rise in glucose output that glucagon causes with lactate?",
+      "options": {
+        "a": "A channel opened by glucagon lets more lactate flow into the cells",
+        "b": "A kinase cascade leads the cells to make more of certain enzymes",
+        "c": "A kinase adds phosphate to enzymes that the cells already contain",
+        "d": "A receptor for glucagon enters the nucleus and turns on genes itself"
+      },
+      "key": "b",
+      "hint": "Separate the early rise from the later one. Which treatments remove the later one?",
+      "explanation": "Most of the rise comes after the first hour and is lost when translation is blocked, so it needs newly made protein. It also needs protein kinase A, so a kinase must start the chain of events that leads to the new enzymes. Adding phosphate to enzymes already present is fast and doesn't need translation. It can account for the small early rise but not for most of the effect. Glucagon is a peptide that binds a receptor on the cell surface, and that receptor stays in the membrane.",
+      "sources": [
+        "os_bio_9_3"
+      ]
+    },
+    {
+      "id": "bb.p.liver_glucose_output.q4",
+      "topic": "bioenergetics",
+      "subtopic": "ATP cost of synthesis",
+      "needs_passage": true,
+      "prompt": "In the last experiment, by about how much did the drug lower the energy spent on making glucose, in µmol of ATP equivalents per gram of cells per hour?",
+      "options": {
+        "a": "25",
+        "b": "75",
+        "c": "150",
+        "d": "300"
+      },
+      "key": "c",
+      "hint": "How much less glucose was made, and what does each glucose cost?",
+      "explanation": "Output fell by 50 − 25 = 25 µmol of glucose per gram per hour. Each glucose costs 4 ATP and 2 GTP, or 6 ATP equivalents, so the cells spent 25 × 6 = 150 µmol less. The answer 300 is the whole cost before the drug was added, and 25 is the fall in glucose itself. Burning fatty acids normally helps to supply this energy, which fits the fall in ATP when they can't enter the mitochondria.",
+      "sources": [
+        "os_ap_24_3"
+      ]
+    },
+    {
+      "id": "bb.p.liver_glucose_output.q5",
+      "topic": "metabolic_regulation",
+      "subtopic": "Muscle and liver glycogen",
+      "needs_passage": false,
+      "prompt": "Muscle stores more glycogen than the liver does. Why can't muscle release this store into the blood as glucose?",
+      "options": {
+        "a": "Muscle lacks the enzyme that breaks the bonds between glucose units in glycogen",
+        "b": "Muscle glycogen is built from a sugar that other tissues are unable to use",
+        "c": "Muscle lacks the enzyme that removes the phosphate from glucose 6-phosphate",
+        "d": "Muscle turns its glycogen into fatty acids before its cells can release it"
+      },
+      "key": "c",
+      "hint": "In what form does a glucose unit leave glycogen? Can that form cross the cell membrane?",
+      "explanation": "Glycogen breakdown gives glucose 1-phosphate, which becomes glucose 6-phosphate. The charged phosphate keeps this molecule inside the cell. The liver has glucose 6-phosphatase, which removes the phosphate so that glucose can leave. Muscle does not, so it uses its glycogen for its own needs. Muscle does break its glycogen down, as it must when it contracts hard.",
+      "sources": [
+        "os_bio_7_7",
+        "os_ap_24_2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.bat_autumn_fuel",
+  "section": "BB",
+  "title": "How a small bat prepares for long flights",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_ap_24_3",
+      "title": "Anatomy and Physiology 2e, 24.3 Lipid Metabolism",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-3-lipid-metabolism"
+    },
+    {
+      "id": "os_bio_7_4",
+      "title": "Biology 2e, 7.4 Oxidative Phosphorylation",
+      "url": "https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A 30 g bat spends the summer near its roost and flies hundreds of kilometers each autumn. Researchers kept captive bats for six weeks in either summer or autumn day lengths, with the same food. Each bat then flew for ten minutes in a closed chamber, two hours after its last meal. Oxygen use and carbon dioxide output showed how much fat it burned. Both groups used energy at 0.036 kcal/min in flight. Summer bats burned 1.2 mg of fat per minute, and autumn bats burned 3.0 mg. Burning 1 g of fat releases about 9 kcal."
+    },
+    {
+      "kind": "text",
+      "text": "To find the cause, the researchers took small pieces of fat tissue from both groups and measured how quickly they released fatty acids. The pieces were given nothing, epinephrine, or epinephrine with insulin, at the levels found in blood during flight after a meal. Figure 1 shows the results."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Fatty acids released by pieces of fat tissue, per gram of tissue",
+      "style": "bar",
+      "x": {
+        "label": "Hormones added"
+      },
+      "y": {
+        "label": "Release",
+        "unit": "nmol/min",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Summer",
+          "points": [
+            {
+              "category": "Nothing",
+              "y": 10
+            },
+            {
+              "category": "Epinephrine",
+              "y": 50
+            },
+            {
+              "category": "Epinephrine + insulin",
+              "y": 14
+            }
+          ]
+        },
+        {
+          "name": "Autumn",
+          "points": [
+            {
+              "category": "Nothing",
+              "y": 10
+            },
+            {
+              "category": "Epinephrine",
+              "y": 51
+            },
+            {
+              "category": "Epinephrine + insulin",
+              "y": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "They also gave pieces of flight muscle a plentiful supply of one of two kinds of fatty acid. Long ones need a carrier system to enter mitochondria. Those of eight carbons enter without it. Once inside, both are broken down to acetyl CoA by the same pathway. All of the muscle pieces were kept at 37 °C with plenty of oxygen. Table 1 shows the rates."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Acetyl CoA made from fatty acids by flight muscle (nmol per gram per minute)",
+      "columns": [
+        "Group",
+        "Long fatty acids",
+        "Eight-carbon fatty acids"
+      ],
+      "rows": [
+        [
+          "Summer",
+          "20",
+          "60"
+        ],
+        [
+          "Autumn",
+          "50",
+          "62"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Finally, the researchers compared fat with glycogen as a fuel to carry. Cells store about 3 g of water with each gram of glycogen, and burning that gram releases about 4 kcal. Fat is stored with almost no water. The muscles of both groups held equal amounts of glycogen."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.bat_autumn_fuel.q1",
+      "topic": "fuel_integration",
+      "subtopic": "Fuel use in exercise",
+      "needs_passage": true,
+      "prompt": "What share of the energy used in flight by autumn bats came from fat?",
+      "options": {
+        "a": "30%",
+        "b": "45%",
+        "c": "75%",
+        "d": "90%"
+      },
+      "key": "c",
+      "hint": "Turn milligrams of fat per minute into kcal per minute.",
+      "explanation": "Autumn bats burned 3.0 mg, or 0.003 g, of fat per minute. At 9 kcal/g that is 0.027 kcal/min. They used 0.036 kcal/min in all, so the share is 0.027 ÷ 0.036 = 75%. The same sum for summer bats, which burned 1.2 mg/min, gives 30%. The difference between the groups is 45 points.",
+      "sources": [
+        "os_ap_24_3"
+      ]
+    },
+    {
+      "id": "bb.p.bat_autumn_fuel.q2",
+      "topic": "fat_and_protein_metabolism",
+      "subtopic": "Fatty acid oxidation",
+      "needs_passage": true,
+      "prompt": "Based on Figure 1 and Table 1, which change best explains why autumn bats burn more fat in flight?",
+      "options": {
+        "a": "More long fatty acids can enter muscle mitochondria",
+        "b": "More fatty acids can be broken down inside mitochondria",
+        "c": "More fatty acids are released when epinephrine rises",
+        "d": "More fatty acids are released when insulin is present"
+      },
+      "key": "a",
+      "hint": "Which measurements differ between the groups, and which are nearly the same?",
+      "explanation": "Fat tissue from both groups released fatty acids at almost the same rate with each mixture of hormones, so a change in release is unlikely. Muscle from both groups made acetyl CoA from eight-carbon fatty acids at nearly the same rate, 60 and 62, which argues against a general rise in breakdown inside mitochondria. Only the rate with long fatty acids rose sharply, from 20 to 50. Only these need the carrier system, so greater entry is the best explanation. Entry itself was not measured, so this is not proof.",
+      "sources": [
+        "os_ap_24_3"
+      ]
+    },
+    {
+      "id": "bb.p.bat_autumn_fuel.q3",
+      "topic": "fuel_integration",
+      "subtopic": "Hormone control of metabolism",
+      "needs_passage": true,
+      "prompt": "In Figure 1, about what share of the rise caused by epinephrine does insulin cancel in summer bats?",
+      "options": {
+        "a": "10%",
+        "b": "28%",
+        "c": "72%",
+        "d": "90%"
+      },
+      "key": "d",
+      "hint": "First find the rise above the rate with nothing added, with and without insulin.",
+      "explanation": "Epinephrine alone raises release from 10 to 50, a rise of 40. With insulin the rate is 14, a rise of only 4. So insulin cancels 36 of 40, or 90%. This is the usual action of insulin: it holds fat in storage after a meal. The answer 72% compares 36 with the whole rate of 50, including the 10 released with nothing added, and 10% is the part of the rise that remains.",
+      "sources": [
+        "os_ap_24_3"
+      ]
+    },
+    {
+      "id": "bb.p.bat_autumn_fuel.q4",
+      "topic": "fuel_integration",
+      "subtopic": "Fuel storage",
+      "needs_passage": true,
+      "prompt": "Suppose an autumn bat flies for 100 minutes at the rates measured. What mass of glycogen, with its water, would supply as much energy as the fat it burns?",
+      "options": {
+        "a": "0.3 g",
+        "b": "0.7 g",
+        "c": "2.1 g",
+        "d": "2.7 g"
+      },
+      "key": "d",
+      "hint": "How much energy does 1 g of wet glycogen hold?",
+      "explanation": "In 100 minutes the bat burns 100 × 3.0 mg = 0.3 g of fat, which releases 0.3 × 9 = 2.7 kcal. That takes 2.7 ÷ 4, or about 0.7 g, of dry glycogen. Each gram brings 3 g of water, so 4 g of wet glycogen holds 4 kcal, or 1 kcal per gram. The mass is 2.7 g, nine times that of the fat. For a 30 g animal that flies far, this is a heavy load.",
+      "sources": [
+        "os_ap_24_3"
+      ]
+    },
+    {
+      "id": "bb.p.bat_autumn_fuel.q5",
+      "topic": "oxidative_phosphorylation",
+      "subtopic": "Electron carriers",
+      "needs_passage": false,
+      "prompt": "Four rounds of fatty acid breakdown yield four NADH and four FADH₂. How many O₂ molecules are needed to accept all the electrons from these carriers?",
+      "options": {
+        "a": "2",
+        "b": "4",
+        "c": "8",
+        "d": "16"
+      },
+      "key": "b",
+      "hint": "How many electrons does each carrier bring, and how many turn one O₂ into water?",
+      "explanation": "Each NADH and each FADH₂ brings two electrons, so the eight carriers bring 16. At the end of the electron transport chain, one O₂ takes up four electrons and four H⁺ to form two H₂O. So 16 ÷ 4 = 4 O₂ are needed. The answer 8 gives each O₂ only two electrons, which is enough for one oxygen atom.",
+      "sources": [
+        "os_bio_7_4"
+      ]
+    }
+  ]
+}

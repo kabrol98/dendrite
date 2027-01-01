@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.cooled_starch",
+  "section": "BB",
+  "title": "Cooking, cooling and digesting two starches",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_ap_23_7",
+      "title": "Anatomy and Physiology 2e, 23.7 Chemical Digestion and Absorption: A Closer Look",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-7-chemical-digestion-and-absorption-a-closer-look"
+    },
+    {
+      "id": "os_bio_3_2",
+      "title": "Biology 2e, 3.2 Carbohydrates",
+      "url": "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
+    },
+    {
+      "id": "os_bio_6_5",
+      "title": "Biology 2e, 6.5 Enzymes",
+      "url": "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
+    },
+    {
+      "id": "os_org_25_9",
+      "title": "Organic Chemistry, 25.9 Polysaccharides and Their Synthesis",
+      "url": "https://openstax.org/books/organic-chemistry/pages/25-9-polysaccharides-and-their-synthesis"
+    },
+    {
+      "id": "wp_retro",
+      "title": "Retrogradation (starch) (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Retrogradation_%28starch%29"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Starch is made of long chains of glucose. Ordinary starch is a mixture of straight and branched chains, so the researchers chose two extremes. Starch L is the straight-chain part of pea starch, purified to remove branched chains. Starch B, from a sticky rice, consists almost entirely of highly branched ones. Boiling loosens both, so that the chains spread out in water. In the refrigerator, stretches of neighboring chains can line up and form ordered regions."
+    },
+    {
+      "kind": "text",
+      "text": "Researchers boiled each starch and divided it in two. One half was tested as soon as it had cooled to 37 °C, and the other after 24 hours at 4 °C. Amylase, which splits bonds within chains, was added at 37 °C and pH 7. Figure 1 shows how much of the starch was digested over two hours."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Starch digested by amylase at 37 °C, tested fresh or after a day at 4 °C",
+      "style": "line",
+      "x": {
+        "label": "Time",
+        "unit": "min",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Starch digested",
+        "unit": "%",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "B, fresh",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 20,
+              "y": 50
+            },
+            {
+              "x": 40,
+              "y": 72
+            },
+            {
+              "x": 60,
+              "y": 84
+            },
+            {
+              "x": 90,
+              "y": 93
+            },
+            {
+              "x": 120,
+              "y": 97
+            }
+          ]
+        },
+        {
+          "name": "B, chilled",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 20,
+              "y": 20
+            },
+            {
+              "x": 40,
+              "y": 36
+            },
+            {
+              "x": 60,
+              "y": 48
+            },
+            {
+              "x": 90,
+              "y": 60
+            },
+            {
+              "x": 120,
+              "y": 68
+            }
+          ]
+        },
+        {
+          "name": "L, fresh",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 20,
+              "y": 35
+            },
+            {
+              "x": 40,
+              "y": 55
+            },
+            {
+              "x": 60,
+              "y": 68
+            },
+            {
+              "x": 90,
+              "y": 80
+            },
+            {
+              "x": 120,
+              "y": 86
+            }
+          ]
+        },
+        {
+          "name": "L, chilled",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 20,
+              "y": 16
+            },
+            {
+              "x": 40,
+              "y": 26
+            },
+            {
+              "x": 60,
+              "y": 32
+            },
+            {
+              "x": 90,
+              "y": 37
+            },
+            {
+              "x": 120,
+              "y": 40
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Some chilled samples were heated to 70 °C for ten minutes and returned to 37 °C just before the test. Chilled B was then digested as quickly as fresh B. Chilled L was still only 42% digested at two hours. Doubling the amylase nearly doubled the amount of fresh L digested in the first ten minutes. It made almost no difference to how much chilled L had been digested by two hours."
+    },
+    {
+      "kind": "text",
+      "text": "The researchers then let amylase finish its work on fresh samples. Starch L gave only sugars of two or three glucose units. Starch B gave these and also some larger fragments. They added one of two enzymes, X and Y, taken from the lining of the small intestine. Enzyme X turned all of the products of L into glucose, but left part of the larger fragments of B. Enzyme Y alone had no effect on the products of L. Together, X and Y turned all the products of both starches into glucose."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.cooled_starch.q1",
+      "topic": "carbohydrates",
+      "subtopic": "Starch digestion",
+      "needs_passage": true,
+      "prompt": "A meal contains 50 g of starch L that was chilled for a day, then warmed to 70 °C and eaten. If food meets amylase for two hours under the conditions of the study, about how much of the starch escapes digestion?",
+      "options": {
+        "a": "7 g",
+        "b": "15 g",
+        "c": "21 g",
+        "d": "29 g"
+      },
+      "key": "d",
+      "hint": "Which result applies to chilled L that has been reheated?",
+      "explanation": "Chilled L that had been reheated to 70 °C was 42% digested at two hours, so 58% was left. Of 50 g, that is 29 g. The answer 21 g is the amount digested. The answer 7 g would be right for fresh L, which is 86% digested, and would assume that warming undoes the effect of chilling.",
+      "sources": [
+        "os_ap_23_7"
+      ]
+    },
+    {
+      "id": "bb.p.cooled_starch.q2",
+      "topic": "carbohydrates",
+      "subtopic": "Starch digestion",
+      "needs_passage": true,
+      "prompt": "In Figure 1, for which starch does chilling lower the percentage digested by more points?",
+      "options": {
+        "a": "Starch B at 40 minutes and also at two hours",
+        "b": "Starch L at 40 minutes and also at two hours",
+        "c": "Starch L at 40 minutes, but starch B at two hours",
+        "d": "Starch B at 40 minutes, but starch L at two hours"
+      },
+      "key": "d",
+      "hint": "At each time, subtract the chilled value from the fresh value for each starch.",
+      "explanation": "At 40 minutes, chilling lowers digestion of B from 72% to 36%, or 36 points, and of L from 55% to 26%, or 29 points. At two hours, B falls from 97% to 68%, or 29 points, and L from 86% to 40%, or 46 points. Chilled B is digested slowly but keeps going, while chilled L levels off. One time point alone would give a misleading picture.",
+      "sources": [
+        "os_ap_23_7",
+        "wp_retro"
+      ]
+    },
+    {
+      "id": "bb.p.cooled_starch.q3",
+      "topic": "carbohydrates",
+      "subtopic": "Starch structure",
+      "needs_passage": true,
+      "prompt": "What does heating the chilled samples to 70 °C suggest about their ordered regions?",
+      "options": {
+        "a": "Those in L hold at 70 °C, and those in B come apart",
+        "b": "Those in both starches come apart at 70 °C",
+        "c": "Those in B hold at 70 °C, and those in L come apart",
+        "d": "Those in both starches hold at 70 °C"
+      },
+      "key": "a",
+      "hint": "After heating, which starch behaves as if it had never been chilled?",
+      "explanation": "Chilled B was digested like fresh B after heating, so whatever slowed it was undone. Chilled L stayed almost as hard to digest as before, 42% compared with 40%, so its ordered regions must have survived. Long straight chains can lie side by side over long distances and form many hydrogen bonds. Branches interrupt this, so the ordered regions in B are easier to melt.",
+      "sources": [
+        "os_bio_3_2",
+        "wp_retro"
+      ]
+    },
+    {
+      "id": "bb.p.cooled_starch.q4",
+      "topic": "enzymes",
+      "subtopic": "Limits on reaction rate",
+      "needs_passage": true,
+      "prompt": "What most likely limits how much chilled L is digested in two hours?",
+      "options": {
+        "a": "How long the enzyme stays active at 37 °C",
+        "b": "How tightly the enzyme holds its products",
+        "c": "How much of the starch the enzyme can reach",
+        "d": "How many enzyme molecules are in the sample"
+      },
+      "key": "c",
+      "hint": "What happened when the researchers changed the amount of amylase?",
+      "explanation": "Doubling the amylase hardly changed how much chilled L had been digested by two hours, so the amount of enzyme isn't the limit. The enzyme works for the full two hours on fresh L, and it speeds up when doubled there, so it has not failed or been blocked by products. In chilled L, digestion levels off near 40%, as if the remaining starch sits in ordered regions that the enzyme can't get into. If loss of enzyme activity were the limit, more enzyme would have digested more starch.",
+      "sources": [
+        "os_bio_6_5",
+        "wp_retro"
+      ]
+    },
+    {
+      "id": "bb.p.cooled_starch.q5",
+      "topic": "carbohydrates",
+      "subtopic": "Glycosidic bonds",
+      "needs_passage": true,
+      "prompt": "Which bond does enzyme Y most likely split?",
+      "options": {
+        "a": "α-1,2 between glucose and fructose",
+        "b": "α-1,6 between glucose units",
+        "c": "α-1,4 between glucose units",
+        "d": "β-1,4 between glucose units"
+      },
+      "key": "b",
+      "hint": "Which starch has products that need Y, and how does its structure differ from that of the other starch?",
+      "explanation": "Enzyme Y does nothing to the products of the straight chains of L, which are joined by α-1,4 bonds. It is needed only for the larger fragments from B, the branched starch. Branches are attached by α-1,6 bonds, which amylase and enzyme X leave in place. Enzyme X must split α-1,4 bonds, since it turns all the products of L into glucose. Starch has no β-1,4 bonds, which join glucose in cellulose, and no fructose.",
+      "sources": [
+        "os_bio_3_2",
+        "os_ap_23_7"
+      ]
+    },
+    {
+      "id": "bb.p.cooled_starch.q6",
+      "topic": "carbohydrates",
+      "subtopic": "Glycosidic bonds",
+      "needs_passage": false,
+      "prompt": "An enzyme splits a straight chain of 24 glucose units entirely into maltose, which has two glucose units. How many water molecules are used?",
+      "options": {
+        "a": "11",
+        "b": "12",
+        "c": "23",
+        "d": "24"
+      },
+      "key": "a",
+      "hint": "How many pieces does each cut add, and how many pieces are there at the end?",
+      "explanation": "Splitting 24 units into pairs gives 12 molecules of maltose. Each cut uses one water molecule and adds one piece. Going from 1 piece to 12 takes 11 cuts, so 11 water molecules are used. The answer 12 counts pieces, not cuts. Splitting all 23 bonds would give free glucose.",
+      "sources": [
+        "os_bio_3_2",
+        "os_org_25_9"
+      ]
+    }
+  ]
+}

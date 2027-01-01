@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.light_and_dna_repair",
+  "section": "BB",
+  "title": "Two ways a lake yeast repairs DNA",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_bio_14_4",
+      "title": "Biology 2e, 14.4 DNA Replication in Prokaryotes",
+      "url": "https://openstax.org/books/biology-2e/pages/14-4-dna-replication-in-prokaryotes"
+    },
+    {
+      "id": "os_bio_14_6",
+      "title": "Biology 2e, 14.6 DNA Repair",
+      "url": "https://openstax.org/books/biology-2e/pages/14-6-dna-repair"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Ultraviolet (UV) light joins neighboring thymines on the same DNA strand into dimers. A cell that copies its DNA before the damage is repaired may die. A yeast that floats near the surface of mountain lakes has two ways to repair dimers. In nucleotide excision repair, a stretch of the strand around the dimer is cut out and replaced. The other way uses an enzyme called photolyase, which takes energy from visible light to split a dimer back into two thymines."
+    },
+    {
+      "kind": "text",
+      "text": "Researchers had two mutant strains, each known to lack one of the two systems, but the labels had been lost. Samples of normal yeast and of both mutants were exposed to UV for a few seconds. Each was then spread on two plates. One plate was kept in the dark and the other under visible light for three hours, both at 20 °C. After two more days in the dark, the colonies were counted. Survival was calculated as a percentage of the colonies formed by the same strain, kept in the same way, without any UV. Figure 1 shows the results for the mutants. At 40 J/m², survival of normal yeast was 50% in the dark and 85% in the light."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Survival of two mutant strains after UV, kept in the dark or in visible light",
+      "style": "line",
+      "x": {
+        "label": "UV dose",
+        "unit": "J/m²",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Survival",
+        "unit": "%",
+        "scale": "log"
+      },
+      "series": [
+        {
+          "name": "Mutant 1, dark",
+          "points": [
+            {
+              "x": 0,
+              "y": 100
+            },
+            {
+              "x": 20,
+              "y": 80
+            },
+            {
+              "x": 40,
+              "y": 50
+            },
+            {
+              "x": 60,
+              "y": 25
+            },
+            {
+              "x": 80,
+              "y": 10
+            }
+          ]
+        },
+        {
+          "name": "Mutant 1, light",
+          "points": [
+            {
+              "x": 0,
+              "y": 100
+            },
+            {
+              "x": 20,
+              "y": 78
+            },
+            {
+              "x": 40,
+              "y": 52
+            },
+            {
+              "x": 60,
+              "y": 24
+            },
+            {
+              "x": 80,
+              "y": 11
+            }
+          ]
+        },
+        {
+          "name": "Mutant 2, dark",
+          "points": [
+            {
+              "x": 0,
+              "y": 100
+            },
+            {
+              "x": 20,
+              "y": 10
+            },
+            {
+              "x": 40,
+              "y": 1
+            },
+            {
+              "x": 60,
+              "y": 0.1
+            },
+            {
+              "x": 80,
+              "y": 0.01
+            }
+          ]
+        },
+        {
+          "name": "Mutant 2, light",
+          "points": [
+            {
+              "x": 0,
+              "y": 100
+            },
+            {
+              "x": 20,
+              "y": 60
+            },
+            {
+              "x": 40,
+              "y": 30
+            },
+            {
+              "x": 60,
+              "y": 12
+            },
+            {
+              "x": 80,
+              "y": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In a second experiment, yeast received 40 J/m² and were then held for six hours in the dark in water, where they do not copy their chromosomes or divide. Only then were they spread on plates and kept in the dark or in the light as before. Survival of normal yeast was now 70% in the dark and 72% in the light. Survival of mutant 2 was 1% in the dark and 28% in the light."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.light_and_dna_repair.q1",
+      "topic": "dna_repair",
+      "subtopic": "Light-driven repair",
+      "needs_passage": true,
+      "prompt": "According to Figure 1, by about what factor does visible light raise the survival of mutant 2 after a UV dose of 40 J/m²?",
+      "options": {
+        "a": "1.7",
+        "b": "6",
+        "c": "30",
+        "d": "600"
+      },
+      "key": "c",
+      "hint": "Find the two points at this dose. On a log scale, read each value before comparing them.",
+      "explanation": "At 40 J/m², survival of mutant 2 is about 1% in the dark and 30% in the light, a factor of 30. The factor of 1.7 belongs to normal yeast, which goes from 50% to 85%. At 20 J/m² the factor for mutant 2 is only 6.",
+      "sources": [
+        "os_bio_14_6"
+      ]
+    },
+    {
+      "id": "bb.p.light_and_dna_repair.q2",
+      "topic": "dna_repair",
+      "subtopic": "Excision repair",
+      "needs_passage": true,
+      "prompt": "What does each mutant strain lack?",
+      "options": {
+        "a": "Mutant 1 lacks photolyase, and mutant 2 lacks excision repair",
+        "b": "Both lack excision repair, and mutant 1 has a second fault as well",
+        "c": "Both lack photolyase, and mutant 2 has a second fault as well",
+        "d": "Mutant 1 lacks excision repair, and mutant 2 lacks photolyase"
+      },
+      "key": "a",
+      "hint": "Which strain gains nothing from light?",
+      "explanation": "Light makes no real difference to mutant 1, so it can't use light for repair and must lack photolyase. In the dark it survives as well as normal yeast, so its excision repair works. Mutant 2 does very badly in the dark, when photolyase can't act, but light raises its survival greatly. It has photolyase and lacks excision repair.",
+      "sources": [
+        "os_bio_14_6"
+      ]
+    },
+    {
+      "id": "bb.p.light_and_dna_repair.q3",
+      "topic": "dna_repair",
+      "subtopic": "Excision repair",
+      "needs_passage": true,
+      "prompt": "Cells that are not copying their chromosomes are given a radioactive building block of DNA for three hours just after 40 J/m² of UV. It enters the cells of all the strains equally well. Which sample's DNA should become most radioactive?",
+      "options": {
+        "a": "Mutant 2 in the dark",
+        "b": "Mutant 2 in the light",
+        "c": "Mutant 1 in the light",
+        "d": "Normal yeast in the light"
+      },
+      "key": "c",
+      "hint": "Which kind of repair adds new nucleotides, and which samples can do it? What else competes for the dimers?",
+      "explanation": "The label enters all the cells equally, but it gets into DNA only where new DNA is made. In these cells that means excision repair, which replaces the stretch that is cut out. Photolyase splits a dimer where it sits and adds nothing. Mutant 2 has no excision repair, so its DNA should gain almost no label in the dark or the light. Normal yeast has both systems, and in the light photolyase removes many of the dimers first. Mutant 1 has no photolyase, so more dimers are left for excision repair, and its DNA gains the most label.",
+      "sources": [
+        "os_bio_14_6"
+      ]
+    },
+    {
+      "id": "bb.p.light_and_dna_repair.q4",
+      "topic": "dna_repair",
+      "subtopic": "Light-driven repair",
+      "needs_passage": true,
+      "prompt": "In the second experiment, why did light do so little for normal yeast?",
+      "options": {
+        "a": "Few cells were still alive, because most had died during the six hours",
+        "b": "Few dimers were left, because excision repair had already removed them",
+        "c": "Few cells still had photolyase, because it breaks down in the dark",
+        "d": "Few dimers could still be split, because they change form with time"
+      },
+      "key": "b",
+      "hint": "Compare normal yeast with mutant 2 after the same delay.",
+      "explanation": "Mutant 2 waited just as long and still gained greatly from light, from 1% to 28%. So after six hours photolyase still works and the dimers can still be split. What differs is that normal yeast has excision repair, which had six hours to remove dimers before any DNA was copied. Survival of normal yeast in the dark also rose, from 50% to 70%, as expected if more damage was repaired in time.",
+      "sources": [
+        "os_bio_14_6"
+      ]
+    },
+    {
+      "id": "bb.p.light_and_dna_repair.q5",
+      "topic": "dna_replication",
+      "subtopic": "Leading and lagging strands",
+      "needs_passage": false,
+      "prompt": "One unrepaired dimer lies in the template for the lagging strand of a moving replication fork. DNA polymerase cannot copy past it, but helicase keeps moving. What is the most likely result?",
+      "options": {
+        "a": "The lagging strand is made in one piece, in the same direction as the fork",
+        "b": "The lagging strand ends at the dimer, and nothing more is added to it",
+        "c": "The leading strand stops too, because both strands share the one template",
+        "d": "A gap is left at the dimer, and later fragments are made from new primers"
+      },
+      "key": "d",
+      "hint": "How does synthesis of the lagging strand start again as the fork opens more DNA?",
+      "explanation": "The lagging strand is made in short pieces, each from its own primer. The fragment that meets the dimer stops there and leaves a gap. As helicase opens more DNA, primase lays down new primers closer to the fork, and polymerase makes the next fragments normally. The leading strand has a different template, so this dimer doesn't block its copying.",
+      "sources": [
+        "os_bio_14_4"
+      ]
+    }
+  ]
+}
