@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.signal_dose_and_cell_fate",
+  "section": "BB",
+  "title": "One signal, three fates in stem cells",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_ap_28_2",
+      "title": "Anatomy and Physiology 2e, 28.2 Embryonic Development",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-2-embryonic-development"
+    },
+    {
+      "id": "os_ap_3_6",
+      "title": "Anatomy and Physiology 2e, 3.6 Cellular Differentiation",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-6-cellular-differentiation"
+    },
+    {
+      "id": "os_bio_43_7",
+      "title": "Biology 2e, 43.7 Organogenesis and Vertebrate Axis Formation",
+      "url": "https://openstax.org/books/biology-2e/pages/43-7-organogenesis-and-vertebrate-axis-formation"
+    },
+    {
+      "id": "os_bio_9_1",
+      "title": "Biology 2e, 9.1 Signaling Molecules and Cellular Receptors",
+      "url": "https://openstax.org/books/biology-2e/pages/9-1-signaling-molecules-and-cellular-receptors"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Human pluripotent stem cells can be grown as a flat sheet and guided toward the three germ layers. Researchers added a secreted protein, N, to such sheets at two doses and for different lengths of time. In every case, N was then removed, and all sheets were examined 48 hours after the start. Each cell was scored by the marker proteins it made. Some cells made no clear marker, so the rows of Table 1 do not add up to 100%."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Cells that made markers of each germ layer, as a percentage of all cells",
+      "columns": [
+        "Dose of N (ng/mL)",
+        "Hours with N",
+        "Ectoderm",
+        "Mesoderm",
+        "Endoderm"
+      ],
+      "rows": [
+        [
+          "0",
+          "0",
+          "92",
+          "2",
+          "1"
+        ],
+        [
+          "10",
+          "12",
+          "78",
+          "15",
+          "2"
+        ],
+        [
+          "10",
+          "48",
+          "20",
+          "64",
+          "9"
+        ],
+        [
+          "100",
+          "12",
+          "24",
+          "61",
+          "8"
+        ],
+        [
+          "100",
+          "24",
+          "12",
+          "35",
+          "46"
+        ],
+        [
+          "100",
+          "48",
+          "5",
+          "10",
+          "80"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "N binds a receptor on the cell surface, which sends a protein called S into the nucleus. The amount of S that had entered the nucleus over the whole period was about equal in cells given 10 ng/mL for 48 hours and in cells given 100 ng/mL for 12 hours."
+    },
+    {
+      "kind": "text",
+      "text": "To find out whether cells pass the signal on to each other, the researchers mixed one part of mutant cells with nine parts of normal cells. The mutant cells had no receptor for N but were otherwise normal. The mixed sheet was given 100 ng/mL of N for 48 hours. Most of the normal cells made endoderm markers. Most of the mutant cells made ectoderm markers, even those that were surrounded by endoderm."
+    },
+    {
+      "kind": "text",
+      "text": "Finally, cells that had been given 100 ng/mL for 48 hours were moved into medium without N. They kept making endoderm markers for the 5 days of the test and did not go back to making ectoderm markers. Cells given the lower dose were not tested in this way."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.signal_dose_and_cell_fate.q1",
+      "topic": "development",
+      "subtopic": "Dose and time of a signal",
+      "needs_passage": true,
+      "prompt": "Which statement best describes how the cells in Table 1 respond to N?",
+      "options": {
+        "a": "Their fate depends on the time alone, as long as some N is present",
+        "b": "Their fate depends on dose and time together, through the total signal",
+        "c": "Their fate is fixed before N is added, and N only helps them to divide",
+        "d": "Their fate depends on the dose alone, whatever the time of exposure"
+      },
+      "key": "b",
+      "hint": "Find two rows with nearly the same result. What do their treatments have in common?",
+      "explanation": "A low dose for 48 hours and a high dose for 12 hours gave almost the same mixture, mostly mesoderm. The text adds that the total S entering the nucleus was about equal in the two. Dose alone fails, because 100 ng/mL gave mesoderm at 12 hours and endoderm at 48. Time alone fails too, because 48 hours gave mesoderm at one dose and endoderm at the other.",
+      "sources": [
+        "os_bio_43_7"
+      ]
+    },
+    {
+      "id": "bb.p.signal_dose_and_cell_fate.q2",
+      "topic": "development",
+      "subtopic": "Direct and relayed signals",
+      "needs_passage": true,
+      "prompt": "What does the experiment with mutant cells show about how N sets the fate of a cell?",
+      "options": {
+        "a": "Each cell must receive N itself, as endoderm neighbors can’t instruct it",
+        "b": "Cells without the receptor die when they are surrounded by endoderm",
+        "c": "Cells without the receptor take up S that neighboring cells release",
+        "d": "Cells that receive N release a second signal that turns neighbors to endoderm"
+      },
+      "key": "a",
+      "hint": "If endoderm cells could pass the instruction on, what would the mutant cells among them have become?",
+      "explanation": "The mutant cells couldn’t detect N, but they sat among cells that did. If those neighbors had passed on a signal for endoderm, the mutants would have followed. They made ectoderm markers instead, as cells do without N. They were alive and making markers, and S stays inside the cell that makes it, so neither death nor sharing of S fits the result.",
+      "sources": [
+        "os_bio_9_1"
+      ]
+    },
+    {
+      "id": "bb.p.signal_dose_and_cell_fate.q3",
+      "topic": "embryogenesis",
+      "subtopic": "Fates of the germ layers",
+      "needs_passage": true,
+      "prompt": "The researchers want cells that could go on to form liver. Which treatment in Table 1 is the best starting point?",
+      "options": {
+        "a": "10 ng/mL for 48 hours",
+        "b": "No added N",
+        "c": "100 ng/mL for 48 hours",
+        "d": "100 ng/mL for 12 hours"
+      },
+      "key": "c",
+      "hint": "Which germ layer does the liver come from?",
+      "explanation": "The liver, like the lining of the gut and lungs, comes from endoderm. The sheet given 100 ng/mL for 48 hours had 80% endoderm, far more than any other. The two treatments that gave mostly mesoderm would suit muscle, blood vessels or kidney. Cells without N went mostly to ectoderm, which forms skin and nervous tissue.",
+      "sources": [
+        "os_ap_28_2"
+      ]
+    },
+    {
+      "id": "bb.p.signal_dose_and_cell_fate.q4",
+      "topic": "development",
+      "subtopic": "Commitment of cells",
+      "needs_passage": true,
+      "prompt": "Which experiment would best test whether cells given 10 ng/mL for 48 hours are already committed to mesoderm?",
+      "options": {
+        "a": "Count how many of them divide during the 48 hours that N is present",
+        "b": "Keep them in 10 ng/mL of N for longer and see whether more become mesoderm",
+        "c": "Compare the amount of S in their nuclei with that in cells never given N",
+        "d": "Move them to 100 ng/mL of N and see whether they still become mesoderm"
+      },
+      "key": "d",
+      "hint": "A committed cell keeps its fate even when something pushes it toward another one. Which test includes a push?",
+      "explanation": "Commitment shows when cells hold to a fate under conditions that would send uncommitted cells elsewhere. A high dose for 48 hours turns fresh cells into endoderm, so it is a strong test. If the cells stay mesoderm in it, they are committed. Leaving them in the same dose applies no such push. Cell counts and S levels describe the cells but not whether their fate can still change.",
+      "sources": [
+        "os_ap_3_6"
+      ]
+    }
+  ]
+}
