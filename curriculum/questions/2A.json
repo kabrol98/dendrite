@@ -29,9 +29,19 @@
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-3-connective-tissue-supports-and-protects"
     },
     {
+      "id": "os_ap_5_1",
+      "title": "Anatomy and Physiology 2e, 5.1 Layers of the Skin",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin"
+    },
+    {
       "id": "os_ap_9_4",
       "title": "Anatomy and Physiology 2e, 9.4 Synovial Joints",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-4-synovial-joints"
+    },
+    {
+      "id": "os_ap_17_9",
+      "title": "Anatomy and Physiology 2e, 17.9 The Endocrine Pancreas",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-9-the-endocrine-pancreas"
     },
     {
       "id": "os_bio_4_3",
@@ -97,6 +107,11 @@
       "id": "os_chem_11_4",
       "title": "Chemistry 2e, 11.4 Colligative Properties",
       "url": "https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties"
+    },
+    {
+      "id": "os_chem_16_4",
+      "title": "Chemistry 2e, 16.4 Free Energy",
+      "url": "https://openstax.org/books/chemistry-2e/pages/16-4-free-energy"
     }
   ],
   "questions": [
@@ -838,6 +853,374 @@
       "hint": "Compare ATP made with fat used. Where did the rest of the energy go in type 1 cells?",
       "explanation": "Type 1 cells burn a lot of fat but make little ATP for it, and the energy comes out as heat. That describes brown fat, which keeps its lipid in many droplets and is rich in mitochondria. White fat, like type 2, stores lipid in one large droplet and is much less active. Few mitochondria wouldn't fit such fast fat use.",
       "sources": [
+        "os_ap_4_3"
+      ]
+    },
+    {
+      "id": "2a.q.shrink_to_what_size",
+      "topic": "plasma_membrane",
+      "subtopic": "Osmosis",
+      "prompt": "A cell holds 300 mOsm of solutes that can't cross its membrane. It is moved into a large volume of 200 mM NaCl, which separates completely and stays outside. Assume that the cell's volume is all water that can move. What is its final volume, as a share of the first?",
+      "options": {
+        "a": "67%",
+        "b": "75%",
+        "c": "133%",
+        "d": "150%"
+      },
+      "key": "b",
+      "hint": "How many dissolved particles does each liter of the salt solution hold?",
+      "explanation": "NaCl splits into two ions, so the solution is 400 mOsm. Water leaves until the inside matches it. The amount of solute in the cell doesn't change, so the volume falls to 300/400 = 75%. Treating 200 mM NaCl as 200 mOsm would make the cell swell to 150%. The 133% answer divides the two numbers the wrong way around.",
+      "sources": [
+        "os_bio_5_2"
+      ]
+    },
+    {
+      "id": "2a.q.more_water_channels",
+      "topic": "plasma_membrane",
+      "subtopic": "Osmosis",
+      "prompt": "Two kinds of cells hold the same solutes at 300 mOsm, and none can cross the membrane. Kind 1 has many aquaporins, and kind 2 has few. Both are put in a large volume of 250 mOsm solution, and none burst. How do they compare?",
+      "options": {
+        "a": "Kind 1 swells, but kind 2 can't take in any water at all",
+        "b": "Kind 1 swells faster, but both end up swollen by the same share",
+        "c": "Kind 1 swells more slowly, because its channels have to use ATP",
+        "d": "Kind 1 swells faster, and it ends up more swollen than kind 2"
+      },
+      "key": "b",
+      "hint": "Does adding channels change where water stops moving, or only how soon it gets there?",
+      "explanation": "Water enters until the inside is as concentrated as the outside. That end point depends on the solutes, which are the same in both. Aquaporins let water through quickly, so kind 1 gets there sooner. Water also crosses the lipid bilayer slowly, so kind 2 swells too. A channel only opens a path and uses no ATP.",
+      "sources": [
+        "os_bio_5_2"
+      ]
+    },
+    {
+      "id": "2a.q.two_sodium_per_glucose",
+      "topic": "plasma_membrane",
+      "subtopic": "Secondary active transport",
+      "prompt": "A carrier brings 2 Na⁺ into a cell with each glucose. Na⁺ is 10 times as concentrated outside as inside. Ignore the membrane voltage. At most, how many times as concentrated inside as outside can this carrier make the glucose?",
+      "options": {
+        "a": "5 times",
+        "b": "10 times",
+        "c": "20 times",
+        "d": "100 times"
+      },
+      "key": "d",
+      "hint": "How much free energy does one Na⁺ release by entering, and how much do two release?",
+      "explanation": "One Na⁺ moving down a 10-fold gradient releases RT ln 10. Two release 2 × RT ln 10, which equals RT ln 100. That can push glucose up a 100-fold gradient. Free energies add, so the concentration ratios multiply: 10 × 10. With only one Na⁺ for each glucose, the limit would be 10 times, and adding the ratios gives 20 by mistake.",
+      "sources": [
+        "os_bio_5_3",
+        "os_chem_16_4"
+      ]
+    },
+    {
+      "id": "2a.q.grown_warm_or_cold",
+      "topic": "plasma_membrane",
+      "subtopic": "Membrane fluidity",
+      "prompt": "Bacteria of one species are grown in two cultures, one warm and one cold, until their membranes have adapted. In culture 1, 70% of the fatty acid tails are saturated. In culture 2, 30% are. Both membranes are then tested at 25 °C. Which culture was cold, and which membrane is more fluid in the test?",
+      "options": {
+        "a": "Culture 2 was cold, and its membrane is more fluid",
+        "b": "Culture 1 was cold, and its membrane is more fluid",
+        "c": "Culture 1 was cold, but culture 2's membrane is more fluid",
+        "d": "Culture 2 was cold, but culture 1's membrane is more fluid"
+      },
+      "key": "a",
+      "hint": "What does cold do to a membrane, and which kind of tail would make up for it?",
+      "explanation": "Cold makes lipids pack closely, which stiffens a membrane. Cells adapt by using more unsaturated tails, whose kinks keep neighbors apart, so culture 2 was the cold one. At the same test temperature, the membrane with more kinked tails is more fluid. Straight, saturated tails would make a cold membrane stiffer still.",
+      "sources": [
+        "os_bio_5_1"
+      ]
+    },
+    {
+      "id": "2a.q.carriers_mix_sides",
+      "topic": "plasma_membrane",
+      "subtopic": "Cell junctions",
+      "prompt": "Gut cells have Na⁺-driven glucose carriers on the side facing the gut and passive glucose carriers on the side facing the blood. In a mutant, tight junctions still close the gaps between cells but no longer keep each carrier on its own side, so both kinds spread over the whole membrane. What happens to the movement of glucose from gut to blood?",
+      "options": {
+        "a": "It rises, because both sides of the cell now have both kinds of carrier",
+        "b": "It stays the same, because the number of carriers hasn't changed",
+        "c": "It stops, because these carriers work only next to a tight junction",
+        "d": "It falls, because glucose that is brought in can now leak back to the gut"
+      },
+      "key": "d",
+      "hint": "Where can glucose go once it is inside the cell, if passive carriers are on both sides?",
+      "explanation": "Na⁺-driven carriers make glucose more concentrated inside the cell. Normally, its only easy way out is through passive carriers on the blood side. With passive carriers on the gut side too, some glucose flows back where it came from. Na⁺-driven carriers on the blood side also pull some glucose back into the cell. The number of carriers is the same, but one-way movement depends on where they sit.",
+      "sources": [
+        "os_ap_4_2"
+      ]
+    },
+    {
+      "id": "2a.q.two_blocks_at_once",
+      "topic": "organelles",
+      "subtopic": "Secretory pathway",
+      "prompt": "In one yeast mutant, a protein meant for export collects in the rough ER. In a second mutant, it collects in the Golgi. Researchers make a strain with both mutations. Where should the protein collect?",
+      "options": {
+        "a": "In vesicles at the plasma membrane",
+        "b": "In the Golgi",
+        "c": "In the rough ER",
+        "d": "Half in the rough ER and half in the Golgi"
+      },
+      "key": "c",
+      "hint": "Which of the two places does the protein reach first?",
+      "explanation": "An exported protein goes from the rough ER to the Golgi, then to the plasma membrane. The first mutation stops it in the rough ER, so it never gets to the step that the second mutation blocks. When two steps of one route fail, the earlier block decides where things pile up. It would collect in the Golgi only if the first step worked.",
+      "sources": [
+        "os_bio_4_4"
+      ]
+    },
+    {
+      "id": "2a.q.used_to_the_sedative",
+      "topic": "organelles",
+      "subtopic": "Endoplasmic reticulum",
+      "prompt": "An animal gets the same dose of a sedative each day. After two weeks, its liver cells hold far more smooth ER than before, along with more of the enzymes that break down the sedative. The same enzymes also break down drug D. The animal now gets drug D for the first time. What should happen?",
+      "options": {
+        "a": "Drug D wears off sooner than usual, but the sedative lasts longer",
+        "b": "Drug D lasts its usual time, because the animal never met it before",
+        "c": "Drug D lasts longer than usual, but the sedative wears off sooner",
+        "d": "Drug D wears off sooner than usual, and so does the sedative"
+      },
+      "key": "d",
+      "hint": "What do the extra enzymes act on, and does it matter which drug caused them to be made?",
+      "explanation": "More smooth ER means more enzymes for breaking down drugs. They clear the sedative faster, so the same dose now works for a shorter time. They act on drug D as well, so it is also cleared faster, even at the first dose. Past contact with drug D isn't needed, because the enzymes are already there.",
+      "sources": [
+        "os_bio_4_4"
+      ]
+    },
+    {
+      "id": "2a.q.pores_plugged",
+      "topic": "organelles",
+      "subtopic": "Nucleus and ribosomes",
+      "prompt": "A toxin plugs all of a cell's nuclear pores, so nothing passes through them. The cell still makes ATP. Which process can go on for a while?",
+      "options": {
+        "a": "Supplying the cytosol with new ribosomal subunits",
+        "b": "Making proteins from mRNA that is already in the cytosol",
+        "c": "Making proteins from genes switched on after the toxin came",
+        "d": "Supplying the DNA with newly made histones"
+      },
+      "key": "b",
+      "hint": "Which of these has to cross between the nucleus and the cytosol?",
+      "explanation": "Ribosomes in the cytosol can keep translating the mRNA they already have, until it breaks down. A newly switched-on gene makes mRNA that is stuck in the nucleus. Ribosomal subunits are put together in the nucleus and can't get out. Histones are made in the cytosol and can't get in.",
+      "sources": [
+        "os_bio_4_3"
+      ]
+    },
+    {
+      "id": "2a.q.two_faulty_cell_lines",
+      "topic": "organelles",
+      "subtopic": "Peroxisomes",
+      "prompt": "Two cell lines each lack one working organelle. In line 1, worn-out mitochondria are wrapped in membrane but never broken down. Line 2 clears worn-out mitochondria normally, but it is badly harmed by a small amount of alcohol that normal cells can handle. Which organelles are faulty?",
+      "options": {
+        "a": "Lysosomes in line 1, and the Golgi in line 2",
+        "b": "The Golgi in line 1, and peroxisomes in line 2",
+        "c": "Peroxisomes in line 1, and lysosomes in line 2",
+        "d": "Lysosomes in line 1, and peroxisomes in line 2"
+      },
+      "key": "d",
+      "hint": "Which organelle digests large cell parts, and which one handles small harmful molecules?",
+      "explanation": "Lysosomes hold the enzymes that digest worn-out organelles, so line 1 lacks working lysosomes. Peroxisomes help make alcohol harmless, so they fit line 2. Both are small sacs of enzymes that protect the cell, which is why they are easy to mix up. A faulty Golgi would upset the export of proteins as well.",
+      "sources": [
+        "os_bio_4_3",
+        "os_ap_3_2"
+      ]
+    },
+    {
+      "id": "2a.q.match_three_cells",
+      "topic": "organelles",
+      "subtopic": "Comparing cell types",
+      "prompt": "Under a microscope, cell 1 is packed with rough ER and has a large Golgi. Cell 2 is packed with smooth ER. Cell 3 is packed with mitochondria and has little ER of either kind. Which set of jobs fits best?",
+      "options": {
+        "a": "1 releases antibodies, 2 makes testosterone, and 3 contracts all day",
+        "b": "1 makes testosterone, 2 releases antibodies, and 3 contracts all day",
+        "c": "1 contracts all day, 2 makes testosterone, and 3 releases antibodies",
+        "d": "1 releases antibodies, 2 contracts all day, and 3 makes testosterone"
+      },
+      "key": "a",
+      "hint": "What kind of molecule is each product, and which organelle makes that kind?",
+      "explanation": "Antibodies are proteins that leave the cell, so they need rough ER and a Golgi. Testosterone is a steroid, and the smooth ER makes steroids. A cell that contracts all day needs a steady supply of ATP from mitochondria. It is tempting to give every hormone to the rough ER, but only protein hormones are made there.",
+      "sources": [
+        "os_ap_3_2",
+        "os_bio_4_4"
+      ]
+    },
+    {
+      "id": "2a.q.steps_along_the_track",
+      "topic": "cytoskeleton",
+      "subtopic": "Motor proteins",
+      "prompt": "A motor protein walks along a microtubule in steps of 8 nm and splits one ATP for each step. It carries a vesicle 80 µm down an axon. How many ATP does the trip use?",
+      "options": {
+        "a": "10",
+        "b": "640",
+        "c": "10,000",
+        "d": "640,000"
+      },
+      "key": "c",
+      "hint": "How many nanometers are in 80 µm?",
+      "explanation": "80 µm is 80,000 nm, and 80,000/8 = 10,000 steps, each with one ATP. An answer of 10 divides 80 by 8 without changing the units. Multiplying distance by step size gives 640 or 640,000. The microtubule is only the track. The motor does the moving, and the motor is what uses the ATP.",
+      "sources": [
+        "os_bio_4_5"
+      ]
+    },
+    {
+      "id": "2a.q.cells_rip_or_part",
+      "topic": "cytoskeleton",
+      "subtopic": "Intermediate filaments",
+      "prompt": "Two people's skin blisters when it is rubbed. In person 1, the skin cells themselves tear open. In person 2, the cells stay whole but come apart from each other. What best explains the difference?",
+      "options": {
+        "a": "Person 1 lacks working actin in the cells, and person 2 lacks working microtubules in them",
+        "b": "Person 1 lacks strong links between the cells, and person 2 lacks strong filaments in them",
+        "c": "Person 1 lacks strong filaments in the cells, and person 2 lacks strong links between them",
+        "d": "Both lack strong filaments in the cells, but person 2's skin was rubbed less hard"
+      },
+      "key": "c",
+      "hint": "In each person, what gave way first: the cells, or the places where they join?",
+      "explanation": "Keratin filaments run through each skin cell and bear the pull. If they are weak, the cells themselves tear, as in person 1. Desmosomes join the keratin of one cell to that of the next. If they are weak, whole cells come apart, as in person 2. Actin and microtubules mainly serve movement and transport, not resistance to pulling.",
+      "sources": [
+        "os_bio_4_5",
+        "os_bio_4_6"
+      ]
+    },
+    {
+      "id": "2a.q.spindle_without_centrioles",
+      "topic": "cytoskeleton",
+      "subtopic": "Centrosomes and the spindle",
+      "prompt": "Plant cells have no centrioles, yet they form spindles and divide. When the centrosomes are removed from some animal cells with a laser, these cells can still divide too. What do the two results show about centrioles?",
+      "options": {
+        "a": "They aren't always needed for building a spindle",
+        "b": "They are needed in animal cells but not in plants",
+        "c": "They pull the chromosomes but don't form the spindle",
+        "d": "They are a part of the spindle that plants have lost"
+      },
+      "key": "a",
+      "hint": "In each case, what was missing, and what still happened?",
+      "explanation": "In both cases, cells without centrioles formed a spindle and divided. So some cells can organize microtubules in another way. Animal cells normally do use centrosomes to organize the spindle, which is why it is tempting to call centrioles essential there. But the laser result shows that some animal cells can manage without them.",
+      "sources": [
+        "os_bio_4_3"
+      ]
+    },
+    {
+      "id": "2a.q.two_kinds_of_projection",
+      "topic": "cytoskeleton",
+      "subtopic": "Cilia and flagella",
+      "prompt": "Cells lining the gut have fingerlike microvilli with cores of actin filaments. Cells lining the airways have beating cilia. A toxin takes apart microtubules but not actin, and it reaches both tissues. What is the most direct effect on these projections?",
+      "options": {
+        "a": "Airways clear less mucus, and the gut loses surface area",
+        "b": "Airways clear less mucus, and the gut keeps its surface area",
+        "c": "The gut loses surface area, and airways go on clearing mucus",
+        "d": "Neither changes, because projections are made of membrane"
+      },
+      "key": "b",
+      "hint": "What is inside each kind of projection, and which one does the toxin attack?",
+      "explanation": "Cilia are built around microtubules, which the toxin takes apart, so they stop beating and mucus stays in the airways. Microvilli hold actin, which the toxin leaves alone, so they keep their shape and the gut keeps its large surface. Both stick out from the cell, but they have different cores and jobs. Microvilli don't beat.",
+      "sources": [
+        "os_ap_4_2",
+        "os_bio_4_3"
+      ]
+    },
+    {
+      "id": "2a.q.fibers_by_width",
+      "topic": "cytoskeleton",
+      "subtopic": "Comparing filaments",
+      "prompt": "Researchers measure the filaments in three samples. Sample 1 has mostly filaments about 10 nm wide. Sample 2 has mostly filaments 7 nm wide, next to thicker myosin filaments. Sample 3 has many hollow tubes 25 nm wide, running in parallel. Where did the samples most likely come from?",
+      "options": {
+        "a": "1 is a muscle, 2 is a fingernail, and 3 is an axon",
+        "b": "1 is a fingernail, 2 is a muscle, and 3 is an axon",
+        "c": "1 is an axon, 2 is a muscle, and 3 is a fingernail",
+        "d": "1 is a fingernail, 2 is an axon, and 3 is a muscle"
+      },
+      "key": "b",
+      "hint": "Name the filament in each sample from its width. What is each one used for?",
+      "explanation": "Filaments about 10 nm wide are intermediate filaments, and the keratin in nails is one of them. The 7 nm filaments beside myosin are actin, as in muscle. Hollow 25 nm tubes are microtubules, and an axon has many of them as tracks for vesicles.",
+      "sources": [
+        "os_bio_4_5"
+      ]
+    },
+    {
+      "id": "2a.q.blocked_pancreas_duct",
+      "topic": "epithelial_and_connective_tissue",
+      "subtopic": "Glands",
+      "prompt": "The pancreas releases digestive enzymes through a duct and insulin straight into the blood. A stone suddenly blocks the duct. Before any cells are damaged, what would you expect after a meal?",
+      "options": {
+        "a": "Normal digestion of fat, with blood glucose that stays high",
+        "b": "Normal digestion of fat, with normal control of blood glucose",
+        "c": "Poor digestion of fat, with blood glucose that stays high",
+        "d": "Poor digestion of fat, with normal control of blood glucose"
+      },
+      "key": "d",
+      "hint": "Which of the two products needs the duct to reach the place where it works?",
+      "explanation": "The enzymes are an exocrine product and reach the gut only through the duct, so fat is digested poorly. Insulin is an endocrine product. Its cells release it into the blood, so a blocked duct doesn't stop it. Blood glucose would stay high if the insulin-making cells themselves were damaged.",
+      "sources": [
+        "os_ap_4_2",
+        "os_ap_17_9"
+      ]
+    },
+    {
+      "id": "2a.q.cells_in_a_liquid",
+      "topic": "epithelial_and_connective_tissue",
+      "subtopic": "Classifying connective tissue",
+      "prompt": "In one tissue, the cells lie loose and far apart in a liquid that contains dissolved proteins. No fibers can be seen, but threads form in the liquid after an injury. How should this tissue be classified, and why?",
+      "options": {
+        "a": "As connective tissue, because its cells are spread through a matrix",
+        "b": "As muscle tissue, because its threads can shorten and pull",
+        "c": "As none of these, because its cells aren't joined to one another",
+        "d": "As epithelial tissue, because its cells line the vessels they flow through"
+      },
+      "key": "a",
+      "hint": "What sets each tissue class apart: how hard it is, or how its cells and the material between them are arranged?",
+      "explanation": "This describes blood. Connective tissue has cells spread through a matrix, and the matrix can be liquid. In blood, the matrix is plasma. Epithelial cells are packed tightly with little between them. The vessels' lining is epithelium, but the cells carried in the blood aren't part of it.",
+      "sources": [
+        "os_bio_33_2",
+        "os_ap_4_3"
+      ]
+    },
+    {
+      "id": "2a.q.still_above_the_line",
+      "topic": "epithelial_and_connective_tissue",
+      "subtopic": "Epithelium and its base",
+      "prompt": "Abnormal cells fill the whole thickness of an epithelium, but none has crossed the basal lamina. Why can't the blood carry these cells to other organs yet?",
+      "options": {
+        "a": "The cells would first have to turn into blood cells in the marrow",
+        "b": "The cells are too tightly joined to one another to divide any more",
+        "c": "The epithelium has no blood vessels, so the cells can't get into one",
+        "d": "The epithelium's blood vessels are too narrow for the cells to enter"
+      },
+      "key": "c",
+      "hint": "Where are the nearest blood vessels, and what lies between them and the cells?",
+      "explanation": "Blood vessels don't cross the basement membrane into an epithelium. They run in the connective tissue below it. Until the cells break through that boundary, they have no way into the blood. Abnormal cells can still divide inside the epithelium, which is how they came to fill it.",
+      "sources": [
+        "os_ap_4_2"
+      ]
+    },
+    {
+      "id": "2a.q.two_strips_one_enzyme",
+      "topic": "epithelial_and_connective_tissue",
+      "subtopic": "Elastic fibers",
+      "prompt": "Strip 1 of connective tissue gets 4% longer under a heavy load. Strip 2 gets 45% longer under a light load and then springs back. An enzyme that digests only collagen is added to both. Which strip's behavior should change more, and why?",
+      "options": {
+        "a": "Strip 2, because collagen lets it stretch and then return to its length",
+        "b": "Strip 2, because collagen gives it nearly all its resistance to pulling",
+        "c": "Strip 1, because collagen gives it nearly all its resistance to pulling",
+        "d": "Strip 1, because collagen lets it stretch and then return to its length"
+      },
+      "key": "c",
+      "hint": "Which fiber would barely stretch, and which would stretch a lot and recover?",
+      "explanation": "Strip 1 barely stretches under a heavy load, which is how tissue rich in collagen behaves. Digesting the collagen takes away its strength. Strip 2 stretches far and recovers, which points to elastic fibers, made of elastin. The enzyme leaves those alone, so strip 2 should still stretch and spring back much as before.",
+      "sources": [
+        "os_bio_33_2"
+      ]
+    },
+    {
+      "id": "2a.q.weak_collagen_everywhere",
+      "topic": "epithelial_and_connective_tissue",
+      "subtopic": "Collagen in tissues",
+      "prompt": "A mutation weakens the main collagen of the body wherever it forms part of the material between cells. Which of these should be the least directly affected?",
+      "options": {
+        "a": "The outer layer of the skin",
+        "b": "The deep layer of the skin",
+        "c": "The tendons of the hand",
+        "d": "The bones of the leg"
+      },
+      "key": "a",
+      "hint": "Which of these has hardly any material between its cells?",
+      "explanation": "The outer layer of the skin, the epidermis, is an epithelium. Its cells are packed tightly with little between them, and it gets its toughness from keratin inside the cells. The deep layer of the skin, tendons and bone are all connective tissue, and collagen in their matrix makes them strong. The two skin layers lie side by side but are different tissues.",
+      "sources": [
+        "os_ap_5_1",
         "os_ap_4_3"
       ]
     }
