@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.engine_room_drill",
+  "section": "PS",
+  "title": "Briefings Before an Engine-Room Drill",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_ap_17_6",
+      "title": "Anatomy and Physiology 2e, 17.6 The Adrenal Glands",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-6-the-adrenal-glands"
+    },
+    {
+      "id": "os_psy_10_4",
+      "title": "Psychology 2e, 10.4 Emotion",
+      "url": "https://openstax.org/books/psychology-2e/pages/10-4-emotion"
+    },
+    {
+      "id": "os_psy_14_1",
+      "title": "Psychology 2e, 14.1 What Is Stress?",
+      "url": "https://openstax.org/books/psychology-2e/pages/14-1-what-is-stress"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Eighty trainees on a ferry crew took part in a 15-minute simulation of an engine-room fire, with smoke, alarms and a failing radio. Just before it, half of them, chosen by chance, heard a resources briefing. It reminded them of the equipment at hand and of the steps they had already mastered, and it described a pounding heart as the body getting ready to act. The other half heard a neutral briefing of the same length about the history of the ferry."
+    },
+    {
+      "kind": "text",
+      "text": "Before the simulation began, the trainees rated how dangerous a real fire of this kind would be and how well they could handle one, each on a scale from 0 to 10. The average rating of danger was 6.8 after the resources briefing and 6.7 after the neutral one. The average rating of their ability to handle it was 6.9 after the resources briefing and 4.1 after the neutral one."
+    },
+    {
+      "kind": "text",
+      "text": "Heart rate was recorded throughout. In both groups it rose within the first minute, from about 72 to about 118 beats per minute, and stayed there until the simulation ended. Saliva samples were used to measure cortisol, as shown in Figure 1."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Average cortisol in saliva. The simulation ran from 0 to 15 minutes.",
+      "style": "line",
+      "x": {
+        "label": "Time from start",
+        "unit": "min",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Cortisol",
+        "unit": "nmol/L",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Neutral briefing",
+          "points": [
+            {
+              "x": -10,
+              "y": 6
+            },
+            {
+              "x": 0,
+              "y": 6
+            },
+            {
+              "x": 10,
+              "y": 8
+            },
+            {
+              "x": 20,
+              "y": 14
+            },
+            {
+              "x": 30,
+              "y": 16
+            },
+            {
+              "x": 45,
+              "y": 12
+            },
+            {
+              "x": 60,
+              "y": 9
+            },
+            {
+              "x": 90,
+              "y": 6
+            }
+          ]
+        },
+        {
+          "name": "Resources briefing",
+          "points": [
+            {
+              "x": -10,
+              "y": 6
+            },
+            {
+              "x": 0,
+              "y": 6
+            },
+            {
+              "x": 10,
+              "y": 7
+            },
+            {
+              "x": 20,
+              "y": 10
+            },
+            {
+              "x": 30,
+              "y": 11
+            },
+            {
+              "x": 45,
+              "y": 9
+            },
+            {
+              "x": 60,
+              "y": 7
+            },
+            {
+              "x": 90,
+              "y": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Immediately afterward, trainees rated the fear they had felt. The average was 6.0 after the neutral briefing and 4.2 after the resources briefing. Instructors who did not know which briefing each trainee had heard judged that both groups had followed the safety steps equally well. All of the sessions began at 2 p.m., because cortisol changes over the day, and no one ate or drank coffee beforehand."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.engine_room_drill.q1",
+      "topic": "stress",
+      "subtopic": "Appraisal of stress",
+      "needs_passage": true,
+      "prompt": "Which appraisal of the fire did the resources briefing mainly change?",
+      "options": {
+        "a": "The secondary appraisal, because ratings of danger were alike",
+        "b": "The primary appraisal, because ratings of handling it differed",
+        "c": "The primary appraisal, because ratings of fear were different",
+        "d": "The secondary appraisal, because ratings of handling it differed"
+      },
+      "key": "d",
+      "hint": "One appraisal asks what is at stake. What does the other ask?",
+      "explanation": "Primary appraisal judges how threatening an event is, and the ratings of danger were almost the same, 6.8 and 6.7. Secondary appraisal judges whether a person can cope, and those ratings differed, 6.9 and 4.1. Equal danger ratings show only that the primary appraisal didn't change. They aren't evidence that the secondary one did.",
+      "sources": [
+        "os_psy_14_1"
+      ]
+    },
+    {
+      "id": "ps.p.engine_room_drill.q2",
+      "topic": "stress",
+      "subtopic": "Hormones of stress",
+      "needs_passage": true,
+      "prompt": "Heart rate rose within a minute, but cortisol peaked about 15 minutes after the simulation had ended. What best explains the difference in timing?",
+      "options": {
+        "a": "The adrenal medulla releases cortisol only after its supply of epinephrine has run out",
+        "b": "Nerves act on the adrenal cortex directly, while the heart waits for a pituitary hormone",
+        "c": "Nerves act on the heart directly, while cortisol needs a chain of hormones in the blood",
+        "d": "The hypothalamus starts the cortisol response only when a stressful event is over"
+      },
+      "key": "c",
+      "hint": "Trace each response from the brain to the organ. How many steps are there, and what carries the signal?",
+      "explanation": "Sympathetic nerves reach the heart and speed it up within seconds. Cortisol comes at the end of a hormonal chain: the hypothalamus signals the pituitary, the pituitary releases ACTH into the blood, and ACTH makes the adrenal cortex release cortisol. Each step takes time. Figure 1 shows cortisol already rising at 10 minutes, so the response didn't wait for the event to end. Cortisol comes from the cortex, not the medulla.",
+      "sources": [
+        "os_psy_14_1",
+        "os_ap_17_6"
+      ]
+    },
+    {
+      "id": "ps.p.engine_room_drill.q3",
+      "topic": "stress",
+      "subtopic": "Hormones of stress",
+      "needs_passage": true,
+      "prompt": "From the start of the simulation to its peak, cortisol rose in both groups. How large was the average rise after the resources briefing, compared with the rise after the neutral briefing?",
+      "options": {
+        "a": "About one third as large",
+        "b": "About half as large",
+        "c": "About two thirds as large",
+        "d": "About nine tenths as large"
+      },
+      "key": "b",
+      "hint": "Is the question about the height of each peak, or about how far each line climbed?",
+      "explanation": "After the neutral briefing, cortisol climbed from 6 to 16 nmol/L, a rise of 10. After the resources briefing, it climbed from 6 to 11, a rise of 5, which is half as large. Comparing the peaks themselves, 11 and 16, gives about two thirds, but that counts the 6 nmol/L that was there before the simulation.",
+      "sources": [
+        "os_psy_14_1"
+      ]
+    },
+    {
+      "id": "ps.p.engine_room_drill.q4",
+      "topic": "emotion",
+      "subtopic": "Theories of emotion",
+      "needs_passage": true,
+      "prompt": "Take heart rate as the measure of bodily arousal. Which theory of emotion has the most trouble explaining the ratings of fear?",
+      "options": {
+        "a": "Lazarus's appraisal theory",
+        "b": "The James-Lange theory",
+        "c": "The Schachter-Singer theory",
+        "d": "The Cannon-Bard theory"
+      },
+      "key": "b",
+      "hint": "Ask each theory what it would expect when two groups have the same heart rate.",
+      "explanation": "Both groups had the same rise in heart rate but reported different amounts of fear. In the James-Lange theory, the emotion arises from the bodily response, so equal arousal should bring equal fear. Schachter-Singer and Lazarus both leave room for how the person interprets the situation, which is what the briefing changed. Cannon-Bard treats the feeling and the arousal as independent, so the two may differ.",
+      "sources": [
+        "os_psy_10_4"
+      ]
+    },
+    {
+      "id": "ps.p.engine_room_drill.q5",
+      "topic": "stress",
+      "subtopic": "Responses to stress",
+      "needs_passage": false,
+      "prompt": "If a job kept a person's cortisol high for many months, which change would be most expected?",
+      "options": {
+        "a": "Weaker immune defenses",
+        "b": "Lower blood glucose",
+        "c": "Stronger inflammation",
+        "d": "Greater muscle protein"
+      },
+      "key": "a",
+      "hint": "Take the four changes one at a time. Which way does cortisol push each of them?",
+      "explanation": "Long exposure to high cortisol weakens the immune system, and this includes the inflammatory response, so stronger inflammation is the reverse of what to expect. Cortisol also raises the supply of glucose, partly by breaking down muscle protein for amino acids. Both blood glucose and muscle protein would therefore change in the opposite direction from the options given.",
+      "sources": [
+        "os_psy_14_1",
+        "os_ap_17_6"
+      ]
+    }
+  ]
+}

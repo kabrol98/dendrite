@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.twins_and_novelty",
+  "section": "PS",
+  "title": "Twins, Novelty Seeking and Dialect",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_11_6",
+      "title": "Psychology 2e, 11.6 Biological Approaches",
+      "url": "https://openstax.org/books/psychology-2e/pages/11-6-biological-approaches"
+    },
+    {
+      "id": "os_psy_15_8",
+      "title": "Psychology 2e, 15.8 Schizophrenia",
+      "url": "https://openstax.org/books/psychology-2e/pages/15-8-schizophrenia"
+    },
+    {
+      "id": "os_psy_3_1",
+      "title": "Psychology 2e, 3.1 Human Genetics",
+      "url": "https://openstax.org/books/psychology-2e/pages/3-1-human-genetics"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Researchers studied why people differ in novelty seeking, the tendency to look for new and intense experiences. They gave the same questionnaire to adults who belonged to four kinds of pair: identical twins raised together, identical twins raised in different homes since infancy, fraternal twins raised together, and unrelated children adopted into the same home. Adoption agencies in the region had placed children without regard to the background of the new family. Whether twins were identical was settled by comparing their DNA, not by appearance."
+    },
+    {
+      "kind": "text",
+      "text": "For comparison, the researchers also recorded how many words of a local dialect each person used in an hour of conversation. Table 1 gives the correlation within each kind of pair. A value near 1 means that the two members of a pair are very alike, and a value near 0 means that they are no more alike than two strangers."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Correlations within pairs for novelty seeking and use of dialect",
+      "columns": [
+        "Kind of pair",
+        "Number of pairs",
+        "Novelty seeking",
+        "Dialect words"
+      ],
+      "rows": [
+        [
+          "Identical, together",
+          "240",
+          "0.52",
+          "0.90"
+        ],
+        [
+          "Identical, apart",
+          "60",
+          "0.50",
+          "0.10"
+        ],
+        [
+          "Fraternal, together",
+          "260",
+          "0.26",
+          "0.88"
+        ],
+        [
+          "Adoptive, together",
+          "110",
+          "0.03",
+          "0.86"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In a second analysis, the researchers looked at one variant of a gene for a dopamine receptor. Among people who carried the variant, the average novelty-seeking score was 62 if their parents had supervised them loosely and 50 if their parents had supervised them closely. Among people without the variant, the average was 49 with loose supervision and 49 with close supervision. The variant was equally common in loosely and closely supervised homes."
+    },
+    {
+      "kind": "text",
+      "text": "The researchers estimated that the heritability of novelty seeking was about 50% in this sample. A newspaper reported the result as proof that “half of your sense of adventure comes from your genes.”"
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.twins_and_novelty.q1",
+      "topic": "biology_of_behavior",
+      "subtopic": "Twin studies",
+      "needs_passage": true,
+      "prompt": "Which comparison shows most directly that growing up in the same home adds little to similarity in novelty seeking?",
+      "options": {
+        "a": "Fraternal twins raised together with adoptive pairs raised together",
+        "b": "Identical twins raised together with identical twins raised apart",
+        "c": "Identical twins raised together with fraternal twins raised together",
+        "d": "Fraternal twins raised together with identical twins raised apart"
+      },
+      "key": "b",
+      "hint": "Look for two kinds of pair that share the same amount of their genes but not the same home.",
+      "explanation": "Identical twins have the same genes whether or not they share a home, so the home is the only planned difference between these two kinds of pair. Their correlations are almost equal, 0.52 and 0.50, so sharing a home added little. Comparing identical with fraternal twins, both raised together, keeps the home constant and tests the effect of genes instead.",
+      "sources": [
+        "os_psy_3_1"
+      ]
+    },
+    {
+      "id": "ps.p.twins_and_novelty.q2",
+      "topic": "biology_of_behavior",
+      "subtopic": "Genes and environment",
+      "needs_passage": true,
+      "prompt": "What do the correlations for dialect words suggest is the main reason that pairs are alike in their use of dialect?",
+      "options": {
+        "a": "The surroundings that they shared while growing up",
+        "b": "The genes and the home, in roughly equal measure",
+        "c": "The experiences that were different for each of them",
+        "d": "The genes that they inherited from the same parents"
+      },
+      "key": "a",
+      "hint": "Which kinds of pair are alike in this trait, and what do those pairs have in common?",
+      "explanation": "All three kinds of pair raised together are very alike, from 0.86 to 0.90, even the adoptive pairs, who aren't related. Identical twins raised apart share all their genes but barely resemble each other, at 0.10. What matters is growing up in the same place. If genes mattered as much as the home, identical twins raised apart would be far more alike.",
+      "sources": [
+        "os_psy_3_1"
+      ]
+    },
+    {
+      "id": "ps.p.twins_and_novelty.q3",
+      "topic": "personality",
+      "subtopic": "Heritability of traits",
+      "needs_passage": false,
+      "prompt": "What does a heritability of 50% mean for a trait in a sample of people?",
+      "options": {
+        "a": "About half of each person's score is produced by genes and half by upbringing",
+        "b": "About half of these people carry the genes that are responsible for the trait",
+        "c": "About half of the variation among these people is linked to genetic differences",
+        "d": "About half of a person's score would stay the same if their surroundings changed"
+      },
+      "key": "c",
+      "hint": "Does heritability describe one person, or the differences among many?",
+      "explanation": "Heritability is the share of the differences among people that goes with genetic differences. It describes a group in its own setting. It can't be used to split one person's score into parts, which is the newspaper's mistake, and it doesn't say how far a score would move if surroundings changed.",
+      "sources": [
+        "os_psy_11_6"
+      ]
+    },
+    {
+      "id": "ps.p.twins_and_novelty.q4",
+      "topic": "biology_of_behavior",
+      "subtopic": "Genes and environment",
+      "needs_passage": true,
+      "prompt": "Which conclusion best fits the second analysis?",
+      "options": {
+        "a": "The variant and loose supervision each raise scores by a fixed amount",
+        "b": "The variant leads parents to supervise their children more loosely",
+        "c": "Loose supervision raises scores whether or not a person has the variant",
+        "d": "The effect of the variant depends on how closely a person was supervised"
+      },
+      "key": "d",
+      "hint": "Work out the effect of supervision separately for people with the variant and people without it.",
+      "explanation": "With the variant, scores were 62 under loose supervision and 50 under close supervision. Without it, supervision made no difference. So neither factor does much alone, and the two interact. If each added a fixed amount, loose supervision would also have raised scores in people without the variant. The variant was equally common in both kinds of home, so it didn't bring about loose supervision.",
+      "sources": [
+        "os_psy_3_1"
+      ]
+    },
+    {
+      "id": "ps.p.twins_and_novelty.q5",
+      "topic": "biology_of_behavior",
+      "subtopic": "Twin studies",
+      "needs_passage": true,
+      "prompt": "Suppose that agencies had in fact placed separated twins in homes that were much alike. How would this affect the conclusions about novelty seeking?",
+      "options": {
+        "a": "The correlation for twins raised apart would be lower than it should be",
+        "b": "Some of the similarity credited to homes might come from shared genes",
+        "c": "Some of the similarity credited to genes might come from similar homes",
+        "d": "The comparison of fraternal twins with adoptive pairs would be reversed"
+      },
+      "key": "c",
+      "hint": "Why are twins raised apart useful in the first place?",
+      "explanation": "Twins raised apart are informative because their homes are supposed to be unrelated, so a correlation of 0.50 can be credited to genes. If the homes were alike, part of that similarity could come from the surroundings, and the influence of genes would be overestimated. Similar homes would push the correlation up, not down. Fraternal twins and adoptive pairs were raised together, so they aren't affected.",
+      "sources": [
+        "os_psy_15_8"
+      ]
+    }
+  ]
+}
