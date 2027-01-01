@@ -1197,19 +1197,19 @@
       ]
     },
     {
-      "id": "1a.q.one_band_both_ways",
+      "id": "1a.q.halved_and_halved_again",
       "topic": "protein_structure",
       "subtopic": "SDS gels",
-      "prompt": "An enzyme has a mass of 120 kDa in its folded, working state. SDS unfolds proteins, and an SDS gel then separates them by mass. The enzyme gives a single band at 30 kDa, both with and without a reducing agent. Which structure fits?",
+      "prompt": "A working enzyme has a mass of 120 kDa. Treated with SDS, which unfolds proteins, all of it runs on a gel at about 60 kDa. When a reducing agent is added as well, all of it runs at about 30 kDa. How is the enzyme built?",
       "options": {
-        "a": "One 30 kDa chain that grips 90 kDa of detergent",
-        "b": "One 120 kDa chain folded around disulfide bonds",
-        "c": "Four 30 kDa chains held together by disulfide bonds",
-        "d": "Four 30 kDa chains held together by weak attractions"
+        "a": "Four chains, with only weak attractions between any of them",
+        "b": "Four chains, with disulfide bonds linking all of them together",
+        "c": "Two weakly held chains, with a disulfide bond inside each chain",
+        "d": "Two weakly held pairs, with a disulfide bond inside each pair"
       },
       "key": "d",
-      "hint": "Find the number of chains first. Then ask what the lane without the reducing agent rules out.",
-      "explanation": "The chains on the gel are 30 kDa, and four of them make up 120 kDa. They separate in SDS even when no reducing agent is there to break disulfide bonds, so only weak attractions were holding them together. Chains linked by disulfide bonds would have stayed joined, and heavier, in that lane. A single 120 kDa chain would stay at about 120 kDa, because neither treatment breaks peptide bonds.",
+      "hint": "Each treatment breaks one kind of link. What came apart at the first step, and what stayed together until the second?",
+      "explanation": "SDS breaks weak attractions, and it turns 120 kDa into two 60 kDa halves. The reducing agent breaks disulfide bonds, and it splits each half into two 30 kDa chains. So there are four chains, joined in pairs by disulfide bonds, and the pairs hold on to each other weakly. If all four were linked by disulfide bonds, SDS alone would leave 120 kDa. A disulfide bond inside one chain can’t halve its mass when it breaks.",
       "sources": [
         "os_bio_3_4",
         "os_org_26_4",
@@ -1462,19 +1462,19 @@
       ]
     },
     {
-      "id": "1a.q.which_enzyme_leads_at_one",
+      "id": "1a.q.where_the_rates_cross",
       "topic": "enzyme_control",
       "subtopic": "Km and Vmax",
-      "prompt": "Two enzymes work on the same sugar. Enzyme 1 has a Vmax of 90 units and a Km of 2 mM. Enzyme 2 has a Vmax of 300 units and a Km of 29 mM. The rate is Vmax × [S] ÷ (Km + [S]). Which enzyme is faster at 1 mM sugar, and by how much?",
+      "prompt": "The liver breaks down a drug with enzymes P and Q, and both follow Michaelis–Menten kinetics. P’s top rate is 40 units, and it reaches half of that at a drug level of 2 mM. Q’s top rate is 100 units, and it reaches half of that at 17 mM. At which drug level do P and Q work equally fast?",
       "options": {
-        "a": "Enzyme 1, by about 3 times",
-        "b": "Enzyme 2, by about 3 times",
-        "c": "Enzyme 1, by about 15 times",
-        "d": "Enzyme 2, by about 15 times"
+        "a": "2 mM",
+        "b": "8 mM",
+        "c": "17 mM",
+        "d": "60 mM"
       },
-      "key": "a",
-      "hint": "At this sugar level, how close is each enzyme to its own top rate? Work out both rates before comparing.",
-      "explanation": "Enzyme 1 runs at 90 × 1 ÷ 3 = 30 units. Enzyme 2 runs at 300 × 1 ÷ 30 = 10 units, so enzyme 1 is 3 times faster. Enzyme 2 has the higher top rate, but at 1 mM most of its active sites are empty. It would pull ahead only when there is much more sugar. Comparing the two Km values alone gives about 15, which leaves out the difference in Vmax.",
+      "key": "b",
+      "hint": "P leads when there is little drug, and Q leads when there is a lot. Put each level into the rate equation for both.",
+      "explanation": "The half-rate levels are the Km values, and each rate is Vmax × [S] ÷ (Km + [S]). At 8 mM, P runs at 40 × 8 ÷ 10 = 32 units and Q at 100 × 8 ÷ 25 = 32 units. Below this level P is faster, because it reaches its top rate early. Above it Q is faster, because its top rate is higher. At 2 mM or 17 mM, one of them runs at half of its own Vmax, but that doesn’t make the two rates equal. A low Km alone doesn’t tell you which enzyme is faster.",
       "sources": [
         "os_bio_6_5",
         "os_org_26_10",
@@ -1487,12 +1487,12 @@
       "subtopic": "Enzyme inhibition",
       "prompt": "A new drug slows an enzyme, and it lets go of the enzyme easily. A researcher suspects that it competes with the substrate for the active site. Which experiment tests this idea best?",
       "options": {
-        "a": "Measure the final amount of product with the drug and without it",
+        "a": "Measure rates with the drug while the substrate is raised to very high levels",
         "b": "Measure rates with and without the drug at one low substrate level",
-        "c": "Measure rates with the drug while the substrate is raised to very high levels",
+        "c": "Measure the final amount of product with the drug and without it",
         "d": "Measure rates with the drug while the amount of enzyme is doubled"
       },
-      "key": "c",
+      "key": "a",
       "hint": "Several kinds of inhibitor slow an enzyme. Under what conditions would this kind behave differently from the others?",
       "explanation": "If the drug competes for the active site, enough substrate will crowd it out, and the rate will climb to the normal top rate. If it acts from another site, the top rate will stay low. One low substrate level shows slowing for either kind. Doubling the enzyme also raises the rate either way. The final amount of product depends on the equilibrium, which an inhibitor doesn’t change.",
       "sources": [
@@ -1506,10 +1506,10 @@
       "subtopic": "Enzyme inhibition",
       "prompt": "An inhibitor enters an enzyme’s active site, forms a covalent bond there and never lets go. A tube holds 10 nmol of enzyme. After 4 nmol of inhibitor is added, all of it reacts, one molecule per active site. The free enzyme is unaffected. How do the kinetics of the whole sample change?",
       "options": {
-        "a": "Vmax stays the same, and the apparent Km rises",
+        "a": "Vmax falls to 40% of normal, and Km stays the same",
         "b": "Vmax falls to 60% of normal, and the apparent Km rises",
         "c": "Vmax falls to 60% of normal, and Km stays the same",
-        "d": "Vmax falls to 40% of normal, and Km stays the same"
+        "d": "Vmax stays the same, and the apparent Km rises"
       },
       "key": "c",
       "hint": "Divide the enzyme molecules into two groups. What can each group still do, however much substrate there is?",
@@ -1527,9 +1527,9 @@
       "subtopic": "Enzyme inhibition",
       "prompt": "An enzyme is tested at 1, 3 and 27 mM substrate. Its rates are 24, 48 and 86 units. With inhibitor X, they are 12, 24 and 43 units. Without X, which change would give the same three lower rates?",
       "options": {
-        "a": "Adding a molecule that competes for the active site",
+        "a": "Using half as much substrate each time",
         "b": "Using an enzyme with twice the Km",
-        "c": "Using half as much substrate each time",
+        "c": "Adding a molecule that competes for the active site",
         "d": "Using half as much enzyme"
       },
       "key": "d",
@@ -1549,8 +1549,8 @@
       "options": {
         "a": "It falls, because phosphate is added but no longer removed",
         "b": "It stays the same, because the kinase is not affected",
-        "c": "It rises, because the kinase now works without opposition",
-        "d": "It rises, because the phosphatase no longer turns E off"
+        "c": "It rises, because the phosphatase no longer turns E off",
+        "d": "It rises, because the kinase now works without opposition"
       },
       "key": "a",
       "hint": "Work out which form of E builds up. Then check what that form can do.",
