@@ -5,8 +5,8 @@ import SQLite3
 import Testing
 @testable import Dendrite
 
-/// Fact cards on real database files, with made-up cards. The MCAT and exam dates are made up too.
-@MainActor final class FactModelTests {
+/// Today's review on real database files, with made-up fact cards and no others, so that every count is known. The MCAT and exam dates are made up too.
+@MainActor final class ReviewTests {
     let clock = StudyClock()
     let folder = URL.temporaryDirectory.appending(path: UUID().uuidString)
     var path: String { folder.appending(path: "study.sqlite").path(percentEncoded: false) }
@@ -37,14 +37,14 @@ import Testing
         try CardLibrary(syllabus: #require(CardLibrary.bundledSyllabus()), cardFiles: [file(typed: typed, rated: rated, extra: extra, demoted: demoted)])
     }
 
-    private func study(_ library: CardLibrary?, at name: String = "study") throws -> StudyModel {
+    private func study(_ library: CardLibrary?, at name: String = "study", deck: AminoAcidDeck? = nil) throws -> StudyModel {
         let path = folder.appending(path: name + ".sqlite").path(percentEncoded: false)
-        let study = try StudyModel(store: SQLiteStudyStore(path: path), deck: StudyModel.bundledDeck(), factCards: library, now: { [clock] in clock.now })
+        let study = try StudyModel(store: SQLiteStudyStore(path: path), deck: deck ?? .empty(), factCards: library, now: { [clock] in clock.now })
         study.update { $0.examDay = "2027-06-30" }
         return study
     }
 
-    private func facts(_ study: StudyModel) -> FactModel { FactModel(study: study, exams: ExamPlanModel(study: study)) }
+    private func facts(_ study: StudyModel) -> Review { Review(study, ExamPlanModel(study: study)) }
 
     private func edit(_ path: String, _ sql: String) throws {
         var database: OpaquePointer?
@@ -54,11 +54,11 @@ import Testing
     }
 
     /// Answers the card on screen and moves on.
-    private func pass(_ model: FactModel, right: Bool = true) throws {
+    private func pass(_ model: Review, right: Bool = true) throws {
         if try #require(model.card).typedItem != nil {
             model.text = right ? "zymogen" : "banana"
             model.check()
-            #expect(model.result == .typed(isRight: right, spelling: nil))
+            #expect(model.result?.isRight == right)
             model.next()
         } else {
             model.reveal()
@@ -90,9 +90,9 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         try pass(old)
         // The next version's files are all broken: the app opens, hides the cards and keeps the answers.
         let study = try study(nil), model = facts(study)
-        #expect(!model.hasCards && model.card == nil && model.offer == nil && !study.saveFailed)
+        #expect(!model.hasCards && model.card == nil && model.offer?.count == 0 && !study.saveFailed)
         model.check(); model.reveal(); model.mark(.known); model.askForMore(); model.refresh()
-        #expect(try study.store.facts().reviews.count == 1 && study.upcomingReviews(with: model).isEmpty)
+        #expect(try study.store.facts().reviews.count == 1 && study.upcomingReviews(expected: model.reviewDays).isEmpty)
     }
 
     /// About three times today's deck, in every category, with a long history. The times are printed. The limits are wide
@@ -116,24 +116,24 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
             ] as [String: Any])
         }
         let clock = ContinuousClock()
-        var library: CardLibrary?, model: FactModel?, first: FactModel?
+        var library: CardLibrary?, model: Review?, first: Review?
         let load = clock.measure { library = CardLibrary.load(syllabus, files) }
         let broken = clock.measure { #expect(CardLibrary.load(syllabus, [Data()] + files)?.cards.count == 930) }
         let deck = try #require(library)
         #expect(deck.cards.count == 930 && Set(deck.cards.map(\.categoryID)).count == 31)
 
         let new = try study(deck)
-        let open = try clock.measure { first = facts(try study(deck)); #expect(first?.card != nil && first?.summary.isEmpty == false) }
+        let open = try clock.measure { first = facts(try study(deck)); #expect(first?.card != nil && first?.line.isEmpty == false) }
         for n in 0..<6_000 {
             let card = deck.cards[n % deck.cards.count], at = StudyMoment(self.clock.date - Double((6_000 - n) * 1_200), in: self.clock.zone)
             try new.store.append(FactReview(id: "\(n)", cardID: card.id, response: card.typedItem == nil ? .rated(.matched) : .typed("zymogen", isRight: n % 5 > 0), moment: at))
         }
-        let reopen = try clock.measure { model = facts(try study(deck)); #expect(model?.summary.isEmpty == false) }
+        let reopen = try clock.measure { model = facts(try study(deck)); #expect(model?.line.isEmpty == false) }
         let used = try #require(model)
         while used.card?.typedItem == nil { used.reveal(); used.rate(.matched) }
         used.text = "banana"
         let answer = clock.measure { used.check() }
-        #expect(used.result == .typed(isRight: false, spelling: nil))
+        #expect(used.result?.isRight == false)
         print("930 cards: load \(load), one file broken \(broken), first open \(open), open with 6,000 answers \(reopen), first inexact answer \(answer)")
         for (time, limit) in [(load, 1.0), (broken, 5), (open, 2), (reopen, 3), (answer, 3)] { #expect(time < .seconds(limit)) }
     }
@@ -145,12 +145,12 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         #expect(model.status == "5 new" && model.reason == StudyModel.newCardReason)
         model.text = "zymogin"
         model.check()
-        #expect(model.result == .typed(isRight: true, spelling: "Zymogen") && model.status == "4 new")
+        #expect(model.result == .right(spelling: "Zymogen") && model.status == "4 new")
         model.check()
         model.next()
         model.text = "enzyme"
         model.check()
-        #expect(model.result == .typed(isRight: false, spelling: nil))
+        #expect(model.result?.isRight == false)
         model.next()
         model.reveal()
         #expect(model.result == .shown)
@@ -175,33 +175,17 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         #expect(model.card == nil && model.waitingForRetry == 1, "each is shown once")
         clock.advance(days: 1)
         model.refresh()
-        #expect(model.status == "3 due" && model.nextDueDay == clock.now.localDay)
-    }
-
-    /// Everything the app did before stays as it was.
-    @Test func theAminoAcidDeckAndDrawingsDoNotChange() throws {
-        let study = try study(Self.library(typed: 3, rated: 3)), model = facts(study)
-        let recall = RecallModel(.structure, study: study), drawing = DrawingModel(study: study)
-        recall.text = "lysine"; recall.check(); recall.advance()
-        drawing.reveal(); drawing.rate(.missed)
-        let (queue, drawings, card) = (study.queue.pending, study.drawingQueue.pending, recall.question)
-        let (milestone, grades, goals) = (study.milestone(.structure), study.drawingGrades, study.suggestedGoals().map(\.title))
-        let snapshot = try study.store.snapshot()
-        for right in [true, false, true, false, true, true] { try pass(model, right: right) }
-        recall.refresh(); drawing.refresh()
-        #expect(study.queue.pending == queue && study.drawingQueue.pending == drawings && recall.question == card)
-        #expect(study.milestone(.structure) == milestone && study.drawingGrades == grades && study.suggestedGoals().map(\.title) == goals)
-        #expect(try study.store.snapshot() == snapshot && study.readyCount(.structure) == 20 && study.newCardCount == 59)
+        #expect(model.status == "3 due" && model.nextDue == "The next review is due today.")
     }
 
     // MARK: The daily limit
 
     @Test func theLimitFollowsTheCalendarAndMidnight() throws {
-        let study = try study(Self.library(typed: 40)), exams = ExamPlanModel(study: study), model = FactModel(study: study, exams: exams)
+        let study = try study(Self.library(typed: 40)), exams = ExamPlanModel(study: study), model = Review(study, exams)
         #expect(model.status == "10 new")
         for _ in 0..<10 { try pass(model) }
         #expect(model.card == nil && model.status == "Nothing due" && model.moreCount == 10 && model.pauseReason == nil)
-        #expect(model.newSummary == "No more new fact cards today, and 30 for later.")
+        #expect(model.newSummary == "No more new cards today, and 30 for later.")
         model.askForMore()
         #expect(model.status == "10 new" && model.card?.id == "1A.t11")
         #expect(facts(study).status == "10 new", "the extra cards survive a relaunch")
@@ -245,7 +229,7 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         for day in 0..<4 {
             if day > 0 { clock.advance(days: 1); model.refresh() }
             let offer = try #require(model.offer)
-            #expect((study.upcomingReviews(with: model).first { $0.daysAway == 0 }?.count ?? 0) == offer.due.count)
+            #expect((study.upcomingReviews(expected: model.reviewDays).first { $0.daysAway == 0 }?.count ?? 0) == offer.due.count)
             #expect(model.newSummary?.hasPrefix("\(offer.new.count) new") ?? offer.new.isEmpty)
             var shown = 0
             while model.card != nil { try pass(model); shown += 1 }
@@ -259,7 +243,7 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
             let model = facts(try study(Self.library(typed: 3), at: "midnight \(isAnswering) \(right)"))
             for _ in 0..<3 { try pass(model, right: false) }
             #expect(model.card == nil && model.waitingForRetry == 3)
-            press(model, "Retry missed cards")
+            press(model, "Retry")
             #expect(model.card?.id == "1A.t1")
             if isAnswering { model.text = "zymogen" }
             clock.advance(days: 1)
@@ -273,11 +257,7 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
 
     // MARK: Buttons
 
-    private func press(_ model: FactModel, _ title: String) {
-        let action = (model.actions + model.markActions + [model.undoAction].compactMap { $0 }).first { $0.title == title }
-        #expect(action?.isEnabled == true, "\(title)")
-        action?.run()
-    }
+    private func press(_ model: Review, _ title: String) { model.press(title) }
 
     /// The screen draws exactly these buttons, so this covers what each one does.
     @Test func everyButtonDoesWhatItSays() throws {
@@ -318,7 +298,7 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
     }
 
     @Test func theListButtonsDoWhatTheySay() throws {
-        let study = try study(Self.library(typed: 1, extra: 1)), model = facts(study), library = try #require(model.schedule?.library)
+        let study = try study(Self.library(typed: 1, extra: 1)), model = facts(study), library = try #require(study.factCards)
         let (core, extra) = (library.cards[0], library.cards[1])
         func press(_ card: FactCard, _ title: String, then titles: [String]) throws {
             try #require(model.listActions(card).first { $0.title == title }).run()
@@ -339,7 +319,7 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
 
     @Test func progressKeepsRatingsApartFromTypedAnswers() throws {
         let model = facts(try study(Self.library(typed: 4, rated: 4)))
-        typealias Row = FactModel.ResultRow
+        typealias Row = RecallPlan.ResultRow
         for right in [true, true, false, true] { try pass(model, right: right) }
         while let card = model.card, card.typedItem != nil { try pass(model) }
         for title in ["Got it", "Got it", "Partly", "Missed it"] {
@@ -365,7 +345,7 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         #expect(try study.store.facts().reviews.map(\.response) == [.claimed("my wording")])
         // On the card.
         press(model, "Undo “I was right”")
-        #expect(model.result == .typed(isRight: false, spelling: nil) && model.schedule?.record == missed)
+        #expect(model.result?.isRight == false && model.schedule?.record == missed)
         #expect(try study.store.facts() == missed)
         // From the notice on the next card.
         press(model, "I was right")
@@ -375,7 +355,7 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         #expect(model.notice == nil && model.schedule?.record == missed && model.card?.id == "1A.t2")
         // After a relaunch, from the list of cards.
         try study.store.setClaimed(true, #require(missed?.reviews[0].id))
-        let again = facts(try self.study(Self.library(typed: 3))), card = try #require(again.schedule?.card("1A.t1"))
+        let again = facts(try self.study(Self.library(typed: 3))), card = try #require(again.schedule?.card("1A.t1")?.fact)
         #expect(again.status == "2 new" && again.schedule?.claim(on: card.id) != nil)
         try #require(again.listActions(card).first { $0.title == "Undo “I was right”" }).run()
         #expect(again.schedule?.record == missed && !again.listActions(card).contains { $0.title.contains("right") })
@@ -389,33 +369,33 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         clock.advance(days: 1)
         model.refresh()
         #expect(model.status == "1 due" && model.reason == "You said you had this right yesterday, so it’s due for a check.")
-        #expect(study.upcomingReviews(with: model).first?.reasons == ["You said you had 1 card right yesterday. The next check is 1 day later."])
+        #expect(study.upcomingReviews(expected: model.reviewDays).first?.reasons == ["You said you had 1 card right yesterday. The next check is 1 day later."])
     }
 
     // MARK: What the plan promises
 
     @Test func theNotesPromiseOnlyWhatSheIsLikelyToReach() throws {
-        let study = try study(Self.library(typed: 100)), exams = ExamPlanModel(study: study), model = FactModel(study: study, exams: exams)
+        let study = try study(Self.library(typed: 100)), exams = ExamPlanModel(study: study), model = Review(study, exams)
         func plan(_ days: Int?) { study.update { $0.examDay = days.map { clock.now.localDay.adding(days: $0).description } ?? "" } }
         plan(120)
-        #expect(model.newSummary == "10 new fact cards today, and 90 for later.")
-        #expect(model.todayReason == "As a first guess, at about 30 min a day, you’ll likely meet every core card before the last two weeks.")
+        #expect(model.newSummary == "10 new cards today, and 90 for later.")
+        #expect(model.planNote == "As a first guess, at about 30 min a day, you’ll likely meet every core card before the last two weeks.")
         #expect(model.moreNote == model.planNote + " Each one you add now comes back for review tomorrow.")
         // Two days that can take new cards: 25 each.
         plan(16)
-        #expect(model.newSummary == "25 new fact cards today, and about 25 more before the last two weeks.", "not the 75 left")
-        #expect(model.todayReason == "As a first guess, at about 30 min a day, you’d meet about 50 of 100 core cards before the last two weeks. The most useful come first: some from every exam section.")
+        #expect(model.newSummary == "25 new cards today, and about 25 more before the last two weeks.", "not the 75 left")
+        #expect(model.planNote == "As a first guess, at about 30 min a day, you’d meet about 50 of 100 core cards before the last two weeks. The most useful come first: some from every exam section.")
         study.logLesson("Naming enzymes")
         #expect(model.planNote.hasSuffix("some from every exam section."), "no core card is on that topic")
         study.logLesson("Enzymes")
         #expect(model.planNote.hasSuffix("The most useful come first: lessons you’ve logged, then some from every exam section."))
         plan(14)
-        #expect(model.newSummary == "No new fact cards today. 100 won’t come up before the MCAT unless you ask for more.")
-        #expect(model.moreNote.hasPrefix("You’ve met 0 of 100 core cards. The rest won’t come up before the MCAT unless you ask") && model.todayReason == model.pauseReason)
+        #expect(model.newSummary == "No new cards today. 100 won’t come up before the MCAT unless you ask for more.")
+        #expect(model.moreNote.hasPrefix("You’ve met 0 of 100 core cards. The rest won’t come up before the MCAT unless you ask") && model.line == model.pauseReason)
         for days in [-1, nil] as [Int?] {
             plan(days)
-            #expect(model.newSummary == "10 new fact cards today, and 90 for later.")
-            #expect(model.moreNote.hasPrefix("Set your MCAT date") && model.todayReason == "Set your MCAT date to see how many core cards fit before it.")
+            #expect(model.newSummary == "10 new cards today, and 90 for later.")
+            #expect(model.moreNote.hasPrefix("Set your MCAT date") && model.planNote == "Set your MCAT date to see how many core cards fit before it.")
         }
         for days in [16, 14, -1, nil] as [Int?] { plan(days); #expect(!model.moreNote.contains("every core card")) }
     }
@@ -452,16 +432,17 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
 
     /// 200 reviews fall due at once after a break. She sees about 30 minutes of them.
     @Test func aBacklogIsSpreadOverSeveralDays() throws {
-        let study = try study(Self.library(typed: 240))
-        for n in 1...200 { try study.store.append(FactReview(id: "\(n)", cardID: "1A.t\(n)", response: .typed("Zymogen", isRight: true), moment: clock.now)) }
+        let earlier = try self.study(Self.library(typed: 240))
+        for n in 1...200 { try earlier.store.append(FactReview(id: "\(n)", cardID: "1A.t\(n)", response: .typed("Zymogen", isRight: true), moment: clock.now)) }
         clock.advance(days: 9)
+        let study = try study(Self.library(typed: 240))
         let before = try study.store.facts(), model = facts(study)
-        #expect(model.status == "90 due" && model.summary == "90 due · about 30 min" && model.moreCount == 10)
-        #expect(model.todayReason == "90 are back for review. 110 more are spread over the next 2 days, the most useful first. No new cards today, so you can catch up on reviews.")
-        let days = study.upcomingReviews(with: model)
+        #expect(model.status == "90 due" && model.line == "90 due · about 30 min" && model.moreCount == 10)
+        #expect(model.note == "No new cards today, so you can catch up on reviews. 110 more are spread over the next 2 days, the most useful first.")
+        let days = study.upcomingReviews(expected: model.reviewDays)
         #expect(days.map(\.daysAway) == [0, 1, 2] && days.map(\.count) == [90, 90, 20])
         for _ in 0..<90 { try pass(model) }
-        #expect(model.card == nil && model.status == "Nothing due" && model.nextDueDay == clock.now.localDay.adding(days: 1))
+        #expect(model.card == nil && model.status == "Nothing due" && model.nextDue == "The next review is due tomorrow.")
         #expect(model.moreNote == "110 more are spread over the next 2 days, the most useful first. There’s no need to do them now.")
         press(model, "Review 10 more")
         #expect(model.status == "10 due" && facts(study).status == "10 due", "it survives a relaunch")
@@ -483,26 +464,18 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         #expect(model.card?.id == "1A.t1")
     }
 
-    @Test func aRoughTimeAndTheReasonShowBeforeSheStarts() throws {
+    @Test func aRoughTimeShowsBeforeSheStarts() throws {
         let study = try study(Self.library(typed: 12, rated: 12, extra: 1)), model = facts(study)
-        #expect(model.summary == "10 new · about 7 min")
+        #expect(model.line == "10 new cards · about 7 min" && model.note == nil)
         try pass(model)
-        #expect(model.summary == "9 new · about 6 min" && model.todayReason == nil, "she has started")
+        #expect(model.plan.today(isStarted: true).line == "9 left · about 6 min")
         for _ in 0..<9 { try pass(model) }
-        #expect(model.summary == "Nothing due")
+        #expect(model.plan.today(isStarted: true) == .init(title: "You’re done for today", line: "The next review is due tomorrow.", more: "Learn 10 more today"))
         clock.advance(days: 1)
         model.refresh()
         model.set(.added, "1A.x1", true)
         // 10 typed reviews, 3 new typed ones and 8 new rated ones.
-        #expect(model.summary == "10 due, 11 new · about 13 min")
-        #expect(model.todayReason == "10 are back for review. You added 1. As a first guess, at about 30 min a day, you’ll likely meet every core card before the last two weeks.")
-        model.askForMore()
-        #expect(model.todayReason == "10 are back for review. You added 1. You asked for more today.")
-    }
-
-    @Test func theLastNewCardsAreCalledThat() throws {
-        #expect(facts(try study(Self.library(typed: 4))).todayReason == "These are the last new core cards.")
-        #expect(facts(try study(Self.library(typed: 1), at: "one")).todayReason == "This is the last new core card.")
+        #expect(model.line == "10 due and 11 new, from all your topics · about 13 min")
     }
 
     // MARK: Skipping, hiding and adding
@@ -563,7 +536,7 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         let updated = facts(try study(Self.library(typed: 3, demoted: ["t1", "t2"])))
         #expect(updated.status == "1 due, 1 new")
         #expect(updated.scoredRows.first.map { [$0.count, $0.total] } == [0, 1], "only t3 is a core card now")
-        func titles(_ id: String) throws -> [String] { updated.listActions(try #require(updated.schedule?.card(id))).map(\.title) }
+        func titles(_ id: String) throws -> [String] { updated.listActions(try #require(updated.schedule?.card(id)?.fact)).map(\.title) }
         #expect(try titles("1A.t1") == ["I know this already", "Looks wrong"] && titles("1A.t2") == ["Add to my reviews", "Looks wrong"])
         updated.set(.known, "1A.t1", true)
         #expect(updated.status == "1 new")
@@ -606,23 +579,19 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
     @Test func aBackupFromBeforeFactCardsRestores() async throws {
         let library = try Self.library(typed: 5)
         do {
-            let old = try study(nil, at: "old")
+            let old = try study(nil, at: "old", deck: StudyModel.bundledDeck())
             old.logLesson("Cell cycle")
-            let recall = RecallModel(.code, study: old)
-            recall.text = "aspartate"; recall.check()
+            topicSession(old, .code).answer()
         }
         let file = folder.appending(path: "old.sqlite")
         try edit(file.path(percentEncoded: false), "DROP TABLE fact_reviews; DROP TABLE fact_marks; DELETE FROM grdb_migrations WHERE identifier = 'v5-fact-cards';")
-        let study = try study(library)
-        try pass(facts(study))
+        let study = try study(library, deck: StudyModel.bundledDeck())
+        study.recordDrawing("aa.asp.draw", topicID: AminoAcidDeck.topicID, grade: .matched)
         let restore = BackupModel(study: study, folder: folder.appending(path: "work"))
         await restore.open(.success(file))
         restore.restore()
         #expect(restore.notice == nil && study.lessons.count == 1 && study.milestone(.code).known == 1)
-        let fresh = facts(study)
-        #expect(fresh.status == "5 new")
-        try pass(fresh)
-        #expect(!study.saveFailed)
+        #expect(study.drawingGrades.isEmpty && facts(study).status == "9 new" && !study.saveFailed)
     }
 
     @Test func backupsCountFactRecordsThatCannotBeRead() throws {
@@ -645,8 +614,9 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
     }
 
     @Test func answersThatCannotBeReadSaySoAndComeBackOnRefresh() throws {
-        let study = try study(Self.library(typed: 2))
+        _ = try self.study(Self.library(typed: 2))
         try edit(path, "ALTER TABLE fact_reviews RENAME TO hidden")
+        let study = try study(Self.library(typed: 2))
         let model = facts(study)
         #expect(!model.hasCards && model.isUnreadable && !study.saveFailed)
         model.refresh()
@@ -668,6 +638,6 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         #expect(study.saveFailed && model.card == card && model.result == nil && model.notice == nil && model.text == "zymogen")
         #expect(model.schedule?.record == FactRecord())
         model.check()
-        #expect(model.result == .typed(isRight: true, spelling: nil))
+        #expect(model.result == .right(spelling: nil))
     }
 }

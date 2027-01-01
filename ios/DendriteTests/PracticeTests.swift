@@ -61,7 +61,7 @@ import Testing
         let bundled = try StarterBank.bundled()
         #expect(bundled.syllabus.topics.contains { $0.id == "enzymes" })
         #expect(bundled.questions.allSatisfy { !$0.content.prompt.contains("Demo") })
-        #expect(try StarterBank.fullDemo().questions.count == 695)
+        #expect(try StarterBank.fullDemo().questions.count == 700)
         _ = try launch()
         #expect(practice(try study(nil)).bank.questions.count == 13)
     }

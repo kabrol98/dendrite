@@ -92,7 +92,7 @@ import Testing
         try map.rename("translation", to: "  Protein synthesis ")
         try map.rename("translation", to: "Making protein")
         #expect(try log("TRANSLATION", study) == "translation" && study.topic(named: "protein synthesis")?.id == "translation")
-        #expect(study.curriculum.topics.count == 5 && study.title(of: "translation") == "Making protein")
+        #expect(study.curriculum.topics.count == 6 && study.title(of: "translation") == "Making protein")
         clock.advance(days: 1)
         #expect(TutorModel(study: study, service: FakeTutor()).contextNotes == ["Yesterday, studied Making protein"])
         // An earlier name can come back without being listed twice.
@@ -195,9 +195,9 @@ import Testing
 
     @Test func choosingATabClosesTheTopics() {
         let navigation = Navigation()
-        navigation.openTopics()
-        #expect(navigation.showsTopics && navigation.destination == .progress)
+        navigation.openConnections()
+        #expect(navigation.screen == .connections && navigation.destination == .progress)
         navigation.destination = .progress
-        #expect(!navigation.showsTopics)
+        #expect(navigation.screen == nil)
     }
 }

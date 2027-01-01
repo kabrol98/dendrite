@@ -38,18 +38,14 @@ import Testing
         let old = try study("old")
         old.logLesson("Cell cycle")
         old.update { $0.style = .coach; $0.rename("Ivy") }
-        let recall = RecallModel(.code, study: old)
-        recall.text = "aspartate"
-        recall.check()
+        topicSession(old, .code).answer()
         let tutor = TutorModel(study: old, service: service)
         tutor.draft = "What reads mRNA?"
         tutor.send()
         await tutor.task?.value
         tutor.draft = "unfinished"
         old.save(tutor.inkKey, Data([1, 2, 3]))
-        let drawing = DrawingModel(study: old)
-        drawing.reveal()
-        drawing.rate(.matched)
+        topicSession(old, .draw).answerAndMoveOn()
         let file = try await export(old)
         #expect(try leftovers().isEmpty, "the private copy goes once the file is saved")
 
@@ -64,10 +60,10 @@ import Testing
         model.restore()
         #expect(new.generation == 1 && new.wasRestored && model.pending == nil && model.notice == nil)
         #expect(new.lessons == old.lessons && new.curriculum == old.curriculum && new.preferences == old.preferences)
-        #expect(new.milestone(.code).known == 1 && new.drawingGrades.count == 1 && new.queue.pending == old.queue.pending)
+        #expect(new.milestone(.code).known == 1 && new.drawingGrades.count == 1 && new.schedule?.pending == old.schedule?.pending)
         let restored = TutorModel(study: new, service: service)
         #expect(restored.messages == tutor.messages && restored.draft == "unfinished" && restored.inkKey == tutor.inkKey)
-        #expect(new.load(restored.inkKey) == Data([1, 2, 3]) && DrawingModel(study: new).readyCount == 19)
+        #expect(new.load(restored.inkKey) == Data([1, 2, 3]))
         #expect(try study("new").lessons == old.lessons, "a relaunch shows the same")
     }
 
@@ -88,33 +84,6 @@ import Testing
         #expect(!operons.progress.hasStarted && new.history.entries.count == 1)
         operons.answer(OperonLesson.steps[0], "negative_inducible")
         #expect(operons.solvedCount == 1 && new.history.entries.count == 2 && !new.saveFailed)
-    }
-
-    /// Version 0.1.1 saved what was left of the round under another key and never scheduled a drawing.
-    @Test func aBackupFromBeforeDrawingsWereScheduledRestores() async throws {
-        let old = try study("old")
-        let acids = old.deck.aminoAcids
-        for (acid, grade) in zip(acids, [SelfGrade.matched, .partial, .missed]) { old.recordDrawing(acid, grade: grade) }
-        old.save("draw.round", (acids[3...] + acids[1...2]).map(\.id))
-        old.save("ink.draw.\(acids[3].id)", Data([1, 2, 3]))
-        let file = try await export(old)
-
-        let new = try study("new")
-        let replaced = DrawingModel(study: new)
-        replaced.reveal()
-        replaced.rate(.missed)
-        let model = BackupModel(study: new, folder: work)
-        await model.open(.success(file))
-        model.restore()
-        let drawing = DrawingModel(study: new)
-        #expect(new.drawingQueue.pending == old.drawingQueue.pending && new.drawingStanding == old.drawingStanding)
-        // 17 never drawn, and the missed one again today.
-        #expect(drawing.readyCount == 18 && drawing.extraCount == 0 && drawing.aminoAcid == acids[3])
-        let ink = try #require(drawing.inkKey)
-        #expect(new.load(ink) == Data([1, 2, 3]))
-        clock.advance(days: 1)
-        drawing.refresh()
-        #expect(drawing.readyCount == 20)
     }
 
     @Test func cancellingChangesNothingAndLeavesNoFiles() async throws {
@@ -168,7 +137,7 @@ import Testing
         let file = try await export(study)
         let model = BackupModel(study: study, folder: work)
         await model.open(.success(file))
-        let (tutor, drawing) = (TutorModel(study: study, service: service), DrawingModel(study: study))
+        let (tutor, session) = (TutorModel(study: study, service: service), topicSession(study, .name))
         if fails { service.failure = Failure(.stream, .interrupted) }
         service.whileReplying = { model.restore() }
         tutor.draft = "Why does it matter?"
@@ -176,10 +145,12 @@ import Testing
         await tutor.task?.value
         #expect(study.generation == 1 && tutor.messages.isEmpty)
         tutor.draft = "typed late"
-        drawing.practiceAll()
+        let text = session.card
+        session.reveal()
+        #expect(session.result == nil && session.card == text)
         let store = try #require(study.store as? SQLiteStudyStore)
         #expect(try store.messages(in: tutor.progress.conversationID).isEmpty)
-        #expect(try store.setting("draft.\(tutor.progress.conversationID)") == nil && store.setting("draw.extra") == nil)
+        #expect(try store.setting("draft.\(tutor.progress.conversationID)") == nil && store.snapshot().observations.isEmpty)
     }
 }
 

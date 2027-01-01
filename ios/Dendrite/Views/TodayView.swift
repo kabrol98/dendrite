@@ -25,7 +25,7 @@ struct TodayView: View {
             if study.asksForExamDay { ExamDayPrompt(study: study) }
             hero(step)
             // One tap away whatever is suggested above it.
-            if step != .review { ReviewCard(plan: plan, review: review) }
+            if step != .review { DailyReviewCard(plan: plan, review: review) }
             Columns(ratio: 1) { oneTopic } trailing: { jumpBackIn }
             NextExamCard(plan: exams)
             milestone

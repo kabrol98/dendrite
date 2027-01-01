@@ -24,7 +24,7 @@ struct RecallHome: View {
                     HStack(alignment: .firstTextBaseline) { title; Spacer(); offline }
                     VStack(alignment: .leading, spacing: 6) { title; offline }
                 }
-                ReviewCard(plan: plan, review: review)
+                DailyReviewCard(plan: plan, review: review)
                 if session.isPaused, !searches { PausedCard(session: session) }
             }
             ViewThatFits(in: .horizontal) {
@@ -89,7 +89,7 @@ struct RecallHome: View {
 }
 
 /// Today's review, the same on Today and in Recall.
-struct ReviewCard: View {
+struct DailyReviewCard: View {
     let plan: RecallPlan
     let review: RecallSession
     @Environment(Navigation.self) private var navigation

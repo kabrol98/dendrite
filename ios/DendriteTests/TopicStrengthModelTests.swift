@@ -56,10 +56,10 @@ import UIKit
                 facts.reviews.append(FactReview(id: "\(day) \(card.id)", cardID: card.id, response: .typed("x", isRight: false), moment: clock.now))
             }
         }
-        let (full, schedule) = (QuestionBank(bank), FactSchedule(library: library, record: facts))
+        let (full, schedule) = (QuestionBank(bank), CardSchedule(cards: study.cards, record: facts))
         let took = ContinuousClock().measure {
             let strengths = TopicStrengths(
-                syllabus: library.syllabus, curriculum: study.curriculum, history: study.history, bank: full, facts: schedule, mistakes: models.exams.mistakes.log)
+                syllabus: library.syllabus, curriculum: study.curriculum, history: study.history, bank: full, cards: schedule, mistakes: models.exams.mistakes.log)
             #expect(strengths.sessionQuestions.total == questions.count)
         }
         print("TOPIC STRENGTHS TOOK \(took)")
@@ -68,8 +68,8 @@ import UIKit
 
     @Test func nothingIsClaimedBeforeAnyAnswers() throws {
         let overview = try #require(try launch().models.strengths.overview)
-        #expect(overview.toWorkOn.isEmpty && overview.labeled.isEmpty && overview.covered == Tally(correct: 0, total: 139))
-        #expect(overview.unlabeled.flatMap(\.rows).count == 139 && overview.sessionQuestions.total == 0)
+        #expect(overview.toWorkOn.isEmpty && overview.labeled.isEmpty && overview.covered == Tally(correct: 0, total: 140))
+        #expect(overview.unlabeled.flatMap(\.rows).count == 140 && overview.sessionQuestions.total == 0)
         #expect(TopicStrengthCard.empty(overview).contains("after 5 answers"))
     }
 
@@ -88,7 +88,7 @@ import UIKit
         let models = try launch().models, navigation = Navigation()
         try session(models, "enzymes", [false, false, false, false, false])
         models.strengths.practice(try row(models), navigation)
-        #expect(navigation.showsPractice && models.practice.suggestedTopicID == "enzymes" && models.practice.screen == .choosing)
+        #expect(navigation.screen == .practice && models.practice.suggestedTopicID == "enzymes" && models.practice.screen == .choosing)
         models.practice.disappeared()
         #expect(models.practice.suggestedTopicID == nil)
 
@@ -97,9 +97,9 @@ import UIKit
         #expect(models.strengths.overview?.openSession == "Transcription")
         navigation.destination = .progress
         models.strengths.practice(try row(models), navigation)
-        #expect(!navigation.showsPractice)
+        #expect(navigation.screen != .practice)
         models.strengths.practice(try row(models, "transcription"), navigation)
-        #expect(navigation.showsPractice)
+        #expect(navigation.screen == .practice)
     }
 
     @Test func aTopicWithNothingLeftSaysWhenItComesBack() throws {
@@ -151,37 +151,31 @@ import UIKit
         ] as [String: Any])
         let models = try launch(library: CardLibrary(syllabus: #require(CardLibrary.bundledSyllabus()), cardFiles: [file])).models
         func answer(_ text: String) {
-            models.facts.text = text
-            models.facts.check()
-            models.facts.next()
+            models.daily.text = text
+            models.daily.check()
+            models.daily.next()
         }
-        #expect(try row(models, "glucose_pathways").practice == .nothing("No questions on this yet. Its cards come up in Recall."))
-        let missed = try #require(models.facts.card?.id)
+        #expect(try row(models, "glucose_pathways").practice == .nothing("No questions on this yet. You can practice its cards in Recall."))
         answer("banana")
-        #expect(try row(models, "glucose_pathways").practice == .factCards)
-        for _ in 1...3 { answer("zymogen") }
-        #expect(models.facts.card?.id == missed, "the retry")
-        answer("zymogen")
-        #expect(models.facts.card == nil)
+        #expect(try row(models, "glucose_pathways").practice == .cards)
+        for _ in 1...3 { models.daily.session.card?.fact == nil ? models.review.answerAndMoveOn() : answer("zymogen") }
         let row = try row(models, "glucose_pathways")
-        #expect(row.standing.missed.count == 1 && row.practice == .nothing("No questions on this yet. Its cards come up in Recall."))
+        #expect(row.standing.missed.count == 1 && row.practice == .cards, "a topic’s cards can be practiced at any time")
         clock.advance(days: 1)
         models.strengths.appeared()
-        #expect(try self.row(models, "glucose_pathways").practice == .factCards)
+        #expect(try self.row(models, "glucose_pathways").practice == .cards)
     }
 
     @Test func aMissedAminoAcidCardOpensItsExercise() throws {
         let (study, models) = try launch(), navigation = Navigation()
-        let recall = RecallModel(.code, study: study)
-        recall.text = "banana"
-        recall.reveal()
+        topicSession(study, .code).reveal()
         #expect(try row(models, "amino_acids").details == ["Of the cards, 0 of 1 right without help.", "4 more for a label"], "shown, not recalled")
         let question = try #require(study.deck.questions[.code]?.last)
         study.record(question.item.grade(.answer("banana")), topicID: AminoAcidDeck.topicID)
         let row = try row(models, "amino_acids")
-        #expect(row.practice == .aminoAcids(.code))
+        #expect(row.practice == .cards)
         models.strengths.practice(row, navigation)
-        #expect(navigation.destination == .recall && navigation.exercise == .code)
+        #expect(navigation.destination == .recall && navigation.screen == .topic(AminoAcidDeck.topicID))
     }
 
     // MARK: Rewatching

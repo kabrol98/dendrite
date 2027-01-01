@@ -52,7 +52,7 @@ import Testing
         study.logLesson("transcription")
         study.logLesson(" Translation ")
         study.logLesson("Translation")
-        #expect(study.lessons.count == 2 && study.curriculum.topics.count == 5)
+        #expect(study.lessons.count == 2 && study.curriculum.topics.count == 6)
         clock.advance(days: 1)
         #expect(tutor.priorLessons?.titles == ["transcription", "translation"])
         #expect(tutor.priorLessons?.when == "Yesterday")
@@ -90,109 +90,6 @@ import Testing
         #expect(TutorModel(study: study, service: service).priorLessons?.when == "3 days ago")
         study.logLesson("Transcription", on: clock.date + 86_400)
         #expect(study.lessons[0].occurred.localDay == clock.now.localDay)
-    }
-
-    // MARK: Recall
-
-    @Test func typedAnswersAreGradedAndMovedToTheirOwnMilestone() throws {
-        let study = try study()
-        let recall = RecallModel(.structure, study: study)
-        #expect(recall.aminoAcid?.code1 == "D" && study.milestone(.structure) == .init(known: 0, total: 20))
-        recall.text = "aspartate"
-        recall.check()
-        #expect(recall.result?.isCorrect == true)
-        recall.check()
-        #expect(study.history.reviews.count == 1, "checking twice must not record twice")
-        #expect(study.milestone(.structure).known == 1 && study.milestone(.code).known == 0)
-        recall.advance()
-        #expect(recall.aminoAcid?.code1 == "N" && recall.text.isEmpty)
-    }
-
-    @Test func unclearAnswersAreNotRecorded() throws {
-        let study = try study()
-        let recall = RecallModel(.structure, study: study)
-        for text in ["Asp", "aspartine"] {
-            recall.text = text
-            recall.check()
-            #expect(recall.result == nil && recall.hint != nil)
-        }
-        #expect(study.history.reviews.isEmpty)
-        recall.text = "Aspartic acid"
-        #expect(recall.hint == nil)
-    }
-
-    @Test func aSmallSpellingMistakeCountsAndShowsTheRightSpelling() throws {
-        let study = try study()
-        let recall = RecallModel(.structure, study: study)
-        recall.text = "aspertic acid"
-        recall.check()
-        #expect(recall.result?.isCorrect == true && recall.result?.spelling == "aspartic acid")
-        #expect(study.milestone(.structure).known == 1)
-        recall.advance()
-        // A misspelled wrong answer is still wrong.
-        recall.text = "aspertic acid"
-        recall.check()
-        #expect(recall.result?.isCorrect == false && recall.result?.confusedWith?.code1 == "D" && recall.result?.spelling == nil)
-    }
-
-    @Test func aMixUpExplainsThatPairAndComesBackAfterThreeCards() throws {
-        let study = try study()
-        let recall = RecallModel(.structure, study: study)
-        recall.text = "asparagine"
-        recall.check()
-        #expect(recall.result?.isCorrect == false && recall.result?.confusedWith?.code1 == "N")
-        #expect(recall.result?.contrast?.contains("Asn") == true)
-        var shown: [String] = []
-        for _ in 0..<4 {
-            recall.advance()
-            let acid = try #require(recall.aminoAcid)
-            shown.append(acid.code1)
-            recall.text = acid.name
-            recall.check()
-        }
-        #expect(shown == ["N", "K", "E", "D"])
-        #expect(study.milestone(.structure).known == 4)
-    }
-
-    @Test func aRevealNeverCounts() throws {
-        let study = try study()
-        let recall = RecallModel(.structure, study: study)
-        recall.reveal()
-        #expect(recall.result?.wasRevealed == true && study.milestone(.structure).known == 0)
-        #expect(recall.waitingForRetry.count == 1)
-    }
-
-    @Test func finishingTheDeckOffersRetriesThenWaitsForTheNextDay() throws {
-        let study = try study()
-        let recall = RecallModel(.structure, study: study)
-        for index in 0..<20 {
-            let acid = try #require(recall.aminoAcid)
-            if index == 19 { recall.reveal() } else { recall.text = acid.name; recall.check() }
-            clock.advance(minutes: 1)
-            recall.advance()
-        }
-        #expect(recall.question == nil && recall.waitingForRetry.count == 1)
-        recall.retryMissed()
-        recall.text = try #require(recall.aminoAcid).name
-        recall.check()
-        recall.advance()
-        #expect(recall.question == nil && recall.waitingForRetry.isEmpty && study.readyCount(.structure) == 0)
-        #expect(study.milestone(.structure) == .init(known: 20, total: 20, retained: 0))
-
-        clock.advance(days: 1)
-        recall.refresh()
-        #expect(recall.question != nil && study.readyCount(.structure) == 20)
-        recall.text = try #require(recall.aminoAcid).name
-        recall.check()
-        #expect(study.milestone(.structure).retained == 1)
-    }
-
-    @Test func refreshKeepsACardInProgress() throws {
-        let recall = RecallModel(.code, study: try study())
-        let card = recall.question
-        recall.text = "Aspar"
-        recall.refresh()
-        #expect(recall.question == card && recall.text == "Aspar")
     }
 
     @Test func formulasAreTypeset() throws {
@@ -457,9 +354,7 @@ import Testing
         }
         let study = try open()
         study.logLesson("Cell cycle")
-        let recall = RecallModel(.code, study: study)
-        recall.text = "aspartate"
-        recall.check()
+        topicSession(study, .code).answer()
         let reopened = try open()
         #expect(reopened.lessons == study.lessons && reopened.milestone(.code).known == 1 && !study.saveFailed)
     }
