@@ -79,7 +79,7 @@ Topic search is `Syllabus.search` in the core package. The everyday names it kno
 
 - **Shows** when the app opens, until it is finished or skipped: on a new install, and once for someone who updates with data. A restored backup always starts it again, whatever the backup says. Profile → **Show the tour** replays it. Nothing else brings it up, so it can't interrupt a lesson or session.
 - **Resumes** at the step she left. Each setting is saved as she changes it, by the same code as in Profile and Practice exams. The MCAT date is saved only when she confirms it.
-- **Steps aside** when she opens a screen from it. A bar leads back.
+- **Steps aside** when she opens a screen from it. A bar leads back. Doing so from the last step finishes the tour, so the next launch opens on her work.
 
 Its place is the setting `tour`. Erasing all data keeps only that it was finished.
 
@@ -89,12 +89,18 @@ Profile → **Share your progress** lists what is included, then opens the iPad'
 
 | File | Holds |
 |---|---|
-| Text | Days used, time in study sessions, results by topic, reviews due, features used, exam mistakes by topic and reason, and items marked as looking wrong, with their ID, text and her optional note |
-| JSON, `version` 1 | The same, with each answer's day, kind, topic, item ID and result, each session's day, topic, chosen and spent time, and each logged lesson's day and syllabus topic |
+| Text | Days used, time in study sessions, results by topic, reviews due, features used, exam mistakes by section, topic and reason, and items marked as looking wrong, including ones ChatGPT wrote, with their ID, text and her optional note of up to 500 characters |
+| JSON, `version` 1 | The same, with each answer's day, kind, topic, item ID and result, each session's day, topic, chosen and spent time and whether it was finished, each logged lesson's day and syllabus topic, and which exam each mistake was on, by order |
 
 Left out: tutor chats, drawings, what she typed as answers, topic titles she made up, exam names, dates and notes, her name, the tutor's name, the MCAT date, and anything from sign-in.
 
-`SharedProgress` is the whole list of fields. It is filled in one by one, never from the database as a whole. To add a field, change it, `ProgressShare.included`, the table above and the test that lists the allowed names. "Features used" counts only records the app already keeps.
+`SharedProgress` is the whole list of fields. It is filled in one by one, never from the database as a whole. Each line of `ProgressShare.included`, which the screen shows, names the fields it stands for. To add a field, add it there and to the table above, or a test fails.
+
+- **IDs** are shared only if they ship with the app, or are the random ID of a question ChatGPT wrote. A restored file could hold any text there.
+- **Results** leave out answers to what is hidden, marked as wrong or withdrawn. Those days still count as days used.
+- **Notes** that can't be read, or come from a newer version, are left out and never overwritten.
+- **Speed:** the records are copied on the main thread, and read and written off it, once each time the screen opens.
+- **"Features used"** counts only records the app already keeps.
 
 ## Stored data
 

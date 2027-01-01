@@ -13,28 +13,43 @@ struct ShareProgressView: View {
                 if let notice = model.notice { Label(notice, systemImage: "info.circle").foregroundStyle(Color.ring) }
             }
             Section("Included") {
-                ForEach(ProgressShare.included, id: \.self) { listed($0, "checkmark") }
-                NavigationLink("Read the summary") { SummaryPage(text: model.progress.text) }
+                ForEach(ProgressShare.included, id: \.text) { listed($0.text, "checkmark") }
+                if let progress = model.progress {
+                    NavigationLink("Read the summary") { SummaryPage(progress: progress) }
+                } else {
+                    HStack(spacing: 10) { ProgressView(); Text("Getting your records ready…") }
+                }
             }
             Section("Not included") { ForEach(ProgressShare.excluded, id: \.self) { listed($0, "xmark") } }
-            if !model.progress.flagged.isEmpty {
+            if let flagged = model.progress?.flagged, !flagged.isEmpty {
                 Section {
-                    ForEach(model.progress.flagged) { item in
+                    ForEach(flagged, id: \.key) { item in
                         VStack(alignment: .leading, spacing: 8) {
                             Text(verbatim: item.question)
-                            TextField("Add a note (optional)", text: Binding(get: { model.note(on: item.id) }, set: { model.setNote($0, on: item.id) }), axis: .vertical)
-                                .accessibilityLabel("Note on: \(item.question)").frame(minHeight: 44)
+                            if !model.hasUnreadableNotes {
+                                TextField("Add a note (optional)", text: Binding(get: { model.note(on: item.key) }, set: { model.setNote($0, on: item.key) }), axis: .vertical)
+                                    .accessibilityLabel("Note on: \(item.question)").frame(minHeight: 44)
+                                if let length = model.noteLength(on: item.key) { Text(length).font(.subheadline).foregroundStyle(Color.ring) }
+                            }
                         }
                     }
-                } header: { Text("Marked as wrong") } footer: { Text("Your notes are included as you write them.") }
+                } header: { Text("Marked as wrong") } footer: {
+                    if model.hasUnreadableNotes {
+                        Text("Your saved notes can’t be read right now, so they’re left out. They may come from a newer version of Dendrite. Nothing was changed.")
+                    } else if model.noteSaveFailed {
+                        Text("Your last change to a note could not be saved. It’s included if you share now. Check that the iPad has free storage.").foregroundStyle(Color.ring)
+                    } else {
+                        Text("Your notes are included as you write them, up to \(ProgressShare.maximumNote) characters each.")
+                    }
+                }
             }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            Button("Share…") { model.prepare() }.buttonStyle(.primary)
+            Button(model.isPreparing ? "Preparing…" : "Share…") { Task { await model.prepare() } }.buttonStyle(.primary).disabled(!model.canShare)
                 .frame(maxWidth: .infinity).padding(.vertical, 8).background(.bar).overlay(alignment: .top) { Divider() }
         }
         .navigationTitle("Share your progress").navigationBarTitleDisplayMode(.inline)
-        .onAppear { model.refresh() }
+        .task { await model.load() }
         .sheet(item: $model.files) { files in
             ShareSheet(files: [files.summary, files.data]) { model.finish(shared: $0) }.ignoresSafeArea()
         }
@@ -58,9 +73,9 @@ struct ShareProgressSheet: View {
 }
 
 private struct SummaryPage: View {
-    let text: String
+    let progress: SharedProgress
     var body: some View {
-        ScrollView { Text(verbatim: text).textSelection(.enabled).frame(maxWidth: 720, alignment: .leading).frame(maxWidth: .infinity).padding(24) }
+        ScrollView { Text(verbatim: progress.text).textSelection(.enabled).frame(maxWidth: 720, alignment: .leading).frame(maxWidth: .infinity).padding(24) }
             .background(Color.canvas)
             .navigationTitle("Summary").navigationBarTitleDisplayMode(.inline)
     }
