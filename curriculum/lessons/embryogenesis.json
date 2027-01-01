@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.embryogenesis",
+  "category": "2C",
+  "topic": "embryogenesis",
+  "title": "Which layer made this organ?",
+  "minutes": 9,
+  "goal": "Work out which layer of the early embryo made a tissue, even in an organ built from more than one layer.",
+  "mix_up": "Thinking that each organ comes from a single layer, and that you can tell which one from how deep the organ lies.",
+  "conventions": [
+    "A tissue “comes from” the layer that its cells descend from, wherever those cells end up.",
+    "This lesson gives the main source of each tissue. A few cells from other layers are often mixed in."
+  ],
+  "sources": [
+    {
+      "id": "os_ap_28_2",
+      "title": "Anatomy and Physiology 2e, 28.2 Embryonic Development",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-2-embryonic-development"
+    },
+    {
+      "id": "os_ap_13_1",
+      "title": "Anatomy and Physiology 2e, 13.1 The Embryologic Perspective",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-1-the-embryologic-perspective"
+    },
+    {
+      "id": "os_ap_17_11",
+      "title": "Anatomy and Physiology 2e, 17.11 Development and Aging of the Endocrine System",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-11-development-and-aging-of-the-endocrine-system"
+    },
+    {
+      "id": "os_bio_43_7",
+      "title": "Biology 2e, 43.7 Organogenesis and Vertebrate Axis Formation",
+      "url": "https://openstax.org/books/biology-2e/pages/43-7-organogenesis-and-vertebrate-axis-formation"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.embryogenesis.claim.three_layers",
+      "text": "In the third week, cells move in through a groove. They form the endoderm and the mesoderm, and the cells that stay outside are the ectoderm.",
+      "sources": [
+        "os_ap_28_2"
+      ]
+    },
+    {
+      "id": "lesson.embryogenesis.claim.mesoderm_makes",
+      "text": "Mesoderm makes muscle, connective tissue, kidneys, the heart and blood vessels, and most of the skeleton.",
+      "sources": [
+        "os_ap_28_2"
+      ]
+    },
+    {
+      "id": "lesson.embryogenesis.claim.endoderm_lines",
+      "text": "The embryo folds into a tube, and endoderm lines the gut inside it. Endoderm also makes the lining of the airways.",
+      "sources": [
+        "os_ap_28_2",
+        "os_ap_13_1"
+      ]
+    },
+    {
+      "id": "lesson.embryogenesis.claim.tube",
+      "text": "A strip of ectoderm along the back folds inward and closes into the neural tube, which lies under the surface and becomes the brain and spinal cord.",
+      "sources": [
+        "os_ap_13_1",
+        "os_bio_43_7"
+      ]
+    },
+    {
+      "id": "lesson.embryogenesis.claim.skin",
+      "text": "The epidermis comes from ectoderm. The dermis of the back comes from blocks of mesoderm, which also make the vertebrae and ribs.",
+      "sources": [
+        "os_ap_28_2",
+        "os_bio_43_7"
+      ]
+    },
+    {
+      "id": "lesson.embryogenesis.claim.crest",
+      "text": "Neural crest cells leave the neural folds and migrate. They make peripheral nerve tissue, pigment cells, and cartilage and bone of the face and skull.",
+      "sources": [
+        "os_ap_13_1"
+      ]
+    },
+    {
+      "id": "lesson.embryogenesis.claim.adrenal",
+      "text": "The adrenal cortex comes from mesoderm, and the adrenal medulla from neural cells of the ectoderm.",
+      "sources": [
+        "os_ap_17_11"
+      ]
+    },
+    {
+      "id": "lesson.embryogenesis.claim.pituitary",
+      "text": "The front of the pituitary comes from ectoderm of the mouth, and the back from ectoderm of the brain.",
+      "sources": [
+        "os_ap_17_11"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Three layers, then a tube",
+      "teach": [
+        "In the third week, a human embryo is a flat disc. Some of its cells move inward and make two new layers: the endoderm on the inside and the mesoderm in the middle. The cells left on the outside are the ectoderm.",
+        "Then the disc folds into a tube. The endoderm becomes the lining of the gut. The mesoderm packs the space around it with muscle, bone, connective tissue, blood vessels and kidneys. The ectoderm covers the outside as the epidermis, the top sheet of the skin."
+      ],
+      "claims": [
+        "lesson.embryogenesis.claim.three_layers",
+        "lesson.embryogenesis.claim.mesoderm_makes",
+        "lesson.embryogenesis.claim.endoderm_lines",
+        "lesson.embryogenesis.claim.skin"
+      ],
+      "question": {
+        "id": "lesson.embryogenesis.wall_of_the_gut",
+        "prompt": "Food in the small intestine touches a thin lining. Rings of muscle around the lining push the food along. Where do the lining and the muscle come from?",
+        "options": {
+          "a": "Both come from endoderm, because they are parts of the gut",
+          "b": "Both come from mesoderm, because they lie inside the body",
+          "c": "The lining comes from endoderm, and the muscle from mesoderm",
+          "d": "The lining comes from ectoderm, and the muscle from endoderm"
+        },
+        "key": "c",
+        "hint": "Take each tissue by itself. Which layer lines the inner tube, and which fills the space around it?",
+        "replies": {
+          "a": "Not quite. The gut's name doesn't settle it. Is a ring of muscle a lining, or something packed around one?",
+          "b": "Not quite. Plenty of mesoderm lies inside the body. But which layer was innermost when the disc folded into a tube?",
+          "c": "Yes. The innermost layer became the lining when the disc folded. The muscle grew from the middle layer that surrounds it. One organ, two sources, so the useful question is about the tissue.",
+          "d": "Not quite. The lining does face outside material, which makes this tempting. But which layer was on the inside of the tube after folding?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "How the outside got inside",
+      "teach": [
+        "The brain and spinal cord lie deep in the body, wrapped in bone. Yet they come from the outer layer. Depth in the adult can mislead you, because sheets of cells fold and sink as the embryo grows.",
+        "So don't ask where a tissue is now. Ask where its cells were before the folding, and follow them."
+      ],
+      "worked_example": [
+        "Trace the spinal cord back to its layer.",
+        "Start: a strip of ectoderm runs along the embryo's back, on the surface.",
+        "Fold: the strip's two edges rise, lean in and meet. The strip is now a tube.",
+        "Sink: the tube separates from the sheet, and the sheet closes over it.",
+        "Result: the tube is under the skin, but its cells are still ectoderm. Mesoderm on each side then builds bone around it."
+      ],
+      "claims": [
+        "lesson.embryogenesis.claim.tube",
+        "lesson.embryogenesis.claim.skin",
+        "lesson.embryogenesis.claim.mesoderm_makes"
+      ],
+      "question": {
+        "id": "lesson.embryogenesis.bone_around_cord",
+        "prompt": "The vertebrae form rings of bone around the spinal cord. A student says that the two must come from the same layer, because both are deep. What is the best reply?",
+        "options": {
+          "a": "That's right, because deep tissues all come from the middle layer",
+          "b": "The cord's cells began at the surface, and the bone's in the middle",
+          "c": "The cord's cells began in the middle, and the bone's at the surface",
+          "d": "Both are deep, so they come from the innermost layer"
+        },
+        "key": "b",
+        "hint": "Follow each one back. Which was once a strip at the surface, and which grew from the packing around it?",
+        "replies": {
+          "a": "Not quite. The middle layer does make many deep tissues. Where were the spinal cord's cells before the strip folded?",
+          "b": "Yes. The cord is a piece of the outer sheet that sank. The bone grew around it from mesoderm. They are neighbors now, but their cells began in different layers.",
+          "c": "Not quite. You have two different layers, which is a good start. Which of the two tissues was made by a fold in the outer sheet?",
+          "d": "Not quite. The innermost layer became a lining. Is either of these tissues the lining of the gut or the airways?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Color the layers",
+      "teach": [
+        "Biologists can mark a cell so that all its descendants carry the same color. If each layer gets its own color early on, the colors in a finished organ show where each tissue came from.",
+        "Many organs turn out to have a sheet of cells from one layer resting on support tissue from another. Connective tissue and muscle usually show the middle layer's color, whatever sheet they support."
+      ],
+      "claims": [
+        "lesson.embryogenesis.claim.mesoderm_makes",
+        "lesson.embryogenesis.claim.skin",
+        "lesson.embryogenesis.claim.endoderm_lines"
+      ],
+      "question": {
+        "id": "lesson.embryogenesis.color_of_skin",
+        "scenario": "In a mouse embryo, ectoderm is marked blue, mesoderm red and endoderm green. Later, four samples are taken. Each has a sheet of cells on top and thicker tissue below.",
+        "table": {
+          "columns": [
+            "Sample",
+            "Sheet on top",
+            "Tissue below"
+          ],
+          "rows": [
+            [
+              "1",
+              "Green",
+              "Red"
+            ],
+            [
+              "2",
+              "Blue",
+              "Blue"
+            ],
+            [
+              "3",
+              "Red",
+              "Red"
+            ],
+            [
+              "4",
+              "Blue",
+              "Red"
+            ]
+          ]
+        },
+        "prompt": "Which sample is most likely skin from the back, with both its epidermis and the tough connective tissue below?",
+        "options": {
+          "a": "Sample 1",
+          "b": "Sample 2",
+          "c": "Sample 3",
+          "d": "Sample 4"
+        },
+        "key": "d",
+        "hint": "Find the color of each part separately. What kind of tissue is the lower part?",
+        "replies": {
+          "a": "Not quite. Green on top means a sheet from the inner layer. What kind of surface does that layer cover?",
+          "b": "Not quite. The top fits. But look at the lower part: which layer makes most connective tissue?",
+          "c": "Not quite. The lower part fits. What about the sheet on top: does the middle layer make the epidermis?",
+          "d": "Yes. The epidermis is a sheet of ectoderm, so it is blue. The tissue below it is connective tissue from mesoderm, so it is red. “Skin comes from ectoderm” is true of only its top sheet. Sample 1 would fit a piece of gut."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Cells that leave the fold",
+      "teach": [
+        "As the neural tube closes, some cells at the edges of the fold break away. These are neural crest cells. They started in the ectoderm, but they travel far through the embryo.",
+        "Where they settle, they make very different things: nerve cells outside the brain and spinal cord, pigment cells in the skin, and much of the bone and cartilage of the face. So even “bone comes from mesoderm” has an exception. It holds for the spine, ribs and limbs."
+      ],
+      "claims": [
+        "lesson.embryogenesis.claim.crest",
+        "lesson.embryogenesis.claim.mesoderm_makes",
+        "lesson.embryogenesis.claim.skin"
+      ],
+      "question": {
+        "id": "lesson.embryogenesis.rib_and_cheekbone",
+        "prompt": "In a mouse embryo, researchers mark all of the mesoderm before any neural crest cells leave. Later, they look at a rib and a cheekbone. Both are normal bone. What should they see?",
+        "options": {
+          "a": "The rib is marked, but most of the cheekbone isn't",
+          "b": "The cheekbone is marked, but most of the rib isn't",
+          "c": "Both are marked, because all bone comes from mesoderm",
+          "d": "Neither is marked, because bone forms after the mark is made"
+        },
+        "key": "a",
+        "hint": "The two bones look alike, but where did the cells that built each one set out from?",
+        "replies": {
+          "a": "Yes. The rib grew from marked mesoderm. Much of the face is built by neural crest cells, which were in the unmarked ectoderm at the time. The same kind of tissue can come from two layers.",
+          "b": "Not quite. You expect a difference, and there is one. Which of the two bones lies where neural crest cells build the skeleton?",
+          "c": "Not quite. That rule works for most of the skeleton. Which part of the body did this step name as the exception?",
+          "d": "Not quite. The mark passes to all of a cell's descendants. So would it be lost by the time the bone forms?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Ask which layer made the tissue, not which layer made the organ.",
+    "Endoderm makes linings, mesoderm makes most of the muscle, bone and support around them, and ectoderm makes the epidermis and nervous system.",
+    "Folding moves tissues. The brain and spinal cord are outer layer that sank.",
+    "Neural crest cells leave the ectoderm and build nerves, pigment cells and much of the face."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.embryogenesis.claim.adrenal",
+        "lesson.embryogenesis.claim.crest",
+        "lesson.embryogenesis.claim.mesoderm_makes"
+      ],
+      "question": {
+        "id": "lesson.embryogenesis.two_part_gland",
+        "scenario": "A small gland sits on top of each kidney. Its outer part grows from the same embryonic layer as the kidneys. Its inner part is built by cells that traveled there from the edges of the closing neural tube.",
+        "prompt": "Which layers do the two parts of this gland come from?",
+        "options": {
+          "a": "Both parts from mesoderm",
+          "b": "Outer part from mesoderm, inner part from ectoderm",
+          "c": "Outer part from ectoderm, inner part from mesoderm",
+          "d": "Outer part from ectoderm, inner part from endoderm"
+        },
+        "key": "b",
+        "hint": "Treat the gland as two tissues. Which layer makes kidneys? Where were the travelers before they set out?",
+        "replies": {
+          "a": "Not quite. This works for one part. For the other, where does the neural tube's edge come from?",
+          "b": "Yes. The kidneys are mesoderm, so the outer part is too. Cells that leave the edge of the neural tube are neural crest, which began in the ectoderm. This is the adrenal gland: two tissues with different histories in one organ.",
+          "c": "Not quite. It's tempting to match “outer” with the outer layer. But position in the gland isn't the clue. What does the scenario say about where each part's cells came from?",
+          "d": "Not quite. The names match outer with outer and inner with inner. Do the layers' names describe places in an organ, or places in the early embryo?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.embryogenesis.claim.pituitary",
+        "lesson.embryogenesis.claim.tube"
+      ],
+      "question": {
+        "id": "lesson.embryogenesis.mouth_meets_brain",
+        "scenario": "A gland below the brain has two parts. The front part buds from the roof of the early mouth, where the embryo's outer covering has folded inward. The back part grows down from the brain.",
+        "prompt": "How many layers does this gland come from?",
+        "options": {
+          "a": "Two: endoderm for the front part, and ectoderm for the back part",
+          "b": "Two: ectoderm for the front part, and mesoderm for the back part",
+          "c": "One: ectoderm, which made both the front part and the back part",
+          "d": "One: mesoderm, because the finished gland lies deep in the head"
+        },
+        "key": "c",
+        "hint": "Two places aren't always two layers. What was the brain before it folded in?",
+        "replies": {
+          "a": "Not quite. Most of the gut's lining is endoderm, so this is a fair guess. But read how this part of the mouth was made. Which layer folded in there?",
+          "b": "Not quite. The front part is right. For the back part, follow the brain to its start. Which sheet rolled up to make it?",
+          "c": "Yes. The roof of the mouth here is a fold of the outer covering, and the brain is a fold of the same sheet. So two places gave one gland, but both began as ectoderm. This is the pituitary.",
+          "d": "Not quite. Depth is the trap here. Were the cells of either part deep before the folding began?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "2c.three_layer_stage",
+    "2c.skin_and_nerve_layer",
+    "2c.muscle_and_blood_layer",
+    "2c.gut_lining_layer",
+    "2c.neural_tube_fate",
+    "2c.migrating_neural_cells"
+  ]
+}

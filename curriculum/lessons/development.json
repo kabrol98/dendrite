@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.development",
+  "category": "2C",
+  "topic": "development",
+  "title": "Does the signal decide what a cell becomes?",
+  "minutes": 9,
+  "goal": "Predict what a cell in an embryo will do with a signal, from how much arrives and what the cell is ready to do.",
+  "mix_up": "Thinking that a signal carries the instructions for a tissue, so that the same signal always makes the same thing.",
+  "conventions": [
+    "Here, a signal is a molecule that one cell releases and another cell detects.",
+    "The numbers and cell types in the questions are made up, to keep the patterns clear."
+  ],
+  "sources": [
+    {
+      "id": "os_bio_9_3",
+      "title": "Biology 2e, 9.3 Response to the Signal",
+      "url": "https://openstax.org/books/biology-2e/pages/9-3-response-to-the-signal"
+    },
+    {
+      "id": "os_bio_37_2",
+      "title": "Biology 2e, 37.2 How Hormones Work",
+      "url": "https://openstax.org/books/biology-2e/pages/37-2-how-hormones-work"
+    },
+    {
+      "id": "os_bio_43_7",
+      "title": "Biology 2e, 43.7 Organogenesis and Vertebrate Axis Formation",
+      "url": "https://openstax.org/books/biology-2e/pages/43-7-organogenesis-and-vertebrate-axis-formation"
+    },
+    {
+      "id": "wp_shh",
+      "title": "Sonic hedgehog protein (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Sonic_hedgehog_protein"
+    },
+    {
+      "id": "wp_morphogen",
+      "title": "Morphogen (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Morphogen"
+    },
+    {
+      "id": "lt_region",
+      "title": "Evolutionary Developmental Biology, 5: Regionalization and Organizers (LibreTexts)",
+      "url": "https://bio.libretexts.org/Bookshelves/Evolutionary_Developmental_Biology/Evolutionary_Developmental_Biology_(Rivera)/05:_Regionalization_and_Organizers"
+    },
+    {
+      "id": "lt_organizers",
+      "title": "Evolutionary Developmental Biology, 5.2: Organizers-Other Organizers (LibreTexts)",
+      "url": "https://bio.libretexts.org/Bookshelves/Evolutionary_Developmental_Biology/Evolutionary_Developmental_Biology_(Rivera)/05:_Regionalization_and_Organizers/5.2:_Organizers-Other_Organizers"
+    },
+    {
+      "id": "wp_neurotrophin",
+      "title": "Neurotrophin (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Neurotrophin"
+    },
+    {
+      "id": "lt_celldeath",
+      "title": "Cells - Molecules and Mechanisms, 15.7: Cell Death (LibreTexts)",
+      "url": "https://bio.libretexts.org/Bookshelves/Cell_and_Molecular_Biology/Cells_-_Molecules_and_Mechanisms_(Wong)/15:_Cell_Cycle/15.07:_Cell_Death"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.development.claim.receiver",
+      "text": "The result of a signal depends on the type of cell that gets it, and only cells with the right receptor respond.",
+      "sources": [
+        "os_bio_9_3",
+        "os_bio_37_2"
+      ]
+    },
+    {
+      "id": "lesson.development.claim.genes",
+      "text": "Cells become specialized by using different sets of genes, and signals between cells control this.",
+      "sources": [
+        "os_bio_43_7"
+      ]
+    },
+    {
+      "id": "lesson.development.claim.reused",
+      "text": "The protein Sonic hedgehog helps to pattern both the nervous system and the hand.",
+      "sources": [
+        "wp_shh",
+        "lt_organizers"
+      ]
+    },
+    {
+      "id": "lesson.development.claim.gradient",
+      "text": "A morphogen spreads from a source and forms a gradient. Cells switch on different genes at different concentrations, so distance from the source sets the cell type.",
+      "sources": [
+        "wp_morphogen",
+        "lt_region"
+      ]
+    },
+    {
+      "id": "lesson.development.claim.survival",
+      "text": "Target cells release proteins that keep neurons alive. Neurons that don't connect to a target, and so don't get enough, die by apoptosis.",
+      "sources": [
+        "wp_neurotrophin",
+        "lt_celldeath"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "A trigger, not a blueprint",
+      "teach": [
+        "Cells in an embryo release signals that change what their neighbors become. This is called induction. The signal binds a receptor, and the receptor sets off changes in which genes the cell uses.",
+        "The signal itself holds no plan for a tissue. What follows depends on the cell: whether it has the receptor, what the receptor is linked to inside, and which genes are ready for use. That's why an embryo can use one protein, Sonic hedgehog, in shaping both the spinal cord and the hand."
+      ],
+      "claims": [
+        "lesson.development.claim.receiver",
+        "lesson.development.claim.genes",
+        "lesson.development.claim.reused"
+      ],
+      "question": {
+        "id": "lesson.development.same_signal_no_change",
+        "prompt": "Cells P release a protein. Nearby cells Q turn into cartilage. Cells R get just as much of it, and their receptors for it switch on, but they don't make cartilage. What best explains this?",
+        "options": {
+          "a": "The protein loses its cartilage instructions before it gets to R",
+          "b": "The steps after the receptor don't lead to cartilage genes in R",
+          "c": "The cells of R have lost the genes that cartilage is made with",
+          "d": "The protein binds to Q, but it can't bind to any part of R"
+        },
+        "key": "b",
+        "hint": "The signal arrived, and the receptor worked. What comes after the receptor?",
+        "replies": {
+          "a": "Not quite. This treats the protein as a message with a plan in it. What does a signal do when it meets a receptor?",
+          "b": "Yes. The same switch can be wired to different things. In Q, it leads to the cartilage genes. In R, those genes aren't linked to it or aren't ready for use. So the difference lies in the cells that receive the signal.",
+          "c": "Not quite. Cells rarely lose genes as they specialize. What can differ between two cells that hold the same DNA?",
+          "d": "Not quite. Check what was seen in R. Could its receptors switch on if nothing had bound to them?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "One signal, three cell types",
+      "teach": [
+        "Amount matters too. A signal that spreads from one spot is strongest there and weaker farther away. Some genes need a lot of it to switch on, and others need only a little.",
+        "So cells in a row can become different types with only one signal. A signal that works in this way is called a morphogen."
+      ],
+      "worked_example": [
+        "Cells sit in a row. The source is at position 0, where the amount is 80 units. It halves every 2 cells.",
+        "Gene A needs at least 30 units, and gene B at least 15. With A and B on, a cell is type 1. With only B, it is type 2. With neither, it is type 3.",
+        "Position 2: 80 ÷ 2 = 40. Both genes are on, so type 1.",
+        "Position 4: 40 ÷ 2 = 20. Only B is on, so type 2.",
+        "Position 6: 20 ÷ 2 = 10. Neither is on, so type 3."
+      ],
+      "claims": [
+        "lesson.development.claim.gradient"
+      ],
+      "question": {
+        "id": "lesson.development.double_the_source",
+        "prompt": "The source in this row now releases twice as much, so every cell gets double. The signal still halves every 2 cells. Of the cells at 0, 2, 4, 6 and 8, which change type?",
+        "options": {
+          "a": "None of them, because the signal is still the same molecule",
+          "b": "Only the cell at 0, because it is right at the source",
+          "c": "All five of them, because each one gets twice as much",
+          "d": "Only the cells at 4 and 6, which each cross a threshold"
+        },
+        "key": "d",
+        "hint": "Double each amount, then check it against 30 and 15. The cell at 8 had 5 units before.",
+        "replies": {
+          "a": "Not quite. The molecule is the same. But what did the cells in the example respond to, apart from its identity?",
+          "b": "Not quite. That cell goes from 80 to 160. Was it already above both of the thresholds?",
+          "c": "Not quite. Each does get more. But a cell changes type only if it crosses a threshold. Does 5 to 10 cross one?",
+          "d": "Yes. The cell at 4 goes from 20 to 40, so gene A comes on: type 2 becomes type 1. The cell at 6 goes from 10 to 20, so gene B comes on: type 3 becomes type 2. The others stay on the same side of both thresholds."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Swap the sender, swap the receiver",
+      "teach": [
+        "When one tissue signals another, which one sets the result? You can't tell by watching, because both are always there. So researchers take the tissues apart and put them together in new pairs.",
+        "Then compare two pairs that differ in only one partner. If the result changes, that partner matters. Also look for a pair with no sender, which shows whether the signal is needed at all."
+      ],
+      "claims": [
+        "lesson.development.claim.receiver"
+      ],
+      "question": {
+        "id": "lesson.development.who_sets_the_kind",
+        "scenario": "In one animal, tissue from a wing region and a leg region is taken early. Each has a sender and a receiver, which are paired in new ways and left to grow.",
+        "table": {
+          "columns": [
+            "Pair",
+            "Sender",
+            "Receiver",
+            "What grows"
+          ],
+          "rows": [
+            [
+              "1",
+              "Wing",
+              "Wing",
+              "Wing"
+            ],
+            [
+              "2",
+              "Leg",
+              "Wing",
+              "Wing"
+            ],
+            [
+              "3",
+              "Wing",
+              "Leg",
+              "Leg"
+            ],
+            [
+              "4",
+              "Leg",
+              "Leg",
+              "Leg"
+            ],
+            [
+              "5",
+              "None",
+              "Wing",
+              "Nothing"
+            ],
+            [
+              "6",
+              "None",
+              "Leg",
+              "Nothing"
+            ]
+          ]
+        },
+        "prompt": "What do these results show about the sender and the receiver?",
+        "options": {
+          "a": "The receiver sets the kind of outgrowth, but it needs a sender",
+          "b": "The sender sets the kind of outgrowth, and the receiver follows",
+          "c": "The receiver does it all, and the sender makes no difference",
+          "d": "The sender and the receiver each set half of the outgrowth"
+        },
+        "key": "a",
+        "hint": "Compare pairs 1 and 2, then pairs 1 and 3. Which swap changes the result? Then look at pairs 5 and 6.",
+        "replies": {
+          "a": "Yes. Changing the sender makes no difference, and changing the receiver does. But with no sender, nothing grows. So in this animal the signal sets off growth, and the receiving tissue decides what kind it is.",
+          "b": "Not quite. Test this on pairs 1 and 2. The sender changes there. Does the kind of outgrowth change with it?",
+          "c": "Not quite. The kind of outgrowth does follow the receiver. But what happened in the two pairs that had no sender?",
+          "d": "Not quite. Then a mixed pair should give something in between. Is that what pairs 2 and 3 show?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Some cells need a signal to live",
+      "teach": [
+        "A signal can also settle whether a cell lives. An embryo makes more neurons than it will keep. Each one grows toward a target, such as a muscle, and the target releases a small amount of a protein that keeps neurons alive.",
+        "A neuron that doesn't connect gets too little of it. That neuron then dies by apoptosis, in which a cell takes itself apart in an orderly way. So the number of neurons ends up roughly matched to the target."
+      ],
+      "claims": [
+        "lesson.development.claim.survival"
+      ],
+      "question": {
+        "id": "lesson.development.protein_everywhere",
+        "prompt": "Researchers flood a region with this protein while its neurons are growing toward their target. The neurons have receptors for it, and a lack of it is the only thing that kills them here. What should happen?",
+        "options": {
+          "a": "Fewer neurons survive, because too many signals arrive at once",
+          "b": "The same number survive, because the embryo makes a set number",
+          "c": "More neurons survive, even some that never reach the target",
+          "d": "The neurons turn into target cells, because the signal is theirs"
+        },
+        "key": "c",
+        "hint": "Which neurons would normally die, and what are they missing?",
+        "replies": {
+          "a": "Not quite. Nothing here says that a high dose does harm. What does the protein do for a neuron that detects it?",
+          "b": "Not quite. The number made may well be the same. But is every neuron that is made also kept?",
+          "c": "Yes. Normally, a neuron gets the protein only by reaching the target. Now it is all around, so a neuron that missed gets it too. The apoptosis that trims the number doesn't start.",
+          "d": "Not quite. The protein comes from the target, but it isn't a plan for building one. What does it change in a neuron?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "A signal sets off a response. The receiving cell's receptors, pathways and genes decide what the response is.",
+    "With a morphogen, the amount matters: cells change type only where a threshold is crossed.",
+    "To find out which tissue decides, swap one partner at a time.",
+    "Some cells die by apoptosis unless a signal keeps them alive."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.development.claim.gradient",
+        "lesson.development.claim.receiver"
+      ],
+      "question": {
+        "id": "lesson.development.deaf_cell",
+        "scenario": "In a sheet of matching cells, one signal spreads from a source. Cells that detect a lot of it become type X. Cells that detect a little become type Y, and cells that detect none become type Z. No other signal affects the type.",
+        "prompt": "One cell next to the source has a mutation, so it makes no working receptor for the signal. It stays alive. What type does it most likely become?",
+        "options": {
+          "a": "Type X, because there is a lot of the signal around it",
+          "b": "Type Y, because it still detects a little of the signal",
+          "c": "Type X, because its neighbors will pass on their type",
+          "d": "Type Z, because to this cell it is as if there were no signal"
+        },
+        "key": "d",
+        "hint": "What does the cell respond to: the signal around it, or the signal it can detect?",
+        "replies": {
+          "a": "Not quite. There is plenty around it. But how would the cell's genes be affected by something it can't detect?",
+          "b": "Not quite. A weak receptor might do this. What does the question say about the receptors that this cell makes?",
+          "c": "Not quite. Its neighbors do become type X. But what made them type X, and does this cell have what it takes to respond in the same way?",
+          "d": "Yes. Without a receptor, the cell's genes behave as they would far from the source. So it can become type Z in the middle of type X cells. What counts is the signal detected, not the signal present."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.development.claim.receiver",
+        "lesson.development.claim.genes",
+        "lesson.development.claim.reused"
+      ],
+      "question": {
+        "id": "lesson.development.mouse_signal_in_a_fly",
+        "scenario": "Flies and mice make similar versions of one signal protein. Tests show that the mouse version binds the fly's receptors and switches them on just as well as the fly's own. It is made at the usual place, time and amount.",
+        "prompt": "In a fly embryo, the gene for this signal is replaced with the mouse version. What should form where the signal acts?",
+        "options": {
+          "a": "Fly parts, because the fly's cells respond with their own genes",
+          "b": "Mouse parts, because the signal was made from a mouse gene",
+          "c": "Parts that are half fly and half mouse, because both take part",
+          "d": "Nothing, because a signal works only in the animal it comes from"
+        },
+        "key": "a",
+        "hint": "The signal comes from a mouse gene. Whose genes does it switch on?",
+        "replies": {
+          "a": "Yes. The mouse protein only flips the switch. What is wired to the switch is the fly's: its pathway and its genes. So the cells build what a fly's cells build there.",
+          "b": "Not quite. This would need the protein to carry a plan for mouse parts. What does it do once it binds the receptor?",
+          "c": "Not quite. Both do take part, but not in the same way. Which one supplies the genes that build the part?",
+          "d": "Not quite. That can happen when a protein doesn't fit the receptor. What does the scenario say about the fit here?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "2c.same_genes_different_cells",
+    "2c.neighbor_directs_fate",
+    "2c.nearby_signal",
+    "2c.programmed_death"
+  ]
+}
