@@ -485,7 +485,7 @@
       "equation": "f = 1 / T",
       "use": "Turns the time for one cycle into the number of cycles in a second.",
       "applies": "It holds for anything that repeats regularly.",
-      "mistake": "Leaving the period in milliseconds when the frequency is in hertz.",
+      "mistake": "Putting milliseconds into f = 1 / T. Change them to seconds first.",
       "setup": "Something repeats at a regular rate.",
       "subject": "f",
       "variables": [
@@ -1246,7 +1246,7 @@
       "use": "Finds the energy of one photon from its frequency.",
       "applies": "It is the energy of one photon. It also equals hc/λ, where λ is the wavelength in vacuum.",
       "mistake": "Thinking that brighter light has photons with more energy. It has more photons.",
-      "setup": "Light has one frequency.",
+      "setup": "A beam of light has a single frequency.",
       "subject": "E",
       "variables": [
         {"id": "E", "symbol": "E", "meaning": "energy of one photon", "unit": "J", "min": 1e-20, "max": 1e-17},
@@ -1397,7 +1397,7 @@
       "equation": "P = 1 / f",
       "use": "Turns a focal length into the strength of a lens in diopters.",
       "applies": "f is in meters. Diverging lenses have a negative f and a negative power.",
-      "mistake": "Leaving the focal length in centimeters.",
+      "mistake": "Putting centimeters into P = 1 / f. Change them to meters first.",
       "setup": "An optician measures a lens. A negative focal length means a diverging lens.",
       "subject": "P",
       "variables": [
