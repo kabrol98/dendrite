@@ -20,10 +20,7 @@ import Testing
         ] as [String: Any])
         let library = cards == 0 ? nil : try CardLibrary(syllabus: #require(CardLibrary.bundledSyllabus()), cardFiles: [file])
         let study = try StudyModel(store: store, deck: StudyModel.bundledDeck(), starter: starter ?? .demo(), factCards: library, now: { [clock] in clock.now })
-        let models = ScreenModels(study: study, account: Harness().app())
-        // The app makes this with its first screen.
-        _ = models.plan
-        return models
+        return ScreenModels(study: study, account: Harness().app())
     }
     private func day(_ text: String) -> LocalDay { LocalDay(text)! }
 
@@ -203,6 +200,15 @@ import Testing
         models.exams.add("Trial", on: day("2027-01-09"))
         let check = try #require(goal(models, .dueCards).goal.check)
         #expect(check.needed == 10 && check.items.count == 14)
+    }
+
+    /// The tour can open the exams before any screen that shows cards, as after a restore.
+    @Test func aCardGoalCanBeOpenedBeforeAnyOtherScreen() throws {
+        for card in 0..<14 { try review("1A.t\(card)", .typed("Zymogen", isRight: true)) }
+        clock.advance(days: 1)
+        try launch(cards: 14).exams.add("Trial", on: day("2027-01-09"))
+        let step = try step(launch(cards: 14), .dueCards)
+        #expect(step.title == "Open today’s review" && step.note != ExamPlanModel.unreadableNote)
     }
 
     // MARK: Running out
@@ -444,6 +450,21 @@ import Testing
         _ = models.plan
         #expect(try step(models, place).title == nil && step(models, place).note?.contains("can’t be read") == true)
         #expect(models.exams.goalCount(try #require(models.exams.next)).total == 0)
+    }
+
+    /// At launch the exams are checked before the review exists. The bank that is loaded already is enough then.
+    @Test func theLoadedQuestionsAreNotReadAgainAtLaunch() throws {
+        let folder = URL.temporaryDirectory.appending(path: UUID().uuidString), path = folder.appending(path: "study.sqlite").path(percentEncoded: false)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let study = try StudyModel(store: SQLiteStudyStore(path: path), deck: StudyModel.bundledDeck(), starter: .demo(), now: { [clock] in clock.now })
+        let models = ScreenModels(study: study, account: Harness().app())
+        #expect(!models.practice.isUnreadable)
+        var database: OpaquePointer?
+        #expect(sqlite3_open(path, &database) == SQLITE_OK && sqlite3_exec(database, "ALTER TABLE bank_uses RENAME TO gone", nil, nil, nil) == SQLITE_OK)
+        sqlite3_close(database)
+        models.exams.refresh()
+        #expect(study.goalRecord().bank == nil && models.exams.record.bank != nil)
     }
 
     @Test func undoingLooksWrongReopensTheGoal() throws {

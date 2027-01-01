@@ -58,13 +58,35 @@ import Testing
         #expect([summary.lessons, summary.answers, summary.drawings, summary.messages] == [1, 1, 1, 2] && summary.latestActivity == clock.now)
         #expect(pending.current.lessons == 1 && new.title(of: new.lessons[0].topicID) == "Replaced" && new.generation == 0)
         model.restore()
-        #expect(new.generation == 1 && new.wasRestored && model.pending == nil && model.notice == nil)
+        #expect(new.generation == 1 && model.pending == nil && model.notice == nil)
         #expect(new.lessons == old.lessons && new.curriculum == old.curriculum && new.preferences == old.preferences)
         #expect(new.milestone(.code).known == 1 && new.drawingGrades.count == 1 && new.schedule?.pending == old.schedule?.pending)
         let restored = TutorModel(study: new, service: service)
         #expect(restored.messages == tutor.messages && restored.draft == "unfinished" && restored.inkKey == tutor.inkKey)
         #expect(new.load(restored.inkKey) == Data([1, 2, 3]))
         #expect(try study("new").lessons == old.lessons, "a relaunch shows the same")
+    }
+
+    /// 0.1.3 had no functional groups, so a lesson logged under that name is the student's own topic.
+    @Test func aTopicAddedByAnUpdateNeverTakesANameTheStudentUsed() async throws {
+        let old = try study("old")
+        // As 0.1.3 left it.
+        try old.store.saveCurriculum(Curriculum(topics: old.curriculum.topics.filter { $0.id != FunctionalGroupDeck.topicID }, edges: old.curriculum.edges))
+        let before = try old.store.snapshot().curriculum
+        #expect(before.topics.count == old.curriculum.topics.count - 1)
+        let mine = Topic(id: "user.mine", aliases: ["functional groups"])
+        try old.store.saveCurriculum(Curriculum(topics: before.topics + [mine], edges: before.edges))
+
+        for updated in [try study("old"), try study("old")] {
+            #expect(updated.topic(named: "Functional groups") == mine && updated.title(of: FunctionalGroupDeck.topicID) == "Functional groups (lesson)")
+            let names = updated.curriculum.topics.flatMap(\.aliases).map { $0.lowercased() }
+            #expect(Set(names).count == names.count)
+        }
+    }
+
+    @Test func aRestoreSaysTheSignInIsNotIncludedUnlessAlreadyConnected() {
+        #expect(BackupModel.restoredMessage(isConnected: false).contains("connect ChatGPT in Profile"))
+        #expect(!BackupModel.restoredMessage(isConnected: true).contains("ChatGPT"))
     }
 
     @Test func aBackupFromBeforeTheOperonLessonRestores() async throws {
@@ -128,7 +150,7 @@ import Testing
         let path = folder.appending(path: "live.sqlite").path(percentEncoded: false)
         try Lock(path).hold { model.restore() }
         #expect(model.notice?.contains("Nothing on this iPad changed") == true)
-        #expect(study.generation == 0 && !study.wasRestored && study.title(of: study.lessons[0].topicID) == "Mine")
+        #expect(study.generation == 0 && study.title(of: study.lessons[0].topicID) == "Mine")
         #expect(study.logLesson("Still works") && study.lessons.count == 2)
     }
 

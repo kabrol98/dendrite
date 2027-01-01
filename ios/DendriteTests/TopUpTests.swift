@@ -270,7 +270,7 @@ import UIKit
         let blank = SessionQuestion(id: "b", subtopic: "S", prompt: "P", options: [], keyID: "a", hint: "h", explanation: "e", sources: [])
         s.study.topUps.save { $0.held = .init(batchID: "x", topicID: "transcription", questions: [blank]) }
         await restore(saved, to: s)
-        #expect(s.study.wasRestored && s.record.held == nil)
+        #expect(s.study.generation > 0 && s.record.held == nil)
         var again = try await launch()
         try use(again)
         await run(again)
@@ -683,7 +683,7 @@ import UIKit
         let before = s.record
         for key in ["topups", "topUps"] { try s.study.store.saveSetting(key, Data(#"{"isOn": true, "batches": -1000, "added": 0, "failed": []}"#.utf8)) }
         await restore(try await backUp(s), to: s)
-        #expect(s.study.wasRestored)
+        #expect(s.study.generation > 0)
         #expect(try await launch().record == before)
     }
 
@@ -771,6 +771,7 @@ import UIKit
         try use(s)
         s.study.topUps.save { $0.isOn = true }
         let account = harness.app(), models = ScreenModels(study: s.study, account: account)
+        models.tour.finish()
         let window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
         defer { window.isHidden = true }
         window.rootViewController = UIHostingController(rootView: RootView(study: s.study, account: account, models: models))

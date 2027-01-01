@@ -34,7 +34,7 @@ struct Student {
     }
 
     func play() -> Outcome {
-        var (record, outcome, random, seen) = (FactRecord(), Outcome(), seed, Set<String>())
+        var (outcome, random, seen) = (Outcome(), seed, Set<String>())
         let broad = TopicStrengths.LessonTopics(cards.library!.syllabus).broad
         func isRight(_ card: RecallCard) -> Bool {
             random = random &* 6_364_136_223_846_793_005 &+ 1_442_695_040_888_963_407
@@ -48,9 +48,10 @@ struct Student {
             practice.uses += questions.map { QuestionUse(sessionID: topic, questionID: $0.id, optionID: "b", used: at) }
         }
         let bank = QuestionBank(practice)
+        var schedule = CardSchedule(cards: cards)
         for day in 0..<Self.days {
-            var time = 0
-            let morning = CardSchedule(cards: cards, record: record)
+            var (time, count) = (0, 0)
+            let morning = schedule
             let weak = !putsWeakTopicsFirst ? [] : TopicStrengths(
                 syllabus: cards.library!.syllabus, curriculum: Curriculum(), history: StudyHistory([]), bank: bank, cards: morning,
                 mistakes: MistakeLog(), before: Self.noon(day)).needingCards
@@ -61,14 +62,16 @@ struct Student {
             }
             // One card at a time, chosen again after every answer, as the review does.
             while !missed.contains(day), time < limit {
-                let now = Self.noon(day, time), schedule = CardSchedule(cards: cards, record: record)
+                count += 1
+                guard count <= 1_000 else { Issue.record("day \(day) never ends"); break }
+                let now = Self.noon(day, time)
                 let offer = schedule.offer(at: now, mcat: Self.mcat, practiceExams: Self.exams, order: order)
                 if time == 0 { outcome.mostDue = max(outcome.mostDue, offer.due.count) }
                 // With nothing else left, she retries the misses that were waiting for other cards.
                 guard let card = schedule.next(in: offer, at: now) ?? schedule.waitingForRetry.first(where: { offer.due.contains($0.id) }) else { break }
                 let right = isRight(card)
-                record.reviews.append(FactReview(
-                    id: "\(record.reviews.count)", cardID: card.id, response: card.isTyped ? .typed("", isRight: right) : .rated(right ? .matched : .missed), moment: now))
+                schedule.append(FactReview(
+                    id: "\(schedule.answers.count)", cardID: card.id, response: card.isTyped ? .typed("", isRight: right) : .rated(right ? .matched : .missed), moment: now))
                 let isNew = seen.insert(card.id).inserted
                 if isNew { outcome.order.append(card.id) }
                 time += CardSchedule.seconds(card, isNew: isNew)

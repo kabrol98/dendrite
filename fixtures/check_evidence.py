@@ -17,7 +17,8 @@ An item may have several entries, and every one must hold.
 Items: JSON files with a "cards" or "questions" list, such as curriculum/cards/1A.json, or
 lessons, such as curriculum/lessons/fluids.json. In a lesson, the items are the claims that
 cite an OpenStax page. The library holds only those books, so check_lessons.py asks for two
-other sources when a claim cites none of them.
+other sources when a claim cites none of them. The same goes for curriculum/equations.json and
+for the steps in curriculum/pathways.json.
 
 Keep the library and the evidence out of git. Messages name items and sections but never
 print the quoted text.
@@ -80,13 +81,14 @@ def read_items(files):
     ids = []
     for path in files:
         content = json.loads(Path(path).read_text(encoding="utf-8"))
-        if "steps" in content:
+        cited = content.get("claims") or content.get("equations") or [s for p in content.get("pathways", []) for s in p["steps"]]
+        if cited:
             books = {s["id"] for s in content["sources"] if s["url"].startswith("https://openstax.org/")}
-            found = [c.get("id") for c in content["claims"] if books & set(c["sources"])]
+            found = [c.get("id") for c in cited if books & set(c["sources"])]
         else:
             found = [i.get("id") for key in ("cards", "questions") for i in content.get(key, [])]
         if not found or not all(map(text, found)):
-            raise ValueError(f"{path}: needs a cards or questions list, or a lesson, with an ID on every item")
+            raise ValueError(f"{path}: needs cards, questions, equations or pathways, or a lesson, with an ID on every item")
         ids += found
     return ids
 
@@ -170,6 +172,12 @@ def self_test():
         assert problems(entry()) == []
         broken("item a: no evidence")
         broken("item b: has evidence but is not", entry(), entry(item="b"))
+        book = {"id": "book", "url": "https://openstax.org/books/made"}
+        for content in ({"equations": [{"id": "a", "sources": ["book"]}, {"id": "b", "sources": []}]},
+                        {"pathways": [{"id": "p", "steps": [{"id": "a", "sources": ["book"]}, {"id": "b", "sources": []}]}]}):
+            (root / "items.json").write_text(json.dumps({"sources": [book], **content}))
+            assert problems(entry()) == []
+            broken("item a: no evidence")
 
         copy = root / "library/copy.txt"
         copy.write_text(page, encoding="utf-8")

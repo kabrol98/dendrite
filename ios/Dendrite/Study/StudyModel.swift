@@ -85,8 +85,6 @@ final class StudyModel {
     private(set) var preferences = Preferences()
     /// Set when a write failed. Nothing was saved in that case.
     var saveFailed = false
-    /// Set after a restore, to tell the student.
-    var wasRestored = false
     /// Changes when all data is erased or replaced, so screens drop what they hold. Work that can finish later
     /// must compare it before saving.
     private(set) var generation = 0
@@ -94,11 +92,11 @@ final class StudyModel {
     /// Runs after an answer or a mark is saved, so a goal it finishes is saved as finished.
     @ObservationIgnored var onAnswer: () -> Void = {}
 
-    init(store: any StudyStore, deck: AminoAcidDeck, groups: FunctionalGroupDeck? = nil, starter: StarterBank? = nil, factCards: CardLibrary? = nil, topUps: TopUpLedger = TopUpLedger(), now: @escaping () -> StudyMoment = { StudyMoment(.now, in: .current) }) throws {
+    init(store: any StudyStore, deck: AminoAcidDeck, groups: FunctionalGroupDeck? = nil, starter: StarterBank? = nil, factCards: CardLibrary? = nil, equations: EquationDeck? = nil, pathways: PathwayDeck? = nil, topUps: TopUpLedger = TopUpLedger(), now: @escaping () -> StudyMoment = { StudyMoment(.now, in: .current) }) throws {
         self.store = store
         self.deck = deck
         self.starter = starter
-        cards = RecallCards(library: factCards, aminoAcids: deck, groups: groups)
+        cards = RecallCards(library: factCards, aminoAcids: deck, groups: groups, equations: equations, pathways: pathways)
         self.topUps = topUps
         self.now = now
         try prepare()
@@ -117,16 +115,27 @@ final class StudyModel {
         try FunctionalGroupDeck(deck: bundled("functional_groups"), structures: bundled("functional_group_structures"))
     }
 
+    static func bundledEquations(_ syllabus: Syllabus?) throws -> EquationDeck { try EquationDeck(bundled("equations"), topics: broadTopics(syllabus)) }
+    static func bundledPathways(_ syllabus: Syllabus?) throws -> PathwayDeck { try PathwayDeck(bundled("pathways"), topics: broadTopics(syllabus)) }
+
+    /// The topics that Recall lists. A card on any other could not be found.
+    private static func broadTopics(_ syllabus: Syllabus?) -> Set<String> {
+        Set((syllabus ?? CardLibrary.bundledSyllabus())?.topics.filter { $0.parentID == nil }.map(\.id) ?? [])
+    }
+
     /// The student's database, encrypted by iPadOS whenever the iPad has not been unlocked since starting.
     static func standard() throws -> StudyModel {
         let folder = URL.applicationSupportDirectory.appending(path: "Study")
         try FileManager.default.createDirectory(
             at: folder, withIntermediateDirectories: true,
             attributes: [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])
-        try? FileManager.default.removeItem(at: BackupModel.workFolder)
+        for folder in [BackupModel.workFolder, ProgressShare.workFolder] { try? FileManager.default.removeItem(at: folder) }
         let path = folder.appending(path: "study.sqlite").path(percentEncoded: false)
-        let starter = StarterBank.standard()
-        return try StudyModel(store: SQLiteStudyStore(path: path), deck: bundledDeck(), groups: try? bundledGroups(), starter: starter, factCards: .bundled(starter?.syllabus), topUps: .standard())
+        let starter = StarterBank.standard(), factCards = CardLibrary.bundled(starter?.syllabus), syllabus = starter?.syllabus ?? factCards?.syllabus
+        // Without one of these files the rest still works, and the answers to its cards stay as they are.
+        return try StudyModel(
+            store: SQLiteStudyStore(path: path), deck: bundledDeck(), groups: try? bundledGroups(), starter: starter, factCards: factCards,
+            equations: try? bundledEquations(syllabus), pathways: try? bundledPathways(syllabus), topUps: .standard())
     }
 
     /// Adds topics, cards and questions this version needs and keeps every edit already made.
@@ -140,7 +149,9 @@ final class StudyModel {
         var saved = try store.snapshot().curriculum
         let isNew = saved.topics.isEmpty
         let known = Set(saved.topics.map(\.id))
-        saved.topics += startingCurriculum.topics.filter { !known.contains($0.id) }
+        for topic in startingCurriculum.topics where !known.contains(topic.id) {
+            saved.topics.append(Topic(id: topic.id, aliases: topic.aliases.map { unusedName($0, in: saved.topics) }))
+        }
         if isNew { saved.edges = startingCurriculum.edges }
         // Earlier versions called this topic "Gene expression", which read wrongly in "can control transcription".
         // Done once, so the student can still choose that name.
@@ -277,14 +288,14 @@ final class StudyModel {
     private func addTopic(_ id: String) throws {
         guard !curriculum.topics.contains(where: { $0.id == id }), let topic = factCards?.syllabus.topics.first(where: { $0.id == id }) else { return }
         var updated = curriculum
-        updated.topics.append(Topic(id: id, aliases: [unusedName(topic.name)]))
+        updated.topics.append(Topic(id: id, aliases: [Self.unusedName(topic.name, in: updated.topics)]))
         try store.saveCurriculum(updated)
     }
 
     /// She may have logged a topic of her own under this name. Her topic keeps it.
-    private func unusedName(_ name: String) -> String {
+    private static func unusedName(_ name: String, in topics: [Topic]) -> String {
         var (unused, count) = (name, 1)
-        while topic(named: unused) != nil {
+        while topic(named: unused, in: topics) != nil {
             unused = count == 1 ? "\(name) (lesson)" : "\(name) (lesson \(count))"
             count += 1
         }
@@ -366,6 +377,7 @@ final class StudyModel {
         // Off first, so new questions never start arriving again after an erase.
         let before = topUps.record
         guard topUps.save({ $0.turnOff() }) else { saveFailed = true; return }
+        let tour: TourProgress? = load(TourModel.key)
         do { try store.deleteAll() } catch {
             topUps.save { $0 = before }
             saveFailed = true
@@ -375,6 +387,8 @@ final class StudyModel {
         preferences = Preferences()
         show(StudySnapshot(curriculum: Self.startingCurriculum))
         try? prepare()
+        // She has seen the tour, and can open it from Profile.
+        if tour?.isFinished == true { save(TourModel.key, tour) }
         generation += 1
     }
 
@@ -384,6 +398,8 @@ final class StudyModel {
     func restore(_ backup: StudyBackup) throws {
         guard let store = store as? SQLiteStudyStore else { throw BackupError.unavailable }
         try Self.addMissing(to: backup.store, cards, starter)
+        // Shows the tour again, whatever the backup or this iPad says about it. It also tells the student that the restore worked.
+        try backup.store.saveSetting(TourModel.key, JSONEncoder().encode(TourProgress(followsRestore: true)))
         let snapshot = try backup.store.snapshot()
         let restored: Preferences? = Self.load("preferences", from: backup.store)
         try store.replaceEverything(with: backup)
@@ -394,6 +410,6 @@ final class StudyModel {
         // The file may have been edited, so the name follows the same rules as typing it.
         preferences.rename(preferences.tutorName)
         show(snapshot)
-        (saveFailed, wasRestored) = (false, true)
+        saveFailed = false
     }
 }
