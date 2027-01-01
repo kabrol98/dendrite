@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.squirrel_torpor",
+  "section": "BB",
+  "title": "Fuel use in a hibernating ground squirrel",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "ncbi_cac",
+      "title": "Biochemistry, Citric Acid Cycle (StatPearls)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK541072/"
+    },
+    {
+      "id": "ncbi_rq",
+      "title": "Physiology, Respiratory Quotient (StatPearls)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK531494/"
+    },
+    {
+      "id": "os_ap_24_2",
+      "title": "Anatomy and Physiology 2e, 24.2 Carbohydrate Metabolism",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-2-carbohydrate-metabolism"
+    },
+    {
+      "id": "os_ap_24_3",
+      "title": "Anatomy and Physiology 2e, 24.3 Lipid Metabolism",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-3-lipid-metabolism"
+    },
+    {
+      "id": "os_bio_33_1",
+      "title": "Biology 2e, 33.1 Animal Form and Function",
+      "url": "https://openstax.org/books/biology-2e/pages/33-1-animal-form-and-function"
+    },
+    {
+      "id": "os_bio_9_3",
+      "title": "Biology 2e, 9.3 Response to the Signal",
+      "url": "https://openstax.org/books/biology-2e/pages/9-3-response-to-the-signal"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Ground squirrels spend the winter in bouts of torpor. For about ten days at a time, body temperature stays near 5 °C. The animal then warms itself to 37 °C within about three hours, stays warm for part of a day, and cools again. It doesn't eat all winter."
+    },
+    {
+      "kind": "text",
+      "text": "Researchers measured the gases breathed by 12 squirrels in summer, two hours after a meal, and by the same animals in winter, both deep in torpor and halfway through warming up (Table 1). The ratio of CO₂ made to O₂ used depends on the fuel. It is 1.0 when only carbohydrate is burned and 0.7 when only fat is burned. The use of protein was small enough to ignore, and so were changes in the gas held in the body."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Mean gas exchange per animal",
+      "columns": [
+        "State",
+        "O₂ used (mL/min)",
+        "CO₂ made (mL/min)"
+      ],
+      "rows": [
+        [
+          "Summer, fed",
+          "3.0",
+          "2.7"
+        ],
+        [
+          "Torpor",
+          "0.050",
+          "0.035"
+        ],
+        [
+          "Warming",
+          "12.0",
+          "9.6"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The researchers then cut thin slices of heart muscle from fed summer squirrels and from squirrels in torpor. All slices were kept at 37 °C with plenty of oxygen and were given both glucose and ketone bodies. In each test only one of the two fuels carried radioactive carbon, and the label that came out as CO₂ was counted (Table 2)."
+    },
+    {
+      "kind": "table",
+      "label": "Table 2",
+      "caption": "Fuel carbon released as CO₂ by heart slices at 37 °C (nmol per gram per minute)",
+      "columns": [
+        "Slices",
+        "From glucose",
+        "From ketone bodies"
+      ],
+      "rows": [
+        [
+          "Summer, fed",
+          "40",
+          "50"
+        ],
+        [
+          "Torpor",
+          "4",
+          "52"
+        ],
+        [
+          "Torpor + compound K",
+          "30",
+          "51"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Slices from both groups took up glucose at the same rate. Those from torpid animals released most of its carbon as lactate. Both groups also held the same total amount of the pyruvate dehydrogenase (PDH) complex, which turns pyruvate into acetyl CoA. Compound K blocks a kinase that attaches phosphate to this complex. A separate enzyme, a phosphatase, takes the phosphate off. The slices that received K were given it one hour before the test began."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.squirrel_torpor.q1",
+      "topic": "fuel_integration",
+      "subtopic": "Gas exchange and fuel choice",
+      "needs_passage": true,
+      "prompt": "Halfway through warming, about what share of the O₂ used went to burning carbohydrate?",
+      "options": {
+        "a": "20%",
+        "b": "33%",
+        "c": "67%",
+        "d": "80%"
+      },
+      "key": "b",
+      "hint": "What is the ratio of the two gases in that row, and how far is it from each pure fuel?",
+      "explanation": "In Table 1 the ratio during warming is 9.6 ÷ 12.0 = 0.80. Pure fat gives 0.70 and pure carbohydrate gives 1.0, so the ratio has moved 0.10 of the 0.30 between them, or one third. The other 67% of the O₂ went to fat. The ratio itself, 80%, is not a share of fuel.",
+      "sources": [
+        "ncbi_rq",
+        "os_ap_24_3"
+      ]
+    },
+    {
+      "id": "bb.p.squirrel_torpor.q2",
+      "topic": "citric_acid_cycle",
+      "subtopic": "Control of pyruvate dehydrogenase",
+      "needs_passage": true,
+      "prompt": "Which explanation best fits the low release of CO₂ from glucose by heart slices from torpid squirrels?",
+      "options": {
+        "a": "Glycolysis is too slow to supply enough pyruvate",
+        "b": "The citric acid cycle is too slow to use acetyl CoA",
+        "c": "Too little of the PDH complex has been made",
+        "d": "Most of the PDH complex is present but switched off"
+      },
+      "key": "d",
+      "hint": "Follow the carbon from glucose to CO₂. Where does it turn aside, and what does compound K change?",
+      "explanation": "Glucose was taken up normally and its carbon came out as lactate, so glycolysis was making pyruvate. Ketone bodies also become acetyl CoA, and they were burned at the full rate, so the cycle was working. The block lies between pyruvate and acetyl CoA, at the PDH complex. Its total amount was normal, and blocking the kinase restored most of the rate within an hour. That points to phosphate switching the complex off.",
+      "sources": [
+        "ncbi_cac",
+        "os_ap_24_2"
+      ]
+    },
+    {
+      "id": "bb.p.squirrel_torpor.q3",
+      "topic": "enzyme_control",
+      "subtopic": "Kinases and phosphatases",
+      "needs_passage": true,
+      "prompt": "Slices from torpid squirrels are first given a compound that fully blocks the phosphatase. Compound K is then added as before. About how much CO₂ should they release from glucose, in the units of Table 2?",
+      "options": {
+        "a": "4",
+        "b": "16",
+        "c": "30",
+        "d": "40"
+      },
+      "key": "a",
+      "hint": "Blocking the kinase stops new phosphate from being added. What has to happen to the phosphate already there?",
+      "explanation": "In torpor most of the PDH complex already carries phosphate. Compound K only stops more from being added. The complex turns back on when the phosphatase removes what is there, so with that enzyme blocked the rate should stay at about 4. The value of 30 needs a working phosphatase.",
+      "sources": [
+        "ncbi_cac",
+        "os_bio_9_3"
+      ]
+    },
+    {
+      "id": "bb.p.squirrel_torpor.q4",
+      "topic": "fuel_integration",
+      "subtopic": "Energy cost of warming up",
+      "needs_passage": true,
+      "prompt": "Suppose a squirrel uses O₂ at the warming rate in Table 1 for three hours. How does the total compare with the O₂ it uses in ten days of torpor?",
+      "options": {
+        "a": "About one third as much",
+        "b": "About 240 times as much",
+        "c": "About three times as much",
+        "d": "About the same amount"
+      },
+      "key": "c",
+      "hint": "Each total needs a rate and a time. How many minutes are in ten days?",
+      "explanation": "Warming uses 12.0 mL/min × 180 min = 2,160 mL. Ten days have 14,400 minutes, so torpor uses 0.050 × 14,400 = 720 mL. Three hours of warming therefore costs three times as much as ten days of torpor. The rates do differ 240-fold, but warming lasts only a small part of the time.",
+      "sources": [
+        "os_bio_33_1"
+      ]
+    },
+    {
+      "id": "bb.p.squirrel_torpor.q5",
+      "topic": "fuel_integration",
+      "subtopic": "Saving glucose while fasting",
+      "needs_passage": false,
+      "prompt": "In a fasting mammal, how does shutting off the PDH complex in muscle help keep up the level of glucose in the blood?",
+      "options": {
+        "a": "Acetyl CoA is saved and can be rebuilt into glucose",
+        "b": "Three-carbon compounds are saved and can be rebuilt into glucose",
+        "c": "Ketone bodies are saved and can be rebuilt into glucose",
+        "d": "Fatty acids are saved and can be rebuilt into glucose"
+      },
+      "key": "b",
+      "hint": "Which carbon skeletons can the liver use to make new glucose?",
+      "explanation": "The PDH step can't be reversed in animals. Once pyruvate has become acetyl CoA, its carbon can't give a net gain of glucose. With the step shut, pyruvate leaves muscle as lactate or alanine, and the liver can rebuild these into glucose. Fatty acids of the usual even length and ketone bodies both enter metabolism as acetyl CoA, so neither can take this route.",
+      "sources": [
+        "os_ap_24_2",
+        "ncbi_cac"
+      ]
+    }
+  ]
+}

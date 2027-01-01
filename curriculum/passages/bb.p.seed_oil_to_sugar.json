@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.seed_oil_to_sugar",
+  "section": "BB",
+  "title": "Turning seed oil into sugar",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "ncbi_glyox",
+      "title": "Intermediary metabolism (WormBook)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK116085/"
+    },
+    {
+      "id": "os_ap_24_3",
+      "title": "Anatomy and Physiology 2e, 24.3 Lipid Metabolism",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-3-lipid-metabolism"
+    },
+    {
+      "id": "os_bio_3_2",
+      "title": "Biology 2e, 3.2 Carbohydrates",
+      "url": "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
+    },
+    {
+      "id": "os_bio_3_3",
+      "title": "Biology 2e, 3.3 Lipids",
+      "url": "https://openstax.org/books/biology-2e/pages/3-3-lipids"
+    },
+    {
+      "id": "os_bio_7_3",
+      "title": "Biology 2e, 7.3 Oxidation of Pyruvate and the Citric Acid Cycle",
+      "url": "https://openstax.org/books/biology-2e/pages/7-3-oxidation-of-pyruvate-and-the-citric-acid-cycle"
+    },
+    {
+      "id": "os_bio_8_1",
+      "title": "Biology 2e, 8.1 Overview of Photosynthesis",
+      "url": "https://openstax.org/books/biology-2e/pages/8-1-overview-of-photosynthesis"
+    },
+    {
+      "id": "os_orgo_29_8",
+      "title": "Organic Chemistry, 29.8 Carbohydrate Biosynthesis: Gluconeogenesis",
+      "url": "https://openstax.org/books/organic-chemistry/pages/29-8-carbohydrate-biosynthesis-gluconeogenesis"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "The seeds of a wild flax store oil and almost no starch. A seedling starts life underground, where it lengthens its shoot for several days before it reaches light. Researchers let seeds sprout in the dark on paper wetted with pure water. Every two days they dried some of the seedlings completely and weighed what was left (Table 1). The parts not listed, mostly protein, did not change in mass. No other food was given, and the seedlings had no green leaves yet."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Contents of one dried seedling (mg)",
+      "columns": [
+        "Day",
+        "Oil",
+        "Sugars and cellulose",
+        "Total dry mass"
+      ],
+      "rows": [
+        [
+          "0",
+          "4.0",
+          "0.6",
+          "9.0"
+        ],
+        [
+          "2",
+          "3.1",
+          "1.6",
+          "9.1"
+        ],
+        [
+          "4",
+          "1.6",
+          "3.2",
+          "9.2"
+        ],
+        [
+          "6",
+          "0.6",
+          "3.7",
+          "8.7"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Fatty acids from the oil are broken down to acetyl CoA. In the citric acid cycle, acetyl CoA joins oxaloacetate to make citrate and then isocitrate, which loses two carbons as CO₂ on the way to succinate. Seedlings also have a bypass. One enzyme, L, splits isocitrate into succinate and the two-carbon compound glyoxylate. A second enzyme joins glyoxylate to another acetyl CoA to make malate. Each turn of the bypass takes in two acetyl CoA, releases no CO₂, and yields one extra four-carbon molecule. This can become oxaloacetate, which gives up one carbon as CO₂ when it enters the path to glucose."
+    },
+    {
+      "kind": "text",
+      "text": "The researchers also studied a natural variety, L−, that lacks enzyme L. They measured shoots after four days in the dark, with and without sucrose in the water. Other seedlings were given acetate labeled with radioactive carbon, which cells turn into acetyl CoA, and the label was traced six hours later (Table 2). Both kinds took up the same amount of acetate. When given labeled malate instead, both made labeled sugar at the same rate."
+    },
+    {
+      "kind": "table",
+      "label": "Table 2",
+      "caption": "Growth in the dark and the fate of labeled acetate",
+      "columns": [
+        "Seedlings",
+        "Shoot, water (mm)",
+        "Shoot, sucrose (mm)",
+        "Label in CO₂ (%)",
+        "Label in sugars (%)"
+      ],
+      "rows": [
+        [
+          "Normal",
+          "30",
+          "31",
+          "28",
+          "60"
+        ],
+        [
+          "L−",
+          "9",
+          "29",
+          "80",
+          "3"
+        ]
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.seed_oil_to_sugar.q1",
+      "topic": "citric_acid_cycle",
+      "subtopic": "Carbon balance of the cycle",
+      "needs_passage": true,
+      "prompt": "Why do L− seedlings make so little sugar from acetate?",
+      "options": {
+        "a": "Two carbons leave the cycle as CO₂ for every two that enter",
+        "b": "The steps that lead from malate to sugar work slowly",
+        "c": "The cells burn sugar as quickly as they can make it",
+        "d": "Acetyl CoA made from acetate can't join oxaloacetate"
+      },
+      "key": "a",
+      "hint": "Without the bypass, what happens to the number of carbons in the cycle during each turn?",
+      "explanation": "Table 2 shows that in L− seedlings, 80% of the label came out as CO₂, so acetyl CoA did enter the citric acid cycle. Each turn adds two carbons and releases two, so there is no extra oxaloacetate to draw off for sugar. The steps after malate work, because labeled malate gave sugar at the normal rate. If sugar were made and then burned, labeled malate would have left little sugar too. The 3% that did reach sugar can be label swapped into the cycle, with no net gain of sugar.",
+      "sources": [
+        "ncbi_glyox",
+        "os_bio_7_3"
+      ]
+    },
+    {
+      "id": "bb.p.seed_oil_to_sugar.q2",
+      "topic": "glucose_pathways",
+      "subtopic": "Carbon yield of glucose",
+      "needs_passage": true,
+      "prompt": "When acetyl CoA is turned into glucose through the bypass, what is the largest share of its acetyl carbon that can end up in the glucose?",
+      "options": {
+        "a": "25%",
+        "b": "50%",
+        "c": "75%",
+        "d": "100%"
+      },
+      "key": "c",
+      "hint": "Count the carbons in two acetyl groups. How many are lost later on?",
+      "explanation": "Two acetyl groups hold four carbons, and the bypass keeps them all in one extra four-carbon molecule. That molecule loses one carbon as CO₂ on its way to glucose, so three of four remain, or 75%. Glucose needs six carbons, so it takes four acetyl groups, or eight carbons. The measured 60% is lower because some acetyl CoA is also burned for energy.",
+      "sources": [
+        "ncbi_glyox",
+        "os_orgo_29_8"
+      ]
+    },
+    {
+      "id": "bb.p.seed_oil_to_sugar.q3",
+      "topic": "fat_and_protein_metabolism",
+      "subtopic": "Oxygen content of fats and sugars",
+      "needs_passage": true,
+      "prompt": "Which source best explains the change in total dry mass from day 0 to day 4?",
+      "options": {
+        "a": "Minerals that were absorbed from the paper",
+        "b": "Carbon atoms that were fixed from CO₂",
+        "c": "Liquid water that was held in swollen cells",
+        "d": "Oxygen atoms that became part of new sugars"
+      },
+      "key": "d",
+      "hint": "Compare the kinds of atoms in a fatty acid with those in a sugar.",
+      "explanation": "Dry mass rose by 0.2 mg in Table 1, even though some carbon was lost as CO₂. Fatty acids are mostly carbon and hydrogen, while sugars are about half oxygen by mass. Turning oil into sugar therefore adds oxygen atoms, which come from O₂ and from water used in the reactions. The seedlings were in the dark, so they could not fix CO₂ by photosynthesis. The paper held only pure water, and the samples were dried fully before weighing.",
+      "sources": [
+        "os_bio_3_3",
+        "os_bio_3_2"
+      ]
+    },
+    {
+      "id": "bb.p.seed_oil_to_sugar.q4",
+      "topic": "glucose_pathways",
+      "subtopic": "Sugar sources in a seedling",
+      "needs_passage": true,
+      "prompt": "L− seedlings are raised on sucrose until their green leaves open. They are then moved to pure water in the light. How should they grow from then on?",
+      "options": {
+        "a": "Poorly, until they are given sucrose again",
+        "b": "Poorly, until the last of their oil is used",
+        "c": "Not at all, since their citric acid cycle is broken",
+        "d": "Nearly as well as normal seedlings"
+      },
+      "key": "d",
+      "hint": "What did the bypass supply in the dark? Is there another source once the leaves are open?",
+      "explanation": "Enzyme L matters when oil is the only source of carbon for sugar. Open green leaves make sugar by photosynthesis, so the bypass is no longer needed. In the dark, sucrose alone brought L− shoots to 29 mm, close to the normal 31, which shows that sugar is all they lacked. Their citric acid cycle still works, since they released most of the labeled acetate as CO₂.",
+      "sources": [
+        "ncbi_glyox",
+        "os_bio_8_1"
+      ]
+    },
+    {
+      "id": "bb.p.seed_oil_to_sugar.q5",
+      "topic": "fat_and_protein_metabolism",
+      "subtopic": "Glucose from fat in animals",
+      "needs_passage": false,
+      "prompt": "A triglyceride holds three fatty acids, each with 16 carbons. Which part of it can a human liver use for a net gain of glucose?",
+      "options": {
+        "a": "Neither the glycerol nor the fatty acids",
+        "b": "The fatty acids, but not the glycerol",
+        "c": "The glycerol, but not the fatty acids",
+        "d": "Both the glycerol and the fatty acids"
+      },
+      "key": "c",
+      "hint": "What does each part turn into first, and can the liver turn that into pyruvate or a later compound on the path to glucose?",
+      "explanation": "Glycerol becomes dihydroxyacetone phosphate, which lies on the path between pyruvate and glucose, so it can be built into new glucose. A fatty acid with an even number of carbons is cut entirely into acetyl CoA. Animals lack a bypass around the two steps that release CO₂, so acetyl CoA gives no net gain of glucose. Glycerol is a small part of the molecule, which is why stored fat can supply only a little glucose.",
+      "sources": [
+        "os_ap_24_3",
+        "ncbi_glyox"
+      ]
+    }
+  ]
+}

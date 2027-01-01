@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.lamb_brown_fat",
+  "section": "BB",
+  "title": "Heat from the mitochondria of newborn lambs",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "ncbi_bat",
+      "title": "Human Brown Adipose Tissue Plasticity",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK543783/"
+    },
+    {
+      "id": "os_bio_33_3",
+      "title": "Biology 2e, 33.3 Homeostasis",
+      "url": "https://openstax.org/books/biology-2e/pages/33-3-homeostasis"
+    },
+    {
+      "id": "os_bio_7_4",
+      "title": "Biology 2e, 7.4 Oxidative Phosphorylation",
+      "url": "https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Lambs are often born outdoors in cold weather. Within an hour they can raise their heat output without shivering, and much of this heat comes from brown fat. Its cells are packed with mitochondria. The inner membrane of these mitochondria holds a protein, U, that is absent from the mitochondria of other tissues. In the cold, sympathetic nerves release norepinephrine onto brown fat cells, and the triglycerides stored there are quickly split into fatty acids and glycerol."
+    },
+    {
+      "kind": "text",
+      "text": "Researchers prepared mitochondria from the brown fat and the liver of newborn lambs. Each sample was stirred in a sealed chamber at 37 °C with phosphate, O₂, and a mixture of pyruvate and malate, which supplies NADH inside the mitochondria. No CoA or carnitine was added. Without these, mitochondria can't burn fatty acids. The purine nucleotides that keep protein U closed in resting cells were included at their usual concentration."
+    },
+    {
+      "kind": "text",
+      "text": "The researchers recorded how fast each sample used oxygen after different additions (Table 1). Compound B plugs the channel through which H⁺ flows in ATP synthase. It has no direct effect on the electron transport chain."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Oxygen used (nmol of O atoms per minute per mg of protein)",
+      "columns": [
+        "Addition",
+        "Liver",
+        "Brown fat"
+      ],
+      "rows": [
+        [
+          "None",
+          "10",
+          "15"
+        ],
+        [
+          "ADP",
+          "60",
+          "25"
+        ],
+        [
+          "ADP + compound B",
+          "10",
+          "15"
+        ],
+        [
+          "Fatty acid",
+          "12",
+          "150"
+        ],
+        [
+          "Fatty acid + compound B",
+          "12",
+          "150"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "With ADP present, liver mitochondria made 2.5 molecules of ATP for each oxygen atom they used. Brown fat mitochondria given a fatty acid and ADP together made almost none. When brown fat mitochondria were given the fatty acid and then a protein that binds fatty acids tightly, their use of oxygen fell back to 15 within a minute, and ADP then raised it to 25 again."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.lamb_brown_fat.q1",
+      "topic": "oxidative_phosphorylation",
+      "subtopic": "Uncoupling in brown fat",
+      "needs_passage": true,
+      "prompt": "Which action of the fatty acid best explains its effect on brown fat mitochondria?",
+      "options": {
+        "a": "It lets H⁺ return to the matrix without using ATP synthase",
+        "b": "It damages the inner membrane so that it can't hold a gradient",
+        "c": "It serves as an extra fuel for the electron transport chain",
+        "d": "It lets H⁺ flow through ATP synthase more quickly"
+      },
+      "key": "a",
+      "hint": "Use the rows with compound B, and what happened when the fatty acid was taken away.",
+      "explanation": "Oxygen use rose tenfold, and compound B did not reduce it, so the H⁺ was not flowing through ATP synthase. The fatty acid could not serve as fuel, because CoA and carnitine were missing. The effect was undone within a minute when the fatty acid was removed, and it hardly appeared in liver, so the membrane was not damaged. What fits is a path for H⁺ that only brown fat has, which is protein U.",
+      "sources": [
+        "ncbi_bat",
+        "os_bio_7_4"
+      ]
+    },
+    {
+      "id": "bb.p.lamb_brown_fat.q2",
+      "topic": "oxidative_phosphorylation",
+      "subtopic": "ATP made per oxygen",
+      "needs_passage": true,
+      "prompt": "A chamber holds 1 mg of liver mitochondria. If 300 nmol of ADP is added, about how long will the fast use of oxygen last?",
+      "options": {
+        "a": "2 min",
+        "b": "5 min",
+        "c": "12.5 min",
+        "d": "30 min"
+      },
+      "key": "a",
+      "hint": "How many oxygen atoms are needed to turn that much ADP into ATP?",
+      "explanation": "Each oxygen atom goes with 2.5 ATP, so 300 nmol of ADP needs 300 ÷ 2.5 = 120 nmol of oxygen atoms. With ADP present, 1 mg uses 60 nmol per minute, so the fast period lasts 120 ÷ 60 = 2 minutes. After that the ADP is gone, H⁺ no longer flows through ATP synthase, and the rate falls back. Dividing 300 by 60 gives 5, which treats each oxygen atom as making only one ATP.",
+      "sources": [
+        "os_bio_7_4"
+      ]
+    },
+    {
+      "id": "bb.p.lamb_brown_fat.q3",
+      "topic": "oxidative_phosphorylation",
+      "subtopic": "Proton gradient and oxygen use",
+      "needs_passage": true,
+      "prompt": "Under which condition should the H⁺ gradient across the inner membrane of brown fat mitochondria be smallest?",
+      "options": {
+        "a": "ADP + compound B",
+        "b": "No addition",
+        "c": "Fatty acid",
+        "d": "ADP"
+      },
+      "key": "c",
+      "hint": "The chain pumps H⁺ against the gradient. What does a very fast rate tell you about how hard it is pushing?",
+      "explanation": "A large gradient holds back the electron transport chain, because pumping H⁺ against it is harder. Anything that lets H⁺ flow back lowers the gradient and frees the chain to run faster. Table 1 shows by far the fastest use of oxygen with the fatty acid, so the gradient should be lowest there. It is easy to think that fast pumping must build a large gradient, but here H⁺ returns as fast as it is pumped.",
+      "sources": [
+        "os_bio_7_4",
+        "ncbi_bat"
+      ]
+    },
+    {
+      "id": "bb.p.lamb_brown_fat.q4",
+      "topic": "oxidative_phosphorylation",
+      "subtopic": "Heat and ATP yield",
+      "needs_passage": true,
+      "prompt": "Brown fat mitochondria are given the fatty acid, and liver mitochondria are given ADP. How should the heat released per oxygen atom used compare in the two samples?",
+      "options": {
+        "a": "The same in both, because each oxygen atom takes up two electrons",
+        "b": "Higher in brown fat, because less energy is kept in ATP",
+        "c": "Lower in brown fat, because the energy of the gradient is lost",
+        "d": "Higher in brown fat, because faster use of NADH frees more energy"
+      },
+      "key": "b",
+      "hint": "The same fuel and oxygen release the same total energy. Where can that energy end up?",
+      "explanation": "Both samples pass electrons from the same fuel to oxygen, so the total energy released per oxygen atom is the same. Liver stores part of it in 2.5 ATP, while brown fat with the fatty acid makes almost no ATP, so nearly all of it becomes heat. The rate affects heat per minute, not heat per oxygen atom. The energy of the gradient is not lost when H⁺ flows back. It is released as heat.",
+      "sources": [
+        "ncbi_bat",
+        "os_bio_33_3"
+      ]
+    },
+    {
+      "id": "bb.p.lamb_brown_fat.q5",
+      "topic": "oxidative_phosphorylation",
+      "subtopic": "Entry points of electrons",
+      "needs_passage": false,
+      "prompt": "Mitochondria oxidizing succinate make less ATP per oxygen atom than those oxidizing malate. Which is the best reason?",
+      "options": {
+        "a": "Succinate gives up one electron at a time, and malate gives up two",
+        "b": "Electrons from succinate skip one of the complexes that pump H⁺",
+        "c": "Succinate is oxidized outside the inner membrane, and malate inside",
+        "d": "Electrons from succinate are passed on to a carrier other than oxygen"
+      },
+      "key": "b",
+      "hint": "Which electron carrier does each reaction reduce, and where does that carrier hand over its electrons?",
+      "explanation": "Oxidizing malate makes NADH, whose electrons enter at complex I, a proton pump. Oxidizing succinate makes FADH₂ within complex II, which passes electrons to ubiquinone without pumping any H⁺. Fewer H⁺ are moved for each pair of electrons, so less ATP is made. Both pairs still end at oxygen, and both reactions remove two electrons on the matrix side.",
+      "sources": [
+        "os_bio_7_4"
+      ]
+    }
+  ]
+}
