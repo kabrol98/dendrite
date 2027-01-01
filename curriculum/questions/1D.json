@@ -248,7 +248,7 @@
       },
       "key": "d",
       "hint": "Both tests depend on a ring that can open. What must be true if neither ring can?",
-      "explanation": "Reducing a metal ion and changing rotation in water both need a free hemiacetal that can open to an aldehyde. If neither happens, both anomeric carbons must be tied up in the bond, as in sucrose. A bond to C4 or C6 leaves one anomeric carbon free, whether the bond is α or β. Lactose is an example of that.",
+      "explanation": "For glucose and galactose, both tests depend on a free hemiacetal that can open to an aldehyde. If neither happens, both anomeric carbons must be tied up in the bond, as in sucrose. A bond to C4 or C6 leaves one anomeric carbon free, whether the bond is α or β. Lactose is an example of that.",
       "sources": [
         "os_org_25_8"
       ]
@@ -570,7 +570,7 @@
       "id": "1d.q.detour_around_complex_four",
       "topic": "oxidative_phosphorylation",
       "subtopic": "Poisoning of respiration",
-      "prompt": "Researchers give mitochondria an extra enzyme that passes electrons from ubiquinone straight to oxygen without pumping protons. They then block complex IV. If NADH is the fuel, what happens?",
+      "prompt": "Researchers give mitochondria an extra enzyme that passes electrons from ubiquinone straight to oxygen without pumping protons. They then block complex IV. If NADH is oxidized at the same rate as before the block, what happens?",
       "options": {
         "a": "Oxygen use stops, and so does ATP synthesis",
         "b": "Oxygen use continues, but no ATP is made",
@@ -783,7 +783,7 @@
       },
       "key": "c",
       "hint": "Do equal masses of these three nutrients hold equal amounts of energy?",
-      "explanation": "Fat supplies about 9 kcal per gram, and carbohydrate and protein about 4. The snack has 90 + 80 + 20 = 190 kcal, and 90/190 ≈ 47%. Fat makes up 29% of the mass, but it holds more than twice as much energy per gram as the others.",
+      "explanation": "Fat supplies about 9 kcal per gram, and carbohydrate and protein about 4. The snack has 90 + 80 + 20 = 190 kcal, and 90/190 ≈ 47%. Fat makes up 29% of the listed macronutrient mass, but it holds more than twice as much energy per gram as the others.",
       "sources": [
         "os_bio_34_2"
       ]
@@ -1165,7 +1165,7 @@
       "id": "1d.q.three_tissues_in_a_fast",
       "topic": "fuel_integration",
       "subtopic": "Tissue fuel use",
-      "prompt": "After a three-week fast, blood is sampled as it enters and leaves three tissues. Tissue X takes up ketone bodies and some glucose. Tissue Y takes up lactate and fatty acids and releases glucose and ketone bodies. Tissue Z takes up glucose and releases lactate, whether or not oxygen is present. What are they?",
+      "prompt": "After a three-week fast, researchers measure fuel uptake and release by three tissues or cell types. Tissue X takes up ketone bodies and some glucose. Tissue Y takes up lactate and fatty acids and releases glucose and ketone bodies. Tissue Z takes up glucose and releases lactate, whether or not oxygen is present. What are they?",
       "options": {
         "a": "X is red blood cells, Y is liver, and Z is brain",
         "b": "X is brain, Y is liver, and Z is red blood cells",
@@ -1727,7 +1727,7 @@
       },
       "key": "c",
       "hint": "What is ΔG°′ for the two reactions together, and how many steps of 5.7 kJ/mol does it hold?",
-      "explanation": "The free energy changes add: +11.4 − 28.5 = −17.1 kJ/mol. That is 3 × 5.7, and a negative ΔG°′ goes with a K above 1, so K = 10³. An answer of 10⁵ uses the −28.5 kJ/mol alone and forgets that turning A into B costs 11.4 of it.",
+      "explanation": "The free energy changes add: +11.4 − 28.5 = −17.1 kJ/mol. That is −3 × 5.7, and a negative ΔG°′ goes with a K above 1, so K = 10³. An answer of 10⁵ uses the −28.5 kJ/mol alone and forgets that turning A into B costs 11.4 of it.",
       "sources": [
         "os_org_29_1",
         "os_chem_16_4"
@@ -2026,7 +2026,7 @@
       },
       "key": "a",
       "hint": "Which step makes GTP or ATP directly, without using the electron transport chain?",
-      "explanation": "When succinyl CoA becomes succinate, its high-energy bond is used to make GTP or ATP directly. That is substrate-level phosphorylation and needs no gradient. The other three steps load electrons onto NADH or FADH₂. Those electrons still reach oxygen, but without a gradient they make no ATP.",
+      "explanation": "When succinyl CoA becomes succinate, its high-energy bond is used to make GTP or ATP directly. That is substrate-level phosphorylation and needs no gradient. In the other three steps, NAD⁺ or FAD accepts electrons to form NADH or FADH₂, respectively. Those electrons still reach oxygen, but without a gradient they make no ATP.",
       "sources": [
         "os_bio_7_3"
       ]
@@ -2043,7 +2043,7 @@
         "d": "2 CO₂, 3 NADH, 1 FADH₂ and 1 GTP"
       },
       "key": "b",
-      "hint": "List the steps from five carbons to four. Which of them are oxidations?",
+      "hint": "List every step through oxaloacetate, including those that keep four carbons. Which are oxidations?",
       "explanation": "α-Ketoglutarate to succinyl CoA releases 1 CO₂ and makes 1 NADH. Succinyl CoA to succinate makes 1 GTP. Succinate to fumarate makes 1 FADH₂. Malate to oxaloacetate makes 1 more NADH. The answer with 2 CO₂ and 3 NADH is a whole turn, which also includes the oxidation of isocitrate.",
       "sources": [
         "os_bio_7_3"
