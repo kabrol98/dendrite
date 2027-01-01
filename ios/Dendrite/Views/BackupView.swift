@@ -79,7 +79,7 @@ struct RestoreSheet: View {
         NavigationStack {
             Form {
                 Section {
-                    Text("This replaces everything on this iPad. What is here now is erased, not merged, and it can’t be undone. Your ChatGPT connection stays as it is.")
+                    Text("This replaces everything on this iPad. What is here now is erased, not merged, and it can’t be undone. The backup doesn’t hold your ChatGPT sign-in, so your connection stays as it is.")
                 }
                 Section {
                     LabeledContent("Latest activity in the backup") { date(pending.backup.summary) }

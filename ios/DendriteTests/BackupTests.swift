@@ -67,6 +67,28 @@ import Testing
         #expect(try study("new").lessons == old.lessons, "a relaunch shows the same")
     }
 
+    /// 0.1.3 had no functional groups, so a lesson logged under that name is the student's own topic.
+    @Test func aTopicAddedByAnUpdateNeverTakesANameTheStudentUsed() async throws {
+        let old = try study("old")
+        // As 0.1.3 left it.
+        try old.store.saveCurriculum(Curriculum(topics: old.curriculum.topics.filter { $0.id != FunctionalGroupDeck.topicID }, edges: old.curriculum.edges))
+        let before = try old.store.snapshot().curriculum
+        #expect(before.topics.count == old.curriculum.topics.count - 1)
+        let mine = Topic(id: "user.mine", aliases: ["functional groups"])
+        try old.store.saveCurriculum(Curriculum(topics: before.topics + [mine], edges: before.edges))
+
+        for updated in [try study("old"), try study("old")] {
+            #expect(updated.topic(named: "Functional groups") == mine && updated.title(of: FunctionalGroupDeck.topicID) == "Functional groups (lesson)")
+            let names = updated.curriculum.topics.flatMap(\.aliases).map { $0.lowercased() }
+            #expect(Set(names).count == names.count)
+        }
+    }
+
+    @Test func aRestoreSaysTheSignInIsNotIncludedUnlessAlreadyConnected() {
+        #expect(BackupModel.restoredMessage(isConnected: false).contains("connect ChatGPT in Profile"))
+        #expect(!BackupModel.restoredMessage(isConnected: true).contains("ChatGPT"))
+    }
+
     @Test func aBackupFromBeforeTheOperonLessonRestores() async throws {
         let old = try study("old")
         let lesson = TutorModel(study: old, service: service)

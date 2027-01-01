@@ -108,7 +108,9 @@ struct RootView: View {
         .alert("That could not be saved", isPresented: $study.saveFailed) {} message: {
             Text("Nothing changed. Check that the iPad has free storage, then try again.")
         }
-        .alert("Backup restored", isPresented: $study.wasRestored) {} message: { Text("Everything on this iPad now comes from the backup.") }
+        .alert("Backup restored", isPresented: $study.wasRestored) {} message: {
+            Text(BackupModel.restoredMessage(isConnected: account.connection == .signedIn(plan: true)))
+        }
         .task {
             // Made before anything is sent, so a limit the tutor meets is noted.
             _ = topUps

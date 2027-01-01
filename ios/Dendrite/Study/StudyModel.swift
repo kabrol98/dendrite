@@ -140,7 +140,9 @@ final class StudyModel {
         var saved = try store.snapshot().curriculum
         let isNew = saved.topics.isEmpty
         let known = Set(saved.topics.map(\.id))
-        saved.topics += startingCurriculum.topics.filter { !known.contains($0.id) }
+        for topic in startingCurriculum.topics where !known.contains(topic.id) {
+            saved.topics.append(Topic(id: topic.id, aliases: topic.aliases.map { unusedName($0, in: saved.topics) }))
+        }
         if isNew { saved.edges = startingCurriculum.edges }
         // Earlier versions called this topic "Gene expression", which read wrongly in "can control transcription".
         // Done once, so the student can still choose that name.
@@ -277,14 +279,14 @@ final class StudyModel {
     private func addTopic(_ id: String) throws {
         guard !curriculum.topics.contains(where: { $0.id == id }), let topic = factCards?.syllabus.topics.first(where: { $0.id == id }) else { return }
         var updated = curriculum
-        updated.topics.append(Topic(id: id, aliases: [unusedName(topic.name)]))
+        updated.topics.append(Topic(id: id, aliases: [Self.unusedName(topic.name, in: updated.topics)]))
         try store.saveCurriculum(updated)
     }
 
     /// She may have logged a topic of her own under this name. Her topic keeps it.
-    private func unusedName(_ name: String) -> String {
+    private static func unusedName(_ name: String, in topics: [Topic]) -> String {
         var (unused, count) = (name, 1)
-        while topic(named: unused) != nil {
+        while topic(named: unused, in: topics) != nil {
             unused = count == 1 ? "\(name) (lesson)" : "\(name) (lesson \(count))"
             count += 1
         }
