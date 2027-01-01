@@ -453,7 +453,7 @@
       },
       "key": "b",
       "hint": "Which gas does the body mostly monitor to set breathing, and what did the fast breaths do to it?",
-      "explanation": "Fast, deep breathing clears CO₂ from the blood. Underwater, CO₂ has to climb back from a low level before it creates a strong urge to breathe, and oxygen can run out first. Losing CO₂ makes blood less acidic, not more. Low oxygen does act as a signal, but only once it has fallen a long way.",
+      "explanation": "Fast, deep breathing clears CO₂ from the blood. Underwater, CO₂ has to climb back from a low level before it creates a strong urge to breathe, and oxygen can run out first. Losing CO₂ makes blood less acidic, not more. Low oxygen does act as a signal, but only once it has fallen a long way. Never try this: blacking out underwater can lead to drowning.",
       "sources": [
         "os_ap_26_4",
         "os_ap_22_3"
@@ -1006,7 +1006,7 @@
       },
       "key": "c",
       "hint": "Meiosis in egg cells stops twice. When does it first start, and what restarts it each time?",
-      "explanation": "Egg cells enter meiosis before birth and then wait in meiosis I, sometimes for decades. The LH surge restarts the process just before ovulation, but the cell then waits again. It finishes meiosis II only if a sperm enters. So the cell that is released hasn't completed meiosis, and without fertilization it won't.",
+      "explanation": "Egg cells enter meiosis before birth and then wait in meiosis I, sometimes for decades. The LH surge restarts the process just before ovulation, but the cell then waits again. Sperm entry normally triggers completion of meiosis II. So the cell that is released hasn't completed meiosis, and without fertilization it won't.",
       "sources": [
         "os_ap_27_2"
       ]
@@ -1135,7 +1135,7 @@
       },
       "key": "b",
       "hint": "What happens to bone mass when only one side of the balance works? And where does PTH get much of its calcium?",
-      "explanation": "Bone is normally built and broken down at the same time. With building alone, bone mass goes up. PTH raises blood calcium partly by getting osteoclasts to release it from bone, so that part of the response is missing. PTH also acts on the kidneys and intestine, so calcium can still rise a little.",
+      "explanation": "Bone is normally built and broken down at the same time. With building alone, bone mass goes up. PTH raises blood calcium partly by getting osteoclasts to release it from bone, so that part of the response is missing. PTH also helps the kidneys retain calcium and make calcitriol, which increases calcium absorption in the intestine.",
       "sources": [
         "os_ap_6_3",
         "os_bio_37_3"
@@ -1876,7 +1876,7 @@
       "id": "3b.q.stretched_too_far",
       "topic": "muscle_system",
       "subtopic": "Length and tension",
-      "prompt": "A single muscle fiber is held at a set length and then stimulated. At its resting length it pulls with a force of 100 units. Stretched to 150% of that length, it pulls with only 20 units. Calcium release is the same in both cases. What best explains the drop?",
+      "prompt": "A single muscle fiber is held at a set length and then stimulated. Stimulation adds 100 units of force above passive tension at resting length but only 20 units at 150% of resting length. Calcium release is the same in both cases. What best explains the drop?",
       "options": {
         "a": "Fewer myosin heads can reach a thin filament",
         "b": "Troponin loses its calcium when a fiber is stretched",
@@ -2734,7 +2734,7 @@
       },
       "key": "b",
       "hint": "Progesterone rises after ovulation. Use its rise to split each cycle into two parts, and compare the parts.",
-      "explanation": "The rise in progesterone marks ovulation, because the corpus luteum forms then. From that day to the next bleeding is 14 days in both people, so the corpus luteum lasts about as long in each. The part before the rise differs, 10 days against 21, and that is when a follicle grows and matures. The total length alone wouldn’t show which part had changed.",
+      "explanation": "The rise in progesterone marks ovulation, because the corpus luteum forms then. From that day to the next bleeding is 14 days in both people, so the corpus luteum lasts about as long in each. The time from the start of bleeding to the rise differs, 9 days against 20. A follicle grows and matures during this time. The total length alone wouldn’t show which part had changed.",
       "sources": [
         "os_ap_27_2",
         "os_bio_43_4"
@@ -2845,7 +2845,7 @@
       },
       "key": "d",
       "hint": "Which does the body protect first, the level in the blood or the store in the bones?",
-      "explanation": "When blood calcium dips, PTH is released. It stimulates osteoclasts to break down bone, which returns calcium to the blood. So the blood level holds steady while the skeleton pays for it. A normal blood test can therefore hide a long shortage. PTH raises blood calcium and makes osteoclasts more active, not less.",
+      "explanation": "When blood calcium dips, PTH is released. PTH acts on osteoblasts and osteocytes, which signal osteoclasts to break down bone and release calcium. So the blood level holds steady while the skeleton pays for it. A normal blood test can therefore hide a long shortage. PTH raises blood calcium and makes osteoclasts more active, not less.",
       "sources": [
         "os_ap_6_7",
         "os_ap_17_5"

@@ -238,7 +238,7 @@
       },
       "key": "b",
       "hint": "Where does each protein do its job, and what route does it take to get there?",
-      "explanation": "Ribosomes on the rough ER make the proteins that go into membranes or leave the cell. Those proteins enter the ER as they are made. An enzyme of the cytosol is made by free ribosomes and stays in the cytosol, so it never needs the ER. A membrane channel doesn't leave the cell, but it still reaches the plasma membrane by way of the ER.",
+      "explanation": "Ribosomes on the rough ER make proteins destined for the plasma membrane or secretion. Those proteins enter the ER as they are made. An enzyme of the cytosol is made by free ribosomes and stays in the cytosol, so it never needs the ER. A membrane channel doesn't leave the cell, but it still reaches the plasma membrane by way of the ER.",
       "sources": [
         "os_ap_3_2",
         "os_bio_4_3",
@@ -860,7 +860,7 @@
       "id": "2a.q.shrink_to_what_size",
       "topic": "plasma_membrane",
       "subtopic": "Osmosis",
-      "prompt": "A cell holds 300 mOsm of solutes that can't cross its membrane. It is moved into a large volume of 200 mM NaCl, which separates completely and stays outside. Assume that the cell's volume is all water that can move. What is its final volume, as a share of the first?",
+      "prompt": "A cell has an initial osmolarity of 300 mOsm/L. Its solutes can't cross its membrane. It is moved into a large volume of 200 mM NaCl, which separates completely and stays outside. Assume that the cell's volume is all water that can move. What is its final volume, as a share of the first?",
       "options": {
         "a": "67%",
         "b": "75%",
@@ -905,7 +905,7 @@
       },
       "key": "d",
       "hint": "How much free energy does one Na⁺ release by entering, and how much do two release?",
-      "explanation": "One Na⁺ moving down a 10-fold gradient releases RT ln 10. Two release 2 × RT ln 10, which equals RT ln 100. That can push glucose up a 100-fold gradient. Free energies add, so the concentration ratios multiply: 10 × 10. With only one Na⁺ for each glucose, the limit would be 10 times, and adding the ratios gives 20 by mistake.",
+      "explanation": "Moving one mole of Na⁺ down a 10-fold gradient releases RT ln 10. Two moles release 2 × RT ln 10, which equals RT ln 100. That can push glucose up a 100-fold gradient. Free energies add, so the concentration ratios multiply: 10 × 10. With only one Na⁺ for each glucose, the limit would be 10 times, and adding the ratios gives 20 by mistake.",
       "sources": [
         "os_bio_5_3",
         "os_chem_16_4"
@@ -1024,7 +1024,7 @@
       "id": "2a.q.match_three_cells",
       "topic": "organelles",
       "subtopic": "Comparing cell types",
-      "prompt": "Under a microscope, cell 1 is packed with rough ER and has a large Golgi. Cell 2 is packed with smooth ER. Cell 3 is packed with mitochondria and has little ER of either kind. Which set of jobs fits best?",
+      "prompt": "Under a microscope, cell 1 is packed with rough ER and has a large Golgi. Cell 2 is packed with smooth ER. Cell 3 is packed with mitochondria and has little rough ER. Which set of jobs fits best?",
       "options": {
         "a": "1 releases antibodies, 2 makes testosterone, and 3 contracts all day",
         "b": "1 makes testosterone, 2 releases antibodies, and 3 contracts all day",
@@ -1070,7 +1070,7 @@
       },
       "key": "c",
       "hint": "In each person, what gave way first: the cells, or the places where they join?",
-      "explanation": "Keratin filaments run through each skin cell and bear the pull. If they are weak, the cells themselves tear, as in person 1. Desmosomes join the keratin of one cell to that of the next. If they are weak, whole cells come apart, as in person 2. Actin and microtubules mainly serve movement and transport, not resistance to pulling.",
+      "explanation": "Keratin filaments run through each skin cell and bear the pull. If they are weak, the cells themselves tear, as in person 1. Desmosomes join the keratin of one cell to that of the next. If they are weak, whole cells come apart, as in person 2. Neither actin nor microtubules anchor these desmosomes.",
       "sources": [
         "os_bio_4_5",
         "os_bio_4_6"
