@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "category": "5C",
+  "topics": {
+    "separations": [
+      {
+        "id": "distillation",
+        "name": "Distillation and boiling points",
+        "mix_up": "Thinks the first vapor is pure, containing only the lower-boiling liquid"
+      },
+      {
+        "id": "extraction",
+        "name": "Extraction with acid and base",
+        "mix_up": "Thinks lowering the pH drives an uncharged organic acid into water"
+      },
+      {
+        "id": "chromatography",
+        "name": "Chromatography",
+        "mix_up": "Thinks the compound that sticks most strongly comes out first"
+      },
+      {
+        "id": "gels",
+        "name": "DNA on a gel",
+        "mix_up": "Thinks longer DNA moves farther because it has more charge"
+      },
+      {
+        "id": "protein_charge",
+        "name": "Separating proteins by charge",
+        "mix_up": "Thinks a protein is positive when the pH is above its pI"
+      },
+      {
+        "id": "protein_isolation",
+        "name": "Purifying and measuring proteins",
+        "mix_up": "Thinks the smallest protein elutes first in size exclusion"
+      },
+      {
+        "id": "enantiomers",
+        "name": "Separating enantiomers",
+        "mix_up": "Thinks ordinary crystallizing or distilling can separate two enantiomers"
+      }
+    ]
+  },
+  "questions": {
+    "5c.q.last_off_the_column": "separations.chromatography",
+    "5c.q.reading_an_amino_acid_trace": "separations.chromatography",
+    "5c.q.where_is_the_short_piece": "separations.gels",
+    "5c.q.resolving_with_an_amine": "separations.enantiomers",
+    "5c.q.first_drops_from_the_still": "separations.distillation",
+    "5c.q.amine_acid_and_ketone": "separations.extraction",
+    "5c.q.getting_the_amine_back": "separations.extraction",
+    "5c.q.after_the_salts_part": "separations.enantiomers",
+    "5c.q.three_proteins_on_a_strip": "separations.protein_charge",
+    "5c.q.second_distillation": "separations.distillation",
+    "5c.q.one_strip_two_buffers": "separations.protein_charge",
+    "5c.q.cloudy_at_one_ph": "separations.protein_isolation",
+    "5c.q.all_out_at_once": "separations.chromatography",
+    "5c.q.three_bands_from_one_cut": "separations.gels",
+    "5c.q.two_acids_two_washes": "separations.extraction"
+  },
+  "cards": {
+    "5c.distillation_property": "separations.distillation",
+    "5c.when_fractional": "separations.distillation",
+    "5c.why_vacuum_distillation": "separations.distillation",
+    "5c.extraction_layer_choice": "separations.extraction",
+    "5c.extract_carboxylic_acid": "separations.extraction",
+    "5c.amine_extraction_reagent": "separations.extraction",
+    "5c.fixed_phase_name": "separations.chromatography",
+    "5c.rf_calculation": "separations.chromatography",
+    "5c.silica_polarity_order": "separations.chromatography",
+    "5c.reversed_phase_last": "separations.chromatography",
+    "5c.gas_chromatography_order": "separations.chromatography",
+    "5c.size_exclusion_first": "separations.protein_isolation",
+    "5c.cation_exchange_binding": "separations.protein_charge",
+    "5c.affinity_method": "separations.protein_isolation",
+    "5c.how_to_resolve": "separations.enantiomers",
+    "5c.protein_absorbance_280": "separations.protein_isolation",
+    "5c.bradford_assay": "separations.protein_isolation",
+    "5c.specific_activity": "separations.protein_isolation",
+    "5c.salting_out": "separations.protein_isolation"
+  }
+}
