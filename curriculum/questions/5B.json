@@ -778,7 +778,7 @@
       "id": "5b.q.four_nitrogen_oxygen_bonds",
       "topic": "covalent_bonding",
       "subtopic": "Resonance",
-      "prompt": "Which list puts these in order from the shortest nitrogen-oxygen bond to the longest? All atoms in them can be drawn with an octet.",
+      "prompt": "Going by the average bond order, which list puts these in order from the shortest nitrogen-oxygen bond to the longest? Every nitrogen and oxygen atom in them can be drawn with an octet.",
       "options": {
         "a": "NO₂⁻, NO⁺, NO₃⁻, H₂N–OH",
         "b": "NO⁺, NO₂⁻, NO₃⁻, H₂N–OH",
@@ -860,8 +860,8 @@
         "d": "Two enantiomers in unequal amounts, which rotate no light"
       },
       "key": "a",
-      "hint": "Write the labels of both centers for the two kinds of product molecule. Are they opposite everywhere?",
-      "explanation": "The products are R,R and R,S. They match at the old center and differ at the new one, so they aren't mirror images. They are diastereomers, and diastereomers have different physical properties, such as boiling points. A racemic mixture would need the mirror image of each molecule, but nothing in the flask is S at the first center. That happens only when the starting material is racemic or has no chirality center.",
+      "hint": "Compare the two kinds of product molecule, one center at a time. Are they opposite at both?",
+      "explanation": "All the product molecules have the same arrangement at the old center, and they come in both arrangements at the new one. The two kinds match at one center and differ at the other, so they aren't mirror images. They are diastereomers, and diastereomers have different physical properties, such as boiling points. The label at the old center could change if the new OH group changes the priorities there, but the arrangement doesn't. A racemic mixture would need equal amounts of two mirror images, which are opposite at every center.",
       "sources": [
         "os_org_5_6"
       ]
@@ -870,7 +870,7 @@
       "id": "5b.q.reading_plus_eighty",
       "topic": "stereochemistry",
       "subtopic": "Optical rotation",
-      "prompt": "A polarimeter can't tell an angle from one that differs by 180°, so a reading of +80° could also be −100°. A solution of a pure compound reads +80°. Diluted to one quarter of its concentration, in the same tube, it reads −25°. What rotation did the first solution really have?",
+      "prompt": "A polarimeter can't tell an angle from one that differs by 180°, so a reading of +80° could also be −100°. A solution of a pure compound reads +80°, and its true rotation is known to lie between −180° and +180°. Diluted to one quarter of its concentration, in the same tube, it reads −25°. What rotation did the first solution really have?",
       "options": {
         "a": "−100°, because a quarter of it is −25°",
         "b": "−25°, because dilution doesn't change the rotation",
@@ -879,7 +879,7 @@
       },
       "key": "a",
       "hint": "How does the rotation depend on concentration? Test each possible first angle against the second reading.",
-      "explanation": "The rotation is proportional to the concentration, because light meets fewer molecules in a dilute solution. If the true value were +80°, the diluted solution would read +20°. A true value of −100° gives −25°, which is what was seen. So the compound rotates light to the left. A single reading can mislead, and a second one at another concentration settles it.",
+      "explanation": "Between −180° and +180°, only +80° and −100° fit the first reading. The rotation is proportional to the concentration, because light meets fewer molecules in a dilute solution. If the true value were +80°, the diluted solution would read +20°. A true value of −100° gives −25°, which is what was seen. So the compound rotates light to the left. The first reading leaves two candidates, and the second one decides between them.",
       "sources": [
         "os_org_5_3"
       ]
@@ -906,7 +906,7 @@
       "id": "5b.q.stronger_bond_lower_boiling",
       "topic": "intermolecular_forces",
       "subtopic": "Hydrogen bonding",
-      "prompt": "A single hydrogen bond between two HF molecules is stronger than one between two water molecules. Yet HF boils at 20 °C and water at 100 °C. What best explains this?",
+      "prompt": "HF forms strong hydrogen bonds, and so does water. Yet at 1 atm HF boils at about 20 °C and water at 100 °C. What best explains the difference?",
       "options": {
         "a": "HF has no lone pairs, so it can't accept a hydrogen bond from a neighbor",
         "b": "The covalent bonds in HF are weaker, so they break at a lower temperature",
@@ -915,7 +915,7 @@
       },
       "key": "c",
       "hint": "Boiling has to overcome all the attractions of a molecule, not just one. How many hydrogens can each molecule offer?",
-      "explanation": "A water molecule has two hydrogens to offer and two lone pairs to accept with, so it can take part in up to four hydrogen bonds. An HF molecule has only one hydrogen, so on average the liquid has about one hydrogen bond for each molecule, half as many as in water. HF has three lone pairs, but there aren't enough hydrogens to use them. Water and HF have the same number of electrons, so their dispersion forces are similar.",
+      "explanation": "A water molecule has two hydrogens to offer and two lone pairs to accept with, so it can take part in up to four hydrogen bonds. An HF molecule has only one hydrogen to offer. In a chain of HF molecules, each one typically gives one hydrogen bond and accepts one, so it takes part in about two. HF has three lone pairs, but there aren't enough hydrogens to use them all. Water and HF have the same number of electrons, so their dispersion forces are similar.",
       "sources": [
         "os_chem_10_1"
       ]
