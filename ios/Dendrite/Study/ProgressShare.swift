@@ -391,7 +391,7 @@ final class ProgressShare {
         if count > Self.maximumNote { return "\(count) of \(Self.maximumNote) characters. Shorten this note to share." }
         return count >= Self.maximumNote * 4 / 5 ? "\(count) of \(Self.maximumNote) characters" : nil
     }
-    private var hasLongNote: Bool { records?.flagged.contains { note(on: $0.key).count > Self.maximumNote } ?? false }
+    var hasLongNote: Bool { records?.flagged.contains { note(on: $0.key).count > Self.maximumNote } ?? false }
     var canShare: Bool { records != nil && !isPreparing && files == nil && !hasLongNote }
 
     /// Makes the files. Does nothing while they are being made or shared.

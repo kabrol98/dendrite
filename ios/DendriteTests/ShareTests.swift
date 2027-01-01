@@ -354,7 +354,7 @@ import Testing
         let (share, progress) = try await loaded(flagged()), key = try #require(progress.flagged.first).key
         #expect(share.noteLength(on: key) == nil && share.canShare)
         share.setNote(String(repeating: "a", count: 501), on: key)
-        #expect(share.note(on: key).count == 501 && share.noteLength(on: key)?.contains("Shorten") == true && !share.canShare)
+        #expect(share.note(on: key).count == 501 && share.noteLength(on: key)?.contains("Shorten") == true && share.hasLongNote && !share.canShare)
         await share.prepare()
         #expect(share.files == nil)
         share.setNote(String(repeating: "a", count: 500), on: key)

@@ -45,7 +45,11 @@ struct ShareProgressView: View {
             }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            Button(model.isPreparing ? "Preparing…" : "Share…") { Task { await model.prepare() } }.buttonStyle(.primary).disabled(!model.canShare)
+            VStack(spacing: 6) {
+                // The note itself can be out of sight.
+                if model.hasLongNote { Text("A note is over \(ProgressShare.maximumNote) characters. Shorten it to share.").font(.subheadline).foregroundStyle(Color.ring) }
+                Button(model.isPreparing ? "Preparing…" : "Share…") { Task { await model.prepare() } }.buttonStyle(.primary).disabled(!model.canShare)
+            }
                 .frame(maxWidth: .infinity).padding(.vertical, 8).background(.bar).overlay(alignment: .top) { Divider() }
         }
         .navigationTitle("Share your progress").navigationBarTitleDisplayMode(.inline)
