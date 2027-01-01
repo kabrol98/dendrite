@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.wrist_exercises",
+  "section": "PS",
+  "title": "Confidence and exercise after a wrist fracture",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_10_1",
+      "title": "Motivation, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/10-1-motivation"
+    },
+    {
+      "id": "os_psy_11_4",
+      "title": "Learning Approaches, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/11-4-learning-approaches"
+    },
+    {
+      "id": "os_psy_2_3",
+      "title": "Analyzing Findings, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "After a wrist fracture, people are usually asked to exercise the hand at home for several weeks, and many stop early. A clinic randomly assigned 150 adults to one of three eight-week programs, with 50 in each. Everyone was asked to complete 56 sessions, and everyone had the same number of short calls with a therapist."
+    },
+    {
+      "kind": "text",
+      "text": "The standard program used a fixed set of exercises. The praise program used the same set, and the therapist added general encouragement in each call, such as “you are a strong and impressive person.” In the graded program, patients started with movements that they could already do, and moved to a harder version only after succeeding three times in a row. Their calls reviewed what they had managed to do."
+    },
+    {
+      "kind": "text",
+      "text": "At the end of week 2, patients rated how confident they were that they could carry out the exercises, from 0 to 100. They also completed a scale of general self-esteem, from 0 to 40. Table 1 shows these scores and the number of sessions that patients completed, which was recorded by a sensor in the grip device."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Week 2 scores and sessions completed, by program (means)",
+      "columns": [
+        "Program",
+        "Exercise confidence",
+        "Self-esteem",
+        "Sessions of 56"
+      ],
+      "rows": [
+        [
+          "Standard",
+          "55",
+          "30",
+          "30"
+        ],
+        [
+          "Praise",
+          "56",
+          "34",
+          "31"
+        ],
+        [
+          "Graded",
+          "78",
+          "30",
+          "44"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "On a further question, over 90% of patients in each program agreed that recovery depends mainly on what the patient does, and not on luck or on the therapist. At the end of week 8, grip strength in the injured hand had reached 68% of that in the other hand with the standard program, 69% with praise, and 80% with the graded program."
+    },
+    {
+      "kind": "text",
+      "text": "Within each program, patients with higher exercise confidence at week 2 went on to complete more of the remaining sessions. Self-esteem at week 2 was unrelated to the number of sessions completed later. The programs did not differ in patients' confidence about unrelated tasks, such as learning a language."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.wrist_exercises.q1",
+      "topic": "self_concept",
+      "subtopic": "Self-efficacy and self-esteem",
+      "needs_passage": true,
+      "prompt": "What do the results for the praise program in Table 1 suggest?",
+      "options": {
+        "a": "Feeling better about oneself in general makes a person more confident at each task",
+        "b": "Encouragement from a therapist has no effect on how patients feel about themselves",
+        "c": "Encouragement from a therapist helps a patient only if the exercises are kept easy",
+        "d": "Feeling better about oneself in general does little for persistence at a specific task"
+      },
+      "key": "d",
+      "hint": "Which score did the praise program raise, and which did it leave alone?",
+      "explanation": "Praise raised self-esteem from 30 to 34, so it did affect how patients felt about themselves. Exercise confidence stayed level (56 and 55), and so did sessions (31 and 30). General self-esteem and belief in one's ability to do a particular task are different things, and only the second went with persistence here. Praise was never combined with easier exercises, so the study can't say whether that would help.",
+      "sources": [
+        "os_psy_10_1",
+        "os_psy_11_4"
+      ]
+    },
+    {
+      "id": "ps.p.wrist_exercises.q2",
+      "topic": "self_concept",
+      "subtopic": "Sources of self-efficacy",
+      "needs_passage": true,
+      "prompt": "Which feature of the graded program most likely explains its effect on exercise confidence?",
+      "options": {
+        "a": "Patients received more attention from a therapist during the calls",
+        "b": "Patients built up a record of their own successes at the exercises",
+        "c": "Patients came to believe that recovery was under their own control",
+        "d": "Patients were told more often that they were strong and capable"
+      },
+      "key": "b",
+      "hint": "Compare the three programs. What did only the graded patients experience?",
+      "explanation": "Having already succeeded at a task, or at one like it, is a strong basis for believing that one can do it. Graded patients started with what they could do and moved on after repeated success. The other explanations don't separate the programs: nearly everyone believed that recovery depended on the patient, the number of calls was the same, and general encouragement was part of the praise program.",
+      "sources": [
+        "os_psy_10_1"
+      ]
+    },
+    {
+      "id": "ps.p.wrist_exercises.q3",
+      "topic": "self_concept",
+      "subtopic": "Self-efficacy and locus of control",
+      "needs_passage": false,
+      "prompt": "A patient says, “If I did these exercises, my hand would recover. But I know I'd never manage to do them.” Which description fits best?",
+      "options": {
+        "a": "External locus of control and low self-efficacy",
+        "b": "Internal locus of control and low self-efficacy",
+        "c": "External locus of control and high self-efficacy",
+        "d": "Internal locus of control and high self-efficacy"
+      },
+      "key": "b",
+      "hint": "Take the two sentences separately. One is about what controls the outcome, and the other is about ability.",
+      "explanation": "The first sentence says that the outcome depends on the patient's own actions, which is an internal locus of control. The second expresses doubt about being able to carry them out, which is low self-efficacy. Someone with an external locus of control would say that recovery is up to luck or to other people.",
+      "sources": [
+        "os_psy_11_4"
+      ]
+    },
+    {
+      "id": "ps.p.wrist_exercises.q4",
+      "topic": "self_concept",
+      "subtopic": "Testing what self-efficacy causes",
+      "needs_passage": true,
+      "prompt": "Graded patients may have completed more sessions because their exercises were easier at first, and not because they were more confident. Which study would best separate these explanations?",
+      "options": {
+        "a": "Give everyone the graded exercises, and compare patients who choose to have more or fewer calls",
+        "b": "Give everyone the standard exercises, but randomly vary whether the calls include general praise",
+        "c": "Give everyone the graded exercises, but randomly vary whether the calls stress progress or setbacks",
+        "d": "Give everyone the standard exercises, and check whether confidence still goes with more sessions"
+      },
+      "key": "c",
+      "hint": "To test one explanation, hold the other one constant. Which one should vary, and who should decide?",
+      "explanation": "If everyone has the same graded exercises, difficulty can't explain a difference. Randomly varying the feedback should change confidence alone, so any gap in sessions could be traced to it. Letting patients choose brings in differences between the people who choose. Finding that confidence goes with sessions would repeat a correlation that the study already has, and general praise didn't change confidence.",
+      "sources": [
+        "os_psy_2_3"
+      ]
+    }
+  ]
+}
