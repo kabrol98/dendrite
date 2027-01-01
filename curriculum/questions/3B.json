@@ -374,6 +374,11 @@
       "url": "https://openstax.org/books/college-physics-2e/pages/14-3-phase-change-and-latent-heat"
     },
     {
+      "id": "os_bio_36_2",
+      "title": "Biology 2e, 36.2 Somatosensation",
+      "url": "https://openstax.org/books/biology-2e/pages/36-2-somatosensation"
+    },
+    {
       "id": "os_ap_14_1",
       "title": "Anatomy and Physiology 2e, 14.1 Sensory Perception",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception"
@@ -2192,7 +2197,7 @@
       },
       "key": "b",
       "hint": "First work out how much air is in the lungs at the moment the question asks about.",
-      "explanation": "At the end of a normal breath in, the lungs hold 2.4 + 0.5 = 2.9 L. They can hold 6.0 L, so there is room for 3.1 L more. The value 3.6 L starts from the end of a normal breath out and so counts the 0.5 L twice. The value 4.8 L is the vital capacity, from completely full to as empty as possible.",
+      "explanation": "At the end of a normal breath in, the lungs hold 2.4 + 0.5 = 2.9 L. They can hold 6.0 L, so there is room for 3.1 L more. The value 3.6 L is measured from the end of a normal breath out, so it still includes the 0.5 L already breathed in. The value 4.8 L is the vital capacity, from completely full to as empty as possible.",
       "sources": [
         "os_ap_22_3"
       ]
@@ -2301,7 +2306,7 @@
         "d": "It led to IgE, which then sat on mast cells"
       },
       "key": "d",
-      "hint": "The second reaction took only minutes, so something was already in place. Which cells release histamine?",
+      "hint": "The second reaction took only minutes, so something was already in place. Which immune response can set the body up to react that fast?",
       "explanation": "The first exposure made the person produce IgE against the venom. IgE binds to mast cells and stays there. At the second sting the venom links these antibodies, and the mast cells release histamine and other substances within minutes. IgM is made early in many responses, but it isn’t the class that arms mast cells.",
       "sources": [
         "os_bio_42_4",
@@ -2333,14 +2338,14 @@
       "subtopic": "Innate and adaptive timing",
       "prompt": "Normal mice and mice with no lymphocytes get the same dose of a bacterium. For the first three days, the number of bacteria is the same in both groups. After a week it is falling in the normal mice but still climbing in the others. What is the best conclusion?",
       "options": {
-        "a": "Innate defenses act early, and lymphocytes are needed to clear the infection",
+        "a": "Lymphocytes help control the infection, but mainly after the first few days",
         "b": "Innate defenses play no part, because the mice without lymphocytes get worse",
-        "c": "Lymphocytes act early, and innate defenses are needed to clear the infection",
+        "c": "Lymphocytes help control the infection, but mainly in the first few days",
         "d": "Lymphocytes play no part, because both groups match for the first three days"
       },
       "key": "a",
       "hint": "For each time period, ask whether missing lymphocytes made any difference.",
-      "explanation": "In the first days, lacking lymphocytes makes no difference, so what limits the bacteria then must be something both groups have, the innate defenses. Later the groups part, which shows that lymphocytes matter once they have had time to multiply. The early match doesn’t mean that lymphocytes do nothing. It means that their response is slow to build up.",
+      "explanation": "In the first days, lacking lymphocytes makes no clear difference. By one week the numbers fall only in the mice that have them, which suggests that lymphocytes help control the infection by then. That fits the time B and T cells need to multiply. The early match doesn’t mean that lymphocytes never matter. And since both groups still have other innate defenses, these results can’t show that those play no part.",
       "sources": [
         "os_ap_21_5",
         "os_bio_42_2"
@@ -2423,7 +2428,7 @@
       "id": "3b.q.one_duct_blocked",
       "topic": "lymphatic_system",
       "subtopic": "Lymph drainage routes",
-      "prompt": "A growth presses on the right lymphatic duct, close to where it enters a vein, and closes it. The thoracic duct is open. Where would you expect swelling?",
+      "prompt": "A growth presses on the right lymphatic duct, close to where it enters a vein, and closes it. The thoracic duct is open. In which limb or limbs would you expect swelling?",
       "options": {
         "a": "In the right arm only",
         "b": "In both legs",
@@ -2432,7 +2437,7 @@
       },
       "key": "a",
       "hint": "The two large ducts don’t share the body equally. Which one collects lymph from the legs?",
-      "explanation": "The right lymphatic duct drains only the upper right part of the body: the right arm and the right side of the head and chest. Lymph from both legs, the abdomen and the left arm goes to the thoracic duct, which is still open. Expecting the right leg to swell assumes that each duct serves one half of the body, but the split is uneven.",
+      "explanation": "The right lymphatic duct drains only the upper right part of the body: the right arm and the right side of the head, neck and chest. So the right arm is the only limb affected. Lymph from both legs and the left arm goes to the thoracic duct, which is still open. Expecting the right leg to swell assumes that each duct serves one half of the body, but the split is uneven.",
       "sources": [
         "os_ap_21_1"
       ]
@@ -2507,7 +2512,7 @@
       },
       "key": "b",
       "hint": "Hydrogen means that bacteria met the glucose. Where was the glucose at that time?",
-      "explanation": "The hydrogen shows that bacteria used some of the glucose. After 15 minutes the drink was still in the stomach and small intestine, so the bacteria must be there. Normally glucose is absorbed in the small intestine before it reaches the crowded colon. Poor absorption would also let bacteria reach the sugar, but only later, once it got to the colon.",
+      "explanation": "After 15 minutes the drink was still in the stomach and small intestine, so bacteria probably met the glucose there. A large population in the small intestine could ferment it before it is absorbed. Poor absorption alone would mainly add hydrogen later, once the sugar reached the crowded colon. The timing is a strong clue, not proof of the exact place.",
       "sources": [
         "os_ap_23_5",
         "os_ap_23_7"
@@ -2517,20 +2522,20 @@
       "id": "3b.q.blood_before_and_after_the_liver",
       "topic": "digestive_system",
       "subtopic": "The liver and blood sugar",
-      "prompt": "Blood glucose is measured in the vein that enters the liver from the intestine and in the vein that leaves the liver. Overnight it is 4.2 mmol/L going in and 5.0 coming out. After a meal it is 9.5 going in and 6.8 coming out. What do the numbers show about the liver?",
+      "prompt": "The liver receives blood from an artery and from a vein that comes from the intestine. At steady blood flow, glucose in the combined blood going in is 4.2 mmol/L overnight and 9.5 after a meal. In the blood coming out it is 5.0 overnight and 6.8 after the meal. What do the numbers show about the liver?",
       "options": {
         "a": "It uses up glucose for its own needs at all times",
-        "b": "It releases glucose after meals and stores it between them",
-        "c": "It stores glucose after meals and releases it between them",
+        "b": "It releases glucose after meals and takes it up overnight",
+        "c": "It takes up glucose after meals and releases it overnight",
         "d": "It makes glucose at a steady rate at all times"
       },
       "key": "c",
       "hint": "For each time, compare what goes in with what comes out. Is the liver adding glucose or taking it away?",
-      "explanation": "Overnight, more glucose leaves than enters, so the liver is adding it, mostly from stored glycogen at first. After the meal, less leaves than enters, so the liver is taking glucose up. This evens out the supply to the rest of the body. A liver that only used glucose, or only made it, would shift the level the same way both times.",
+      "explanation": "Overnight, more glucose leaves than enters, so the liver is adding glucose to the blood. After the meal, less leaves than enters, so the liver is taking glucose up. This evens out the supply to the rest of the body. The numbers don’t show what happens to the glucose inside the liver, where some is stored as glycogen and some is used. A liver that only used glucose, or only made it, would shift the level the same way both times.",
       "sources": [
         "os_ap_24_2",
         "os_ap_24_5",
-        "os_ap_23_5"
+        "os_ap_23_6"
       ]
     },
     {
@@ -2656,7 +2661,7 @@
       },
       "key": "c",
       "hint": "What does the brain do when it senses plenty of testosterone? Then ask where testosterone is normally the most concentrated.",
-      "explanation": "High testosterone in the blood holds back GnRH and LH, and FSH falls too. Without LH, the Leydig cells stop making testosterone. Normally its level inside the testes is far higher than in the blood, and sperm production needs that. The injections don’t make up for it. LH and FSH fall here. They would rise if testosterone were too low.",
+      "explanation": "High testosterone in the blood holds back GnRH and LH, so the Leydig cells make much less testosterone. Normally its level inside the testes is far higher than in the blood, and sperm production needs that. The injections may not keep up that local level. FSH falls too, which weakens the Sertoli cells’ support for growing sperm. So LH and FSH both go down here, not up.",
       "sources": [
         "os_ap_27_1"
       ]
@@ -2699,19 +2704,19 @@
       ]
     },
     {
-      "id": "3b.q.cut_tubes",
+      "id": "3b.q.quiet_seminal_vesicles",
       "topic": "reproductive_system",
       "subtopic": "Semen and its sources",
-      "prompt": "A surgeon cuts and seals both of a patient’s ductus deferens, the tubes that carry sperm out of the scrotum. Six months later, what should tests show?",
+      "prompt": "A disease stops a patient’s seminal vesicles from making fluid. The testes, the prostate and the tubes that carry sperm still work normally. How would the semen change?",
       "options": {
-        "a": "Nearly normal semen volume, no sperm, and normal testosterone",
-        "b": "Very little semen, no sperm, and low testosterone",
-        "c": "Very little semen, no sperm, and normal testosterone",
-        "d": "Nearly normal semen volume, no sperm, and low testosterone"
+        "a": "Much less fluid, and little sugar for the sperm",
+        "b": "Nearly as much fluid, but far fewer sperm",
+        "c": "Nearly as much fluid, but little sugar for the sperm",
+        "d": "Much less fluid, and far fewer sperm"
       },
       "key": "a",
-      "hint": "Ask two separate questions. Which glands make most of the fluid? And how does testosterone leave the testes?",
-      "explanation": "Sperm can’t get past the cut, so there are none in the semen. But sperm make up only about 5% of its volume. Most of the fluid comes from the seminal vesicles and the prostate, which join the path after the cut. Testosterone leaves the testes in the blood, not through these tubes, so its level doesn’t fall.",
+      "hint": "Ask two separate questions. Where are sperm made? And what do the seminal vesicles add to them?",
+      "explanation": "The seminal vesicles make more than half of the fluid in semen, so its volume falls a lot. Their fluid also carries fructose, a sugar that sperm use for energy. Sperm are made in the testes, which still work, so their number doesn’t have to fall. It is easy to picture semen as mostly sperm, but they are only a small part of its volume.",
       "sources": [
         "os_ap_27_1"
       ]
@@ -2757,7 +2762,7 @@
       "id": "3b.q.tunnels_sealed_off",
       "topic": "muscle_system",
       "subtopic": "Excitation inside the fiber",
-      "prompt": "A chemical seals the T-tubules of a thick skeletal muscle fiber off from its outer membrane. The outer membrane, the calcium stores and the filaments still work. The fiber is then stimulated. What happens?",
+      "prompt": "A chemical blocks electrical signals halfway down the T-tubules of a thick skeletal muscle fiber. The outer membrane, the calcium stores and the filaments still work. The fiber is then stimulated once. What happens during the twitch?",
       "options": {
         "a": "Only the center of the fiber contracts",
         "b": "No part of the fiber has an action potential",
@@ -2766,7 +2771,7 @@
       },
       "key": "c",
       "hint": "What normally carries the signal from the surface to the calcium stores deep inside?",
-      "explanation": "The action potential still spreads along the outer membrane, so calcium stores just beneath it can respond. T-tubules normally carry the signal into the middle of the fiber, and a muscle fiber is thick. With them sealed off, stores near the center don’t get the message and the filaments there stay at rest. The outer membrane itself works, so an action potential does occur.",
+      "explanation": "The action potential spreads along the outer membrane and into the outer parts of the T-tubules. There it still triggers the release of calcium, so the filaments nearby contract. Past the block the signal doesn’t arrive, so the deep calcium stores stay shut and the center stays at rest during the twitch. The outer membrane itself works, so an action potential does occur.",
       "sources": [
         "os_ap_10_2"
       ]
@@ -2896,9 +2901,10 @@
         "d": "It can only pull when the other muscle also pulls"
       },
       "key": "a",
-      "hint": "What does a muscle do to the bones it is attached to when it contracts, and when it relaxes?",
-      "explanation": "A contracting muscle shortens and pulls its two ends together. The biceps lies across the front of the elbow, so its pull can only bend it. When it relaxes it stops pulling, but that doesn’t push the forearm up. Straightening against gravity needs a muscle on the other side. That is why muscles that move joints come in opposing pairs.",
+      "hint": "What does a muscle do to the bones it is attached to when it is active, and when it relaxes?",
+      "explanation": "An active muscle pulls its two ends toward each other, whether it shortens, stays the same length or is stretched by a load. The biceps lies across the front of the elbow, so its pull favors bending. When it relaxes that pull stops, but nothing pushes the forearm up. Straightening against gravity needs a muscle that pulls across the back of the elbow. That is why muscles that move joints come in opposing pairs.",
       "sources": [
+        "os_ap_10_4",
         "os_ap_10_1",
         "os_ap_11_1"
       ]
@@ -2934,7 +2940,7 @@
       },
       "key": "c",
       "hint": "Which part was removed, and which part is still there? What does the change tell you about each?",
-      "explanation": "Living cells are still in place, yet water now escapes ten times as fast. So they can’t be the main barrier. The outer layer is made of flattened dead cells full of keratin, with lipids between them, and it keeps water in and microbes out. Being dead doesn’t make it useless. It isn’t a water store either: it is a dry layer.",
+      "explanation": "Living cells are still in place, yet water now escapes ten times as fast, so they can’t be the main barrier. The outer layer is made of flattened dead cells full of keratin, with lipids between them, and it does most of the work of slowing water loss. Being dead doesn’t make it useless. Its cells hold a little water of their own, but they aren’t a store for the rest of the body.",
       "sources": [
         "os_ap_5_1"
       ]
@@ -2982,15 +2988,16 @@
       "subtopic": "Skin as a sense organ",
       "prompt": "A numbing cream soaks only into the epidermis and the top of the dermis. In the treated area, a person can’t feel a feather, but they can still feel a vibrating tuning fork pressed against the skin. What is the best explanation?",
       "options": {
-        "a": "The receptors for vibration lie deeper than those for light touch",
+        "a": "Some receptors for rapid vibration lie deeper than the cream reaches",
         "b": "The receptors for vibration lie in the epidermis, above the cream",
         "c": "The receptors for light touch lie deeper than those for vibration",
         "d": "One kind of receptor feels both, but vibration is the weaker signal"
       },
       "key": "a",
       "hint": "The cream reaches only so far down. What does it mean if a sensation survives?",
-      "explanation": "The cream silences receptors it can reach. Light touch is lost, so its receptors must be near the surface. Vibration is still felt, so its receptors must lie below the cream, deep in the dermis or in the tissue under it. If a single kind of receptor did both jobs, both sensations would have been lost together.",
+      "explanation": "The cream silences receptors it can reach. Many receptors for light touch lie near the surface, so the feather isn’t felt. Pacinian corpuscles sense rapid vibration, like that of the fork, and lie deep in the dermis and under it, out of the cream’s reach. Some receptors near the surface also sense slow vibration, so not every vibration receptor is deep. If one kind of receptor did both jobs here, both sensations would have been lost.",
       "sources": [
+        "os_bio_36_2",
         "os_ap_14_1",
         "os_ap_5_3"
       ]

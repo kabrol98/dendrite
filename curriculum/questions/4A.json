@@ -1343,7 +1343,7 @@
       "id": "4a.q.speed_at_the_top",
       "topic": "motion",
       "subtopic": "Projectile motion",
-      "prompt": "A frog leaps from level ground. It reaches the top of its path 0.80 s later, where it is moving at 6.0 m/s. Air resistance is negligible. How fast was it moving as it left the ground? (g = 10 m/s²)",
+      "prompt": "A stone is thrown from level ground. It reaches the top of its path 0.80 s later, where it is moving at 6.0 m/s. Air resistance is negligible. How fast was it moving when it was thrown? (g = 10 m/s²)",
       "options": {
         "a": "6.0 m/s",
         "b": "8.0 m/s",
@@ -1425,7 +1425,7 @@
       },
       "key": "a",
       "hint": "How far does the cart move in each second? What is the pattern in those numbers?",
-      "explanation": "In the first three seconds the cart moves 6, 4 and 2 m. Each step is 2 m smaller than the last, as constant acceleration requires. The next two steps are 0 and −2 m, so the cart is at 22 m at 4 s and back at 20 m at 5 s. It stops for an instant at 3.5 s and then returns. Its acceleration never changes. It only looks as if the cart is coming to rest.",
+      "explanation": "In the first three seconds the cart moves 6, 4 and 2 m. Each displacement is 2 m less than the last, as constant acceleration requires, so the next two are 0 and −2 m. The cart stops for an instant at 3.5 s and turns back. That puts it at 22 m again at 4 s, and at 22 − 2 = 20 m at 5 s. The value 22 m assumes that it stays where it stopped.",
       "sources": [
         "os_phys_2_4",
         "os_phys_2_5"
@@ -1876,7 +1876,7 @@
       "id": "4a.q.loud_spot_quiet_spot",
       "topic": "waves_basics",
       "subtopic": "Intensity and amplitude",
-      "prompt": "Two waves have the same frequency. At every point near a wall, the first has 3 times the amplitude of the second. At point P they arrive exactly in step, and at point Q exactly out of step. What is the ratio of the intensity at P to the intensity at Q?",
+      "prompt": "Two waves have the same frequency. Each one has the same amplitude at point P as at point Q, and the first has 3 times the amplitude of the second. At P they arrive exactly in step, and at Q exactly out of step. What is the ratio of the intensity at P to the intensity at Q?",
       "options": {
         "a": "2",
         "b": "4",

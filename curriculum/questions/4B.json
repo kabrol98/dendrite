@@ -528,7 +528,7 @@
       },
       "key": "d",
       "hint": "The radius isn’t the only thing that changes. What happens to the speed when the same flow goes through a smaller area?",
-      "explanation": "Half the radius gives one fourth of the area, so the liquid must move 4 times as fast. The product vr changes by 4 × ½ = 2, and the density and viscosity stay the same. So the Reynolds number doubles, and the flow in B is closer to turning turbulent. Halving the radius alone would halve the number, but only if the speed stayed the same.",
+      "explanation": "Half the radius gives one fourth of the area, so the liquid must move 4 times as fast. The product vr changes by 4 × ½ = 2, and the density and viscosity stay the same, so the Reynolds number doubles. A larger value favors turbulence, but the ratio alone doesn’t tell you whether either flow is turbulent. Halving the radius alone would halve the number, but only if the speed stayed the same.",
       "sources": [
         "os_phys_12_5",
         "os_phys_12_1"
@@ -538,7 +538,7 @@
       "id": "4b.q.less_squeeze_more_heat",
       "topic": "gases",
       "subtopic": "Combined gas law",
-      "prompt": "A 0.50 L sample of gas is at 4.0 atm and 27 °C. It is allowed to expand until its pressure is 1.0 atm, and is then heated to 177 °C at that pressure. What is its final volume?",
+      "prompt": "A 0.50 L sample of gas is at 4.0 atm and 27 °C. It expands at constant temperature until its pressure is 1.0 atm, and is then heated to 177 °C at that pressure. What is its final volume?",
       "options": {
         "a": "1.3 L",
         "b": "2.0 L",

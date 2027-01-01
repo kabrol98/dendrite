@@ -951,7 +951,7 @@
       },
       "key": "c",
       "hint": "The field is zero at the halfway point. Does that settle what the potential is there?",
-      "explanation": "Potentials add as plain numbers, so the halfway point is at 100 + 100 = 200 V. The work is qΔV = 2.0 µC × 200 V = 400 µJ. The answer 0 is tempting because the two fields cancel at that point. But the charge was pushed back all along the way there, and that is where the work was done. Counting only one of the charges gives 200 µJ.",
+      "explanation": "Potentials add as plain numbers, so the halfway point is at 100 + 100 = 200 V. Moving the charge slowly there from zero potential takes work qΔV = 2.0 µC × 200 V = 400 µJ. The answer 0 is tempting because the two fields cancel at that point. But that only tells you the force there, not the work done over the whole trip. Counting only one of the charges gives 200 µJ.",
       "sources": [
         "os_phys_19_3",
         "os_phys_19_1"
@@ -989,7 +989,7 @@
       },
       "key": "d",
       "hint": "The drawing gives two separate clues, the spacing and the arrow. What does each one tell you?",
-      "explanation": "Close spacing means a strong field, so the field is stronger at A. The arrow shows the way a positive charge is pushed, which is from higher to lower potential, so A is also at the higher potential. It is easy to read the arrow as pointing “up” to higher potential, but a positive charge let go at A would move toward B and lose potential energy.",
+      "explanation": "Close spacing means a strong field, so the field is stronger at A. Potential falls in the direction of the field arrow, so A is also at the higher potential. It is easy to read the arrow as pointing “up” to higher potential. But it shows the direction of the force on a positive charge, and a positive charge moved that way loses potential energy.",
       "sources": [
         "os_phys_18_5",
         "os_phys_19_2"
@@ -1148,17 +1148,18 @@
       "id": "4c.q.ammeter_across_a_bulb",
       "topic": "circuits",
       "subtopic": "Meters",
-      "prompt": "A bulb is lit by a battery. A student connects a good ammeter in parallel with the bulb, from one side of it to the other. What is most likely to happen?",
+      "prompt": "A battery with an internal resistance of 1.0 Ω lights a 100 Ω bulb. A student connects a 0.010 Ω ammeter in parallel with the bulb, from one side of it to the other. What happens right away?",
       "options": {
         "a": "The bulb stays as bright, and the meter shows the current in the bulb",
         "b": "The bulb gets brighter, and the current divides evenly between it and the meter",
-        "c": "The bulb goes dim or dark, and a very large current flows through the meter",
-        "d": "The bulb goes dim or dark, and almost no current flows through the meter"
+        "c": "The bulb goes dark, and a much larger current than before flows through the meter",
+        "d": "The bulb goes dark, and almost no current flows through the meter"
       },
       "key": "c",
-      "hint": "What kind of resistance does a good ammeter have? Where will most of the current go?",
-      "explanation": "A good ammeter has a very small resistance, so that it hardly affects a circuit it is in series with. Placed across the bulb, it makes an easy path around it. Most of the current takes that path, the battery is nearly short-circuited, and the bulb loses most of its voltage. The meter may be damaged. An ammeter reads the bulb’s current only when that same current has to pass through it.",
+      "hint": "Compare the meter’s resistance with the bulb’s, and then with the battery’s own. Where does most of the emf end up?",
+      "explanation": "The meter’s resistance is tiny next to the bulb’s, so nearly all the current takes the path through the meter. It is also tiny next to the battery’s own 1.0 Ω, so almost the whole emf is lost inside the battery, and the bulb is left with about 1% of it. The total resistance falls from 101 Ω to about 1.01 Ω, so the battery’s current rises about 100 times, which can damage the meter. An ammeter reads the bulb’s current only when it is in series with the bulb.",
       "sources": [
+        "os_phys_21_2",
         "os_phys_21_4"
       ]
     },
@@ -1193,7 +1194,7 @@
       },
       "key": "b",
       "hint": "Is Zn²⁺ a reactant or a product here? How does that change the push toward products?",
-      "explanation": "Zn²⁺ is a product of the reaction. Lowering its concentration makes Q = [Zn²⁺]/[Cu²⁺] smaller than 1, and the reaction is then further from equilibrium. The voltage rises a little above 1.10 V. A fall would be right if Cu²⁺, the reactant ion, had been diluted. The value 1.10 V belongs to these metals only at standard concentrations.",
+      "explanation": "Zn²⁺ is a product of the reaction. Lowering its concentration takes Q = [Zn²⁺]/[Cu²⁺] from 1 down to 0.010, so the reaction is further from equilibrium and the voltage rises a little above 1.10 V. Diluting Cu²⁺, the reactant ion, would raise Q and lower the voltage. What matters here is the ratio: at the same temperature, equal concentrations give Q = 1 and 1.10 V even when neither is 1.0 M.",
       "sources": [
         "os_chem_17_4"
       ]
