@@ -262,6 +262,8 @@ import UIKit
         let (study, models, gaps) = try await launch(), week = week(study, models, gaps)
         try practice(models, "enzymes", [false, false, false, false, false])
         try practice(models, "protein_structure", [false, false])
+        // So that something still asks for the made-up items.
+        study.logLesson("Transcription")
         clock.advance(days: 1)
         models.practice.refresh()
         func day(_ review: Int, _ items: [(String, Int)], extra: (String, Int)? = nil) throws -> WeekDay {

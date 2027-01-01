@@ -213,14 +213,22 @@ final class WeekModel {
         var hasExtra: Bool { dueIfTime > 0 || !extra.isEmpty }
     }
 
-    /// Goes through today's answers, so read it once per screen update.
+    /// Goes through today's answers, so read it once per screen update. What nothing asks for any more stays, but only if she has time.
     func today(_ day: WeekDay) -> Today {
+        var today = arranged(day)
+        let optional = today.rows.filter { !$0.isNeeded && !$0.isDone }
+        today.rows.removeAll { !$0.isNeeded && !$0.isDone }
+        today.extra.insert(contentsOf: optional, at: 0)
+        return today
+    }
+
+    private func arranged(_ day: WeekDay) -> Today {
         let due = dueQuestions, passages = duePassages
         var fits = questionsFit(day)
         guard let open = openGap else {
             return Today(rows: rows(day.items), extra: rows([day.extra].compactMap { $0 }), due: fits ? due : 0, dueIfTime: fits ? 0 : due, passages: passages)
         }
-        let row = Row(item: open, title: "Continue: \(open.topic)", goal: open.goal, detail: Self.time(open) + " left", isDone: false, isOpen: true)
+        let row = Row(item: open, title: "Continue: \(open.topic)", goal: open.goal, detail: Self.time(open) + " left", isDone: false, isOpen: true, why: open.why)
         // Nothing is planned on a rest day, but she can still go on.
         guard day.rest == nil else { return Today(extra: [row], due: fits ? due : 0, dueIfTime: fits ? 0 : due, passages: passages) }
         let others = rows(day.items.filter { $0.id != open.id })
@@ -256,16 +264,43 @@ final class WeekModel {
         let isDone: Bool
         /// Work on a gap that goes on. It can't be skipped.
         var isOpen = false
+        /// By her records as they are now.
+        var why = ""
+        /// False once nothing asks for it any more.
+        var isNeeded = true
         var id: String { item.id }
     }
 
     /// Goes through today's answers, so read it once per screen update. They say nothing about a later day.
     func rows(_ items: [WeekItem], isToday: Bool = true) -> [Row] {
-        guard isToday, !items.isEmpty else { return items.map { Row(item: $0, title: Self.title($0), goal: $0.goal, detail: Self.time($0), isDone: false) } }
+        guard !items.isEmpty else { return [] }
+        let shown = shown(items)
+        guard isToday else { return zip(items, shown).map { Row(item: $0, title: Self.title($0), goal: $1.goal, detail: Self.time($0), isDone: false, why: $1.why.text, isNeeded: $1.why.isNeeded) } }
         let work = WeekWork(history: study.history, bank: sessions.bank, schedule: study.schedule, gaps: gaps.finishedToday, at: study.now())
-        return items.map { item in
+        return zip(items, shown).map { item, shown in
             let done = work.done(item, study.schedule), isDone = done >= item.target
-            return Row(item: item, title: Self.title(item), goal: item.goal, detail: isDone ? "Done" : [Self.time(item), progress(item, done)].compactMap { $0 }.joined(separator: " · "), isDone: isDone)
+            return Row(item: item, title: Self.title(item), goal: shown.goal, detail: isDone ? "Done" : [Self.time(item), progress(item, done)].compactMap { $0 }.joined(separator: " · "), isDone: isDone, why: shown.why.text, isNeeded: shown.why.isNeeded)
+        }
+    }
+
+    @ObservationIgnored private lazy var lessonTopics = syllabus.map(TopicStrengths.LessonTopics.init)
+
+    /// Why each is there now, by the labels that Progress and the page it opens go by, and the exam of the goal it still counts toward.
+    private func shown(_ items: [WeekItem]) -> [(why: WeekReasons.Reason, goal: String?)] {
+        guard let strengths = gaps.labels, let lessonTopics else { return items.map { (.init(text: $0.why, isNeeded: true), $0.goal) } }
+        let reasons = WeekReasons(curriculum: study.curriculum, history: study.history, mistakes: exams.mistakes.log, lessonTopics: lessonTopics, now: study.now())
+        let goals = items.contains { $0.goal != nil } ? goals : []
+        return items.map { item in
+            let goal = item.goal.flatMap { name in goals.contains { $0.exam.name == name && Self.counts(item.activity, toward: $0.place) } ? name : nil }
+            return (reasons.reason(for: item, strengths, goal: goal), goal)
+        }
+    }
+
+    private static func counts(_ activity: WeekActivity, toward place: GoalPlace) -> Bool {
+        switch (activity, place) {
+        case (.practice(let id), .topic(let goal)), (.gap(let id), .topic(let goal)): id == goal
+        case (.recall(AminoAcidDeck.topicID, let exercise), .aminoAcids(let goal)): goal.recall == exercise
+        default: false
         }
     }
 

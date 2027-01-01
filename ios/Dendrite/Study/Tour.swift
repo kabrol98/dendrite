@@ -2,7 +2,7 @@ import DendriteCore
 import Foundation
 import Observation
 
-/// A few steps shown one after another. `WhatsNew` lists what later updates added.
+/// A few steps shown one after another. `WhatsNew` lists what later updates added, and shows it after a first tour.
 struct Tour {
     let steps: [TourStep]
 }

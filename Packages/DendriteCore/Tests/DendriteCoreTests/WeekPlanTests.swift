@@ -412,6 +412,79 @@ private func ids(_ plan: WeekPlan) -> [[String]] { plan.days.map { $0.items.map(
         #expect(topics[0].stages[0].isNew && topics[0].stages[0].seconds == 480 && topics[0].stages[0].end == "lesson.enzymes.2")
     }
 
+    /// The morning's item, in words that fit the answers since.
+    private func reason(_ morning: Evidence, then evidence: Evidence, at now: StudyMoment, goal: String? = nil) throws -> WeekReasons.Reason {
+        let plan = try source(morning, at: noon(3)).planner().plan(), item = try #require(plan.items.first { $0.activity.topicID == "enzymes" })
+        return try reason(item, evidence, at: now, goal: goal)
+    }
+    private func reason(_ item: WeekItem, _ evidence: Evidence, at now: StudyMoment, goal: String? = nil) throws -> WeekReasons.Reason {
+        let source = try source(evidence, at: now)
+        return WeekReasons(curriculum: source.curriculum, history: source.history, mistakes: source.mistakes, lessonTopics: .init(source.syllabus), now: now)
+            .reason(for: item, try evidence.strengths(), goal: goal)
+    }
+    private static let more = " It’s still here if you want more practice."
+
+    @Test func theReasonFollowsTodaysAnswers() throws {
+        var morning = Evidence()
+        morning.session(noon(1), right: ids(1...3), wrong: ids(4...7))
+        var evidence = morning
+        #expect(try reason(morning, then: evidence, at: noon(3)) == .init(text: "You missed 4 of your last 7 questions on this.", isNeeded: true))
+        evidence.session(noon(3, 1), right: ["q4"])
+        #expect(try reason(morning, then: evidence, at: noon(3, 2)).text == "You missed 3 of your last 7 questions on this.")
+        evidence.session(noon(3, 3), right: ["q5"])
+        #expect(try reason(morning, then: evidence, at: noon(3, 4)) == .init(text: "You’ve improved on this today." + Self.more, isNeeded: false))
+        // An open goal still asks for it.
+        #expect(try reason(morning, then: evidence, at: noon(3, 4), goal: "Trial") == .init(text: "It’s one of your goals before Trial.", isNeeded: true))
+    }
+
+    /// Hiding questions is not improving.
+    @Test func aTopicWithoutEnoughAnswersLeftHasNotImproved() throws {
+        var morning = Evidence()
+        morning.session(noon(1), wrong: ids(1...5))
+        var evidence = morning
+        evidence.questions.removeAll { $0.id == "q1" }
+        #expect(try reason(morning, then: evidence, at: noon(3)) == .init(text: "You don’t have to do this one now." + Self.more, isNeeded: false))
+    }
+
+    @Test func anExamReasonGoesOnceItIsMadeUpFor() throws {
+        var morning = Evidence()
+        morning.mistake("kinetics", exam: 1, logged: noon(1, 30))
+        var evidence = morning
+        #expect(try reason(morning, then: evidence, at: noon(3)) == .init(text: "You didn’t know this on E.", isNeeded: true))
+        evidence.observations = [exposure("l", "kinetics", noon(3, 1))]
+        #expect(try reason(morning, then: evidence, at: noon(3, 2)) == .init(text: "You’ve worked on this today." + Self.more, isNeeded: false))
+        // New misses are a reason of their own.
+        evidence.observations = []
+        evidence.session(noon(3, 1), wrong: ids(1...5))
+        #expect(try reason(morning, then: evidence, at: noon(3, 2)) == .init(text: "You missed 5 of your last 5 questions on this.", isNeeded: true))
+    }
+
+    @Test func aLoggedLessonIsAReasonUntilThereAreEnoughAnswers() throws {
+        var morning = Evidence()
+        morning.observations = [exposure("l", "kinetics", noon(1))]
+        var evidence = morning
+        evidence.session(noon(3, 1), right: ids(1...2))
+        #expect(try reason(morning, then: evidence, at: noon(3, 2)) == .init(text: "You logged this on December 1. A few questions show what stuck.", isNeeded: true))
+        evidence.session(noon(3, 3), right: ids(3...5))
+        #expect(try reason(morning, then: evidence, at: noon(3, 4)) == .init(text: "You’ve worked on this today." + Self.more, isNeeded: false))
+    }
+
+    @Test func aGoalIsAReasonOnlyWhileItIsOpen() throws {
+        let item = WeekItem(activity: .practice("enzymes"), topic: "", why: "It’s one of your goals before Trial.", goal: "Trial", seconds: 300, target: 3, end: nil)
+        #expect(try reason(item, Evidence(), at: noon(3), goal: "Trial") == .init(text: item.why, isNeeded: true))
+        #expect(try reason(item, Evidence(), at: noon(3)) == .init(text: "You don’t have to do this one now." + Self.more, isNeeded: false))
+    }
+
+    @Test func aCheckUpIsNeededWhileATopicHasTooFewAnswers() throws {
+        var evidence = Evidence()
+        let item = WeekItem(activity: .checkUp, topic: "", why: "Old.", goal: nil, seconds: 600, target: 5, end: nil)
+        #expect(try reason(item, evidence, at: noon(3)) == .init(text: "Some topics have too few answers to tell how they’re going.", isNeeded: true))
+        let topics = try evidence.strengths().standings.map(\.id)
+        evidence.questions = topics.flatMap { topic in (1...5).map { sum("\(topic)\($0)", topic: topic) } }
+        evidence.session(noon(1), right: evidence.questions.map(\.id))
+        #expect(try reason(item, evidence, at: noon(3)) == .init(text: "Every topic has enough answers now." + Self.more, isNeeded: false))
+    }
+
     @Test func nothingSavedMeansNothingPlanned() throws {
         let planner = try source(Evidence(), at: noon(3)).planner()
         #expect(planner.topics.isEmpty && planner.checkUp == nil && planner.plan().items.isEmpty)

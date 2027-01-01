@@ -4,6 +4,7 @@ import SwiftUI
 /// Choosing a timed section, and its results. The section itself takes the whole screen, in `TimedSectionPage`.
 struct TimedSectionView: View {
     let model: TimedSectionModel
+    static func noAnswer(_ count: Int) -> String { "\(questions(count)) had no answer. \(count == 1 ? "It counts as not right and doesn’t" : "They count as not right and don’t") come back." }
     static let noScore = "There’s no exam score here. These questions haven’t been matched to the real exam’s scale, so a score would be a guess."
 
     var body: some View {
@@ -415,7 +416,7 @@ private struct TimedResults: View {
             let score = model.score, left = model.unanswered.count
             Text("\(score.correct) of \(score.total) right").font(.display(34, relativeTo: .title)).accessibilityIdentifier("timed-score")
             Text(model.ranOutOfTime ? "Time ran out, so the section ended. Every answer you picked was kept." : "You used \(ClockText.words(model.session?.activeMilliseconds ?? 0)) of \(model.limit / 60_000) min.")
-            if left > 0 { Text("\(questions(left)) had no answer, and \(left == 1 ? "counts" : "count") as not right.") }
+            if left > 0 { Text(TimedSectionView.noAnswer(left)) }
             if let back = model.comingBack { Text("\(questions(back.count)) you got wrong \(back.count == 1 ? "comes" : "come") back in Study session\(back.now == back.count ? "" : back.now == 0 ? " from \(back.from.friendly)" : ", \(back.now) of them now and the rest from \(back.from.friendly)").") }
             Text(TimedSectionView.noScore).font(.subheadline).foregroundStyle(Color.quiet)
         }

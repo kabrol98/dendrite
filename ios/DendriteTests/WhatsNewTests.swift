@@ -38,23 +38,46 @@ import UIKit
 
     // MARK: Who sees them
 
-    @Test func aNewInstallNeverSeesWhatItCameWith() throws {
+    /// The tour leaves these out, so they come after it, in words for someone new.
+    @Test func aNewInstallSeesWhatTheTourLeavesOut() throws {
         let first = try launch([one])
-        #expect(ids(first).isEmpty)
+        #expect(ids(first).isEmpty && first.tour.isShowing)
         first.practice.study.logLesson("Cell cycle")
         first.tour.finish()
-        #expect(ids(first).isEmpty)
+        #expect(ids(first) == ["a"] && first.whatsNew.isForNew)
+        let second = try launch([one])
+        #expect(ids(second) == ["a"] && second.whatsNew.isForNew, "until she opens or closes it")
+        second.whatsNew.markSeen()
         #expect(try ids(launch([one])).isEmpty)
-        #expect(try ids(launch([one, two])) == ["b"], "the next update's set")
-        #expect(first.whatsNew.all.map(\.id) == ["a"], "Profile has it all the same")
+        let updated = try launch([one, two])
+        #expect(ids(updated) == ["b"] && !updated.whatsNew.isForNew, "the next update's set")
     }
 
     @Test func closingTheAppDuringTheFirstTourChangesNothing() throws {
         let first = try launch([one])
         first.tour.next()
         let second = try launch([one])
-        second.tour.finish()
         #expect(ids(second).isEmpty)
+        second.tour.finish()
+        #expect(ids(second) == ["a"] && second.whatsNew.isForNew)
+    }
+
+    /// News about what the tour covers means nothing to someone new.
+    @Test func someoneNewReadsOnlyWhatMakesSenseToThem() throws {
+        let models = try launch(WhatsNew.released)
+        models.tour.finish()
+        let items = models.whatsNew.unseen, toured = Set(Tour.features.steps.flatMap(\.features).map(\.id))
+        #expect(Set(items.map(\.id)).isSuperset(of: ["week", "check-up", "passages", "timed", "gaps", "drawings"]) && toured.isDisjoint(with: items.map(\.id)))
+        for item in items { #expect(!["up from", "sooner", "new in", " now "].contains { "\(item.title) \(item.text)".lowercased().contains($0) }, "\(item.id)") }
+        #expect(models.whatsNew.all.count == WhatsNew.released.flatMap(\.items).count, "Profile has everything")
+    }
+
+    /// Installed with the version before this one, which told her nothing.
+    @Test func anInstallOfAnEarlierVersionSeesOnlyWhatWasAddedSince() throws {
+        let study = try use()
+        study.save(WhatsNewModel.key, ["seen": [], "installed": ["one"]])
+        let models = try launch([one, two])
+        #expect(ids(models) == ["b"] && !models.whatsNew.isForNew)
     }
 
     @Test func anUpdateShowsThemUntilTheyAreOpenedOrClosed() throws {
@@ -136,6 +159,17 @@ import UIKit
         #expect(after.tour.isShowing && ids(after).isEmpty)
         after.tour.finish()
         #expect(ids(after) == ["a"])
+    }
+
+    /// From an iPad where she was new and hadn't opened them yet.
+    @Test func aRestoredInstallIsNotNew() async throws {
+        let old = try launch([one], "old"), study = try study("new")
+        old.tour.finish()
+        #expect(ids(old) == ["a"])
+        try await restore(old.practice.study, into: study)
+        let after = models(study, [one, two])
+        after.tour.finish()
+        #expect(ids(after) == ["b"] && !after.whatsNew.isForNew)
     }
 
     /// Read in Profile on the new install, which came with it.

@@ -209,6 +209,31 @@ import Testing
         #expect(week.next == nil)
     }
 
+    /// The plan stays, but not as something she must do, and its words agree with Progress.
+    @Test func whatSheImprovedOnTodayIsOnlyThereIfSheHasTime() async throws {
+        let models = try await weak(), week = models.week, plan = try #require(week.plan), day = plan.days[0], planned = try #require(day.items.first)
+        #expect(planned.activity == .gap("enzymes") && week.today(day).rows.map(\.why) == ["You missed 5 of your last 5 questions on this."])
+        week.startReview(navigation)
+        for index in 0..<3 {
+            if index > 0 { models.practice.next() }
+            try answer(models, right: true)
+            let missed = week.rows([planned])[0].why, standing = try #require(models.gaps.standing("enzymes"))
+            #expect(missed == (index < 2 ? "You missed \(standing.missed.count) of your last 5 questions on this." : "You’ve improved on this today. It’s still here if you want more practice."))
+        }
+        let today = week.today(day), isSame = week.plan == plan
+        #expect(today.rows.isEmpty && today.extra.map(\.id) == [planned.id] && week.next == nil)
+        #expect(isSame && models.gaps.offer(on: "enzymes")?.id == nil, "the plan stays, and Progress agrees")
+        // What is done stays where it was.
+        let done = try self.today(week, day, holding: item("practice:enzymes"))
+        #expect(done.rows.map(\.isDone) == [true] && done.extra.isEmpty)
+    }
+    /// A day with only this in it.
+    private func today(_ week: WeekModel, _ day: WeekDay, holding item: WeekItem) throws -> WeekModel.Today {
+        var fields = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(day)) as? [String: Any])
+        fields["items"] = [try JSONSerialization.jsonObject(with: JSONEncoder().encode(item))]
+        return try week.today(JSONDecoder().decode(WeekDay.self, from: JSONSerialization.data(withJSONObject: fields)))
+    }
+
     @Test func aPlannedSessionTakesThePlaceOfTheReport() async throws {
         let models = try await weak()
         models.week.startReview(navigation)

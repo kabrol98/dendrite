@@ -327,6 +327,8 @@ A plan for the next 7 days, with today's part on Today and the rest on its own p
 
 **What can be in it.** A guided lesson, [work on a gap](#working-on-a-gap), a 5-minute study session, recall of 5 to 10 cards on one topic, or a [short check-up](#short-check-up). Each has one line that says why, from her records, such as "You missed 3 of your last 5 questions on this."
 
+**Why now.** The plan stays the same all day, but the line that says why is worked out when it is shown, from the labels on Progress. So are its numbers, and whether an item still counts toward a goal. Once nothing asks for an item any more, it moves to "If you have time" and says so: "You've improved on this today. It's still here if you want more practice."
+
 **Time.** The daily review comes first, and its rules and limit don't change. Its expected time, a minute for each question due again, 3 minutes for each passage that has to be read again for those, and the items must fit in the same 30 minutes. If the questions due again don't fit beside the review, they are listed under "If you have time", and nothing that takes time is planned that day. Work on a gap counts as 15 minutes. When it doesn't fit today and nothing else that takes time does, it is under "If you have time" too. Future days are estimates, and count new cards and when those come back. A day has at most two items, one lesson, one piece of work on a gap and one item per topic. Nothing comes twice in a week. Recall of cards that the day's review already holds adds no time, and is done through either one. On a day when the review fills the time, that is all that fits. A later day with nothing extra is one short line.
 
 **Order.**
