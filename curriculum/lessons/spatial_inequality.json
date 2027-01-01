@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "content_status": "awaiting-blind-check",
+  "content_status": "source-checked",
   "id": "lesson.spatial_inequality",
   "category": "10A",
   "topic": "spatial_inequality",
@@ -168,10 +168,10 @@
             ]
           ]
         },
-        "prompt": "If each area had equal numbers of lower-income and higher-income adults, how would their totals compare?",
+        "prompt": "Suppose half the adults in each area had lower incomes and half had higher incomes, and the shares in the table stayed the same. How would the two areas’ overall shares compare?",
         "options": {
           "a": "Eastside would be 20 percentage points ahead",
-          "b": "The two areas would have the same total",
+          "b": "The two areas would have the same overall share",
           "c": "Eastside would be 30 percentage points ahead",
           "d": "Westside would be 10 percentage points ahead"
         },
@@ -241,7 +241,7 @@
       "title": "How segregation turns place into group",
       "teach": [
         "So far we have compared areas. What turns a gap between areas into a gap between groups? The groups have to be spread unevenly over those areas. That is residential segregation, and it can carry on long after any law that required it has gone.",
-        "When most of one group lives in certain places, whatever is good or bad there falls mostly on them. And it isn’t only chance which places get the worst of it: hazards often go where people have less power to refuse them."
+        "When a larger share of one group lives in a certain place, whatever is good or bad there reaches a larger share of that group. And it isn’t only chance which places get the worst of it: hazards often go where people have less power to refuse them."
       ],
       "claims": [
         "lesson.spatial_inequality.claim.segregation",
@@ -306,15 +306,15 @@
         "prompt": "What is the best reply to the newspaper?",
         "options": {
           "a": "Seacliff is probably noisier, as its total is three times as high",
-          "b": "Seacliff has more older residents, and that explains the gap",
+          "b": "Seacliff’s residents are older as a group, which explains the gap",
           "c": "Inwood’s residents must be going without hearing aids they need",
           "d": "Seacliff must have better clinics, so more people get hearing aids"
         },
         "key": "b",
         "hint": "Compare people of similar age first. Then ask what else could make the two totals differ.",
         "replies": {
-          "a": "Not quite. If the town itself were harming people’s hearing, you would expect residents of the same age to do worse there. Do the rows show that?",
-          "b": "Yes. At each age the two towns match, so the mix of ages accounts for the gap. Half of Seacliff’s residents must be 65 or over: half of 30% is 15, half of 2% is 1, and 15 + 1 = 16%. In Inwood it is only about one in nine.",
+          "a": "Not quite. Each row compares people of about the same age. If the town itself were to blame, would you expect the two towns to match there?",
+          "b": "Yes. In each age group the two towns match, so the mix of ages accounts for the gap. Half of Seacliff’s residents must be 65 or over: half of 30% is 15, half of 2% is 1, and 15 + 1 = 16%. In Inwood it is only about one in nine.",
           "c": "Not quite. That could be true of some. But if it were the reason for the gap, would the figures for each age group match?",
           "d": "Not quite. A good thought, as what a place offers can matter. But would better clinics leave the figures for each age group the same in both towns?"
         }
