@@ -193,7 +193,7 @@
       },
       "key": "c",
       "hint": "Ask which drug still needs the body's own dopamine in order to have any effect.",
-      "explanation": "X must act on the receptors itself, because no dopamine is present, so it is an agonist. Y can only extend a signal that already exists. That fits a reuptake inhibitor, which leaves released dopamine in the synapse for longer. An antagonist at the receptor would weaken dopamine's effect, not prolong it.",
+      "explanation": "X works without released dopamine, as a direct dopamine receptor agonist could. Y can only extend a signal that already exists. That fits a reuptake inhibitor, which leaves released dopamine in the synapse for longer. An antagonist at the receptor would weaken dopamine's effect, not prolong it.",
       "sources": [
         "os_psy_3_2"
       ]
@@ -765,7 +765,7 @@
       "id": "7a.q.twins_two_homes",
       "topic": "personality",
       "subtopic": "Heritability of traits",
-      "prompt": "A study measures cheerfulness in pairs of twins. A correlation of 0 means no likeness, and 1 means perfect likeness. It is 0.50 for identical twins raised together, 0.49 for identical twins raised apart and 0.24 for fraternal twins raised together. What do these numbers suggest?",
+      "prompt": "A study measures cheerfulness in pairs of twins. A correlation of 0 means no linear association, and 1 means a perfect positive linear association. It is 0.50 for identical twins raised together, 0.49 for identical twins raised apart and 0.24 for fraternal twins raised together. What do these numbers suggest?",
       "options": {
         "a": "Sharing a home matters most, because twins raised together are alike",
         "b": "Genes decide the trait completely, because identical twins are so alike",
@@ -1075,7 +1075,7 @@
       "id": "7a.q.praising_the_logo",
       "topic": "attitudes",
       "subtopic": "Attitudes and public behavior",
-      "prompt": "At a meeting, everyone praises the new logo, and an employee praises it too. That evening the employee tells a friend that it's ugly, and says the same in an anonymous survey a month later. What does this show about the employee's attitude?",
+      "prompt": "An employee privately dislikes a new logo. At a meeting, everyone praises it, and the employee joins in. That evening the employee tells a friend that it's ugly, and says the same in an anonymous survey a month later. What does this show about the employee's attitude?",
       "options": {
         "a": "It became more favorable, to match what the employee had said",
         "b": "It became more favorable, but only in its cognitive part",
