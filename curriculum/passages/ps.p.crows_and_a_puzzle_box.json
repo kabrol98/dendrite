@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.crows_and_a_puzzle_box",
+  "section": "PS",
+  "title": "Crows Watching a Puzzle Box",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_6_3",
+      "title": "Psychology 2e, 6.3 Operant Conditioning",
+      "url": "https://openstax.org/books/psychology-2e/pages/6-3-operant-conditioning"
+    },
+    {
+      "id": "os_psy_6_4",
+      "title": "Psychology 2e, 6.4 Observational Learning (Modeling)",
+      "url": "https://openstax.org/books/psychology-2e/pages/6-4-observational-learning-modeling"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A wooden box holding food can be opened in two ways: by lifting a flap on the left or by pulling a tab on the right. Both are equally easy for a crow. Researchers gave the box to 80 crows that had never seen it, in four groups of 20. Each bird was tested alone for 10 minutes on each of two days, and the box was wiped clean and refilled before each test."
+    },
+    {
+      "kind": "text",
+      "text": "Before the test on day 1, the first group watched a trained crow lift the flap and eat. The second group watched a trained crow lift the flap and be startled by a loud clap, which made it fly off without eating. The third group saw the flap lifted by a hidden thread, with no other crow present, and could see the food inside. The fourth group saw only the closed box. No clap was ever used during the tests. On day 2, no bird watched anything, but the front of the box was replaced with clear plastic, so that food was in full view. Table 1 shows how many birds opened the box."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Birds out of 20 that opened the box, and how many of those used the flap",
+      "columns": [
+        "Group",
+        "Opened, day 1",
+        "Used flap, day 1",
+        "Opened, day 2",
+        "Used flap, day 2"
+      ],
+      "rows": [
+        [
+          "Model ate",
+          "16",
+          "14",
+          "18",
+          "16"
+        ],
+        [
+          "Model startled",
+          "5",
+          "4",
+          "17",
+          "15"
+        ],
+        [
+          "Flap moved alone",
+          "7",
+          "4",
+          "9",
+          "5"
+        ],
+        [
+          "Closed box",
+          "6",
+          "3",
+          "8",
+          "4"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In a later experiment, 30 crows that now used the flap easily were trained in two sets. In one set, every lift of the flap gave food. In the other, food came after an unpredictable number of lifts, averaging five. After a week, the food was removed from all of the boxes. In the next 30 minutes, birds from the first set lifted the flap 14 times on average, and birds from the second set lifted it 52 times."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.crows_and_a_puzzle_box.q1",
+      "topic": "observational_learning",
+      "subtopic": "Learning and performance",
+      "needs_passage": true,
+      "prompt": "What do the results for the second group suggest?",
+      "options": {
+        "a": "They learned the method on day 1 but had a reason not to use it",
+        "b": "They learned the method on day 2, by trying both ways in turn",
+        "c": "They learned on day 1 that the flap was the wrong way to open it",
+        "d": "They learned nothing from the model, because it did not eat"
+      },
+      "key": "a",
+      "hint": "On day 2, which method did these birds use, and how does that compare with the fourth group?",
+      "explanation": "Only 5 of these birds opened the box on day 1, but 17 did on day 2, and 15 of them used the flap. Birds that had seen only a closed box used the flap about half of the time. So the second group must have picked up the method while watching. Seeing the model startled lowered their motivation to copy it, and visible food restored it. Learning a behavior and performing it are separate.",
+      "sources": [
+        "os_psy_6_3",
+        "os_psy_6_4"
+      ]
+    },
+    {
+      "id": "ps.p.crows_and_a_puzzle_box.q2",
+      "topic": "observational_learning",
+      "subtopic": "Evidence for observational learning",
+      "needs_passage": true,
+      "prompt": "What question does the third group help to answer?",
+      "options": {
+        "a": "Whether birds learn more from a model that they already know",
+        "b": "Whether seeing the flap move is enough, without another bird",
+        "c": "Whether seeing another bird is enough, without any movement",
+        "d": "Whether birds find it easier to lift the flap than to pull the tab"
+      },
+      "key": "b",
+      "hint": "What did this group see that the first group also saw? What was missing?",
+      "explanation": "The third group saw the flap lift and the food inside, just as the first group did, but no crow did the lifting. Only 7 of them opened the box on day 1, about the same as the 6 that had seen a closed box. So the movement alone taught little, and watching a model made the difference. Comparing flap and tab is a job for the fourth group, which had seen neither in use.",
+      "sources": [
+        "os_psy_6_4"
+      ]
+    },
+    {
+      "id": "ps.p.crows_and_a_puzzle_box.q3",
+      "topic": "observational_learning",
+      "subtopic": "Learning from what models do",
+      "needs_passage": true,
+      "prompt": "Which result best shows that birds in the first group copied what the model did, and did not simply become more interested in the box?",
+      "options": {
+        "a": "On day 1, 16 of 20 birds opened the box, compared with 5 of 20 that saw a startled model",
+        "b": "On day 2, 16 of 18 openers used the flap, compared with 14 of 16 on day 1",
+        "c": "On day 1, 16 of 20 birds opened the box, compared with 6 of 20 that saw a closed box",
+        "d": "On day 1, 14 of 16 openers used the flap, compared with 3 of 6 that saw a closed box"
+      },
+      "key": "d",
+      "hint": "Suppose that the model had only made the box seem interesting. Which way of opening it would the birds then choose?",
+      "explanation": "Greater interest would lead more birds to open the box, but by either method, since both are equally easy. What points to copying is the choice of method: 14 of 16 used the flap, the way the model had, while birds that saw a closed box split evenly. Comparing the first group with itself on day 2 shows only that its habit lasted. Counts of how many birds opened the box can't separate copying from interest.",
+      "sources": [
+        "os_psy_6_4"
+      ]
+    },
+    {
+      "id": "ps.p.crows_and_a_puzzle_box.q4",
+      "topic": "associative_learning",
+      "subtopic": "Schedules of reinforcement",
+      "needs_passage": true,
+      "prompt": "In the later experiment, why did the second set of birds most likely keep lifting the flap for longer?",
+      "options": {
+        "a": "Lifts without food had been punished in training, so they tried harder",
+        "b": "Each lift had earned more food in training, so the habit was stronger",
+        "c": "Lifts without food had been normal in training, so their absence said little",
+        "d": "Food had come at regular times in training, so they waited for the next one"
+      },
+      "key": "c",
+      "hint": "From each set's point of view, how different were the first few lifts after the food was removed?",
+      "explanation": "In the second set, several lifts in a row without food were part of training, so the change was hard to notice and responding faded slowly. For the first set, a single empty lift was already unusual. Food after an unpredictable number of responses is a variable-ratio schedule, which resists extinction more than other schedules. The second set earned less food per lift, not more.",
+      "sources": [
+        "os_psy_6_3"
+      ]
+    }
+  ]
+}
