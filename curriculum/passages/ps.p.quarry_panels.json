@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.quarry_panels",
+  "section": "PS",
+  "title": "Discussion panels and a quarry lake",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_12_4",
+      "title": "Conformity, Compliance, and Obedience, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-4-conformity-compliance-and-obedience"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A town was considering a plan to flood an abandoned quarry and open it as a swimming lake. Before any public debate, researchers asked residents to rate the plan privately on a scale from −5 (strongly against) to +5 (strongly in favor). They then formed 60 panels of six people each. Twenty panels contained only mild supporters, 20 contained only mild opponents, and 20 contained three of each."
+    },
+    {
+      "kind": "text",
+      "text": "Each panel met online for 30 minutes in one of two formats, assigned at random. In the reasons format, members posted arguments for or against the plan, but were asked not to state their own ratings, and messages that did so were removed. In the ratings format, members posted their own ratings and could update them at any time, but could not give reasons. Afterward, every member rated the plan again in private. Table 1 shows the means. Within each type of panel, the mean before the meeting was the same for both formats."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Mean private rating of the plan before and after the meeting",
+      "columns": [
+        "Panel",
+        "Before",
+        "After, reasons",
+        "After, ratings"
+      ],
+      "rows": [
+        [
+          "Supporters",
+          "+1.5",
+          "+3.0",
+          "+2.1"
+        ],
+        [
+          "Opponents",
+          "−1.5",
+          "−2.9",
+          "−2.0"
+        ],
+        [
+          "Mixed",
+          "0.0",
+          "+0.1",
+          "−0.1"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The researchers also classified every argument that was posted in the reasons format. In supporters' panels, 82% of arguments favored the plan. In opponents' panels, 80% were against it. In mixed panels, arguments were split almost evenly. Many of the arguments were new to some members. For example, one person knew about the quarry's water quality, and another knew about the cost of fencing. In panels of supporters and of opponents, the more unfamiliar arguments members said they had read, the further their ratings moved in the direction that they already leaned."
+    },
+    {
+      "kind": "text",
+      "text": "All members were asked to rate the plan once more, two weeks later. In the panels of supporters and of opponents that had exchanged reasons, most of the shift remained. In those that had exchanged only ratings, mean ratings had returned to within 0.1 of their starting values."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.quarry_panels.q1",
+      "topic": "group_decisions",
+      "subtopic": "Group polarization",
+      "needs_passage": true,
+      "prompt": "A council member claims that talking in groups simply makes people more enthusiastic about bold projects. Which result in Table 1 most directly contradicts this claim?",
+      "options": {
+        "a": "Mixed panels had nearly the same mean before and after meeting",
+        "b": "Panels of supporters moved more with reasons than with ratings",
+        "c": "Panels of opponents were further against the plan after meeting",
+        "d": "Panels of supporters were further in favor of the plan after meeting"
+      },
+      "key": "c",
+      "hint": "Look for a group that moved in the opposite direction from the one that the claim predicts.",
+      "explanation": "If discussion always favored bold projects, every panel would have moved toward support. Opponents moved from −1.5 to −2.9 or −2.0, which is away from it. Groups became more extreme in the direction that they already leaned, and that is group polarization. The supporters' shift fits the claim, and the flat mixed panels fail to support it but don't move the opposite way.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "ps.p.quarry_panels.q2",
+      "topic": "group_decisions",
+      "subtopic": "What drives polarization",
+      "needs_passage": true,
+      "prompt": "Which conclusion about the cause of the shifts is best supported by the results of the two formats?",
+      "options": {
+        "a": "Learning where others stand is enough to move ratings, but new reasons move them further and for longer",
+        "b": "Learning where others stand does not move ratings, so new reasons must account for the whole shift",
+        "c": "New reasons move ratings only if members also learn where the other members of the panel stand",
+        "d": "New reasons move ratings at first, but learning where others stand has the more lasting effect"
+      },
+      "key": "a",
+      "hint": "Compare each format with the “before” column, then see what was left two weeks later.",
+      "explanation": "With ratings alone, panels still shifted, by 0.6 for supporters and 0.5 for opponents, so others' positions had some effect. With reasons, the shifts were 1.5 and 1.4, and most of each remained after two weeks. Reasons worked although members were kept from stating their ratings, so knowing the ratings wasn't required.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "ps.p.quarry_panels.q3",
+      "topic": "group_decisions",
+      "subtopic": "What drives polarization",
+      "needs_passage": true,
+      "prompt": "A new panel of six mild supporters will use the reasons format. Which change should most reduce the shift in its ratings, judging from the study?",
+      "options": {
+        "a": "Removing arguments that most members of the panel have seen before",
+        "b": "Giving members an equal number of arguments for and against the plan",
+        "c": "Giving members more time so that they can post additional arguments",
+        "d": "Adding two more mild supporters who know other facts about the quarry"
+      },
+      "key": "b",
+      "hint": "In which type of panel did ratings stay put, and what did its members read?",
+      "explanation": "Mixed panels read a nearly even set of arguments and hardly moved. Supporters' panels read a set in which 82% favored the plan, and they shifted. Balancing the arguments should therefore shrink the shift. More time and more supporters would add mostly one-sided arguments, and removing familiar ones would leave the unfamiliar ones, which went with larger shifts.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "ps.p.quarry_panels.q4",
+      "topic": "group_decisions",
+      "subtopic": "Groupthink",
+      "needs_passage": false,
+      "prompt": "An advisory panel unanimously approves a plan. Which finding would most suggest that groupthink, rather than group polarization alone, was at work?",
+      "options": {
+        "a": "Several members changed their minds after an outside expert pointed out a mistake",
+        "b": "Several members had favored the plan before meeting and favored it even more afterward",
+        "c": "Several members had doubts that they kept to themselves to avoid upsetting the others",
+        "d": "Several members had mild opinions that grew stronger as they heard reasons for the plan"
+      },
+      "key": "c",
+      "hint": "One of these processes hides disagreement. The other strengthens an opinion that people really hold.",
+      "explanation": "In groupthink, members hold back their doubts to protect agreement, so a group can look united when it isn't. In polarization, discussion makes opinions that members already hold stronger, and no one needs to hide anything. Listening to an outside expert is one way to prevent groupthink.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    }
+  ]
+}

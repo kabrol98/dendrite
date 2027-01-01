@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.pooled_transcription",
+  "section": "PS",
+  "title": "Pooled scoring on easy and hard transcription",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_12_4",
+      "title": "Conformity, Compliance, and Obedience, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-4-conformity-compliance-and-obedience"
+    },
+    {
+      "id": "os_psy_2_3",
+      "title": "Analyzing Findings, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "An archive holds thousands of scanned weather logs written by hand. Researchers recruited 240 adults to transcribe them and told the adults that they were working in groups of four. Each person sat in a separate cubicle and never saw the other members. After a practice session, in which all conditions performed alike, each group was randomly assigned to one of four conditions, with 60 people in each."
+    },
+    {
+      "kind": "text",
+      "text": "Two factors were varied. The logs were either clear, in neat handwriting that volunteers could read at once, or faded, in cramped handwriting with unfamiliar abbreviations. Scoring was described as either individual or pooled. Under individual scoring, people were told that an official would review each person's own total. Under pooled scoring, they were told that all lines went into one shared file and that nobody could tell who had typed what. In fact, the software recorded every person's output in all four conditions."
+    },
+    {
+      "kind": "text",
+      "text": "Table 1 shows the mean number of correct lines in 20 minutes. It also shows the mean rise in skin conductance over a resting baseline. Skin conductance increases when sweat glands are activated by the sympathetic nervous system, so the researchers used it as a measure of arousal."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Output and arousal by type of log and type of scoring",
+      "columns": [
+        "Logs",
+        "Scoring",
+        "Correct lines",
+        "Conductance rise (µS)"
+      ],
+      "rows": [
+        [
+          "Clear",
+          "Individual",
+          "80",
+          "2.4"
+        ],
+        [
+          "Clear",
+          "Pooled",
+          "60",
+          "1.2"
+        ],
+        [
+          "Faded",
+          "Individual",
+          "24",
+          "2.5"
+        ],
+        [
+          "Faded",
+          "Pooled",
+          "32",
+          "1.3"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In a follow-up experiment, 60 new volunteers transcribed clear logs under pooled scoring. This time, each member of a group was given the logs of a different weather station and was told that the group's file would be useless if any station was incomplete. These volunteers produced a mean of 78 correct lines, and their mean rise in conductance was 1.3 µS. On a questionnaire given at the end, people in every condition, including all of those with pooled scoring, reported that they had tried equally hard."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.pooled_transcription.q1",
+      "topic": "social_influence",
+      "subtopic": "Social loafing",
+      "needs_passage": true,
+      "prompt": "According to Table 1, how did pooled scoring change output, compared with individual scoring?",
+      "options": {
+        "a": "It lowered output by a third on clear logs and raised it by a quarter on faded logs",
+        "b": "It lowered output by a quarter on clear logs and by a third on faded logs",
+        "c": "It lowered output by a quarter on clear logs and raised it by a third on faded logs",
+        "d": "It raised output by a third on clear logs and lowered it by a quarter on faded logs"
+      },
+      "key": "c",
+      "hint": "For each kind of log, divide the change by the output under individual scoring.",
+      "explanation": "Under pooled scoring, output on clear logs fell from 80 to 60 lines, a loss of 20 out of 80, which is a quarter. On faded logs it rose from 24 to 32, a gain of 8 out of 24, or a third. Dividing by the pooled value instead of the individual value swaps the two fractions.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "ps.p.pooled_transcription.q2",
+      "topic": "social_influence",
+      "subtopic": "Effects of arousal on performance",
+      "needs_passage": true,
+      "prompt": "Which explanation best accounts for the effect of pooled scoring on the faded logs?",
+      "options": {
+        "a": "Being one of a group raised arousal, and higher arousal helps on a task that is not yet well learned",
+        "b": "Less concern about being judged lowered arousal, and lower arousal helps on any task, however well learned it is",
+        "c": "Being one of a group let people copy one another's readings of the abbreviations they did not recognize",
+        "d": "Less concern about being judged lowered arousal, and lower arousal helps on a task that is not yet well learned"
+      },
+      "key": "d",
+      "hint": "Look at the conductance column, then ask whether the same change helped on both kinds of log.",
+      "explanation": "Conductance rose less under pooled scoring, so arousal was lower when nobody could be judged. That went with better output on the unfamiliar, difficult logs. Lower arousal can't help on every task, because the same drop went with worse output on the clear logs. Copying was impossible, since members sat apart and never saw one another.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "ps.p.pooled_transcription.q3",
+      "topic": "social_influence",
+      "subtopic": "Social loafing",
+      "needs_passage": true,
+      "prompt": "What does the follow-up experiment suggest about working under pooled scoring on clear logs?",
+      "options": {
+        "a": "Effort stays high if members are as aroused as they are under individual scoring",
+        "b": "Effort stays high if members think that the group can't succeed without their own share",
+        "c": "Effort stays high only if the logs are too hard for members to read at once",
+        "d": "Effort stays high only if members think that an official will check their own share"
+      },
+      "key": "b",
+      "hint": "What was still pooled in the follow-up, and what was new?",
+      "explanation": "Scoring was still pooled, so nobody's share could be identified, yet output was 78 lines, close to the 80 under individual scoring. What was new was that each share was unique and necessary. An official's check wasn't needed. Arousal stayed low at 1.3 µS, and the logs were the clear ones.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "ps.p.pooled_transcription.q4",
+      "topic": "social_influence",
+      "subtopic": "Ruling out other explanations",
+      "needs_passage": true,
+      "prompt": "Everyone was told that they were in a group of four and worked in a separate cubicle, whatever the scoring. Which alternative explanation for the drop in output on clear logs does this design rule out?",
+      "options": {
+        "a": "Members of pooled groups got in one another's way while they worked",
+        "b": "Members of pooled groups thought that the others would do the work",
+        "c": "Members of pooled groups guessed that their output was being recorded",
+        "d": "Members of pooled groups cared less because no one could judge them"
+      },
+      "key": "a",
+      "hint": "A group can produce less for two reasons: people try less, or people coordinate badly.",
+      "explanation": "Groups can lose output because members interfere with one another, even when everyone tries hard. Here nobody interacted, and the group size was the same under both kinds of scoring, so poor coordination can't explain the drop. What remains is a loss of motivation. The cubicles do nothing to stop people from feeling unaccountable or from counting on the others.",
+      "sources": [
+        "os_psy_12_4",
+        "os_psy_2_3"
+      ]
+    },
+    {
+      "id": "ps.p.pooled_transcription.q5",
+      "topic": "social_influence",
+      "subtopic": "Effects of arousal on performance",
+      "needs_passage": true,
+      "prompt": "Suppose that new volunteers practice on faded logs for weeks, until they read them as easily as clear ones. They are then tested on faded logs. Based on the results, what should happen?",
+      "options": {
+        "a": "Output will be higher under pooled scoring than under individual scoring",
+        "b": "Output will be the same under both kinds of scoring, at about 24 lines",
+        "c": "Output will be the same under both kinds of scoring, at about 80 lines",
+        "d": "Output will be higher under individual scoring than under pooled scoring"
+      },
+      "key": "d",
+      "hint": "After the practice, which kind of log in the study do faded logs resemble?",
+      "explanation": "What set the two kinds of log apart was how easy they were to read. After weeks of practice, faded logs are an easy task too, so the pattern for clear logs should apply: more output when each person's work is judged. The advantage of pooled scoring appeared only while the logs were hard. Practice would raise output, but nothing suggests that it would erase the effect of scoring.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    }
+  ]
+}
