@@ -20,12 +20,14 @@
 		B1000000000000000000002A = {isa = PBXFileReference; lastKnownFileType = text.json; name = syllabus.json; path = ../curriculum/syllabus.json; sourceTree = SOURCE_ROOT; };
 		B1000000000000000000002B = {isa = PBXFileReference; lastKnownFileType = folder; name = questions; path = ../curriculum/questions; sourceTree = SOURCE_ROOT; };
 		B1000000000000000000003A = {isa = PBXFileReference; lastKnownFileType = folder; name = lessons; path = ../curriculum/lessons; sourceTree = SOURCE_ROOT; };
+		B1000000000000000000003C = {isa = PBXFileReference; lastKnownFileType = folder; name = ideas; path = ../curriculum/ideas; sourceTree = SOURCE_ROOT; };
 		B1000000000000000000002C = {isa = PBXBuildFile; fileRef = B1000000000000000000002A; };
 		B1000000000000000000002D = {isa = PBXBuildFile; fileRef = B1000000000000000000002B; };
 		B1000000000000000000003B = {isa = PBXBuildFile; fileRef = B1000000000000000000003A; };
+		B1000000000000000000003D = {isa = PBXBuildFile; fileRef = B1000000000000000000003C; };
 		B1000000000000000000002E = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (B1000000000000000000002F, ); name = cards; path = ../curriculum/cards; sourceTree = SOURCE_ROOT; };
 		B1000000000000000000002F = {isa = PBXFileSystemSynchronizedBuildFileExceptionSet; membershipExceptions = (README.md, review.md, ); target = B1000000000000000000000D; };
-		B10000000000000000000029 = {isa = PBXGroup; children = (B10000000000000000000025, B10000000000000000000026, B10000000000000000000036, B10000000000000000000037, B1000000000000000000002A, B1000000000000000000002B, B1000000000000000000003A, B1000000000000000000002E, ); name = Curriculum; sourceTree = "<group>"; };
+		B10000000000000000000029 = {isa = PBXGroup; children = (B10000000000000000000025, B10000000000000000000026, B10000000000000000000036, B10000000000000000000037, B1000000000000000000002A, B1000000000000000000002B, B1000000000000000000003A, B1000000000000000000003C, B1000000000000000000002E, ); name = Curriculum; sourceTree = "<group>"; };
 		B10000000000000000000001 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Dendrite.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B10000000000000000000003 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DendriteTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B1000000000000000000001B = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
@@ -35,7 +37,7 @@
 		B10000000000000000000006 = {isa = PBXGroup; children = (B10000000000000000000001, B10000000000000000000003, ); name = Products; sourceTree = "<group>"; };
 		B10000000000000000000007 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 		B10000000000000000000008 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (B10000000000000000000023, B10000000000000000000024, ); runOnlyForDeploymentPostprocessing = 0; };
-		B10000000000000000000009 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (B10000000000000000000027, B10000000000000000000028, B10000000000000000000038, B10000000000000000000039, B1000000000000000000002C, B1000000000000000000002D, B1000000000000000000003B, ); runOnlyForDeploymentPostprocessing = 0; };
+		B10000000000000000000009 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (B10000000000000000000027, B10000000000000000000028, B10000000000000000000038, B10000000000000000000039, B1000000000000000000002C, B1000000000000000000002D, B1000000000000000000003B, B1000000000000000000003D, ); runOnlyForDeploymentPostprocessing = 0; };
 		B1000000000000000000000A = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 		B1000000000000000000000B = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 		B1000000000000000000000C = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };

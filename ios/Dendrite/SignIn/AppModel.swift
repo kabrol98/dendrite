@@ -62,6 +62,7 @@ final class AppModel {
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("-demo") {
             let mock = MockProvider()
+            mock.gapReplies = UserDefaults.standard.string(forKey: "gap-replies").flatMap(MockProvider.GapReplies.init) ?? .good
             return AppModel(mode: .mock, backend: Backend(
                 config: MockProvider.config, transport: mock, store: KeychainStore(service: "dendrite.mock"),
                 browser: SystemAuthBrowser(), log: StepLog(log: log, mode: .mock), authorizePage: { try await mock.startPage() }), log: log)

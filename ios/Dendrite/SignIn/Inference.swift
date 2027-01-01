@@ -16,6 +16,17 @@ struct ChatPrompt: Equatable, Sendable {
     /// Oldest first. The last turn is the student's new message.
     let turns: [Turn]
     let jpeg: Data?
+    /// The form the reply has to take. `nil` for plain text.
+    var format: Format?
+
+    /// A JSON schema in strict mode, which needs every property required and no others allowed.
+    struct Format: Equatable, Sendable {
+        let name: String
+        let schema: Data
+        var field: [String: Any] {
+            ["format": ["type": "json_schema", "name": name, "strict": true, "schema": (try? JSONSerialization.jsonObject(with: schema)) ?? [String: Any]()] as [String: Any]]
+        }
+    }
 
     /// The provider keeps nothing between requests, so the history is sent again each time.
     var input: [[String: Any]] {
@@ -52,6 +63,7 @@ enum Prompt: Sendable {
         case .chat(let chat):
             body["instructions"] = chat.instructions
             body["input"] = chat.input
+            if let format = chat.format { body["text"] = format.field }
         case .session(let session):
             body.merge(try session.fields()) { $1 }
         case .structured:

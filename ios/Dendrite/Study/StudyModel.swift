@@ -83,6 +83,8 @@ final class StudyModel {
     /// Counts every change to `schedule`.
     private(set) var changes = 0
     private(set) var preferences = Preferences()
+    /// What she went over with the answers in view, and when. `PracticeModel.goOver` adds to it.
+    private(set) var discussed = Discussions()
     /// Set when a write failed. Nothing was saved in that case.
     var saveFailed = false
     /// Set after a restore, to tell the student.
@@ -133,6 +135,7 @@ final class StudyModel {
     private func prepare() throws {
         try Self.addMissing(to: store, cards, starter)
         preferences = Self.load("preferences", from: store) ?? Preferences()
+        discussed = Self.load(Self.discussedKey, from: store) ?? Discussions()
         try refresh()
     }
 
@@ -162,7 +165,7 @@ final class StudyModel {
         reschedule((try? store.facts()))
     }
 
-    private func reschedule(_ record: FactRecord?) { schedule = record.map { CardSchedule(cards: cards, record: $0, history: history) } }
+    private func reschedule(_ record: FactRecord?) { schedule = record.map { CardSchedule(cards: cards, record: $0, history: history, discussed: discussed) } }
 
     /// Tries again after the answers to fact cards could not be read.
     func readFactsAgain() { if schedule == nil, let record = try? store.facts() { reschedule(record) } }
@@ -195,6 +198,18 @@ final class StudyModel {
     func update(_ change: (inout Preferences) -> Void) {
         change(&preferences)
         save("preferences", preferences)
+    }
+
+    private static let discussedKey = "gaps.discussed"
+
+    /// False if it could not be saved, and then nothing changed.
+    func discuss(_ itemIDs: [String]) -> Bool {
+        var updated = discussed
+        updated.add(itemIDs, at: now())
+        do { try store.saveSetting(Self.discussedKey, JSONEncoder().encode(updated)) } catch { saveFailed = true; return false }
+        discussed = updated
+        if let record = schedule?.record { reschedule(record) }
+        return true
     }
 
     var asksForExamDay: Bool { preferences.isExamDayConfirmed != true }
@@ -373,6 +388,7 @@ final class StudyModel {
         }
         // The data is gone now, so this counts as erased even if setting up again fails. The next launch does that too.
         preferences = Preferences()
+        discussed = Discussions()
         show(StudySnapshot(curriculum: Self.startingCurriculum))
         try? prepare()
         generation += 1
@@ -393,6 +409,7 @@ final class StudyModel {
         preferences = restored ?? Preferences()
         // The file may have been edited, so the name follows the same rules as typing it.
         preferences.rename(preferences.tutorName)
+        discussed = load(Self.discussedKey) ?? Discussions()
         show(snapshot)
         (saveFailed, wasRestored) = (false, true)
     }

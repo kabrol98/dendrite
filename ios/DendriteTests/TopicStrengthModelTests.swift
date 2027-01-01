@@ -357,7 +357,7 @@ import UIKit
     @Test func progressShowsTheTopics() throws {
         let models = try launch(cards: true).models
         func height(_ strengths: TopicStrengthModel?) -> CGFloat {
-            let screen = VStack { if let strengths { TopicStrengthCard(model: strengths) } }.fixedSize(horizontal: false, vertical: true).environment(Navigation())
+            let screen = VStack { if let strengths { TopicStrengthCard(model: strengths, gaps: models.gaps, guided: models.guided) } }.fixedSize(horizontal: false, vertical: true).environment(Navigation())
             return UIHostingController(rootView: screen).sizeThatFits(in: CGSize(width: 700, height: 10_000)).height
         }
         let empty = height(models.strengths)
