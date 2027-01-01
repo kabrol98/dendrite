@@ -100,8 +100,8 @@
         "d": "Acetylcholine receptors on parietal cells"
       },
       "key": "c",
-      "hint": "Which response did D remove, and which responses prove that the later steps still work?",
-      "explanation": "D removed only the response to gastrin. Histamine and acetylcholine still worked, so their receptors and the H⁺/K⁺ ATPase were not blocked. D also had no effect on purified parietal cells. It must act on the step before histamine is released, in the cells that respond to gastrin. A drug for histamine receptors would have removed the response to histamine as well.",
+      "hint": "Which response did D reduce, and which responses show that the later steps still work?",
+      "explanation": "D cut acid release with gastrin from 18 to 3 µmol/h. That leaves the same small rise above 2 that gastrin causes in purified parietal cells. Histamine and acetylcholine still worked, so their receptors and the H⁺/K⁺ ATPase were not blocked, and D changed nothing in purified cells. Of the choices, only blocked gastrin receptors on the cells that pass the signal on fit this pattern.",
       "sources": [
         "os_ap_23_4"
       ]
@@ -130,16 +130,16 @@
       "topic": "digestive_system",
       "subtopic": "Direct and indirect effects",
       "needs_passage": true,
-      "prompt": "Which result is the best evidence that acetylcholine can act on parietal cells without help from any other kind of cell?",
+      "prompt": "Which of the three substances can produce their full effect on parietal cells without help from any other kind of cell?",
       "options": {
-        "a": "Purified parietal cells given acetylcholine release 16 µmol/h",
-        "b": "Glands given acetylcholine and compound D release 16 µmol/h",
-        "c": "Glands given acetylcholine and the histamine blocker release 16 µmol/h",
-        "d": "Glands given acetylcholine and the acetylcholine blocker release 2 µmol/h"
+        "a": "Histamine and acetylcholine only",
+        "b": "Histamine only",
+        "c": "Histamine and gastrin only",
+        "d": "Acetylcholine and gastrin only"
       },
       "key": "a",
-      "hint": "In which of these tests were no other cells present?",
-      "explanation": "Only the purified cells were free of other cells, and they responded to acetylcholine as strongly as whole glands did. The result with the histamine blocker shows that histamine is not needed, but another cell could still have passed the message on in some other way. The same holds for compound D. The acetylcholine blocker shows that a receptor is involved, but not which cell carries it.",
+      "hint": "For each substance, compare purified parietal cells with whole glands.",
+      "explanation": "Purified parietal cells released 20 µmol/h with histamine and 16 with acetylcholine, the same as whole glands. With no other cells present, both must act on parietal cells directly. Gastrin gave 18 in whole glands but only 3 in purified cells, barely above the resting rate of 2, so it needs other cells for most of its effect.",
       "sources": [
         "os_ap_23_4"
       ]
