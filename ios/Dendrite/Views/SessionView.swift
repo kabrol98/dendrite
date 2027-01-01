@@ -40,6 +40,7 @@ struct SessionView: View {
             if model.card == nil, !model.isOver { navigation.back() }
         }
         .onDisappear { model.isOpen = false }
+        .keys(model.isOver ? [] : [.escape("Stop", leave)], shown: model.attempt)
         .onChange(of: model.notice) { _, notice in if let notice { AccessibilityNotification.Announcement(notice.text).post() } }
     }
 
@@ -48,13 +49,37 @@ struct SessionView: View {
     }
 
     private var stop: some View {
-        Button("Stop", systemImage: "xmark") {
-            model.stop()
-            if !model.isOver { navigation.back() }
-        }
+        Button("Stop", systemImage: "xmark", action: leave)
         .buttonStyle(.quiet).accessibilityHint(model.hasAnswers ? "Ends the session. Your answers are saved." : "Ends the session.")
     }
 
+    private func leave() {
+        model.stop()
+        if !model.isOver { navigation.back() }
+    }
+}
+
+extension RecallSession {
+    /// `type` puts the cursor in the answer's field. What can't be taken back has no key: showing the answer to a typed card
+    /// counts as a miss, and "I was right" and hiding are the student's own word.
+    func cardKeys(type: @escaping @MainActor () -> Void = {}) -> [KeyAction] {
+        guard let card else { return [] }
+        let actions = actions
+        if isRevealed { return zip("123", actions).map { number, action in KeyAction(title: action.title, key: KeyEquivalent(number), run: action.run) } }
+        // Sending a drawing is always a tap. Return would be expected to do that, so it doesn't show the example instead.
+        guard !offersCheck || result != nil, let first = actions.first else { return [] }
+        if result != nil || !card.isTyped { return KeyAction.go(first.title, first.run) }
+        if card.exercise == .order { return first.isEnabled ? KeyAction.go(first.title, space: false, first.run) : [] }
+        // What is in the field may be half typed, so Return only goes back to it. There, Return checks.
+        return KeyAction.go("Type your answer", space: false, type)
+    }
+
+    /// Moves a step of the ordering drill up or down by one. Without one picked, it picks the first.
+    func moveStep(_ picked: String?, by places: Int) -> String? {
+        guard let from = steps.firstIndex(where: { $0.id == picked }) else { return steps.first?.id }
+        moveStep(steps[from].id, to: from + places)
+        return picked
+    }
 }
 
 /// What is open and how far along it is, beside the button that leaves it.
@@ -96,7 +121,6 @@ private struct NoticeRow: View {
 private struct SessionEnd: View {
     let model: RecallSession
     @Environment(Navigation.self) private var navigation
-    private static let shown = 6
 
     var body: some View {
         let (right, count, missed, extra) = (model.right, model.scored, model.firstMisses, model.extra)
@@ -109,16 +133,16 @@ private struct SessionEnd: View {
             if !missed.isEmpty {
                 Text("The \(missed.count == 1 ? "one" : "\(missed.count)") you missed will come back in your daily review.")
                 VStack(alignment: .leading, spacing: 0) {
-                    ForEach(missed.prefix(Self.shown)) { card in
+                    ForEach(missed.prefix(RecallSession.listed)) { card in
                         Label { StudyText(card.summary) } icon: { Image(systemName: "arrow.counterclockwise").foregroundStyle(Color.sideChain) }.padding(.vertical, 10)
                         Color.line.frame(height: 1)
                     }
-                    if missed.count > Self.shown { Text("And \(missed.count - Self.shown) more.").foregroundStyle(Color.quiet).padding(.top, 10) }
+                    if missed.count > RecallSession.listed { Text("And \(missed.count - RecallSession.listed) more.").foregroundStyle(Color.quiet).padding(.top, 10) }
                 }
             }
             Flow {
                 if model.retryCount > 0 { Button("Retry \(model.retryCount) missed") { model.retryMissed() }.buttonStyle(.primary) }
-                if model.retryCount > 0 { done.buttonStyle(.quiet) } else { done.buttonStyle(.primary).keyboardShortcut(.defaultAction) }
+                if model.retryCount > 0 { done.buttonStyle(.quiet) } else { done.buttonStyle(.primary) }
                 if !missed.isEmpty, model.scope == .topic, let id = model.round.topicID {
                     Button("Ask your tutor") { model.close(); navigation.askTutor(about: id) }.buttonStyle(.quiet)
                 }
@@ -127,9 +151,11 @@ private struct SessionEnd: View {
         .fixedSize(horizontal: false, vertical: true)
         .card().frame(maxWidth: 780).frame(maxWidth: .infinity)
         .ignoresTapsAtFirst(true)
+        .keys((model.retryCount > 0 ? KeyAction.go("Retry \(model.retryCount) missed") { model.retryMissed() } : KeyAction.go("Done", leave)) + [.escape("Done", leave)])
     }
 
-    private var done: some View { Button("Done") { model.close(); navigation.back() } }
+    private func leave() { model.close(); navigation.back() }
+    private var done: some View { Button("Done", action: leave) }
 
     private func title(_ right: Int, _ count: Int, _ extra: Int) -> String {
         if count == 0, extra > 0 { return "Extra practice done" }
@@ -176,7 +202,6 @@ struct ActionButton: View {
             if action.isPrimary { button.buttonStyle(.primary) } else { button.buttonStyle(.quiet) }
         }
         .disabled(!action.isEnabled)
-        .keyboardShortcut(action.isDefault ? .defaultAction : nil)
         .accessibilityLabel(action.label ?? action.title)
         .accessibilityHint(action.hint ?? "")
     }

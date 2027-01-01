@@ -103,7 +103,7 @@ public struct Passages: Sendable {
             else { throw PassageError.badQuestions(id) }
             var prompts: Set<String> = []
             let questions = try file.questions.enumerated().map { index, record in
-                guard record.id == "\(id).q\(index + 1)" else { throw StarterQuestionError.badID(record.id) }
+                guard record.id == "\(id).q\(index + 1)", Passage.id(ofQuestion: record.id) == id else { throw StarterQuestionError.badID(record.id) }
                 guard sections[record.topic]?.contains(file.section) == true else { throw StarterQuestionError.badTopic(record.id) }
                 guard let needsPassage = record.needsPassage else { throw PassageError.badQuestions(id) }
                 let content = try record.content(sources: sources, checkingWording: checkingWording)
@@ -189,7 +189,8 @@ extension Passage.Chart {
         }) else { return false }
         if style == .bar {
             let categories = series[0].points.map(\.category)
-            return x.unit == nil && x.scale == nil && points.count > 1 && Set(categories).count == categories.count
+            // A bar's length has to start at zero, which a log scale doesn't have.
+            return yScale == .linear && x.unit == nil && x.scale == nil && points.count > 1 && Set(categories).count == categories.count
                 && series.allSatisfy { $0.points.map(\.category) == categories }
         }
         guard x.unit != nil, let xScale = x.scale, xScale == .linear || points.allSatisfy({ $0.x! > 0 }) else { return false }

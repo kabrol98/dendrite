@@ -19,6 +19,8 @@ xcodebuild build -project Dendrite.xcodeproj -scheme Dendrite -configuration Rel
   -destination 'generic/platform=iOS' -derivedDataPath DerivedData/release CODE_SIGNING_ALLOWED=NO
 ```
 
+`./measure.sh` shows how long the main thread works after one answer, and for opening Today, with 20,000 made-up answers in a release build. An iPad can take longer. Aim for under 50 ms.
+
 Keep simulator signing on for the tests. Without it, the Keychain test fails.
 
 ## Run on an iPad
@@ -59,6 +61,7 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `Study/TopUpModel` | [Adds those questions to the bank](../docs/tasks/007-question-top-ups.md), within a limit |
 | `Study/TopUpLedger` | The switch and the limits, in a file outside the study data |
 | `Study/TopicStrengthModel` | [Stronger and weaker topics, and videos to rewatch](../docs/learning.md#stronger-and-weaker-topics) |
+| `Study/WeekModel` | [Your week and the short check-up](../docs/learning.md#your-week): saving the plan, skipping, swapping and opening. The rules are in DendriteCore |
 | `Study/ProgressShare` | [The two files the student can share](#sharing-progress), built field by field |
 | `Study/GapModel` | [Which topic to work on](../docs/learning.md#working-on-a-gap), and the open session on it |
 | `Study/GapSession`, `Study/GapMaterial` | The steps of that session, and what was missed |
@@ -66,6 +69,9 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `Study/TodayStep` | [The one thing Today suggests](../docs/learning.md#what-today-suggests), and the question after a practice exam |
 | `Study/PracticeChoices` | The order of topics on the session page, and its search |
 | `Study/PracticeModel`, `Study/StarterBank` | [Study sessions on the question bank](../docs/tasks/003-question-bank.md). Hidden while no questions ship |
+| `Views/Keys` | [Hardware keyboard](#hardware-keyboard): which keys work, and when a press counts |
+| `Study/PassageModel`, `Study/PassageCharts` | [Science passages](../docs/tasks/009-passages.md): choosing, answering and results, and chart scales and descriptions |
+| `Study/TimedSectionModel`, `Views/TimedSectionView` | [Timed sections](../docs/tasks/010-timed-sections.md): choosing, the clock, answering, results and review |
 | `Views/` | Garden screens. `Theme` has the colors and type, `MoleculeView` draws structures, `DrillViews` has equations and pathways |
 | `SignIn/SignInFlow`, `OAuth`, `IDToken` | Sign-in steps, OAuth requests, ID token verification |
 | `SignIn/CallbackReceiver`, `LoopbackServer` | Sheet and `127.0.0.1` callback |
@@ -74,9 +80,45 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `SignIn/DiagnosticLog`, `Failure` | Copyable log and error text |
 | `SignIn/MockProvider` | Fake provider for tests and `-demo` |
 
-The amino acid and functional group decks with their drawings, and the [equations and pathways](../docs/tasks/008-equations-pathways.md), are bundled from [`curriculum/`](../curriculum). So are the topic names, the [starter questions](../curriculum/questions.md), the [fact cards](../curriculum/cards/README.md), the idea tags and the [guided lessons](../curriculum/lessons_guide.md). The lessons stay in their own folder in the app, because one shares its file name with the amino acid deck. To change a drawing, edit and run `make_structures.py` (needs RDKit), then run it again with `--check`.
+The amino acid and functional group decks with their drawings, and the [equations and pathways](../docs/tasks/008-equations-pathways.md), are bundled from [`curriculum/`](../curriculum). So are the topic names, the [starter questions](../curriculum/questions.md), the [fact cards](../curriculum/cards/README.md), the idea tags, the [guided lessons](../curriculum/lessons_guide.md) and the [passages](../curriculum/passages.md). The lessons and passages stay in their own folders in the app, because one lesson shares its file name with the amino acid deck. To change a drawing, edit and run `make_structures.py` (needs RDKit), then run it again with `--check`.
 
-Topic search is `Syllabus.search` in the core package. The everyday names it knows, such as "Krebs cycle", are in `Syllabus.everydayNames` in `TopicSearch.swift`. Screens that list only broad topics pass `broadOnly: true`. **Browse cards** shows the cards of the topics it finds after the cards that contain the words.
+Topic search is `Syllabus.search` in the core package. The words it knows besides topic names, such as "Krebs cycle" or "blood sugar", are in [`curriculum/search_words.json`](../curriculum/search_words.json): `topics` has each topic's own words, `courses` those of a whole exam discipline, and `shared` lists the words that are meant to be on several broad topics. An exact match always comes before a loose one, and a word of 5 letters or more may have one typo. After a change, run `python3 fixtures/check_search_words.py` and the package tests, which try the searches in [`fixtures/topic_searches.json`](../fixtures/topic_searches.json) and [`fixtures/blind_searches.json`](../fixtures/blind_searches.json). The second list was written without seeing the words: when one of its searches fails, change the words, not the list. The app builds the index in the background when it opens (`TopicCatalog.prepareSearch`), because that takes longer than a letter typed may. Screens that list only broad topics pass `broadOnly: true`. **Browse cards** shows the cards of the topics it finds after the cards that contain the words.
+
+## Hardware keyboard
+
+The **Study** menu lists the keys of the page that is open: hold Command on iPadOS 17 and 18, or open the menu bar on iPadOS 26 and later. **All shortcuts** there, or Command-/, lists those of every page. When you change a key, change `ShortcutList.groups` too.
+
+| Where | Keys |
+|---|---|
+| Any page | Command-1 to 4 open Today, Tutor, Recall and Progress. Command-F opens topic search, except during questions, cards and guided lessons. Command-[ goes back. Command-/ lists all shortcuts |
+| Topic search | Up and down arrows choose a result, Return opens it |
+| Question, short check-up, guided lesson | 1-4 or A-D choose, Return checks, then Return or Space goes on. Escape stops |
+| Science passage | The same, except Escape. Up and down arrows scroll the passage, and Command-[ leaves it with its place kept |
+| Timed section | 1-4 or A-D choose, Return goes on. P and N go to the previous and next question, F flags, L opens the list. Up and down arrows scroll the passage |
+| Going over a timed section | P and N, and the arrows as above. Escape goes back to the results |
+| Your week | Return opens the first thing today that isn't done |
+| Recall card | Return goes into the field, and from there checks the answer. It shows an answer that isn't typed. 1-3 rate it. Return or Space goes on. Escape leaves the field, then stops |
+| Putting steps in order | 1-9 pick a step, up and down arrows move it, Return checks |
+| Work on your gaps | 1-3 send a quick reply, Command-Return sends what is typed, Return does the main button. Escape stops a reply, then closes. Questions work as above |
+| Older lesson | 1-4 or A-D answer, Return goes on |
+| Today, a topic, a report | Return does the main button |
+| Tutor chat | Tab goes to the text, Command-Return sends or stops, Escape stops |
+| Tour | Return goes on, but not past the date. Command-. skips, Command-[ goes back |
+| Sheet | Escape closes it |
+
+A page passes its keys to `.keys(_:shown:)`, and `Keys.press` decides whether a press counts. Keep these rules when you add one:
+
+- While she types in a field, a key without Command belongs to the field. Escape only leaves the field.
+- A held key counts once, and a key does nothing until the page has been there for a moment. So nothing she hasn't read is passed by holding Return. Two presses of one key within 0.7 seconds count as one.
+- A key that grades at once passes `grades: true` and never repeats, even on the next question. Only a choice she can still change may repeat, and only on the question where it was pressed.
+- Outside the field, no key grades what she typed: Return only goes back to the field.
+- Escape only stops or leaves. It never sends, and each key checks again when pressed that it still applies.
+- iPadOS keeps plain arrow keys from the menu, and no unit test shows it. `KeyProbe` takes up and down itself while nothing has the cursor. Try a new key in the simulator.
+- A page under a sheet or an alert gets no keys.
+- Nothing that first sends her data has a key: not **Share and start**, and not **Check my drawing** or its question.
+- In a timed section, no key ends it, leaves it, or hides the clock. **Start section** has none either, because the clock can't be paused. Escape doesn't end a passage, since that would use up its other questions.
+- Nothing that skips or swaps part of the week has a key.
+- Nothing that deletes, hides or confirms the exam date has a key, nor do **Show answer** on a typed card, which counts as a miss, and **I was right**.
 
 ## Feature tour
 
@@ -98,18 +140,16 @@ After an update, one line at the top of Today, **New in this update**, opens a p
 
 `WhatsNew.released` lists the sets that show, oldest first. To add one for a build, write it in `WhatsNew.swift`, check each line against the code, and add it to the end of that list.
 
-`WhatsNew.weekAndPassages` is written for the next build but isn't in the list. Before switching it on, check that the build has all six things, and point `week` and `check-up` at the page for Your week, which needs a new `TourFeature.Place`.
-
 ## Sharing progress
 
-Profile → **Share your progress** lists what is included, then opens the iPad's share sheet with two files made on the spot. She picks where they go. The app fills in no address, sends nothing by itself, keeps no record of it and has no reminder. Its copies are deleted when the sheet closes, and when the app opens.
+Profile → **Share your progress** lists what is included, then opens the iPad's share sheet with two files made on the spot. She picks where they go. The app fills in no address, sends nothing by itself, keeps no record of it and has no reminder. Its copies are deleted when the sheet closes, and when the app opens. While some of her records can't be read, it makes no files and says so, because what is missing would count as zero.
 
 | File | Holds |
 |---|---|
 | Text | Days used, time in study sessions, results by topic, reviews due, features used, exam mistakes by section, topic and reason, and items marked as looking wrong, including ones ChatGPT wrote, with their ID, text and her optional note of up to 500 characters |
-| JSON, `version` 1 | The same, with each answer's day, kind, topic, item ID and result, each session's day, topic, chosen and spent time and whether it was finished, each logged lesson's day and syllabus topic, and which exam each mistake was on, by order among all her exams |
+| JSON, `version` 1 | The same, with each answer's day (science passages included), kind, topic, item ID and result (as in the session's report, so a right answer after seeing it that day is `rightAfterSeeingIt`), each session's day, topic, chosen and spent time, whether it was finished and whether it was a short check-up, each timed section's day, section, time allowed and spent, how many questions counted and how many were right, each logged lesson's day and syllabus topic, and which exam each mistake was on, by order among all her exams |
 
-Left out: tutor chats, drawings, what she typed as answers, topic titles she made up, exam names, dates and notes, her name, the tutor's name, the MCAT date, and anything from sign-in.
+Left out: tutor chats, drawings, what she typed as answers, topic titles she made up, exam names, dates and notes, her name, the tutor's name, the MCAT date, the plan in Your week with what she skipped or swapped, and anything from sign-in.
 
 `SharedProgress` is the whole list of fields. It is filled in one by one, never from the database as a whole. Each line of `ProgressShare.included`, which the screen shows, names the fields it stands for. To add a field, add it there and to the table above, or a test fails.
 
@@ -123,14 +163,14 @@ Left out: tutor chats, drawings, what she typed as answers, topic titles she mad
 
 Study history, settings, drafts, ink and conversations are in one SQLite file in the app's Application Support folder. They are included in the iPad's own backups. Deleting the app erases them. **Erase all study data** clears them and keeps the ChatGPT connection.
 
-Profile → **Back up and restore** saves all of it to one unencrypted `.dendritebackup` file, a compact SQLite copy without the Keychain, UserDefaults or the log. To leave conversations out, change `StudyBackup.includesConversations`. That doesn't cover an open session on a gap, which is a setting. Restoring checks and migrates a private copy of the chosen file, asks, then replaces everything in one transaction. It never merges. A file that is damaged, over 200 MB or from a newer app version is refused, and any failure leaves the data unchanged. A migration that adds a table or column must also add it to `Schema.contents`.
+Profile → **Back up and restore** saves all of it to one unencrypted `.dendritebackup` file, a compact SQLite copy without the Keychain, UserDefaults or the log. To leave conversations out, change `StudyBackup.includesConversations`. An open tutor session on a gap is then left out too. Restoring checks and migrates a private copy of the chosen file, asks, then replaces everything in one transaction. It never merges. A file that is damaged, over 200 MB or from a newer app version is refused, and any failure leaves the data unchanged. A migration that adds a table or column must also add it to `Schema.contents`.
 
 Practice exams and their goals are one setting, `exam.plan`, with a version number. What a goal is about is the text in `place` (`GoalPlace`). A version that does not know one keeps the goal but cannot count or open it. For a suggested goal, `isTicked` means it was finished once, so it stays finished, unless `isLowered` says it was finished with fewer than it first asked for. The app ships with none. The MCAT date is separate, in the preferences. A plan that is damaged or from a newer version is left as it is until the student chooses to start a new one. Logged mistakes are in their own tables (`v6-exam-mistakes`), so they outlast the plan. The exams she chose not to log are the setting `today.examLogDismissed`. Unfinished entries are the setting `mistake.drafts`, so backups hold them, like the tutor's drafts.
 
-The place in each unfinished guided lesson is the setting `lessons.open`.
+The place in each unfinished guided lesson is the setting `lessons.open`, the place in an open passage is `passage.place`, and the clock and place of an open timed section are `timed.place`. Your week is the setting `week.plan`, with a version number. A plan that is damaged or from a newer version is copied to `week.plan.kept.1` (up to 9) before a new one is saved, and the page says so.
 
 Notes on marked items, for sharing, are the setting `share.notes`. Backups hold them too.
-Work on a gap is settings too: the open session with its conversation (`gaps.open`), what she is typing (`gaps.draft`, `gaps.sideDraft`), topics put off or finished today (`gaps.notToday`, `gaps.finished`), and when she went over each question or card (`gaps.discussed`). Its answers are ordinary session answers.
+Work on a gap is settings too: the open session with its conversation (`gaps.open`), what she is typing (`gaps.draft`, `gaps.sideDraft`), topics finished today (`gaps.finished`), and when she went over each question or card, also in a passage, a report or a timed section's review (`gaps.discussed`). Its answers are ordinary session answers.
 
 The Keychain holds the tokens, granted scopes, host ID, issued client ID and account subject. Items are device-only and do not sync. The email and name claims are not stored separately, but the retained ID token contains them. **Disconnect** removes the tokens and keeps the identifiers, so the next sign-in reuses the registration. iPadOS may keep Keychain items after the app is deleted, so disconnect first.
 

@@ -16,7 +16,7 @@ struct GuidedLessonPage: View {
     fileprivate enum Part: Hashable { case top, hint, reply }
 
     /// What decides where to scroll.
-    private struct Moment: Equatable {
+    private struct Moment: Hashable {
         let position: String
         let hint: String?
         let reply: GuidedLessonModel.Reply?
@@ -49,6 +49,7 @@ struct GuidedLessonPage: View {
         }
         .onGeometryChange(for: CGSize.self) { $0.size } action: { room = $0 }
         .onDisappear { model.leave() }
+        .keys(model.questionKeys + [.escape("Close") { navigation.back() }], shown: Moment(model))
         .onChange(of: model.isOver) { _, isOver in if isOver { gaps.lessonFinished(on: model.lesson.topicID) } }
     }
 
@@ -77,9 +78,9 @@ struct GuidedLessonPage: View {
         HStack(alignment: .top, spacing: 10) {
             Flow {
                 if model.isSettled {
-                    Button(model.nextTitle, action: model.next).buttonStyle(.primary).keyboardShortcut(.defaultAction)
+                    Button(model.nextTitle, action: model.next).buttonStyle(.primary)
                 } else {
-                    Button("Check", action: model.check).buttonStyle(.primary).keyboardShortcut(.defaultAction).disabled(!model.canCheck)
+                    Button("Check", action: model.check).buttonStyle(.primary).disabled(!model.canCheck)
                         .accessibilityHint(model.canCheck ? "" : "Choose an answer first.")
                     if model.canShowHint { Button("Hint", action: model.showHint).buttonStyle(.quiet) }
                     if model.canShowAnswer { Button("Show answer", action: model.showAnswer).buttonStyle(.quiet) }
@@ -89,6 +90,14 @@ struct GuidedLessonPage: View {
         }
         // Next step takes the place of Check, and Show answer that of Hint.
         .ignoresTapsAtFirst(model.position).ignoresTapsAtFirst(model.isSettled).ignoresTapsAtFirst(model.canShowHint)
+    }
+}
+
+extension GuidedLessonModel {
+    var questionKeys: [KeyAction] {
+        if isOver { return [] }
+        if isSettled { return KeyAction.go(nextTitle, next) }
+        return KeyAction.answers(question.options.map(\.id), pick) + (canCheck ? KeyAction.go("Check", space: false, check) : [])
     }
 }
 
@@ -260,6 +269,7 @@ private struct GuidedLessonEnd: View {
     var body: some View {
         Group { if isWide { ColumnLayout(ratio: 1.1, spacing: 22) { result; summary } } else { VStack(spacing: 22) { result; summary } } }
             .ignoresTapsAtFirst(true)
+            .keys(keys)
     }
 
     private var result: some View {
@@ -304,7 +314,13 @@ private struct GuidedLessonEnd: View {
         return open.run.flatMap { $0.ids.isEmpty ? nil : $0.ids.count }
     }
 
-    private func tryThem(_ count: Int) -> some View { Button(count == 1 ? "Try it" : "Try them") { navigation.startGap() }.buttonStyle(.primary) }
+    private var keys: [KeyAction] {
+        if let count = newQuestions { return KeyAction.go(tryTitle(count)) { navigation.startGap() } }
+        return model.cards.isEmpty ? KeyAction.go("Done") { navigation.back() } : KeyAction.go("Start cards", startCards)
+    }
+
+    private func tryTitle(_ count: Int) -> String { count == 1 ? "Try it" : "Try them" }
+    private func tryThem(_ count: Int) -> some View { Button(tryTitle(count)) { navigation.startGap() }.buttonStyle(.primary) }
 
     private func about(_ count: Int) -> some View { about("Its \(TopicCatalog.items(count, "card"))", "They join your daily review.", "rectangle.on.rectangle", .apricot) }
 
@@ -319,15 +335,16 @@ private struct GuidedLessonEnd: View {
         .accessibilityElement(children: .combine)
     }
 
-    @ViewBuilder private var start: some View { if newQuestions == nil { startCards.buttonStyle(.primary) } else { startCards.buttonStyle(.quiet) } }
+    @ViewBuilder private var start: some View {
+        let button = Button("Start cards", action: startCards)
+        if newQuestions == nil { button.buttonStyle(.primary) } else { button.buttonStyle(.quiet) }
+    }
 
-    private var startCards: some View {
-        Button("Start cards") {
-            guard model.startCards(in: session) else { return }
-            // Ending the cards leads back to where the lesson was opened.
-            navigation.back()
-            navigation.openSession(model.lesson.topicID)
-        }
+    private func startCards() {
+        guard model.startCards(in: session) else { return }
+        // Ending the cards leads back to where the lesson was opened.
+        navigation.back()
+        navigation.openSession(model.lesson.topicID)
     }
 
     private var summary: some View {

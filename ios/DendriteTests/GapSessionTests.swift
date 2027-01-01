@@ -101,6 +101,60 @@ import UIKit
         while session.place.step == .fix { session.nextIdea() }
     }
 
+    private func titles(_ session: GapSession, canReach: Bool = true) -> [String] { session.stepKeys(canReach: canReach).map(\.title) }
+
+    @Test func keysAnswerAndGoOn() async throws {
+        let all = try await weak(), session = try await start(all.gaps), replies = try #require(session.place.opening).quickReplies
+        #expect(titles(session) == (1...replies.count).map { "Reply \($0)" } && titles(session, canReach: false).isEmpty)
+        session.stepKeys(canReach: true)[1].run()
+        #expect(titles(session) == ["Cancel"])
+        await session.task?.value
+        #expect(session.place.said == replies[1] && titles(session) == ["Yes, that’s it"])
+        session.stepKeys(canReach: true)[0].run()
+        await session.task?.value
+        #expect(session.place.step == .fix && titles(session).isEmpty, "skipping an idea has no key")
+        session.draft = "It speeds it up"
+        session.send()
+        await session.task?.value
+        for _ in 0..<5 where session.place.step == .fix { session.nextIdea() }
+        let run = try #require(session.run), content = try #require(run.question).content
+        var went = false
+        func key(_ key: KeyEquivalent) -> KeyAction? { run.questionKeys { went = true }.first { $0.key == key } }
+        #expect(key(.return) == nil && key(.space) == nil)
+        key("b")?.run()
+        #expect(run.picked == content.options[1].id && key(.space) == nil)
+        key(.return)?.run()
+        #expect(run.answer?.optionID == content.options[1].id && key("1") == nil && !went)
+        key(.space)?.run()
+        #expect(went)
+    }
+
+    @Test func noKeySharesOrTriesAgain() async throws {
+        tutor.script = [.text("not a reply"), .text("not a reply")]
+        let all = try await weak(), session = try await start(all.gaps)
+        #expect(session.isStuck && titles(session).isEmpty)
+        let count = tutor.prompts.count
+        all.models.practice.hide(session.first.id)
+        session.tryAgain()
+        await session.task?.value
+        #expect(session.place.sharing != nil && titles(session).isEmpty && tutor.prompts.count == count)
+    }
+
+    /// The page before a start shares nothing by key either.
+    @Test func theStartPageHasNoKeysOfItsOwn() async throws {
+        let all = try await weak(), navigation = Navigation(), keys = Keys(), window = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first.map(UIWindow.init))
+        all.models.tour.finish()
+        navigation.openGapStart("enzymes")
+        window.rootViewController = UIHostingController(rootView: RootView(study: all.study, account: Harness().app(), navigation: navigation, models: all.models).environment(\.keys, keys))
+        window.makeKeyAndVisible()
+        for _ in 0..<60 where !keys.items.contains(where: { $0.title == "Back" }) {
+            window.layoutIfNeeded()
+            try await Task.sleep(for: .milliseconds(50))
+        }
+        #expect(keys.items.contains { $0.title == "Back" } && keys.items.allSatisfy { $0.modifiers == .command })
+        window.isHidden = true
+    }
+
     private func answer(_ session: GapSession, _ answers: [Bool]) throws {
         for isRight in answers {
             let run = try #require(session.run), content = try #require(run.question).content
@@ -113,26 +167,15 @@ import UIKit
 
     // MARK: Choosing
 
-    @Test func todayOffersTheWeakestTopicWithItsOwnNumbers() async throws {
+    @Test func aWeakTopicIsOfferedWithItsOwnNumbers() async throws {
         let (_, models, gaps) = try await launch()
-        #expect(gaps.suggestion == nil)
+        #expect(gaps.toPlan.isEmpty && gaps.offer(on: "enzymes") == nil)
         try practice(models, "enzymes", [true, true, false, false, false])
         try log("enzymes", .reasoningSlip)
         let again = try await launch()
-        let offer = try #require(again.gaps.suggestion)
-        #expect(offer.kind == .work && offer.id == "enzymes" && offer.evidence == "2 of 5 questions right, without help." && offer.start == "Work on it" && offer.time == "About 15 min")
+        let offer = try #require(again.gaps.offer(on: "enzymes"))
+        #expect(again.gaps.toPlan == ["enzymes"] && offer.kind == .work && offer.evidence == "2 of 5 questions right, without help." && offer.start == "Work on it")
         #expect(offer.exam == "1 missed on a practice exam: reasoning slip.")
-    }
-
-    @Test func notTodayHidesItOnTodayOnlyAndUntilTomorrow() async throws {
-        let (_, _, gaps) = try await weak()
-        gaps.notToday(try #require(gaps.suggestion))
-        #expect(gaps.suggestion == nil && gaps.offer(on: "enzymes")?.kind == .work && gaps.notice?.contains("hidden until tomorrow") == true)
-        let again = try await launch().gaps
-        #expect(again.suggestion == nil)
-        clock.advance(days: 1)
-        let tomorrow = try await launch().gaps
-        #expect(tomorrow.suggestion?.id == "enzymes")
     }
 
     @Test func aTopicMissedOnAnExamWithTooFewAnswersIsChecked() async throws {
@@ -140,8 +183,8 @@ import UIKit
         try practice(first.models, "enzymes", [true, false])
         try log("enzymes", .didNotKnow)
         let (_, _, gaps) = try await launch()
-        let offer = try #require(gaps.suggestion)
-        #expect(offer.kind == .check && offer.start == "Answer 3 questions" && offer.evidence == "1 of 2 questions right without help. Dendrite needs 5 answers to say more.")
+        let offer = try #require(gaps.offer(on: "enzymes"))
+        #expect(gaps.toPlan.isEmpty && offer.kind == .check && offer.start == "Answer 3 questions" && offer.evidence == "1 of 2 questions right without help. Dendrite needs 5 answers to say more.")
         let run = gaps.check("enzymes")
         #expect(run.ids.count == 3)
         for index in 0..<3 {
@@ -151,6 +194,139 @@ import UIKit
             #expect(run.next() == (index < 2))
         }
         #expect(gaps.offer(on: "enzymes")?.kind == .work && gaps.standing("enzymes")?.answers == Tally(correct: 1, total: 5))
+    }
+
+    // MARK: In Your week
+
+    private func week(_ study: StudyModel, _ models: ScreenModels, _ gaps: GapModel) -> WeekModel {
+        WeekModel(study: study, exams: models.exams, sessions: models.practice, recall: models.plan, guided: models.guided, session: models.session, gaps: gaps)
+    }
+
+    /// Planning, changing the plan and opening the start page ask the tutor nothing.
+    @Test func planningSendsNothing() async throws {
+        _ = try await weak()
+        clock.advance(days: 2)
+        let (study, models, gaps) = try await launch(), week = week(study, models, gaps), navigation = Navigation()
+        await week.update()
+        let item = try #require(week.plan?.days[0].items.first { $0.activity == .gap("enzymes") })
+        #expect(item.why == "You missed 4 of your last 5 questions on this." && item.seconds == 900 && WeekModel.title(item).hasPrefix("Work on"))
+        week.open(item, navigation)
+        #expect(navigation.screen == .gapStart("enzymes") && gaps.open == nil)
+        await week.swap(item)
+        week.undo()
+        week.skip(item)
+        #expect(tutor.prompts.isEmpty && study.discussed == Discussions())
+        #expect(week.notice?.text == "Skipped. It won’t be suggested again until tomorrow.")
+        // Its other places keep it.
+        #expect(gaps.offer(on: "enzymes")?.kind == .work && week.plan?.items.contains { $0.id == item.id } == false)
+        let again = try await launch(), same = self.week(again.study, again.models, again.gaps)
+        await same.update()
+        #expect(same.plan == week.plan)
+        clock.advance(days: 1)
+        let next = try await launch(), tomorrow = self.week(next.study, next.models, next.gaps)
+        await tomorrow.update()
+        #expect(tomorrow.plan?.days[0].items.contains { $0.id == item.id } == true)
+    }
+
+    @Test func openWorkComesFirstAndIsDoneOnlyOnceItIsFinished() async throws {
+        _ = try await weak()
+        clock.advance(days: 2)
+        let (study, models, gaps) = try await launch(), week = week(study, models, gaps), navigation = Navigation()
+        await week.update()
+        let day = try #require(week.plan?.days.first)
+        #expect(day.questions == 4 && week.today(day).rows.first?.title == "Work on: How enzymes work")
+        let session = try await start(gaps)
+        // What she went over is not due any more today.
+        #expect(week.dueQuestions == 0 && week.questionsFit(day))
+        func first() throws -> WeekModel.Row {
+            let day = try #require(week.plan?.days.first)
+            return try #require(week.today(day).rows.first)
+        }
+        #expect(try first().title == "Continue: How enzymes work" && first().isOpen && first().item.why.contains("step 1 of 4") && first().detail == "About 15 min left")
+        #expect(week.today(day).rows.count { $0.id == "gap:enzymes" } == 1 && week.today(day).extra.isEmpty)
+        week.open(try first().item, navigation)
+        #expect(navigation.screen == .gap && gaps.session === session)
+        await toQuestions(session)
+        try answer(session, [true, true])
+        // Three questions would do for a study session, but not here.
+        #expect(try !first().isDone && first().detail == "About 1 min left")
+        try answer(session, [true])
+        #expect(try first().isDone && first().title == "Work on: How enzymes work" && first().detail == "Done")
+        #expect(week.rows([WeekItem(activity: .gap("transcription"), topic: "", why: "", goal: nil, seconds: 900, target: 1, end: nil)])[0].isDone == false)
+        week.open(try first().item, navigation)
+        #expect(navigation.screen == .tutorTopic("enzymes"))
+    }
+
+    /// Started after the plan was made, or without room in it. It stays first, and what then no longer fits is there if she has time.
+    @Test func openWorkNeverMakesTodayLongerThanItsLimit() async throws {
+        let (study, models, gaps) = try await launch(), week = week(study, models, gaps)
+        try practice(models, "enzymes", [false, false, false, false, false])
+        try practice(models, "protein_structure", [false, false])
+        clock.advance(days: 1)
+        models.practice.refresh()
+        func day(_ review: Int, _ items: [(String, Int)], extra: (String, Int)? = nil) throws -> WeekDay {
+            func item(_ item: (String, Int)) -> [String: Any] { ["activity": item.0, "topic": item.0, "why": "Made up.", "seconds": item.1, "target": 3] }
+            var fields: [String: Any] = ["id": clock.now.localDay.description, "reviewSeconds": review, "questions": 2, "items": items.map(item)]
+            fields["extra"] = extra.map(item)
+            return try JSONDecoder().decode(WeekDay.self, from: JSONSerialization.data(withJSONObject: fields))
+        }
+        func ids(_ day: WeekDay) -> [[String]] { let today = week.today(day); return [today.rows.map(\.id), today.extra.map(\.id), ["\(today.due)", "\(today.dueIfTime)"]] }
+        let gap = "gap:enzymes", lesson = ("lesson:transcription", 540), questions = ("practice:transcription", 300), cards = ("recall:transcription", 0), others = ("recall:enzymes", 0)
+        let session = try await start(gaps)
+        #expect(try ids(day(300, [lesson, questions])) == [[gap, questions.0], [lesson.0], ["2", "0"]], "the lesson has no room any more")
+        #expect(try ids(day(480, [lesson, questions])) == [[gap, questions.0], [lesson.0], ["2", "0"]])
+        #expect(try ids(day(600, [lesson, questions])) == [[gap], [lesson.0, questions.0], ["2", "0"]])
+        #expect(try ids(day(300, [cards, others])) == [[gap, cards.0], [others.0], ["2", "0"]], "never more than two things")
+        #expect(try ids(day(1_000, [cards])) == [[gap, cards.0], [], ["0", "2"]])
+        #expect(try ids(day(1_790, [cards], extra: (gap, 900))) == [[gap, cards.0], [], ["0", "2"]])
+        // Planned with its time, so everything else fits as it was.
+        #expect(try ids(day(300, [(gap, 900), questions])) == [[gap, questions.0], [], ["2", "0"]])
+        #expect(try ids(day(600, [(gap, 500), questions])) == [[gap, questions.0], [], ["2", "0"]])
+        // What is done of it doesn't bring anything back.
+        await toQuestions(session)
+        #expect(try ids(day(300, [lesson, questions])) == [[gap, questions.0], [lesson.0], ["2", "0"]])
+        #expect(try week.today(day(300, [lesson, questions])).rows[0].detail != "About 15 min left")
+    }
+
+    /// On an exam day nothing is planned, but what she started is still there.
+    @Test func openWorkCanGoOnOnARestDay() async throws {
+        let (study, models, gaps) = try await weak(), week = week(study, models, gaps)
+        #expect(models.exams.add("Trial", on: clock.now.localDay))
+        _ = try await start(gaps, .alone)
+        await week.update()
+        let day = try #require(week.plan?.days.first), today = week.today(day)
+        #expect(day.rest == .exam && today.rows.isEmpty && today.extra.map(\.isOpen) == [true])
+    }
+
+    /// Made before she started, by a plan for a full day.
+    @Test func withoutRoomItIsUnderIfYouHaveTime() async throws {
+        _ = try await weak()
+        clock.advance(days: 2)
+        let (study, models, gaps) = try await launch(), week = week(study, models, gaps), key = WeekModel.key
+        await week.update()
+        let data = try #require(try study.store.setting(key))
+        var saved = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any]), plan = try #require(saved["plan"] as? [String: Any])
+        var days = try #require(plan["days"] as? [[String: Any]]), items = try #require(days[0]["items"] as? [[String: Any]])
+        let index = try #require(items.firstIndex { $0["activity"] as? String == "gap:enzymes" })
+        days[0]["extra"] = items.remove(at: index)
+        (days[0]["items"], days[0]["reviewSeconds"]) = ([[String: Any]](), 1_790)
+        (plan["days"], saved["plan"]) = (days, plan)
+        plan["days"] = days
+        saved["plan"] = plan
+        try study.store.saveSetting(key, JSONSerialization.data(withJSONObject: saved))
+
+        let again = try await launch(), full = self.week(again.study, again.models, again.gaps), navigation = Navigation()
+        await full.update()
+        let today = full.today(try #require(full.plan?.days.first))
+        #expect(today.rows.isEmpty && today.extra.map(\.title) == ["Work on: How enzymes work"] && today.dueIfTime == 4 && today.due == 0)
+        full.open(today.extra[0].item, navigation)
+        #expect(navigation.screen == .gapStart("enzymes"))
+        full.skip(today.extra[0].item)
+        #expect(full.plan?.days[0].extra == nil && full.notice?.canUndo == true)
+        full.undo()
+        #expect(full.plan?.days[0].extra?.id == "gap:enzymes")
+        await full.swap(today.extra[0].item)
+        #expect(full.plan?.days[0].extra?.id == "gap:enzymes" && full.notice?.canUndo == false, "there is no other topic")
     }
 
     // MARK: What is sent
@@ -290,7 +466,7 @@ import UIKit
 
     @Test func nothingIsSentBeforeShareAndStartOrWithoutTheTutor() async throws {
         let (_, _, gaps) = try await weak(lessons: true)
-        _ = (gaps.suggestion, gaps.offer(on: "enzymes"), gaps.firstRequest(try #require(gaps.material("enzymes"))))
+        _ = (gaps.toPlan, gaps.offer(on: "enzymes"), gaps.firstRequest(try #require(gaps.material("enzymes"))))
         let session = try await start(gaps, .alone)
         for _ in session.material.missed { session.nextItem() }
         try answer(session, [true, true, true])
@@ -360,6 +536,7 @@ import UIKit
         let session = try await start(again.gaps)
         try again.study.store.setMark(.flagged, card.id, clock.now)
         let after = try await launch(cards: true).gaps, open = try #require(after.open), sent = tutor.prompts.count
+        open.opened()
         open.answer("I guessed")
         await open.task?.value
         #expect(tutor.prompts.count == sent && open.place.sharing == .removed && !open.material.missed.contains { $0.isCard })
@@ -380,6 +557,7 @@ import UIKit
         let open = try #require(try await launch().gaps.open)
         _ = open
         let relaunched = try await launch().gaps, again = try #require(relaunched.open)
+        again.opened()
         again.answer("I guessed")
         await again.task?.value
         #expect(tutor.prompts.count == sent + 1 && again.place.sharing == .changed && again.material.missed[0] == first)
@@ -608,7 +786,7 @@ import UIKit
             == "3 of 8 questions right. Before this it was 1 of 5. It stays at Needs work until 60% are right.")
         // The right ones come back in a week although they were right the first time.
         #expect(session.comingBack == .init(now: 0, tomorrow: 5, later: 0, cards: 0, inAWeek: 2))
-        #expect(gaps.suggestion == nil && gaps.offer(on: "enzymes") == nil, "once a day")
+        #expect(gaps.toPlan.isEmpty && gaps.finishedToday == ["enzymes"] && gaps.offer(on: "enzymes") == nil, "once a day")
         #expect(models.practice.openName == nil && session.run?.wrong.count == 1)
     }
 
@@ -840,6 +1018,7 @@ import UIKit
 
         let gaps = try await launch().gaps
         again = try #require(gaps.open)
+        again.opened()
         again.isNotSure()
         await again.task?.value
         again.nextIdea(); again.nextIdea()
@@ -972,11 +1151,10 @@ import UIKit
         }
         for type in [DynamicTypeSize.large, .accessibility5] {
             #expect(height(GapStartPage(gaps: gaps, guided: models.guided, account: account, topicID: "enzymes"), type) > 300)
-            #expect(height(GapTodayCard(gaps: gaps, guided: models.guided), type) > 80)
         }
         let session = try await start(gaps)
         let page = GapSessionPage(study: study, gaps: gaps, guided: models.guided, account: account, session: session)
-        #expect(height(page) > 300 && height(GapTodayCard(gaps: gaps, guided: models.guided)) > 60)
+        #expect(height(page) > 300)
         await toQuestions(session)
         #expect(height(page, .accessibility5) > 300)
         try answer(session, [true, false, true])

@@ -77,6 +77,14 @@ import UIKit
         #expect(sent.count == 2)
     }
 
+    @Test func noKeySendsADrawing() async throws {
+        let session = try await screen().session
+        #expect(session.offersCheck && session.cardKeys().isEmpty)
+        // Not offered without a connection, so Return shows the example as before.
+        #expect(try await screen(offline: true).session.cardKeys().first?.title == "Show an example")
+        #expect(sent.isEmpty)
+    }
+
     @Test func onlyTheDrawingAndTheCardAreSent() async throws {
         let screen = try await screen(), session = screen.session
         // History that must stay here.
@@ -411,6 +419,24 @@ import UIKit
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: folder) }
         try await work(folder)
+    }
+
+    /// One opens before the check asks for the models, or while it waits for them.
+    @Test(arguments: [false, true]) func nothingIsCheckedWhileATimedSectionIsOpen(isWaiting: Bool) async throws {
+        let s = try await screen()
+        _ = s.models.topUps
+        let gate = stall("/models"), session = s.session
+        press(session, "Check my drawing")
+        if isWaiting { try await wait(for: "the models") { !harness.requests("/models").isEmpty } }
+        let timed = PassageSession(id: "t", kind: .timed, section: "BB", limitMilliseconds: 60_000, started: clock.now)
+        try s.study.store.startPassages(timed, reserving: timed.reserve([], questionIDs: ["1a.q.any"]))
+        s.models.practice.reload()
+        gate.open()
+        await session.checking?.value
+        #expect(harness.requests("/models").isEmpty == !isWaiting)
+        #expect(sent.isEmpty && failure(session) == DrawingChecker.stopped && !s.account.canCheckDrawings)
+        session.rate(.matched)
+        #expect(!session.offersCheck)
     }
 
     @Test func disconnectingStopsTheCheck() async throws {

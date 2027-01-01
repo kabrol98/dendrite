@@ -23,7 +23,7 @@ public struct StudySummary: Hashable, Sendable {
     /// Questions logged as missed on practice exams.
     public var mistakes = 0
     public var latestActivity: StudyMoment?
-    /// Study session, fact card and exam mistake records this version cannot read. They are kept but not shown.
+    /// Study session, passage, fact card and exam mistake records this version cannot read. They are kept but not shown.
     public var unreadable = 0
 }
 
@@ -45,6 +45,8 @@ public final class TemporaryFolder: Sendable {
 public final class StudyBackup: Sendable {
     /// Whether a backup holds tutor conversations. Drafts are always kept.
     public static let includesConversations = true
+    /// An open tutor session on a gap, and what she is typing in it. Without them it is over, and what she missed still comes back.
+    public static let conversationSettings = ["gaps.open", "gaps.draft", "gaps.sideDraft"]
     public static let maximumBytes = 200 << 20
 
     /// Closed when the backup is released.
@@ -99,7 +101,10 @@ extension SQLiteStudyStore {
         try database.vacuum(into: path)
         if !includingConversations {
             let copy = try DatabaseQueue(path: path)
-            try copy.write { try $0.execute(sql: "DELETE FROM messages") }
+            try copy.write { db in
+                try db.execute(sql: "DELETE FROM messages")
+                for key in StudyBackup.conversationSettings { try db.execute(sql: "DELETE FROM settings WHERE key = ?", arguments: [key]) }
+            }
             try copy.vacuum()
             try copy.close()
         }
@@ -126,10 +131,10 @@ extension SQLiteStudyStore {
     }
 
     public func summary() throws -> StudySummary {
-        let (snapshot, messages, bank, facts, log) = try database.read { db in
+        let (snapshot, messages, bank, facts, log, passages) = try database.read { db in
             (
                 try Self.snapshot(db), try Row.fetchAll(db, sql: "SELECT * FROM messages").map(Self.message), try Self.bank(db),
-                try Self.facts(db), try Self.mistakeLog(db)
+                try Self.facts(db), try Self.mistakeLog(db), try Self.passages(db)
             )
         }
         var summary = StudySummary(messages: messages.count)
@@ -141,7 +146,7 @@ extension SQLiteStudyStore {
             case .retraction: break
             }
         }
-        summary.unreadable = bank.unreadable + facts.unreadable + log.unreadable
+        summary.unreadable = bank.unreadable + facts.unreadable + log.unreadable + passages.unreadable
         summary.mistakes = log.mistakes.count
         for review in facts.reviews {
             switch review.response {
@@ -150,10 +155,10 @@ extension SQLiteStudyStore {
             case .shown: break
             }
         }
-        summary.answers += bank.uses.count { $0.optionID != nil }
+        summary.answers += (bank.uses + passages.uses).count { $0.optionID != nil }
         summary.latestActivity = (snapshot.observations.map(\.recorded) + messages.map(\.sent) + bank.uses.map(\.used) + bank.flags.values.filter { $0 != BankSnapshot.unknownTime }
             + facts.reviews.map(\.moment) + facts.marks.values.flatMap(\.values).filter { $0 != BankSnapshot.unknownTime }
-            + log.mistakes.map(\.logged))
+            + log.mistakes.map(\.logged) + passages.uses.map(\.used) + passages.flags.values.filter { $0 != BankSnapshot.unknownTime })
             .max { $0.millisecondsSince1970 < $1.millisecondsSince1970 }
         return summary
     }
@@ -216,10 +221,10 @@ extension SQLiteStudyStore {
     static let years: ClosedRange<Int64> = -62_135_596_800_000...253_402_300_799_999
 
     /// SQLite lets any column hold any type, and reading a record assumes the declared one.
-    /// The question bank, fact cards and exam mistakes are left out: `bank`, `facts` and `mistakeLog` check each row, so a bad one
+    /// The question bank, fact cards, exam mistakes and passages are left out: `bank`, `facts`, `mistakeLog` and `passages` check each row, so a bad one
     /// cannot cost the student the whole backup.
     private static func checkContents(_ db: Database) throws {
-        for (table, _, _) in Schema.contents where !["bank_", "fact_", "mistake_"].contains(where: table.hasPrefix) {
+        for (table, _, _) in Schema.contents where !["bank_", "fact_", "mistake_", "passage_"].contains(where: table.hasPrefix) {
             let wrong = try Row.fetchAll(db, sql: "SELECT name, type, \"notnull\" OR pk AS required FROM pragma_table_xinfo(?)", arguments: [table])
                 .map { row in
                     let name: String = row["name"], type: String = row["type"], required: Bool = row["required"]

@@ -105,7 +105,7 @@ extension StudyModel {
     }
 
     func goalRecord() -> GoalRecord {
-        GoalRecord(bank: (try? store.bank()).map { QuestionBank($0, discussed: discussed) }, schedule: (try? store.facts()).map { CardSchedule(cards: cards, record: $0, history: history, discussed: discussed) })
+        GoalRecord(bank: (try? bankSnapshot()).map { QuestionBank($0, discussed: discussed) }, schedule: (try? store.facts()).map { CardSchedule(cards: cards, record: $0, history: history, discussed: discussed) })
     }
 
     /// Different items answered correctly since the goal was set, up to and including the exam day.

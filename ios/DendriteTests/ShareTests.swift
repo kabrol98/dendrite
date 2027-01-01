@@ -19,8 +19,10 @@ import Testing
     private func path(_ name: String) -> String { folder.appending(path: name).path(percentEncoded: false) }
 
     private func launch(_ name: String = "study") throws -> ScreenModels {
-        ScreenModels(study: try StudyModel(
-            store: SQLiteStudyStore(path: path(name)), deck: StudyModel.bundledDeck(), groups: StudyModel.bundledGroups(), starter: .demo(),
+        var starter = try StarterBank.demo()
+        starter.addShippedPassages()
+        return ScreenModels(study: try StudyModel(
+            store: SQLiteStudyStore(path: path(name)), deck: StudyModel.bundledDeck(), groups: StudyModel.bundledGroups(), starter: starter,
             factCards: CardLibrary.bundled(nil), now: { [clock] in clock.now }), account: Harness().app())
     }
     private func share(_ models: ScreenModels) -> ProgressShare {
@@ -33,6 +35,33 @@ import Testing
     }
     private func read(_ files: SharedFiles) throws -> (text: String, json: String) {
         try (String(contentsOf: files.summary, encoding: .utf8), String(contentsOf: files.data, encoding: .utf8))
+    }
+
+    /// Zeros would look as if she had done nothing. The last one fails only after the app opened.
+    @Test(arguments: [("passage_uses", true), ("bank_uses", true), ("fact_reviews", true), ("mistake_entries", true), ("passage_uses", false)])
+    func nothingIsSharedWhileSomethingCannotBeRead(_ table: String, atLaunch: Bool) async throws {
+        let store = try SQLiteStudyStore(path: path("study")), other = try database("study")
+        defer { sqlite3_close(other) }
+        func rename(_ from: String, _ to: String) throws { try #require(sqlite3_exec(other, "ALTER TABLE \(from) RENAME TO \(to)", nil, nil, nil) == SQLITE_OK) }
+        if atLaunch { try rename(table, "away") }
+        let study = try StudyModel(
+            store: store, deck: StudyModel.bundledDeck(), groups: StudyModel.bundledGroups(), starter: StarterBank.demo(), factCards: CardLibrary.bundled(nil), now: { [clock] in clock.now })
+        let models = ScreenModels(study: study, account: Harness().app()), share = share(models)
+        if !atLaunch {
+            await share.load()
+            let isReady = share.canShare
+            #expect(isReady)
+            try rename(table, "away")
+        }
+        await share.load()
+        await share.prepare()
+        let isRefused = share.progress == nil && share.files == nil && !share.canShare
+        #expect(isRefused)
+        try rename("away", table)
+        try await wait(for: "the answers") { !models.practice.isInTimedSection && !models.practice.isUnreadable }
+        await share.load()
+        let isReadyAgain = share.canShare
+        #expect(isReadyAgain)
     }
 
     private func database(_ name: String) throws -> OpaquePointer {
@@ -49,6 +78,22 @@ import Testing
             rows.append((0..<sqlite3_column_count(statement)).map { sqlite3_column_text(statement, $0).map { String(cString: $0) } ?? "" })
         }
         return rows
+    }
+
+    /// The same rule as for her score, for a structure and a lesson's question.
+    @Test func aRightAnswerJustAfterSeeingItSaysSo() async throws {
+        let models = try launch(), study = models.practice.study, session = topicSession(study, .code), id = try #require(session.card).id
+        let isSaved = study.discuss([id, "lesson.question"])
+        #expect(isSaved)
+        session.answer()
+        study.record(Attempt(itemID: "lesson.question", skill: "recall", format: "choice", response: .answered(optionID: "a", isCorrect: true, assistance: .none)), topicID: "enzymes")
+        study.record(Attempt(itemID: "lesson.question", skill: "recall", format: "choice", response: .answered(optionID: "b", isCorrect: false, assistance: .none)), topicID: "enzymes")
+        clock.advance(days: 1)
+        study.record(Attempt(itemID: "lesson.question", skill: "recall", format: "choice", response: .answered(optionID: "a", isCorrect: true, assistance: .none)), topicID: "enzymes")
+        let answers = try await loaded(models).progress.answers
+        let kinds = answers.map(\.kind.rawValue), results = answers.map(\.result.rawValue)
+        #expect(kinds == ["structureCard", "lessonQuestion", "lessonQuestion", "lessonQuestion"])
+        #expect(results == ["rightAfterSeeingIt", "rightAfterSeeingIt", "wrong", "right"])
     }
 
     /// Some of everything, as a student would make it.
@@ -134,6 +179,12 @@ import Testing
             INSERT INTO bank_sessions VALUES ('\(m)', '\(m)', 5, 0, 60000, \(time), \(time));
             INSERT INTO bank_uses (session_id, question_id, was_hinted, option_id, used_ms, used_zone, used_day) SELECT '\(m)', id, 0, 'a', \(time) FROM bank_questions WHERE origin = 'starter' AND is_retired = 0 LIMIT 1;
             INSERT INTO bank_uses (session_id, question_id, was_hinted, option_id, used_ms, used_zone, used_day) VALUES ('\(m)', '\(m).q', 0, 'a', \(time)), ('\(m)', '\(m).r', 0, 'a', \(time));
+            INSERT INTO passage_sessions VALUES ('\(m)', 'practice', '\(m)', NULL, 0, \(time), \(time));
+            INSERT INTO passage_uses (session_id, passage_id, question_id, was_hinted, option_id, used_ms, used_zone, used_day) VALUES
+                ('\(m)', '\(m)', 'bb.p.salt_response_gene.q1', 0, 'a', \(time)), ('\(m)', '\(m)', 'bb.p.\(m).q1', 0, 'a', \(time));
+            INSERT INTO passage_flags VALUES ('bb.p.\(m).q1', \(time));
+            INSERT INTO passage_sessions VALUES ('\(m).t', 'timed', '\(m)', 5700000, 0, \(time), \(time)), ('\(m).u', 'timed', 'BB', 5700000, 60000, \(time), \(time));
+            INSERT INTO passage_marks VALUES ('\(m).t', '\(m)', 1000, 1, 'misread');
             INSERT INTO fact_reviews (id, card_id, kind, answer, is_correct, is_claimed, grade, reviewed_ms, reviewed_zone, reviewed_day) VALUES
                 ('\(m).1', '\(fact.id)', 'typed', '\(m) typed', 0, 1, NULL, \(time)), ('\(m).2', '\(m)', 'typed', '\(m) typed', 0, 0, NULL, \(time));
             INSERT INTO fact_marks VALUES ('\(m)', 'flagged', \(time)), ('\(m)', 'known', \(time));
@@ -162,6 +213,60 @@ import Testing
         #expect(progress.flagged.contains { $0.kind == .questionByChatGPT && $0.id == nil } && text.contains("- written by ChatGPT: A question ChatGPT wrote"))
     }
 
+    /// Equations and pathways have no text of their own, so each gets a short description.
+    @Test func hiddenEquationAndPathwayCardsAreShared() async throws {
+        let syllabus = try #require(CardLibrary.bundledSyllabus())
+        let study = try StudyModel(
+            store: SQLiteStudyStore(path: path("drills")), deck: StudyModel.bundledDeck(), starter: .demo(), factCards: CardLibrary.bundled(nil),
+            equations: StudyModel.bundledEquations(syllabus), pathways: StudyModel.bundledPathways(syllabus), now: { [clock] in clock.now })
+        let drills = study.cards.all.filter(\.isDrill), exercises = [RecallExercise.equation, .solve, .order, .enzyme, .control]
+        let marked = try exercises.map { exercise in try #require(drills.first { $0.exercise == exercise }) }
+        for card in marked { #expect(study.setMark(.flagged, card.id, true)) }
+        let (share, progress) = try await loaded(ScreenModels(study: study, account: Harness().app()))
+        #expect(Set(progress.flagged.compactMap(\.id)) == Set(marked.map(\.id)) && progress.flagged.count == 5)
+        for (card, kind) in zip(marked, [SharedProgress.Flagged.Kind.equationCard, .equationCard, .pathwayCard, .pathwayCard, .pathwayCard]) {
+            let item = try #require(progress.flagged.first { $0.id == card.id })
+            #expect(item.kind == kind && item.question == card.summary && (5...160).contains(item.question.count), "\(item.question)")
+            #expect(progress.text.contains("- \(card.id): \(item.question)"))
+        }
+        share.setNote("Looks off", on: marked[2].id)
+        #expect(share.progress?.flagged.first { $0.id == marked[2].id }?.note == "Looks off")
+    }
+
+    @Test func aTimedSectionIsSharedOnceItHasEnded() async throws {
+        let models = try launch(), study = models.practice.study, passage = try #require(study.starter?.passages.first)
+        var session = PassageSession(id: "t", kind: .timed, section: passage.section, limitMilliseconds: 5_700_000, started: study.now())
+        var uses = session.reserve([passage])
+        uses[0].optionID = passage.questions[0].content.keyID
+        try study.store.startPassages(session, reserving: uses)
+        #expect(try await loaded(models).progress.timedSections.isEmpty)
+        (session.activeMilliseconds, session.ended) = (600_000, study.now())
+        try study.store.savePassages(session, use: nil, hiding: (passage.questions[1].id, study.now()))
+        models.practice.reload()
+        let progress = try await loaded(models).progress
+        #expect(progress.timedSections == [.init(day: study.now().localDay.description, section: passage.section, minutesAllowed: 95, secondsSpent: 600, questionsRight: 1, questions: uses.count - 1)])
+        #expect(progress.features.timedSections == 1 && progress.text.contains("1 of \(uses.count - 1) right in 10 of 95 min"))
+    }
+
+    @Test func passageAnswersAreSharedAndHiddenOnesAreNot() async throws {
+        let models = try launch(), passages = models.passages
+        passages.start()
+        let first = try #require(passages.question)
+        for isRight in [true, false] {
+            let content = try #require(passages.question).content
+            passages.pick(isRight ? content.keyID : try #require(content.options.first { $0.id != content.keyID }).id)
+            passages.check()
+            passages.next()
+        }
+        let progress = try await loaded(models).progress, answers = progress.answers.filter { $0.kind == .passageQuestion }
+        #expect(answers.map(\.result) == [.right, .wrong] && answers[0].item == first.id && answers[0].topic == first.topicID)
+        #expect(progress.features.passagesOpened == 1 && progress.features.studySessions == 0 && progress.daysUsed == 1)
+        #expect(progress.text.contains("Science passages: 1") && progress.topics.reduce(0) { $0 + $1.questionsAnswered } == 2)
+        passages.hide(first.id)
+        let later = try await loaded(launch()).progress
+        #expect(later.answers.filter { $0.kind == .passageQuestion }.count == 1 && later.flagged.map(\.id) == [first.id] && later.flagged.first?.question == first.content.prompt)
+    }
+
     /// Every field's name, even of one that is empty here.
     private func fields(_ value: Any, _ place: String = "") -> Set<String> {
         let mirror = Mirror(reflecting: value)
@@ -179,6 +284,7 @@ import Testing
     @Test func theDataFileHasOnlyWhatTheScreenSays() async throws {
         let models = try launch()
         try study(models)
+        try models.practice.study.store.saveTimed(PassageSession(id: "t", kind: .timed, section: "BB", limitMilliseconds: 60_000, started: clock.now, ended: clock.now), use: nil, mark: nil, with: nil)
         let (share, progress) = try await loaded(launch())
         share.setNote("The key looks off", on: try #require(progress.flagged.first).key)
         await share.prepare()
@@ -195,6 +301,7 @@ import Testing
         }
         walk(object, "")
         let listed = ProgressShare.included.flatMap(\.fields)
+        #expect(ProgressShare.included.first { $0.fields.contains("timedSections.questions") }?.text.contains("how many questions counted") == true)
         #expect(Set(listed).count == listed.count && found == Set(listed))
         // The key is the one thing kept out of the file.
         #expect(fields(try #require(share.progress)) == Set(listed + ["flagged.key"]))

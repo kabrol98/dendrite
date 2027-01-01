@@ -85,6 +85,8 @@ def chart_problems(chart):
         if not all(number(v) for p in points for f, v in p.items() if f != "category") or any(p.get("error", 0) < 0 for p in points):
             out.append(f"{name}: a value is not a number, or an error is negative")
             continue
+        if chart["style"] == "bar" and chart["y"]["scale"] == "log":
+            out.append(f"{name}: bars start at zero, so they need a linear scale")
         if chart["y"]["scale"] == "log" and any(p["y"] - p.get("error", 0) <= 0 for p in points):
             out.append(f"{name}: a log scale needs values above 0, error bars included")
         if bar:
@@ -427,6 +429,7 @@ def self_test(syllabus):
         broken("not a number", lambda f, q, t, table, chart: chart["series"][0]["points"][0].update(point))
     broken("above 0", lambda f, q, t, table, chart: chart["x"].update(scale="log"))
     broken("above 0", bars_with(lambda chart: (chart["y"].update(scale="log"), chart["series"][0]["points"][0].update(error=12))))
+    broken("need a linear scale", bars_with(lambda chart: chart["y"].update(scale="log")))
     broken("go up in x", lambda f, q, t, table, chart: chart["series"][0]["points"].reverse())
     broken("repeated category", bars_with(lambda chart: chart["series"][0]["points"][1].update(category="Control")))
     broken("same categories", bars_with(lambda chart: chart["series"][0]["points"].reverse()))

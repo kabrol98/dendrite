@@ -5,7 +5,7 @@ import Observation
 /// Study sessions on one topic, or on every question that is due again: choosing, answering and the report. Every step is saved as it happens, so a relaunch
 /// continues where the student was.
 @MainActor @Observable
-final class PracticeModel {
+final class PracticeModel: QuestionAnswering {
     enum Screen: Equatable {
         case choosing, question, report
         /// No new question is left. The count is how many could be reviewed now.
@@ -37,8 +37,8 @@ final class PracticeModel {
     private(set) var bank: QuestionBank { didSet { changes += 1 } }
     /// Counts every change to `bank`.
     private(set) var changes = 0
-    /// The saved questions could not be read, so `bank` is empty.
-    let isUnreadable: Bool
+    /// The saved questions could not be read yet, so `bank` is empty.
+    private(set) var isUnreadable = true
     private(set) var screen = Screen.choosing
     /// The one in progress, or the one being reported.
     private(set) var session: PracticeSession?
@@ -56,6 +56,10 @@ final class PracticeModel {
     @ObservationIgnored private var place: Place?
     /// A sheet hides the session, such as Profile.
     @ObservationIgnored var isCovered = false { didSet { if isCovered { pause() } else { refresh() } } }
+    @ObservationIgnored private var reloading: Task<Void, Never>?
+    /// The last try to read the saved answers failed. Another follows within a second.
+    private(set) var isBehind = false
+    @ObservationIgnored private var asking: Task<Void, Never>?
     /// Measures session time, which a change to the iPad's date or time must not affect.
     @ObservationIgnored private let uptime: () -> ContinuousClock.Instant
 
@@ -63,12 +67,14 @@ final class PracticeModel {
         self.study = study
         self.uptime = uptime
         (generation, now) = (study.generation, study.now())
-        do { (bank, isUnreadable) = (QuestionBank(try study.store.bank(), discussed: study.discussed), false) } catch {
-            (bank, isUnreadable) = (QuestionBank(BankSnapshot()), true)
-            study.saveFailed = true
-        }
+        bank = QuestionBank(BankSnapshot())
+        reload()
+    }
+
+    /// Returns to the saved session.
+    private func resume() {
         place = study.load(Self.placeKey)
-        guard let open = bank.openSession else { return }
+        guard session == nil, let open = bank.openSession else { return }
         session = open
         if let use = bank.uses(in: open.id).first(where: { place == Place(session: open.id, question: $0.questionID) }) {
             (current, screen) = (use, .question)
@@ -77,6 +83,35 @@ final class PracticeModel {
         } else {
             advance()
         }
+    }
+
+    /// Takes in one hint or answer in a passage. Reading everything again for it would take longer with every answer.
+    func add(_ use: QuestionUse, to question: Passage.Question, in session: PassageSession) {
+        guard study.generation == generation, !isUnreadable else { return }
+        var record = bank.record
+        if record.add(use, to: question, in: session) { bank = QuestionBank(record, discussed: study.discussed) } else { reload() }
+    }
+
+    /// Takes in what was answered or hidden in a passage. If it can't be read now, it tries again until it can.
+    func reload() {
+        reloading?.cancel()
+        guard study.generation == generation else { return }
+        guard let saved = try? study.bankSnapshot(), (try? study.store.isInTimedSection()) != nil else {
+            isBehind = true
+            reloading = Task { [weak self] in
+                do { try await Task.sleep(for: .seconds(1)) } catch { return }
+                self?.reload()
+            }
+            return
+        }
+        bank = QuestionBank(saved, discussed: study.discussed)
+        isBehind = false
+        if isUnreadable {
+            isUnreadable = false
+            resume()
+        }
+        // The question on screen was hidden there.
+        if screen == .question, question == nil { advance() }
     }
 
     // MARK: What the screens show
@@ -95,7 +130,7 @@ final class PracticeModel {
     var dueCount: Int { bank.reviews(at: now).count(where: \.isDue) }
 
     /// Reads well inside a sentence. A review across topics has no topic name.
-    func name(of topicID: String) -> String { topicID == PracticeSession.allTopics ? "your review" : study.starter?.syllabus.topics.first { $0.id == topicID }?.name ?? "This topic" }
+    func name(of topicID: String) -> String { topicID == PracticeSession.allTopics ? "your review" : topicID == PracticeSession.checkUp ? "your check-up" : study.starter?.syllabus.topics.first { $0.id == topicID }?.name ?? "This topic" }
 
     /// Topics with questions, by exam category. Goes through the whole bank, so read it once per screen update.
     var groups: [TopicGroup] {
@@ -110,9 +145,13 @@ final class PracticeModel {
     }
 
     var question: BankQuestion? { current.flatMap { bank.question($0.questionID) } }
+    /// What the question on screen is about, when it came from a passage.
+    var passage: Passage? { question?.passageID.flatMap(study.passage) }
     var isNew: Bool { current.map(bank.isNew) ?? true }
     /// The place of the one on screen, leaving out hidden ones.
     var number: Int { session.flatMap { bank.uses(in: $0.id).firstIndex { $0.questionID == current?.questionID } }.map { $0 + 1 } ?? 0 }
+    /// How many a check-up has, without hidden ones.
+    var questionCount: Int { session.map { bank.uses(in: $0.id).count } ?? 0 }
     var report: SessionReport? { session.map(bank.report) }
 
     /// The latest finished session that has results to show.
@@ -136,6 +175,7 @@ final class PracticeModel {
     func appeared() {
         isOnScreen = true
         refresh()
+        showedReport()
     }
 
     func disappeared() {
@@ -147,6 +187,7 @@ final class PracticeModel {
     /// The app came to the front, or the day changed.
     func refresh() {
         now = study.now()
+        if isOnScreen, !isCovered { showedOvernight() }
         finishIfUsedUp()
         if isOnScreen, !isCovered, session?.ended == nil, runningSince == nil { runningSince = uptime() }
     }
@@ -173,11 +214,12 @@ final class PracticeModel {
         if screen == .choosing { suggestedTopicID = topicID }
     }
 
-    func start(_ topicID: String, _ length: PracticeLength) {
+    /// - Parameter isPlanned: from Your week, whose time leaves out passages.
+    func start(_ topicID: String, _ length: PracticeLength, isPlanned: Bool = false) {
         now = study.now()
         let standing = bank.standing(topicID, at: now)
         guard standing.unused + standing.due > 0 else { return }
-        begin(PracticeSession(id: UUID().uuidString, topicID: topicID, length: length, isReviewOnly: standing.unused == 0, started: now))
+        begin(PracticeSession(id: isPlanned ? PracticeSession.newPlannedID(UUID().uuidString) : UUID().uuidString, topicID: topicID, length: length, isReviewOnly: standing.unused == 0, started: now))
     }
 
     /// Reviews every question that is due, whatever its topic: misses first, and the oldest first.
@@ -185,6 +227,21 @@ final class PracticeModel {
         now = study.now()
         guard dueCount > 0 else { return }
         begin(PracticeSession(id: UUID().uuidString, topicID: PracticeSession.allTopics, length: .freestyle, isReviewOnly: true, started: now))
+    }
+
+    /// One question on each topic, which are all saved now.
+    func startCheckUp(_ questions: [BankQuestion]) {
+        now = study.now()
+        let new = PracticeSession(id: UUID().uuidString, topicID: PracticeSession.checkUp, length: .freestyle, started: now)
+        let uses = questions.map { QuestionUse(sessionID: new.id, questionID: $0.id, used: now) }
+        guard isIdle, !uses.isEmpty else { return }
+        guard write({ try study.store.startSession(new, uses: uses) }, then: { record in
+            record.save(new, use: nil)
+            for use in uses { record.save(new, use: use) }
+        }) else { return }
+        // All of it is saved, so showing the first one needs no other write that could fail.
+        (session, current, picked, screen) = (new, uses[0], nil, .question)
+        (runningSince, notice) = (isOnScreen && !isCovered ? uptime() : nil, nil)
     }
 
     private func begin(_ new: PracticeSession) {
@@ -246,6 +303,7 @@ final class PracticeModel {
         case .offerReview(let count):
             guard id == nil || save(hiding: id) else { return false }
             (current, screen) = (nil, .outOfQuestions(reviews: count))
+        case .nothingLeft where session.isCheckUp: return finish(hiding: id)
         case .nothingLeft where QuestionBank(record, discussed: study.discussed).reviews(at: moment).contains { $0.isDue && (session.coversAllTopics || $0.question.topicID == session.topicID) }:
             // What it asked on an earlier day is due again, and a session never repeats a question, so a new one has to.
             return finish(hiding: id)
@@ -274,6 +332,17 @@ final class PracticeModel {
     func showLastReport() {
         guard screen == .choosing, let last = lastReported else { return }
         (session, screen, notice) = (last, .report, nil)
+        showedReport()
+    }
+
+    /// Opened again, it gives away answers from an earlier day, like a passage's results. Not when a session has just ended: a review
+    /// left overnight ends so that what it missed can be asked again.
+    private func showedReport() { if screen == .report, let report { showedAnswers(report.items.map(\.id)) } }
+
+    /// What has been on screen since an earlier day gives its answers away today too. A report that only just ended does not, as above.
+    private func showedOvernight() {
+        if screen == .question, let current, current.optionID != nil { showedAnswers([current.questionID]) }
+        if let ended = session?.ended, now.days(since: ended) != 0 { showedReport() }
     }
 
     func closeReport() {
@@ -323,6 +392,33 @@ final class PracticeModel {
     func goOver(_ itemIDs: [String]) -> Bool {
         guard study.generation == generation, study.discuss(itemIDs) else { return false }
         bank = QuestionBank(bank.record, discussed: study.discussed)
+        return true
+    }
+
+    /// The answers to these are on screen again. One given today needs nothing, since a second answer that day never counts.
+    func showedAnswers(_ questionIDs: [String]) {
+        // Which were answered today isn't known yet.
+        guard !isUnreadable else { return }
+        let now = study.now(), shown = Set(questionIDs)
+        let given = Set(bank.record.uses.filter { shown.contains($0.questionID) && $0.optionID != nil && now.days(since: $0.used) == 0 }.map(\.questionID))
+        let new = questionIDs.filter { !given.contains($0) && study.discussed.last($0).map { now.days(since: $0) != 0 } ?? true }
+        if !new.isEmpty { _ = goOver(new) }
+    }
+
+    /// Its questions wait, and nothing about her studies is sent to ChatGPT meanwhile. Asks the saved section itself each time. The answer is
+    /// also yes while that or her saved answers can't be read, and then it tries again until they can.
+    var isInTimedSection: Bool {
+        // So that the screens ask again.
+        _ = changes
+        if isUnreadable || isBehind { return true }
+        if let isOpen = try? study.store.isInTimedSection() { return isOpen }
+        // Not right away, because a screen may be asking.
+        if asking == nil {
+            asking = Task { [weak self] in
+                self?.asking = nil
+                self?.reload()
+            }
+        }
         return true
     }
 

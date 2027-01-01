@@ -46,7 +46,7 @@ struct GapStartPage: View {
         .onAppear { if material == nil { material = gaps.material(topicID) } }
         // The lessons can still be loading right after the app opens.
         .onChange(of: guided.lessons.count) { material = gaps.material(topicID) }
-        .sheet(item: $shown) { GapSharedSheet(material: $0.material, request: $0.request).preferredColorScheme(.light).tint(.evergreen).staysOpenAtFirst() }
+        .sheet(item: $shown, onDismiss: gaps.closedShown) { GapSharedSheet(material: $0.material, request: $0.request).preferredColorScheme(.light).tint(.evergreen).staysOpenAtFirst() }
     }
 
     private func plan(_ material: GapMaterial) -> some View {
@@ -211,7 +211,7 @@ struct GapSharedSheet: View {
                         Text("\(item.isCard ? "Card" : "Question") · \(index + 1) of \(material.missed.count)").eyebrow()
                         StudyText(item.prompt)
                         ForEach(item.options, id: \.self) { StudyText("• " + $0).font(.subheadline) }
-                        line("You \(item.isCard ? "typed" : "chose")", item.chosen ?? (item.sawAnswer ? "You asked to see the answer" : "Only that you missed it"))
+                        line(item.isCard ? "Your answer" : "You chose", item.chosen ?? (item.sawAnswer ? "You asked to see the answer" : "Only that you missed it"))
                         if !item.answer.isEmpty { line("Right answer", item.answer) }
                         line("Explanation", item.explanation)
                         if let idea = item.idea { line("Idea", idea) }

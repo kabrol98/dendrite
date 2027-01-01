@@ -11,6 +11,8 @@ final class QuestionRun {
     private(set) var note: String?
     private(set) var ids: [String]
     private(set) var index: Int
+    /// She went on from the last one.
+    private var isOver = false
     /// Chosen and not checked yet.
     private(set) var picked: String?
     private let practice: PracticeModel
@@ -50,9 +52,12 @@ final class QuestionRun {
         (self.picked, note) = (nil, nil)
     }
 
+    /// The explanation of a checked one is on screen, perhaps since an earlier day.
+    func showedAnswers() { if !isOver, let question, answer != nil { practice.showedAnswers([question.id]) } }
+
     /// False once there are no more.
     func next() -> Bool {
-        guard answer != nil, !isLast else { return false }
+        guard answer != nil, !isLast else { isOver = answer != nil; return false }
         (index, picked, note) = (index + 1, nil, nil)
         onMove()
         return true
@@ -60,8 +65,9 @@ final class QuestionRun {
 
     /// While it was closed, a question could be hidden or answered elsewhere. That one is left out, and another can take its place.
     func settle(_ more: (Int) -> [String]) {
-        let used = practice.bank.used { _ in true }, count = ids.count
-        let kept = ids.filter { answer($0) != nil || practice.bank.question($0) != nil && !used.contains($0) }
+        guard !practice.isUnreadable else { return }
+        let unused = Set(practice.bank.unused.map(\.id)), count = ids.count
+        let kept = ids.filter { answer($0) != nil || unused.contains($0) }
         guard kept != ids else { return }
         ids = kept + more(count).filter { !kept.contains($0) }.prefix(count - kept.count)
         index = ids.firstIndex { answer($0) == nil } ?? max(0, ids.count - 1)
@@ -169,10 +175,16 @@ final class GapSession {
     private func say(_ text: String) { spoken = Spoken(number: (spoken?.number ?? 0) + 1, text: text) }
     /// What is on the page has been recorded as seen.
     private var isRecorded = false
+    /// Her questions would look as if they were gone, so it waits.
+    var isUnreadable: Bool { practice.isUnreadable }
     /// The page would show right answers that could not be recorded as seen, so it waits. `opened` tries again.
     var isHeldBack: Bool { !isRecorded && [.mixUp, .fix, .review].contains(place.step) }
+    /// Something else is on screen in place of the step, so nothing may act on it, by key either.
+    var isCovered: Bool { isUnreadable || isGivingAway || isHeldBack }
     /// Changes when a reply is no longer wanted.
     @ObservationIgnored private var round = 0
+    /// A timed section opened before the request went out. It is sent once she is back here.
+    @ObservationIgnored private var isPaused = false
 
     private let study: StudyModel
     private let practice: PracticeModel
@@ -231,6 +243,18 @@ final class GapSession {
     }
     /// For the ways back to it: "Working on your gaps · step 2 of 4, fix it".
     var position: String { "Working on your gaps · step \(stepIndex + 1) of \(steps.count), \(steps[stepIndex].lowercasedFirst)" }
+
+    /// Roughly what is left, of `WeekPlanner.gapSeconds` at most.
+    var secondsLeft: Int {
+        let all = WeekPlanner.gapSeconds, questions = (Self.newQuestions + 1) * WeekPlanner.questionSeconds
+        return switch place.step {
+        case .mixUp, .lesson: all
+        case .fix: all * 2 / 3
+        case .review: min(all, (material.missed.count - place.item) * WeekPlanner.questionSeconds + questions)
+        case .questions: max(1, (run?.ids.count ?? 0) - (run?.index ?? 0)) * WeekPlanner.questionSeconds
+        case .end: 0
+        }
+    }
 
     /// What she sent last, while there is no reply to it.
     var pendingText: String? {
@@ -349,7 +373,7 @@ final class GapSession {
 
     /// One request, and one more if the reply can't be used.
     private func ask(_ pending: Pending) {
-        guard !isWaiting, isCurrent, place.way == .tutor, place.sharing == nil, !isGivingAway else { return }
+        guard !isWaiting, isCurrent, place.way == .tutor, place.sharing == nil, !isCovered, !practice.isInTimedSection else { return }
         change { $0.pending = pending }
         (trouble, isWaiting) = (nil, true)
         round += 1
@@ -361,6 +385,7 @@ final class GapSession {
                 await gaps?.load()
                 for _ in 0..<2 {
                     guard self.round == round, isCurrent else { return }
+                    guard !practice.isInTimedSection else { (trouble, isPaused) = (nil, true); break }
                     // Before every request, since she can hide something while she waits.
                     guard maySend() else { trouble = nil; break }
                     var text = ""
@@ -380,7 +405,10 @@ final class GapSession {
                         break
                     } catch let error as GapFault { fault = error }
                 }
-            } catch let error as Failure { trouble = Self.trouble(error) } catch {}
+            } catch let error as Failure {
+                isPaused = error.kind == .busy && practice.isInTimedSection
+                trouble = isPaused ? nil : Self.trouble(error)
+            } catch {}
             guard self.round == round else { return }
             // She has to agree again, and the page says why.
             if place.pending == nil { trouble = nil }
@@ -463,19 +491,26 @@ final class GapSession {
 
     /// Her screen opened. What is on it shows right answers, so those wait another day. If that can't be saved, nothing is shown or sent.
     func opened() {
-        guard isCurrent, !isGivingAway, markSeen() else { return }
+        guard isCurrent, !isUnreadable, !isGivingAway, markSeen() else { return }
         if place.step == .mixUp, place.sharing == nil, place.opening == nil, place.pending == nil { ask(.opening) }
-        if place.step == .questions { settleQuestions() }
+        if place.step == .questions { settleQuestions(); showedAnswers() }
+        if isPaused, !practice.isInTimedSection, let pending = place.pending { isPaused = false; ask(pending) }
+    }
+
+    /// Her screen is still open on another day. If that can't be saved, the page is held back from then on.
+    func showedAnswers() {
+        guard isCurrent, !isCovered else { return }
+        if place.step == .questions { if gaps?.blocking == nil { run?.showedAnswers() } } else { isRecorded = markSeen() }
     }
 
     /// Records what the page shows, or what it is about to show. False if that could not be saved.
     private func markSeen(in step: Step? = nil, item: Int? = nil) -> Bool {
         let seen: [String] = switch step ?? place.step {
-        case .mixUp, .fix: material.missed.map(\.id)
-        case .review: material.missed.prefix((item ?? place.item) + 1).map(\.id)
+        case .mixUp, .fix: material.missed.shownIDs(study)
+        case .review: Array(material.missed.prefix((item ?? place.item) + 1)).shownIDs(study)
         case .lesson, .questions, .end: []
         }
-        let today = study.now(), new = seen.filter { id in study.discussed.last(id).map { $0.localDay != today.localDay } ?? true }
+        let now = study.now(), new = seen.filter { id in study.discussed.last(id).map { now.days(since: $0) != 0 } ?? true }
         guard new.isEmpty || practice.goOver(new) else { return false }
         isRecorded = true
         return true
@@ -543,7 +578,7 @@ final class GapSession {
     // MARK: New questions
 
     func startQuestions() {
-        guard place.step != .questions, place.step != .end else { return }
+        guard !isUnreadable, place.step != .questions, place.step != .end else { return }
         let ids = newQuestions(Self.newQuestions)
         change { ($0.step, $0.questions, $0.question, $0.pending, $0.sharing) = (.questions, ids, 0, nil, nil) }
         openQuestions()
@@ -573,7 +608,7 @@ final class GapSession {
 
     /// The end page is not kept: what it shows is in Progress and in the reviews.
     func finish() {
-        guard place.step != .end else { return }
+        guard !isUnreadable, place.step != .end else { return }
         change { $0.step = .end }
         gaps?.finished(self)
     }

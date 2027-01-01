@@ -24,6 +24,7 @@ final class GuidedLessonShelf {
     private let study: StudyModel
     private let generation: Int
     @ObservationIgnored private var models: [String: GuidedLessonModel] = [:]
+    @ObservationIgnored private var loading: Task<[GuidedLesson], Never>?
     private static let key = "lessons.open"
 
     init(study: StudyModel) {
@@ -35,7 +36,11 @@ final class GuidedLessonShelf {
     /// Reads 139 files, so it stays off the main thread. Nothing needs a lesson while the app opens.
     func load() async {
         guard lessons.isEmpty, let library = study.factCards else { return }
-        lessons = await Task.detached(priority: .userInitiated) { Self.bundled(library) }.value
+        // Your week asks for them too, while the app opens.
+        let work = loading ?? Task.detached(priority: .userInitiated) { Self.bundled(library) }
+        loading = work
+        let loaded = await work.value
+        if lessons.isEmpty { lessons = loaded }
     }
 
     nonisolated static func bundled(_ library: CardLibrary) -> [GuidedLesson] {
@@ -92,7 +97,7 @@ final class GuidedLessonShelf {
 /// and nothing is sent.
 @MainActor @Observable
 final class GuidedLessonModel {
-    struct Reply: Equatable {
+    struct Reply: Hashable {
         enum Kind { case wrong, right, shown }
         let kind: Kind
         let text: String

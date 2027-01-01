@@ -23,7 +23,7 @@ struct LessonPage: View {
                     HStack { title; Spacer(); controls.fixedSize(horizontal: true, vertical: false) }
                     VStack(alignment: .leading, spacing: 12) { title; controls }
                 }
-                Columns(ratio: 1.3) { lesson.ignoresTapsAtFirst(tutor.progress) } trailing: { scratchpad }
+                Columns(ratio: 1.3) { lesson.ignoresTapsAtFirst(tutor.progress).keys(tutor.questionKeys, shown: tutor.progress.answers) } trailing: { scratchpad }
                 Conversation(study: study, account: account, tutor: tutor, connect: { navigation.sheet = .profile }) { withAnimation { scroll.scrollTo(Conversation.composerID, anchor: .bottom) } }
             }
             // An explanation or hint can open below the edge of the screen.
@@ -162,6 +162,29 @@ struct Reply: View {
     }
 }
 
+extension TutorChat {
+    /// A reply can finish just before the press, so each key looks again and does only what it is listed for.
+    func chatKeys(canSend: @escaping @MainActor () -> Bool, send: @escaping @MainActor () -> Void) -> [KeyAction] {
+        if isReplying {
+            let stop = { @MainActor in if self.isReplying { self.cancel() } }
+            return [KeyAction(title: "Stop the reply", key: .return, modifiers: .command, run: stop), .escape("Stop the reply", stop)]
+        }
+        return canSend() ? [KeyAction(title: "Send", key: .return, modifiers: .command) { if !self.isReplying, canSend() { send() } }] : []
+    }
+}
+
+extension TutorModel {
+    /// For the question that is open. One key answers it, as one tap does.
+    var questionKeys: [KeyAction] {
+        let open = switch lesson {
+        case .operons: lesson.steps.dropFirst(solvedCount).first
+        case .geneExpression: lesson.steps.prefix(progress.showsFollowUp ? 2 : 1).first { progress.answers[$0.id] == nil }
+        }
+        if let open { return KeyAction.answers(open.options.map(\.id), grades: true) { self.answer(open, $0) } }
+        return lesson == .geneExpression && !progress.showsFollowUp ? KeyAction.go("Try a follow-up", showFollowUp) : []
+    }
+}
+
 private extension LessonStep { var replyID: String { "reply." + id } }
 
 private struct StepView: View {
@@ -246,6 +269,7 @@ struct Conversation: View {
             if tutor.usesHistory { Button("See which topics \(study.preferences.tutorName) can use", systemImage: "point.3.connected.trianglepath.dotted") { navigation.openConnections() }.buttonStyle(.quiet) }
         }
         .card()
+        .keys(keys, shown: tutor.isReplying)
         .onChange(of: tutor.messages.last?.text) { showComposer() }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardDidShowNotification)) { _ in
             if isTyping { showComposer() }
@@ -271,8 +295,18 @@ struct Conversation: View {
         }
     }
 
+    private func sendOrStop() { if tutor.isReplying { tutor.cancel() } else { send() } }
+
+    private func send() {
+        isTyping = false
+        tutor.send()
+    }
+
+    private var keys: [KeyAction] { tutor.chatKeys(canSend: { canSend }, send: send) }
+
     private var canReach: Bool { isConnected && !network.isOffline }
-    private var canPress: Bool { tutor.isReplying || (canReach && tutor.canSend && account.activity == nil) }
+    private var canSend: Bool { canReach && tutor.canSend && account.activity == nil }
+    private var canPress: Bool { tutor.isReplying || canSend }
 
     private var composer: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -287,12 +321,12 @@ struct Conversation: View {
             HStack(alignment: .bottom, spacing: 6) {
                 TextField(tutor.placeholder, text: $tutor.draft, axis: .vertical)
                     .lineLimit(2...8).padding(14)
-                    .focused($isTyping).accessibilityIdentifier("tutor-draft")
-                Button { if tutor.isReplying { tutor.cancel() } else { isTyping = false; tutor.send() } } label: {
+                    .focused($isTyping).leavesWithEscape().accessibilityIdentifier("tutor-draft")
+                Button(action: sendOrStop) {
                     Image(systemName: tutor.isReplying ? "stop.fill" : "arrow.up").font(.body.weight(.bold)).foregroundStyle(.white)
                         .frame(width: 44, height: 44).background(Color.evergreen.opacity(canPress ? 1 : 0.4), in: .circle)
                 }
-                .buttonStyle(.plain).hoverEffect().disabled(!canPress).keyboardShortcut(.return)
+                .buttonStyle(.plain).hoverEffect().disabled(!canPress)
                 .accessibilityLabel(tutor.isReplying ? "Stop" : "Send").padding(8)
                 // Stop takes the place of Send.
                 .ignoresTapsAtFirst(tutor.isReplying)

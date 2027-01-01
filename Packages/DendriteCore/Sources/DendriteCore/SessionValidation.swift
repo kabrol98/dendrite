@@ -92,11 +92,11 @@ public struct SessionScreen: Sendable {
     public private(set) var dropped: [SessionDrop] = []
 
     /// Screens the draft. Options are shuffled, because models favor some positions for the right answer.
-    /// A draft that repeats one of the request's existing prompts is dropped.
+    /// A draft that repeats one of the request's existing or held prompts is dropped.
     public init(_ draft: SessionDraft, for request: SessionRequest, returned: [String], using random: inout some RandomNumberGenerator) {
         let pages = Set(returned.compactMap(SourcePolicy.canonical))
         var kept: [SessionQuestion] = []
-        var seen = Set(request.existing.map(Self.wording))
+        var seen = Set((request.existing + request.held).map(Self.wording))
         // The report shows this text, and no later pass sees it, so only our own names are used.
         let names = Dictionary(request.subtopics.map { (Self.wording($0), $0) }) { first, _ in first }
         for item in draft.questions {
@@ -192,7 +192,7 @@ public struct SessionScreen: Sendable {
     }
 
     /// Two prompts with the same wording repeat each other, whatever their case and punctuation.
-    private static func wording(_ text: String) -> String { comparable(text).lowercased() }
+    static func wording(_ text: String) -> String { comparable(text).lowercased() }
 
     /// What two texts are compared by, so that ones that look the same count as the same.
     static func comparable(_ text: String) -> String {
@@ -207,11 +207,11 @@ public struct SessionScreen: Sendable {
 
     private static func checkID(_ index: Int) -> String { "q\(index + 1)" }
 
-    /// Every source must match a returned page. One bad source rejects the lot.
+    /// The sources that match a returned page. Any other is left out, so only pages that were really found are ever shown. `nil` if none is left.
     private static func match(_ written: [WrittenSource], _ pages: Set<URL>) -> [SessionSource]? {
         var sources: [SessionSource] = []
         for source in written {
-            guard let url = SourcePolicy.canonical(source.url), pages.contains(url) else { return nil }
+            guard let url = SourcePolicy.canonical(source.url), pages.contains(url) else { continue }
             if !sources.contains(where: { $0.url == url }) {
                 sources.append(SessionSource(title: SourcePolicy.siteName(url), url: url))
             }

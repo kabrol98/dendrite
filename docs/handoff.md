@@ -1,4 +1,4 @@
-# Handoff, 2026-12-31
+# Handoff, 2027-01-01
 
 For the agent continuing Dendrite on another Mac. This file is public: keep personal details, dates of travel, account details and signing IDs out of it. The owner will supply those in chat.
 
@@ -21,11 +21,15 @@ For the agent continuing Dendrite on another Mac. This file is public: keep pers
 | Topic connections and review reasons | The student can rename and connect topics, and sees why each recall card is showing and what is coming up. Tried in the simulator only. | [App](../ios/README.md#code-map) |
 | Topic map and fact cards | 452 topics and 1,245 cards across all 31 categories, pending human review. Each card is tied to an OpenStax passage, and 786 are marked core. Every set had a blind check and a second model's review, and [the fixes are in](../curriculum/cards/review.md). Recall schedules the core cards and lets the student browse the rest. Tried in the simulator only. | [Cards](../curriculum/cards/README.md), [app](tasks/004-fact-cards.md) |
 | Question bank | 2,076 questions, about 15 for each of 140 broad topics, pending human review. Two models answered each one without the key, and all were compared with published textbook exercises. | [Review sheet](../curriculum/questions_review.md), [sessions](tasks/003-question-bank.md) |
+| Science passages | 90 passages with 413 questions, 30 in each science section, with charts and tables. Opens from Study session. Tried in the simulator only. | [Rules](tasks/009-passages.md), [format](../curriculum/passages.md) |
+| Your week | Suggests what to do each day from weak topics, logged mistakes and exam dates, with a 10-question check-up. She can swap or skip its suggestions. Tried in the simulator only. | [Rules](learning.md#your-week) |
+| Timed sections | One science section against the clock, full or half length, with results by passage and topic and no score. Opens from Study session. Tried in the simulator only. | [Rules](tasks/010-timed-sections.md) |
 | Recall and Tutor by topic | One daily review joins facts, amino acids and functional groups. Any topic can be practiced on its own, and has its own saved tutor chat. Tried in the simulator, with the fake tutor only. | [Rules](learning.md#one-daily-review) |
 | Guided lessons | 139 lessons of 5 to 10 minutes, one for every broad topic but Functional groups, with 40 pictures. Source-checked by two models, not by a person. Tried in the simulator only. | [Rules](learning.md#guided-lessons), [format](../curriculum/lessons_guide.md) |
-| Working on a gap | Finds a weak topic, helps fix the mix-up with the tutor, a lesson or alone, then asks new questions. Tried in the simulator, with the fake tutor only. | [Rules](learning.md#working-on-a-gap), [tutor](tutor.md#working-on-a-gap) |
-| Question top-ups | Off until the student turns them on. Adds source-checked questions made in three ChatGPT requests. Has only run against a fake provider. | [Top-ups](tasks/007-question-top-ups.md), [generator](tasks/002-study-sessions.md) |
+| Working on a gap | Finds a weak topic, helps fix the mix-up with the tutor, a lesson or alone, then asks new questions. Tried with real ChatGPT in 160 made-up conversations, with no serious problem found, and in the simulator with the fake tutor. | [Rules](learning.md#working-on-a-gap), [tutor](tutor.md#working-on-a-gap) |
+| Question top-ups | Off until the student turns them on. Adds source-checked questions made in three ChatGPT requests. One live run made 50 questions: every key was right, but 18 needed edits, so a person should review them first. | [Top-ups](tasks/007-question-top-ups.md), [generator](tasks/002-study-sessions.md) |
 | Feature tour | Six short steps on a new install, after an update and after a restore: settings, then what the app can do. Tried in the simulator only. | [Rules](../ios/README.md#feature-tour) |
+| Hardware keyboard | Every main flow works with keys. Tried in the simulator only, on iPadOS 27. | [Shortcuts](../ios/README.md#hardware-keyboard) |
 | What’s new | One line on Today after an update, leading to what was added. Also in Profile. Tried in the simulator only. | [Rules](../ios/README.md#whats-new) |
 | Sharing progress | The student can share a summary and a data file by hand. Nothing is sent without her tap. Tried in the simulator only. | [What’s in them](../ios/README.md#sharing-progress) |
 | Backup export and import | Saving and restoring work on an iPad. Restoring after a reinstall has only been tried in the simulator, and restoring under another bundle ID is untested. | [Stored data](../ios/README.md#stored-data) |
@@ -41,7 +45,7 @@ Done on both iPads. [The results](tasks/000-results.md) list what is still unkno
 ## Next work
 
 1. **Move the student to TestFlight.** It installs beside the test build, so her history moves with a backup. It needs the student's iPad, which is available only for a short time.
-2. **Test** with VoiceOver, a hardware keyboard and iPadOS 17.
+2. **Test** with VoiceOver, a keyboard case and iPadOS 17.
 
 ## Decisions already made
 

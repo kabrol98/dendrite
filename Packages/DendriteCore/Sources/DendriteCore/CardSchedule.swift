@@ -179,7 +179,7 @@ public struct CardSchedule: Sendable {
 
     /// A right answer to a card she had just gone over. It proves nothing, so it earns nothing here and the card's review stays as it
     /// was. Only a first answer starts the reviews all the same, or the card would never come back.
-    private func isAfterSeeing(_ answer: FactReview) -> Bool {
+    public func isAfterSeeing(_ answer: FactReview) -> Bool {
         answer.review.outcome == .success && isHeld(answer.cardID, at: answer.moment)
     }
 
@@ -210,6 +210,20 @@ public struct CardSchedule: Sendable {
     }
     /// Started, and no longer core. It keeps coming up, but doesn't count as a core card.
     public func isKept(_ card: FactCard) -> Bool { card.wasCore && !card.isCore && seen.contains(card.id) }
+
+    /// Equation and pathway cards on a topic that she last rated "Missed it", the latest last. They have no typed answer, so topic labels
+    /// leave them out. As for those, a rating counts only if she hadn't seen the answer that day.
+    public func ratedMissed(topicID: String) -> [String] {
+        var (last, missed) = ([String: StudyMoment](), [String]())
+        for review in record.reviews {
+            guard let card = card(review.cardID), card.isDrill, !card.isTyped, card.topicID == topicID, isScheduled(card) else { continue }
+            defer { last[card.id] = review.moment }
+            guard last[card.id].map({ TopicStrengths.isLaterDay(review.moment, than: $0) }) ?? true, !isHeld(card.id, at: review.moment) else { continue }
+            missed.removeAll { $0 == card.id }
+            if review.response == .rated(.missed) { missed.append(card.id) }
+        }
+        return missed.suffix(TopicStrengths.latest)
+    }
 
     /// Facts with a mark, the latest first. A hidden card is listed as hidden only.
     public func cards(marked mark: FactMark) -> [RecallCard] {
@@ -367,14 +381,17 @@ public struct CardSchedule: Sendable {
 
     /// In how many days each review is expected: 0 if it is offered today, otherwise when it is due, or the first day after
     /// that with time for it.
-    public func reviewDays(_ offer: Offer, at now: StudyMoment, order: CardOrder? = nil) -> [String: Int] {
+    /// - Parameter resting: days from today on which she is expected to do none. What is due then waits for the next other day.
+    public func reviewDays(_ offer: Offer, at now: StudyMoment, order: CardOrder? = nil, resting: Set<Int> = []) -> [String: Int] {
         let order = order ?? cards.order, waiting = Set(offer.waiting)
-        var days = Dictionary(uniqueKeysWithValues: offer.due.map { ($0, 0) })
-        var carried = pending.filter { waiting.contains($0.cardID) }
-        var coming = Dictionary(grouping: pending.filter { days[$0.cardID] == nil && !waiting.contains($0.cardID) }) { max(1, $0.daysUntilDue(at: now)) }
+        let offered = Set(offer.due), rests = resting.contains(0)
+        var days = rests ? [:] : Dictionary(uniqueKeysWithValues: offer.due.map { ($0, 0) })
+        var carried = pending.filter { waiting.contains($0.cardID) || rests && offered.contains($0.cardID) }
+        var coming = Dictionary(grouping: pending.filter { !offered.contains($0.cardID) && !waiting.contains($0.cardID) }) { max(1, $0.daysUntilDue(at: now)) }
         var day = 1
         while !carried.isEmpty || !coming.isEmpty {
             let reviews = carried + (coming.removeValue(forKey: day) ?? [])
+            if resting.contains(day) { carried = reviews; day += 1; continue }
             var left = Self.dailySeconds
             let today = inOrder(reviews, at: now, after: day, order).prefix { left -= Self.seconds(card($0), isNew: false); return left >= 0 }
             for id in today { days[id] = day }

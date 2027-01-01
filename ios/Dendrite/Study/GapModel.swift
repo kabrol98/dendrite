@@ -24,15 +24,16 @@ final class GapModel {
             let (questions, cards) = (standing.questions, standing.cards)
             let parts = [(questions, "question"), (cards, "card")].filter { $0.0.total > 0 }.map { "\($0.0.correct) of \(TopicCatalog.items($0.0.total, $0.1))" }
             let right = parts.isEmpty ? "No answers without help yet." : parts.joined(separator: " and ") + " right" + (kind == .work ? ", without help." : " without help.")
-            return kind == .work ? right : right + " Dendrite needs \(TopicStrengths.minimumAnswers) answers to say more."
+            return kind == .work ? right + (onPassages == 0 ? "" : " \(onPassages) missed on science passages \(onPassages == 1 ? "comes" : "come") back in study sessions instead, with the passage.") : right + " Dendrite needs \(TopicStrengths.minimumAnswers) answers to say more."
         }
+        /// Missed passage questions. They count above, but aren't gone over here.
+        private var onPassages: Int { standing.missed.count { if case .question(let id) = $0 { Passage.id(ofQuestion: id) != nil } else { false } } }
         /// "1 missed on a practice exam: reasoning slip."
         var exam: String? {
             guard standing.examMistakes > 0 else { return nil }
             return "\(standing.examMistakes) missed on \(standing.exams == 1 ? "a practice exam" : "\(standing.exams) practice exams"): \(standing.examReasons.map(\.title.lowercasedFirst).joined(separator: ", "))."
         }
         var start: String { kind == .work ? "Work on it" : "Answer \(TopicCatalog.items(newQuestions, "question"))" }
-        var time: String { kind == .work ? "About 15 min" : "About \(newQuestions + 1) min" }
     }
 
     private let study: StudyModel
@@ -49,8 +50,7 @@ final class GapModel {
     /// The idea each question and card tests. Empty until loaded, and while there are no tags.
     var ideas: [StudyIdeas] = []
     @ObservationIgnored private var hasLoadedIdeas = false
-    /// The day each topic was put off or finished, as `yyyy-MM-dd`.
-    private var putOff: [String: String]
+    /// The day each topic was finished, as `yyyy-MM-dd`.
     private var done: [String: String]
     /// Set by a restore, so that a session from the backup isn't taken for one she agreed to here.
     static let restoredKey = "gaps.restored"
@@ -58,12 +58,13 @@ final class GapModel {
     private var isMarked = false
     private var hasRebuilt = false
     @ObservationIgnored private var restoredDraftsGone = false
-    private static let putOffKey = "gaps.notToday", doneKey = "gaps.finished"
+    private static let doneKey = "gaps.finished"
+    /// What "See exactly what's sent" shows while it is open.
+    @ObservationIgnored private var onSheet: GapMaterial?
 
     init(study: StudyModel, practice: PracticeModel, strengths: TopicStrengthModel, guided: GuidedLessonShelf, service: any TutorService) {
         (self.study, self.practice, self.strengths, self.guided, self.service) = (study, practice, strengths, guided, service)
         generation = study.generation
-        putOff = study.load(Self.putOffKey) ?? [:]
         done = study.load(Self.doneKey) ?? [:]
         // If it can't even be read, it is taken as set.
         do { isMarked = try study.store.setting(Self.restoredKey) != nil } catch { isMarked = true }
@@ -134,30 +135,25 @@ final class GapModel {
         let left = practice.bank.standing(standing.id, at: study.now()), new = min(left.unused, GapSession.newQuestions)
         if standing.strength == .needsWork {
             let items = MissedItems(study: study, bank: practice.bank, lessons: guided.lessons, ideas: ideas)
-            return left.unused + left.due > 0 && standing.missed.contains { items.item($0) != nil } ? Offer(kind: .work, standing: standing, newQuestions: new) : nil
+            return left.unused + left.due > 0 && items.missed(standing).contains { items.item($0) != nil } ? Offer(kind: .work, standing: standing, newQuestions: new) : nil
         }
         return standing.strength == .notEnough && standing.examMistakes > 0 && new > 0 ? Offer(kind: .check, standing: standing, newQuestions: new) : nil
     }
 
-    /// The one topic Today offers: needing work, with the lowest share right. Otherwise one to check.
-    var suggestion: Offer? {
-        guard let all = strengths.strengths else { return nil }
-        let standings = all.toWorkOn.filter { putOff[$0.id] != today }
-        let weak = standings.enumerated().filter { $0.element.strength == .needsWork }.sorted { ($0.element.share ?? 1, $0.offset) < ($1.element.share ?? 1, $1.offset) }.map(\.element)
-        return weak.lazy.compactMap(offer).first ?? standings.lazy.filter { $0.strength == .notEnough }.compactMap(offer).first
+    /// Topics that Your week can plan work on. It chooses among them, and keeps what she skipped.
+    var toPlan: Set<String> { Set(strengths.strengths?.weakest.compactMap(offer).map(\.id) ?? []) }
+    /// Topics finished today.
+    var finishedToday: Set<String> { Set(done.filter { $0.value == today }.keys) }
+    /// Whether there is something to go over, also once today's answers changed the label.
+    func canStart(_ topicID: String) -> Bool {
+        let items = MissedItems(study: study, bank: practice.bank, lessons: guided.lessons, ideas: ideas)
+        return standing(topicID).map { items.missed($0).contains { items.item($0) != nil } } ?? false
     }
 
-    /// For a topic's own page and Progress, where "Not today" doesn't hide it.
+    /// For a topic's own page and Progress.
     func offer(on topicID: String) -> Offer? { standing(topicID).flatMap(offer) }
 
     func standing(_ topicID: String) -> TopicStrengths.Standing? { strengths.strengths?.standings.first { $0.id == topicID } }
-
-    func notToday(_ offer: Offer) {
-        putOff = putOff.filter { $0.value == today }
-        putOff[offer.id] = today
-        study.save(Self.putOffKey, putOff)
-        notice = "\(offer.name) is hidden until tomorrow. It’s still in Progress."
-    }
 
     func newQuestions(on topicID: String, after missed: [MissedItem], count: Int) -> [String] {
         MissedItems(study: study, bank: practice.bank, lessons: guided.lessons, ideas: ideas).newQuestions(on: topicID, after: missed, count: count)
@@ -170,7 +166,7 @@ final class GapModel {
     /// What the session would be about, and what would be shared. `nil` if nothing that was missed can be shown.
     func material(_ topicID: String) -> GapMaterial? {
         guard let standing = standing(topicID) else { return nil }
-        let missed = MissedItems(study: study, bank: practice.bank, lessons: guided.lessons, ideas: ideas).inOrder(standing.missed)
+        let items = MissedItems(study: study, bank: practice.bank, lessons: guided.lessons, ideas: ideas), missed = items.inOrder(items.missed(standing))
         return missed.isEmpty ? nil : GapMaterial(topicID: topicID, topic: standing.topic.name, missed: missed, examReasons: standing.examReasons.map(\.title), lesson: guided.lesson(on: topicID).map(GapMaterial.Lesson.init))
     }
 
@@ -187,19 +183,24 @@ final class GapModel {
     /// What "See exactly what's sent" shows. It holds right answers, so the items are recorded as gone over first. `nil` if that could not
     /// be saved, or while a study session is open that can ask one of them.
     func shown(_ material: GapMaterial) -> GapShown? {
-        guard study.generation == generation, blocking == nil, practice.goOver(material.missed.map(\.id)) else { return nil }
+        guard study.generation == generation, blocking == nil, practice.goOver(material.missed.shownIDs(study)) else { return nil }
+        onSheet = material
         return GapShown(material: material, request: firstRequest(material))
     }
+
+    func closedShown() { onSheet = nil }
+    /// It is still open on another day.
+    func showedAnswers() { if study.generation == generation, let onSheet { practice.showedAnswers(onSheet.missed.shownIDs(study)) } }
 
     /// Another study session has to be finished first, since both could ask the same question.
     var blocking: String? { practice.openName }
 
     /// Starts on exactly this material, in place of one on another topic. Its saved answers stay. False if nothing started.
     func start(_ material: GapMaterial, _ way: GapSession.Way) -> Bool {
-        guard study.generation == generation, isReady, blocking == nil, !material.missed.isEmpty else { return false }
+        guard study.generation == generation, isReady, blocking == nil, !practice.isInTimedSection, !material.missed.isEmpty else { return false }
         // First, so that nothing is shared or shown that could come back today as if it were fresh.
         let shown = way == .tutor ? material.missed : way == .alone ? Array(material.missed.prefix(1)) : []
-        if !shown.isEmpty, !practice.goOver(shown.map(\.id)) { return false }
+        if !shown.isEmpty, !practice.goOver(shown.shownIDs(study)) { return false }
         let before = standing(material.topicID)?.answers
         let place = GapSession.Place(
             id: PracticeSession.newGapID(UUID().uuidString), material: material, rightBefore: before?.correct ?? 0, answeredBefore: before?.total ?? 0, started: today,
@@ -225,7 +226,7 @@ final class GapModel {
     }
 
     func finished(_ session: GapSession) {
-        guard holds(session) else { return }
+        guard holds(session), !practice.isUnreadable else { return }
         done = done.filter { $0.value == today }
         done[session.topicID] = today
         study.save(Self.doneKey, done)
@@ -244,6 +245,10 @@ final class GapModel {
 
     /// A few new questions, to see whether there is a gap. They are ordinary answers, so there is no place to save.
     func check(_ topicID: String, count: Int = GapSession.newQuestions) -> QuestionRun {
-        QuestionRun("check.\(UUID().uuidString)", newQuestions(on: topicID, after: [], count: min(count, GapSession.newQuestions)), practice: practice)
+        let run = QuestionRun("check.\(UUID().uuidString)", newQuestions(on: topicID, after: [], count: min(count, GapSession.newQuestions)), practice: practice)
+        checking = run
+        return run
     }
+    /// The one on screen, which its page holds.
+    @ObservationIgnored private(set) weak var checking: QuestionRun?
 }

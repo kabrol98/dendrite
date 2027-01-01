@@ -37,6 +37,8 @@ enum SessionFailure: Error, Equatable {
 
 struct SessionGenerator: Sendable {
     let inference: InferenceClient
+    /// Runs before each request, and stops by throwing.
+    var willSend: @MainActor @Sendable () throws -> Void = {}
 
     func make(_ request: SessionRequest, model: String, onStage: @MainActor (SessionStage) -> Void) async throws -> StudySession {
         await onStage(.drafting)
@@ -56,7 +58,7 @@ struct SessionGenerator: Sendable {
         let (review, reviewPages): (SessionReview, _) = try await send(.review(SessionScreen.reviewQuestions(agreed)), model: model)
         let (questions, rejected) = SessionScreen.approved(agreed, by: review, returned: reviewPages)
         try require(questions.count, for: request.length)
-        return StudySession(request: request, questions: Array(questions.prefix(request.length.questions)), dropped: dropped + rejected)
+        return StudySession(request: request, questions: request.pick(questions), dropped: dropped + rejected)
     }
 
     private func require(_ kept: Int, for length: SessionLength) throws {
@@ -69,7 +71,11 @@ struct SessionGenerator: Sendable {
     /// Sends one request and returns its decoded answer with the pages the provider says it found.
     private func send<Answer: Decodable>(_ prompt: SessionPrompt, model: String) async throws -> (Answer, [String]) {
         let reply: ModelReply
-        do { reply = try await inference.generate(.session(prompt), model: model) { _ in } } catch let failure as Failure {
+        do {
+            // Before the sign-in may be renewed too.
+            try await willSend()
+            reply = try await inference.generate(.session(prompt), model: model, willSend: willSend) { _ in }
+        } catch let failure as Failure {
             inference.log.fail(failure)
             throw SessionFailure(failure)
         }

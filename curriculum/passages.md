@@ -2,7 +2,7 @@
 
 Original science passages, each an invented study with 4 to 7 questions. One JSON file per passage in `passages/`, named after its ID. Put nothing else in that folder. If it is empty or missing, there are no passages.
 
-The app has no screen for them yet, and doesn't ship the folder.
+The app ships the folder and shows them in [Science passage](../docs/tasks/009-passages.md).
 
 ## Format
 
@@ -52,7 +52,7 @@ Use real symbols, such as 10⁻³ and →. Never use Markdown or LaTeX. Never de
 | `scatter` | The same | `x` and `y` |
 | `bar` | Only `label` | `category` and `y`. Every series has the same categories in the same order. |
 
-`scale` is `linear` or `log`. On a log scale every value is above 0, and so is the low end of its error bar. `error` is how far the bar reaches each way, so the caption has to say what it shows. Give a quantity without a unit, such as pH, the unit `""`.
+`scale` is `linear` or `log`, and always `linear` for bars, which start at zero. On a log scale every value is above 0, and so is the low end of its error bar. `error` is how far the bar reaches each way, so the caption has to say what it shows. Give a quantity without a unit, such as pH, the unit `""`.
 
 ## Checks
 

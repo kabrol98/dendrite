@@ -18,6 +18,8 @@ import SwiftUI
     }()
     var exams: ExamPlanModel { plans.exams }
     lazy var practice = PracticeModel(study: study)
+    lazy var passages = PassageModel(practice: practice)
+    lazy var timed = TimedSectionModel(practice: practice)
     var plan: RecallPlan { plans.recall }
     lazy var drawings = DrawingChecker(study: study, service: account, network: network)
     lazy var review = RecallSession(.review, study: study, plan: plan, checker: drawings)
@@ -25,6 +27,7 @@ import SwiftUI
     lazy var topUps = TopUpModel(study: study, practice: practice, account: account)
     lazy var examLog = ExamLogPrompt(study: study, exams: exams)
     lazy var strengths = TopicStrengthModel(study: study, sessions: practice, exams: exams)
+    lazy var week = WeekModel(study: study, exams: exams, sessions: practice, recall: plan, guided: guided, session: session, gaps: gaps)
     lazy var tour = TourModel(study: study) { [unowned self] in hasStudied }
     lazy var whatsNew = WhatsNewModel(study: study, tour: tour) { hasStudied }
     /// Answers that can't be read are still answers.
@@ -92,12 +95,22 @@ struct RootView: View {
     private var practice: PracticeModel { models.practice }
     private var topUps: TopUpModel { models.topUps }
     private var tour: TourModel { models.tour }
+    private var timed: TimedSectionModel { models.timed }
+
+    /// Nothing may be sent, and no section is on screen: it can't be read whether one is open.
+    private var isLocked: Bool { timed.screen != .running && practice.isInTimedSection }
 
     private var isCompact: Bool { width == .compact || type.isAccessibilitySize }
 
     var body: some View {
+        // Asks the store, so only once.
+        let isLocked = isLocked
         VStack(spacing: 0) {
-            if tour.isShowing {
+            if timed.screen == .running {
+                TimedSectionPage(model: timed).ignoresTapsAtFirst(timed.screen)
+            } else if isLocked {
+                UnreadPage()
+            } else if tour.isShowing {
                 TourView(tour: tour, study: study, account: account, exams: exams, sessions: practice, backup: models.backup)
             } else {
                 if tour.isAside { TourBar(tour: tour) }
@@ -106,6 +119,23 @@ struct RootView: View {
         }
         // Opening a screen from the tour, or from a sheet over it, makes way for that screen.
         .onChange(of: navigation.moves) { tour.stepAside() }
+        // A section that ran out while the app was closed shows its results right away.
+        .onChange(of: timed.screen) { _, screen in
+            models.passages.reload()
+            if screen == .results, navigation.screen != .timed { navigation.openTimed() }
+            // None started while it was open.
+            if screen == .results { topUps.run() }
+        }
+        // What couldn't be read until now.
+        .onChange(of: [isLocked, practice.isUnreadable]) {
+            guard !isLocked, !practice.isUnreadable else { return }
+            models.passages.reload()
+            exams.refresh()
+            refreshCards()
+            topUps.run()
+            showedOvernight()
+            Task { await models.gaps.load() }
+        }
         // When only a bar is left of the keyboard, its frame changes but it never hides.
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { isKeyboardUp = Self.isOnScreenKeyboard($0) }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in isKeyboardUp = false }
@@ -123,12 +153,14 @@ struct RootView: View {
                 case .profile: ProfileSheet(study: study, account: account, topUps: topUps, tour: tour, news: WhatsNewList(items: models.whatsNew.all, model: models.whatsNew, sessions: practice, navigation: navigation), share: models.share)
                 case .exams: ExamPlanSheet(plan: exams, navigation: navigation)
                 case .whatsNew: WhatsNewSheet(list: WhatsNewList(items: models.whatsNew.unseen, model: models.whatsNew, sessions: practice, navigation: navigation))
+                case .shortcuts: ShortcutList()
                 case .share: ShareProgressSheet(model: models.share())
                 case .addExams: ExamPlanSheet(plan: exams, navigation: navigation, path: [.add])
                 case .examLog(let id): ExamPlanSheet(plan: exams, navigation: navigation, path: [.mistakes(id)])
                 case .question(let answered): QuestionTutorSheet(study: study, account: account, topUps: topUps, chat: models.chat(about: answered)).environment(navigation).environment(models.network)
                 }
             }
+            .closesWithEscape()
             .preferredColorScheme(.light).tint(.evergreen)
             .staysOpenAtFirst()
         }
@@ -139,6 +171,7 @@ struct RootView: View {
             // Made before anything is sent, so a limit the tutor meets is noted, and before the account is read, so that what she agreed
             // to share ends if it is gone.
             _ = (topUps, models.gaps)
+            models.catalog.prepareSearch()
             models.network.start()
             async let content: Void = models.gaps.load()
             await account.load()
@@ -155,14 +188,23 @@ struct RootView: View {
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
             exams.refresh()
             practice.refresh()
+            showedOvernight()
             refreshCards()
             topUps.run()
         }
+        // Back on a page that was left on an earlier day.
+        .onChange(of: navigation.screen) { showedOvernight() }
         // Session time stops under Profile and the other sheets.
-        .onChange(of: navigation.sheet != nil) { _, isCovered in practice.isCovered = isCovered }
+        .onChange(of: navigation.sheet != nil) { _, isCovered in
+            practice.isCovered = isCovered
+            // A question can also be opened a day after it was answered.
+            if isCovered { showedOvernight() }
+        }
         .onChange(of: scenePhase) { _, phase in
-            guard phase == .active else { practice.pause(); return }
+            guard phase == .active else { practice.pause(); timed.pause(); return }
+            timed.tick()
             practice.refresh()
+            showedOvernight()
             exams.refresh()
             refreshCards()
             topUps.run()
@@ -183,11 +225,44 @@ struct RootView: View {
             // Above the keyboard it would cover what is being typed.
             if isCompact, !isKeyboardUp { tabs.padding(.vertical, 6).frame(maxWidth: .infinity).background(Color.paper).overlay(alignment: .top) { Color.line.frame(height: 1) } }
         }
+        .keys(keys, isGeneral: true)
+    }
+
+    /// Works on every page. A question, card or lesson in progress isn't left for a search by accident.
+    private var keys: [KeyAction] {
+        let tabs = zip("1234", Destination.allCases).map { number, tab in
+            KeyAction(title: tab.rawValue, key: KeyEquivalent(number), modifiers: .command) { navigation.destination = tab }
+        }
+        let isBusy = switch navigation.screen {
+        case .review, .session, .guidedLesson, .gap, .gapCheck: true
+        case .practice: practice.screen == .question
+        case .passage: models.passages.screen == .question
+        default: false
+        }
+        return tabs + [KeyAction(title: "All shortcuts", key: "/", modifiers: .command) { navigation.sheet = .shortcuts }] + (isBusy ? [] : [KeyAction(title: "Search topics", key: "f", modifiers: .command) { navigation.openSearch() }])
+    }
+
+    /// Answers on the page that is open may be from an earlier day, and were seen today too. `practice` sees to its own.
+    private func showedOvernight() {
+        // Over whichever page it was opened from, and while that is locked.
+        if case .question(let answered) = navigation.sheet { practice.showedAnswers([answered.content.id]) }
+        guard timed.screen != .running, !isLocked, !tour.isShowing else { return }
+        switch navigation.screen {
+        case .passage: models.passages.showedAnswers()
+        case .timed: timed.showedAnswers()
+        case .review: practice.showedAnswers(models.review.shownSinceEarlierDay)
+        case .session: practice.showedAnswers(models.session.shownSinceEarlierDay)
+        case .gap: models.gaps.session?.showedAnswers()
+        case .gapStart: models.gaps.showedAnswers()
+        case .gapCheck: models.gaps.checking?.showedAnswers()
+        default: break
+        }
     }
 
     private func refreshCards() {
         models.review.refresh()
         models.session.refresh()
+        Task { await models.week.update() }
     }
 
     /// Not the shortcut bar of a hardware keyboard, nor another app's keyboard. One that is leaving keeps its height, but below the screen.
@@ -226,7 +301,7 @@ struct RootView: View {
 
     private func tabs(padding: CGFloat, isStacked: Bool = false) -> some View {
         HStack(spacing: 4) {
-            ForEach(Array(Destination.allCases.enumerated()), id: \.element) { index, item in
+            ForEach(Destination.allCases) { item in
                 let isSelected = navigation.destination == item
                 Button { navigation.destination = item } label: {
                     Group {
@@ -241,7 +316,6 @@ struct RootView: View {
                     .background(isSelected ? Color.chosen : .clear, in: .capsule).contentShape(.capsule)
                 }
                 .buttonStyle(.plain).hoverEffect()
-                .keyboardShortcut(KeyEquivalent(Character("\(index + 1)")))
                 .accessibilityAddTraits(isSelected ? .isSelected : [])
             }
         }
@@ -250,8 +324,11 @@ struct RootView: View {
     @ViewBuilder private var screen: some View {
         switch navigation.screen {
         case nil: firstPage
-        case .practice: PracticeView(model: practice, topUps: topUps)
+        case .practice: PracticeView(model: practice, topUps: topUps, passages: models.passages, timed: timed, week: models.week)
+        case .passage: PassageView(model: models.passages)
+        case .timed: TimedSectionView(model: timed)
         case .connections: TopicsScreen(study: study)
+        case .week: WeekPage(week: models.week, plan: models.plan, review: models.review)
         case .subject(let subject): SubjectPage(catalog: models.catalog, subject: subject)
         case .topic(let id, let exercise):
             TopicPage(study: study, plan: models.plan, session: models.session, practice: practice, catalog: models.catalog, guided: models.guided, topicID: id, exercise: exercise).id(navigation.screen)
@@ -273,7 +350,7 @@ struct RootView: View {
     @ViewBuilder private var firstPage: some View {
         switch navigation.destination {
         case .today:
-            TodayView(study: study, guided: models.guided, lessons: models.lessons, exams: exams, sessions: practice, plan: models.plan, review: models.review, session: models.session, catalog: models.catalog, examLog: models.examLog, gaps: models.gaps)
+            TodayView(study: study, guided: models.guided, lessons: models.lessons, exams: exams, sessions: practice, plan: models.plan, review: models.review, session: models.session, catalog: models.catalog, examLog: models.examLog, week: models.week, gaps: models.gaps, passages: models.passages)
         case .tutor: TutorHome(catalog: models.catalog, guided: models.guided, lessons: models.lessons)
         case .recall: RecallHome(study: study, plan: models.plan, review: models.review, session: models.session, catalog: models.catalog)
         case .progress: ProgressScreen(study: study, plan: models.plan, sessions: practice, strengths: models.strengths, gaps: models.gaps, guided: models.guided)
@@ -293,12 +370,15 @@ struct Page<Content: View>: View {
     @Environment(\.horizontalSizeClass) private var width
     @ViewBuilder var content: Content
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 22) { content }
-                .frame(maxWidth: 1120)
-                .padding(.horizontal, width == .compact ? 18 : 40)
-                .padding(.vertical, width == .compact ? 22 : 34)
-                .frame(maxWidth: .infinity)
+        ScrollViewReader { scroll in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 22) { content }
+                    .frame(maxWidth: 1120)
+                    .padding(.horizontal, width == .compact ? 18 : 40)
+                    .padding(.vertical, width == .compact ? 22 : 34)
+                    .frame(maxWidth: .infinity)
+            }
+            .environment(\.resultScroll, scroll)
         }
         .scrollDismissesKeyboard(.interactively)
     }

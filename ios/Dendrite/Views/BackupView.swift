@@ -42,7 +42,7 @@ struct BackupView: View {
         }
         .onAppear { model.countUnreadable() }
         .navigationTitle("Back up and restore").navigationBarTitleDisplayMode(.inline)
-        .sheet(item: $model.pending) { RestoreSheet(pending: $0, model: model).tint(.evergreen).preferredColorScheme(.light) }
+        .sheet(item: $model.pending) { RestoreSheet(pending: $0, model: model).closesWithEscape().tint(.evergreen).preferredColorScheme(.light) }
     }
 }
 

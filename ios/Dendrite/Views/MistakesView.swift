@@ -226,7 +226,7 @@ private struct MistakeSheet: View {
             .navigationTitle(isNew ? "Missed question" : "Change logged question").navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(isNew ? "Done" : "Cancel") { if editor.hasUnsaved { confirmsDiscard = true } else { dismiss() } }
+                    Button(isNew ? "Done" : "Cancel", action: leave)
                         .confirmationDialog("Leave without saving?", isPresented: $confirmsDiscard, titleVisibility: .visible) {
                             Button("Leave without saving", role: .destructive) { editor.discard(); dismiss() }
                         }
@@ -238,7 +238,10 @@ private struct MistakeSheet: View {
             .problemAlert($editor.problem)
         }
         .interactiveDismissDisabled(editor.hasUnsaved)
+        .keys([.escape(isNew ? "Done" : "Cancel", leave)])
     }
+
+    private func leave() { if editor.hasUnsaved { confirmsDiscard = true } else { dismiss() } }
 
     private func choices<Value: Hashable>(_ title: String, _ values: [Value], _ name: KeyPath<Value, String>, _ choice: Binding<Value?>) -> some View {
         Section(title) {
@@ -268,6 +271,7 @@ private struct TopicPicker: View {
     @Binding var topicID: String?
     @Environment(\.dismiss) private var dismiss
     @State private var text = ""
+    @State private var isSearchOpen = false
 
     var body: some View {
         let isSearching = !text.trimmingCharacters(in: .whitespaces).isEmpty
@@ -283,7 +287,8 @@ private struct TopicPicker: View {
                 }
             }
         }
-        .searchable(text: $text, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search topics")
+        .keys([KeyAction(title: "Search topics", key: "f", modifiers: .command) { isSearchOpen = true }])
+        .searchable(text: $text, isPresented: $isSearchOpen, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search topics")
         .autocorrectionDisabled()
         .navigationTitle("Topic").navigationBarTitleDisplayMode(.inline)
     }

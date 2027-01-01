@@ -1,0 +1,70 @@
+/// A short check-up: one question on each of about ten topics that have too few answers for a label. It finds weak spots
+/// without covering everything. Its answers count like any others, and by the same rules.
+public enum CheckUp {
+    public static let length = 10
+    /// With fewer topics than this it isn't worth suggesting.
+    public static let minimum = 5
+
+    /// No topic twice. The exam sections take turns, and so do the categories in each. Topics closest to a label go first, because
+    /// one more answer says the most there. A question she has never used goes before one that is due again.
+    /// None belongs to a passage, which takes too long to read for a quick look.
+    /// - Parameter leavingOut: questions to keep for something else, besides the bank's own `heldQuestionIDs`.
+    public static func questions(
+        _ strengths: TopicStrengths, _ syllabus: Syllabus, _ bank: QuestionBank, at now: StudyMoment, leavingOut reserved: Set<String> = []
+    ) -> [BankQuestion] {
+        var unused: [String: BankQuestion] = [:], due: [String: BankQuestion] = [:]
+        for question in bank.unused where !reserved.contains(question.id) && unused[question.topicID] == nil { unused[question.topicID] = question }
+        for review in bank.reviews(at: now) where review.isDue && review.question.passageID == nil && !reserved.contains(review.question.id) && due[review.question.topicID] == nil { due[review.question.topicID] = review.question }
+
+        let section = Dictionary(uniqueKeysWithValues: syllabus.categories.map { ($0.id, $0.section) })
+        var sections = Dictionary(grouping: strengths.standings.enumerated().filter { _, standing in
+            standing.strength == .notEnough && (unused[standing.id] ?? due[standing.id]) != nil
+        }) { section[$0.element.topic.categoryID] ?? "" }.mapValues { topics in
+            topics.sorted { (-$0.element.answers.total, $0.offset) < (-$1.element.answers.total, $1.offset) }.map(\.element)
+        }
+        let names = syllabus.categories.map(\.section).reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }
+        var chosen: [BankQuestion] = [], turns: [String: Int] = [:]
+        while chosen.count < length, sections.values.contains(where: { !$0.isEmpty }) {
+            for name in names where chosen.count < length {
+                guard let topics = sections[name], !topics.isEmpty else { continue }
+                let fewest = topics.map { turns[$0.topic.categoryID] ?? 0 }.min()
+                let index = topics.firstIndex { turns[$0.topic.categoryID] ?? 0 == fewest }!, topic = topics[index]
+                sections[name]!.remove(at: index)
+                turns[topic.topic.categoryID, default: 0] += 1
+                chosen.append((unused[topic.id] ?? due[topic.id])!)
+            }
+        }
+        return chosen
+    }
+
+    /// What the answers say about a topic, by its label. Never by the check-up's one answer alone.
+    public enum Verdict: CaseIterable, Sendable { case needsWork, gettingThere, fine, notEnough }
+
+    public struct Result: Identifiable, Sendable {
+        public let topic: Syllabus.Entry
+        public let isRight: Bool
+        public let verdict: Verdict
+        /// Every answer that counts, with this one.
+        public let answers: Tally
+        public var id: String { topic.id }
+        /// Answers still missing for a label.
+        public var missing: Int { max(0, TopicStrengths.minimumAnswers - answers.total) }
+    }
+
+    /// In the order they were asked. `strengths` must include the check-up's own answers.
+    public static func results(_ report: SessionReport, _ strengths: TopicStrengths) -> [Result] {
+        let standings = Dictionary(uniqueKeysWithValues: strengths.standings.map { ($0.id, $0) })
+        return report.items.compactMap { item in
+            standings[item.question.topicID].map { Result(topic: $0.topic, isRight: item.result == .right, verdict: verdict($0), answers: $0.answers) }
+        }
+    }
+
+    static func verdict(_ standing: TopicStrengths.Standing) -> Verdict {
+        switch standing.strength {
+        case .needsWork: .needsWork
+        case .strong, .rightSoFar: .fine
+        case .gettingThere: standing.isMostlyRight ? .fine : .gettingThere
+        case .notEnough: .notEnough
+        }
+    }
+}

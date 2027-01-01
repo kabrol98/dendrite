@@ -43,10 +43,11 @@ struct TourView: View {
         }
         // The next step's buttons are where this one's were.
         .ignoresTapsAtFirst(tour.step.id)
+        .keys(keys, shown: tour.step.id)
         .onChange(of: tour.step.id) { isTitleFocused = true }
         .onChange(of: study.preferences.examDay) { examDate = study.preferences.examDate }
         .fileImporter(isPresented: $isChoosingBackup, allowedContentTypes: [.data]) { result in Task { await backup.open(result) } }
-        .sheet(item: $backup.pending) { RestoreSheet(pending: $0, model: backup).tint(.evergreen).preferredColorScheme(.light) }
+        .sheet(item: $backup.pending) { RestoreSheet(pending: $0, model: backup).closesWithEscape().tint(.evergreen).preferredColorScheme(.light) }
     }
 
     // MARK: Around the step
@@ -56,7 +57,7 @@ struct TourView: View {
             Text("Step \(tour.number) of \(tour.tour.steps.count)").eyebrow()
             Spacer(minLength: 8)
             if !tour.isLast {
-                Button("Skip tour") { tour.finish() }.buttonStyle(.quiet).keyboardShortcut(".").accessibilityHint("You can open it again from Profile.")
+                Button("Skip tour") { tour.finish() }.buttonStyle(.quiet).accessibilityHint("You can open it again from Profile.")
             }
         }
         .clearOfWindowControls()
@@ -75,7 +76,7 @@ struct TourView: View {
     }
 
     @ViewBuilder private var back: some View {
-        if tour.number > 1 { Button("Back") { tour.back() }.buttonStyle(.quiet).keyboardShortcut("[") }
+        if tour.number > 1 { Button("Back") { tour.back() }.buttonStyle(.quiet) }
     }
 
     @ViewBuilder private var later: some View {
@@ -85,10 +86,18 @@ struct TourView: View {
     private var primary: some View {
         Button(primaryTitle) {
             if tour.step.content == .examDate, !saveExamDay() { return }
-            if tour.isLast { tour.finish() } else { tour.next() }
+            goOn()
         }
+        .buttonStyle(.primary)
+    }
+
+    private func goOn() { if tour.isLast { tour.finish() } else { tour.next() } }
+
+    private var keys: [KeyAction] {
         // Not for the date: pressing Return twice would confirm one she hasn't read.
-        .buttonStyle(.primary).keyboardShortcut(tour.step.content == .examDate ? nil : .defaultAction)
+        (tour.step.content == .examDate ? [] : KeyAction.go(primaryTitle, space: false, goOn))
+            + (tour.number > 1 ? [KeyAction(title: "Back", key: "[", modifiers: .command) { tour.back() }] : [])
+            + (tour.isLast ? [] : [KeyAction(title: "Skip tour", key: ".", modifiers: .command) { tour.finish() }])
     }
 
     private var primaryTitle: String {

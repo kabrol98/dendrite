@@ -32,7 +32,7 @@ These cards are not core. They join the [daily review](../learning.md#one-daily-
 
 ## Storage
 
-Nothing new. An answer is a `FactReview` under the card's ID, as for a fact: `.typed` for the graded drills, `.shown` and `.rated`. The same card can be open in a topic session and in the daily review, so an unfinished session saves the count its question was made from (`RecallSession.Round.number`). Sessions saved earlier open without it. If an update changes what an open card shows, its text and verdict go, as for a fact (`Round.wording`), and the answers already saved stay.
+No new table. One setting, `drills.missed`, says [which problem or order she last missed](#working-on-a-gap). An answer is a `FactReview` under the card's ID, as for a fact: `.typed` for the graded drills, `.shown` and `.rated`. The same card can be open in a topic session and in the daily review, so an unfinished session saves the count its question was made from (`RecallSession.Round.number`). Sessions saved earlier open without it. If an update changes what an open card shows, its text and verdict go, as for a fact (`Round.wording`), and the answers already saved stay.
 
 ## Screens
 
@@ -42,6 +42,20 @@ Nothing new. An answer is a `FactReview` under the card's ID, as for a fact: `.t
 - **Solve:** the numbers, their units and what to find. The name of the equation shows only with the answer, since finding it is part of the problem. The worked steps use the same numbers.
 - **Order:** drag a step by its handle, or use its two arrows. VoiceOver also has both moves as actions on the step. Nothing can be checked until a step has moved, because the first order is never right. The answer shows the right order and where each misplaced step was.
 - **A deck that can't be read** is left out. The rest of the app works, and saved answers stay.
+
+## Working on a gap
+
+[Work on a weak topic](../learning.md#working-on-a-gap) goes over missed drills too, and [the tutor](../tutor.md#working-on-a-gap) is sent the same text, made by `DrillText`:
+
+| Drill | Shown and sent |
+|---|---|
+| `equation` | Name, what it is for, the equation, and what its letters and constants mean |
+| `solve` | The numbers and what to find, her number with its unit, the answer, the equation's name and the worked steps |
+| `order` | The steps as shuffled with the ones before and after, her order, the right order and the reactions |
+| `enzyme` | The step and its reaction, what she typed, and the enzyme |
+| `control` | The step with its enzyme and reaction, and its controls |
+
+A saved answer doesn't say which problem or order it was for. Counting the answers before it can be wrong, because one card can wait in two sessions. So each miss also saves that number with a fingerprint of the text, in the setting `drills.missed`, for the latest miss of each card. Without it, as for misses from before this was added, when an update has changed a word since, or when a damaged backup holds a number the card can't have had, the problem or order is left out.
 
 ## Checks
 

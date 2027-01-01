@@ -106,6 +106,11 @@ public struct TopicStrengths: Sendable {
         return standings.enumerated().filter(\.element.needsAttention).sorted { rank($0) < rank($1) }.map(\.element)
     }
 
+    /// Topics that need work, by the share right, lowest first. Then as in `toWorkOn`. The order in which to work on gaps.
+    public var weakest: [Standing] {
+        toWorkOn.filter { $0.strength == .needsWork }.enumerated().sorted { ($0.element.share ?? 1, $0.offset) < ($1.element.share ?? 1, $1.offset) }.map(\.element)
+    }
+
     /// Broad topics whose new cards come first: those labeled "Needs work", and those with an exam mistake not made up for, in
     /// the order of `toWorkOn`. A topic without enough answers is not one of them unless an exam showed a gap.
     public var needingCards: [String] { toWorkOn.filter { $0.strength == .needsWork || $0.examMistakes > 0 }.map(\.id) }
@@ -164,6 +169,7 @@ public struct TopicStrengths: Sendable {
         }
 
         let started = Dictionary(bank.record.sessions.map { ($0.id, $0.started) }) { first, _ in first }
+            .merging(bank.record.passageSessions) { first, _ in first }
         for use in bank.record.uses {
             guard use.isSpent, isIncluded(use.used), let question = bank.question(use.questionID) else { continue }
             let item = Item.question(question.id), isFresh = isFresh(item, use.used)

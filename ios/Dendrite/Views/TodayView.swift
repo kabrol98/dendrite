@@ -12,7 +12,9 @@ struct TodayView: View {
     let session: RecallSession
     let catalog: TopicCatalog
     let examLog: ExamLogPrompt
+    let week: WeekModel
     let gaps: GapModel
+    var passages: PassageModel?
     @Environment(Navigation.self) private var navigation
     @Environment(\.horizontalSizeClass) private var width
     @Environment(\.dynamicTypeSize) private var type
@@ -29,7 +31,7 @@ struct TodayView: View {
             hero(step)
             // One tap away whatever is suggested above it.
             if step != .review { DailyReviewCard(plan: plan, review: review) }
-            GapTodayCard(gaps: gaps, guided: guided)
+            WeekCard(week: week, gaps: gaps)
             Columns(ratio: 1) { oneTopic } trailing: { jumpBackIn }
             NextExamCard(plan: exams)
             milestone
@@ -39,6 +41,8 @@ struct TodayView: View {
             }
         }
         .onAppear { review.refresh(); session.refresh() }
+        // Nothing starts by key while the date waits for an answer, since Return there would seem to confirm it.
+        .keys(study.asksForExamDay ? [] : KeyAction.go(words(for: step).button, space: false) { follow(step) }, shown: words(for: step).title)
         // Confirming the MCAT date moves the suggestion's button under the finger.
         .ignoresTapsAtFirst(study.asksForExamDay)
     }
@@ -107,6 +111,7 @@ struct TodayView: View {
 
     private func words(for step: TodayStep) -> (eyebrow: String, title: String, detail: String, button: String) {
         switch step {
+        case .timedSection: return ("Timed section", "Finish your timed section", "It’s still open, and its clock is running.", "Back to your section")
         case .resumeSession(let topicID):
             let isReview = topicID == PracticeSession.allTopics
             let due = isReview ? 0 : sessions.dueCount
@@ -134,6 +139,7 @@ struct TodayView: View {
 
     private func follow(_ step: TodayStep) {
         switch step {
+        case .timedSection: navigation.openTimed()
         case .resumeSession: navigation.openPractice()
         case .logExam(let exam): navigation.sheet = .examLog(exam.id)
         case .reviewDue:
@@ -186,20 +192,20 @@ struct TodayView: View {
         var rows: [Row] = []
         let due = sessions.dueCount
         var isOpen = false
-        if case .resumeSession = step { isOpen = true }
+        switch step { case .resumeSession, .timedSection: isOpen = true; default: break }
         // No other session can start until the open one is finished, so then only the exam's log is offered.
         if isOpen, let exam = examLog.exam { rows.append(Row(title: "Log what you missed", detail: exam.name, icon: "square.and.pencil", color: .apricot) { navigation.sheet = .examLog(exam.id) }) }
         if !isOpen, due > 0, step != .reviewDue(due) {
             rows.append(Row(title: "Review questions", detail: "\(due) due · Works offline", icon: "arrow.counterclockwise", color: .apricot) { follow(.reviewDue(due)) })
         }
         rows.append(Row(title: "Recall a topic", detail: "Flashcards, structures and drawing", icon: "rectangle.on.rectangle", color: .apricot) { navigation.destination = .recall })
-        if !isOpen, sessions.hasQuestions { rows.append(Row(title: "Study session", detail: "Practice questions", icon: "checklist", color: .sage, action: chooseTopic)) }
+        if !isOpen, sessions.hasQuestions { rows.append(Row(title: "Study session", detail: passages?.hasPassages == true ? "Practice questions and passages" : "Practice questions", icon: "checklist", color: .sage, action: chooseTopic)) }
         rows.append(Row(title: "Ask your tutor", detail: "About any topic", icon: "text.bubble", color: .lilac) { navigation.destination = .tutor })
         return rows
     }
 
     private var jumpBackIn: some View {
-        let paused = session.isPaused ? session.round.topicID : nil, lesson = guided.open.first
+        let paused = session.isPaused ? session.round.topicID : nil, lesson = guided.open.first, passage = passages?.openPassage
         return VStack(alignment: .leading, spacing: 6) {
             Text("Jump back in").font(.display(25)).accessibilityAddTraits(.isHeader)
             VStack(spacing: 0) {
@@ -207,11 +213,15 @@ struct TodayView: View {
                     LinkRow(title: "Continue \(topic.name)", detail: session.progressText, icon: topic.subject.icon, color: topic.subject.color) { navigation.openSession(paused) }
                     Color.line.frame(height: 1)
                 }
+                if let passage {
+                    LinkRow(title: "Continue your passage", detail: passage.title, icon: "doc.text", color: .sage) { navigation.openPassages() }
+                    Color.line.frame(height: 1)
+                }
                 if let lesson {
                     GuidedLessonRow(shelf: guided, lesson: lesson)
                     Color.line.frame(height: 1)
                 }
-                RowStack(items: catalog.suggested(3 - (paused == nil ? 0 : 1) - (lesson == nil ? 0 : 1), except: paused)) { topic in
+                RowStack(items: catalog.suggested(3 - [paused != nil, lesson != nil, passage != nil].count { $0 }, except: paused)) { topic in
                     LinkRow(title: topic.name, detail: catalog.detail(topic.id), icon: topic.subject.icon, color: topic.subject.color) { navigation.openTopic(topic.id) }
                 }
             }

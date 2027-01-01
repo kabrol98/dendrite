@@ -19,6 +19,14 @@ struct MissedItem: Codable, Equatable, Identifiable {
     var ideaID, idea, mixUp: String?
 }
 
+extension [MissedItem] {
+    /// What going over these holds back until tomorrow: they, and cards whose answer they show.
+    @MainActor func shownIDs(_ study: StudyModel) -> [String] {
+        let ids = map(\.id)
+        return ids + Set(ids.flatMap(study.cards.givenAway)).subtracting(ids).sorted()
+    }
+}
+
 /// Everything about her work on one topic that the tutor may be told, and that going over it alone shows. It is fixed when a
 /// session starts, so nothing is added to what she agreed to share. It never holds a score, a date, an exam's name, a note or
 /// another topic.
@@ -73,25 +81,23 @@ extension GapMaterial.Lesson {
     let lessons: [GuidedLesson]
     let ideas: [StudyIdeas]
 
-    /// Nothing for an item whose text is gone or hidden.
+    /// Nothing for an item whose text is gone or hidden, nor for a passage question, which makes no sense without its passage.
     func item(_ item: TopicStrengths.Item) -> MissedItem? {
         var found: MissedItem?
         switch item {
         case .question(let id):
-            guard let question = bank.question(id), question.origin == .starter else { return nil }
+            guard let question = bank.question(id), question.origin == .starter, question.passageID == nil else { return nil }
             let content = question.content
             let wrong = bank.record.uses.last { $0.questionID == id && $0.optionID != nil && $0.optionID != content.keyID }?.optionID
             let text = { (option: String?) in content.options.first { $0.id == option }?.text }
             found = MissedItem(id: id, isCard: false, prompt: content.prompt, options: content.options.map(\.text), chosen: text(wrong), answer: text(content.keyID) ?? "", explanation: content.explanation)
         case .lessonStep(let id): found = lessonQuestion(id)
         case .factCard(let id):
-            guard let schedule = study.schedule, let card = schedule.card(id)?.fact, !schedule.has(.flagged, id) else { return nil }
+            guard let schedule = study.schedule, let card = schedule.card(id), !schedule.has(.flagged, id) else { return nil }
+            guard let card = card.fact else { found = drill(card, schedule); break }
             found = MissedItem(id: id, isCard: true, prompt: card.prompt, answer: card.answer, explanation: card.explanation)
             // A right answer to the retry came after this one.
-            let miss = schedule.record.reviews.last { review in
-                switch review.response { case .typed(_, let isRight): review.cardID == id && !isRight; case .shown: review.cardID == id; case .rated, .claimed: false }
-            }
-            switch miss?.response {
+            switch miss(id, schedule)?.response {
             case .typed(let text, _): found?.chosen = text
             case .shown: found?.sawAnswer = true
             case .rated, .claimed, nil: break
@@ -104,6 +110,37 @@ extension GapMaterial.Lesson {
         return found
     }
 
+    private func miss(_ cardID: String, _ schedule: CardSchedule) -> FactReview? {
+        schedule.record.reviews.last { review in
+            guard review.cardID == cardID else { return false }
+            switch review.response { case .typed(_, let isRight): return !isRight; case .shown: return true; case .rated, .claimed: return false }
+        }
+    }
+
+    /// An equation or pathway card, only if it can be shown exactly as she saw it: the same numbers or steps, with no word changed by an
+    /// update, and an answer that is wrong for it. Answers from before `MissedDrill` don't say which numbers or steps they were for.
+    private func drill(_ card: RecallCard, _ schedule: CardSchedule) -> MissedItem? {
+        let miss = card.isTyped ? miss(card.id, schedule) : schedule.record.reviews.last { $0.cardID == card.id && $0.response == .rated(.missed) }
+        guard let miss else { return nil }
+        // A damaged backup can hold any number, and the card had no more answers than these.
+        let noted = study.missedDrills[card.id].flatMap { $0.reviewID == miss.id && (0..<schedule.timesAnswered(card.id)).contains($0.number) ? $0 : nil }
+        guard let text = DrillText(card, number: noted?.number, in: study.cards), noted == nil || noted?.fingerprint == text.fingerprint else { return nil }
+        var found = MissedItem(id: card.id, isCard: true, prompt: text.prompt, answer: text.answer, explanation: text.explanation)
+        switch miss.response {
+        case .typed(let typed, _):
+            guard let chosen = text.chosen(typed) else { return nil }
+            found.chosen = chosen
+        case .shown: found.sawAnswer = true
+        case .rated, .claimed: break
+        }
+        return found
+    }
+
+    /// What she missed on a topic: the questions and cards behind its label, and the equations and controls she rated "Missed it".
+    func missed(_ standing: TopicStrengths.Standing) -> [TopicStrengths.Item] {
+        (study.schedule?.ratedMissed(topicID: standing.id) ?? []).map { .factCard($0) } + standing.missed
+    }
+
     private func structure(_ card: RecallCard) -> String {
         switch card.kind {
         case .aminoAcid(let question): study.deck.aminoAcids.first { $0.id == question.aminoAcidID }.map { "Side chain: \(ChemicalText.typeset($0.sideChain))" } ?? ""
@@ -111,7 +148,7 @@ extension GapMaterial.Lesson {
         case .group(let group), .groupDrawing(let group): ChemicalText.typeset(group.recognize)
         case .molecule(let molecule): "It has: " + molecule.parts.compactMap { part in study.groups?.groups.first { $0.id == part.groupID }?.name }.joined(separator: ", ")
         case .fact(let fact): fact.explanation
-        // Not in these sessions yet. `item(_:)` leaves them out.
+        // Their text is in `DrillText`.
         case .equation, .pathwayOrder, .pathwayStep: ""
         }
     }
@@ -147,17 +184,16 @@ extension GapMaterial.Lesson {
         return [start].compactMap { $0 } + questions.filter { $0.id != start?.id } + cards
     }
 
-    /// Questions on the topic that were never answered: first on the idea she starts with, then on the others she missed, then any.
+    /// Questions on the topic that were never used, in a timed section either: first on the idea she starts with, then on the others she missed, then any.
     /// Ones that ship with the app come before ones made with ChatGPT.
     func newQuestions(on topicID: String, after missed: [MissedItem], count: Int) -> [String] {
-        let used = bank.used { _ in true }
         let wanted = missed.compactMap(\.ideaID)
         func rank(_ question: BankQuestion) -> (Int, Int) {
             let idea = ideas.lazy.compactMap { $0.idea(for: question.id) }.first?.id
             let place = idea.flatMap { wanted.firstIndex(of: $0) }
             return (place == nil ? 2 : idea == wanted.first ? 0 : 1, question.origin == .starter ? 0 : 1)
         }
-        return bank.questions.filter { $0.topicID == topicID && !used.contains($0.id) }.enumerated()
+        return bank.unused.filter { $0.topicID == topicID }.enumerated()
             .sorted { a, b in (rank(a.element).0, rank(a.element).1, a.offset) < (rank(b.element).0, rank(b.element).1, b.offset) }
             .prefix(count).map(\.element.id)
     }

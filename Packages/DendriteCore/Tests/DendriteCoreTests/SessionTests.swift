@@ -26,11 +26,14 @@ import Testing
 
     /// A topic with two narrower ones.
     private static func request(_ existing: [String] = []) throws -> SessionRequest {
+        try #require(SessionRequest(topicID: "broad", syllabus: syllabus(), existing: existing, length: .five))
+    }
+
+    private static func syllabus() throws -> Syllabus {
         let topics = [("broad", "Broad topic", "1A"), ("sums", "Sums", "broad"), ("plus", "Adding, by hand", "broad")].map {
             #"{"id": "\#($0.0)", "name": "\#($0.1)", "category": "1A", "parent": "\#($0.2)", "disciplines": []}"#
         }
-        let syllabus = try Syllabus(Data(#"{"schema_version": 1, "sections": [{"id": "S"}], "categories": [{"id": "1A", "section": "S", "name": "C"}], "edges": [], "topics": [\#(topics.joined(separator: ", "))]}"#.utf8))
-        return try #require(SessionRequest(topicID: "broad", syllabus: syllabus, existing: existing, length: .five))
+        return try Syllabus(Data(#"{"schema_version": 1, "sections": [{"id": "S"}], "categories": [{"id": "1A", "section": "S", "name": "C"}], "edges": [], "topics": [\#(topics.joined(separator: ", "))]}"#.utf8))
     }
 
     private func screen(_ questions: [[String: Any]], returned: [String] = [page], existing: [String] = []) throws -> SessionScreen {
@@ -123,7 +126,6 @@ import Testing
             (.badSource, { $0["sources"] = [[String: String]]() }),
             (.badSource, { $0["sources"] = [["title": "x", "url": "https://example.invalid/a"]] }),
             (.badSource, { $0["sources"] = [["title": "x", "url": "https://openstax.org/invented"]] }),
-            (.badSource, { $0["sources"] = [["title": "x", "url": Self.page], ["title": "y", "url": "https://openstax.org/invented"]] }),
             (.duplicateQuestion, { $0["question"] = "what is 1  PLUS 1?" }),
             (.duplicateQuestion, { $0["question"] = "What is 1 plus 1" }),
             (.duplicateOptions, { $0["options"] = ["11", "11.", "2", "3"] }),
@@ -132,6 +134,40 @@ import Testing
             let screen = try screen([question(1), question(2, edit)])
             #expect(screen.candidates.count == 1 && screen.dropped == [reason], "case \(index)")
         }
+    }
+
+    /// Live, one page that the search hadn't returned sank a good question whose other pages it had.
+    @Test func aSourceThatWasNotFoundIsLeftOutAndTheOthersCount() throws {
+        let invented = "https://openstax.org/invented", mixed = [["url": invented], ["url": Self.page], ["url": "https://example.invalid/a"]]
+        let screen = try screen([question(1) { $0["sources"] = mixed }])
+        #expect(screen.dropped.isEmpty && screen.candidates.map { $0.sources.map(\.url.absoluteString) } == [[Self.page]])
+        let key = try #require(screen.candidates.first).keyID
+        var checked = result("q1", key)
+        checked["sources"] = [["url": invented], ["url": Self.other]]
+        let (kept, dropped) = screen.confirmed(by: try check([checked]), returned: [Self.other])
+        #expect(dropped.isEmpty && kept.first?.sources.map(\.url.absoluteString) == [Self.page, Self.other])
+        let review = ["results": [["id": "q1", "hint": "approved", "explanation": "approved", "sources": [["url": invented], ["url": Self.other]]] as [String: Any]]]
+        #expect(SessionScreen.approved(kept, by: try JSONDecoder().decode(SessionReview.self, from: JSONSerialization.data(withJSONObject: review)), returned: [Self.other]).questions == kept)
+    }
+
+    /// Live, a draft in subtopic order lost every question of the last subtopic.
+    @Test func theSessionIsPickedAcrossSubtopicsTheEmptiestFirst() throws {
+        let names = ["Sums", "Sums", "Sums", "Sums", "Adding, by hand", "Adding, by hand", "else", "else"]
+        let drafted = try screen(names.enumerated().map { index, name in question(index + 1) { $0["subtopic"] = name } }).candidates
+        func picked(_ counts: [String: Int]) throws -> [Int] {
+            let plain = try Self.request()
+            let bank = counts.flatMap { name, count in (0..<count).map { ($0, name) } }.compactMap { index, name in
+                BankQuestion(topicID: "broad", origin: .starter, content: SessionQuestion(
+                    id: "\(name)\(index)", subtopic: name, prompt: "Old \(name) \(index)?", options: drafted[0].options, keyID: "a", hint: "h", explanation: "e", sources: drafted[0].sources))
+            }
+            #expect(bank.count == counts.values.reduce(0, +))
+            let request = try #require(SessionRequest(topicID: "broad", syllabus: Self.syllabus(), bank: BankSnapshot(questions: bank), length: .five))
+            #expect(request.subtopics == plain.subtopics)
+            return request.pick(drafted).map { question in drafted.firstIndex { $0.id == question.id }! + 1 }
+        }
+        #expect(try picked([:]) == [1, 5, 7, 2, 6])
+        #expect(try picked(["Sums": 9, "adding,  by HAND": 1]) == [7, 5, 8, 6, 1])
+        #expect(try Self.request().pick(Array(drafted.prefix(3))).count == 3)
     }
 
     @Test func aPageOffTheListIsRejectedEvenIfTheSearchReturnedIt() throws {

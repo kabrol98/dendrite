@@ -14,7 +14,7 @@ public struct StudySnapshot: Hashable, Sendable {
 }
 
 /// Local storage. Each write either applies completely or throws and changes nothing.
-public protocol StudyStore: MistakeStore {
+public protocol StudyStore: MistakeStore, PassageStore {
     func snapshot() throws -> StudySnapshot
     /// Replaces the topic map. Throws if it drops a topic that cards or observations use.
     /// Limits: observations stay under the topic they were logged with, so splitting or merging
@@ -28,8 +28,8 @@ public protocol StudyStore: MistakeStore {
     func append(_ observations: [StudyObservation], with setting: SettingChange?) throws
     /// Permanently removes an observation with everything it corrects or that corrects it.
     func deleteObservation(id: String) throws
-    /// Permanently removes everything: history, edited topic mappings, settings, messages, the question bank, fact card reviews
-    /// and exam mistakes.
+    /// Permanently removes everything: history, edited topic mappings, settings, messages, the question bank, fact card reviews,
+    /// exam mistakes, passage answers and timed sections.
     func deleteAll() throws
 
     /// Preferences and unfinished work, such as a draft. Study evidence belongs in observations.
@@ -52,7 +52,10 @@ public protocol StudyStore: MistakeStore {
     @discardableResult
     func addGeneratedQuestions(_ questions: [SessionQuestion], topicID: String) throws -> [BankQuestion]
     /// Inserts or updates a session, together with one question's use and one flag when given. All of it is saved or none.
+    /// The use and the flag can be a passage question's, which is then kept with the passages.
     func saveSession(_ session: PracticeSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?) throws
+    /// Inserts a session together with all the questions it will ask, or nothing.
+    func startSession(_ session: PracticeSession, uses: [QuestionUse]) throws
     /// Hides a question, or brings it back when `flagged` is `nil`.
     func setFlag(_ questionID: String, _ flagged: StudyMoment?) throws
 
@@ -112,6 +115,8 @@ public enum StudyStoreError: Error, Equatable {
     case unknownCard(String)
     case unknownObservation(String)
     case unknownQuestion(String)
+    /// A timed section asked for a question that was used before.
+    case questionInUse(String)
     /// There is no typed miss with this ID.
     case unknownReview(String)
     /// A mistake names an exam that has no log and was not given.
@@ -130,6 +135,7 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
     private var questionBank = BankSnapshot()
     private var factRecord = FactRecord()
     private var examMistakes = MistakeLog()
+    private var passageRecord = PassageRecord()
 
     public init() {}
 
@@ -223,7 +229,7 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
     public func deleteAll() {
         lock.withLock {
             (state, settings, messages) = (StudySnapshot(), [:], [])
-            (questionBank, factRecord, examMistakes) = (BankSnapshot(), FactRecord(), MistakeLog())
+            (questionBank, factRecord, examMistakes, passageRecord) = (BankSnapshot(), FactRecord(), MistakeLog(), PassageRecord())
         }
     }
 
@@ -281,19 +287,57 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
 
     public func saveSession(_ session: PracticeSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?) throws {
         try lock.withLock {
-            for id in [use?.questionID, flag?.questionID].compactMap({ $0 }) where !questionBank.questions.contains(where: { $0.id == id }) {
+            for id in [use?.questionID, flag?.questionID].compactMap({ $0 }) where Passage.id(ofQuestion: id) == nil && !questionBank.questions.contains(where: { $0.id == id }) {
                 throw StudyStoreError.unknownQuestion(id)
             }
-            questionBank.save(session, use: use, hiding: flag)
+            let (usesPassage, hidesPassage) = (use.flatMap { Passage.id(ofQuestion: $0.questionID) } != nil, flag.flatMap { Passage.id(ofQuestion: $0.questionID) } != nil)
+            questionBank.save(session, use: usesPassage ? nil : use, hiding: hidesPassage ? nil : flag)
+            if usesPassage, let use { passageRecord.save(use) }
+            if hidesPassage, let flag { passageRecord.flags[flag.questionID] = flag.at }
+        }
+    }
+
+    public func startSession(_ session: PracticeSession, uses: [QuestionUse]) throws {
+        try lock.withLock {
+            let known = Set(questionBank.questions.map(\.id))
+            if let use = uses.first(where: { Passage.id(ofQuestion: $0.questionID) == nil && !known.contains($0.questionID) }) { throw StudyStoreError.unknownQuestion(use.questionID) }
+            guard !questionBank.sessions.contains(where: { $0.id == session.id }) else { throw StudyStoreError.duplicateID(session.id) }
+            questionBank.save(session, use: nil)
+            for use in uses { if Passage.id(ofQuestion: use.questionID) != nil { passageRecord.save(use) } else { questionBank.save(session, use: use) } }
         }
     }
 
     public func setFlag(_ questionID: String, _ flagged: StudyMoment?) throws {
         try lock.withLock {
+            if Passage.id(ofQuestion: questionID) != nil { passageRecord.flags[questionID] = flagged; return }
             guard questionBank.questions.contains(where: { $0.id == questionID }) else {
                 throw StudyStoreError.unknownQuestion(questionID)
             }
             questionBank.flags[questionID] = flagged
+        }
+    }
+
+    public func passages() -> PassageRecord { lock.withLock { passageRecord } }
+    public func isInTimedSection() -> Bool { passages().sessions.contains { $0.kind == .timed && $0.ended == nil } }
+
+    public func startPassages(_ session: PassageSession, reserving uses: [QuestionUse]) throws {
+        try lock.withLock {
+            guard !passageRecord.sessions.contains(where: { $0.id == session.id }) else { throw StudyStoreError.duplicateID(session.id) }
+            let used = session.kind == .timed ? passageRecord.usedQuestionIDs.union(questionBank.uses.filter(\.isSpent).map(\.questionID)) : []
+            if let use = uses.first(where: { used.contains($0.questionID) }) { throw StudyStoreError.questionInUse(use.questionID) }
+            passageRecord.save(session, uses: uses)
+        }
+    }
+
+    public func savePassages(_ session: PassageSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?) {
+        lock.withLock { passageRecord.save(session, uses: [use].compactMap { $0 }, hiding: flag) }
+    }
+
+    public func saveTimed(_ session: PassageSession, use: QuestionUse?, mark: PassageMark?, with setting: SettingChange?) {
+        lock.withLock {
+            passageRecord.save(session, uses: [use].compactMap { $0 })
+            if let mark { passageRecord.save(mark) }
+            if let setting { settings[setting.key] = setting.value }
         }
     }
 

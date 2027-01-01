@@ -60,7 +60,7 @@ struct WorkedSteps: View {
     }
 }
 
-private extension EquationDeck.Step.Kind {
+extension EquationDeck.Step.Kind {
     var title: String {
         switch self {
         case .equation: "Equation"
@@ -140,6 +140,13 @@ struct OrderRows: View {
     private struct Drag { let id: String; let start: Double; var center: Double }
     @State private var drag: Drag?
     @State private var heights: [String: Double] = [:]
+    /// The step that the up and down keys move.
+    @State private var picked: String?
+    /// The arrow that is held down.
+    @State private var arrow: KeyEquivalent?
+    @FocusState private var hasKeys: Bool
+    @Environment(\.keys) private var own
+    private var keys: Keys { own ?? .shared }
     /// Also turns off when the system ends the drag.
     @GestureState private var isDragging = false
     @Environment(\.dynamicTypeSize) private var textSize
@@ -148,6 +155,7 @@ struct OrderRows: View {
     var body: some View {
         let steps = model.steps
         VStack(alignment: .leading, spacing: 14) {
+            if keys.isInUse { Text("On a keyboard, press a step’s number, then the up and down arrows to move it.").font(.subheadline).foregroundStyle(Color.quiet) }
             if let before = ordering.before { neighbor("Before these", before) }
             VStack(spacing: StepOrder.spacing) {
                 ForEach(Array(steps.enumerated()), id: \.element.id) { index, step in
@@ -162,6 +170,23 @@ struct OrderRows: View {
             .coordinateSpace(.named("steps"))
             if let after = ordering.after { neighbor("After these", after) }
         }
+        .focusable().focusEffectDisabled().focused($hasKeys)
+        // An arrow held down moves the step once. iPadOS moves the focus here only with the first arrow, and then leaves out the start
+        // of that press, so what comes next counts instead.
+        .onKeyPress(keys: [.upArrow, .downArrow], phases: .all) { press in
+            let isNew = press.phase == .down || arrow != press.key
+            arrow = press.phase == .up ? nil : press.key
+            guard isNew else { return .handled }
+            keys.note(press.key)
+            let places = press.key == .upArrow ? -1 : 1
+            withAnimation(motion) { picked = model.moveStep(picked, by: places) }
+            if let now = model.steps.firstIndex(where: { $0.id == picked }) { AccessibilityNotification.Announcement("Now step \(now + 1) of \(steps.count)").post() }
+            return .handled
+        }
+        .keys(zip("123456789", steps).map { number, step in
+            KeyAction(title: "Pick step \(number), then ↑ or ↓", key: KeyEquivalent(number), canRepeat: true) { (picked, hasKeys) = (step.id, true) }
+        })
+        .task { hasKeys = true }
         .onChange(of: isDragging) { if !isDragging { withAnimation(motion) { drag = nil } } }
     }
 
@@ -193,8 +218,8 @@ struct OrderRows: View {
             }
         }
         .padding(.vertical, 8).padding(.trailing, 6)
-        .background(isLifted ? Color.chosen : .white, in: .rect(cornerRadius: 14))
-        .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(isLifted ? Color.ring : Color.line, lineWidth: isLifted ? 2 : 1) }
+        .background(isLifted || picked == step.id ? Color.chosen : .white, in: .rect(cornerRadius: 14))
+        .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(isLifted || picked == step.id ? Color.ring : Color.line, lineWidth: isLifted || picked == step.id ? 2 : 1) }
     }
 
     /// Only the handle starts a drag, so the page still scrolls from anywhere else.
@@ -228,6 +253,26 @@ struct OrderRows: View {
     }
 }
 
+extension PathwayDeck.Ordering {
+    /// Places, counting from 1, whose step can change places with the next.
+    static func swaps(in steps: [PathwayDeck.Step]) -> [Int] { steps.indices.dropLast().filter { steps[$0].place == steps[$0 + 1].place }.map { $0 + 1 } }
+    var swaps: [Int] { Self.swaps(in: solution) }
+}
+
+extension PathwayDeck.Step {
+    /// How a typed order names it.
+    var shortID: String { id.split(separator: ".").last.map(String.init) ?? id }
+}
+
+extension PathwayDeck.Question {
+    /// "Which enzyme does this?"
+    var asked: String {
+        if form == .enzyme { return "Which enzyme does this?" }
+        if step.activators.isEmpty { return "What slows this down?" }
+        return step.inhibitors.isEmpty ? "What speeds this up?" : "What speeds this up, and what slows it down?"
+    }
+}
+
 /// Steps in their right order.
 struct StepList: View {
     let steps: [PathwayDeck.Step]
@@ -250,11 +295,9 @@ struct StepList: View {
                 }
                 .accessibilityElement(children: .combine)
             }
-            ForEach(swaps, id: \.self) { Text("Steps \($0) and \($0 + 1) can come in either order.").font(.subheadline) }
+            ForEach(PathwayDeck.Ordering.swaps(in: steps), id: \.self) { Text("Steps \($0) and \($0 + 1) can come in either order.").font(.subheadline) }
         }
     }
-
-    private var swaps: [Int] { steps.indices.dropLast().filter { steps[$0].place == steps[$0 + 1].place }.map { $0 + 1 } }
 }
 
 /// A step without the answer: its enzyme, or what controls it.
@@ -265,7 +308,7 @@ struct StepPrompt: View {
     var body: some View {
         let step = question.step
         VStack(alignment: .leading, spacing: 8) {
-            Text("\(ask) (\(pathway))").foregroundStyle(Color.quiet)
+            Text("\(question.asked) (\(pathway))").foregroundStyle(Color.quiet)
             Group {
                 if question.form == .control, let enzyme = step.enzyme { StudyText(enzyme.name.capitalizedFirst) }
                 else if let reaction = step.reaction { Reaction(text: reaction) }
@@ -280,13 +323,6 @@ struct StepPrompt: View {
             }
         }
         .fixedSize(horizontal: false, vertical: true)
-    }
-
-    private var ask: String {
-        if question.form == .enzyme { return "Which enzyme does this?" }
-        let step = question.step
-        if step.activators.isEmpty { return "What slows this down?" }
-        return step.inhibitors.isEmpty ? "What speeds this up?" : "What speeds this up, and what slows it down?"
     }
 }
 

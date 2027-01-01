@@ -62,6 +62,20 @@ func fillBank(_ store: some StudyStore) throws {
         }
     }
 
+    @Test(arguments: StoreContractTests.Kind.allCases) func aSessionStartsWithAllItsQuestionsOrNotAtAll(_ kind: StoreContractTests.Kind) throws {
+        try StoreContractTests().withStore(kind) { store in
+            try fillBank(store)
+            let before = try store.bank(), new = session("new")
+            func uses(_ ids: [String]) -> [QuestionUse] { ids.map { QuestionUse(sessionID: "new", questionID: $0, used: noon(9)) } }
+            #expect(throws: StudyStoreError.unknownQuestion("none")) { try store.startSession(new, uses: uses(["q1", "q3", "none"])) }
+            #expect(throws: StudyStoreError.duplicateID("s1")) { try store.startSession(session("s1"), uses: []) }
+            #expect(try store.bank() == before)
+            try store.startSession(new, uses: uses(["q3", "q1"]))
+            let bank = try store.bank()
+            #expect(bank.sessions.last == new && bank.uses.suffix(2).map(\.questionID) == ["q3", "q1"] && bank.uses.suffix(2).allSatisfy { $0.optionID == nil })
+        }
+    }
+
     @Test(arguments: StoreContractTests.Kind.allCases) func newStarterFilesKeepAnswersAndFlags(_ kind: StoreContractTests.Kind) throws {
         try StoreContractTests().withStore(kind) { store in
             try fillBank(store)
@@ -107,10 +121,10 @@ func fillBank(_ store: some StudyStore) throws {
     @Test func theMigrationOnlyAddsTables() throws {
         let file = try TemporaryDatabase()
         func rows(_ db: Database) throws -> [[Row]] {
-            try Schema.contents.filter { table in !["bank_", "fact_", "mistake_"].contains { table.table.hasPrefix($0) } }.map { try Row.fetchAll(db, sql: "SELECT * FROM \($0.table) ORDER BY \($0.order)") }
+            try Schema.contents.filter { table in !["bank_", "fact_", "mistake_", "passage_"].contains { table.table.hasPrefix($0) } }.map { try Row.fetchAll(db, sql: "SELECT * FROM \($0.table) ORDER BY \($0.order)") }
         }
         func tables(_ db: Database) throws -> Set<Row> {
-            try Row.fetchSet(db, sql: "SELECT name, sql FROM sqlite_master WHERE name NOT LIKE '%bank_%' AND name NOT LIKE '%fact_%' AND name NOT LIKE '%mistake_%'")
+            try Row.fetchSet(db, sql: "SELECT name, sql FROM sqlite_master WHERE name NOT LIKE '%bank_%' AND name NOT LIKE '%fact_%' AND name NOT LIKE '%mistake_%' AND name NOT LIKE '%passage_%'")
         }
         let (before, structure): ([[Row]], Set<Row>) = try {
             // Fill it with the current code, then take version 4 and later away again.
@@ -121,8 +135,8 @@ func fillBank(_ store: some StudyStore) throws {
             try store.saveMessages([ChatMessage(id: "m", conversationID: "c", role: .student, text: "hi", sent: noon(1))])
             let old = try DatabaseQueue(path: file.path)
             try old.write { db in
-                for table in ["bank_uses", "bank_flags", "bank_sessions", "bank_questions", "fact_reviews", "fact_marks", "mistake_entries", "mistake_exams"] { try db.execute(sql: "DROP TABLE \(table)") }
-                try db.execute(sql: "DELETE FROM grdb_migrations WHERE identifier IN (?, ?, ?)", arguments: [Schema.v4, Schema.v5, Schema.v6])
+                for table in ["bank_uses", "bank_flags", "bank_sessions", "bank_questions", "fact_reviews", "fact_marks", "mistake_entries", "mistake_exams", "passage_sessions", "passage_uses", "passage_flags", "passage_marks"] { try db.execute(sql: "DROP TABLE \(table)") }
+                try db.execute(sql: "DELETE FROM grdb_migrations WHERE identifier IN (?, ?, ?, ?, ?)", arguments: [Schema.v4, Schema.v5, Schema.v6, Schema.v9, Schema.v10])
             }
             #expect(try old.read { try Schema.migrator.appliedMigrations($0) } == [Schema.v1, Schema.v2, Schema.v3])
             return try old.read { (try rows($0), try tables($0)) }

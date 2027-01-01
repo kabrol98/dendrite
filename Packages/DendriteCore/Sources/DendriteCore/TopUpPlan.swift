@@ -68,7 +68,7 @@ public struct TopUpPlan: Sendable {
             add(broad[index + 1].id, .next)
         }
 
-        let held = Dictionary(grouping: bank.questions, by: \.topicID).mapValues(\.count), standings = bank.standings(at: now)
+        let held = bank.counts, standings = bank.standings(at: now)
         func unused(_ topicID: String) -> Int { standings[topicID]?.unused ?? 0 }
         self.reasons = reasons
         topicIDs = reasons.keys

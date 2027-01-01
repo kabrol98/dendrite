@@ -50,6 +50,9 @@ final class AppModel {
     @ObservationIgnored private var checkingDrawing: Task<String, any Error>?
     /// Called when any request meets the plan's usage limit, from the tutor or from writing questions.
     @ObservationIgnored var onUsageLimit: @MainActor () -> Void = {}
+    /// While a timed section is open, nothing about her studies is sent. Checked before anything starts, and again right before every request, also for the models,
+    /// so one that was on its way is stopped too. What had already started can at most still renew the sign-in.
+    @ObservationIgnored var isInTimedSection: @MainActor () -> Bool = { false }
     /// Called when the account goes: at the tap on Disconnect, or when access turns out to be gone.
     @ObservationIgnored var onSignOut: @MainActor () -> Void = {}
     /// Called whenever what she agreed to share with ChatGPT must be asked for again: at the tap on Disconnect, before any sign-in, since
@@ -100,20 +103,27 @@ final class AppModel {
 
     /// Sends one tutor request, using the first model the provider lists.
     func reply(to chat: ChatPrompt, willSend: @escaping @MainActor () throws -> Void = {}, onText: @escaping @MainActor (String) -> Void) async throws {
-        try await generating { try await backend.inference.generate(.chat(chat), model: $0, willSend: willSend, onText: onText) }
+        try await generating { try await backend.inference.generate(.chat(chat), model: $0, willSend: { try self.waitForSection(); try willSend() }, onText: onText) }
     }
 
+    private func waitForSection() throws { if isInTimedSection() { throw Failure(.app, .busy) } }
+
     /// Once the models are known, also whether one of them is good enough.
-    var canCheckDrawings: Bool { connection == .signedIn(plan: true) && (models.isEmpty || Model.forDrawings(from: models) != nil) }
+    var canCheckDrawings: Bool { !isInTimedSection() && connection == .signedIn(plan: true) && (models.isEmpty || Model.forDrawings(from: models) != nil) }
 
     /// Sends one drawing to the model that was tested on drawings, or to the tutor's if that isn't offered. A new check stops the last.
     func checkDrawing(_ check: DrawingCheck, jpeg: Data, willSend: @escaping @MainActor () throws -> Void) async throws -> String {
         guard activity == nil else { throw Failure(.app, .busy) }
         checkingDrawing?.cancel()
         let work = Task {
-            try await asking(pick: Model.forDrawings) {
-                try await backend.inference.generate(.drawing(check, jpeg: jpeg), model: $0, willSend: willSend) { _ in }.text
-            }
+            do {
+                return try await asking(pick: Model.forDrawings) {
+                    try await backend.inference.generate(.drawing(check, jpeg: jpeg), model: $0, willSend: { [self] in
+                        try waitForSection()
+                        try willSend()
+                    }) { _ in }.text
+                }
+            } catch where isInTimedSection() { throw CancellationError() }
         }
         checkingDrawing = work
         return try await withTaskCancellationHandler { try await work.value } onCancel: { work.cancel() }
@@ -124,7 +134,7 @@ final class AppModel {
         isMakingSession = true
         defer { (isMakingSession, writing) = (false, nil) }
         let work = Task {
-            try await asking { try await SessionGenerator(inference: backend.inference).make(request, model: $0, onStage: onStage) }
+            try await asking { try await SessionGenerator(inference: backend.inference, willSend: { [self] in try waitForSection() }).make(request, model: $0, onStage: onStage) }
         }
         writing = work
         do {
@@ -151,8 +161,9 @@ final class AppModel {
         defer { background.end() }
         let result: T
         do {
+            try waitForSection()
             signInID = try await backend.vault.credentials()?.signInID
-            if models.isEmpty { models = try await backend.inference.models() }
+            if models.isEmpty { models = try await backend.inference.models(willSend: waitForSection) }
             guard let model = pick(models) else { throw Failure(.models, models.isEmpty ? .malformed : .noSuitableModel) }
             result = try await work(model.slug)
         } catch {

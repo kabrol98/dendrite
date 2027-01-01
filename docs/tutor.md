@@ -31,13 +31,13 @@ Available actions include Hint, Explain differently, Show answer, How does this 
 - **Facts** come from the checked notes. If they don't settle a claim, also one of hers, the tutor says so. Questions written by ChatGPT are never among them. Each idea names the note it rests on, and the app shows that text beside it, word for word.
 - **No tutor** during the new questions.
 
-**Sent, only after Share and start:** the topic, the questions and cards she missed on it with her answers, why she missed it on practice exams, Dendrite's own notes on them, the tutor's style, and this conversation. **Never sent:** scores, dates, other topics, exam names and notes, drawings, the tutor's name. What she missed is fixed when she starts, so nothing is added later.
+**Sent, only after Share and start:** the topic, the questions and cards she missed on it with her answers ([equations and pathways](tasks/008-equations-pathways.md#working-on-a-gap) too), why she missed it on practice exams, Dendrite's own notes on them, the tutor's style, and this conversation. **Never sent:** scores, dates, other topics, exam names and notes, drawings, the tutor's name. What she missed is fixed when she starts, so nothing is added later.
 
 **Checked again right before every request leaves**, the silent second try included. Renewing access or finding the model can take a while, so the check comes after them. If something she missed was hidden, withdrawn or settled since, or Dendrite's text about it changed, nothing goes out. The page says why, lists what would be sent now and waits for Share and start. The tutor's part starts over, because the conversation was about the old text. A session from a backup waits the same way, and its material is looked up again by ID instead of read from the backup, once the lessons have loaded and her answers can be read.
 
 **Agreeing ends with the account.** Disconnecting, any new sign-in, and access that turns out to be withdrawn end it, and that is saved. Nothing goes out until she taps Share and start again. The agreement also holds an identifier of its sign-in, made on the iPad and kept in the Keychain with the access tokens. It is never sent or shown, and renewing access keeps it. So an agreement from another sign-in never counts, even if its end could not be saved.
 
-"See exactly what's sent" shows the first request itself. It holds the right answers, so those questions and cards are first recorded as gone over and wait until the next day, and it can't be opened while a study session is open. `GapSessionTests` reads the requests of a whole session, and `GapConsentTests` what ends the agreement.
+"See exactly what's sent" shows the first request itself. It holds the right answers, so those questions and cards are first recorded as gone over and wait until the next day, and it can't be opened while a study session is open. Left open overnight, it was seen on the new day too. `GapSessionTests` reads the requests of a whole session, and `GapConsentTests` what ends the agreement.
 
 ## Pilot A • before and after a video
 

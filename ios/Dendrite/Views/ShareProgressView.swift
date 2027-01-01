@@ -10,14 +10,18 @@ struct ShareProgressView: View {
     var body: some View {
         Form {
             Section {
-                Text("If you want to show Dendrite’s maker how studying is going, this makes two files: a short summary you can read, and a data file with more detail. The data file holds each answer, study session and logged lesson. You choose where they go. Nothing leaves this iPad until you do.")
+                Text("If you want to show Dendrite’s maker how studying is going, this makes two files: a short summary you can read, and a data file with more detail. The data file holds each answer, with those to science passages, and each study session, timed section and logged lesson. You choose where they go. Nothing leaves this iPad until you do.")
+                if model.isUnreadable {
+                    Label("Some of your saved records can’t be read right now, so the files would leave them out. Nothing was deleted.", systemImage: "exclamationmark.triangle").foregroundStyle(Color.ring)
+                    Button("Try again") { Task { await model.load() } }
+                }
                 if let notice = model.notice { Label(notice, systemImage: "info.circle").foregroundStyle(Color.ring) }
             }
             Section("Included") {
                 ForEach(ProgressShare.included, id: \.text) { listed($0.text, "checkmark") }
                 if let progress = model.progress {
                     NavigationLink("Read the summary") { SummaryPage(progress: progress) }
-                } else {
+                } else if !model.isUnreadable {
                     HStack(spacing: 10) { ProgressView(); Text("Getting your records ready…") }
                 }
             }
@@ -47,6 +51,7 @@ struct ShareProgressView: View {
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: 6) {
+                if model.isUnreadable { Text("You can share once all your records can be read.").font(.subheadline).foregroundStyle(Color.ring) }
                 // The note itself can be out of sight.
                 if model.hasLongNote { Text("A note is over \(ProgressShare.maximumNote) characters. Shorten it to share.").font(.subheadline).foregroundStyle(Color.ring) }
                 Button(model.isPreparing ? "Preparing…" : "Share…") { preparing = Task { await model.prepare() } }.buttonStyle(.primary).disabled(!model.canShare)

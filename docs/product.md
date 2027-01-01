@@ -11,6 +11,8 @@ Dendrite is the practice layer beside the student's MCAT course. The course teac
 - **Tutor:** a chat she can open on any topic, or from any answered question or report.
 - **Working on a gap:** the app picks a weak topic. Her tutor, a lesson or the explanations help her fix the mix-up, then she answers new questions on her own. Before anything is shared, she sees exactly what.
 - **Progress:** coverage, performance and confidence stay separate. It names stronger and weaker topics, and suggests a video to rewatch after misses on two different days.
+- **Your week:** a few small items a day for the next 7 days, chosen by plain rules to fit the same 30 minutes. She can skip or swap any of them.
+- **Short check-up:** up to 10 questions, each on a topic with too few answers, to find weak spots. Optional, and no score.
 - **Sharing:** she can send a summary of her progress, and what she marked as wrong, when she chooses to.
 - **Exam plan:** practice exams, goals before each one and logged mistakes shape what comes next.
 

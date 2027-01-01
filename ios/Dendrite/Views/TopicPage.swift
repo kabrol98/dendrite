@@ -59,7 +59,9 @@ struct TopicPage: View {
             Columns { main } trailing: { more }
         }
         .onAppear { catalog.opened(topicID); session.refresh() }
-        .sheet(isPresented: $showsCards) { CardBrowser(plan: plan, study: study, catalog: catalog, topicID: topicID).preferredColorScheme(.light).tint(.evergreen) }
+        .keys(isPaused ? KeyAction.go("Continue", space: false) { navigation.openSession(topicID) }
+            : plan.schedule?.topicCards(topicID).isEmpty == false ? KeyAction.go("Start recall", space: false, begin) : [], shown: isPaused)
+        .sheet(isPresented: $showsCards) { CardBrowser(plan: plan, study: study, catalog: catalog, topicID: topicID).closesWithEscape().preferredColorScheme(.light).tint(.evergreen) }
     }
 
     // MARK: What to practice
@@ -190,7 +192,7 @@ struct PracticeQuestionsRow: View {
     var hasLine = false
     @Environment(Navigation.self) private var navigation
 
-    private var count: Int { practice.bank.questions.count { $0.topicID == topicID && !$0.isRetired } }
+    private var count: Int { practice.bank.questions.count { $0.topicID == topicID && !$0.isRetired && $0.passageID == nil } }
 
     var body: some View {
         if let open = practice.session, open.ended == nil {

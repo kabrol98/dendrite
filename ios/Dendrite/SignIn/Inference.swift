@@ -148,9 +148,11 @@ struct InferenceClient: Sendable {
     let vault: TokenVault
     let log: StepLog
 
-    func models() async throws -> [Model] {
+    /// `willSend` as in `generate`. Renewing access can take a while.
+    func models(willSend: @MainActor () throws -> Void = {}) async throws -> [Model] {
         let token = try await vault.accessToken()
         try Task.checkCancellation()
+        try await willSend()
         var request = URLRequest(url: config.modelsURL, timeoutInterval: 30)
         request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         do {

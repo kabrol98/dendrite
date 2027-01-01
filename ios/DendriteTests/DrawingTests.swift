@@ -232,10 +232,12 @@ import Testing
     }
 }
 
-/// An in-memory store that can refuse new observations, as when the iPad is full.
+/// An in-memory store that can refuse new observations or settings, as when the iPad is full.
 final class FailingStore: StudyStore, @unchecked Sendable {
     private let store = InMemoryStudyStore()
-    var failsToAppend = false, failsToSaveSettings = false
+    var failsToAppend = false, failsToSaveSettings = false, failsToReadSettings = false, failsToStartSessions = false, failsToReadPassages = false, failsToReadBank = false
+    /// How many of the next reads of passages fail.
+    var passageReadsToFail = 0
 
     func append(_ observations: [StudyObservation], with setting: SettingChange?) throws {
         if failsToAppend { throw CocoaError(.fileWriteOutOfSpace) }
@@ -246,7 +248,10 @@ final class FailingStore: StudyStore, @unchecked Sendable {
     func saveCards(_ cards: [ReviewCard]) throws { try store.saveCards(cards) }
     func deleteObservation(id: String) throws { try store.deleteObservation(id: id) }
     func deleteAll() throws { store.deleteAll() }
-    func setting(_ key: String) throws -> Data? { store.setting(key) }
+    func setting(_ key: String) throws -> Data? {
+        if failsToReadSettings { throw CocoaError(.fileReadUnknown) }
+        return store.setting(key)
+    }
     func saveSetting(_ key: String, _ value: Data?) throws {
         if failsToSaveSettings { throw CocoaError(.fileWriteOutOfSpace) }
         store.saveSetting(key, value)
@@ -254,13 +259,37 @@ final class FailingStore: StudyStore, @unchecked Sendable {
     func messages(in conversationID: String) throws -> [ChatMessage] { store.messages(in: conversationID) }
     func saveMessages(_ messages: [ChatMessage]) throws { store.saveMessages(messages) }
     func deleteMessages(in conversationID: String) throws { store.deleteMessages(in: conversationID) }
-    func bank() throws -> BankSnapshot { store.bank() }
+    func bank() throws -> BankSnapshot {
+        if failsToReadBank { throw CocoaError(.fileReadUnknown) }
+        return store.bank()
+    }
     func saveStarterQuestions(_ questions: [BankQuestion]) throws { store.saveStarterQuestions(questions) }
     func addGeneratedQuestions(_ questions: [SessionQuestion], topicID: String) throws -> [BankQuestion] { try store.addGeneratedQuestions(questions, topicID: topicID) }
     func saveSession(_ session: PracticeSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?) throws {
         try store.saveSession(session, use: use, hiding: flag)
     }
+    func startSession(_ session: PracticeSession, uses: [QuestionUse]) throws {
+        if failsToStartSessions { throw CocoaError(.fileWriteOutOfSpace) }
+        try store.startSession(session, uses: uses)
+    }
     func setFlag(_ questionID: String, _ flagged: StudyMoment?) throws { try store.setFlag(questionID, flagged) }
+    func passages() throws -> PassageRecord {
+        if passageReadsToFail > 0 { passageReadsToFail -= 1; throw CocoaError(.fileReadUnknown) }
+        if failsToReadPassages { throw CocoaError(.fileReadUnknown) }
+        return store.passages()
+    }
+    func isInTimedSection() throws -> Bool {
+        if failsToReadPassages { throw CocoaError(.fileReadUnknown) }
+        return store.isInTimedSection()
+    }
+    func startPassages(_ session: PassageSession, reserving uses: [QuestionUse]) throws { try store.startPassages(session, reserving: uses) }
+    func savePassages(_ session: PassageSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?) throws {
+        store.savePassages(session, use: use, hiding: flag)
+    }
+    func saveTimed(_ session: PassageSession, use: QuestionUse?, mark: PassageMark?, with setting: SettingChange?) throws {
+        if failsToAppend { throw CocoaError(.fileWriteOutOfSpace) }
+        store.saveTimed(session, use: use, mark: mark, with: setting)
+    }
     func facts() throws -> FactRecord { store.facts() }
     func append(_ review: FactReview, with change: MarkChange?) throws { try store.append(review, with: change) }
     func setClaimed(_ isClaimed: Bool, _ reviewID: String, with change: MarkChange?) throws { try store.setClaimed(isClaimed, reviewID, with: change) }

@@ -46,6 +46,7 @@ struct TopicsScreen: View {
                 case .change(let edge): ConnectionSheet(study: study, map: map, old: edge)
                 }
             }
+            .closesWithEscape()
             .preferredColorScheme(.light).tint(.evergreen)
         }
     }

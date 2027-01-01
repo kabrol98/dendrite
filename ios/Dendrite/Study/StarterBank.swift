@@ -5,10 +5,25 @@ import Foundation
 struct StarterBank: Sendable {
     let syllabus: Syllabus
     let questions: [BankQuestion]
+    /// Science passages with their own questions. None if a file is broken.
+    var passages: [Passage] = []
 
     /// `nil` if a file is broken, so that a content mistake cannot lock the student out of everything else.
     /// The package's tests check the same files in full and fail instead.
     static func standard() -> StarterBank? {
+        var bank = questionBank()
+        bank?.addShippedPassages()
+        return bank
+    }
+
+    /// Apart from the questions, so that a broken passage costs only the passages.
+    mutating func addShippedPassages() {
+        let files = Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: "passages") ?? []
+        passages = (try? Passages(
+            syllabus: syllabus, files: files.sorted { $0.lastPathComponent < $1.lastPathComponent }.map { try Data(contentsOf: $0) }, checkingWording: false).passages) ?? []
+    }
+
+    private static func questionBank() -> StarterBank? {
         #if DEBUG
         let arguments = ProcessInfo.processInfo.arguments
         if arguments.contains("-demo") { return try? arguments.contains("-full-bank") ? fullDemo() : demo() }
@@ -22,8 +37,7 @@ struct StarterBank: Sendable {
     }
 
     init(files: [Data]) throws {
-        guard let url = Bundle.main.url(forResource: "syllabus", withExtension: "json") else { throw CocoaError(.fileNoSuchFile) }
-        syllabus = try Syllabus(Data(contentsOf: url))
+        syllabus = try .bundled()
         questions = try StarterQuestions(syllabus: syllabus, files: files, checkingWording: false).questions
     }
 

@@ -74,6 +74,9 @@ public struct NumberAnswer: Hashable, Sendable {
     /// "4 × 10⁻³ m"
     public var text: String { NumberText.string(value, digits: digits) + (unit.isEmpty ? "" : " " + unit) }
 
+    /// What she typed, with the unit it was read in: "12" is "12 m/s". One she typed herself isn't added again.
+    public func withUnit(_ typed: String) -> String { unit.isEmpty || Self.number(typed) == nil ? typed : typed + " " + unit }
+
     public func read(_ text: String) -> Reading {
         guard let typed = Self.number(text, unit: unit) else { return .unclear }
         if accepts(typed) { return .right }

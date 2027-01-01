@@ -26,9 +26,10 @@ struct AnsweredQuestion: Hashable {
 }
 
 extension PracticeModel {
-    /// `nil` until it has been answered in the session on screen, and while it is hidden.
+    /// `nil` until it has been answered in the session on screen, and while it is hidden. Always `nil` for a passage question,
+    /// because passages are never sent to ChatGPT.
     func answered(_ questionID: String) -> AnsweredQuestion? {
-        guard let session, let question = bank.question(questionID),
+        guard let session, let question = bank.question(questionID), question.passageID == nil,
               let use = bank.uses(in: session.id).first(where: { $0.questionID == questionID }) else { return nil }
         return AnsweredQuestion(question, use, topic: name(of: question.topicID))
     }

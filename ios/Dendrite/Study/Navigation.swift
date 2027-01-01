@@ -18,12 +18,16 @@ enum Destination: String, CaseIterable, Identifiable {
 /// Which screen and sheet are showing. Opening a screen remembers the one before it, so Back always returns there.
 @MainActor @Observable
 final class Navigation {
-    enum Sheet: Hashable, Identifiable { case log, profile, exams, addExams, share, whatsNew, examLog(String), question(AnsweredQuestion); var id: Self { self } }
+    enum Sheet: Hashable, Identifiable { case log, profile, exams, addExams, share, whatsNew, shortcuts, examLog(String), question(AnsweredQuestion); var id: Self { self } }
 
     /// A screen opened from a tab's first page.
     enum Screen: Hashable {
         /// Study sessions.
         case practice
+        /// Science passages.
+        case passage
+        /// Timed sections.
+        case timed
         /// Topic connections.
         case connections
         /// One subject's topics, in Recall or Tutor.
@@ -31,6 +35,7 @@ final class Navigation {
         /// A topic in Recall, with the exercise to pick if it was opened for one.
         case topic(String, RecallExercise? = nil)
         case review, session
+        case week
         case tutorTopic(String)
         case lesson(Lesson)
         /// By its ID.
@@ -58,6 +63,14 @@ final class Navigation {
     var recallSearch = ""
     var tutorSearch = ""
     var sheet: Sheet?
+    /// The search field takes the cursor, and turns this off.
+    var wantsSearch = false
+
+    /// The topic search of the tutor while it is open, otherwise Recall's.
+    func openSearch() {
+        destination = destination == .tutor ? .tutor : .recall
+        wantsSearch = true
+    }
 
     private func open(_ screen: Screen, in tab: Destination) { places.append(Place(tab: tab, screen: screen)) }
 
@@ -73,13 +86,20 @@ final class Navigation {
         case nil: place.tab == .tutor ? "All topics" : place.tab.rawValue
         case .subject(let subject): subject.title
         case .practice: "Study session"
+        case .passage: "Science passage"
+        case .timed: "Timed section"
+        case .week: "Your week"
         case .connections: "Topic connections"
         case .lesson(let lesson): lesson.title
         case .topic, .tutorTopic, .review, .session, .guidedLesson, .gapStart, .gap, .gapCheck: "Back"
         }
     }
 
-    func openPractice() { open(.practice, in: .today) }
+    /// A report can lead to the next session, which takes its place.
+    func openPractice() { if screen != .practice { open(.practice, in: .today) } }
+    func openPassages() { open(.passage, in: .today) }
+    func openTimed() { open(.timed, in: .today) }
+    func openWeek() { open(.week, in: .today) }
     func openConnections() { open(.connections, in: .progress) }
     func open(_ subject: Subject) { open(.subject(subject), in: destination) }
     func openTopic(_ id: String, _ exercise: RecallExercise? = nil) { open(.topic(id, exercise), in: .recall) }
@@ -127,6 +147,9 @@ final class Navigation {
             // From the first page each time, so that Back never leads to a second copy.
             destination = .today
             openPractice()
+        case .week:
+            destination = .today
+            openWeek()
         case .topic(let id, let exercise):
             destination = .recall
             openTopic(id, exercise)

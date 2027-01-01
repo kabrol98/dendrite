@@ -5,16 +5,19 @@ import SwiftUI
 struct PracticeView: View {
     let model: PracticeModel
     let topUps: TopUpModel
+    var passages: PassageModel?
+    var timed: TimedSectionModel?
+    var week: WeekModel?
     @Environment(Navigation.self) private var navigation
 
     var body: some View {
         Group {
             // Each step starts at the top of the page.
             switch model.screen {
-            case .choosing: PracticeChooser(model: model, topUps: topUps)
+            case .choosing: PracticeChooser(model: model, topUps: topUps, passages: passages, timed: timed)
             case .question: QuestionPage(model: model).id(model.current?.questionID)
             case .outOfQuestions(let reviews): OutOfQuestions(model: model, reviews: reviews)
-            case .report: ReportPage(model: model)
+            case .report: ReportPage(model: model, week: week)
             }
         }
         // "Looks wrong" in the report moves the next question's button under the finger, and shows a new notice.
@@ -22,21 +25,6 @@ struct PracticeView: View {
         .onAppear { model.appeared() }
         .onDisappear { model.disappeared() }
         .onChange(of: model.notice) { _, notice in if let notice { AccessibilityNotification.Announcement(notice.text).post() } }
-    }
-}
-
-private struct Notice: View {
-    let model: PracticeModel
-
-    var body: some View {
-        if let notice = model.notice {
-            Flow {
-                Label(notice.text, systemImage: "info.circle").foregroundStyle(Color.sideChain).frame(minHeight: 44).accessibilityIdentifier("practice-notice")
-                if notice.hidden != nil {
-                    Button("Undo", systemImage: "arrow.uturn.backward") { model.undoHide() }.buttonStyle(.quiet).accessibilityLabel("Undo hiding the question")
-                }
-            }
-        }
     }
 }
 
@@ -48,7 +36,7 @@ private struct Title: View {
 
 extension PracticeModel {
     /// A session's name as a heading.
-    fileprivate func title(of session: PracticeSession) -> String { session.coversAllTopics ? "Your review" : name(of: session.topicID) }
+    fileprivate func title(of session: PracticeSession) -> String { session.isCheckUp ? "Short check-up" : session.coversAllTopics ? "Your review" : name(of: session.topicID) }
 }
 
 private func questions(_ count: Int) -> String { "\(count) \(count == 1 ? "question" : "questions")" }
@@ -58,6 +46,8 @@ private func questions(_ count: Int) -> String { "\(count) \(count == 1 ? "quest
 private struct PracticeChooser: View {
     let model: PracticeModel
     let topUps: TopUpModel
+    var passages: PassageModel?
+    var timed: TimedSectionModel?
     @Environment(Navigation.self) private var navigation
     @Environment(\.horizontalSizeClass) private var width
     @Environment(\.dynamicTypeSize) private var type
@@ -66,17 +56,29 @@ private struct PracticeChooser: View {
     @State private var showsHidden = false
     @State private var text = ""
     @FocusState private var isSearching: Bool
+    @State private var highlighted = 0
 
     var body: some View {
         // Worked out once, because a full bank has 139 topics.
         let choices = PracticeChoices(model), selected = choices.selected(topicID ?? model.suggestedTopicID)
+        let found = text.allSatisfy(\.isWhitespace) ? [] : model.search(text)
         Page {
             // The keyboard leaves little room in landscape, so while typing the results come right below the search.
             if !isSearching {
                 BackButton()
                 Title("Study session")
-                Notice(model: model)
+                QuestionNotice(model: model)
                 TopUpNote(model: topUps)
+                if let passages, passages.hasPassages {
+                    VStack(spacing: 0) {
+                        LinkRow(title: "Science passage", detail: passages.summary, icon: "doc.text", color: .sage) { passages.closeResults(); navigation.openPassages() }
+                        if let timed, timed.isOffered {
+                            Color.line.frame(height: 1)
+                            LinkRow(title: "Timed section", detail: "59 questions in 95 minutes, or half of that", icon: "timer", color: .sage) { timed.closeResults(); navigation.openTimed() }
+                        }
+                    }
+                    .card()
+                }
                 if model.lastReported != nil || !model.bank.hidden.isEmpty {
                     Flow {
                         if model.lastReported != nil { Button("Last report", systemImage: "list.bullet.clipboard") { model.showLastReport() } }
@@ -87,15 +89,18 @@ private struct PracticeChooser: View {
             }
             VStack(alignment: .leading, spacing: 12) {
                 if !isSearching { heading("Pick a topic") }
-                if choices.rows.isEmpty { Text("Every question is hidden. Bring one back to practice again.") } else { search }
-                if text.allSatisfy(\.isWhitespace) { all(choices, selected?.id) } else { results(selected?.id) }
+                if choices.rows.isEmpty { Text("Every question is hidden. Bring one back to practice again.") } else {
+                    search.searchKeys(text, $highlighted, count: found.count) { topicID = found[$0].id; isSearching = false }
+                }
+                if text.allSatisfy(\.isWhitespace) { all(choices, selected?.id) } else { results(found, selected?.id) }
             }
             .card()
             .accessibilityElement(children: .contain)
         }
         // Stays in reach however far down the topic is. The keyboard needs the room while typing.
         .safeAreaInset(edge: .bottom, spacing: 0) { if let selected, !isSearching { StartBar(model: model, topic: selected, length: $length) } }
-        .sheet(isPresented: $showsHidden) { HiddenQuestions(model: model).preferredColorScheme(.light).tint(.evergreen) }
+        .keys([KeyAction(title: "Search topics", key: "f", modifiers: .command) { isSearching = true }])
+        .sheet(isPresented: $showsHidden) { HiddenQuestions(model: model).closesWithEscape().preferredColorScheme(.light).tint(.evergreen) }
     }
 
     private var search: some View {
@@ -133,10 +138,10 @@ private struct PracticeChooser: View {
         }
     }
 
-    @ViewBuilder private func results(_ selectedID: String?) -> some View {
-        let found = model.search(text)
+    @ViewBuilder private func results(_ found: [PracticeModel.TopicGroup.Row], _ selectedID: String?) -> some View {
         if found.isEmpty { Text("No topic matches. Try another word for it, or a broader one.").foregroundStyle(Color.quiet) }
-        grid { ForEach(found) { button($0, selectedID) } }
+        grid { ForEach(found) { row in button(row, selectedID).highlighted(found.indices.contains(highlighted) && found[highlighted].id == row.id) } }
+            .followsHighlight(highlighted, found.map(\.id))
     }
 
     private func heading(_ text: String, isSmall: Bool = false) -> some View {
@@ -191,6 +196,7 @@ private struct StartBar: View {
         // Larger than this, the bar would cover the topics in landscape.
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         .accessibilityElement(children: .contain)
+        .keys(canStart ? KeyAction.go(startTitle, space: false) { model.start(topic.id, length) } : [], shown: topic.id)
     }
 
     private var name: some View {
@@ -218,10 +224,11 @@ private struct StartBar: View {
             .buttonStyle(.quiet).fixedSize().accessibilityLabel("How long? \(Self.title(length))")
     }
 
+    private var startTitle: String { topic.standing.unused == 0 && topic.standing.due > 0 ? "Review \(questions(topic.standing.due))" : "Start" }
+    private var canStart: Bool { topic.standing.unused + topic.standing.due > 0 }
+
     private var start: some View {
-        let standing = topic.standing
-        return Button(standing.unused == 0 && standing.due > 0 ? "Review \(questions(standing.due))" : "Start") { model.start(topic.id, length) }
-            .buttonStyle(.primary).fixedSize().disabled(standing.unused + standing.due == 0)
+        Button(startTitle) { model.start(topic.id, length) }.buttonStyle(.primary).fixedSize().disabled(!canStart)
     }
 
     private static func title(_ length: PracticeLength) -> String { length == .freestyle ? "Until I stop" : "\(length.rawValue) min" }
@@ -256,27 +263,32 @@ private struct AskButton: View {
 private struct QuestionPage: View {
     let model: PracticeModel
     @Environment(\.horizontalSizeClass) private var width
-    @Environment(\.dynamicTypeSize) private var type
-    @AccessibilityFocusState private var readsFeedback: Bool
-    private static let feedbackID = "feedback"
+    /// Where the passage is scrolled to. Each question starts at the top of its own.
+    @State private var place = Place()
+    /// Not observed, so scrolling doesn't draw the whole page again.
+    private final class Place { var scroll = 0.0 }
 
     var body: some View {
         if let session = model.session, let question = model.question, let use = model.current {
-            ScrollViewReader { scroll in
-                Page {
-                    ViewThatFits(in: .horizontal) {
-                        HStack { heading(session); Spacer(minLength: 16); stop }
-                        VStack(alignment: .leading, spacing: 12) { heading(session); stop }
+            Group {
+                if let passage = model.passage {
+                    VStack(spacing: 0) {
+                        PassageBar { top(session); QuestionNotice(model: model) }
+                        PassageSplit(passage: passage, scroll: place.scroll, onScroll: { place.scroll = $0 }) { QuestionScroll(use: use) { card(question, use) } }
                     }
-                    Notice(model: model)
-                    card(question, use)
+                } else {
+                    QuestionScroll(use: use) { top(session); QuestionNotice(model: model); card(question, use) }
                 }
-                // Feedback can open below the edge of the screen. Large text can make it taller than the screen, so then
-                // its start matters, where it says right or wrong.
-                .onChange(of: use) { withAnimation { scroll.scrollTo(Self.feedbackID, anchor: type.isAccessibilitySize || width == .compact ? .top : .bottom) } }
             }
             // An answer or a hint also scrolls the page, which can bring a source link under the finger.
             .ignoresTapsAtFirst(use)
+        }
+    }
+
+    private func top(_ session: PracticeSession) -> some View {
+        ViewThatFits(in: .horizontal) {
+            HStack { heading(session); Spacer(minLength: 16); stop }
+            VStack(alignment: .leading, spacing: 12) { heading(session); stop }
         }
     }
 
@@ -295,63 +307,10 @@ private struct QuestionPage: View {
     private var stop: some View { Button("Finish now", systemImage: "stop.circle") { model.finish() }.buttonStyle(.quiet) }
 
     private func card(_ question: BankQuestion, _ use: QuestionUse) -> some View {
-        let content = question.content
-        return VStack(alignment: .leading, spacing: 14) {
-            Text("Question \(model.number) · \(model.isNew ? "New" : "Review")" + (model.session?.coversAllTopics == true ? " · \(model.name(of: question.topicID))" : "") + question.origin.label).eyebrow()
-            StudyText(content.prompt).font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)
-            ForEach(content.options) { option in
-                let isPicked = (use.optionID ?? model.picked) == option.id
-                Button { model.pick(option.id) } label: {
-                    Label { StudyText(option.text) } icon: { Image(systemName: icon(option, content, use)) }
-                        .multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
-                }
-                .buttonStyle(.quiet(selected: isPicked))
-                // Not disabled once answered, because that would fade the text being read.
-                .allowsHitTesting(use.optionID == nil)
-                .accessibilityLabel(label(option, content, use))
-                .accessibilityAddTraits(isPicked ? .isSelected : [])
-            }
-            VStack(alignment: .leading, spacing: 14) {
-                if use.optionID != nil {
-                    Reply(feedback(content, use) + " " + content.explanation).accessibilityFocused($readsFeedback)
-                    SourceLinks(title: StudySession.label, links: content.sources.map { ($0.title, $0.url) })
-                } else if use.wasHinted {
-                    Reply(content.hint)
-                }
-                Flow {
-                    if use.optionID != nil {
-                        Button(model.millisecondsLeft == 0 ? "See your report" : "Next") { model.next() }.buttonStyle(.primary).keyboardShortcut(.return, modifiers: [])
-                    } else {
-                        Button("Check") { model.check(); readsFeedback = true }.buttonStyle(.primary).keyboardShortcut(.return, modifiers: [])
-                            .disabled(model.picked == nil).accessibilityHint(model.picked == nil ? "Choose an answer first." : "Your first checked answer counts.")
-                        if !use.wasHinted { Button("Hint", systemImage: "lightbulb") { model.showHint() }.buttonStyle(.quiet) }
-                    }
-                    AskButton(model: model, questionID: content.id)
-                    Button("Looks wrong", systemImage: "flag") { model.hide(content.id) }.buttonStyle(.quiet)
-                        .accessibilityHint("Hides this question and leaves it out of your results. You can bring it back.")
-                }
-            }
-            .id(Self.feedbackID)
-            if question.origin == .generated, use.optionID != nil { GeneratedNote() }
-        }
-        .fixedSize(horizontal: false, vertical: true)
-        .card()
-    }
-
-    private func icon(_ option: SessionOption, _ content: SessionQuestion, _ use: QuestionUse) -> String {
-        guard let chosen = use.optionID else { return option.id == model.picked ? "largecircle.fill.circle" : "circle" }
-        if option.id == content.keyID { return "checkmark.circle.fill" }
-        return option.id == chosen ? "xmark.circle.fill" : "circle"
-    }
-
-    private func label(_ option: SessionOption, _ content: SessionQuestion, _ use: QuestionUse) -> String {
-        guard let chosen = use.optionID else { return option.text }
-        return option.text + (option.id == chosen ? ", your answer" : "") + (option.id == content.keyID ? ", correct" : "")
-    }
-
-    private func feedback(_ content: SessionQuestion, _ use: QuestionUse) -> String {
-        guard use.optionID == content.keyID else { return "Not quite. This one comes back on a later day." }
-        return use.wasHinted ? "Right, with a hint. This one comes back on a later day." : "Right."
+        QuestionCard(
+            model: model, content: question.content, use: use,
+            eyebrow: "Question \(model.number)\(model.session?.isCheckUp == true ? " of \(model.questionCount)" : "") · \(model.isNew ? "New" : "Review")" + (model.session?.coversAllTopics == true ? " · \(model.name(of: question.topicID))" : "") + question.origin.label,
+            nextTitle: model.millisecondsLeft == 0 ? "See your report" : "Next", isGenerated: question.origin == .generated, stop: .escape("Finish now") { model.finish() }) { AskButton(model: model, questionID: question.id) }
     }
 }
 
@@ -363,7 +322,7 @@ private struct OutOfQuestions: View {
         Page {
             let topic = model.session.map { $0.coversAllTopics ? "" : " in \(model.name(of: $0.topicID))" } ?? "", isReview = model.session?.isReviewOnly == true
             Title(isReview ? "Review finished" : "No new questions left")
-            Notice(model: model)
+            QuestionNotice(model: model)
             VStack(alignment: .leading, spacing: 16) {
                 Text(isReview ? "That’s every question you can review\(topic) for now." : "You’ve used every new question\(topic).")
                 if reviews > 0 { Text("You can still review \(questions(reviews)) from before. Reviews are counted separately from new questions.") }
@@ -375,6 +334,7 @@ private struct OutOfQuestions: View {
             .fixedSize(horizontal: false, vertical: true)
             .card()
         }
+        .keys((reviews > 0 ? KeyAction.go("Review \(questions(reviews))") { model.acceptReview() } : KeyAction.go("Finish") { model.finish() }) + [.escape("Finish") { model.finish() }])
     }
 
     private var finish: some View { Button("Finish") { model.finish() } }
@@ -384,33 +344,67 @@ private struct OutOfQuestions: View {
 
 struct ReportPage: View {
     let model: PracticeModel
+    var week: WeekModel?
     @Environment(\.dynamicTypeSize) private var type
+    @Environment(Navigation.self) private var navigation
 
     var body: some View {
         Page {
             if let session = model.session, let report = model.report {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(session.started.localDay.friendly).eyebrow()
+                    Text(Self.day(of: session).friendly).eyebrow()
                     Title("Your report")
                     Text(model.title(of: session)).font(.title3)
                 }
-                Notice(model: model)
+                QuestionNotice(model: model)
+                // After a review, what the week has next comes first.
+                let next = next
                 if report.items.isEmpty {
                     Text("Every question from this session is hidden, so there are no results.").card()
                 } else {
-                    summary(report)
+                    if session.isCheckUp { CheckUpSummary(model: model, report: report) } else { summary(report, next) }
                     list("What went well", report.wentWell, empty: "Nothing was right without help this time.")
                     list("What didn’t", report.didNot, empty: "Nothing. Every answer was right without help.")
                 }
-                Button("Done") { model.closeReport() }.buttonStyle(.primary)
+                // Only one main button.
+                if next != nil, !report.items.isEmpty { done.buttonStyle(.quiet) } else { done.buttonStyle(.primary) }
             }
         }
+        .keys(mainKey + [.escape("Done") { model.closeReport() }])
     }
 
-    private func summary(_ report: SessionReport) -> some View {
+    /// Only the report of a review across topics leads on to the week.
+    private var next: WeekModel.Row? { model.session?.topicID == PracticeSession.allTopics ? week?.next : nil }
+
+    /// Return does what the main button does.
+    private var mainKey: [KeyAction] {
+        if let week, let next, model.report?.items.isEmpty == false {
+            return KeyAction.go(next.isOpen ? next.title : "Start \(next.title)") { week.open(next.item, navigation) }
+        }
+        return KeyAction.go("Done") { model.closeReport() }
+    }
+
+    private var done: some View { Button("Done") { model.closeReport() } }
+
+    /// A check-up can be finished on a later day than it was started, and then counts as taken on that one.
+    static func day(of session: PracticeSession) -> LocalDay { ((session.isCheckUp ? session.ended : nil) ?? session.started).localDay }
+
+    private func summary(_ report: SessionReport, _ next: WeekModel.Row?) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("One next step").font(.display(25)).accessibilityAddTraits(.isHeader)
-            Text(nextStep(report, coversAllTopics: model.session?.coversAllTopics == true)).accessibilityIdentifier("next-step")
+            if let week, let next {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("From your week").font(.subheadline).foregroundStyle(Color.quiet)
+                    Text(verbatim: next.title).font(.body.weight(.semibold))
+                    Text(verbatim: next.item.why).font(.subheadline)
+                    Text(next.detail).font(.subheadline).foregroundStyle(Color.quiet)
+                }
+                .accessibilityElement(children: .combine).accessibilityIdentifier("next-step")
+                Button(next.isOpen ? "Continue" : "Start") { week.open(next.item, navigation) }.buttonStyle(.primary).accessibilityLabel(next.isOpen ? next.title : "Start \(next.title)")
+                if let text = Self.comingBack(report) { Text(text) }
+            } else {
+                Text(nextStep(report, coversAllTopics: model.session?.coversAllTopics == true)).accessibilityIdentifier("next-step")
+            }
             Divider().padding(.vertical, 2)
             if report.new.total > 0 { fact("New questions right without help", report.new) }
             if report.review.total > 0 { fact("Review questions right without help", report.review) }
@@ -434,13 +428,21 @@ struct ReportPage: View {
         .accessibilityElement(children: .combine)
     }
 
-    private func nextStep(_ report: SessionReport, coversAllTopics: Bool) -> String {
-        func back(_ count: Int, _ day: LocalDay) -> String {
-            "\(questions(count)) \(count == 1 ? "comes" : "come") back as review from \(day.friendly)."
+    private static func back(_ count: Int, _ day: LocalDay) -> String { "\(questions(count)) \(count == 1 ? "comes" : "come") back as review from \(day.friendly)." }
+
+    /// Beside something else to do next: only what this review leaves for later.
+    static func comingBack(_ report: SessionReport) -> String? {
+        switch report.nextStep {
+        case .revisit(_, let count, let day), .tryWithoutHints(let count, let day): back(count, day)
+        case .review(let count): "You can still review \(questions(count)) from before."
+        case .moreNewQuestions, .anotherTopic: nil
         }
-        return switch report.nextStep {
-        case .revisit(let subtopic, let count, let day): "Go over “\(subtopic)” in your course notes. \(back(count, day))"
-        case .tryWithoutHints(let count, let day): "Try again without the hint. \(back(count, day))"
+    }
+
+    private func nextStep(_ report: SessionReport, coversAllTopics: Bool) -> String {
+        switch report.nextStep {
+        case .revisit(let subtopic, let count, let day): "Go over “\(subtopic)” in your course notes. \(Self.back(count, day))"
+        case .tryWithoutHints(let count, let day): "Try again without help. \(Self.back(count, day))"
         case .moreNewQuestions(let count): "Do another session on this topic. It has \(questions(count)) you haven’t used."
         case .review(let count) where coversAllTopics: "Come back to review \(questions(count)) from before."
         case .anotherTopic where coversAllTopics: "Start a session on any topic. Nothing needs review for now."
@@ -463,6 +465,7 @@ struct ReportPage: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(verbatim: (model.session?.coversAllTopics == true ? model.name(of: item.question.topicID) + " · " : "") + content.subtopic + (item.isNew ? "" : " · Review") + item.question.origin.label).font(.body.weight(.semibold))
                         StudyText(content.prompt)
+                        if let passage = item.question.passageID.flatMap(model.study.passage) { Text("From the passage “\(passage.title)”").font(.subheadline).foregroundStyle(Color.quiet) }
                         StudyText(Self.answer(item)).font(.subheadline).foregroundStyle(Color.quiet)
                     }
                     .fixedSize(horizontal: false, vertical: true)
@@ -482,13 +485,17 @@ struct ReportPage: View {
     }
 
     /// Labels, because an option can be a whole sentence with its own capital and full stop.
-    static func answer(_ item: SessionReport.Item) -> String {
-        func text(_ id: String) -> String { item.question.content.options.first { $0.id == id }?.text ?? "" }
-        let key = text(item.question.content.keyID)
-        return switch item.result {
-        case .right: "Your answer: \(key)"
-        case .helped: "Your answer, after a hint: \(key)"
-        case .wrong: "Your answer: \(text(item.optionID))\nCorrect answer: \(key)"
-        }
+    static func answer(_ item: SessionReport.Item) -> String { answer(to: item.question.content, item.optionID, item.result) }
+
+    static func answer(to content: SessionQuestion, _ optionID: String, _ result: SessionReport.Result?) -> String {
+        result == .seen ? "Your answer, after seeing it that day: \(content.options.first { $0.id == optionID }?.text ?? "")"
+            : answer(to: content, optionID, wasHinted: result == .helped)
+    }
+
+    static func answer(to content: SessionQuestion, _ optionID: String, wasHinted: Bool) -> String {
+        func text(_ id: String) -> String { content.options.first { $0.id == id }?.text ?? "" }
+        let key = text(content.keyID)
+        guard optionID == content.keyID else { return "Your answer: \(text(optionID))\nCorrect answer: \(key)" }
+        return "Your answer\(wasHinted ? ", after a hint" : ""): \(key)"
     }
 }

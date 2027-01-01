@@ -11,7 +11,10 @@ func loadLibrary() throws -> CardLibrary {
         .filter { $0.pathExtension == "json" }
         .sorted { $0.lastPathComponent < $1.lastPathComponent }
     return try CardLibrary(
-        syllabus: Data(contentsOf: curriculum.appending(path: "syllabus.json")), cardFiles: files.map { try Data(contentsOf: $0) })
+        syllabus: Syllabus(
+            Data(contentsOf: curriculum.appending(path: "syllabus.json")),
+            searchWords: Data(contentsOf: curriculum.appending(path: "search_words.json"))),
+        cardFiles: files.map { try Data(contentsOf: $0) })
 }
 
 @Suite struct CardLibraryTests {

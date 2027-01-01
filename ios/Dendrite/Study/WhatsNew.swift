@@ -10,7 +10,7 @@ struct WhatsNew: Identifiable, Equatable {
 
 extension WhatsNew {
     /// The sets that are shown, oldest first. To show the next one, add it at the end.
-    static let released = [drillsAndChecks]
+    static let released = [drillsAndChecks, weekAndPassages]
 
     static let drillsAndChecks = WhatsNew(id: "drills-and-checks", items: [
         TourFeature(id: "gaps", title: "Work on one weak topic", text: "Your tutor goes over what you missed with you, then gives you new questions. ChatGPT gets what you missed only after you tap Share and start.", icon: "leaf", place: .tab(.progress)),
@@ -21,13 +21,11 @@ extension WhatsNew {
         TourFeature(id: "weak-first", title: "Weak topics sooner", text: "New cards in your daily review come sooner from topics that need work, mixed with cards from your other topics.", icon: "rectangle.on.rectangle", place: .tab(.recall)),
     ])
 
-    /// For the next build, and not shown yet. Before adding it to `released`, check every line against that build, and point
-    /// `week` and `check-up` at the page for Your week.
     static let weekAndPassages = WhatsNew(id: "week-and-passages", items: [
-        TourFeature(id: "week", title: "Your week", text: "See what to work on each day, chosen from your answers, exam mistakes and exam dates. You can skip or swap anything in it.", icon: "calendar", place: .tab(.today)),
-        TourFeature(id: "check-up", title: "Short check-up", text: "Answer one question on each of up to 10 topics to find weak spots. Start it from Your week.", icon: "checkmark.circle", place: .tab(.today)),
-        TourFeature(id: "passages", title: "Science passages", text: "Read a short study with charts or tables and answer questions on it. Each study is invented for practice.", icon: "doc.text", place: .practice),
-        TourFeature(id: "timed", title: "Timed science sections", text: "Do a full or half-length section against the clock, then go over it by passage and topic.", icon: "timer", place: .practice),
+        TourFeature(id: "week", title: "Your week", text: "See what to work on each day, chosen from your answers, exam mistakes and exam dates. You can skip or swap what it suggests.", icon: "calendar", place: .week),
+        TourFeature(id: "check-up", title: "Short check-up", text: "Answer one question on each of up to 10 topics to find weak spots. Start it from Your week.", icon: "checkmark.circle", place: .week),
+        TourFeature(id: "passages", title: "Science passages", text: "Read a short study, often with charts or tables, and answer questions on it. Each study is invented for practice.", icon: "doc.text", place: .practice),
+        TourFeature(id: "timed", title: "Timed science sections", text: "Do a full or half-length section against the clock, then see your results by passage and topic.", icon: "timer", place: .practice),
         TourFeature(id: "search", title: "Topic search", text: "Find a topic by an everyday word, such as “blood sugar”, or with a small typing mistake.", icon: "magnifyingglass", place: .tab(.recall)),
         TourFeature(id: "keyboard", title: "Keyboard shortcuts", text: "Answer, check and move on with a keyboard. The Study menu lists every shortcut.", icon: "keyboard"),
     ])
