@@ -6,6 +6,8 @@ public struct GuidedLessons: Sendable {
     /// Item IDs that the two lessons built into the app already use.
     static let taken: Set<String> = ["lesson.gene_expression", "lesson.operons"]
 
+    static let fewestCards = 3
+
     /// In file order.
     public let lessons: [GuidedLesson]
 
@@ -32,7 +34,9 @@ public struct GuidedLessons: Sendable {
                 file.steps.contains(where: { $0.kind == .workedExample }), file.steps.contains(where: { $0.kind == .data }),
                 file.steps.allSatisfy({ !$0.teach.isEmpty && ($0.kind == .workedExample) == !($0.workedExample ?? []).isEmpty })
             else { throw GuidedLessonError.badShape(id) }
-            guard !file.nextCards.isEmpty, Set(file.nextCards).count == file.nextCards.count,
+            // A topic with fewer cards than usual has to offer all of them.
+            let available = cardTopics.values.count { $0 == topic.id || topics[$0]?.parentID == topic.id }
+            guard file.nextCards.count >= min(Self.fewestCards, available), Set(file.nextCards).count == file.nextCards.count,
                 file.nextCards.allSatisfy({ card in cardTopics[card].map { $0 == topic.id || topics[$0]?.parentID == topic.id } ?? false })
             else { throw GuidedLessonError.badCard(id) }
 
@@ -71,11 +75,12 @@ public struct GuidedLessons: Sendable {
                         id: record.id, skill: skill, format: "choice", optionIDs: SessionScreen.optionIDs, keyID: record.key),
                     scenario: record.scenario, table: record.table, prompt: record.prompt,
                     options: SessionScreen.optionIDs.map { SessionOption(id: $0, text: record.options[$0]!) },
-                    hint: record.hint, replies: record.replies, sources: try sources(cited, record.id))
+                    hint: record.hint, replies: record.replies, countsTowardStrength: skill != Attempt.guidedStep,
+                    sources: try sources(cited, record.id))
             }
 
             let steps = try file.steps.map { step in
-                let question = try question(step.question, skill: "mechanism", claims: step.claims)
+                let question = try question(step.question, skill: Attempt.guidedStep, claims: step.claims)
                 guard step.kind != .data || question.scenario != nil || question.table != nil else { throw GuidedLessonError.badShape(id) }
                 return GuidedLesson.Step(
                     kind: step.kind, title: step.title, teach: step.teach, workedExample: step.workedExample ?? [], question: question)
@@ -175,10 +180,9 @@ public struct GuidedLesson: Identifiable, Hashable, Sendable {
     }
 
     /// Record an answer as `item.grade(…)` in an observation under the lesson's `topicID`, with source `.practice`.
-    /// It then counts toward the topic's strength like an answer in the built-in lessons: without help, and the first time that day.
+    /// The attempt carries the item's skill, so `TopicStrengths` leaves out the answers to questions that don't count.
     public struct Question: Identifiable, Hashable, Sendable {
         public var id: String { item.id }
-        /// Its skill is "mechanism" in a step and "transfer" after the steps.
         public let item: ObjectiveItem
         /// What to read first, if anything.
         public let scenario: String?
@@ -188,6 +192,9 @@ public struct GuidedLesson: Identifiable, Hashable, Sendable {
         public let hint: String
         /// By option ID. A reply to a wrong option never names the right one, so the student can try again.
         public let replies: [String: String]
+        /// True after the steps, as in the built-in lessons: without help, and the first time that day. False in a step, where the
+        /// text has just taught the answer. That answer is still recorded, and the topic is covered.
+        public let countsTowardStrength: Bool
         public let sources: [SessionSource]
     }
 
@@ -222,7 +229,7 @@ public enum GuidedLessonError: Error, Equatable {
     case badID(String)
     /// Too few or too many steps or transfer questions, no worked example, or no data to read.
     case badShape(String)
-    /// None, one listed twice, or one that isn't on this topic.
+    /// Too few, one listed twice, or one that isn't on this topic.
     case badCard(String)
     /// Not exactly `a` to `d`, two that read the same, or a key that is not one of them.
     case badOptions(String)
