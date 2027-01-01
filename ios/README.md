@@ -57,6 +57,7 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `Study/Tour` | [The feature tour](#feature-tour): its steps, and when it shows |
 | `Study/WhatsNew` | [What’s new](#whats-new): what each update added, and who sees it |
 | `Study/ExamPlan`, `Study/PrepGoals` | Practice exams, and the goals suggested before each |
+| `Study/ExamScoresModel` | [Scores from practice exams](../docs/learning.md#practice-exam-scores): saving, what is typed, the wording, and when Today offers it. The limits and the format are in DendriteCore |
 | `Study/MistakeLogModel` | [Questions missed on practice exams](../docs/learning.md#mistakes-on-a-practice-exam) |
 | `Study/SessionGenerator`, `Study/SessionPrompt` | [Makes source-checked questions](../docs/tasks/002-study-sessions.md) |
 | `Study/TopUpModel` | [Adds those questions to the bank](../docs/tasks/007-question-top-ups.md), within a limit |
@@ -105,6 +106,7 @@ The **Study** menu lists the keys of the page that is open: hold Command on iPad
 | Today, a topic, a report | Return does the main button |
 | Tutor chat | Tab goes to the text, Command-Return sends or stops, Escape stops |
 | Tour | Return goes on, but not past the date. Command-. skips, Command-[ goes back |
+| Practice exam scores | Return goes to the next field, Command-Return saves, Escape closes |
 | Sheet | Escape closes it |
 
 A page passes its keys to `.keys(_:shown:)`, and `Keys.press` decides whether a press counts. Keep these rules when you add one:
@@ -150,7 +152,7 @@ Profile → **Share your progress** lists what is included, then opens the iPad'
 | Text | Days used, time in study sessions, results by topic, reviews due, features used, exam mistakes by section, topic and reason, and items marked as looking wrong, including ones ChatGPT wrote, with their ID, text and her optional note of up to 500 characters |
 | JSON, `version` 1 | The same, with each answer's day (science passages included), kind, topic, item ID and result (as in the session's report, so a right answer after seeing it that day is `rightAfterSeeingIt`), each session's day, topic, chosen and spent time, whether it was finished and whether it was a short check-up, each timed section's day, section, time allowed and spent, how many questions counted and how many were right, each logged lesson's day and syllabus topic, and which exam each mistake was on, by order among all her exams |
 
-Left out: tutor chats, drawings, what she typed as answers, topic titles she made up, exam names, dates and notes, her name, the tutor's name, the MCAT date, the plan in Your week with what she skipped or swapped, and anything from sign-in.
+Left out: tutor chats, drawings, what she typed as answers, topic titles she made up, exam names, dates and notes, practice exam scores and results by subject, her name, the tutor's name, the MCAT date, the plan in Your week with what she skipped or swapped, and anything from sign-in.
 
 `SharedProgress` is the whole list of fields. It is filled in one by one, never from the database as a whole. Each line of `ProgressShare.included`, which the screen shows, names the fields it stands for. To add a field, add it there and to the table above, or a test fails.
 
@@ -167,6 +169,8 @@ Study history, settings, drafts, ink and conversations are in one SQLite file in
 Profile → **Back up and restore** saves all of it to one unencrypted `.dendritebackup` file, a compact SQLite copy without the Keychain, UserDefaults or the log. To leave conversations out, change `StudyBackup.includesConversations`. An open tutor session on a gap is then left out too. Restoring checks and migrates a private copy of the chosen file, asks, then replaces everything in one transaction. It never merges. A file that is damaged, over 200 MB or from a newer app version is refused, and any failure leaves the data unchanged. A migration that adds a table or column must also add it to `Schema.contents`.
 
 Practice exams and their goals are one setting, `exam.plan`, with a version number. What a goal is about is the text in `place` (`GoalPlace`). A version that does not know one keeps the goal but cannot count or open it. For a suggested goal, `isTicked` means it was finished once, so it stays finished, unless `isLowered` says it was finished with fewer than it first asked for. The app ships with none. The MCAT date is separate, in the preferences. A plan that is damaged or from a newer version is left as it is until the student chooses to start a new one. Logged mistakes are in their own tables (`v6-exam-mistakes`), so they outlast the plan. The exams she chose not to log are the setting `today.examLogDismissed`. Unfinished entries are the setting `mistake.drafts`, so backups hold them, like the tutor's drafts.
+
+Practice exam scores are the setting `exam.scores`, with a version number, and not part of `exam.plan`. So an older version of the app that opens a newer backup keeps the plan and doesn't look at the scores. Each result has its own copy of the exam's name and day. Scores that are damaged or from a newer version are left as they are until she chooses to start over. What is typed but not saved is `exam.scoreDrafts`, and the offers she closed are `today.examScoresDismissed`.
 
 The place in each unfinished guided lesson is the setting `lessons.open`, the place in an open passage is `passage.place`, and the clock and place of an open timed section are `timed.place`. Your week is the setting `week.plan`, with a version number. A plan that is damaged or from a newer version is copied to `week.plan.kept.1` (up to 9) before a new one is saved, and the page says so.
 

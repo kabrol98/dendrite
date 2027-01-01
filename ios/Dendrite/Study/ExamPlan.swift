@@ -81,6 +81,7 @@ final class ExamPlanModel {
 
     let study: StudyModel
     let mistakes: MistakeLogModel
+    let scores: ExamScoresModel
     /// What goals are counted from and opened with. Until both are there, the saved answers are read instead.
     let sessions: PracticeModel?
     /// The review depends on the exam days, so its plan sets this itself.
@@ -98,6 +99,7 @@ final class ExamPlanModel {
     init(study: StudyModel, sessions: PracticeModel? = nil) {
         (self.study, self.sessions) = (study, sessions)
         mistakes = MistakeLogModel(study: study)
+        scores = ExamScoresModel(study: study)
         generation = study.generation
         today = study.now().localDay
         read()
@@ -209,8 +211,13 @@ final class ExamPlanModel {
     func isSaved(_ id: String, _ name: String, _ day: LocalDay) -> Bool {
         exam(id).map { $0.day == day && $0.name == Self.clean(name, Self.maximumName) ?? $0.name } ?? true
     }
+    /// Its scores and goals go with it. Its logged mistakes stay.
     @discardableResult
-    func delete(_ id: String) -> Bool { commit { $0.exams.removeAll { $0.id == id } } }
+    func delete(_ id: String) -> Bool {
+        guard let changes = try? scores.changes(removing: id), commit({ $0.exams.removeAll { $0.id == id } }, with: changes) else { return false }
+        scores.removed(id)
+        return true
+    }
 
     @discardableResult
     func addGoal(_ title: String, to id: String) -> Bool {
@@ -255,12 +262,13 @@ final class ExamPlanModel {
         // A read can fail once and work the next time.
         if isUnreadable, study.generation == generation { read() }
         mistakes.refresh()
+        scores.refresh()
         commit({ _ in }, reports: false)
     }
 
     /// Saves first, so a failed save changes nothing on screen either.
     @discardableResult
-    private func commit(_ change: (inout ExamPlan) -> Void, always: Bool = false, reports: Bool = true) -> Bool {
+    private func commit(_ change: (inout ExamPlan) -> Void, always: Bool = false, reports: Bool = true, with others: [SettingChange] = []) -> Bool {
         guard study.generation == generation else { return false }
         if today != study.now().localDay { today = study.now().localDay }
         guard !isUnreadable else { return false }
@@ -270,9 +278,12 @@ final class ExamPlanModel {
         change(&updated)
         finishGoals(in: &updated)
         setGoals(in: &updated)
-        defer { mistakes.keepUp(with: plan.exams) }
+        defer {
+            mistakes.keepUp(with: plan.exams)
+            scores.keepUp(with: plan.exams)
+        }
         guard always || updated != plan else { return true }
-        do { try study.store.saveSetting(Self.key, JSONEncoder().encode(updated)) } catch {
+        do { try study.store.saveSettings([(Self.key, JSONEncoder().encode(updated))] + others) } catch {
             if reports { saveFailed = true }
             return false
         }

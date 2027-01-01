@@ -252,6 +252,7 @@ final class FailingStore: StudyStore, @unchecked Sendable {
         if failsToReadSettings { throw CocoaError(.fileReadUnknown) }
         return store.setting(key)
     }
+    func saveSettings(_ settings: [SettingChange]) throws { for setting in settings { try saveSetting(setting.key, setting.value) } }
     func saveSetting(_ key: String, _ value: Data?) throws {
         if failsToSaveSettings { throw CocoaError(.fileWriteOutOfSpace) }
         store.saveSetting(key, value)

@@ -8,6 +8,8 @@ struct ProgressScreen: View {
     let strengths: TopicStrengthModel
     let gaps: GapModel
     let guided: GuidedLessonShelf
+    let exams: ExamPlanModel
+    let timed: TimedSectionModel
     @Environment(Navigation.self) private var navigation
     /// A lesson whose removal would also delete connections, waiting for a yes.
     @State private var removing: StudyObservation?
@@ -16,6 +18,7 @@ struct ProgressScreen: View {
         Page {
             Text("Progress").font(.display(44, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader)
             TopicStrengthCard(model: strengths, gaps: gaps, guided: guided)
+            PracticeExamsCard(plan: exams, strengths: strengths, sessions: sessions, timed: timed)
             Columns { lessons } trailing: { recall }
             Columns { drawings } trailing: { upcoming }
             Columns { cards } trailing: { topics }

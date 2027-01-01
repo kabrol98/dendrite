@@ -16,6 +16,7 @@ struct TodayView: View {
     let gaps: GapModel
     let openWork: OpenWorkModel
     var passages: PassageModel?
+    var scorePrompt: ExamScorePrompt?
     @Environment(Navigation.self) private var navigation
     @Environment(\.horizontalSizeClass) private var width
     @Environment(\.dynamicTypeSize) private var type
@@ -30,6 +31,7 @@ struct TodayView: View {
             WhatsNewCard()
             if study.asksForExamDay { ExamDayPrompt(study: study) }
             hero(step)
+            if let scorePrompt, let exam = scorePrompt.exam { ScoreOffer(prompt: scorePrompt, exam: exam) }
             // One tap away whatever is suggested above it.
             if step != .review { DailyReviewCard(plan: plan, review: review) }
             WeekCard(week: week, gaps: gaps)
@@ -41,11 +43,13 @@ struct TodayView: View {
                 VStack(alignment: .leading) { countdown; customize }
             }
         }
-        .onAppear { review.refresh(); session.refresh() }
+        .onAppear { review.refresh(); session.refresh(); scorePrompt?.refresh() }
         // Nothing starts by key while the date waits for an answer, since Return there would seem to confirm it.
         .keys(study.asksForExamDay ? [] : KeyAction.go(words(for: step).button, space: false) { follow(step) }, shown: words(for: step).title)
         // Confirming the MCAT date moves the suggestion's button under the finger.
         .ignoresTapsAtFirst(study.asksForExamDay)
+        // So does closing the offer to add scores, for what is below it.
+        .ignoresTapsAtFirst(scorePrompt?.exam?.id)
     }
 
     private var title: some View {

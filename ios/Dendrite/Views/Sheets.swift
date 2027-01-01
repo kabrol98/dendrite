@@ -57,8 +57,8 @@ enum EraseWarning {
         ("anything you hid or skipped", ["bank_flags", "passage_flags", "fact_marks"]),
         ("logged exam mistakes", ["mistake_exams", "mistake_entries"]),
         ("conversations", ["messages"]),
-        // The exam plan and its goals are a setting too.
-        ("practice exams, goals, drafts and settings", ["settings"]),
+        // The exam plan with its goals and the scores are settings too.
+        ("practice exams, their scores, goals, drafts and settings", ["settings"]),
     ]
     static var text: String {
         "Save a backup first if you might want this back. Erasing can’t be undone. It removes from this iPad your \(contents.map(\.name).joined(separator: ", ")). “Add new questions automatically” turns off. ChatGPT stays connected."
