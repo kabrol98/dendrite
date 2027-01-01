@@ -47,30 +47,30 @@
         ],
         [
           "Model startled",
-          "5",
-          "4",
+          "6",
+          "3",
+          "15",
+          "7"
+        ],
+        [
+          "Flap moved alone",
+          "15",
+          "13",
           "17",
           "15"
         ],
         [
-          "Flap moved alone",
+          "Closed box",
           "7",
           "4",
-          "9",
-          "5"
-        ],
-        [
-          "Closed box",
-          "6",
-          "3",
-          "8",
-          "4"
+          "14",
+          "7"
         ]
       ]
     },
     {
       "kind": "text",
-      "text": "In a later experiment, 30 crows that now used the flap easily were trained in two sets. In one set, every lift of the flap gave food. In the other, food came after an unpredictable number of lifts, averaging five. After a week, the food was removed from all of the boxes. In the next 30 minutes, birds from the first set lifted the flap 14 times on average, and birds from the second set lifted it 52 times."
+      "text": "In a later experiment, 30 crows that now used the flap easily were trained in two sets. In one set, every lift of the flap gave food. In the other, food came after an unpredictable number of lifts, averaging five. The assistant who scored the test was told only that the sets were called Gray and White. After a week, the food was removed from all of the boxes. In the next 30 minutes, birds from the Gray set lifted the flap 14 times on average, and birds from the White set lifted it 52 times."
     }
   ],
   "questions": [
@@ -79,19 +79,18 @@
       "topic": "observational_learning",
       "subtopic": "Learning and performance",
       "needs_passage": true,
-      "prompt": "What do the results for the second group suggest?",
+      "prompt": "Did birds that saw the model startled learn the method by watching, and simply hold back on day 1?",
       "options": {
-        "a": "They learned the method on day 1 but had a reason not to use it",
-        "b": "They learned the method on day 2, by trying both ways in turn",
-        "c": "They learned on day 1 that the flap was the wrong way to open it",
-        "d": "They learned nothing from the model, because it did not eat"
+        "a": "Probably not, because on day 2 they opened the box less often than birds that saw a closed box",
+        "b": "Probably so, because on day 2 many more of them opened the box than had done so on day 1",
+        "c": "Probably not, because on day 2 they used the flap no more than birds that saw a closed box",
+        "d": "Probably so, because on day 2 most of those that opened the box did so by lifting the flap"
       },
-      "key": "a",
-      "hint": "On day 2, which method did these birds use, and how does that compare with the fourth group?",
-      "explanation": "Only 5 of these birds opened the box on day 1, but 17 did on day 2, and 15 of them used the flap. Birds that had seen only a closed box used the flap about half of the time. So the second group must have picked up the method while watching. Seeing the model startled lowered their motivation to copy it, and visible food restored it. Learning a behavior and performing it are separate.",
+      "key": "c",
+      "hint": "If they had learned the method, what would day 2 show that the closed-box group would not?",
+      "explanation": "The number of these birds that opened the box rose from 6 to 15, which looks like learning that had been held back. But it rose from 7 to 14 in birds that had seen no one open it, so visible food explains the rise. If they had learned the method, most would have used the flap. Only 7 of 15 did, about the same as 7 of 14.",
       "sources": [
-        "os_psy_6_3",
-        "os_psy_6_4"
+        "os_psy_6_3"
       ]
     },
     {
@@ -99,55 +98,56 @@
       "topic": "observational_learning",
       "subtopic": "Evidence for observational learning",
       "needs_passage": true,
-      "prompt": "What question does the third group help to answer?",
+      "prompt": "What do the results suggest that birds needed to see on day 1 in order to pick up the flap method?",
       "options": {
-        "a": "Whether birds learn more from a model that they already know",
-        "b": "Whether seeing the flap move is enough, without another bird",
-        "c": "Whether seeing another bird is enough, without any movement",
-        "d": "Whether birds find it easier to lift the flap than to pull the tab"
+        "a": "Another bird lifting the flap and then eating the food",
+        "b": "The flap opening to show food, with or without another bird",
+        "c": "The closed box, for long enough to become used to it",
+        "d": "Another bird lifting the flap, whatever happened afterward"
       },
       "key": "b",
-      "hint": "What did this group see that the first group also saw? What was missing?",
-      "explanation": "The third group saw the flap lift and the food inside, just as the first group did, but no crow did the lifting. Only 7 of them opened the box on day 1, about the same as the 6 that had seen a closed box. So the movement alone taught little, and watching a model made the difference. Comparing flap and tab is a job for the fourth group, which had seen neither in use.",
+      "hint": "Find the groups that used the flap most of the time. What had they all seen?",
+      "explanation": "The flap was used by 14 of 16 openers that had watched a crow eat and by 13 of 15 that had seen the flap move by itself. So the movement and the food were enough, and a model wasn't needed. Results from the first group alone would look like imitation of the crow. Birds that saw a model lift the flap and get startled used it only half of the time.",
       "sources": [
         "os_psy_6_4"
       ]
     },
     {
       "id": "ps.p.crows_and_a_puzzle_box.q3",
-      "topic": "observational_learning",
-      "subtopic": "Learning from what models do",
+      "topic": "associative_learning",
+      "subtopic": "Schedules of reinforcement",
       "needs_passage": true,
-      "prompt": "Which result best shows that birds in the first group copied what the model did, and did not simply become more interested in the box?",
+      "prompt": "In the later experiment, which set had most likely been given food after an unpredictable number of lifts?",
       "options": {
-        "a": "On day 1, 16 of 20 birds opened the box, compared with 5 of 20 that saw a startled model",
-        "b": "On day 2, 16 of 18 openers used the flap, compared with 14 of 16 on day 1",
-        "c": "On day 1, 16 of 20 birds opened the box, compared with 6 of 20 that saw a closed box",
-        "d": "On day 1, 14 of 16 openers used the flap, compared with 3 of 6 that saw a closed box"
+        "a": "The White set, because its birds kept lifting the flap for longer",
+        "b": "The Gray set, because its birds kept lifting the flap for longer",
+        "c": "The White set, because its birds gave up lifting the flap sooner",
+        "d": "The Gray set, because its birds gave up lifting the flap sooner"
       },
-      "key": "d",
-      "hint": "Suppose that the model had only made the box seem interesting. Which way of opening it would the birds then choose?",
-      "explanation": "Greater interest would lead more birds to open the box, but by either method, since both are equally easy. What points to copying is the choice of method: 14 of 16 used the flap, the way the model had, while birds that saw a closed box split evenly. Comparing the first group with itself on day 2 shows only that its habit lasted. Counts of how many birds opened the box can't separate copying from interest.",
+      "key": "a",
+      "hint": "First decide how a history of unpredictable food affects behavior once the food stops. Then find the set that behaved that way.",
+      "explanation": "Food after an unpredictable number of responses is a variable-ratio schedule, which is the most resistant to extinction. Birds used to several empty lifts in a row have little reason to notice that the food has stopped. The White set lifted the flap 52 times after the food was removed, and the Gray set only 14 times, so the White set fits.",
       "sources": [
-        "os_psy_6_4"
+        "os_psy_6_3"
       ]
     },
     {
       "id": "ps.p.crows_and_a_puzzle_box.q4",
-      "topic": "associative_learning",
-      "subtopic": "Schedules of reinforcement",
-      "needs_passage": true,
-      "prompt": "In the later experiment, why did the second set of birds most likely keep lifting the flap for longer?",
+      "topic": "observational_learning",
+      "subtopic": "Learning and performance",
+      "needs_passage": false,
+      "prompt": "A child sees a classmate scolded for opening a drawer with a trick, and does not try it. A week later, offered a reward, the child does the trick perfectly at once. What does this show?",
       "options": {
-        "a": "Lifts without food had been punished in training, so they tried harder",
-        "b": "Each lift had earned more food in training, so the habit was stronger",
-        "c": "Lifts without food had been normal in training, so their absence said little",
-        "d": "Food had come at regular times in training, so they waited for the next one"
+        "a": "The child learned by trial and error once there was a reason to practice",
+        "b": "The child learned from the reward, and watching had taught the child nothing",
+        "c": "The child forgot the scolding, which had kept the trick from being learned",
+        "d": "The child learned by watching, and the scolding had affected only performance"
       },
-      "key": "c",
-      "hint": "From each set's point of view, how different were the first few lifts after the food was removed?",
-      "explanation": "In the second set, several lifts in a row without food were part of training, so the change was hard to notice and responding faded slowly. For the first set, a single empty lift was already unusual. Food after an unpredictable number of responses is a variable-ratio schedule, which resists extinction more than other schedules. The second set earned less food per lift, not more.",
+      "key": "d",
+      "hint": "To do the trick perfectly at the first attempt, what must the child already have had?",
+      "explanation": "The child couldn't have done the trick at once without having learned it earlier, by watching. Seeing a model punished lowers the motivation to copy, not the knowledge of how. The reward changed the motivation. Learning and performing are separate.",
       "sources": [
+        "os_psy_6_4",
         "os_psy_6_3"
       ]
     }

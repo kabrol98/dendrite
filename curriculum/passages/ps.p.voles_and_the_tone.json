@@ -12,6 +12,11 @@
       "url": "https://openstax.org/books/biology-2e/pages/45-7-behavioral-biology-proximate-and-ultimate-causes-of-behavior"
     },
     {
+      "id": "os_psy_2_3",
+      "title": "Psychology 2e, 2.3 Analyzing Findings",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
+    },
+    {
       "id": "os_psy_6_2",
       "title": "Psychology 2e, 6.2 Classical Conditioning",
       "url": "https://openstax.org/books/psychology-2e/pages/6-2-classical-conditioning"
@@ -20,7 +25,7 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "Voles freeze when something startles them. Researchers used this response to study how the animals learn about a sound. Each vole was placed alone in a small chamber, and the researchers recorded the share of time that it spent frozen while a 4 kHz tone was played. The work was approved by an animal-care committee, and the air blast used in it was startling but harmless."
+      "text": "Voles freeze when something startles them. Researchers used this response to study what happens when a sound and a startling event occur together. Each vole was placed alone in a small chamber, and the researchers recorded the share of time that it spent frozen while a 4 kHz tone was played. The work was approved by an animal-care committee, and the air blast used in it was startling but harmless."
     },
     {
       "kind": "text",
@@ -63,35 +68,35 @@
             },
             {
               "x": 5,
-              "y": 25
+              "y": 26
             },
             {
               "x": 6,
-              "y": 50
+              "y": 48
             },
             {
               "x": 7,
-              "y": 70
+              "y": 63
             },
             {
               "x": 8,
-              "y": 78
-            },
-            {
-              "x": 9,
               "y": 70
             },
             {
+              "x": 9,
+              "y": 58
+            },
+            {
               "x": 10,
-              "y": 45
+              "y": 36
             },
             {
               "x": 11,
-              "y": 20
+              "y": 17
             },
             {
               "x": 12,
-              "y": 8
+              "y": 7
             }
           ]
         },
@@ -116,35 +121,35 @@
             },
             {
               "x": 5,
-              "y": 8
+              "y": 25
             },
             {
               "x": 6,
-              "y": 10
+              "y": 47
             },
             {
               "x": 7,
-              "y": 9
+              "y": 62
             },
             {
               "x": 8,
-              "y": 8
+              "y": 68
             },
             {
               "x": 9,
-              "y": 7
+              "y": 57
             },
             {
               "x": 10,
-              "y": 6
+              "y": 37
             },
             {
               "x": 11,
-              "y": 5
+              "y": 16
             },
             {
               "x": 12,
-              "y": 5
+              "y": 7
             }
           ]
         }
@@ -152,49 +157,49 @@
     },
     {
       "kind": "text",
-      "text": "After block 12, the voles were left undisturbed in their home cages for two weeks. The tone was then played once more in the chamber, with no air blast. The paired group froze for 35% of the time, and the unpaired group for 6%."
+      "text": "After block 12, the voles were left undisturbed in their home cages for two weeks. The tone was then played once more in the chamber, with no air blast. The paired group froze for 8% of the time, and the unpaired group for 7%."
     },
     {
       "kind": "text",
-      "text": "A separate set of voles went through blocks 1 to 8 with paired tones and blasts. The next day, they heard two tones that they had never heard before. They froze for 45% of the time during a 5 kHz tone and for 8% of the time during a 12 kHz tone. Voles that had received unpaired tones and blasts froze for less than 10% of the time during either one."
+      "text": "A separate set of voles went through blocks 1 to 8 with paired tones and blasts. The next day, they heard two sounds that they had never heard before. They froze for 52% of the time during a 5 kHz tone and for 51% of the time during a burst of hiss that had no pitch. Voles that had never received an air blast froze for about 30% of the time when they first heard either sound."
     }
   ],
   "questions": [
     {
       "id": "ps.p.voles_and_the_tone.q1",
-      "topic": "habituation",
-      "subtopic": "Habituation and extinction",
+      "topic": "associative_learning",
+      "subtopic": "Classical conditioning",
       "needs_passage": true,
-      "prompt": "Which process best explains the fall in freezing during blocks 1 to 4?",
+      "prompt": "What best explains the change in the paired group from block 5 to block 8?",
       "options": {
-        "a": "Habituation, because a repeated tone had no consequence",
-        "b": "Habituation, because the tone had begun to signal a blast",
-        "c": "Extinction, because a repeated tone had no consequence",
-        "d": "Extinction, because the tone had stopped signaling a blast"
+        "a": "The voles learned that the tone signaled a coming blast",
+        "b": "The voles had stopped treating the tone as harmless with time",
+        "c": "The tone became startling by itself after many repetitions",
+        "d": "The blasts made the voles more easily startled by sounds"
       },
-      "key": "a",
-      "hint": "What had the tone been paired with before block 1?",
-      "explanation": "The voles froze at first because the tone was new, and they responded less as it was repeated with nothing following it. That is habituation. Extinction is the loss of a response that had been learned through pairing, and no pairing had taken place yet. It describes blocks 9 to 12 for the paired group, where the tone no longer signaled a blast.",
+      "key": "d",
+      "hint": "Look at what happened in the group for which the tone signaled nothing.",
+      "explanation": "Freezing rose to 70% in the paired group, which looks like classical conditioning. But it rose to 68% in the unpaired group, for which the tone said nothing about when a blast would come. Learning a link between tone and blast can't explain that. What the groups shared was the blasts, which seem to have made the voles jumpy. Repeating the tone without blasts lowered freezing in blocks 1 to 4.",
       "sources": [
-        "os_bio_45_7",
-        "os_psy_6_2"
+        "os_psy_6_2",
+        "os_psy_2_3"
       ]
     },
     {
       "id": "ps.p.voles_and_the_tone.q2",
       "topic": "associative_learning",
-      "subtopic": "Classical conditioning",
+      "subtopic": "Generalization and discrimination",
       "needs_passage": true,
-      "prompt": "What does the unpaired group allow the researchers to conclude about blocks 5 to 8?",
+      "prompt": "What do the tests with the two new sounds suggest?",
       "options": {
-        "a": "The rise depended on the number of blasts, not on when the tone was played",
-        "b": "The rise depended on the tone predicting the blast, not on the blasts alone",
-        "c": "The rise depended on time in the chamber, not on the tones or the blasts",
-        "d": "The rise depended on the tone being new, not on what came after the tone"
+        "a": "Freezing had increased to sounds in general, however unlike the 4 kHz tone",
+        "b": "Freezing to any new sound had fallen, because the voles were used to sounds",
+        "c": "Freezing had increased to the 4 kHz tone alone, and not to other sounds",
+        "d": "Freezing had increased mainly to sounds that were close to the 4 kHz tone"
       },
-      "key": "b",
-      "hint": "List what the two groups had in common during these blocks. What one thing was different?",
-      "explanation": "Both groups had the same tones, the same number of blasts and the same time in the chamber. Only the timing differed. Freezing rose to 78% when the tone came just before the blast and stayed at 10% or less when the two were unrelated. So the voles had learned a link between them. Blasts that simply made the animals jumpy would have raised freezing in both groups.",
+      "key": "a",
+      "hint": "Compare the two sounds with each other, and then with voles that had never had a blast.",
+      "explanation": "The voles froze about as much to the hiss, which is nothing like the training tone, as to the nearby 5 kHz tone, 51% and 52%. Both are well above the 30% seen in voles that had never had a blast. In stimulus generalization, a learned response is stronger for sounds that are more like the original, so 5 kHz should have stood out.",
       "sources": [
         "os_psy_6_2"
       ]
@@ -204,55 +209,37 @@
       "topic": "associative_learning",
       "subtopic": "Extinction and recovery",
       "needs_passage": true,
-      "prompt": "What does the test after two weeks suggest about blocks 9 to 12 in the paired group?",
+      "prompt": "Which group showed spontaneous recovery in the test after two weeks?",
       "options": {
-        "a": "They had erased what was learned, and the voles learned it again at rest",
-        "b": "They had made the tone startling by itself, as it was before block 1",
-        "c": "They had turned the tone into a signal that a blast was on its way",
-        "d": "They had suppressed the learned response without erasing what was learned"
+        "a": "The paired group only",
+        "b": "Both groups",
+        "c": "Neither group",
+        "d": "The unpaired group only"
       },
-      "key": "d",
-      "hint": "No blasts were given between block 12 and the test. So where could the response have come from?",
-      "explanation": "Freezing had dropped to 8% by block 12, then came back to 35% after a rest with no further blasts. This is spontaneous recovery. The link must have survived extinction, because nothing had happened that could teach it again. If rest had only made the tone seem new, the unpaired group would have frozen more too, and it stayed at 6%.",
+      "key": "c",
+      "hint": "What is the last value for each group before the break?",
+      "explanation": "Spontaneous recovery is the return of a faded response after a rest. Both groups were at 7% in block 12, and after two weeks they were at 8% and 7%, so nothing had come back. Recovery is common after a conditioned response has been extinguished, which makes the paired group a tempting choice. But this response doesn't look like a conditioned one in the first place.",
       "sources": [
         "os_psy_6_2"
       ]
     },
     {
       "id": "ps.p.voles_and_the_tone.q4",
-      "topic": "associative_learning",
-      "subtopic": "Classical conditioning",
+      "topic": "habituation",
+      "subtopic": "Habituation and extinction",
       "needs_passage": false,
-      "prompt": "An animal has learned to freeze when it hears a tone that signals an air blast. A light is now shown just before the tone several times, with no blast. What is most likely when the light is then shown alone?",
+      "prompt": "An animal freezes when it first hears a harmless tone and freezes less each time the tone is repeated. Nothing has ever followed the tone. Which process is this?",
       "options": {
-        "a": "No freezing, because the light was never paired with the blast",
-        "b": "More freezing than to the tone, because the light comes earlier",
-        "c": "Some freezing, because the light has been paired with the tone",
-        "d": "No freezing, because the tone alone ends all of the learning at once"
+        "a": "Acquisition, because the animal has linked the tone with being safe",
+        "b": "Habituation, because the response to a repeated stimulus has faded",
+        "c": "Extinction, because the response to an unpaired stimulus has faded",
+        "d": "Discrimination, because the tone has been told apart from real threats"
       },
-      "key": "c",
-      "hint": "Could a signal that has already been learned do the work of the blast?",
-      "explanation": "Once the tone produces freezing, it can serve to condition something else. A light paired with it comes to produce the response too, usually more weakly. This is higher-order conditioning. The light never has to meet the blast itself. Playing the tone without the blast does weaken the response, but extinction builds up over many trials and isn't immediate.",
+      "key": "b",
+      "hint": "Had the animal learned to freeze at the tone, or did it do so from the start?",
+      "explanation": "The animal froze without any training and then responded less to a repeated stimulus that had no consequence. That is habituation. Extinction is the loss of a response that had been learned through pairing, and no pairing had taken place here.",
       "sources": [
-        "os_psy_6_2"
-      ]
-    },
-    {
-      "id": "ps.p.voles_and_the_tone.q5",
-      "topic": "associative_learning",
-      "subtopic": "Generalization and discrimination",
-      "needs_passage": true,
-      "prompt": "Which further training would most likely reduce freezing to the 5 kHz tone while keeping it strong for the 4 kHz tone?",
-      "options": {
-        "a": "Playing both tones in turn, with a blast only after the 4 kHz tone",
-        "b": "Playing only the 4 kHz tone many times, with no blast after it",
-        "c": "Playing only the 4 kHz tone many times, with a stronger blast after it",
-        "d": "Playing both tones in turn, with a blast after each of the two tones"
-      },
-      "key": "a",
-      "hint": "The voles treat the two tones as alike. What experience would show them that the tones differ?",
-      "explanation": "Freezing at 45% to a tone never heard before is generalization from a similar tone. When both tones are played and only one predicts the blast, animals learn to respond to that one alone, which is discrimination. A blast after both tones would strengthen both responses. The 4 kHz tone without a blast would extinguish the response that should be kept. A stronger blast gives no information about 5 kHz.",
-      "sources": [
+        "os_bio_45_7",
         "os_psy_6_2"
       ]
     }
