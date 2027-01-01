@@ -25,15 +25,15 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "Eighty trainees on a ferry crew took part in a 15-minute simulation of an engine-room fire, with smoke, alarms and a failing radio. Just before it, half of them, chosen by chance, heard a resources briefing. It reminded them of the equipment at hand and of the steps they had already practiced. The other half heard a neutral briefing of the same length about the history of the ferry."
+      "text": "Eighty trainees on a ferry crew took part in a 15-minute simulation of an engine-room fire, with smoke, alarms and a failing radio. Just before it, chance divided them into two groups of 40. Group 1 heard a briefing about the equipment at hand and the steps they had already practiced. Group 2 heard a briefing of the same length about the history of the ferry. The same officer gave both briefings."
     },
     {
       "kind": "text",
-      "text": "Before the simulation began, the trainees rated how dangerous a fire of this kind would be for them and how well they could handle one, each on a scale from 0 to 10. The average rating of danger was 4.4 after the resources briefing and 6.9 after the neutral one. The average rating of their ability to handle it was 5.2 after the resources briefing and 5.1 after the neutral one."
+      "text": "Before the simulation began, the trainees rated how dangerous a fire of this kind would be for them and how well they could handle one, each on a scale from 0 to 10. The average rating of danger was 6.8 in group 1 and 6.9 in group 2. The average rating of their ability to handle it was 7.4 in group 1 and 5.1 in group 2."
     },
     {
       "kind": "text",
-      "text": "During the simulation, heart rate climbed within the first minute. It rose from 72 to about 96 beats per minute in the resources group, and from 72 to about 118 in the neutral group. Saliva samples were used to measure cortisol, as shown in Figure 1."
+      "text": "During the simulation, heart rate climbed within the first minute. It rose from 72 to about 96 beats per minute in group 1, and from 72 to about 118 in group 2. Saliva samples were used to measure cortisol, as shown in Figure 1."
     },
     {
       "kind": "chart",
@@ -52,7 +52,44 @@
       },
       "series": [
         {
-          "name": "Neutral briefing",
+          "name": "Group 1",
+          "points": [
+            {
+              "x": -10,
+              "y": 6
+            },
+            {
+              "x": 0,
+              "y": 6
+            },
+            {
+              "x": 10,
+              "y": 7
+            },
+            {
+              "x": 20,
+              "y": 9
+            },
+            {
+              "x": 30,
+              "y": 10
+            },
+            {
+              "x": 45,
+              "y": 8
+            },
+            {
+              "x": 60,
+              "y": 7
+            },
+            {
+              "x": 90,
+              "y": 6
+            }
+          ]
+        },
+        {
+          "name": "Group 2",
           "points": [
             {
               "x": -10,
@@ -87,49 +124,12 @@
               "y": 6
             }
           ]
-        },
-        {
-          "name": "Resources briefing",
-          "points": [
-            {
-              "x": -10,
-              "y": 6
-            },
-            {
-              "x": 0,
-              "y": 6
-            },
-            {
-              "x": 10,
-              "y": 8
-            },
-            {
-              "x": 20,
-              "y": 13
-            },
-            {
-              "x": 30,
-              "y": 16
-            },
-            {
-              "x": 45,
-              "y": 12
-            },
-            {
-              "x": 60,
-              "y": 8
-            },
-            {
-              "x": 90,
-              "y": 6
-            }
-          ]
         }
       ]
     },
     {
       "kind": "text",
-      "text": "Immediately afterward, trainees rated the fear they had felt. The average was 4.2 in the resources group and 6.0 in the neutral group. Instructors who did not know which briefing each trainee had heard judged that both groups had followed the safety steps equally well. All of the sessions began at 2 p.m., because cortisol changes over the day, and no one ate or drank coffee beforehand."
+      "text": "Immediately afterward, trainees rated the fear they had felt. The average was 4.2 in group 1 and 6.0 in group 2. Instructors who did not know which briefing each trainee had heard judged that both groups had followed the safety steps equally well. All of the sessions began at 2 p.m., because cortisol changes over the day, and no one ate or drank coffee in the two hours beforehand."
     }
   ],
   "questions": [
@@ -138,16 +138,16 @@
       "topic": "stress",
       "subtopic": "Appraisal of stress",
       "needs_passage": true,
-      "prompt": "Which appraisal of the fire did the resources briefing mainly change?",
+      "prompt": "Which appraisal of the fire clearly differed between the two groups?",
       "options": {
-        "a": "The secondary appraisal, because ratings of danger differed",
-        "b": "The primary appraisal, because ratings of danger differed",
-        "c": "The primary appraisal, because ratings of ability differed",
-        "d": "The secondary appraisal, because ratings of ability differed"
+        "a": "The primary appraisal, because ratings of ability differed",
+        "b": "The secondary appraisal, because ratings of ability differed",
+        "c": "The secondary appraisal, because ratings of danger differed",
+        "d": "The primary appraisal, because ratings of danger differed"
       },
       "key": "b",
-      "hint": "One appraisal asks what is at stake, and the other asks what can be done. Which rating goes with each, and which moved?",
-      "explanation": "Primary appraisal judges how threatening an event is, and the ratings of danger were 4.4 and 6.9. Secondary appraisal judges whether a person can cope, and those ratings were almost the same, 5.2 and 5.1. The briefing was about equipment and practiced steps, so a change in the secondary appraisal would have been the natural guess, but the ratings don't show one.",
+      "hint": "One appraisal asks what is at stake, and the other asks what can be done. Which rating goes with each, and which one differed?",
+      "explanation": "Primary appraisal judges how threatening an event is, and the ratings of danger were almost the same, 6.8 and 6.9. Secondary appraisal judges whether a person can cope, and those ratings were 7.4 and 5.1. This fits the briefing in group 1, which covered equipment and practiced steps but didn't say that the fire was less dangerous.",
       "sources": [
         "os_psy_14_1"
       ]
@@ -157,16 +157,16 @@
       "topic": "stress",
       "subtopic": "Hormones of stress",
       "needs_passage": true,
-      "prompt": "Which bodily response to the simulation was weaker in the resources group than in the neutral group?",
+      "prompt": "Which bodily responses to the simulation were weaker in group 1 than in group 2?",
       "options": {
-        "a": "The hormonal response that ends in cortisol, but not the fast sympathetic response",
+        "a": "The fast sympathetic response, but not the hormonal response that ends in cortisol",
         "b": "Neither the fast sympathetic response nor the hormonal response that ends in cortisol",
-        "c": "The fast sympathetic response, but not the hormonal response that ends in cortisol",
-        "d": "Both the fast sympathetic response and the hormonal response that ends in cortisol"
+        "c": "Both the fast sympathetic response and the hormonal response that ends in cortisol",
+        "d": "The hormonal response that ends in cortisol, but not the fast sympathetic response"
       },
       "key": "c",
       "hint": "Use one measurement for each response, and compare the groups on each.",
-      "explanation": "Heart rate in the first minute reflects the fast sympathetic response, and it rose by 24 beats per minute in the resources group and 46 in the neutral group. Cortisol, the end product of the axis from hypothalamus to pituitary to adrenal cortex, climbed to 16 nmol/L in both groups. The two responses to stress often rise together, but this briefing went with a difference in only one.",
+      "explanation": "Heart rate in the first minute reflects the fast sympathetic response, and it rose by 24 beats per minute in group 1 and 46 in group 2. Cortisol is the end product of the axis from hypothalamus to pituitary to adrenal cortex, and it peaked at 10 nmol/L in group 1 and 16 in group 2. So both responses were weaker in group 1. They don't always change together, which is why both were measured.",
       "sources": [
         "os_psy_14_1"
       ]

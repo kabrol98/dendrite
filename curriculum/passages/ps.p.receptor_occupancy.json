@@ -134,14 +134,14 @@
       "needs_passage": true,
       "prompt": "A clinician wants compound R to ease symptoms in as many people as possible while keeping movement effects below 10%. Which occupancy should the dose aim for?",
       "options": {
-        "a": "About 50%",
-        "b": "About 60%",
-        "c": "About 70%",
-        "d": "About 80%"
+        "a": "About 60%",
+        "b": "About 70%",
+        "c": "About 80%",
+        "d": "About 90%"
       },
-      "key": "b",
+      "key": "a",
       "hint": "Rule out the values that break the limit on movement effects first.",
-      "explanation": "At 60% occupancy, symptoms eased in 61% of people and 7% had movement effects. At 70%, the benefit is only 3 points higher, and movement effects reach 18%, which breaks the limit. At 50%, movement effects are rarer, at 3%, but symptoms eased in only 40%.",
+      "explanation": "At 60% occupancy, symptoms eased in 61% of people and 7% had movement effects. At 70%, the benefit is only 3 points higher, and movement effects reach 18%, which breaks the limit. At 80% and 90%, the benefit has almost stopped growing, while movement effects climb to 31% and 45%.",
       "sources": [
         "os_psy_16_2"
       ]
