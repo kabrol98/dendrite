@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.muscle_diffraction",
+  "section": "CP",
+  "title": "Measuring muscle fibers with laser light",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_phys_27_3",
+      "title": "College Physics 2e, 27.3 Young’s Double Slit Experiment",
+      "url": "https://openstax.org/books/college-physics-2e/pages/27-3-youngs-double-slit-experiment"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Skeletal muscle looks striped because its proteins are arranged in repeating units called sarcomeres, a few micrometers long. Along a single fiber, thousands of sarcomeres lie end to end, all of nearly the same length. When a narrow laser beam passes through the fiber from the side, the stripes act like the lines of a diffraction grating. A screen beyond the fiber shows a bright central spot with fainter spots on each side."
+    },
+    {
+      "kind": "text",
+      "text": "Physiologists used this effect to follow sarcomere length without touching the fiber. They mounted one fiber between two hooks in a salt solution, in a chamber with flat glass walls. The laser had a wavelength of 600 nm in the solution. They stretched the relaxed fiber to three lengths and found θ, the angle in the solution between the central beam and the beam that forms the first spot beside it, called the first-order spot. Angles seen on the screen were corrected for the bending of light as it left the chamber. Table 1 gives the sine of θ, with the sarcomere length calculated from it. Lengths are given as a percentage of the length of the fiber when it was just taut."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "First-order spots from a relaxed fiber",
+      "columns": [
+        "Fiber length (%)",
+        "sin θ",
+        "Sarcomere length (µm)"
+      ],
+      "rows": [
+        [
+          "100",
+          "0.30",
+          "2.0"
+        ],
+        [
+          "120",
+          "0.25",
+          "2.4"
+        ],
+        [
+          "150",
+          "0.20",
+          "3.0"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "As a check, they compared the change in sarcomere length with the change in the length of the whole fiber. The two agreed to within 1%."
+    },
+    {
+      "kind": "text",
+      "text": "In a second experiment, the whole fiber was held at 120% of its taut length by the hooks and made to contract many times by electrical pulses. Before the pulses, the first-order spots were small and sharp. After several hundred contractions, the centers of these spots had moved to sin θ = 0.27, and each spot had become much wider along the line of the fiber. The beam lit about one twentieth of the fiber, near its middle. The laser, chamber and screen had not been changed. When the fiber was left to rest for 30 minutes, the spots became sharp again and returned to their first position."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.muscle_diffraction.q1",
+      "topic": "light",
+      "subtopic": "Grating spacing and angle",
+      "needs_passage": true,
+      "prompt": "At another length, the same relaxed fiber gives a first-order spot with sin θ = 0.24. What is the length of the fiber, as a percentage of its taut length?",
+      "options": {
+        "a": "80%",
+        "b": "115%",
+        "c": "125%",
+        "d": "140%"
+      },
+      "key": "c",
+      "hint": "The stripes act as the lines of a grating. Find their spacing first. Then compare it with the spacing in the taut fiber.",
+      "explanation": "For the first bright spot, d sin θ = λ, so d = 0.600 µm ÷ 0.24 = 2.5 µm. The taut fiber has sarcomeres of 2.0 µm, and the fiber's length changes in step with them, so this is 2.5 ÷ 2.0 = 125%. Dividing 0.24 by 0.30 gives 80%, but a smaller angle means a longer fiber. The answer must lie between 120%, where sin θ is 0.25, and 150%, where it is 0.20.",
+      "sources": [
+        "os_phys_27_3"
+      ]
+    },
+    {
+      "id": "cp.p.muscle_diffraction.q2",
+      "topic": "light",
+      "subtopic": "Spot position and spacing",
+      "needs_passage": false,
+      "prompt": "A relaxed fiber at 150% of its taut length is allowed to shorten to 100%. What happens to the first-order spots on the screen?",
+      "options": {
+        "a": "They stay where they are, because the wavelength of the light is the same",
+        "b": "They move away from the central spot, because the stripes are farther apart",
+        "c": "They move away from the central spot, because the stripes are closer together",
+        "d": "They move toward the central spot, because the stripes are closer together"
+      },
+      "key": "c",
+      "hint": "Compare sin θ for these two lengths in the table. Then check how the spacing of the stripes changed.",
+      "explanation": "Between 150% and 100%, sin θ rises from 0.20 to 0.30, so the spots move outward. Over the same change, the sarcomeres shorten from 3.0 to 2.0 µm. A smaller spacing needs a larger angle before light from neighboring stripes differs in path by a whole wavelength. The wavelength is constant, but the position depends on the spacing too.",
+      "sources": [
+        "os_phys_27_3"
+      ]
+    },
+    {
+      "id": "cp.p.muscle_diffraction.q3",
+      "topic": "light",
+      "subtopic": "Wavelength and angle",
+      "needs_passage": true,
+      "prompt": "The laser is replaced by one with a wavelength of 450 nm in the solution. What is sin θ for the first-order spot when the fiber is at 150% of its taut length?",
+      "options": {
+        "a": "0.15",
+        "b": "0.20",
+        "c": "0.23",
+        "d": "0.27"
+      },
+      "key": "a",
+      "hint": "The sarcomere length at this stretch doesn't depend on the laser. Put the new wavelength into the same relation.",
+      "explanation": "At 150% the sarcomeres are 3.0 µm long, whichever laser is used. Then sin θ = λ/d = 0.450 ÷ 3.0 = 0.15. A shorter wavelength gives a smaller angle. The value 0.20 is for the old laser, and 0.27 comes from scaling it in the wrong direction. At 100%, the new laser would give about 0.23.",
+      "sources": [
+        "os_phys_27_3"
+      ]
+    },
+    {
+      "id": "cp.p.muscle_diffraction.q4",
+      "topic": "light",
+      "subtopic": "Reading a diffraction pattern",
+      "needs_passage": true,
+      "prompt": "Which description fits the fiber after several hundred contractions?",
+      "options": {
+        "a": "Sarcomeres in the beam were shorter and more varied, and those elsewhere were longer on average",
+        "b": "Sarcomeres in the beam were shorter and more uniform, and those elsewhere were longer on average",
+        "c": "Sarcomeres in the beam were longer and more varied, and those elsewhere were shorter on average",
+        "d": "Sarcomeres in the beam were shorter and more varied, and those elsewhere were shorter on average"
+      },
+      "key": "a",
+      "hint": "Use the position of the spots for the mean and their width for the spread. Then remember what the hooks did to the fiber's total length.",
+      "explanation": "The center of the spots moved from sin θ = 0.25 to 0.27, so the mean sarcomere length in the beam fell from 2.4 to about 2.2 µm. Wider spots mean that a range of spacings sent light to a range of angles. The hooks kept the whole fiber at the same length, so if one part shortened, the rest must have been stretched. The beam lit only a twentieth of the fiber, so it couldn't show this directly.",
+      "sources": [
+        "os_phys_27_3"
+      ]
+    }
+  ]
+}

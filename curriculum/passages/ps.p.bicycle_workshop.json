@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.bicycle_workshop",
+  "section": "PS",
+  "title": "Repairing bicycles across a divided city",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_12_5",
+      "title": "Prejudice and Discrimination, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-5-prejudice-and-discrimination"
+    },
+    {
+      "id": "os_psy_12_6",
+      "title": "Aggression, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-6-aggression"
+    },
+    {
+      "id": "os_psy_13_3",
+      "title": "Organizational Psychology: The Social Dimension of Work, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/13-3-organizational-psychology-the-social-dimension-of-work"
+    },
+    {
+      "id": "os_psy_2_3",
+      "title": "Analyzing Findings, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A river separates two districts of a city whose residents have distrusted each other for decades. Researchers invited 180 adults, 90 from each district, to a free bicycle workshop that met weekly for six weeks. Participants worked in teams of six, with three people from each district. Each team was randomly assigned to one of three versions of the workshop."
+    },
+    {
+      "kind": "text",
+      "text": "In the separate version, teammates shared a room and tools, but each person repaired their own bicycle. In the other two versions, each team rebuilt bicycles for a children's clinic. The deadline was so tight that the three people from one district could not have met it without the other three, and everyone took turns at every job. These two versions differed in one way. In the districts version, members wore badges with the name of their district, and each session began with a short talk about life there. In the one-team version, members wore badges with a team name that they had chosen, and were asked not to mention where they lived."
+    },
+    {
+      "kind": "text",
+      "text": "Before and after the workshop, participants privately rated how warmly they felt toward people from the other district in general, from 0 to 100. Before it began, the mean was 40 in every version. At the end, they also rated their own teammates from the other district. Three months later, all participants were invited to a street fair on the other side of the river. Table 1 shows the results."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Results by version of the workshop",
+      "columns": [
+        "Version",
+        "Warmth, teammates",
+        "Warmth, other district",
+        "Went to the fair"
+      ],
+      "rows": [
+        [
+          "Separate",
+          "46",
+          "41",
+          "10%"
+        ],
+        [
+          "Districts",
+          "66",
+          "59",
+          "35%"
+        ],
+        [
+          "One-team",
+          "77",
+          "43",
+          "15%"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In interviews, members of one-team groups often spoke fondly of a teammate and then added that the person was “not really like people from over there.” Members of the districts groups said this less often."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.bicycle_workshop.q1",
+      "topic": "prejudice",
+      "subtopic": "From individuals to the group",
+      "needs_passage": true,
+      "prompt": "Which version had the highest final warmth toward the other district as a whole, and which toward teammates?",
+      "options": {
+        "a": "The districts version for both the other district and the teammates",
+        "b": "The districts version for the district, and the one-team version for teammates",
+        "c": "The one-team version for the district, and the districts version for teammates",
+        "d": "The one-team version for both the other district and the teammates"
+      },
+      "key": "b",
+      "hint": "Read one column at a time.",
+      "explanation": "At the end, warmth toward the other district was 59 in the districts version, 43 in the one-team version and 41 in the separate version. Warmth toward teammates was highest in the one-team version (77, compared with 66 and 46). Playing down the districts went with warmer feelings in the team, but not toward other people from across the river.",
+      "sources": [
+        "os_psy_12_6",
+        "os_psy_12_5"
+      ]
+    },
+    {
+      "id": "ps.p.bicycle_workshop.q2",
+      "topic": "prejudice",
+      "subtopic": "Feelings and later behavior",
+      "needs_passage": true,
+      "prompt": "Across the three versions in Table 1, how was going to the fair related to the two warmth ratings?",
+      "options": {
+        "a": "It followed neither rating closely, because it was about equally common in each version",
+        "b": "It followed warmth toward the other district more closely than warmth toward teammates",
+        "c": "It followed both ratings closely, because the two put the versions in the same order",
+        "d": "It followed warmth toward teammates more closely than warmth toward the other district"
+      },
+      "key": "b",
+      "hint": "For which rating do the two low values belong to the same versions as the two low attendance figures?",
+      "explanation": "Attendance was 10%, 35% and 15%. Warmth toward the other district has the same shape: 41, 59 and 43, with one version well above the others. Warmth toward teammates was highest in the one-team version, where only 15% went. Liking particular people wasn't enough to bring participants across the river.",
+      "sources": [
+        "os_psy_12_5"
+      ]
+    },
+    {
+      "id": "ps.p.bicycle_workshop.q3",
+      "topic": "prejudice",
+      "subtopic": "Treating people as exceptions",
+      "needs_passage": false,
+      "prompt": "Someone who distrusts a group becomes friends with one of its members and says, “She's not really like the rest of them.” What does this way of thinking do?",
+      "options": {
+        "a": "It turns a stereotype into discrimination against the friend",
+        "b": "It weakens a stereotype by showing that the group's members differ",
+        "c": "It lets a stereotype survive by treating the friend as an exception",
+        "d": "It turns a stereotype about the group into a belief about the friend"
+      },
+      "key": "c",
+      "hint": "After this remark, what does the speaker still believe about the group?",
+      "explanation": "The friend doesn't fit the stereotype. The speaker could have changed the belief, but sets the friend apart from the group instead, so the belief about everybody else stays as it was. Discrimination would be unfair treatment, and the remark describes none. The stereotype isn't applied to the friend, either, since she is said to be different.",
+      "sources": [
+        "os_psy_12_5"
+      ]
+    },
+    {
+      "id": "ps.p.bicycle_workshop.q4",
+      "topic": "prejudice",
+      "subtopic": "Contact between groups",
+      "needs_passage": true,
+      "prompt": "Why can't the comparison of the separate and districts versions show that needing one another was what raised warmth?",
+      "options": {
+        "a": "The districts teams already felt more warmly before the workshop began",
+        "b": "The separate teams had fewer people from the other side of the river",
+        "c": "The separate teams were made up of people who had asked to work alone",
+        "d": "The districts teams also differed by working for a clinic and hearing talks"
+      },
+      "key": "d",
+      "hint": "List everything that differed between these two versions, and everything that was kept the same.",
+      "explanation": "The districts teams needed one another, but they also had a shared cause, a deadline, badges and talks about each district. Any of these could have added to warmth. The other explanations conflict with the design: every version started at a mean of 40, every team had three people from each district, and teams were assigned at random.",
+      "sources": [
+        "os_psy_13_3",
+        "os_psy_2_3"
+      ]
+    }
+  ]
+}

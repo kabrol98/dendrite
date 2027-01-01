@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.dune_bean_seeds",
+  "section": "BB",
+  "title": "Seed coats and an enzyme gene in beans",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_bio_12_2",
+      "title": "Biology 2e, 12.2 Characteristics and Traits",
+      "url": "https://openstax.org/books/biology-2e/pages/12-2-characteristics-and-traits"
+    },
+    {
+      "id": "os_bio_19_1",
+      "title": "Biology 2e, 19.1 Population Evolution",
+      "url": "https://openstax.org/books/biology-2e/pages/19-1-population-evolution"
+    },
+    {
+      "id": "wp_extranuclear",
+      "title": "Extranuclear inheritance (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Extranuclear_inheritance"
+    },
+    {
+      "id": "wp_hw",
+      "title": "Hardy–Weinberg principle (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Hardy%E2%80%93Weinberg_principle"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A wild bean grows on sand dunes near the sea. It lives for one season and then survives the winter as seeds. Some plants bear seeds with mottled coats and others bear seeds with plain coats. Every plant bears seeds of one kind only, and the kind doesn't depend on the soil or the weather. Researchers had a true-breeding mottled line and a true-breeding plain line. They moved pollen by hand, covered the flowers to keep insects away, and recorded which plant bore the seeds. They then sowed some of the seeds and let each new plant pollinate itself. Table 1 shows the coats of the seeds from each step."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Coats of the seeds from crosses between a mottled line and a plain line",
+      "columns": [
+        "Step",
+        "Plant that bore the seeds",
+        "Source of pollen",
+        "Coats of the seeds"
+      ],
+      "rows": [
+        [
+          "1",
+          "Mottled line",
+          "Plain line",
+          "All mottled"
+        ],
+        [
+          "2",
+          "Plain line",
+          "Mottled line",
+          "All plain"
+        ],
+        [
+          "3",
+          "Plants grown from step 2 seeds",
+          "Same plant",
+          "All mottled"
+        ],
+        [
+          "4",
+          "Plants grown from step 3 seeds",
+          "Same plant",
+          "74 plants mottled, 26 plants plain"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The researchers also studied a nuclear gene for an enzyme that works in the leaves. Its two alleles, F and S, give proteins that move at different speeds in a gel, so all three genotypes can be told apart. They tested one leaf from each of 100 plants, chosen at random, on each of two dunes, which are separated by a wide salt marsh. Table 2 shows the numbers."
+    },
+    {
+      "kind": "table",
+      "label": "Table 2",
+      "caption": "Plants of each genotype on the two dunes",
+      "columns": [
+        "Dune",
+        "FF",
+        "FS",
+        "SS"
+      ],
+      "rows": [
+        [
+          "North",
+          "64",
+          "32",
+          "4"
+        ],
+        [
+          "South",
+          "4",
+          "32",
+          "64"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The marsh is too wide for most bees to cross, and the seeds are heavy and fall close to the plant. Within each dune, bees carry pollen from plant to plant without regard to genotype. Seeds of all three genotypes sprouted and survived equally well when sown on either dune. One member of the team had first added the two samples together and treated them as a single population of 200 plants."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.dune_bean_seeds.q1",
+      "topic": "genetic_analysis",
+      "subtopic": "Parental genotype effects",
+      "needs_passage": true,
+      "prompt": "Based on Table 1, what decides whether the coat of a seed is mottled or plain?",
+      "options": {
+        "a": "The nuclear genes of the embryo inside the seed",
+        "b": "The nuclear genes of the plant that bears the seed",
+        "c": "The nuclear genes of the plant that gives the pollen",
+        "d": "The chloroplast genes of the plant that bears the seed"
+      },
+      "key": "b",
+      "hint": "Compare the nuclear genotypes of the embryos in steps 1 and 2. What does step 3 add?",
+      "explanation": "Embryos from steps 1 and 2 have the same nuclear genotype, yet their coats differ and match the plant that bore them. So the embryo's genes and the pollen don't decide. Chloroplast genes from the seed parent would also explain this, but then plants grown from step 2 seeds would go on making plain coats. Instead they bear only mottled ones, and step 4 gives about 3 mottled plants to 1 plain. That is how a dominant nuclear allele behaves. It is true of seed coats in general, because the coat grows from tissue of the parent plant.",
+      "sources": [
+        "os_bio_12_2",
+        "wp_extranuclear"
+      ]
+    },
+    {
+      "id": "bb.p.dune_bean_seeds.q2",
+      "topic": "mendelian_genetics",
+      "subtopic": "Parental genotype effects",
+      "needs_passage": true,
+      "prompt": "A plant grown from a step 1 seed receives pollen from the plain line. What fraction of the seeds it bears should have mottled coats?",
+      "options": {
+        "a": "1/4",
+        "b": "1/2",
+        "c": "3/4",
+        "d": "All"
+      },
+      "key": "d",
+      "hint": "What is the genotype of the plant that bears these seeds?",
+      "explanation": "A step 1 seed has one mottled and one plain allele, and mottled is dominant, since plants with both alleles bore only mottled seeds in step 3. The coat depends on the plant that bears the seed, so all of its seeds have mottled coats, whatever the pollen brings. The usual answer for a cross of this kind is 1/2. Here that is the share of embryos with a mottled allele, and it would show only in the seeds that the next generation bears.",
+      "sources": [
+        "os_bio_12_2"
+      ]
+    },
+    {
+      "id": "bb.p.dune_bean_seeds.q3",
+      "topic": "evolution",
+      "subtopic": "Hardy–Weinberg equilibrium",
+      "needs_passage": true,
+      "prompt": "If all 200 plants in Table 2 belonged to one population that mates at random, about how many should be FS?",
+      "options": {
+        "a": "50",
+        "b": "64",
+        "c": "100",
+        "d": "128"
+      },
+      "key": "c",
+      "hint": "Count the F alleles in both dunes together.",
+      "explanation": "Together there are 68 FF, 64 FS and 68 SS plants. Copies of F number 2 × 68 + 64 = 200 of 400, a frequency of 0.5. Random mating would give 2 × 0.5 × 0.5 = 0.5 FS plants, or 100 of 200. The actual number is only 64. The answer 50 is the percentage, or the number expected in 100 plants.",
+      "sources": [
+        "os_bio_19_1"
+      ]
+    },
+    {
+      "id": "bb.p.dune_bean_seeds.q4",
+      "topic": "evolution",
+      "subtopic": "Population structure",
+      "needs_passage": true,
+      "prompt": "Which statement best accounts for the number of FS plants in the two samples added together?",
+      "options": {
+        "a": "Each dune mates at random, but F is common on one and rare on the other",
+        "b": "Each dune has too few FS plants, because FS seeds survive less well",
+        "c": "Each dune has too few FS plants, because like genotypes mate with like",
+        "d": "Each dune has too few FS plants, because most plants pollinate themselves"
+      },
+      "key": "a",
+      "hint": "Work out the number of FS plants expected on each dune by itself.",
+      "explanation": "On the north dune, F has a frequency of (2 × 64 + 32) ÷ 200 = 0.8, so random mating predicts 2 × 0.8 × 0.2 × 100 = 32 FS plants, just as found. The south dune has F at 0.2 and also fits at 32. So neither dune is short of FS plants. The shortage appears only when two populations with different allele frequencies are added together and treated as one. Mating of like with like, self-pollination or poor survival of FS seeds would leave too few within each dune.",
+      "sources": [
+        "os_bio_19_1",
+        "wp_hw"
+      ]
+    },
+    {
+      "id": "bb.p.dune_bean_seeds.q5",
+      "topic": "evolution",
+      "subtopic": "Gene flow",
+      "needs_passage": true,
+      "prompt": "Plants on the north dune are pollinated only with pollen gathered at random from the south dune. What percentage of the seeds should be FS?",
+      "options": {
+        "a": "32%",
+        "b": "50%",
+        "c": "64%",
+        "d": "68%"
+      },
+      "key": "d",
+      "hint": "What are the chances that an egg carries F, and that a pollen grain does?",
+      "explanation": "Eggs from the north carry F with a chance of 0.8 and S with 0.2. Pollen from the south carries F with a chance of 0.2 and S with 0.8. An FS seed forms in two ways: F egg with S pollen, 0.8 × 0.8 = 0.64, or S egg with F pollen, 0.2 × 0.2 = 0.04. The total is 68%. Counting only the first way gives 64%. The answer 50% comes from using the average frequency of F in both parents, which doesn't work when eggs and pollen differ.",
+      "sources": [
+        "os_bio_19_1",
+        "wp_hw"
+      ]
+    }
+  ]
+}

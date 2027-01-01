@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.voles_and_the_tone",
+  "section": "PS",
+  "title": "A Tone, an Air Blast and Voles",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_bio_45_7",
+      "title": "Biology 2e, 45.7 Behavioral Biology: Proximate and Ultimate Causes of Behavior",
+      "url": "https://openstax.org/books/biology-2e/pages/45-7-behavioral-biology-proximate-and-ultimate-causes-of-behavior"
+    },
+    {
+      "id": "os_psy_2_3",
+      "title": "Psychology 2e, 2.3 Analyzing Findings",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
+    },
+    {
+      "id": "os_psy_6_2",
+      "title": "Psychology 2e, 6.2 Classical Conditioning",
+      "url": "https://openstax.org/books/psychology-2e/pages/6-2-classical-conditioning"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Voles freeze when something startles them. Researchers used this response to study what happens when a sound and a startling event occur together. Each vole was placed alone in a small chamber, and the researchers recorded the share of time that it spent frozen while a 4 kHz tone was played. The work was approved by an animal-care committee, and the air blast used in it was startling but harmless."
+    },
+    {
+      "kind": "text",
+      "text": "The experiment had three phases of four blocks each. In blocks 1 to 4, all of the voles heard the tone alone. In blocks 5 to 8, the paired group heard the tone just before each air blast. The unpaired group received the same number of tones and blasts, but at times that were unrelated to each other. In blocks 9 to 12, both groups again heard the tone alone. Figure 1 shows the results."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Time spent frozen during the tone. Air blasts were given only in blocks 5 to 8.",
+      "style": "line",
+      "x": {
+        "label": "Block",
+        "unit": "",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Time frozen",
+        "unit": "%",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Paired",
+          "points": [
+            {
+              "x": 1,
+              "y": 30
+            },
+            {
+              "x": 2,
+              "y": 18
+            },
+            {
+              "x": 3,
+              "y": 9
+            },
+            {
+              "x": 4,
+              "y": 5
+            },
+            {
+              "x": 5,
+              "y": 26
+            },
+            {
+              "x": 6,
+              "y": 48
+            },
+            {
+              "x": 7,
+              "y": 63
+            },
+            {
+              "x": 8,
+              "y": 70
+            },
+            {
+              "x": 9,
+              "y": 58
+            },
+            {
+              "x": 10,
+              "y": 36
+            },
+            {
+              "x": 11,
+              "y": 17
+            },
+            {
+              "x": 12,
+              "y": 7
+            }
+          ]
+        },
+        {
+          "name": "Unpaired",
+          "points": [
+            {
+              "x": 1,
+              "y": 30
+            },
+            {
+              "x": 2,
+              "y": 19
+            },
+            {
+              "x": 3,
+              "y": 9
+            },
+            {
+              "x": 4,
+              "y": 4
+            },
+            {
+              "x": 5,
+              "y": 25
+            },
+            {
+              "x": 6,
+              "y": 47
+            },
+            {
+              "x": 7,
+              "y": 62
+            },
+            {
+              "x": 8,
+              "y": 68
+            },
+            {
+              "x": 9,
+              "y": 57
+            },
+            {
+              "x": 10,
+              "y": 37
+            },
+            {
+              "x": 11,
+              "y": 16
+            },
+            {
+              "x": 12,
+              "y": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "After block 12, the voles were left undisturbed in their home cages for two weeks. The tone was then played once more in the chamber, with no air blast. Both groups froze for 7% of the time, the same as in block 12."
+    },
+    {
+      "kind": "text",
+      "text": "A separate set of voles went through blocks 1 to 8 with paired tones and blasts. The next day, they heard two sounds that they had never heard before. They froze for 52% of the time during a 5 kHz tone and for 51% of the time during a burst of hiss that had no pitch. Voles that had never received an air blast froze for about 30% of the time when they first heard either sound."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.voles_and_the_tone.q1",
+      "topic": "associative_learning",
+      "subtopic": "Classical conditioning",
+      "needs_passage": true,
+      "prompt": "What best explains the change in the paired group from block 5 to block 8?",
+      "options": {
+        "a": "The voles learned that the tone signaled a coming blast",
+        "b": "The voles had stopped treating the tone as harmless with time",
+        "c": "The tone became startling by itself after many repetitions",
+        "d": "The blasts made the voles more easily startled by sounds"
+      },
+      "key": "d",
+      "hint": "Look at what happened in the group for which the tone signaled nothing.",
+      "explanation": "Freezing rose to 70% in the paired group, which looks like classical conditioning. But it rose to 68% in the unpaired group, for which the tone said nothing about when a blast would come. A tone that reliably comes before a blast usually produces much more freezing than an unrelated one. What both groups shared was the blasts, which seem to have made the voles jumpy. The results show little sign of an extra effect of pairing, though they can't rule out a small one.",
+      "sources": [
+        "os_psy_6_2",
+        "os_psy_2_3"
+      ]
+    },
+    {
+      "id": "ps.p.voles_and_the_tone.q2",
+      "topic": "associative_learning",
+      "subtopic": "Generalization and discrimination",
+      "needs_passage": true,
+      "prompt": "What do the tests with the two new sounds suggest?",
+      "options": {
+        "a": "Freezing had increased to sounds in general, however unlike the 4 kHz tone",
+        "b": "Freezing to any new sound had fallen, because the voles were used to sounds",
+        "c": "Freezing had increased to the 4 kHz tone alone, and not to other sounds",
+        "d": "Freezing had increased mainly to sounds that were close to the 4 kHz tone"
+      },
+      "key": "a",
+      "hint": "Compare the two sounds with each other, and then with voles that had never had a blast.",
+      "explanation": "The voles froze about as much to the hiss, which is nothing like the training tone, as to the nearby 5 kHz tone, 51% and 52%. Both are well above the 30% seen in voles that had never had a blast. In stimulus generalization, a learned response is usually stronger for sounds that are more like the original, so 5 kHz should have stood out.",
+      "sources": [
+        "os_psy_6_2"
+      ]
+    },
+    {
+      "id": "ps.p.voles_and_the_tone.q3",
+      "topic": "associative_learning",
+      "subtopic": "Extinction and recovery",
+      "needs_passage": true,
+      "prompt": "Which group showed spontaneous recovery in the test after two weeks?",
+      "options": {
+        "a": "The paired group only",
+        "b": "Both groups",
+        "c": "Neither group",
+        "d": "The unpaired group only"
+      },
+      "key": "c",
+      "hint": "What is the last value for each group before the break?",
+      "explanation": "Spontaneous recovery is the return of a faded response after a rest. Both groups were at 7% in block 12, and they were still at 7% after two weeks, so nothing had come back. Recovery is common after extinction, which makes the paired group a tempting choice. It is common after habituation too, so a drop that lasts like this one is unusual.",
+      "sources": [
+        "os_psy_6_2"
+      ]
+    },
+    {
+      "id": "ps.p.voles_and_the_tone.q4",
+      "topic": "habituation",
+      "subtopic": "Dishabituation",
+      "needs_passage": false,
+      "prompt": "A kitten no longer looks up at a phone that buzzes every few minutes. A tray crashes to the floor. At the next buzz, the kitten looks up again. What is the return of this response called?",
+      "options": {
+        "a": "Extinction",
+        "b": "Dishabituation",
+        "c": "Spontaneous recovery",
+        "d": "Generalization"
+      },
+      "key": "b",
+      "hint": "What happened just before the response came back?",
+      "explanation": "The response to the buzz had faded through habituation. A different stimulus then restored it, which is dishabituation. Spontaneous recovery is a return after a rest, with no new event. Generalization is responding to a stimulus because it is like a familiar one, but here the response was to the old buzz itself. Extinction is the fading of a learned response.",
+      "sources": [
+        "os_bio_45_7",
+        "os_psy_6_2"
+      ]
+    }
+  ]
+}

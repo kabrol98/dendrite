@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.twisted_amides",
+  "section": "CP",
+  "title": "Bond measurements in twisted amides",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_org_26_4",
+      "title": "Organic Chemistry: 26.4 Peptides and Proteins",
+      "url": "https://openstax.org/books/organic-chemistry/pages/26-4-peptides-and-proteins"
+    },
+    {
+      "id": "os_chem_7_5",
+      "title": "Chemistry 2e: 7.5 Strengths of Ionic and Covalent Bonds",
+      "url": "https://openstax.org/books/chemistry-2e/pages/7-5-strengths-of-ionic-and-covalent-bonds"
+    },
+    {
+      "id": "os_org_21_7",
+      "title": "Organic Chemistry: 21.7 Chemistry of Amides",
+      "url": "https://openstax.org/books/organic-chemistry/pages/21-7-chemistry-of-amides"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Most amides are flat. The carbonyl carbon, the oxygen, the nitrogen and the atoms attached to them lie close to one plane, as they do in the peptide bonds of a protein. Chemists can force an amide out of this shape by building the nitrogen into a small system of fused or bridged rings. The rings hold the nitrogen so that the bonds on it are turned about the C–N axis, away from the plane of the carbonyl group."
+    },
+    {
+      "kind": "text",
+      "text": "Three amides with similar alkyl groups were compared. Amide 1 is an open chain. In amides 2 and 3 the nitrogen is part of a ring system that twists the amide by a fixed angle, where 0° is flat and 90° places the nitrogen's lone pair in the plane of the carbonyl group. Bond lengths came from X-ray diffraction of crystals. Infrared spectra gave the frequency of the C=O stretch. Each amide was also kept in water at pH 7 and 25 °C, and the time for half of it to be hydrolyzed was measured or estimated. The results are in Table 1."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Structure and reactivity of three amides",
+      "columns": [
+        "Amide (twist)",
+        "C–N length (Å)",
+        "C=O length (Å)",
+        "C=O stretch (cm⁻¹)",
+        "Half-life in water"
+      ],
+      "rows": [
+        [
+          "1 (0°)",
+          "1.34",
+          "1.23",
+          "1,650",
+          "Over 100 years"
+        ],
+        [
+          "2 (30°)",
+          "1.37",
+          "1.22",
+          "1,680",
+          "200 days"
+        ],
+        [
+          "3 (90°)",
+          "1.44",
+          "1.20",
+          "1,755",
+          "10 minutes"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "For comparison, a C–N single bond in a simple amine is about 1.47 Å long. The bonds around nitrogen in amide 1 lie in one plane. In amide 3 they form a shallow pyramid, like those of an amine."
+    },
+    {
+      "kind": "text",
+      "text": "The authors proposed that the twist itself is the main cause of every trend in Table 1. Others pointed out that the rings in amides 2 and 3 are strained, and that opening a strained ring releases energy whether or not it contains an amide. They asked for experiments that could separate the two effects, since twist and ring strain rise together in this set of compounds. The question matters beyond small molecules, because some enzymes that act on peptide bonds are thought to bend or twist them."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.twisted_amides.q1",
+      "topic": "covalent_bonding",
+      "subtopic": "Resonance and bond length",
+      "needs_passage": false,
+      "prompt": "An amide is normally flat. When a ring system twists it so that the nitrogen's lone pair lies in the plane of the carbonyl group, the C–N bond becomes longer. Why?",
+      "options": {
+        "a": "The oxygen in the twisted amide pulls electrons out of the C–N bond, which pushes the atoms apart",
+        "b": "The nitrogen's lone pair moves into an antibonding orbital, which weakens the σ bond to carbon",
+        "c": "The nitrogen's lone pair can't overlap with the C=O π system, so the bond has less double-bond character",
+        "d": "The nitrogen in the twisted amide is sp hybridized, and its orbital reaches farther toward carbon"
+      },
+      "key": "c",
+      "hint": "Which resonance form gives the C–N bond part of a second bond? What does that form require of the orbitals?",
+      "explanation": "In a flat amide the nitrogen's lone pair lies in a p orbital lined up with the carbonyl π system. Sharing that pair gives the C–N bond some double-bond character, and bonds with more of it are shorter. A 90° twist ends the overlap, so the bond length moves toward the 1.47 Å of an amine. The shorter C=O bond in amide 3 fits too, since less electron density reaches oxygen.",
+      "sources": [
+        "os_org_26_4",
+        "os_chem_7_5"
+      ]
+    },
+    {
+      "id": "cp.p.twisted_amides.q2",
+      "topic": "covalent_bonding",
+      "subtopic": "Reading a trend between measurements",
+      "needs_passage": true,
+      "prompt": "A fourth amide of the same type has a twist of about 60°. Which pair of values would best fit the trend in Table 1?",
+      "options": {
+        "a": "C–N 1.46 Å and C=O stretch 1,780 cm⁻¹",
+        "b": "C–N 1.39 Å and C=O stretch 1,670 cm⁻¹",
+        "c": "C–N 1.35 Å and C=O stretch 1,660 cm⁻¹",
+        "d": "C–N 1.41 Å and C=O stretch 1,720 cm⁻¹"
+      },
+      "key": "d",
+      "hint": "Between which two rows does 60° fall? In which direction does each column change down the table?",
+      "explanation": "A twist of 60° lies between amides 2 and 3, so each value should fall between theirs in Table 1: 1.37 to 1.44 Å for C–N, and 1,680 to 1,755 cm⁻¹ for the stretch. Only one pair does this for both. A length of 1.39 Å fits, but a stretch of 1,670 cm⁻¹ lies below the value at 30°.",
+      "sources": [
+        "os_org_26_4"
+      ]
+    },
+    {
+      "id": "cp.p.twisted_amides.q3",
+      "topic": "acid_derivatives",
+      "subtopic": "Comparing reactivity",
+      "needs_passage": true,
+      "prompt": "By about what factor is the hydrolysis of amide 3 faster than that of amide 2?",
+      "options": {
+        "a": "20",
+        "b": "500",
+        "c": "30,000",
+        "d": "5,000,000"
+      },
+      "key": "c",
+      "hint": "Put both half-lives into the same unit before you divide. How many minutes are there in a day?",
+      "explanation": "The half-lives in Table 1 are 200 days and 10 minutes. A day has 1,440 minutes, so 200 days is 288,000 minutes, and the ratio is about 29,000. Dividing 200 by 10 without changing units gives 20, and turning days into hours gives about 500. The factor between amides 1 and 3 is more than 5,000,000.",
+      "sources": [
+        "os_org_21_7"
+      ]
+    },
+    {
+      "id": "cp.p.twisted_amides.q4",
+      "topic": "covalent_bonding",
+      "subtopic": "Separating two causes",
+      "needs_passage": true,
+      "prompt": "Which result would most weaken the authors' proposal?",
+      "options": {
+        "a": "A strained amide that is flat is hydrolyzed in minutes",
+        "b": "A strained amide that is flat has a half-life of over 100 years",
+        "c": "Amide 3 is hydrolyzed in seconds when strong acid is added",
+        "d": "An unstrained amide with a 90° twist is hydrolyzed in minutes"
+      },
+      "key": "a",
+      "hint": "What do the authors say is the main cause, and what do their critics suggest? Which result fits only the critics?",
+      "explanation": "The authors hold that the twist itself causes the changes, including the fast hydrolysis. A flat amide that reacts in minutes because its ring is strained would show that strain alone is enough, as the critics suspect. A strained but flat amide that hardly reacts, or an unstrained twisted one that reacts quickly, would support the authors. Acid speeds the hydrolysis of amides in general and doesn't separate the two ideas.",
+      "sources": [
+        "os_org_21_7"
+      ]
+    }
+  ]
+}

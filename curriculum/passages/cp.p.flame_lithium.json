@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.flame_lithium",
+  "section": "CP",
+  "title": "Measuring lithium in blood serum by flame",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_chem_6_1",
+      "title": "Chemistry 2e, 6.1 Electromagnetic Energy",
+      "url": "https://openstax.org/books/chemistry-2e/pages/6-1-electromagnetic-energy"
+    },
+    {
+      "id": "os_chem_6_2",
+      "title": "Chemistry 2e, 6.2 The Bohr Model",
+      "url": "https://openstax.org/books/chemistry-2e/pages/6-2-the-bohr-model"
+    },
+    {
+      "id": "os_chem_6_5",
+      "title": "Chemistry 2e, 6.5 Periodic Variations in Element Properties",
+      "url": "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties"
+    },
+    {
+      "id": "os_phys_29_3",
+      "title": "College Physics 2e, 29.3 Photon Energies and the Electromagnetic Spectrum",
+      "url": "https://openstax.org/books/college-physics-2e/pages/29-3-photon-energies-and-the-electromagnetic-spectrum"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Lithium salts are used to treat some mood disorders, and the amount in the blood must be kept within a narrow range. One way to measure it is to spray a sample into a hot flame. The heat breaks the salts into separate atoms and excites some of them. The atoms then give off light of particular wavelengths, and a filter selects the line of the element being measured for a detector. The flame also ionizes a fraction of the atoms. Table 1 lists properties of three metals in the flame used here, each sprayed alone."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Three metals in the flame",
+      "columns": [
+        "Metal",
+        "Wavelength measured (nm)",
+        "First ionization energy (eV)",
+        "Atoms ionized (%)"
+      ],
+      "rows": [
+        [
+          "Lithium",
+          "671",
+          "5.4",
+          "20"
+        ],
+        [
+          "Sodium",
+          "589",
+          "5.1",
+          "28"
+        ],
+        [
+          "Potassium",
+          "766",
+          "4.3",
+          "65"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "A laboratory prepared two sets of lithium standards. The first contained lithium chloride in pure water. The second also contained sodium chloride at 140 mmol/L, which is close to the concentration of sodium in human serum. Figure 1 shows the signal from each set with the lithium filter in place."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Signal through the lithium filter",
+      "style": "line",
+      "x": {
+        "label": "Lithium concentration",
+        "unit": "mmol/L",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Signal",
+        "unit": "units",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "In water",
+          "points": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 0.5,
+              "y": 12
+            },
+            {
+              "x": 1.0,
+              "y": 22
+            },
+            {
+              "x": 1.5,
+              "y": 32
+            },
+            {
+              "x": 2.0,
+              "y": 42
+            }
+          ]
+        },
+        {
+          "name": "With sodium",
+          "points": [
+            {
+              "x": 0,
+              "y": 6
+            },
+            {
+              "x": 0.5,
+              "y": 18
+            },
+            {
+              "x": 1.0,
+              "y": 30
+            },
+            {
+              "x": 1.5,
+              "y": 42
+            },
+            {
+              "x": 2.0,
+              "y": 54
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Two explanations were offered for the effect of sodium. In the first, the filter isn't perfect and lets through a little of the strong light from sodium atoms. In the second, sodium atoms release electrons into the flame, and these electrons combine with lithium ions, so that more lithium stays in the form of neutral atoms. The laboratory thought that both might be at work."
+    },
+    {
+      "kind": "text",
+      "text": "Serum samples from patients were sprayed in the same way, without being diluted. Each result was read from one of the two lines. The laboratory repeated every measurement three times, with a spray of pure water between samples, and the repeated signals differed by less than 1 unit. Serum proteins were removed beforehand so that they wouldn't block the sprayer."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.flame_lithium.q1",
+      "topic": "electronic_structure",
+      "subtopic": "Choosing matched standards",
+      "needs_passage": true,
+      "prompt": "A patient's serum gives a signal of 42 units. What is the best estimate of its lithium concentration?",
+      "options": {
+        "a": "1.0 mmol/L",
+        "b": "1.5 mmol/L",
+        "c": "1.8 mmol/L",
+        "d": "2.0 mmol/L"
+      },
+      "key": "b",
+      "hint": "The signal fits both lines at different places. Which set of standards is more like serum?",
+      "explanation": "Serum contains sodium at about 140 mmol/L, so the standards with sodium are the fair comparison, and that line reaches 42 units at 1.5 mmol/L. Reading the line for pure water gives 2.0 mmol/L, which is too high because sodium raises the signal. An error of that size could matter when the safe range is narrow.",
+      "sources": [
+        "os_chem_6_1"
+      ]
+    },
+    {
+      "id": "cp.p.flame_lithium.q2",
+      "topic": "electronic_structure",
+      "subtopic": "Testing explanations against data",
+      "needs_passage": true,
+      "prompt": "If light from sodium leaking through the filter were the only effect of sodium, what signal would the 2.0 mmol/L standard with sodium have given?",
+      "options": {
+        "a": "42 units",
+        "b": "46 units",
+        "c": "54 units",
+        "d": "58 units"
+      },
+      "key": "b",
+      "hint": "Where in the figure can you see the leaked light with no lithium present? Would it depend on how much lithium there is?",
+      "explanation": "With no lithium, sodium raises the signal from 2 to 6 units, so the leak could add at most 4 units. Every standard in the second set has the same sodium, so the leak would add the same 4 units at 2.0 mmol/L: 42 + 4 = 46. The measured value was 54 units, so sodium must do something else as well.",
+      "sources": [
+        "os_chem_6_1"
+      ]
+    },
+    {
+      "id": "cp.p.flame_lithium.q3",
+      "topic": "electronic_structure",
+      "subtopic": "Ionized and neutral atoms",
+      "needs_passage": true,
+      "prompt": "Assume that each line's slope is proportional to the fraction of lithium that stays neutral. About what percentage of the lithium was ionized when sodium was present?",
+      "options": {
+        "a": "4%",
+        "b": "16%",
+        "c": "20%",
+        "d": "24%"
+      },
+      "key": "a",
+      "hint": "Find the neutral fraction for lithium sprayed alone. Then scale it by the ratio of the two slopes.",
+      "explanation": "Sprayed alone, 20% of the lithium was ionized, so 80% was neutral. The slope is 20 units per mmol/L in water and 24 with sodium, 1.2 times as steep, so the neutral fraction was 0.80 × 1.2 = 0.96. That leaves 4% ionized. Only neutral atoms count because the 671 nm light comes from lithium's single outer electron, which Li⁺ has lost.",
+      "sources": [
+        "os_chem_6_2"
+      ]
+    },
+    {
+      "id": "cp.p.flame_lithium.q4",
+      "topic": "periodic_table",
+      "subtopic": "Ionization energy down a group",
+      "needs_passage": false,
+      "prompt": "What best explains why a larger fraction of potassium than of lithium is ionized in the flame?",
+      "options": {
+        "a": "Potassium has more protons than lithium, so its outer electron is pushed away more strongly",
+        "b": "Potassium has more outer electrons than lithium, so losing one of them takes less energy",
+        "c": "Potassium's outer electron is closer to the nucleus and less shielded, so it is easier to remove",
+        "d": "Potassium's outer electron is farther from the nucleus and better shielded, so it is easier to remove"
+      },
+      "key": "d",
+      "hint": "Both metals are in the same group. What changes about the outer electron from the top of the group to the bottom?",
+      "explanation": "Lithium and potassium each have one outer electron. Potassium's is in the fourth shell, farther out and behind more inner electrons, so the nucleus holds it less tightly. That matches its lower ionization energy, 4.3 eV against 5.4 eV, and the flame's heat can remove it more often. Protons attract electrons, and potassium's extra protons are largely offset by the shielding.",
+      "sources": [
+        "os_chem_6_5"
+      ]
+    },
+    {
+      "id": "cp.p.flame_lithium.q5",
+      "topic": "electronic_structure",
+      "subtopic": "Photon energy and wavelength",
+      "needs_passage": true,
+      "prompt": "Which metal's measured light comes from the largest drop in energy by an electron?",
+      "options": {
+        "a": "Potassium, because its light has the shortest wavelength",
+        "b": "Sodium, because its light has the shortest wavelength",
+        "c": "Lithium, because its light has the shortest wavelength",
+        "d": "Potassium, because its light has the longest wavelength"
+      },
+      "key": "b",
+      "hint": "How is the energy of a photon related to its wavelength? Then find the right column of the table.",
+      "explanation": "The energy of the photon equals the drop in energy of the electron, and it is inversely proportional to the wavelength. Sodium's 589 nm is the shortest of the three, so its electron makes the largest drop. Potassium's 766 nm is the longest, so its drop is the smallest.",
+      "sources": [
+        "os_phys_29_3",
+        "os_chem_6_2"
+      ]
+    }
+  ]
+}

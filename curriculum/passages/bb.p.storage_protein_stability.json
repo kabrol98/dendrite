@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.storage_protein_stability",
+  "section": "BB",
+  "title": "What keeps a small seed protein folded",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_chem_11_2",
+      "title": "Chemistry 2e, 11.2 Electrolytes",
+      "url": "https://openstax.org/books/chemistry-2e/pages/11-2-electrolytes"
+    },
+    {
+      "id": "os_org_20_3",
+      "title": "Organic Chemistry, 20.3 Biological Acids and the Henderson–Hasselbalch Equation",
+      "url": "https://openstax.org/books/organic-chemistry/pages/20-3-biological-acids-and-the-henderson-hasselbalch-equation"
+    },
+    {
+      "id": "os_org_26_4",
+      "title": "Organic Chemistry, 26.4 Peptides and Proteins",
+      "url": "https://openstax.org/books/organic-chemistry/pages/26-4-peptides-and-proteins"
+    },
+    {
+      "id": "os_org_26_9",
+      "title": "Organic Chemistry, 26.9 Protein Structure",
+      "url": "https://openstax.org/books/organic-chemistry/pages/26-9-protein-structure"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Protein S is a single chain of 110 amino acids found in the seeds of a desert plant, where the soil can become both hot and salty. Its folded shape contains one disulfide bond, between cysteines 12 and 71. Aspartate 30 lies on the surface, close to the side chain of residue 58. No other charged group is near this pair. Leucine 44 is buried in the center of the protein."
+    },
+    {
+      "kind": "text",
+      "text": "To measure how much each feature matters, researchers made variants with one amino acid replaced: C12S (cysteine 12 to serine), D30N (aspartate 30 to asparagine) and L44A (leucine 44 to alanine). Each variant folds into the same shape as the original at 20 °C."
+    },
+    {
+      "kind": "text",
+      "text": "Each protein was heated slowly while its fluorescence was followed. A buried tryptophan emits at a different wavelength once water can reach it, so the signal shows what fraction of the molecules have unfolded. The melting temperature, Tm, is the temperature at which half of them are unfolded. Measurements were made at pH 7.0 in dilute buffer, in the same buffer with 0.5 M NaCl, and in the same buffer with a reducing agent that breaks disulfide bonds. On cooling, every sample regained its original fluorescence. Table 1 gives the results, which were repeatable to within 1 °C."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Melting temperature (°C) of protein S and three variants",
+      "columns": [
+        "Protein",
+        "Buffer",
+        "Buffer + NaCl",
+        "Buffer + reducing agent"
+      ],
+      "rows": [
+        [
+          "Original",
+          "60",
+          "66",
+          "42"
+        ],
+        [
+          "C12S",
+          "46",
+          "52",
+          "42"
+        ],
+        [
+          "D30N",
+          "66",
+          "66",
+          "48"
+        ],
+        [
+          "L44A",
+          "48",
+          "54",
+          "42"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The researchers had assumed that the features act independently, so that removing one of them changes Tm by the same amount whether or not another has been altered. They used Table 1 to test this assumption for each pair of features, and plan to check the result with variants that carry two replacements."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.storage_protein_stability.q1",
+      "topic": "protein_structure",
+      "subtopic": "Side chains and folding",
+      "needs_passage": true,
+      "prompt": "Which amino acid is most likely at position 58 of the original protein?",
+      "options": {
+        "a": "Lysine",
+        "b": "Glutamate",
+        "c": "Serine",
+        "d": "Leucine"
+      },
+      "key": "b",
+      "hint": "Is the protein better or worse off when the charge at position 30 is removed or screened?",
+      "explanation": "Removing the negative charge of aspartate 30 raises Tm from 60 to 66 °C. Salt, whose ions screen charges, also adds 6 °C, but adds nothing once the charge at position 30 is gone. So the charge at position 30 makes the original protein less stable, as expected if its neighbor is also negative. Lysine is the tempting choice, but aspartate would attract it, and both changes would then lower Tm.",
+      "sources": [
+        "os_org_26_9",
+        "os_chem_11_2"
+      ]
+    },
+    {
+      "id": "bb.p.storage_protein_stability.q2",
+      "topic": "protein_structure",
+      "subtopic": "Protein stability",
+      "needs_passage": true,
+      "prompt": "If their effects are independent, what Tm should a variant with both C12S and D30N have in dilute buffer?",
+      "options": {
+        "a": "40 °C",
+        "b": "46 °C",
+        "c": "52 °C",
+        "d": "56 °C"
+      },
+      "key": "c",
+      "hint": "Find the change each replacement causes by itself, including its direction.",
+      "explanation": "C12S lowers Tm by 60 − 46 = 14 °C and D30N raises it by 66 − 60 = 6 °C. Together, 60 − 14 + 6 = 52 °C. An answer of 40 °C treats both replacements as harmful, and 56 °C averages the two single variants.",
+      "sources": [
+        "os_org_26_9"
+      ]
+    },
+    {
+      "id": "bb.p.storage_protein_stability.q3",
+      "topic": "protein_structure",
+      "subtopic": "Experimental controls",
+      "needs_passage": true,
+      "prompt": "Assume that any other effect of the reducing agent is the same in the original protein as in C12S. How much of the fall in the original's Tm is due to the broken disulfide bond?",
+      "options": {
+        "a": "4 °C",
+        "b": "14 °C",
+        "c": "18 °C",
+        "d": "22 °C"
+      },
+      "key": "b",
+      "hint": "What does the agent do to a protein that has no disulfide bond?",
+      "explanation": "The agent lowers the Tm of the original by 18 °C. But it also lowers the Tm of C12S, which has no disulfide bond to break, by 46 − 42 = 4 °C. That part must come from some other effect. The bond itself accounts for 18 − 4 = 14 °C, which matches the loss seen when cysteine 12 is replaced.",
+      "sources": [
+        "os_org_26_4"
+      ]
+    },
+    {
+      "id": "bb.p.storage_protein_stability.q4",
+      "topic": "protein_structure",
+      "subtopic": "Protein stability",
+      "needs_passage": true,
+      "prompt": "For which pair of features does Table 1 argue most strongly against the assumption of independence?",
+      "options": {
+        "a": "None, since every pair acts independently",
+        "b": "The disulfide bond and aspartate 30",
+        "c": "Aspartate 30 and leucine 44",
+        "d": "The disulfide bond and leucine 44"
+      },
+      "key": "d",
+      "hint": "Compare how far each protein falls when the disulfide bond is broken, and how far each one rises in salt.",
+      "explanation": "Reducing agent lowers Tm by 18 °C in the original and in D30N, but by only 6 °C in L44A. So the disulfide bond adds much less when leucine 44 has been replaced, and those two features are linked. The charge at position 30 looks independent of both: salt raises Tm by 6 °C in the original, C12S and L44A alike.",
+      "sources": [
+        "os_org_26_9"
+      ]
+    },
+    {
+      "id": "bb.p.storage_protein_stability.q5",
+      "topic": "amino_acids",
+      "subtopic": "Charge and pH",
+      "needs_passage": false,
+      "prompt": "The side chain of an aspartate on a protein's surface has a pKa of 3.5. Replacing it with asparagine changes the protein's Tm at pH 7.0, and only because a charge is lost. What should the same replacement do at pH 1.5?",
+      "options": {
+        "a": "Change Tm very little, because the aspartate is mostly uncharged",
+        "b": "Change Tm by the same amount, because pKa does not depend on pH",
+        "c": "Change Tm by more, because the asparagine has lost a proton",
+        "d": "Change Tm by more, because the aspartate is now fully charged"
+      },
+      "key": "a",
+      "hint": "What form is a carboxyl group in when the pH is well below its pKa?",
+      "explanation": "At pH 1.5, two units below its pKa, about 99% of the aspartate side chains hold a proton and have no charge. They then act much like asparagine, which is uncharged and nearly the same size. Since the effect at pH 7.0 came only from the charge, it should almost disappear. The pKa does stay about the same, but the fraction that is charged depends on both pKa and pH.",
+      "sources": [
+        "os_org_20_3"
+      ]
+    }
+  ]
+}

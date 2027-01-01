@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.language_after_stroke",
+  "section": "PS",
+  "title": "Language Profiles After a Stroke",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_ap_16_2",
+      "title": "Anatomy and Physiology 2e, 16.2 The Mental Status Exam",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-2-the-mental-status-exam"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A rehabilitation team described the language of four right-handed adults, each of whom had had a single stroke at least six months earlier. All four had spoken the same first language since birth, and hearing tests showed typical thresholds in all of them. The team gave each person four short tasks, and gave the same tasks to 20 adults of similar age who had not had a stroke."
+    },
+    {
+      "kind": "text",
+      "text": "In the first task, people described a picture of a busy market, and the team counted the words they spoke per minute. In the second, they followed 20 spoken instructions, such as pointing to one object and then another. In the third, they repeated 20 spoken sentences word for word. In the fourth, they heard 20 recordings of a neutral sentence read in a happy, sad, angry or calm voice, and pointed to the one of four faces that matched the voice. None of the tasks had a time limit. The results are in Table 1."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Speaking rate, and number correct out of 20 on the other three tasks",
+      "columns": [
+        "Person",
+        "Words per minute",
+        "Instructions",
+        "Repetition",
+        "Tone of voice"
+      ],
+      "rows": [
+        [
+          "A",
+          "150",
+          "4",
+          "3",
+          "16"
+        ],
+        [
+          "B",
+          "145",
+          "20",
+          "19",
+          "6"
+        ],
+        [
+          "C",
+          "25",
+          "18",
+          "5",
+          "18"
+        ],
+        [
+          "D",
+          "140",
+          "18",
+          "5",
+          "18"
+        ],
+        [
+          "No stroke",
+          "150",
+          "20",
+          "20",
+          "19"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The team also recorded how long each person had been in therapy and which activities each of them wanted to return to. One hoped to lead a choir again, one to read to a grandchild, one to answer calls at a help desk, and one to play cards with friends. Each person continued in therapy, and the team planned different exercises for each one. The team pointed out that language areas differ somewhat from person to person, and that scans would be needed to confirm where each stroke had occurred."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.language_after_stroke.q1",
+      "topic": "language",
+      "subtopic": "Language areas of the brain",
+      "needs_passage": true,
+      "prompt": "Where was the damage in Person A most likely centered?",
+      "options": {
+        "a": "The pathway joining the left frontal and temporal language areas",
+        "b": "The right hemisphere, outside the main language areas",
+        "c": "The left hemisphere, beside the auditory cortex",
+        "d": "The left frontal lobe, just in front of the motor cortex"
+      },
+      "key": "c",
+      "hint": "Which two abilities has this person lost, and which has stayed typical?",
+      "explanation": "Person A speaks at a typical rate but followed only 4 of 20 instructions, so understanding is what has been lost. That points to Wernicke's area, beside the auditory cortex in the left hemisphere. Damage to Broca's area, in the left frontal lobe, slows speech. Damage only to the pathway between the two areas would have left understanding good. Hearing was typical, so it can't explain the result.",
+      "sources": [
+        "os_ap_16_2"
+      ]
+    },
+    {
+      "id": "ps.p.language_after_stroke.q2",
+      "topic": "language",
+      "subtopic": "Language areas of the brain",
+      "needs_passage": true,
+      "prompt": "Persons C and D repeated equally few sentences. Which other result best suggests that their strokes affected different parts of the language system?",
+      "options": {
+        "a": "D followed most instructions, and C followed few",
+        "b": "D spoke at a typical rate, and C spoke slowly",
+        "c": "C spoke at a typical rate, and D spoke slowly",
+        "d": "C matched most voices, and D matched few"
+      },
+      "key": "b",
+      "hint": "Compare these two people on the other three tasks. Where do they differ?",
+      "explanation": "C and D each followed 18 instructions, repeated 5 sentences and matched 18 voices. They differ only in speech: 25 words per minute for C and 140 for D. Slow speech with good understanding points to Broca's area. Fluent speech and good understanding with poor repetition points to the pathway between the language areas, a pattern called conduction aphasia.",
+      "sources": [
+        "os_ap_16_2"
+      ]
+    },
+    {
+      "id": "ps.p.language_after_stroke.q3",
+      "topic": "language",
+      "subtopic": "Language areas of the brain",
+      "needs_passage": true,
+      "prompt": "Which two people together give the strongest evidence that producing speech and understanding speech depend on different parts of the brain?",
+      "options": {
+        "a": "Person A and Person C",
+        "b": "Person A and Person B",
+        "c": "Person B and Person D",
+        "d": "Person C and Person D"
+      },
+      "key": "a",
+      "hint": "Look for a pair in which each person has kept what the other has lost.",
+      "explanation": "Person A speaks at 150 words per minute but followed 4 of 20 instructions. Person C speaks at 25 but followed 18. Each has kept what the other has lost, so neither ability is simply the harder one. C and D both understand well, and A and B both speak quickly, so those pairs show a loss of only one of the two abilities.",
+      "sources": [
+        "os_ap_16_2"
+      ]
+    },
+    {
+      "id": "ps.p.language_after_stroke.q4",
+      "topic": "biology_of_behavior",
+      "subtopic": "Brain regions and lateralization",
+      "needs_passage": true,
+      "prompt": "A friend mutters “wonderful timing” in an irritated voice when a printer jams. Who would be most likely to understand the words but take them as sincere?",
+      "options": {
+        "a": "Person C",
+        "b": "Person D",
+        "c": "Person A",
+        "d": "Person B"
+      },
+      "key": "d",
+      "hint": "Two abilities are involved here. Which person has one and lacks the other?",
+      "explanation": "The jam itself hints at sarcasm, but the clearest sign is the voice, and Person B is the most likely to miss it. B followed every instruction but matched just 6 of 20 voices, close to the 5 expected from guessing among four faces. Person A might miss the words themselves. C and D both understand most speech and judge voices almost as well as people without a stroke.",
+      "sources": [
+        "os_ap_16_2"
+      ]
+    }
+  ]
+}

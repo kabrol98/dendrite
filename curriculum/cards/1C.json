@@ -409,9 +409,9 @@
       "id": "1c.somatic_vs_germline",
       "topic": "mutation",
       "kind": "reveal",
-      "prompt": "Can a mutation be passed on to a person's children if it arises in a skin cell? What if it arises in a cell that forms eggs or sperm?",
-      "answer": "Not from a skin cell. A mutation in the cells that form eggs or sperm can be passed on.",
-      "explanation": "The first is a somatic mutation. It affects only that cell's descendants, though enough of them can lead to cancer.",
+      "prompt": "In which cells must a mutation arise for it to be passed on to a person's children?",
+      "answer": "In the cells that form eggs or sperm, called germ cells.",
+      "explanation": "A mutation in any other body cell is a somatic mutation. If many collect in one cell, they can lead to cancer.",
       "sources": [
         "os_14-6-dna-repair"
       ],
@@ -513,19 +513,19 @@
       "id": "1c.carrier_frequency",
       "topic": "hardy_weinberg",
       "kind": "typed",
-      "prompt": "In a population at Hardy-Weinberg equilibrium, 9% of people show a recessive trait. What percentage are heterozygous?",
-      "answer": "42%",
+      "prompt": "In a population at Hardy-Weinberg equilibrium, 1% of people show a recessive trait. What percentage are heterozygous?",
+      "answer": "18%",
       "accepted_answers": [
-        "42%",
-        "42",
-        "42 percent",
-        "42 per cent",
-        "0.42",
-        ".42",
-        "forty-two percent",
-        "42 %"
+        "18%",
+        "18",
+        "18 percent",
+        "18 per cent",
+        "0.18",
+        ".18",
+        "eighteen percent",
+        "18 %"
       ],
-      "explanation": "q² = 0.09, so q = 0.3 and p = 0.7. Heterozygotes are 2pq = 2 × 0.7 × 0.3.",
+      "explanation": "q² = 0.01, so q = 0.1 and p = 0.9. Heterozygotes are 2pq = 2 × 0.9 × 0.1.",
       "sources": [
         "os_19-1-population-evolution"
       ],

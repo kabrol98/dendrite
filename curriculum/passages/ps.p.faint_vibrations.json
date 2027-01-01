@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.faint_vibrations",
+  "section": "PS",
+  "title": "Detecting Faint Vibration Under Different Conditions",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_bio_36_2",
+      "title": "Biology 2e, 36.2 Somatosensation",
+      "url": "https://openstax.org/books/biology-2e/pages/36-2-somatosensation"
+    },
+    {
+      "id": "os_psy_5_1",
+      "title": "Psychology 2e, 5.1 Sensation versus Perception",
+      "url": "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Twenty-four adults rested one fingertip on a small metal plate. In each block of 200 trials, the plate vibrated faintly on 100 trials and stayed still on the other 100, in random order. After each trial, participants said whether they had felt a vibration. A “yes” on a vibration trial was scored as a hit, and a “yes” on a still trial as a false alarm. The strength of the vibration never changed."
+    },
+    {
+      "kind": "text",
+      "text": "Every participant completed four blocks, in an order set by chance. In block 1, each vibration lasted half a second, and answers had no consequences. Each of the other blocks changed one thing and kept the rest the same. In block 2, each false alarm cost money. In block 3, a foam pad lay between the fingertip and the plate. In block 4, each vibration lasted two seconds. Table 1 gives the average results."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Average “yes” answers in each block, out of 100 trials of each kind",
+      "columns": [
+        "Block",
+        "Hits",
+        "False alarms"
+      ],
+      "rows": [
+        [
+          "Block 1",
+          "70",
+          "20"
+        ],
+        [
+          "Block 2",
+          "58",
+          "11"
+        ],
+        [
+          "Block 3",
+          "60",
+          "29"
+        ],
+        [
+          "Block 4",
+          "84",
+          "12"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In a second session, the researchers used the bare plate to measure the weakest movement that the same participants could detect at three frequencies, called P, Q and R. The plate then vibrated strongly at frequency P for 10 minutes without a break, and the three thresholds were measured again at once. The thresholds for P and R had doubled. The threshold for Q was unchanged. After five minutes of rest, all three were at their starting values. The researchers took this to mean that touch receptors of more than one kind were involved, and that receptors stimulated for a long time had become less responsive."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.faint_vibrations.q1",
+      "topic": "sensation",
+      "subtopic": "Signal detection",
+      "needs_passage": true,
+      "prompt": "Compared with block 1, what does the pattern of hits and false alarms in block 3 suggest?",
+      "options": {
+        "a": "Participants told the two kinds of trial apart less well",
+        "b": "Participants became more cautious about saying “yes”",
+        "c": "Participants became more willing to say “yes” in general",
+        "d": "Participants told the two kinds of trial apart better"
+      },
+      "key": "a",
+      "hint": "Did hits and false alarms move in the same direction or in opposite directions?",
+      "explanation": "Hits fell from 70 to 60 while false alarms rose from 20 to 29. Doing worse on both kinds of trial points to poorer detection. A more cautious person says “yes” less often on every trial, so both numbers would have fallen, as they did in block 2. A more willing person would have raised both. Looking at hits alone can't separate caution from poorer detection.",
+      "sources": [
+        "os_psy_5_1"
+      ]
+    },
+    {
+      "id": "ps.p.faint_vibrations.q2",
+      "topic": "sensation",
+      "subtopic": "Signal detection",
+      "needs_passage": true,
+      "prompt": "Which two blocks seem to differ mainly in how willing participants were to say “yes”?",
+      "options": {
+        "a": "Blocks 3 and 4",
+        "b": "Blocks 1 and 2",
+        "c": "Blocks 1 and 4",
+        "d": "Blocks 1 and 3"
+      },
+      "key": "b",
+      "hint": "A change in willingness affects both kinds of trial. In which pair do both columns move the same way?",
+      "explanation": "From block 1 to block 2, hits and false alarms fell together, by 12 and 9, which fits a stricter rule for saying “yes.” Blocks 1 and 3, 1 and 4, and 3 and 4 each differ in opposite directions: one block has more hits and also fewer false alarms, which fits a difference in detection. Costs and rewards usually change caution more than they change detection.",
+      "sources": [
+        "os_psy_5_1"
+      ]
+    },
+    {
+      "id": "ps.p.faint_vibrations.q3",
+      "topic": "other_senses",
+      "subtopic": "Touch receptors",
+      "needs_passage": true,
+      "prompt": "Suppose that the plate had vibrated strongly at frequency Q for 10 minutes instead. Which thresholds would most likely have risen?",
+      "options": {
+        "a": "Q and R only",
+        "b": "P and R only",
+        "c": "P, Q and R",
+        "d": "Q only"
+      },
+      "key": "d",
+      "hint": "Which frequencies seem to share a set of receptors?",
+      "explanation": "Long stimulation at P raised the thresholds for P and R and left Q alone. So P and R seem to depend on the same receptors, and Q on others. Strong vibration at Q should adapt only the receptors for Q. This fits what is known about the skin, where some receptors respond to low-frequency vibration and others to high-frequency vibration.",
+      "sources": [
+        "os_bio_36_2"
+      ]
+    },
+    {
+      "id": "ps.p.faint_vibrations.q4",
+      "topic": "sensation",
+      "subtopic": "Signal detection",
+      "needs_passage": false,
+      "prompt": "In a task with 100 trials that contain a signal and 100 that do not, a person answers “yes” every time. What would their results be?",
+      "options": {
+        "a": "100 hits and 50 false alarms",
+        "b": "100 hits and no false alarms",
+        "c": "100 hits and 100 false alarms",
+        "d": "50 hits and 50 false alarms"
+      },
+      "key": "c",
+      "hint": "What is a “yes” called when there was no signal?",
+      "explanation": "Every signal trial gets a “yes,” which gives 100 hits. Every trial without a signal also gets a “yes,” which gives 100 false alarms. The perfect score for hits says nothing about sensitivity, because the person never told the two kinds of trial apart. That is why hits have to be read together with false alarms.",
+      "sources": [
+        "os_psy_5_1"
+      ]
+    }
+  ]
+}

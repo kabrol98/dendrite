@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.dropped_crates",
+  "section": "PS",
+  "title": "Judging the cause of a workplace accident",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_12_1",
+      "title": "What Is Social Psychology?, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-1-what-is-social-psychology"
+    },
+    {
+      "id": "os_psy_2_3",
+      "title": "Analyzing Findings, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A company asked psychologists to find out why its reviewers so often blamed workers for accidents. In the first study, 240 adults read a report about a warehouse worker who had dropped a stack of crates. Every reader was given the same facts, but the order differed. In half of the reports, chosen at random, the description of the worker came first. In the other half, the description of the warehouse, including its wet floor and a broken lift, came first."
+    },
+    {
+      "kind": "text",
+      "text": "Half of the readers in each condition had worked in a warehouse for at least a year, and the other half never had. Readers rated the cause on a scale from −5 (entirely the situation) to +5 (entirely the worker). Table 1 shows the means. On a quiz given afterward, all four groups remembered the facts equally well."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "First study: mean rating of the cause",
+      "columns": [
+        "Readers",
+        "Worker first",
+        "Warehouse first"
+      ],
+      "rows": [
+        [
+          "No warehouse experience",
+          "+2.0",
+          "−1.2"
+        ],
+        [
+          "Warehouse experience",
+          "+2.3",
+          "+2.1"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Asked to explain their ratings, many readers with experience said that they had worked on wet floors for years and had never dropped a stack."
+    },
+    {
+      "kind": "text",
+      "text": "In the second study, 60 warehouse workers each described four events from the past year: an accident of their own, a coworker's accident, an unusually fast job of their own, and a coworker's unusually fast job. They rated the cause of each event on the same scale, with the worker in question at the positive end. Table 2 shows the means. Explaining their own fast jobs, workers often mentioned a dry floor, a light load or a good team."
+    },
+    {
+      "kind": "table",
+      "label": "Table 2",
+      "caption": "Second study: mean rating of the cause by warehouse workers",
+      "columns": [
+        "Event",
+        "Own",
+        "Coworker's"
+      ],
+      "rows": [
+        [
+          "Accident",
+          "−2.6",
+          "+1.4"
+        ],
+        [
+          "Fast job",
+          "−1.7",
+          "+1.6"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The company now plans to change how its accident reports are written and who reviews them."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.dropped_crates.q1",
+      "topic": "attribution",
+      "subtopic": "Order of information and judgment",
+      "needs_passage": true,
+      "prompt": "Whose ratings in Table 1 depended clearly on the order of the report?",
+      "options": {
+        "a": "Neither group of readers to any clear degree",
+        "b": "Both groups of readers to about the same degree",
+        "c": "Readers with warehouse experience only",
+        "d": "Readers without warehouse experience only"
+      },
+      "key": "d",
+      "hint": "Compare the two columns separately for each row.",
+      "explanation": "Without experience, the means were +2.0 with the worker first and −1.2 with the warehouse first, a 3.2-point gap crossing zero. Experienced readers gave +2.3 and +2.1, both on the worker side and only 0.2 points apart.",
+      "sources": [
+        "os_psy_12_1"
+      ]
+    },
+    {
+      "id": "ps.p.dropped_crates.q2",
+      "topic": "attribution",
+      "subtopic": "Experience and judgment",
+      "needs_passage": true,
+      "prompt": "Which expectation is contradicted by the first study's results?",
+      "options": {
+        "a": "People who have done a job make more allowance for its conditions when judging others",
+        "b": "People who remember the same facts can still disagree about the cause of an accident",
+        "c": "People who have not done a job can change their view when conditions are described first",
+        "d": "People who read about a worker first lean toward blaming the worker for an accident"
+      },
+      "key": "a",
+      "hint": "Check each expectation against the table and the quiz. Three of them hold.",
+      "explanation": "Seeing events from another person's position usually makes people give more weight to the situation, so experienced readers might be expected to allow for a wet floor. Here they blamed the worker in both versions (+2.3 and +2.1), and many said that they themselves had never dropped a stack. The other expectations fit: blame was high with the worker first, inexperienced readers moved to −1.2 with the warehouse first, and memory was equal although ratings differed.",
+      "sources": [
+        "os_psy_12_1"
+      ]
+    },
+    {
+      "id": "ps.p.dropped_crates.q3",
+      "topic": "attribution",
+      "subtopic": "Actor-observer and self-serving biases",
+      "needs_passage": true,
+      "prompt": "Which bias do the results in Table 2 fit better, and why?",
+      "options": {
+        "a": "The self-serving bias, because workers gave coworkers little credit for their fast jobs",
+        "b": "The actor-observer bias, because workers took personal credit for their own fast jobs",
+        "c": "The actor-observer bias, because workers pointed to the situation for their own fast jobs too",
+        "d": "The self-serving bias, because workers pointed to the situation for their own accidents only"
+      },
+      "key": "c",
+      "hint": "Both biases predict excuses for one's own failures. Which row separates them?",
+      "explanation": "For their own accidents, workers blamed the situation (−2.6), as both biases predict. The self-serving bias predicts that people take credit for their own successes, but the mean for their own fast jobs was −1.7, toward the situation. Coworkers' accidents and fast jobs were both put down to the coworker. What mattered was whose act it was, not whether it went well.",
+      "sources": [
+        "os_psy_12_1"
+      ]
+    },
+    {
+      "id": "ps.p.dropped_crates.q4",
+      "topic": "attribution",
+      "subtopic": "Order of information and judgment",
+      "needs_passage": true,
+      "prompt": "The company wants reviewers to give more weight to conditions in the warehouse. Which plan do the results support?",
+      "options": {
+        "a": "Describe the worker first, and use reviewers who have worked in one",
+        "b": "Describe the warehouse first, and use reviewers who have never worked in one",
+        "c": "Describe the worker first, and use reviewers who have never worked in one",
+        "d": "Describe the warehouse first, and use reviewers who have worked in one"
+      },
+      "key": "b",
+      "hint": "Which cell of Table 1 has the rating nearest to the situation end?",
+      "explanation": "Only one of the four combinations had a mean on the situation side of zero: inexperienced readers who read about the warehouse first (−1.2). With experienced reviewers, changing the order would be expected to do little. It may seem wise to choose people who know the work, but in this study they blamed the worker most.",
+      "sources": [
+        "os_psy_12_1"
+      ]
+    },
+    {
+      "id": "ps.p.dropped_crates.q5",
+      "topic": "attribution",
+      "subtopic": "What random assignment supports",
+      "needs_passage": true,
+      "prompt": "Which cause-and-effect claim does the design of the first study support most strongly?",
+      "options": {
+        "a": "Putting the warehouse first lowered the blame given by readers without experience",
+        "b": "Working in a warehouse raised the blame that readers gave after any kind of report",
+        "c": "Working in a warehouse improved readers' memory for the facts of the accident",
+        "d": "Remembering the facts well raised the blame given by readers in all of the groups"
+      },
+      "key": "a",
+      "hint": "What did the psychologists assign, and what did readers bring with them?",
+      "explanation": "The order of the report was assigned at random, so the large difference between the two orders among inexperienced readers can be traced to the order. Nobody was assigned to have warehouse experience. People who stay in such work may differ in other ways, so its effect is less certain. Memory was the same in all groups, so it can't account for differences between them.",
+      "sources": [
+        "os_psy_2_3"
+      ]
+    }
+  ]
+}

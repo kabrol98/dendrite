@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.quarry_panels",
+  "section": "PS",
+  "title": "Discussion panels and a quarry lake",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_12_4",
+      "title": "Conformity, Compliance, and Obedience, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-4-conformity-compliance-and-obedience"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A town was considering a plan to flood an abandoned quarry and open it as a swimming lake. Before any public debate, researchers asked residents to rate the plan privately on a scale from −5 (strongly against) to +5 (strongly in favor). They then formed 60 panels of six people each. Twenty panels contained only mild supporters, 20 contained only mild opponents, and 20 contained three of each."
+    },
+    {
+      "kind": "text",
+      "text": "Each panel met online for 30 minutes in one of two formats, assigned at random. In the reasons format, members posted arguments about the plan but could not state their ratings. In the ratings format, members posted their ratings and could update them at any time, but could not give reasons. Every member rated the plan again in private, once just after the meeting and once two weeks later. Table 1 shows the means. A group of residents who met in no panel gave nearly the same mean rating all three times."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Mean private rating of the plan",
+      "columns": [
+        "Panel",
+        "Format",
+        "Before",
+        "After",
+        "Two weeks later"
+      ],
+      "rows": [
+        [
+          "Supporters",
+          "Reasons",
+          "+1.5",
+          "+2.6",
+          "+2.5"
+        ],
+        [
+          "Supporters",
+          "Ratings",
+          "+1.5",
+          "+3.0",
+          "+1.6"
+        ],
+        [
+          "Opponents",
+          "Reasons",
+          "−1.5",
+          "−0.8",
+          "−0.9"
+        ],
+        [
+          "Opponents",
+          "Ratings",
+          "−1.5",
+          "−2.9",
+          "−1.6"
+        ],
+        [
+          "Mixed",
+          "Reasons",
+          "0.0",
+          "+0.1",
+          "+0.1"
+        ],
+        [
+          "Mixed",
+          "Ratings",
+          "0.0",
+          "−0.1",
+          "0.0"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The researchers also classified the arguments that were posted in the reasons format. In supporters' panels, 82% of the arguments favored the plan. In opponents' panels, 65% favored it. Several opponents had been asked by neighbors to think about the lake's benefits, and they listed these benefits even though they disliked the plan. Few of them mentioned costs, which they seemed to think were obvious. In mixed panels, about half of the arguments favored the plan."
+    },
+    {
+      "kind": "text",
+      "text": "When asked about the meeting, members in the reasons format most often said that they had learned something new. Members in the ratings format most often said that they had not wanted to stand out."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.quarry_panels.q1",
+      "topic": "group_decisions",
+      "subtopic": "Group polarization",
+      "needs_passage": true,
+      "prompt": "Which panels in Table 1 showed a group polarization effect that was still clearly present two weeks later?",
+      "options": {
+        "a": "Opponents in the reasons format",
+        "b": "Opponents in the ratings format",
+        "c": "Supporters in the reasons format",
+        "d": "Supporters in the ratings format"
+      },
+      "key": "c",
+      "hint": "Polarization has a direction. Check each panel's direction first, and then the last column.",
+      "explanation": "Polarization means moving further toward the side a group already favored. With reasons, supporters went from +1.5 to +2.6 and stayed at +2.5, while opponents moved toward the middle. With ratings, supporters and opponents initially became more extreme but returned near their starting means. Mixed panels started at zero.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "ps.p.quarry_panels.q2",
+      "topic": "group_decisions",
+      "subtopic": "What drives opinion shifts",
+      "needs_passage": true,
+      "prompt": "Which factor best predicts the direction of the shift in the reasons format across the three types of panel?",
+      "options": {
+        "a": "How far the members started from the middle",
+        "b": "Which side the members leaned toward at first",
+        "c": "How much the members wanted not to stand out",
+        "d": "Which side most of the posted arguments took"
+      },
+      "key": "d",
+      "hint": "Compare what opponents posted with the way that their mean moved.",
+      "explanation": "Arguments mostly favored the plan in supporters' panels (82%) and in opponents' panels (65%), and both means moved toward the plan. Mixed panels had balanced arguments and hardly moved. The first leaning would predict that opponents moved further against it, but they didn't. Supporters and opponents started equally far from the middle yet moved by different amounts, and not standing out was the concern in the ratings format.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "ps.p.quarry_panels.q3",
+      "topic": "group_decisions",
+      "subtopic": "Reasons for conforming",
+      "needs_passage": true,
+      "prompt": "What kind of social influence do the results suggest was at work in the ratings format?",
+      "options": {
+        "a": "Mainly informational, because members said they had learned something new",
+        "b": "Mainly normative, because the shifts were small at first but then grew",
+        "c": "Mainly informational, because the shifts were large and lasted two weeks",
+        "d": "Mainly normative, because the shifts were large at first but soon faded"
+      },
+      "key": "d",
+      "hint": "Use both the table and what members said about the meeting.",
+      "explanation": "Members in the ratings format most often said that they had not wanted to stand out, a normative motive. Supporters and opponents shifted by 1.5 and 1.4 points, then nearly returned to baseline. Mixed panels stayed near zero on average. Those who shared reasons often reported learning something new.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "ps.p.quarry_panels.q4",
+      "topic": "group_decisions",
+      "subtopic": "Means and individuals",
+      "needs_passage": false,
+      "prompt": "A panel of three mild supporters and three mild opponents has a mean rating of 0 before a discussion and 0 after it. What can't be concluded from these two means?",
+      "options": {
+        "a": "Whether the final mean favored the plan",
+        "b": "Whether the individual members changed their ratings",
+        "c": "Whether the panel's average was neutral at the start",
+        "d": "Whether the panel's average position changed"
+      },
+      "key": "b",
+      "hint": "What could happen on both sides of zero without moving the average?",
+      "explanation": "If each supporter moved up two points and each opponent moved down two, the mean would stay at zero even though everyone changed. The same means could result if nobody moved. Both averages were neutral. Neither reveals how a majority voted.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.leaf_acid_titration",
+  "section": "CP",
+  "title": "Titrating an unknown acid from leaves",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_chem_4_5",
+      "title": "Chemistry 2e: 4.5 Quantitative Chemical Analysis",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-5-quantitative-chemical-analysis"
+    },
+    {
+      "id": "os_chem_14_7",
+      "title": "Chemistry 2e: 14.7 Acid-Base Titrations",
+      "url": "https://openstax.org/books/chemistry-2e/pages/14-7-acid-base-titrations"
+    },
+    {
+      "id": "os_chem_14_6",
+      "title": "Chemistry 2e: 14.6 Buffers",
+      "url": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A water extract of the leaves of a legume yielded a colorless crystalline solid that turned litmus to its acid color. Elemental analysis showed only carbon, hydrogen and oxygen, and the mass spectrum was consistent with one compound. Infrared and NMR measurements suggested that the compound, called H₂X, has two carboxylic acid groups and no other ionizable group."
+    },
+    {
+      "kind": "text",
+      "text": "To learn its molar mass and the strengths of its two acid groups, an analyst dried the crystals, dissolved 0.208 g in water to make 50.0 mL of solution, and titrated it at 25 °C with 0.100 M NaOH. A calibrated glass electrode followed the pH. The solution was protected from air, because carbon dioxide from the air would react with the base. Readings at selected volumes are shown in Figure 1."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Titration of 0.208 g of H₂X with 0.100 M NaOH",
+      "style": "line",
+      "x": {
+        "label": "NaOH added",
+        "unit": "mL",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "pH",
+        "unit": "",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "H₂X",
+          "points": [
+            {
+              "x": 0,
+              "y": 2.1
+            },
+            {
+              "x": 5,
+              "y": 2.5
+            },
+            {
+              "x": 10,
+              "y": 2.9
+            },
+            {
+              "x": 15,
+              "y": 3.3
+            },
+            {
+              "x": 20,
+              "y": 4.3
+            },
+            {
+              "x": 25,
+              "y": 5.2
+            },
+            {
+              "x": 30,
+              "y": 5.7
+            },
+            {
+              "x": 35,
+              "y": 6.2
+            },
+            {
+              "x": 38,
+              "y": 6.7
+            },
+            {
+              "x": 40,
+              "y": 9.0
+            },
+            {
+              "x": 42,
+              "y": 11.3
+            },
+            {
+              "x": 45,
+              "y": 11.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The two steepest parts of the curve were centered on 20.0 mL and 40.0 mL. The first rise was gradual and covered only about two pH units, while the second was much sharper. The analyst therefore based the calculation of molar mass on the second."
+    },
+    {
+      "kind": "text",
+      "text": "Because electrodes drift, the analyst also wanted a visual check on the second endpoint. Three indicators were on hand. Methyl orange changes color between pH 3.1 and 4.4, bromothymol blue between pH 6.0 and 7.6, and phenolphthalein between pH 8.3 and 10.0. A few drops of the chosen indicator were added to a second sample, and the volume of base needed agreed with the electrode to within 0.1 mL."
+    },
+    {
+      "kind": "text",
+      "text": "A third sample was taken from a jar of crystals that had been left open in a humid room and had not been dried again. Its titration curve had the same shape as the first, but for an equal mass of crystals both steep regions came at smaller volumes."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.leaf_acid_titration.q1",
+      "topic": "titration",
+      "subtopic": "Molar mass from a titration",
+      "needs_passage": true,
+      "prompt": "What is the molar mass of H₂X?",
+      "options": {
+        "a": "52 g/mol",
+        "b": "104 g/mol",
+        "c": "208 g/mol",
+        "d": "416 g/mol"
+      },
+      "key": "b",
+      "hint": "How many moles of base were needed to reach the second steep region, and how many does each mole of H₂X use?",
+      "explanation": "Reaching the second steep region took 40.0 mL of 0.100 M NaOH, or 4.00 mmol. Each H₂X gives up two protons, so the sample held 2.00 mmol. The molar mass is 0.208 g ÷ 0.00200 mol = 104 g/mol. Treating H₂X as an acid with one proton gives 52 g/mol, the mass for each mole of acid groups.",
+      "sources": [
+        "os_chem_4_5"
+      ]
+    },
+    {
+      "id": "cp.p.leaf_acid_titration.q2",
+      "topic": "titration",
+      "subtopic": "Forms of a diprotic acid",
+      "needs_passage": true,
+      "prompt": "At which of these pH values is the largest share of the acid in the form HX⁻?",
+      "options": {
+        "a": "2.9",
+        "b": "4.3",
+        "c": "5.2",
+        "d": "5.7"
+      },
+      "key": "b",
+      "hint": "When has one mole of OH⁻ been added per mole of H₂X?",
+      "explanation": "The first 20.0 mL of base turns nearly all of the H₂X into HX⁻, and Figure 1 shows a pH of 4.3 there. Before that, at pH 2.9, about half is still H₂X. Beyond it, HX⁻ is turned into X²⁻: about one-fourth is X²⁻ at pH 5.2, and about half at pH 5.7.",
+      "sources": [
+        "os_chem_14_7"
+      ]
+    },
+    {
+      "id": "cp.p.leaf_acid_titration.q3",
+      "topic": "titration",
+      "subtopic": "Choosing an indicator",
+      "needs_passage": false,
+      "prompt": "A 0.04 M solution of a weak acid with two acidic protons, pKa 3 and 6, is titrated with 0.1 M NaOH. Which indicator suits the second endpoint, and why?",
+      "options": {
+        "a": "Methyl orange (pH 3.1 to 4.4), because the ion left gives protons to water",
+        "b": "Phenolphthalein (pH 8.3 to 10.0), because excess OH⁻ is needed to finish the reaction",
+        "c": "Phenolphthalein (pH 8.3 to 10.0), because the ion left takes protons from water",
+        "d": "Bromothymol blue (pH 6.0 to 7.6), because a neutralized solution has a pH of 7"
+      },
+      "key": "c",
+      "hint": "What is the main species once both protons are gone, and how does it react with water?",
+      "explanation": "At the second endpoint both protons have been removed, and the ion left is the conjugate base of a weak acid. It takes some protons from water and leaves OH⁻. At these concentrations the pH is about 9, inside the range of phenolphthalein. No excess of base is needed to reach that point. A strong acid titrated with a strong base would give a neutral endpoint.",
+      "sources": [
+        "os_chem_14_7"
+      ]
+    },
+    {
+      "id": "cp.p.leaf_acid_titration.q4",
+      "topic": "titration",
+      "subtopic": "Errors in a titration",
+      "needs_passage": true,
+      "prompt": "If the analyst had used the third sample without noticing the problem, how would the results for H₂X have been affected?",
+      "options": {
+        "a": "The molar mass would be too low, and the pKa values would be about right",
+        "b": "The molar mass would be too high, and the pKa values would be too high",
+        "c": "The molar mass would be about right, and the pKa values would be too low",
+        "d": "The molar mass would be too high, and the pKa values would be about right"
+      },
+      "key": "d",
+      "hint": "The crystals had taken up water. What does that do to the moles of acid in a given mass?",
+      "explanation": "Damp crystals contain less acid in each gram, so both equivalence points come earlier and the mass per mole is overestimated. The pKa of H₂X is read halfway from zero to the first equivalence volume, and the pKa of HX⁻ halfway between the two equivalence volumes. These volumes shift with the amount of acid, but the pH at each midpoint changes little.",
+      "sources": [
+        "os_chem_14_7"
+      ]
+    },
+    {
+      "id": "cp.p.leaf_acid_titration.q5",
+      "topic": "acids_and_bases",
+      "subtopic": "Species present during a titration",
+      "needs_passage": true,
+      "prompt": "What is the approximate ratio of HX⁻ to X²⁻ after 25.0 mL of NaOH has been added?",
+      "options": {
+        "a": "3 to 1",
+        "b": "1 to 1",
+        "c": "1 to 3",
+        "d": "4 to 1"
+      },
+      "key": "a",
+      "hint": "How much base has been added beyond 20.0 mL, and what has it done?",
+      "explanation": "At 20.0 mL nearly all the acid is HX⁻, 2.00 mmol. The next 5.0 mL adds 0.50 mmol of OH⁻, which turns 0.50 mmol of HX⁻ into X²⁻ and leaves 1.50 mmol. The ratio is 3 to 1. Figure 1 agrees, since the pH of 5.2 is below the pKa of 5.7 and the acid form should be in excess.",
+      "sources": [
+        "os_chem_14_6"
+      ]
+    }
+  ]
+}

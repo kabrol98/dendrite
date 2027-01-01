@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.conduction_in_two_axon_types",
+  "section": "BB",
+  "title": "How fast two kinds of axon conduct",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_ap_12_4",
+      "title": "Anatomy and Physiology 2e, 12.4 The Action Potential",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
+    },
+    {
+      "id": "os_ap_3_1",
+      "title": "Anatomy and Physiology 2e, 3.1 The Cell Membrane",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-1-the-cell-membrane"
+    },
+    {
+      "id": "os_bio_35_2",
+      "title": "Biology 2e, 35.2 How Neurons Communicate",
+      "url": "https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Researchers measured how fast single action potentials travel along axons from mice. Some axons had myelin. The axons without myelin came from a mutant line in which they grow unusually wide, since in most mammals few are wider than 2 µm. All were kept at 37 °C in the same salt solution, except where noted. Axon diameter was measured without the myelin (Figure 1)."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Conduction speed and axon diameter",
+      "style": "line",
+      "x": {
+        "label": "Axon diameter",
+        "unit": "µm",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Conduction speed",
+        "unit": "m/s",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "With myelin",
+          "points": [
+            {
+              "x": 2,
+              "y": 12
+            },
+            {
+              "x": 4,
+              "y": 24
+            },
+            {
+              "x": 8,
+              "y": 48
+            },
+            {
+              "x": 12,
+              "y": 72
+            },
+            {
+              "x": 16,
+              "y": 96
+            }
+          ]
+        },
+        {
+          "name": "Without myelin",
+          "points": [
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 4,
+              "y": 2
+            },
+            {
+              "x": 9,
+              "y": 3
+            },
+            {
+              "x": 16,
+              "y": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In axons without myelin, the speed rose with the square root of the diameter over the whole range tested. In axons with myelin, it rose in direct proportion to the diameter."
+    },
+    {
+      "kind": "text",
+      "text": "The next tests asked how the spacing of the nodes of Ranvier matters. In mice with various changes in the cells that make myelin, the myelin segments were shorter or longer than usual, but the axons were normal. Speed was measured in axons that were all 4 µm in diameter (Table 1). The usual spacing for this diameter is 0.6 mm."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Node spacing and conduction speed in axons 4 µm in diameter",
+      "columns": [
+        "Node spacing (mm)",
+        "Conduction speed (m/s)"
+      ],
+      "rows": [
+        [
+          "0.3",
+          "15"
+        ],
+        [
+          "0.6",
+          "24"
+        ],
+        [
+          "1.2",
+          "30"
+        ],
+        [
+          "2.4",
+          "24"
+        ],
+        [
+          "3.6",
+          "No conduction"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In the last test, the myelin was removed from a stretch 3 mm long in axons with the usual spacing, without cutting the axon. Most of these axons no longer carried action potentials past the bare stretch at 37 °C. Warming the stretch to 40 °C did not help any of them. Cooling it to 30 °C let about a third of them conduct again. Recordings showed that each action potential lasted longer at 30 °C than at 37 °C, because Na⁺ channels were slower to inactivate and K⁺ channels were slower to open."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.conduction_in_two_axon_types.q1",
+      "topic": "neurons",
+      "subtopic": "Conduction speed",
+      "needs_passage": true,
+      "prompt": "Two axons, each 4 µm in diameter, run side by side for 0.24 m. One has myelin and the other does not. About how much later does an action potential arrive at the end of the slower one?",
+      "options": {
+        "a": "10 ms",
+        "b": "22 ms",
+        "c": "110 ms",
+        "d": "120 ms"
+      },
+      "key": "c",
+      "hint": "Read both speeds from Figure 1, then find the travel time for each axon.",
+      "explanation": "At 4 µm, the axon with myelin conducts at 24 m/s and takes 0.24/24 = 0.010 s. The one without conducts at 2 m/s and takes 0.24/2 = 0.120 s. The gap is 110 ms. The value of 120 ms is the slower axon’s own travel time, not the difference.",
+      "sources": [
+        "os_bio_35_2"
+      ]
+    },
+    {
+      "id": "bb.p.conduction_in_two_axon_types.q2",
+      "topic": "neurons",
+      "subtopic": "Conduction speed",
+      "needs_passage": true,
+      "prompt": "If the trend for axons without myelin continued, how wide would one have to be to conduct as fast as a 2 µm axon with myelin?",
+      "options": {
+        "a": "12 µm",
+        "b": "48 µm",
+        "c": "144 µm",
+        "d": "576 µm"
+      },
+      "key": "c",
+      "hint": "What speed does it have to reach? Then use the rule that links speed and diameter in these axons.",
+      "explanation": "In Figure 1, the 2 µm axon with myelin conducts at 12 m/s. Without myelin, the speed in m/s equals the square root of the diameter in µm (1, 2, 3 and 4 m/s at 1, 4, 9 and 16 µm). Reaching 12 m/s would take 12² = 144 µm. Scaling up from 4 m/s at 16 µm in direct proportion gives 48 µm, but speed rises more slowly than that.",
+      "sources": [
+        "os_bio_35_2"
+      ]
+    },
+    {
+      "id": "bb.p.conduction_in_two_axon_types.q3",
+      "topic": "neurons",
+      "subtopic": "Saltatory conduction",
+      "needs_passage": true,
+      "prompt": "In Table 1, how does the time an action potential takes to get from one node to the next at 2.4 mm spacing compare with the time at 0.6 mm spacing?",
+      "options": {
+        "a": "It is four times as long",
+        "b": "It is one quarter as long",
+        "c": "It is twice as long",
+        "d": "It is the same"
+      },
+      "key": "a",
+      "hint": "Speed is distance over time. What are the distance and the speed for one step in each case?",
+      "explanation": "Each step takes the spacing divided by the speed: 0.6 mm at 24 m/s is 25 µs, and 2.4 mm at 24 m/s is 100 µs, four times as long. The speeds match only because longer steps make up for slower ones. Current weakens as it spreads, so a distant node takes longer to reach threshold. At 3.6 mm, it never does. The equal speeds make it tempting to say that the times are equal too.",
+      "sources": [
+        "os_ap_12_4"
+      ]
+    },
+    {
+      "id": "bb.p.conduction_in_two_axon_types.q4",
+      "topic": "neurons",
+      "subtopic": "Loss of myelin",
+      "needs_passage": true,
+      "prompt": "At 37 °C, which drug applied to the bare stretch would best mimic the change that let some axons conduct again?",
+      "options": {
+        "a": "One that makes Na⁺ channels inactivate sooner",
+        "b": "One that makes K⁺ channels open sooner",
+        "c": "One that partly blocks voltage-gated Na⁺ channels",
+        "d": "One that partly blocks voltage-gated K⁺ channels"
+      },
+      "key": "d",
+      "hint": "What did cooling do to the action potential? Which drug would do the same?",
+      "explanation": "Cooling helped while making each action potential last longer. A longer one drives current along the axon for more time, which can make up for some of the loss through the bare membrane. K⁺ leaving the cell ends the action potential, so a drug that blocks K⁺ channels would also prolong it. The other three would weaken or shorten it, as warming does.",
+      "sources": [
+        "os_bio_35_2",
+        "os_ap_12_4"
+      ]
+    },
+    {
+      "id": "bb.p.conduction_in_two_axon_types.q5",
+      "topic": "neurons",
+      "subtopic": "Energy cost of signals",
+      "needs_passage": false,
+      "prompt": "Two axons have the same length and diameter. Why does the one with myelin use less ATP for each action potential?",
+      "options": {
+        "a": "Its Na⁺ channels use less ATP each time that they open",
+        "b": "Na⁺ enters mainly at its nodes, so less has to be pumped out",
+        "c": "Its myelin makes ATP and then passes it on to the nodes",
+        "d": "Na⁺ leaves it by diffusion, so the pump does not have to run"
+      },
+      "key": "b",
+      "hint": "What must the axon do with the Na⁺ that has come in?",
+      "explanation": "The Na⁺/K⁺ ATPase uses ATP to remove the Na⁺ that enters during action potentials. With myelin, Na⁺ enters mainly at the nodes, so there is less of it to remove. Voltage-gated Na⁺ channels open without using ATP. Na⁺ can’t leave by diffusion, because its gradient points inward.",
+      "sources": [
+        "os_bio_35_2",
+        "os_ap_3_1"
+      ]
+    }
+  ]
+}

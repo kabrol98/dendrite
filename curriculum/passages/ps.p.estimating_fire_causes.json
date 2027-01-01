@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.estimating_fire_causes",
+  "section": "PS",
+  "title": "Estimating the Causes of House Fires",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_7_3",
+      "title": "Psychology 2e, 7.3 Problem Solving",
+      "url": "https://openstax.org/books/psychology-2e/pages/7-3-problem-solving"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Residents of a city were invited to help plan a fire-safety campaign. In the first study, 240 of them read a briefing. It stated that, of every 1,000 house fires in the region, 480 began with cooking, 300 with electrical faults and 60 with candles. Chance decided what else each person read. Forty people read nothing more. Forty read one plain account of a candle fire. Forty read a vivid version of that account. The other 120 read twelve brief, plain reports of candle fires. All three kinds of extra reading were equally long."
+    },
+    {
+      "kind": "text",
+      "text": "A week later, without the briefing, everyone estimated how many of every 1,000 fires began with candles. The average was 80 after the briefing alone, 80 after the plain account, 90 after the vivid account, and 220 after the twelve reports. That last average comes from half of the people who had read the reports. The other half, chosen by chance, were first asked to list five other causes of fire, and their average was 115."
+    },
+    {
+      "kind": "text",
+      "text": "In the second study, 200 new people filled in a survey on paper. At the top, each of them copied a routing number from a card, which was 20 or 400 by chance. They then estimated the number of candle fires in every 1,000. Half had read nothing (group N), and half had just read the briefing (group B). In group N, the average estimate was 70 after copying 20 and 190 after copying 400. In group B, it was 62 after copying 20 and 176 after copying 400."
+    },
+    {
+      "kind": "text",
+      "text": "In the third study, 120 residents who had named candles as the main cause of fires were asked to check their view by choosing one of four reports. Report 1 argued that candle fires are undercounted and was chosen by 30 people. Report 2 described a recent rise in candle fires and was chosen by 28. Report 3 compared the yearly counts for every cause and was chosen by 36. Report 4 argued that many unexplained fires begin with candles and was chosen by 26."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.estimating_fire_causes.q1",
+      "topic": "cognition",
+      "subtopic": "Shortcuts and biases",
+      "needs_passage": true,
+      "prompt": "Which feature of the extra reading raised the estimates more in the first study?",
+      "options": {
+        "a": "The number of examples, which added far more than vivid detail did",
+        "b": "The length of the reading, which added more than examples or detail did",
+        "c": "The number of examples and the vivid detail, which added about the same",
+        "d": "The vivid detail, which added far more than the number of examples did"
+      },
+      "key": "a",
+      "hint": "Look for two readings that differ only in detail, and two that differ only in the number of examples.",
+      "explanation": "The plain and vivid accounts each described one fire, and the vivid one raised the average by 10, from 80 to 90. One plain account and twelve plain reports differ in number, and the twelve raised it by 140, from 80 to 220. All of the readings were equally long, so length can't explain either gap. Vivid events are often easy to recall, but here repeated examples counted for more.",
+      "sources": [
+        "os_psy_7_3"
+      ]
+    },
+    {
+      "id": "ps.p.estimating_fire_causes.q2",
+      "topic": "cognition",
+      "subtopic": "Shortcuts and biases",
+      "needs_passage": true,
+      "prompt": "Twelve reports raised the average above that of people who read only the briefing. How much of this rise disappeared in the people who first listed other causes?",
+      "options": {
+        "a": "About one quarter",
+        "b": "About one half",
+        "c": "About three quarters",
+        "d": "Nearly all of it"
+      },
+      "key": "c",
+      "hint": "Measure both averages from the briefing-only group, not from zero.",
+      "explanation": "The reports raised the average from 80 to 220, a rise of 140. After listing other causes it was 115, a rise of only 35. So 105 of the 140, or three quarters, disappeared. Comparing 115 with 220 directly gives about half, but that counts the 80 that was there without any reports. Bringing other causes to mind weakened the pull of the candle examples, as the availability heuristic predicts.",
+      "sources": [
+        "os_psy_7_3"
+      ]
+    },
+    {
+      "id": "ps.p.estimating_fire_causes.q3",
+      "topic": "cognition",
+      "subtopic": "Shortcuts and biases",
+      "needs_passage": true,
+      "prompt": "Which statement about the routing number is best supported?",
+      "options": {
+        "a": "It pulled the estimates of group B toward it, but hardly those of group N",
+        "b": "It pulled the estimates of groups N and B toward it by similar amounts",
+        "c": "It pulled the estimates of group N toward it, but hardly those of group B",
+        "d": "It pushed the estimates of groups N and B away from it by similar amounts"
+      },
+      "key": "b",
+      "hint": "For each group, find the gap between the two averages.",
+      "explanation": "The averages were 120 apart in group N, 70 and 190, and 114 apart in group B, 62 and 176. In both groups the higher number went with the higher estimate. This is anchoring. It is tempting to expect that having just read the true count would protect group B, but anchors often affect people who have good information too.",
+      "sources": [
+        "os_psy_7_3"
+      ]
+    },
+    {
+      "id": "ps.p.estimating_fire_causes.q4",
+      "topic": "cognition",
+      "subtopic": "Shortcuts and biases",
+      "needs_passage": true,
+      "prompt": "In the third study, how many people made a choice that fits confirmation bias?",
+      "options": {
+        "a": "36",
+        "b": "58",
+        "c": "84",
+        "d": "120"
+      },
+      "key": "c",
+      "hint": "Which reports would tend to support what these people already believed?",
+      "explanation": "Confirmation bias is a preference for information that agrees with a belief. Reports 1, 2 and 4 each made candle fires look more common, and none of them compared candles with other causes. In all, 30 + 28 + 26 = 84 people chose one of them. The 36 who chose report 3 picked the one that could have corrected them. All 120 held the belief, but a belief isn't a biased search for evidence.",
+      "sources": [
+        "os_psy_7_3"
+      ]
+    }
+  ]
+}

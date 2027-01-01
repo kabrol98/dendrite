@@ -187,6 +187,16 @@
       "id": "os_phys_26_4",
       "title": "College Physics 2e, 26.4 Microscopes",
       "url": "https://openstax.org/books/college-physics-2e/pages/26-4-microscopes"
+    },
+    {
+      "id": "os_phys_27_2",
+      "title": "College Physics 2e, 27.2 Huygens's Principle: Diffraction",
+      "url": "https://openstax.org/books/college-physics-2e/pages/27-2-huygenss-principle-diffraction"
+    },
+    {
+      "id": "os_org_20_8",
+      "title": "Organic Chemistry, 20.8 Spectroscopy of Carboxylic Acids and Nitriles",
+      "url": "https://openstax.org/books/organic-chemistry/pages/20-8-spectroscopy-of-carboxylic-acids-and-nitriles"
     }
   ],
   "questions": [
@@ -923,6 +933,375 @@
       "explanation": "The first lens forms a real, inverted image of the same size, 20 cm behind it. That is 10 cm in front of the second lens and inside its focal length, so the second lens acts as a magnifier: 1/10 + 1/dᵢ = 1/20 gives dᵢ = −20 cm and a magnification of +2. The magnifications multiply, −1 × 2 = −2, so the final image is still inverted and is twice as tall. A magnifier keeps its object upright, but here its object is already upside down.",
       "sources": [
         "os_phys_26_4",
+        "os_phys_25_6"
+      ]
+    },
+    {
+      "id": "4d.q.buzzer_rolls_to_a_wall",
+      "topic": "sound",
+      "subtopic": "Beats",
+      "prompt": "A small buzzer gives a steady 680 Hz tone. It rolls at 0.50 m/s straight away from you toward a flat wall. You hear the sound that comes directly from the buzzer and the echo from the wall. About how many beats do you hear each second? (Speed of sound = 340 m/s)",
+      "options": {
+        "a": "0",
+        "b": "1",
+        "c": "2",
+        "d": "4"
+      },
+      "key": "c",
+      "hint": "Treat the sound that reaches you directly and the sound that hits the wall as coming from two sources. How does each one's pitch compare with 680 Hz?",
+      "explanation": "The buzzer moves away from you, so the direct sound is lowered by about 680 × 0.50/340 = 1 Hz, to 679 Hz. It moves toward the wall, so the sound that hits the wall, and the echo, is raised by about 1 Hz, to 681 Hz. The two differ by 2 Hz, which gives 2 beats per second. Counting only one of the shifts gives 1.",
+      "sources": [
+        "os_phys_17_4",
+        "os_phys_16_10"
+      ]
+    },
+    {
+      "id": "4d.q.two_echoes_from_one_layer",
+      "topic": "sound",
+      "subtopic": "Ultrasound echoes",
+      "prompt": "An ultrasound pulse enters the body and passes straight through a layer of tissue. A weak echo returns from the front of the layer after 26 μs, and a much stronger one from its back after 46 μs. Sound travels at 1500 m/s in the layer. How thick is it, and at which boundary is the difference in acoustic impedance larger, as a fraction of the sum of the two impedances?",
+      "options": {
+        "a": "1.5 cm thick, with the larger difference at the back",
+        "b": "3.0 cm thick, with the larger difference at the back",
+        "c": "1.5 cm thick, with the larger difference at the front",
+        "d": "3.0 cm thick, with the larger difference at the front"
+      },
+      "key": "a",
+      "hint": "What path does the second echo travel that the first one doesn't? And what makes a boundary send back more of the sound?",
+      "explanation": "The second echo takes 20 μs longer, because it crosses the layer twice. The extra path is 1500 × 20 × 10⁻⁶ = 0.030 m, so the layer is half of that, 1.5 cm. The value 3.0 cm counts both crossings. The share of the sound that a boundary reflects grows with the impedance difference divided by the sum. The back sends the stronger echo even though its sound travels farther and some was already turned back at the front, so that fraction is larger at the back.",
+      "sources": [
+        "os_phys_17_7"
+      ]
+    },
+    {
+      "id": "4d.q.warm_pipe_falls_silent",
+      "topic": "sound",
+      "subtopic": "Sound changing medium",
+      "prompt": "A loudspeaker plays a steady tone at the open end of a pipe, and the air in the pipe resonates loudly. The air is then warmed, which makes sound travel faster, and the resonance fades. The loudspeaker still plays the same tone. Which change to the pipe could bring the resonance back, and why?",
+      "options": {
+        "a": "Making it a little longer, because the tone's wavelength has grown",
+        "b": "Making it a little shorter, because the tone's wavelength has shrunk",
+        "c": "Making it a little longer, because the tone's frequency has dropped",
+        "d": "Making it a little shorter, because the tone's frequency has risen"
+      },
+      "key": "a",
+      "hint": "Which of the tone's properties does the loudspeaker fix, and which one is left to change with the speed?",
+      "explanation": "The loudspeaker sets the frequency, so warming the air can't change it. Speed is frequency times wavelength, so a faster sound has a longer wavelength. A pipe resonates when its length fits the wavelength, such as a quarter of it with one closed end. The pipe must grow with the wave. If the pipe itself made the tone, as in a flute, its length would fix the wavelength, and the pitch would rise instead.",
+      "sources": [
+        "os_phys_17_2",
+        "os_phys_17_5"
+      ]
+    },
+    {
+      "id": "4d.q.swaying_sign",
+      "topic": "sound",
+      "subtopic": "Damping and resonance",
+      "prompt": "A machine shakes a hanging sign with equal force at different frequencies. At 1, 2 and 3 Hz, the sign swings by 2, 9 and 2 cm. After a repair, the swings are 2, 3 and 2 cm. What did the repair most likely do?",
+      "options": {
+        "a": "It lowered the natural frequency of the sign below 1 Hz",
+        "b": "It raised the natural frequency of the sign above 3 Hz",
+        "c": "It removed damping, and the natural frequency stayed near 2 Hz",
+        "d": "It added damping, and the natural frequency stayed near 2 Hz"
+      },
+      "key": "d",
+      "hint": "Look at where the largest swing is, before and after. Then look at how large it is.",
+      "explanation": "Of the three frequencies tested, 2 Hz still gives the largest swing, but that swing fell from 9 to 3 cm while the other two stayed the same. This fits added damping, with the natural frequency still near 2 Hz. Damping takes energy out of the sign, so less of it builds up near resonance. Removing damping would have made the swing at 2 Hz larger. A large change in the natural frequency would most likely have moved the largest swing to another frequency. Damping can also move the peak below the natural frequency, so three readings show the most likely answer, not a certain one.",
+      "sources": [
+        "os_phys_16_8"
+      ]
+    },
+    {
+      "id": "4d.q.new_probe_slower_blood",
+      "topic": "sound",
+      "subtopic": "Doppler effect",
+      "prompt": "A 4.0 MHz ultrasound probe points straight along a blood vessel, and the echo from the blood is shifted up by 2.0 kHz. Later, an 8.0 MHz probe is held in the same way, and the blood is flowing half as fast. By how much is the echo shifted now?",
+      "options": {
+        "a": "0.50 kHz",
+        "b": "1.0 kHz",
+        "c": "2.0 kHz",
+        "d": "4.0 kHz"
+      },
+      "key": "c",
+      "hint": "The shift depends on two things that have changed here. What does each change do by itself?",
+      "explanation": "The blood moves far more slowly than sound, so the shift is a small fraction of the frequency sent out, and that fraction is proportional to the blood's speed. Doubling the frequency doubles the shift, and halving the speed halves it. The two changes cancel, and the shift is still 2.0 kHz. Looking only at the speed gives 1.0 kHz, and looking only at the probe gives 4.0 kHz.",
+      "sources": [
+        "os_phys_17_7",
+        "os_phys_17_4"
+      ]
+    },
+    {
+      "id": "4d.q.one_beam_through_a_film",
+      "topic": "light",
+      "subtopic": "Light in a medium",
+      "prompt": "Two narrow beams of 600 nm light run side by side in air, exactly in step. One passes straight through a clear film that is 3.0 μm thick, with an index of refraction of 1.5. The other passes through 3.0 μm of air. Just beyond the film, how do the two beams compare?",
+      "options": {
+        "a": "In step, because both have crossed the same distance",
+        "b": "In step, because the film doesn't change the light's frequency",
+        "c": "Out of step, because light in the film has a lower frequency",
+        "d": "Out of step, because more wavelengths fit into the film"
+      },
+      "key": "d",
+      "hint": "How long is one wave in the film? How many of them does each beam fit into 3.0 μm?",
+      "explanation": "In the film the wavelength is 600 ÷ 1.5 = 400 nm, so 3000 nm holds 7.5 waves. In air, the same distance holds 3000 ÷ 600 = 5 waves. The beams now differ by 2.5 waves, so the crests of one meet the troughs of the other. The frequency is indeed the same in both, but equal distance and frequency don't keep the beams in step when the wavelengths differ.",
+      "sources": [
+        "os_phys_27_1",
+        "os_phys_27_3"
+      ]
+    },
+    {
+      "id": "4d.q.film_twice_as_thick",
+      "topic": "light",
+      "subtopic": "Thin-film interference",
+      "prompt": "A clear film in air has an index of refraction of 1.5. When it is 100 nm thick, it strongly reflects 600 nm light that hits it straight on. How well does a film of the same material reflect this light if it is 200 nm thick?",
+      "options": {
+        "a": "Strongly, because the round trip is now one whole wavelength",
+        "b": "Strongly, because a thicker film reflects more of any light",
+        "c": "Weakly, because a thicker film absorbs more of the light",
+        "d": "Weakly, because the round trip is now one whole wavelength"
+      },
+      "key": "d",
+      "hint": "Find the wavelength inside the film and compare it with the round trip. Then ask what happens to each wave when it is reflected.",
+      "explanation": "In the film the wavelength is 600 ÷ 1.5 = 400 nm. Only the reflection at the front inverts the wave, so the two reflections start out half a wave apart. In the 100 nm film the round trip of 200 nm adds another half wave, which brings them into step. In the 200 nm film the round trip is 400 nm, a whole wave, so they stay out of step and mostly cancel. A whole wavelength looks like a recipe for bright light, but that leaves out the inversion.",
+      "sources": [
+        "os_phys_27_7"
+      ]
+    },
+    {
+      "id": "4d.q.lemon_behind_two_filters",
+      "topic": "light",
+      "subtopic": "Color of objects",
+      "prompt": "White light made of a red, a green and a blue beam passes through a filter that absorbs only blue light. It then passes through a second filter that absorbs only green light. What is left falls on a lemon, whose skin reflects red and green light and absorbs blue. What color does the lemon look?",
+      "options": {
+        "a": "Black",
+        "b": "Red",
+        "c": "Yellow",
+        "d": "Green"
+      },
+      "key": "b",
+      "hint": "Follow the three beams one step at a time. Which of them reach the lemon, and what does its skin do with them?",
+      "explanation": "The first filter leaves red and green, and the second takes away the green. Only red light reaches the lemon. Its skin reflects red, so the lemon looks red. It looks yellow in white light because it reflects red and green together, but there is no green here to reflect. It would look black only if it absorbed the one color that reaches it.",
+      "sources": [
+        "os_phys_26_3"
+      ]
+    },
+    {
+      "id": "4d.q.which_wave_spreads_most",
+      "topic": "light",
+      "subtopic": "Single-slit diffraction",
+      "prompt": "Four waves each pass through a single opening. Which one spreads out through the widest angle beyond it?",
+      "options": {
+        "a": "Microwaves with a wavelength of 2.0 cm, through a gap 3.0 cm wide",
+        "b": "Light with a wavelength of 600 nm, through a slit 0.10 mm wide",
+        "c": "Ultrasound with a wavelength of 1.0 mm, through a hole 1.0 cm wide",
+        "d": "Sound with a wavelength of 0.50 m, through a doorway 1.0 m wide"
+      },
+      "key": "a",
+      "hint": "Is it the wavelength, the width of the opening, or how they compare that decides the spreading?",
+      "explanation": "For a slit, the first dark direction is where sin θ = λ/D, so the spreading depends on the wavelength divided by the width. That ratio is 2/3 for the microwaves, 1/2 for the sound, 1/10 for the ultrasound and only 0.006 for the light. A round hole spreads a wave about 1.2 times as much as a slit of the same width, which still leaves the ultrasound far behind. The slit for the light is the narrowest opening, and the sound has the longest wavelength, but neither fact is enough by itself.",
+      "sources": [
+        "os_phys_27_5",
+        "os_phys_27_2"
+      ]
+    },
+    {
+      "id": "4d.q.violet_and_orange_lines",
+      "topic": "light",
+      "subtopic": "Two-slit interference",
+      "prompt": "Two narrow slits are lit by orange light alone, and the bright lines on a screen are 6.0 mm apart. With violet light alone, they are 4.0 mm apart. Both lights now shine on the slits together. Which color is seen 6.0 mm from the center of the pattern?",
+      "options": {
+        "a": "Violet only",
+        "b": "Orange only",
+        "c": "A mixture of both",
+        "d": "Neither, so it is dark"
+      },
+      "key": "b",
+      "hint": "Each color makes its own pattern. Where are the bright and dark lines of each one?",
+      "explanation": "The bright orange lines are at 0, 6.0 and 12.0 mm, so orange is bright at 6.0 mm. The bright violet lines are at 0, 4.0 and 8.0 mm, and 6.0 mm is halfway between two of them. There the violet paths differ by one and a half wavelengths, and the violet light cancels. Only orange is left. Both colors are bright at the center and again at 12.0 mm.",
+      "sources": [
+        "os_phys_27_3"
+      ]
+    },
+    {
+      "id": "4d.q.enzyme_makes_a_yellow_product",
+      "topic": "spectroscopy",
+      "subtopic": "Absorbance and concentration",
+      "prompt": "An enzyme makes a product with a molar absorptivity of 20,000 L/(mol·cm) at 405 nm. Nothing else that changes in the mixture absorbs there. In a 1.0 cm cell, the absorbance rises steadily from 0.10 to 0.50 in 4.0 minutes. How fast is the product forming?",
+      "options": {
+        "a": "5.0 × 10⁻⁶ M per minute",
+        "b": "6.3 × 10⁻⁶ M per minute",
+        "c": "2.0 × 10⁻⁵ M per minute",
+        "d": "2.5 × 10⁻⁵ M per minute"
+      },
+      "key": "a",
+      "hint": "Which part of the final absorbance comes from product made during these 4 minutes?",
+      "explanation": "The absorbance rose by 0.50 − 0.10 = 0.40. From A = εlc, that is 0.40 ÷ 20,000 = 2.0 × 10⁻⁵ M of new product. It took 4.0 minutes, so the rate is 5.0 × 10⁻⁶ M per minute. Using the final absorbance of 0.50 gives 6.3 × 10⁻⁶, but 0.10 of it was there at the start.",
+      "sources": [
+        "os_org_14_7"
+      ]
+    },
+    {
+      "id": "4d.q.new_signal_near_ten",
+      "topic": "spectroscopy",
+      "subtopic": "Chemical shift",
+      "prompt": "2-Phenylethanol, C₆H₅CH₂CH₂OH, is treated with an oxidizing agent. The proton NMR spectrum of the product has a 5 H signal near 7.3 ppm, a 2 H doublet at 3.7 ppm and a 1 H triplet at 9.7 ppm. What is the product?",
+      "options": {
+        "a": "Phenylacetic acid, C₆H₅CH₂COOH",
+        "b": "Phenylacetaldehyde, C₆H₅CH₂CHO",
+        "c": "Styrene, C₆H₅CH=CH₂",
+        "d": "Acetophenone, C₆H₅COCH₃"
+      },
+      "key": "b",
+      "hint": "Start with the signal that is farthest downfield. What kind of proton absorbs there, and how many neighbors does its splitting show?",
+      "explanation": "A proton at 9.7 to 10.0 ppm is typical of an aldehyde, and a triplet means that it has two neighbors: the CH₂ group. That CH₂ has one neighbor in turn, so it is a doublet. Phenylacetic acid also has a CH₂, but the proton of its COOH group absorbs farther downfield and doesn't split the CH₂ signal. Styrene and acetophenone have no proton near 9.7 ppm.",
+      "sources": [
+        "os_org_13_4",
+        "os_org_13_6"
+      ]
+    },
+    {
+      "id": "4d.q.solvent_left_in_the_sample",
+      "topic": "spectroscopy",
+      "subtopic": "Integration",
+      "prompt": "A liquid is a mixture of acetone, CH₃COCH₃, and dichloromethane, CH₂Cl₂. Its proton NMR spectrum has two singlets with equal areas. How many molecules of dichloromethane are there for each molecule of acetone?",
+      "options": {
+        "a": "One third",
+        "b": "One",
+        "c": "Two",
+        "d": "Three"
+      },
+      "key": "d",
+      "hint": "The area counts protons. How many does one molecule of each substance bring?",
+      "explanation": "Equal areas mean equal numbers of protons. Each acetone molecule has 6 equivalent protons, and each dichloromethane molecule has only 2, so it takes three dichloromethane molecules to match one acetone. Equal areas would mean equal numbers of molecules only if both had the same number of protons. One third turns the ratio around.",
+      "sources": [
+        "os_org_13_5"
+      ]
+    },
+    {
+      "id": "4d.q.pigment_cut_in_the_middle",
+      "topic": "spectroscopy",
+      "subtopic": "Absorption and color",
+      "prompt": "An orange pigment has 11 double bonds in one long conjugated chain and absorbs blue light. An enzyme cuts the chain in the middle, and each piece keeps about half of the double bonds. What most likely happens to the color of the solution?",
+      "options": {
+        "a": "It stays the same, because no double bonds have been lost",
+        "b": "It turns from orange to red, because shorter chains absorb longer wavelengths",
+        "c": "It gets deeper, because there are now twice as many molecules",
+        "d": "It fades, because the absorption moves from blue light into the ultraviolet"
+      },
+      "key": "d",
+      "hint": "What does the length of a conjugated chain do to the wavelength it absorbs? And can the eye see what is missing there?",
+      "explanation": "The longer the conjugated chain, the smaller the gap between the highest filled and lowest empty orbitals. Cutting the chain makes the gap larger, so the pieces absorb at shorter wavelengths than before. From blue light that means a move toward the ultraviolet, which the eye can't see, so the solution loses its color. The number of double bonds is almost the same, but what matters is how many are conjugated with one another.",
+      "sources": [
+        "os_org_14_8",
+        "os_org_14_9"
+      ]
+    },
+    {
+      "id": "4d.q.three_isomers_three_labels",
+      "topic": "spectroscopy",
+      "subtopic": "Infrared spectra",
+      "prompt": "Three bottles hold isomers with the formula C₄H₈O₂: butanoic acid, 4-hydroxy-2-butanone and ethyl acetate. All three show a strong infrared band between 1700 and 1750 cm⁻¹. Bottle 1 also has a broad band near 3400 cm⁻¹. Bottle 2 has a very broad one from 2500 to 3300 cm⁻¹. Bottle 3 has neither. Which bottle holds the acid?",
+      "options": {
+        "a": "Bottle 3, because an acid's O–H band is hidden under its C=O band",
+        "b": "Bottle 1, because every O–H group absorbs near 3400 cm⁻¹",
+        "c": "Bottle 2, because an acid's O–H band is very broad and lies lower",
+        "d": "It can't be told, because all three have a C=O band"
+      },
+      "key": "c",
+      "hint": "Which two of the compounds have an O–H group? Do both kinds absorb in the same place?",
+      "explanation": "The C=O band is common to all three, so the O–H region has to decide. The O–H of a carboxylic acid gives a very broad band from about 2500 to 3300 cm⁻¹, which fits bottle 2. The O–H of an ordinary alcohol absorbs near 3400 cm⁻¹, so bottle 1 holds the hydroxy ketone. The ester has no O–H, which matches bottle 3.",
+      "sources": [
+        "os_org_20_8",
+        "os_org_12_7"
+      ]
+    },
+    {
+      "id": "4d.q.bent_beam_behind_the_glass",
+      "topic": "optics",
+      "subtopic": "Refraction",
+      "prompt": "A light ray in air passes through the flat glass wall of a tank at an angle and continues into the water. The two faces of the wall are parallel. The glass is then replaced by a type with a higher index of refraction. How does the direction of the ray in the water change?",
+      "options": {
+        "a": "It is bent farther from the perpendicular than before",
+        "b": "It is bent closer to the perpendicular than before",
+        "c": "It is the same, because the glass bends it in and partly back out",
+        "d": "It is the same, because light isn't bent when it crosses flat glass"
+      },
+      "key": "c",
+      "hint": "Write Snell's law for the first surface, and then for the second. Which quantity do the two have in common?",
+      "explanation": "At the first surface, n(air) sin θ(air) = n(glass) sin θ(glass). At the second, n(glass) sin θ(glass) = n(water) sin θ(water). The glass term is the same in both, so the angle in the water depends only on the air, the water and the first angle. A higher index bends the ray more on its way into the glass and bends it back more on its way out. The ray does bend at each surface, and only its sideways shift changes.",
+      "sources": [
+        "os_phys_25_3"
+      ]
+    },
+    {
+      "id": "4d.q.forty_degrees_from_each_side",
+      "topic": "optics",
+      "subtopic": "Total internal reflection",
+      "prompt": "Light travels at 1.5 × 10⁸ m/s in a clear solid and at 3.0 × 10⁸ m/s in air. Ray 1 is inside the solid and strikes its flat surface at 40° from the perpendicular. Ray 2 is in the air and strikes the same surface at 40° from the perpendicular. Which of them passes through the surface, at least in part? (sin 30° = 0.50, sin 40° = 0.64)",
+      "options": {
+        "a": "Neither ray",
+        "b": "Both rays",
+        "c": "Ray 1 only",
+        "d": "Ray 2 only"
+      },
+      "key": "d",
+      "hint": "Find the index of the solid and then the critical angle. In which direction of travel does a critical angle exist?",
+      "explanation": "The index of the solid is 3.0 ÷ 1.5 = 2.0, so the sine of the critical angle is 1.0/2.0 and the angle is 30°. Ray 1 strikes at 40°, which is more than 30°, and is completely reflected. Ray 2 is going into the material with the higher index. There it bends toward the perpendicular and always has a way in, so no critical angle applies to it.",
+      "sources": [
+        "os_phys_25_4",
+        "os_phys_25_3"
+      ]
+    },
+    {
+      "id": "4d.q.wet_road_at_night",
+      "topic": "optics",
+      "subtopic": "Law of reflection",
+      "prompt": "At night, a driver sees a rough, dry road well by the light of the car's own headlights. After rain, a smooth layer of water covers the road, and the road ahead looks much darker to the driver. What best explains the change?",
+      "options": {
+        "a": "The law of reflection holds for the water but not for the rough road",
+        "b": "The water reflects much of the light forward, away from the driver",
+        "c": "The water scatters the light in all directions, so less goes each way",
+        "d": "Water absorbs most of the light before it can reach the road"
+      },
+      "key": "b",
+      "hint": "A headlight beam meets the road at a shallow angle. Where does each kind of surface send it?",
+      "explanation": "A rough surface has bits that face every way. Each bit obeys the law of reflection, but together they spread the light in many directions, and some of it returns to the driver. A smooth layer of water acts more like a mirror. It sends much of the light onward at the same shallow angle, away from the car, where it can dazzle drivers coming the other way. It is the rough road, not the water, that scatters light all around.",
+      "sources": [
+        "os_phys_25_2"
+      ]
+    },
+    {
+      "id": "4d.q.red_and_blue_pulse_race",
+      "topic": "optics",
+      "subtopic": "Dispersion",
+      "prompt": "A red pulse and a blue pulse of light enter a straight glass fiber 3.0 km long at the same moment and travel along its axis. Take the speed of each pulse as c/n, with n = 1.50 for the red light and 1.52 for the blue. Which pulse comes out first, and by how much? (c = 3.0 × 10⁸ m/s)",
+      "options": {
+        "a": "Red, by 15 μs",
+        "b": "Neither, because both are light",
+        "c": "Red, by 0.20 μs",
+        "d": "Blue, by 0.20 μs"
+      },
+      "key": "c",
+      "hint": "How long does light take to cover a distance L in a material of index n? What is the difference for the two indexes?",
+      "explanation": "Light in the glass travels at c/n, so each pulse takes nL/c. The difference is (1.52 − 1.50) × 3000 ÷ (3.0 × 10⁸) = 2.0 × 10⁻⁷ s, or 0.20 μs. The lower index means a higher speed, so red is ahead. The value 15 μs is the time that the red pulse needs for the whole trip, not its lead. Light of all colors has the same speed in a vacuum, but not in glass.",
+      "sources": [
+        "os_phys_25_3"
+      ]
+    },
+    {
+      "id": "4d.q.beam_through_two_lenses",
+      "topic": "optics",
+      "subtopic": "Two-lens systems",
+      "prompt": "A beam of parallel light 6.0 cm wide travels along the axis of two converging lenses. The first has a focal length of 30 cm. The second has a focal length of 10 cm and stands 40 cm behind the first. What is the light like after the second lens?",
+      "options": {
+        "a": "A beam that meets 10 cm behind the second lens",
+        "b": "A parallel beam, 2.0 cm wide",
+        "c": "A parallel beam, 6.0 cm wide",
+        "d": "A parallel beam, 18 cm wide"
+      },
+      "key": "b",
+      "hint": "Where does the first lens bring the light together? What is special about that point for the second lens?",
+      "explanation": "The first lens brings the parallel light to a point 30 cm behind it. That point is 10 cm in front of the second lens, which is its focal point, and light that spreads from a focal point leaves the lens parallel. The beam spreads for only 10 cm after narrowing over 30 cm, so it is one third as wide, 2.0 cm. The light would meet 10 cm behind the second lens only if it arrived there parallel.",
+      "sources": [
         "os_phys_25_6"
       ]
     }

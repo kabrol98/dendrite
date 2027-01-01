@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.pulsed_field",
+  "section": "CP",
+  "title": "Opening cell membranes with electric pulses",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_bio_1_1",
+      "title": "Biology 2e, 1.1 The Science of Biology",
+      "url": "https://openstax.org/books/biology-2e/pages/1-1-the-science-of-biology"
+    },
+    {
+      "id": "os_phys_19_1",
+      "title": "College Physics 2e, 19.1 Electric Potential Energy: Potential Difference",
+      "url": "https://openstax.org/books/college-physics-2e/pages/19-1-electric-potential-energy-potential-difference"
+    },
+    {
+      "id": "os_phys_19_2",
+      "title": "College Physics 2e, 19.2 Electric Potential in a Uniform Electric Field",
+      "url": "https://openstax.org/books/college-physics-2e/pages/19-2-electric-potential-in-a-uniform-electric-field"
+    },
+    {
+      "id": "os_phys_19_7",
+      "title": "College Physics 2e, 19.7 Energy Stored in Capacitors",
+      "url": "https://openstax.org/books/college-physics-2e/pages/19-7-energy-stored-in-capacitors"
+    },
+    {
+      "id": "os_phys_21_1",
+      "title": "College Physics 2e, 21.1 Resistors in Series and Parallel",
+      "url": "https://openstax.org/books/college-physics-2e/pages/21-1-resistors-in-series-and-parallel"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A short, strong electric pulse can make a cell membrane briefly leaky, so that molecules which normally stay outside can enter. Researchers studied how the strength of the pulse and the size of the cell affect this."
+    },
+    {
+      "kind": "text",
+      "text": "Cells were suspended in a salt solution in a cuvette, a small chamber with flat metal plates on two opposite sides. The plates were 0.20 cm apart, so the field between them was nearly uniform. A capacitor was charged to a chosen voltage and then connected across the plates, and it discharged completely through the solution. A dye that glows inside cells but can't cross an intact membrane was present throughout. Ten minutes later, the researchers counted the cells that glowed."
+    },
+    {
+      "kind": "text",
+      "text": "The membrane is only about 5 nm thick, yet when a field is applied, almost all of the voltage across a cell appears across its membrane and very little across the cytoplasm. At the two ends of the cell that face the plates, the voltage added across the membrane is proportional to the applied field multiplied by the radius of the cell."
+    },
+    {
+      "kind": "text",
+      "text": "Two cell lines with similar membranes were used. Large cells had a mean radius of 10 µm, and small cells had a mean radius of 5 µm. They were tested separately, in the same solution. Figure 1 shows the results."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Cells that took up dye after one pulse",
+      "style": "line",
+      "x": {
+        "label": "Applied field",
+        "unit": "kV/cm",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Cells with dye",
+        "unit": "%",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Large cells",
+          "points": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 0.2,
+              "y": 4
+            },
+            {
+              "x": 0.4,
+              "y": 20
+            },
+            {
+              "x": 0.6,
+              "y": 62
+            },
+            {
+              "x": 0.8,
+              "y": 86
+            },
+            {
+              "x": 1.0,
+              "y": 93
+            },
+            {
+              "x": 1.2,
+              "y": 95
+            }
+          ]
+        },
+        {
+          "name": "Small cells",
+          "points": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 0.4,
+              "y": 4
+            },
+            {
+              "x": 0.8,
+              "y": 20
+            },
+            {
+              "x": 1.2,
+              "y": 62
+            },
+            {
+              "x": 1.6,
+              "y": 86
+            },
+            {
+              "x": 2.0,
+              "y": 93
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In both lines, more than 90% of the cells that took up dye at the middle of the range were still dividing a day later. At the highest fields, many were not. Because current flows through the solution during a pulse, the sample also warms slightly, by an amount that grows with the energy released. To see whether temperature matters, the researchers repeated the 0.6 kV/cm pulse on large cells in a sample chilled beforehand, so that it only reached the usual starting temperature by the end of the pulse. In this sample, 45% of the cells took up dye. When large cells were warmed from the usual starting temperature by the usual amount without a pulse, 2% did."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.pulsed_field.q1",
+      "topic": "electrostatics",
+      "subtopic": "Field between parallel plates",
+      "needs_passage": true,
+      "prompt": "With plates 0.30 cm apart, what voltage gives the same field that led 62% of the large cells to take up dye?",
+      "options": {
+        "a": "18 V",
+        "b": "120 V",
+        "c": "180 V",
+        "d": "360 V"
+      },
+      "key": "c",
+      "hint": "Find the field that gave this result. Then link field, voltage and plate separation.",
+      "explanation": "For large cells, 62% took up dye at 0.6 kV/cm, or 600 V/cm. Between parallel plates, voltage equals field times separation, so 600 V/cm × 0.30 cm = 180 V. The value 120 V is right for the original 0.20 cm gap, and 360 V gives the field that small cells needed for the same result.",
+      "sources": [
+        "os_phys_19_2"
+      ]
+    },
+    {
+      "id": "cp.p.pulsed_field.q2",
+      "topic": "electrostatics",
+      "subtopic": "Membrane voltage and cell size",
+      "needs_passage": true,
+      "prompt": "A third line has a similar membrane and a mean radius of 20 µm. At about what field should 62% of its cells take up dye?",
+      "options": {
+        "a": "0.3 kV/cm",
+        "b": "0.6 kV/cm",
+        "c": "1.2 kV/cm",
+        "d": "2.4 kV/cm"
+      },
+      "key": "a",
+      "hint": "Compare field times radius for the two lines at the same percentage.",
+      "explanation": "The added membrane voltage is proportional to field times radius. At 62%, this product is 0.6 × 10 = 6 for large cells and 1.2 × 5 = 6 for small ones, so the same membrane voltage gives the same result. A 20 µm cell reaches it at 6 ÷ 20 = 0.3 kV/cm. Bigger cells need a weaker field, not a stronger one.",
+      "sources": [
+        "os_phys_19_1"
+      ]
+    },
+    {
+      "id": "cp.p.pulsed_field.q3",
+      "topic": "circuits",
+      "subtopic": "Voltage across resistances in series",
+      "needs_passage": false,
+      "prompt": "During a pulse, why does almost all of the voltage across a cell appear across its membrane?",
+      "options": {
+        "a": "The current through the membrane is far larger than the current through the cytoplasm",
+        "b": "The membrane's resistance is far greater than that of the cytoplasm in series with it",
+        "c": "The membrane's thickness is far smaller than that of the cytoplasm next to it",
+        "d": "The charge on the ions in the cytoplasm is far smaller than the charge in the membrane"
+      },
+      "key": "b",
+      "hint": "Treat the membrane and the cytoplasm as two parts that a small current passes through, one after the other. What decides how they share the voltage?",
+      "explanation": "Parts in series carry the same current, so each takes a share of the voltage in proportion to its resistance. The fatty membrane conducts ions very poorly, while the salty cytoplasm conducts well, so nearly all of the voltage falls across the membrane. Being thin would by itself lower the membrane's resistance. It is the poor conduction that matters.",
+      "sources": [
+        "os_phys_21_1"
+      ]
+    },
+    {
+      "id": "cp.p.pulsed_field.q4",
+      "topic": "circuits",
+      "subtopic": "Energy stored in a capacitor",
+      "needs_passage": true,
+      "prompt": "A capacitor is charged so that 20% of the large cells take up dye. By what factor must its stored energy change, in the same cuvette, for 62% of the small cells to do so?",
+      "options": {
+        "a": "2.25 times",
+        "b": "3 times",
+        "c": "4 times",
+        "d": "9 times"
+      },
+      "key": "d",
+      "hint": "Find the two fields from the figure. How does the capacitor's voltage follow them, and how does its energy follow the voltage?",
+      "explanation": "Large cells reach 20% at 0.4 kV/cm, and small cells reach 62% at 1.2 kV/cm. In the same cuvette, three times the field needs three times the voltage. The stored energy is ½CV², so it must be 3² = 9 times as large. A factor of 3 is the change in voltage. The factor 2.25 would take large cells to 62%, and 4 would take small cells only to 20%.",
+      "sources": [
+        "os_phys_19_7",
+        "os_phys_19_2"
+      ]
+    },
+    {
+      "id": "cp.p.pulsed_field.q5",
+      "topic": "circuits",
+      "subtopic": "Testing field against heat",
+      "needs_passage": true,
+      "prompt": "What do the chilled sample and the warmed sample together suggest about dye uptake?",
+      "options": {
+        "a": "The field and warming each open many cells, even when the other is absent",
+        "b": "The field works only by warming, and chilling the cells takes its effect away",
+        "c": "The field opens many cells, and temperature seems to make no difference",
+        "d": "The field opens many cells, and a higher temperature seems to help it"
+      },
+      "key": "d",
+      "hint": "Compare the chilled sample with the usual pulse, and then the warmed sample with no treatment at all.",
+      "explanation": "In the chilled sample the same field still opened 45% of the cells, against 2% with no pulse, so the field matters even when the cells are cooler. Yet 45% is clearly less than the usual 62%, which suggests that a higher temperature helps. Warming without a pulse gave 2%, the same as no treatment. The chilled sample also started colder, so the test can't show whether the starting temperature or the warming during the pulse made the difference.",
+      "sources": [
+        "os_bio_1_1"
+      ]
+    }
+  ]
+}

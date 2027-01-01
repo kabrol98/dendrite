@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "category": "2A",
+  "topics": {
+    "plasma_membrane": [
+      {
+        "id": "osmosis",
+        "name": "Which way water moves",
+        "mix_up": "Compares molar concentrations and forgets that salts split into ions"
+      },
+      {
+        "id": "passive",
+        "name": "Crossing without energy",
+        "mix_up": "Thinks that crossing through a protein always costs energy"
+      },
+      {
+        "id": "active",
+        "name": "Pumps and borrowed gradients",
+        "mix_up": "Thinks a protein must use ATP directly to move a solute uphill"
+      },
+      {
+        "id": "voltage",
+        "name": "Ions and membrane voltage",
+        "mix_up": "Thinks a cell's inside is negative because negative ions are pumped in"
+      },
+      {
+        "id": "layout",
+        "name": "How lipids and proteins sit",
+        "mix_up": "Thinks every membrane protein passes all the way through"
+      },
+      {
+        "id": "fluidity",
+        "name": "What keeps a membrane fluid",
+        "mix_up": "Thinks cholesterol makes a membrane stiffer at every temperature"
+      },
+      {
+        "id": "junctions",
+        "name": "What each cell junction does",
+        "mix_up": "Mixes up junctions that seal, hold and connect cells"
+      },
+      {
+        "id": "vesicles",
+        "name": "Entering and leaving in vesicles",
+        "mix_up": "Thinks a vesicle takes in only what a receptor has picked out"
+      }
+    ],
+    "organelles": [
+      {
+        "id": "secretory_route",
+        "name": "The route of exported proteins",
+        "mix_up": "Thinks every new protein passes through the ER and Golgi"
+      },
+      {
+        "id": "smooth_er",
+        "name": "What the smooth ER does",
+        "mix_up": "Thinks lysosomes, not the smooth ER, break down medicines"
+      },
+      {
+        "id": "lysosomes",
+        "name": "How lysosomes work",
+        "mix_up": "Thinks lysosomes make their own digestive enzymes"
+      },
+      {
+        "id": "peroxisomes",
+        "name": "Peroxisomes versus lysosomes",
+        "mix_up": "Thinks peroxisomes digest worn-out cell parts, as lysosomes do"
+      },
+      {
+        "id": "mitochondria",
+        "name": "Mitochondria and their origin",
+        "mix_up": "Thinks a cell can build new mitochondria from scratch"
+      },
+      {
+        "id": "nucleus",
+        "name": "Traffic through the nuclear pores",
+        "mix_up": "Thinks proteins are made in the nucleus"
+      }
+    ],
+    "cytoskeleton": [
+      {
+        "id": "microtubules",
+        "name": "Microtubules as changing tracks",
+        "mix_up": "Thinks a microtubule is permanent once it has been built"
+      },
+      {
+        "id": "actin",
+        "name": "Actin in crawling and contraction",
+        "mix_up": "Thinks actin matters only in muscle cells"
+      },
+      {
+        "id": "intermediate",
+        "name": "Intermediate filaments and tension",
+        "mix_up": "Thinks intermediate filaments move cells or carry cargo"
+      },
+      {
+        "id": "comparing",
+        "name": "Telling the three filaments apart",
+        "mix_up": "Matches a filament to the wrong size, protein or job"
+      },
+      {
+        "id": "cilia",
+        "name": "Cilia, flagella and what fills them",
+        "mix_up": "Thinks bacterial flagella are built like those of our cells"
+      },
+      {
+        "id": "centrosomes",
+        "name": "Centrosomes and the spindle",
+        "mix_up": "Thinks no cell can build a spindle without centrioles"
+      },
+      {
+        "id": "motors",
+        "name": "Motor proteins and ATP",
+        "mix_up": "Thinks filaments move cargo by themselves, with no motor protein"
+      }
+    ],
+    "epithelial_and_connective_tissue": [
+      {
+        "id": "layers",
+        "name": "Layers of epithelium and their jobs",
+        "mix_up": "Counts rows of nuclei instead of checking which cells touch the base"
+      },
+      {
+        "id": "barrier",
+        "name": "Epithelium as a sealed sheet",
+        "mix_up": "Thinks epithelium has its own blood vessels"
+      },
+      {
+        "id": "tissue_class",
+        "name": "Epithelial or connective tissue",
+        "mix_up": "Thinks a tissue has to be hard or stringy to be connective"
+      },
+      {
+        "id": "fibers",
+        "name": "Collagen versus elastic fibers",
+        "mix_up": "Thinks elastic fibers are what make a tendon strong"
+      },
+      {
+        "id": "cartilage",
+        "name": "Cartilage and its matrix",
+        "mix_up": "Thinks cartilage has its own blood supply, as bone does"
+      },
+      {
+        "id": "glands",
+        "name": "How glands release their products",
+        "mix_up": "Thinks every gland empties through a duct"
+      },
+      {
+        "id": "fat",
+        "name": "White fat versus brown fat",
+        "mix_up": "Thinks all fat tissue mainly stores energy"
+      }
+    ]
+  },
+  "questions": {
+    "2a.q.which_solution_swells": "plasma_membrane.osmosis",
+    "2a.q.uptake_levels_off": "plasma_membrane.passive",
+    "2a.q.pump_poisoned": "plasma_membrane.active",
+    "2a.q.extra_potassium_outside": "plasma_membrane.voltage",
+    "2a.q.dye_spreads_to_neighbors": "plasma_membrane.junctions",
+    "2a.q.golgi_wont_receive": "organelles.secretory_route",
+    "2a.q.ribosomes_cut_loose": "organelles.secretory_route",
+    "2a.q.half_a_peroxisome": "organelles.peroxisomes",
+    "2a.q.missing_address_tag": "organelles.lysosomes",
+    "2a.q.lost_mitochondria": "organelles.mitochondria",
+    "2a.q.stalled_vesicles": "cytoskeleton.microtubules",
+    "2a.q.frozen_actin": "cytoskeleton.actin",
+    "2a.q.blistering_skin": "cytoskeleton.intermediate",
+    "2a.q.lungs_and_sperm": "cytoskeleton.cilia",
+    "2a.q.measure_the_fiber": "cytoskeleton.comparing",
+    "2a.q.thickened_air_sacs": "epithelial_and_connective_tissue.layers",
+    "2a.q.leak_between_cells": "epithelial_and_connective_tissue.barrier",
+    "2a.q.drug_misses_cartilage": "epithelial_and_connective_tissue.cartilage",
+    "2a.q.strong_one_way": "epithelial_and_connective_tissue.fibers",
+    "2a.q.uneven_nuclei": "epithelial_and_connective_tissue.layers",
+    "2a.q.steadier_membrane": "plasma_membrane.fluidity",
+    "2a.q.labeled_from_outside": "plasma_membrane.layout",
+    "2a.q.charge_per_atp": "plasma_membrane.voltage",
+    "2a.q.two_ways_in": "plasma_membrane.vesicles",
+    "2a.q.solute_that_leaks_in": "plasma_membrane.osmosis",
+    "2a.q.ribosomal_protein_trip": "organelles.nucleus",
+    "2a.q.more_folds_inside": "organelles.mitochondria",
+    "2a.q.neutral_lysosomes": "organelles.lysosomes",
+    "2a.q.liver_without_smooth_er": "organelles.smooth_er",
+    "2a.q.antibodies_from_outside": "organelles.secretory_route",
+    "2a.q.flattened_cell": "cytoskeleton.comparing",
+    "2a.q.trapped_tubulin": "cytoskeleton.microtubules",
+    "2a.q.single_centrosome": "cytoskeleton.centrosomes",
+    "2a.q.three_filament_drugs": "cytoskeleton.actin",
+    "2a.q.bacteria_keep_swimming": "cytoskeleton.cilia",
+    "2a.q.snaps_back_slowly": "epithelial_and_connective_tissue.fibers",
+    "2a.q.full_and_empty": "epithelial_and_connective_tissue.layers",
+    "2a.q.burst_to_release": "epithelial_and_connective_tissue.glands",
+    "2a.q.lighter_cartilage": "epithelial_and_connective_tissue.cartilage",
+    "2a.q.warm_fat": "epithelial_and_connective_tissue.fat",
+    "2a.q.shrink_to_what_size": "plasma_membrane.osmosis",
+    "2a.q.more_water_channels": "plasma_membrane.passive",
+    "2a.q.two_sodium_per_glucose": "plasma_membrane.active",
+    "2a.q.grown_warm_or_cold": "plasma_membrane.fluidity",
+    "2a.q.carriers_mix_sides": "plasma_membrane.junctions",
+    "2a.q.two_blocks_at_once": "organelles.secretory_route",
+    "2a.q.used_to_the_sedative": "organelles.smooth_er",
+    "2a.q.pores_plugged": "organelles.nucleus",
+    "2a.q.two_faulty_cell_lines": "organelles.peroxisomes",
+    "2a.q.match_three_cells": "organelles.smooth_er",
+    "2a.q.steps_along_the_track": "cytoskeleton.motors",
+    "2a.q.cells_rip_or_part": "cytoskeleton.intermediate",
+    "2a.q.spindle_without_centrioles": "cytoskeleton.centrosomes",
+    "2a.q.two_kinds_of_projection": "cytoskeleton.cilia",
+    "2a.q.fibers_by_width": "cytoskeleton.comparing",
+    "2a.q.blocked_pancreas_duct": "epithelial_and_connective_tissue.glands",
+    "2a.q.cells_in_a_liquid": "epithelial_and_connective_tissue.tissue_class",
+    "2a.q.still_above_the_line": "epithelial_and_connective_tissue.barrier",
+    "2a.q.two_strips_one_enzyme": "epithelial_and_connective_tissue.fibers",
+    "2a.q.weak_collagen_everywhere": "epithelial_and_connective_tissue.fibers"
+  },
+  "cards": {
+    "2a.bilayer_arrangement": "plasma_membrane.layout",
+    "2a.integral_vs_peripheral": "plasma_membrane.layout",
+    "2a.membrane_model_name": "plasma_membrane.layout",
+    "2a.surface_sugars": "plasma_membrane.layout",
+    "2a.unsaturated_tails_and_fluidity": "plasma_membrane.fluidity",
+    "2a.fluidity_buffer": "plasma_membrane.fluidity",
+    "2a.crossing_unaided": "plasma_membrane.passive",
+    "2a.passive_with_a_protein": "plasma_membrane.passive",
+    "2a.shrinking_cell_solution": "plasma_membrane.osmosis",
+    "2a.water_channel": "plasma_membrane.passive",
+    "2a.osmotic_pressure_of_salt": "plasma_membrane.osmosis",
+    "2a.pump_ion_ratio": "plasma_membrane.active",
+    "2a.primary_vs_secondary": "plasma_membrane.active",
+    "2a.opposite_direction_carrier": "plasma_membrane.active",
+    "2a.resting_potential_ion": "plasma_membrane.voltage",
+    "2a.electrochemical_gradient": "plasma_membrane.voltage",
+    "2a.receptor_uptake_coat": "plasma_membrane.vesicles",
+    "2a.engulfing_bacteria": "plasma_membrane.vesicles",
+    "2a.release_by_fusion": "plasma_membrane.vesicles",
+    "2a.junction_jobs": "plasma_membrane.junctions",
+    "2a.particle_count_properties": "plasma_membrane.osmosis",
+    "2a.osmotic_pressure_equation": "plasma_membrane.osmosis",
+    "2a.ribosome_assembly_site": "organelles.nucleus",
+    "2a.nuclear_pore_job": "organelles.nucleus",
+    "2a.mitochondria_bacterial_origin": "organelles.mitochondria",
+    "2a.inner_membrane_folds": "organelles.mitochondria",
+    "2a.acidic_digestive_organelle": "organelles.lysosomes",
+    "2a.peroxisome_jobs": "organelles.peroxisomes",
+    "2a.secretion_route": "organelles.secretory_route",
+    "2a.sorting_organelle": "organelles.secretory_route",
+    "2a.rough_vs_smooth_er": "organelles.smooth_er",
+    "2a.three_filaments": "cytoskeleton.comparing",
+    "2a.hollow_tube_protein": "cytoskeleton.microtubules",
+    "2a.cilium_motor": "cytoskeleton.motors",
+    "2a.microtubule_organizer": "cytoskeleton.centrosomes",
+    "2a.epithelial_vs_connective": "epithelial_and_connective_tissue.tissue_class",
+    "2a.simple_vs_stratified": "epithelial_and_connective_tissue.layers",
+    "2a.matrix_fiber_protein": "epithelial_and_connective_tissue.fibers"
+  }
+}

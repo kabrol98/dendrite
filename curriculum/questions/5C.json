@@ -37,6 +37,11 @@
       "id": "os_org_26_2",
       "title": "Organic Chemistry, 26.2 Amino Acids and the Henderson–Hasselbalch Equation: Isoelectric Points",
       "url": "https://openstax.org/books/organic-chemistry/pages/26-2-amino-acids-and-the-henderson-hasselbalch-equation-isoelectric-points"
+    },
+    {
+      "id": "os_org_17_2",
+      "title": "Organic Chemistry, 17.2 Properties of Alcohols and Phenols",
+      "url": "https://openstax.org/books/organic-chemistry/pages/17-2-properties-of-alcohols-and-phenols"
     }
   ],
   "questions": [
@@ -219,6 +224,97 @@
       "explanation": "Each liquid adds to the vapor in proportion to its mole fraction and its own vapor pressure, so every round multiplies the ratio of R to S by 4. It starts at 60 to 40, or 1.5 to 1. One round makes it 6 to 1, which is 86% R, and the second makes it 24 to 1, which is 24/25 = 96%. More rounds would get closer to pure R, but S always adds a little vapor.",
       "sources": [
         "os_chem_11_4"
+      ]
+    },
+    {
+      "id": "5c.q.one_strip_two_buffers",
+      "topic": "separations",
+      "subtopic": "Electrophoresis by charge",
+      "prompt": "A mixture of proteins X, Y and Z is placed in the middle of a wet paper strip, and a voltage is applied. In a buffer at pH 6.0, X moves toward the positive end, and Y and Z move toward the negative end. At pH 8.0, X and Z move the same ways as before, and Y doesn't move. What is the order of their isoelectric points, from lowest to highest?",
+      "options": {
+        "a": "Y, X, Z",
+        "b": "X, Z, Y",
+        "c": "X, Y, Z",
+        "d": "Z, Y, X"
+      },
+      "key": "c",
+      "hint": "What does standing still tell you about Y? For the other two, is the pH above or below the isoelectric point?",
+      "explanation": "Y has no net charge at pH 8.0, so its isoelectric point is 8.0. X is already negative at pH 6.0, so it has lost protons, and its isoelectric point is below 6.0. Z is still positive at pH 8.0, so its isoelectric point is above 8.0. The order is X, Y, Z. Reversing it would assume that a protein is positive above its isoelectric point.",
+      "sources": [
+        "os_org_26_2"
+      ]
+    },
+    {
+      "id": "5c.q.cloudy_at_one_ph",
+      "topic": "separations",
+      "subtopic": "Isolating a protein",
+      "prompt": "A clear solution at pH 8.5 holds equal amounts of three proteins with isoelectric points of 4.7, 6.6 and 10.1. Each is about equally soluble at its own isoelectric point. Acid is added slowly until the pH is 4.7, and the mixture is left until it stops changing. A solid is then present. Which protein most likely makes up most of it, and why?",
+      "options": {
+        "a": "The one at 4.7, because its molecules have no net charge there",
+        "b": "The one at 4.7, because it has the largest charge there",
+        "c": "The one at 10.1, because it is the farthest from its isoelectric point",
+        "d": "The one at 6.6, because it lost its charge first on the way down"
+      },
+      "key": "a",
+      "hint": "What keeps protein molecules apart in water? At which pH does each protein lose that?",
+      "explanation": "A protein is usually least soluble at its isoelectric point, where it has no net charge. Its molecules then repel one another less and attract water less, so they can clump together. At pH 4.7 the other two are positive and stay dissolved more easily. The protein at 6.6 may have turned cloudy as the pH passed 6.6, but below that it becomes charged again and can go back into solution.",
+      "sources": [
+        "os_org_26_2"
+      ]
+    },
+    {
+      "id": "5c.q.all_out_at_once",
+      "topic": "separations",
+      "subtopic": "Chromatography",
+      "prompt": "Three compounds are put on a column. With solvent 1, all three rush through together and come out almost as fast as the solvent itself. Which change is most likely to separate them?",
+      "options": {
+        "a": "Running the same column again with more of solvent 1",
+        "b": "Putting a larger amount of the mixture on the column",
+        "c": "Using a solvent that holds them even better than solvent 1",
+        "d": "Using a solvent that lets them stick to the packing more"
+      },
+      "key": "d",
+      "hint": "Compounds can be told apart only by how long they stay on the packing. How much time did they spend there?",
+      "explanation": "The compounds move only while they are in the solvent. Here they hardly ever left it, so the packing had no chance to hold one back more than another. A solvent that carries them less well lets them adsorb, and if they adsorb to different extents they come out at different times. More of solvent 1 would repeat the same result, and a solvent that holds them better would make it worse.",
+      "sources": [
+        "os_org_26_5"
+      ]
+    },
+    {
+      "id": "5c.q.three_bands_from_one_cut",
+      "topic": "separations",
+      "subtopic": "Gel electrophoresis",
+      "prompt": "A pure sample of straight DNA, 3000 base pairs long, is treated with an enzyme that cuts it at one place. On a gel, the sample then shows bands at 3000, 1800 and 1200 base pairs. What is the best explanation?",
+      "options": {
+        "a": "The enzyme cut every molecule at two places",
+        "b": "The gel broke some of the 3000 pieces as they moved",
+        "c": "Some of the molecules hadn't been cut yet",
+        "d": "The two pieces moved as one and also apart"
+      },
+      "key": "c",
+      "hint": "Add up the two smaller sizes. What does that say about the third band?",
+      "explanation": "One cut in a straight piece of 3000 gives two pieces that add up to 3000, and 1800 + 1200 fits. The band at 3000 is then DNA that is still whole, because the enzyme hadn't reached every molecule. Two cuts in every molecule would give three pieces that add up to 3000, and the three bands here add up to 6000. A gel sorts pieces by size as they pass through its pores. It doesn't cut them.",
+      "sources": [
+        "os_bio_17_1"
+      ]
+    },
+    {
+      "id": "5c.q.two_acids_two_washes",
+      "topic": "separations",
+      "subtopic": "Extraction with acid and base",
+      "prompt": "Ether holds a carboxylic acid with a pKa of 4.5 and a phenol with a pKa of 10. Uncharged, both strongly favor ether, and their ions strongly favor water. How can they be separated from each other by shaking?",
+      "options": {
+        "a": "With water at pH 12 first, which takes out the phenol only",
+        "b": "With water at pH 2 first, which takes out the carboxylic acid only",
+        "c": "With water at pH 7.5 first, which takes out the phenol only",
+        "d": "With water at pH 7.5 first, which takes out the carboxylic acid only"
+      },
+      "key": "d",
+      "hint": "At each pH, which of the two has lost its proton? You need a pH where only one of them has.",
+      "explanation": "A compound moves into the water when it is an ion. At pH 7.5, 3 units above its pKa, the carboxylic acid is almost all ionized, while the phenol, 2.5 units below its pKa, is almost all uncharged and stays in the ether. At pH 12 both are ionized and leave together. At pH 2 neither is, so both stay. Both are acids, so what separates them is how strong they are, not what they are.",
+      "sources": [
+        "os_org_20_2",
+        "os_org_17_2"
       ]
     }
   ]

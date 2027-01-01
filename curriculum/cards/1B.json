@@ -160,11 +160,6 @@
       "id": "wp_GC-content",
       "title": "GC-content (Wikipedia)",
       "url": "https://en.wikipedia.org/wiki/GC-content"
-    },
-    {
-      "id": "wp_Xeroderma_pigmentosum",
-      "title": "Xeroderma pigmentosum (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Xeroderma_pigmentosum"
     }
   ],
   "cards": [
@@ -194,7 +189,7 @@
       "kind": "reveal",
       "prompt": "How does a nucleoside differ from a nucleotide?",
       "answer": "A nucleoside is a base joined to a five-carbon sugar. A nucleotide also carries one or more phosphate groups.",
-      "explanation": "ATP is a nucleotide. Without its phosphates it would be the nucleoside adenosine.",
+      "explanation": "The guanine in GTP sits on a ribose with three phosphates, so GTP is a nucleotide.",
       "sources": [
         "os_14-2-dna-structure-and-sequencing"
       ],
@@ -539,7 +534,7 @@
       "id": "1b.instant_error_correction",
       "topic": "dna_repair",
       "kind": "typed",
-      "prompt": "DNA polymerase can check the nucleotide it has just added and remove it if it is wrong. What is this called?",
+      "prompt": "DNA polymerase corrects most of its own mistakes while it copies. What is this ability called?",
       "answer": "Proofreading",
       "accepted_answers": [
         "Proofreading",
@@ -556,7 +551,7 @@
         "polymerase proofreading",
         "DNA proofreading"
       ],
-      "explanation": "The enzyme steps back and cuts out the wrong nucleotide from the 3′ end, then carries on.",
+      "explanation": "Mismatch repair then catches many of the errors it misses.",
       "sources": [
         "os_14-6-dna-repair"
       ],
@@ -567,11 +562,10 @@
       "topic": "dna_repair",
       "kind": "reveal",
       "prompt": "What does each of these fix: mismatch repair and nucleotide excision repair?",
-      "answer": "Mismatch repair fixes wrongly paired bases left after replication. Nucleotide excision repair cuts out damaged stretches, such as thymine dimers.",
-      "explanation": "Both remove a piece of one strand and refill it using the other strand as a guide. Most people with xeroderma pigmentosum lack working excision repair, which greatly raises their risk of skin cancer.",
+      "answer": "Mismatch repair fixes wrongly paired bases left after replication. Nucleotide excision repair cuts out stretches with damaged bases.",
+      "explanation": "Both remove a piece of one strand and refill it using the other strand as a guide.",
       "sources": [
-        "os_14-6-dna-repair",
-        "wp_Xeroderma_pigmentosum"
+        "os_14-6-dna-repair"
       ],
       "core": true
     },
@@ -1001,7 +995,7 @@
       "kind": "reveal",
       "prompt": "How does the ribosome find where to start on a bacterial mRNA and on a eukaryotic mRNA?",
       "answer": "In bacteria, rRNA pairs with the Shine-Dalgarno sequence just before the start codon. In eukaryotes, the small subunit usually binds at the 5′ cap and scans to the first suitable AUG.",
-      "explanation": "So one bacterial mRNA can have several start sites and code for several proteins.",
+      "explanation": "The large subunit joins after the small one has found the start codon.",
       "sources": [
         "os_15-5-ribosomes-and-protein-synthesis",
         "os_15-2-prokaryotic-transcription"
