@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.receptor_occupancy",
+  "section": "PS",
+  "title": "Receptor Occupancy During Treatment of Schizophrenia",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_ap_13_2",
+      "title": "Anatomy and Physiology 2e, 13.2 The Central Nervous System",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+    },
+    {
+      "id": "os_bio_35_5",
+      "title": "Biology 2e, 35.5 Nervous System Disorders",
+      "url": "https://openstax.org/books/biology-2e/pages/35-5-nervous-system-disorders"
+    },
+    {
+      "id": "os_psy_16_2",
+      "title": "Psychology 2e, 16.2 Types of Treatment",
+      "url": "https://openstax.org/books/psychology-2e/pages/16-2-types-of-treatment"
+    },
+    {
+      "id": "os_psy_2_3",
+      "title": "Psychology 2e, 2.3 Analyzing Findings",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
+    },
+    {
+      "id": "os_psy_3_2",
+      "title": "Psychology 2e, 3.2 Cells of the Nervous System",
+      "url": "https://openstax.org/books/psychology-2e/pages/3-2-cells-of-the-nervous-system"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Many medications for schizophrenia act on D2 receptors, one of the types of receptor that respond to dopamine. Researchers asked how much of the receptor supply has to be occupied for a new compound to help, and how much is too much. They enrolled 240 adults with schizophrenia who were having hallucinations or delusions. All of them gave consent and continued to receive their usual support, including counseling and help with housing and work."
+    },
+    {
+      "kind": "text",
+      "text": "By chance, 40 people received a placebo and 200 received one of several daily doses of compound R. This compound binds to D2 receptors without activating them. After four weeks, brain scans measured the share of D2 receptors occupied by the compound in each person. At six weeks, clinicians who did not know the doses or the scan results judged two outcomes: whether hallucinations and delusions had clearly eased, and whether the person had developed movement effects such as stiffness, slowness or tremor. Figure 1 shows the results for people who took compound R, and each point combines people with similar occupancy."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Share of people taking compound R with each outcome, grouped by D2 receptor occupancy",
+      "style": "line",
+      "x": {
+        "label": "Receptors occupied",
+        "unit": "%",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Share of people",
+        "unit": "%",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Symptoms eased",
+          "points": [
+            {
+              "x": 40,
+              "y": 21
+            },
+            {
+              "x": 50,
+              "y": 40
+            },
+            {
+              "x": 60,
+              "y": 61
+            },
+            {
+              "x": 70,
+              "y": 64
+            },
+            {
+              "x": 80,
+              "y": 65
+            },
+            {
+              "x": 90,
+              "y": 66
+            }
+          ]
+        },
+        {
+          "name": "Movement effects",
+          "points": [
+            {
+              "x": 40,
+              "y": 2
+            },
+            {
+              "x": 50,
+              "y": 3
+            },
+            {
+              "x": 60,
+              "y": 7
+            },
+            {
+              "x": 70,
+              "y": 18
+            },
+            {
+              "x": 80,
+              "y": 31
+            },
+            {
+              "x": 90,
+              "y": 45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In the placebo group, hallucinations and delusions eased in 8 of the 40 people, and one person had movement effects. No one's dose was changed during the six weeks."
+    },
+    {
+      "kind": "text",
+      "text": "In a follow-up, 50 other people took compound S. It binds to the same receptors and activates them, but only about one twentieth as strongly as dopamine does. Its average occupancy was 85%. Hallucinations and delusions eased in 33 of these people, and 19 had movement effects."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.receptor_occupancy.q1",
+      "topic": "psychological_disorders",
+      "subtopic": "Dopamine in Parkinson's disease and schizophrenia",
+      "needs_passage": true,
+      "prompt": "A clinician wants compound R to ease symptoms in as many people as possible while keeping movement effects below 10%. Which occupancy should the dose aim for?",
+      "options": {
+        "a": "About 60%",
+        "b": "About 70%",
+        "c": "About 80%",
+        "d": "About 90%"
+      },
+      "key": "a",
+      "hint": "Rule out the values that break the limit on movement effects first.",
+      "explanation": "At 60% occupancy, symptoms eased in 61% of people and 7% had movement effects. At 70%, the benefit is only 3 points higher, and movement effects reach 18%, which breaks the limit. At 80% and 90%, the benefit has almost stopped growing, while movement effects climb to 31% and 45%.",
+      "sources": [
+        "os_psy_16_2"
+      ]
+    },
+    {
+      "id": "ps.p.receptor_occupancy.q2",
+      "topic": "psychological_disorders",
+      "subtopic": "Dopamine in Parkinson's disease and schizophrenia",
+      "needs_passage": true,
+      "prompt": "What is the lowest occupancy shown at which compound R clearly did better than the placebo at easing symptoms?",
+      "options": {
+        "a": "40%",
+        "b": "50%",
+        "c": "60%",
+        "d": "70%"
+      },
+      "key": "b",
+      "hint": "Turn the placebo result into a percentage before you look at the figure.",
+      "explanation": "Symptoms eased in 8 of 40 people on the placebo, which is 20%. At 40% occupancy the share was 21%, almost the same, so that group did no better than people without the compound. At 50% it was 40%, twice the placebo rate. Calling 40% occupancy effective because one fifth of people improved ignores how many improve on a placebo.",
+      "sources": [
+        "os_psy_2_3"
+      ]
+    },
+    {
+      "id": "ps.p.receptor_occupancy.q3",
+      "topic": "biology_of_behavior",
+      "subtopic": "Drugs at the synapse",
+      "needs_passage": true,
+      "prompt": "Compared with compound R at a similar occupancy, what did the weak activation by compound S appear to do?",
+      "options": {
+        "a": "It made easing of symptoms more common but left movement effects alike",
+        "b": "It made movement effects rarer but also reduced easing of symptoms",
+        "c": "It made movement effects rarer without reducing easing of symptoms",
+        "d": "It made little difference to easing of symptoms or to movement effects"
+      },
+      "key": "d",
+      "hint": "Turn the counts for compound S into percentages. Which two points on the figure lie on either side of its occupancy?",
+      "explanation": "With compound S, symptoms eased in 33 of 50 people, or 66%, and 19 of 50, or 38%, had movement effects. Compound R gave 65% to 66% and 31% to 45% between 80% and 90% occupancy, so the two are alike. A compound that partly activates a receptor can leave more signaling in place than a pure blocker does, but this one activates so weakly that no advantage showed.",
+      "sources": [
+        "os_psy_3_2"
+      ]
+    },
+    {
+      "id": "ps.p.receptor_occupancy.q4",
+      "topic": "biology_of_behavior",
+      "subtopic": "Drugs at the synapse",
+      "needs_passage": false,
+      "prompt": "A medication that blocks dopamine receptors can cause stiffness and slowness. What most likely produces these effects?",
+      "options": {
+        "a": "Less dopamine signaling in the limbic areas linked to hallucinations and delusions",
+        "b": "Less dopamine signaling in the pathway from the substantia nigra to the striatum",
+        "c": "Greater release of dopamine from the substantia nigra onto cells of the striatum",
+        "d": "Gradual death of the dopamine neurons whose cell bodies lie in the substantia nigra"
+      },
+      "key": "b",
+      "hint": "Which condition has the same movement effects, and what is missing at its synapses?",
+      "explanation": "The effects resemble Parkinson's disease, in which the striatum gets too little dopamine from the substantia nigra. A medication that blocks the receptors there weakens the same signal, even though dopamine is still released. In Parkinson's disease the neurons themselves die, which the medication doesn't do. Less signaling in limbic areas is thought to ease hallucinations and delusions.",
+      "sources": [
+        "os_bio_35_5",
+        "os_ap_13_2"
+      ]
+    }
+  ]
+}

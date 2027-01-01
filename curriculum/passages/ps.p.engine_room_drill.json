@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.engine_room_drill",
+  "section": "PS",
+  "title": "Briefings Before an Engine-Room Drill",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_ap_17_6",
+      "title": "Anatomy and Physiology 2e, 17.6 The Adrenal Glands",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-6-the-adrenal-glands"
+    },
+    {
+      "id": "os_psy_10_4",
+      "title": "Psychology 2e, 10.4 Emotion",
+      "url": "https://openstax.org/books/psychology-2e/pages/10-4-emotion"
+    },
+    {
+      "id": "os_psy_14_1",
+      "title": "Psychology 2e, 14.1 What Is Stress?",
+      "url": "https://openstax.org/books/psychology-2e/pages/14-1-what-is-stress"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Eighty trainees on a ferry crew took part in a 15-minute simulation of an engine-room fire, with smoke, alarms and a failing radio. Just before it, chance divided them into two groups of 40. Group 1 heard a briefing about the equipment at hand and the steps they had already practiced. Group 2 heard a briefing of the same length about the history of the ferry. The same officer gave both briefings."
+    },
+    {
+      "kind": "text",
+      "text": "Before the simulation began, the trainees rated how dangerous a fire of this kind would be for them and how well they could handle one, each on a scale from 0 to 10. The average rating of danger was 6.8 in group 1 and 6.9 in group 2. The average rating of their ability to handle it was 7.4 in group 1 and 5.1 in group 2."
+    },
+    {
+      "kind": "text",
+      "text": "During the simulation, heart rate climbed within the first minute. It rose from 72 to about 96 beats per minute in group 1, and from 72 to about 118 in group 2. Saliva samples were used to measure cortisol, as shown in Figure 1."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Average cortisol in saliva. The simulation ran from 0 to 15 minutes.",
+      "style": "line",
+      "x": {
+        "label": "Time from start",
+        "unit": "min",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Cortisol",
+        "unit": "nmol/L",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Group 1",
+          "points": [
+            {
+              "x": -10,
+              "y": 6
+            },
+            {
+              "x": 0,
+              "y": 6
+            },
+            {
+              "x": 10,
+              "y": 7
+            },
+            {
+              "x": 20,
+              "y": 9
+            },
+            {
+              "x": 30,
+              "y": 10
+            },
+            {
+              "x": 45,
+              "y": 8
+            },
+            {
+              "x": 60,
+              "y": 7
+            },
+            {
+              "x": 90,
+              "y": 6
+            }
+          ]
+        },
+        {
+          "name": "Group 2",
+          "points": [
+            {
+              "x": -10,
+              "y": 6
+            },
+            {
+              "x": 0,
+              "y": 6
+            },
+            {
+              "x": 10,
+              "y": 8
+            },
+            {
+              "x": 20,
+              "y": 14
+            },
+            {
+              "x": 30,
+              "y": 16
+            },
+            {
+              "x": 45,
+              "y": 12
+            },
+            {
+              "x": 60,
+              "y": 9
+            },
+            {
+              "x": 90,
+              "y": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Immediately afterward, trainees rated the fear they had felt. The average was 4.2 in group 1 and 6.0 in group 2. Instructors who did not know which briefing each trainee had heard judged that both groups had followed the safety steps equally well. All of the sessions began at 2 p.m., because cortisol changes over the day, and no one ate or drank coffee in the two hours beforehand."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.engine_room_drill.q1",
+      "topic": "stress",
+      "subtopic": "Appraisal of stress",
+      "needs_passage": true,
+      "prompt": "Which appraisal of the fire clearly differed between the two groups?",
+      "options": {
+        "a": "The primary appraisal, because ratings of ability differed",
+        "b": "The secondary appraisal, because ratings of ability differed",
+        "c": "The secondary appraisal, because ratings of danger differed",
+        "d": "The primary appraisal, because ratings of danger differed"
+      },
+      "key": "b",
+      "hint": "One appraisal asks what is at stake, and the other asks what can be done. Which rating goes with each, and which one differed?",
+      "explanation": "Primary appraisal judges how threatening an event is, and the ratings of danger were almost the same, 6.8 and 6.9. Secondary appraisal judges whether a person can cope, and those ratings were 7.4 and 5.1. This fits the briefing in group 1, which covered equipment and practiced steps but didn't say that the fire was less dangerous.",
+      "sources": [
+        "os_psy_14_1"
+      ]
+    },
+    {
+      "id": "ps.p.engine_room_drill.q2",
+      "topic": "stress",
+      "subtopic": "Hormones of stress",
+      "needs_passage": true,
+      "prompt": "Which bodily responses to the simulation were weaker in group 1 than in group 2?",
+      "options": {
+        "a": "The fast sympathetic response, but not the hormonal response that ends in cortisol",
+        "b": "Neither the fast sympathetic response nor the hormonal response that ends in cortisol",
+        "c": "Both the fast sympathetic response and the hormonal response that ends in cortisol",
+        "d": "The hormonal response that ends in cortisol, but not the fast sympathetic response"
+      },
+      "key": "c",
+      "hint": "Use one measurement for each response, and compare the groups on each.",
+      "explanation": "Heart rate in the first minute reflects the fast sympathetic response, and it rose by 24 beats per minute in group 1 and 46 in group 2. Cortisol is the end product of the axis from hypothalamus to pituitary to adrenal cortex, and it peaked at 10 nmol/L in group 1 and 16 in group 2. So both responses were weaker in group 1. They don't always change together, which is why both were measured.",
+      "sources": [
+        "os_psy_14_1"
+      ]
+    },
+    {
+      "id": "ps.p.engine_room_drill.q3",
+      "topic": "emotion",
+      "subtopic": "Theories of emotion",
+      "needs_passage": true,
+      "prompt": "Take heart rate as the measure of bodily arousal. Do these results count against the James-Lange theory of emotion?",
+      "options": {
+        "a": "No, because the group with less arousal also had less fear",
+        "b": "Yes, because the groups differed in arousal but not in fear",
+        "c": "No, because the groups were alike in both fear and arousal",
+        "d": "Yes, because the groups differed in fear, but not in arousal"
+      },
+      "key": "a",
+      "hint": "What does this theory say should happen to fear when arousal is weaker?",
+      "explanation": "In the James-Lange theory, the feeling arises from the body's response, so weaker arousal should go with weaker fear. That is what happened: 96 beats per minute and a fear rating of 4.2, against 118 and 6.0. The results don't prove the theory, because other theories can also explain them. They would count against it if fear had differed while arousal was the same, or the reverse.",
+      "sources": [
+        "os_psy_10_4"
+      ]
+    },
+    {
+      "id": "ps.p.engine_room_drill.q4",
+      "topic": "stress",
+      "subtopic": "Hormones of stress",
+      "needs_passage": false,
+      "prompt": "After a sudden fright, heart rate rises within seconds, but cortisol in the blood takes many minutes to peak. What best explains the difference?",
+      "options": {
+        "a": "Nerves act on the adrenal cortex directly, while the heart waits for a pituitary hormone",
+        "b": "The hypothalamus starts the cortisol response only when a stressful event is over",
+        "c": "The adrenal medulla releases cortisol only after its supply of epinephrine has run out",
+        "d": "Nerves act on the heart directly, while cortisol needs a chain of hormones in the blood"
+      },
+      "key": "d",
+      "hint": "Trace each response from the brain to the organ. How many steps are there, and what carries the signal?",
+      "explanation": "Sympathetic nerves reach the heart and speed it up within seconds. Cortisol comes at the end of a chain: the hypothalamus signals the pituitary, the pituitary releases ACTH into the blood, and ACTH makes the adrenal cortex release cortisol. Each step takes time. Cortisol comes from the cortex of the gland, not the medulla.",
+      "sources": [
+        "os_psy_14_1",
+        "os_ap_17_6"
+      ]
+    }
+  ]
+}

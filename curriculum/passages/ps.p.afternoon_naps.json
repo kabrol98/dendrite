@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.afternoon_naps",
+  "section": "PS",
+  "title": "Afternoon Naps and Two Kinds of Learning",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_2_3",
+      "title": "Psychology 2e, 2.3 Analyzing Findings",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
+    },
+    {
+      "id": "os_psy_4_2",
+      "title": "Psychology 2e, 4.2 Sleep and Why We Sleep",
+      "url": "https://openstax.org/books/psychology-2e/pages/4-2-sleep-and-why-we-sleep"
+    },
+    {
+      "id": "os_psy_4_3",
+      "title": "Psychology 2e, 4.3 Stages of Sleep",
+      "url": "https://openstax.org/books/psychology-2e/pages/4-3-stages-of-sleep"
+    },
+    {
+      "id": "os_psy_8_1",
+      "title": "Psychology 2e, 8.1 How Memory Functions",
+      "url": "https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions"
+    },
+    {
+      "id": "os_psy_8_2",
+      "title": "Psychology 2e, 8.2 Parts of the Brain Involved with Memory",
+      "url": "https://openstax.org/books/psychology-2e/pages/8-2-parts-of-the-brain-involved-with-memory"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Ninety adults learned two tasks at noon. In the first, they studied 40 pairs of unrelated words until they could give the second word of about 30 pairs when shown the first. In the second, they practiced tapping a fixed sequence of five keys as fast as they could. Everyone was then assigned by chance to one of three groups. Group 1 had 90 minutes in bed in the laboratory. Group 2 stayed awake and went about their usual afternoon. Group 3 had 45 minutes in bed. Electrodes on the scalp recorded the stages of sleep."
+    },
+    {
+      "kind": "text",
+      "text": "At 6 p.m., all of the participants were tested on both tasks, with no practice in between. Table 1 shows the average amounts of stage 3 sleep and REM sleep, and the average change in each score since noon. Stage 1 took up 4 minutes of the nap in both group 1 and group 3. Stage 2 took up 38 minutes in group 1 and 18 minutes in group 3."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Sleep during the afternoon, and change in performance from noon to 6 p.m.",
+      "columns": [
+        "Group",
+        "Stage 3 (min)",
+        "REM (min)",
+        "Word pairs",
+        "Tapping speed"
+      ],
+      "rows": [
+        [
+          "Group 1",
+          "20",
+          "20",
+          "−2",
+          "+13%"
+        ],
+        [
+          "Group 2",
+          "0",
+          "0",
+          "−6",
+          "+2%"
+        ],
+        [
+          "Group 3",
+          "18",
+          "0",
+          "−2",
+          "+3%"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Ratings of sleepiness at 6 p.m. did not differ between the groups, and neither did their speed at pressing a single key. No one in the nap groups was woken from REM or stage 3 sleep, and all of them had been awake for at least three hours before the test."
+    },
+    {
+      "kind": "text",
+      "text": "The three groups had not differed at noon on either task. The researchers noted that one afternoon is a short time, and that a full night of sleep might act differently. They planned to repeat the study with a larger group before recommending naps of any length to students."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.afternoon_naps.q1",
+      "topic": "consciousness",
+      "subtopic": "Sleep stages",
+      "needs_passage": true,
+      "prompt": "Across the three groups, the time spent in one stage of sleep follows the gains in tapping speed most closely. Which brain-wave pattern identifies that stage?",
+      "options": {
+        "a": "Alpha waves giving way to theta waves",
+        "b": "Large, slow delta waves",
+        "c": "Fast, low waves much like those of waking",
+        "d": "Theta waves broken by sleep spindles"
+      },
+      "key": "c",
+      "hint": "Put the groups in order of their gains. Which stage is present only where the gain is large?",
+      "explanation": "Tapping improved by 13%, 2% and 3% in groups 1, 2 and 3. REM sleep lasted 20, 0 and 0 minutes, which has the same shape, and its waves look much like those of waking. Stage 3, marked by delta waves, was nearly as long in group 3 as in group 1, yet group 3 gained little. Stage 2, marked by sleep spindles, lasted 38, 0 and 18 minutes, which doesn't fit the small gain in group 3 either. A match like this doesn't prove that REM sleep caused the gain.",
+      "sources": [
+        "os_psy_4_3"
+      ]
+    },
+    {
+      "id": "ps.p.afternoon_naps.q2",
+      "topic": "memory",
+      "subtopic": "Sleep and memory",
+      "needs_passage": true,
+      "prompt": "Count a difference of at least 2 word pairs, or at least 2 percentage points in tapping speed, as a clear one. On each task, which groups clearly did better than the group that stayed awake?",
+      "options": {
+        "a": "Word pairs: groups 1 and 3. Tapping: group 1 only",
+        "b": "Word pairs: group 1 only. Tapping: groups 1 and 3",
+        "c": "Word pairs: groups 1 and 3. Tapping: groups 1 and 3",
+        "d": "Word pairs: group 1 only. Tapping: group 1 only"
+      },
+      "key": "a",
+      "hint": "Find the group that stayed awake first. Then compare each of the others with it, one task at a time.",
+      "explanation": "Group 2 stayed awake and lost six word pairs. Groups 1 and 3 each lost only two. For tapping, group 1 gained 13%, far more than the 2% in group 2, but group 3 gained only 3%. The shorter nap went with less forgetting of facts and almost no extra skill, so the two kinds of memory followed different patterns.",
+      "sources": [
+        "os_psy_4_2"
+      ]
+    },
+    {
+      "id": "ps.p.afternoon_naps.q3",
+      "topic": "consciousness",
+      "subtopic": "Sleep stages",
+      "needs_passage": true,
+      "prompt": "Suppose that differences in sleep of under 5 minutes have no effect. Which could explain the gap in tapping scores between groups 1 and 3?",
+      "options": {
+        "a": "More REM sleep, but not more stage 1 and 2 sleep or more stage 3 sleep",
+        "b": "More stage 3 sleep, but not more REM sleep or more stage 1 and 2 sleep",
+        "c": "More REM sleep or more stage 3 sleep, but not more stage 1 and 2 sleep",
+        "d": "More REM sleep or more stage 1 and 2 sleep, but not more stage 3 sleep"
+      },
+      "key": "d",
+      "hint": "Compare each difference in minutes with the cutoff in the question.",
+      "explanation": "Stage 3 differed by only 2 minutes, 20 and 18, so the cutoff rules it out. REM sleep differed by 20 minutes, 20 and 0, and so did stages 1 and 2 together, 42 and 22. Both pass the cutoff, so the study can't say which one mattered. Choosing REM sleep alone overlooks the second difference.",
+      "sources": [
+        "os_psy_2_3"
+      ]
+    },
+    {
+      "id": "ps.p.afternoon_naps.q4",
+      "topic": "memory",
+      "subtopic": "Hippocampus and amnesia",
+      "needs_passage": false,
+      "prompt": "A person with severe damage to the hippocampus on both sides hears three new word pairs. Which test should they find easiest?",
+      "options": {
+        "a": "Recalling the pairs after an hour of sleep",
+        "b": "Repeating the pairs aloud straight away",
+        "c": "Recognizing the pairs the next morning",
+        "d": "Recalling the pairs after a few minutes of sums"
+      },
+      "key": "b",
+      "hint": "Which test can be passed without forming a lasting memory?",
+      "explanation": "A few words can be held in short-term memory for a moment, and this doesn't depend on the hippocampus. Lasting memory for which words went together does. Recognition is usually easier than recall, but the next morning it still needs a lasting memory. A few minutes of sums would stop the person from rehearsing the words.",
+      "sources": [
+        "os_psy_8_2",
+        "os_psy_8_1"
+      ]
+    }
+  ]
+}
