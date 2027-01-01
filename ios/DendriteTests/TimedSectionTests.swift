@@ -463,11 +463,12 @@ import UIKit
 
     @Test func itsQuestionsComeUpNowhereElse() throws {
         let model = try launch(), practice = model.practice
+        let before = PassageModel(practice: practice).unusedCount(.init(section: "BB"))
         begin(model)
         let single = try #require(model.items.first { $0.passage == nil }), passages = Set(model.items.compactMap(\.passage?.id))
         #expect(practice.bank.standings(at: clock.now)[single.topicID]?.unused == 4)
         let other = PassageModel(practice: practice)
-        #expect(other.unusedCount(.init(section: "BB")) == 20 && other.offer(.init(section: "BB")).map { !passages.contains($0.passage.id) } == true)
+        #expect(other.unusedCount(.init(section: "BB")) == before - 10 && other.offer(.init(section: "BB")).map { !passages.contains($0.passage.id) } == true)
         #expect(other.openPassage == nil)
     }
 
