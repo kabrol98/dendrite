@@ -8,6 +8,8 @@ public enum WeekActivity: Hashable, Sendable, Codable, RawRepresentable {
     case practice(String)
     /// Its cards, or only those of one exercise.
     case recall(String, RecallExercise?)
+    /// Work on what she missed on a weak topic, then new questions.
+    case gap(String)
     case checkUp
 
     public init?(rawValue: String) {
@@ -15,6 +17,7 @@ public enum WeekActivity: Hashable, Sendable, Codable, RawRepresentable {
         switch (parts.first, parts.count) {
         case ("lesson", 2): self = .lesson(parts[1])
         case ("practice", 2): self = .practice(parts[1])
+        case ("gap", 2): self = .gap(parts[1])
         case ("recall", 2): self = .recall(parts[1], nil)
         case ("recall", 3):
             guard let exercise = RecallExercise(rawValue: parts[2]) else { return nil }
@@ -28,13 +31,14 @@ public enum WeekActivity: Hashable, Sendable, Codable, RawRepresentable {
         switch self {
         case .lesson(let id): "lesson:\(id)"
         case .practice(let id): "practice:\(id)"
+        case .gap(let id): "gap:\(id)"
         case .recall(let id, let exercise): "recall:\(id)" + (exercise.map { ":" + $0.rawValue } ?? "")
         case .checkUp: "checkup"
         }
     }
 
     public var topicID: String? {
-        switch self { case .lesson(let id), .practice(let id), .recall(let id, _): id; case .checkUp: nil }
+        switch self { case .lesson(let id), .practice(let id), .recall(let id, _), .gap(let id): id; case .checkUp: nil }
     }
 }
 
@@ -57,6 +61,10 @@ public struct WeekItem: Codable, Hashable, Identifiable, Sendable {
     /// An activity is in the plan at most once.
     public var id: String { activity.rawValue }
     public var isInReview: Bool { seconds == 0 }
+
+    public init(activity: WeekActivity, topic: String, why: String, goal: String?, seconds: Int, target: Int, end: String?) {
+        (self.activity, self.topic, self.why, self.goal, self.seconds, self.target, self.end) = (activity, topic, why, goal, seconds, target, end)
+    }
 }
 
 /// Why nothing is planned on a day.
@@ -75,6 +83,8 @@ public struct WeekDay: Codable, Hashable, Identifiable, Sendable {
     /// For a number of due questions that changed since the plan was made.
     public func fits(_ questions: Int) -> Bool { reviewSeconds + questions * WeekPlanner.questionSeconds <= CardSchedule.dailySeconds }
     public internal(set) var items: [WeekItem]
+    /// Today only: work on a gap for which there is no room, there if she has time. It isn't counted in `seconds`.
+    public internal(set) var extra: WeekItem?
     public var day: LocalDay? { LocalDay(id) }
     public var seconds: Int { reviewSeconds + questions * WeekPlanner.questionSeconds + items.reduce(0) { $0 + $1.seconds } }
 }
@@ -83,7 +93,13 @@ public struct WeekDay: Codable, Hashable, Identifiable, Sendable {
 public struct WeekPlan: Codable, Hashable, Sendable {
     public internal(set) var days: [WeekDay]
     public var items: [WeekItem] { days.flatMap(\.items) }
-    public mutating func remove(_ id: String) { for index in days.indices { days[index].items.removeAll { $0.id == id } } }
+    public mutating func removeLater(_ id: String) { for index in days.indices.dropFirst() { days[index].items.removeAll { $0.id == id } } }
+    public mutating func remove(_ id: String) {
+        for index in days.indices {
+            days[index].items.removeAll { $0.id == id }
+            if days[index].extra?.id == id { days[index].extra = nil }
+        }
+    }
 }
 
 /// Places what there is to do on the next 7 days. Plain rules, in docs/learning.md in words. `WeekSource` fills it in from the records.
@@ -95,6 +111,8 @@ public struct WeekPlanner: Sendable {
     static let daysSkipped = 14, daysBetweenCheckUps = 7
     /// A question is a minute, as in study sessions.
     public static let questionSeconds = 60
+    /// Work on a gap: the mix-up, the fix and 3 new questions with the tutor. Alone it takes less.
+    public static let gapSeconds = 900
     static let practiceSeconds = 300, practiceQuestions = 3, recallCards = 5, mostRecallCards = 10
 
     /// One thing to do on a topic.
@@ -111,6 +129,8 @@ public struct WeekPlanner: Sendable {
         public var inReview: [Int] = []
         /// How many of its questions or cards are still open in the topic's goal, and how many of those she has met.
         public var goalItems = 0, goalItemsMet = 0
+        /// Cards she went over today, which wait until tomorrow.
+        public var held = 0
         public init(_ activity: WeekActivity) { self.activity = activity }
     }
 
@@ -144,13 +164,19 @@ public struct WeekPlanner: Sendable {
     public var checkUp: Int?
     /// What she skipped or swapped, and the day.
     public var skipped: [String: String] = [:]
+    /// Work on a gap that she started and didn't finish. It comes first today, and no other starts beside it.
+    public var open: WeekItem?
 
     public init(today: LocalDay) { self.today = today }
 
     public func isSkipped(_ activity: WeekActivity) -> Bool {
         guard let day = skipped[activity.rawValue].flatMap(LocalDay.init) else { return false }
         // Either way, in case the clock was wrong.
-        return abs(today.days(since: day)) < (activity == .checkUp ? Self.daysBetweenCheckUps : Self.daysSkipped)
+        return abs(today.days(since: day)) < Self.daysAway(activity)
+    }
+    /// Work on a gap comes back tomorrow: it is the most useful thing there is for a weak topic.
+    private static func daysAway(_ activity: WeekActivity) -> Int {
+        switch activity { case .gap: 1; case .checkUp: daysBetweenCheckUps; case .lesson, .practice, .recall: daysSkipped }
     }
 
     // MARK: Days
@@ -180,6 +206,11 @@ public struct WeekPlanner: Sendable {
         var used = Set<WeekActivity>()
         // Topics worked on lately and those already placed wait for the others.
         var turns = topics.map { $0.daysAgo.map { $0 < Self.length } == true ? 1 : 0 }, last = topics.map { $0.daysAgo.map { -$0 } }
+        if let open, days[0].rest == nil {
+            if open.seconds <= left(days[0]) { days[0].items.append(open) } else { days[0].extra = open }
+            used.insert(open.activity)
+            if let topic = topics.firstIndex(where: { $0.id == open.activity.topicID }) { (turns[topic], last[topic]) = (turns[topic] + 1, 0) }
+        }
         for index in days.indices where days[index].rest == nil {
             func place(_ topic: Int, asGoal: Bool) {
                 guard days[index].items.count < Self.itemsPerDay, let item = item(topics[topic], on: index, in: days[index], except: used, asGoal: asGoal),
@@ -195,8 +226,22 @@ public struct WeekPlanner: Sendable {
                 used.insert(.checkUp)
             }
             for topic in order { place(topic, asGoal: false) }
+            if index == 0, days[0].extra == nil { days[0].extra = extra(order, in: days[0]) }
         }
         return WeekPlan(days: days)
+    }
+
+    /// Work on a gap for a day without room for it, unless something else that takes time did fit.
+    private func extra(_ order: [Int], in day: WeekDay) -> WeekItem? {
+        guard open == nil, Self.gapSeconds > left(day), day.items.allSatisfy(\.isInReview) else { return nil }
+        return order.lazy.compactMap { index in
+            let topic = topics[index]
+            return topic.stages.first { $0.activity == .gap(topic.id) && !isSkipped($0.activity) }.map { item($0, topic, $0.seconds, $0.target, on: today) }
+        }.first
+    }
+
+    private func item(_ stage: Stage, _ topic: Topic, _ seconds: Int, _ target: Int, on day: LocalDay) -> WeekItem {
+        WeekItem(activity: stage.activity, topic: topic.name, why: topic.why, goal: advancesGoal(stage, topic, on: day) ? topic.goal?.name : nil, seconds: seconds, target: target, end: stage.end)
     }
 
     /// Whether an activity brings the topic's goal closer that day, not just the topic.
@@ -219,6 +264,8 @@ public struct WeekPlanner: Sendable {
     private func item(_ topic: Topic, on index: Int, in day: WeekDay, except used: Set<WeekActivity>, asGoal: Bool = false) -> WeekItem? {
         let date = today.adding(days: index)
         let hasLesson = day.items.contains { if case .lesson = $0.activity { true } else { false } }
+        // One at a time, and not beside one that is open.
+        let hasGap = index == 0 && open != nil || day.items.contains { if case .gap = $0.activity { true } else { false } }
         for stage in topic.stages where !used.contains(stage.activity) && !isSkipped(stage.activity) {
             let isGoal = advancesGoal(stage, topic, on: date)
             guard isGoal || !asGoal && !topic.isOnlyGoal else { continue }
@@ -226,14 +273,15 @@ public struct WeekPlanner: Sendable {
             switch stage.activity {
             case .lesson: if hasLesson || stage.isNew && isFinal(date) { continue }
             case .recall:
-                let cards = isFinal(date) ? stage.met : stage.cards, free = min(cards, stage.inReview.indices.contains(index) ? stage.inReview[index] : 0)
+                let cards = (isFinal(date) ? stage.met : stage.cards) - (index == 0 ? stage.held : 0), free = min(cards, stage.inReview.indices.contains(index) ? stage.inReview[index] : 0)
                 guard cards > 0 else { continue }
                 target = min(cards, max(Self.recallCards, min(free, Self.mostRecallCards)))
                 seconds = max(0, target - free) * stage.cardSeconds
+            case .gap: if hasGap { continue }
             case .practice, .checkUp: break
             }
             guard seconds <= left(day) else { continue }
-            return WeekItem(activity: stage.activity, topic: topic.name, why: topic.why, goal: isGoal ? topic.goal?.name : nil, seconds: seconds, target: target, end: stage.end)
+            return item(stage, topic, seconds, target, on: date)
         }
         return nil
     }
@@ -243,6 +291,14 @@ public struct WeekPlanner: Sendable {
     /// Puts something else in an item's place, from what isn't in the plan or else from a later day. Nothing else moves. Another
     /// topic goes first, and a topic keeps its distance from its other days as in `plan`. `nil` when nothing fits.
     public func swapping(_ id: String, in plan: WeekPlan) -> WeekPlan? {
+        if let day = plan.days.first, day.extra?.id == id {
+            let order = topics.indices.filter { .gap(topics[$0].id) != day.extra?.activity }
+            guard let new = extra(order, in: day) else { return nil }
+            var changed = plan
+            changed.remove(id)
+            changed.days[0].extra = new
+            return changed
+        }
         guard let index = plan.days.firstIndex(where: { $0.items.contains { $0.id == id } }), let place = plan.days[index].items.firstIndex(where: { $0.id == id }) else { return nil }
         let old = plan.days[index].items[place], later = Set(plan.days[(index + 1)...].flatMap(\.items).map(\.activity))
         var day = plan.days[index]

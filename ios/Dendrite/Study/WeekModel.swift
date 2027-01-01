@@ -28,6 +28,7 @@ final class WeekModel {
     private let recall: RecallPlan
     private let guided: GuidedLessonShelf
     private let session: RecallSession
+    private let gaps: GapModel
     private let generation: Int
     private var saved: Saved?
     /// What was saved and this version can't read, such as a newer version's. It is set aside before anything is saved over it.
@@ -47,8 +48,8 @@ final class WeekModel {
     /// Set where the page was not open yet.
     @ObservationIgnored private var keepsNotice = false
 
-    init(study: StudyModel, exams: ExamPlanModel, sessions: PracticeModel, recall: RecallPlan, guided: GuidedLessonShelf, session: RecallSession) {
-        (self.study, self.exams, self.sessions, self.recall, self.guided, self.session) = (study, exams, sessions, recall, guided, session)
+    init(study: StudyModel, exams: ExamPlanModel, sessions: PracticeModel, recall: RecallPlan, guided: GuidedLessonShelf, session: RecallSession, gaps: GapModel) {
+        (self.study, self.exams, self.sessions, self.recall, self.guided, self.session, self.gaps) = (study, exams, sessions, recall, guided, session, gaps)
         generation = study.generation
         do {
             guard let data = try study.store.setting(Self.key) else { return }
@@ -89,7 +90,9 @@ final class WeekModel {
     var plan: WeekPlan? {
         guard let saved, isCurrent(saved) else { return nil }
         var plan = saved.plan
-        for item in plan.items where !exists(item) { plan.remove(item.id) }
+        for item in plan.items + [plan.days[0].extra].compactMap({ $0 }) where !exists(item) { plan.remove(item.id) }
+        // Started or finished today, so it isn't ahead of her any more.
+        for id in gaps.finishedToday.union([gaps.open?.topicID].compactMap { $0 }) { plan.removeLater(WeekActivity.gap(id).rawValue) }
         return plan
     }
 
@@ -99,6 +102,8 @@ final class WeekModel {
         case .lesson(let id): !hasLoadedLessons || guided.lesson(on: id) != nil
         case .practice(let id): sessions.bank.counts[id] != nil
         case .recall(let id, let exercise): study.schedule?.topicCards(id, exercise).isEmpty == false
+        // What she went over, or answers today, can change its label. It stays while there is something to open.
+        case .gap(let id): !hasLoadedLessons || gaps.open?.topicID == id || gaps.finishedToday.contains(id) || gaps.canStart(id)
         case .checkUp: true
         }
     }
@@ -130,7 +135,7 @@ final class WeekModel {
         let now = study.now()
         var source = WeekSource(
             now: now, syllabus: syllabus, curriculum: study.curriculum, history: study.history, bank: sessions.bank, schedule: schedule,
-            mistakes: exams.mistakes.log, offer: offer, order: order)
+            mistakes: exams.mistakes.log, offer: offer, order: order, discussed: study.discussed)
         source.mcat = LocalDay(study.preferences.examDay)
         source.exams = exams.exams.map { .init(name: $0.name, day: $0.day) }
         source.goals = goals.compactMap { goal, place, open in
@@ -144,6 +149,7 @@ final class WeekModel {
             return .init(exam: .init(name: goal.name, day: goal.day), activity: activity, items: open)
         }
         source.lessons = guided.lessons.map(WeekSource.Lesson.init)
+        (source.gaps, source.open) = (gaps.toPlan, openGap)
         // Old entries no longer matter.
         source.skipped = (saved?.skipped ?? [:]).filter { LocalDay($0.value).map { abs(now.localDay.days(since: $0)) < 30 } ?? false }
         return source
@@ -176,20 +182,56 @@ final class WeekModel {
 
     // MARK: What the screens show
 
+    /// Work on a gap that is under way, as an item.
+    private var openGap: WeekItem? {
+        guard let open = gaps.open else { return nil }
+        // By the questions it can still ask.
+        let left = Set(open.run.map { Array($0.ids.dropFirst($0.index + ($0.answer == nil ? 0 : 1))) } ?? sessions.bank.unused.filter { $0.topicID == open.topicID }.map(\.id))
+        let goal = goals.first { $0.place == .topic(open.topicID) && !$0.open.isDisjoint(with: left) }
+        return .init(activity: .gap(open.topicID), topic: open.material.topic, why: open.position + ".", goal: goal?.exam.name, seconds: open.secondsLeft, target: 1, end: nil)
+    }
+
+    /// Today's part: what to do, and what is there only if she has time.
+    struct Today {
+        var rows: [Row] = [], extra: [Row] = []
+        /// Questions due again that fit, and those that don't.
+        var due = 0, dueIfTime = 0
+        var hasExtra: Bool { dueIfTime > 0 || !extra.isEmpty }
+    }
+
+    /// Goes through today's answers, so read it once per screen update.
+    func today(_ day: WeekDay) -> Today {
+        let due = dueQuestions, fits = questionsFit(day), open = openGap
+        // The open one comes first, whatever the plan says about it.
+        var today = Today(rows: rows(day.items.filter { $0.id != open?.id }), due: fits ? due : 0, dueIfTime: fits ? 0 : due)
+        if let open {
+            let row = Row(item: open, title: "Continue: \(open.topic)", goal: open.goal, detail: Self.time(open) + " left", isDone: false, isOpen: true)
+            // Nothing is planned on a rest day, but she can still go on.
+            if day.rest == nil { today.rows.insert(row, at: 0) } else { today.extra = [row] }
+        } else {
+            today.extra = rows([day.extra].compactMap { $0 })
+        }
+        return today
+    }
+
     struct Row: Identifiable {
         let item: WeekItem
-        let title, detail: String
+        let title: String
+        var goal: String?
+        let detail: String
         let isDone: Bool
+        /// Work on a gap that goes on. It can't be skipped.
+        var isOpen = false
         var id: String { item.id }
     }
 
     /// Goes through today's answers, so read it once per screen update. They say nothing about a later day.
     func rows(_ items: [WeekItem], isToday: Bool = true) -> [Row] {
-        guard isToday, !items.isEmpty else { return items.map { Row(item: $0, title: Self.title($0), detail: Self.time($0), isDone: false) } }
-        let work = WeekWork(history: study.history, bank: sessions.bank, schedule: study.schedule, at: study.now())
+        guard isToday, !items.isEmpty else { return items.map { Row(item: $0, title: Self.title($0), goal: $0.goal, detail: Self.time($0), isDone: false) } }
+        let work = WeekWork(history: study.history, bank: sessions.bank, schedule: study.schedule, gaps: gaps.finishedToday, at: study.now())
         return items.map { item in
             let done = work.done(item, study.schedule), isDone = done >= item.target
-            return Row(item: item, title: Self.title(item), detail: isDone ? "Done" : [Self.time(item), progress(item, done)].compactMap { $0 }.joined(separator: " · "), isDone: isDone)
+            return Row(item: item, title: Self.title(item), goal: item.goal, detail: isDone ? "Done" : [Self.time(item), progress(item, done)].compactMap { $0 }.joined(separator: " · "), isDone: isDone)
         }
     }
 
@@ -198,6 +240,7 @@ final class WeekModel {
         case .lesson: "Lesson: \(item.topic)"
         case .practice: "Questions: \(item.topic)"
         case .recall: "Recall: \(item.topic)"
+        case .gap: "Work on: \(item.topic)"
         case .checkUp: "Short check-up"
         }
     }
@@ -209,6 +252,7 @@ final class WeekModel {
         // Only one session can be open.
         switch item.activity {
         case .practice(let id): if let open = openSession { return open.topicID == id ? "Open now" : "Finish your open session first" }
+        case .gap: if openSession != nil { return "Finish your open session first" }
         case .checkUp: if let open = openSession { return open.isCheckUp ? "Open now" : "Finish your open session first" }
         case .lesson, .recall: break
         }
@@ -219,8 +263,9 @@ final class WeekModel {
 
     /// Questions that can be asked again now. None while a session is open, since only one can be.
     var dueQuestions: Int { checkUpState == .ready ? sessions.dueCount : 0 }
-    /// Otherwise they are there only if she has time. An update of the app can bring back more than the plan counted, and answering some doesn't move the rest.
-    func questionsFit(_ today: WeekDay) -> Bool { today.fits(max(today.questions, dueQuestions)) }
+    /// Otherwise they are there only if she has time. An update of the app can bring back more than the plan counted, and answering
+    /// some doesn't move the rest. Those she went over today aren't due any more.
+    func questionsFit(_ today: WeekDay) -> Bool { today.fits(max(today.questions - sessions.bank.reviews(at: study.now()).count(where: \.isHeld), dueQuestions)) }
 
     /// Why a day has nothing but the review and the questions due again.
     func emptyText(_ day: WeekDay) -> String {
@@ -231,8 +276,7 @@ final class WeekModel {
         case .afterMCAT: return "After your MCAT. Nothing is planned."
         case nil: break
         }
-        guard dueQuestions > 0 else { return "Just your daily review." }
-        return questionsFit(day) ? "Just your daily review and the questions due again." : "Just your daily review. If you have time, some questions are due again."
+        return dueQuestions > 0 && questionsFit(day) ? "Just your daily review and the questions due again." : "Just your daily review."
     }
 
     /// A later day with nothing to open, in a few words.
@@ -241,6 +285,11 @@ final class WeekModel {
         let review = day.reviewSeconds > 0 ? "Daily review" : nil
         if let questions, !day.questionsFit { return [review, "\(questions) if you have time"].compactMap { $0 }.joined(separator: " · ") }
         return review == nil && questions == nil ? "Nothing planned" : [review, questions].compactMap { $0 }.joined(separator: " · ")
+    }
+
+    func startReview(_ navigation: Navigation) {
+        sessions.startReview()
+        navigation.openPractice()
     }
 
     /// For a week with nothing in it.
@@ -272,6 +321,16 @@ final class WeekModel {
             }
             navigation.openPractice()
         case .recall(let id, let exercise): openRecall(item, id, exercise, navigation)
+        case .gap(let id):
+            gaps.clearNotice()
+            if let open = gaps.open, open.topicID == id {
+                navigation.continueGap(open, lesson: guided.lesson(on: id))
+            } else if gaps.finishedToday.contains(id) {
+                navigation.openTutorTopic(id)
+            } else {
+                // Shows what would be shared. Nothing is sent from there without Share and start.
+                navigation.openGapStart(id)
+            }
         case .checkUp: Task { await startCheckUp(navigation) }
         }
     }
@@ -301,7 +360,8 @@ final class WeekModel {
         guard var new = saved, isCurrent(new), !isBusy else { return }
         new.plan.remove(item.id)
         new.skipped[item.id] = study.now().localDay.description
-        change(new, "Skipped. It won’t be suggested again for \(item.activity == .checkUp ? "a week" : "two weeks").")
+        let away = switch item.activity { case .gap: "until tomorrow"; case .checkUp: "for a week"; case .lesson, .practice, .recall: "for two weeks" }
+        change(new, "Skipped. It won’t be suggested again \(away).")
     }
 
     func swap(_ item: WeekItem) async {
@@ -314,7 +374,7 @@ final class WeekModel {
         // Nothing else changes it while this runs, except a new day, another calendar or a restore.
         guard let current = saved, isCurrent(current), current.plan == plan else { return }
         // It takes the same place on the same day.
-        let added = plan.days.indices.lazy.compactMap { day in plan.days[day].items.firstIndex { $0.id == item.id }.flatMap { new?.days[day].items[$0] } }.first
+        let added = plan.days[0].extra?.id == item.id ? new?.days[0].extra : plan.days.indices.lazy.compactMap { day in plan.days[day].items.firstIndex { $0.id == item.id }.flatMap { new?.days[day].items[$0] } }.first
         guard let new, let added else {
             (before, notice) = (nil, Notice(text: "Nothing else fits that day. You can skip it instead."))
             return
@@ -389,8 +449,8 @@ final class WeekModel {
 
     /// Topic labels from every answer so far, to work out off the main thread.
     static func strengths(_ syllabus: Syllabus, _ study: StudyModel, _ bank: QuestionBank, _ mistakes: MistakeLog) -> @Sendable () -> TopicStrengths {
-        let (curriculum, history, schedule) = (study.curriculum, study.history, study.schedule)
-        return { TopicStrengths(syllabus: syllabus, curriculum: curriculum, history: history, bank: bank, cards: schedule, mistakes: mistakes) }
+        let (curriculum, history, schedule, discussed) = (study.curriculum, study.history, study.schedule, study.discussed)
+        return { TopicStrengths(syllabus: syllabus, curriculum: curriculum, history: history, bank: bank, cards: schedule, mistakes: mistakes, discussed: discussed) }
     }
 }
 

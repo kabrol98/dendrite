@@ -56,6 +56,12 @@ public struct PracticeSession: Hashable, Identifiable, Sendable {
         (self.activeMilliseconds, self.started, self.ended) = (activeMilliseconds, started, ended)
     }
 
+    /// Starts the ID of the new questions that end a session on the student's gaps. It is stored, so never change it.
+    static let gapPrefix = "gaps."
+    public static func newGapID(_ unique: String) -> String { gapPrefix + unique }
+    /// Every question answered right the first time in one of these comes back once, a week later.
+    var isOnGaps: Bool { id.hasPrefix(Self.gapPrefix) }
+
     /// Asks about more than one topic: the missed questions of every topic and nothing new, or a check-up.
     public var coversAllTopics: Bool { topicID == Self.allTopics || isCheckUp }
     public var isCheckUp: Bool { topicID == Self.checkUp }
@@ -148,6 +154,8 @@ public struct QuestionBank: Sendable {
         public let isCheck: Bool
         /// 0 when it can be asked now.
         public let daysAway: Int
+        /// It would be due, but she went over it today.
+        public let isHeld: Bool
         public var isDue: Bool { daysAway == 0 }
     }
 
@@ -175,16 +183,21 @@ public struct QuestionBank: Sendable {
     private let spent: [String: [QuestionUse]]
     /// Questions that come back after a right answer. One that has come back keeps its place, so no other takes it.
     private let checked: Set<String>
+    private let discussed: Discussions
 
-    public init(_ record: BankSnapshot) {
-        self.record = record
+    /// A missed question that was `discussed` waits until the day after that.
+    public init(_ record: BankSnapshot, discussed: Discussions = Discussions()) {
+        (self.record, self.discussed) = (record, discussed)
         questions = record.questions.filter { !$0.isRetired && record.flags[$0.id] == nil }
         counts = questions.reduce(into: [:]) { $0[$1.topicID, default: 0] += 1 }
         byID = Dictionary(questions.map { ($0.id, $0) }) { first, _ in first }
         let spent = Dictionary(grouping: record.uses.filter(\.isSpent), by: \.questionID)
         self.spent = spent
         let right = questions.compactMap { question in spent[question.id]?.first.flatMap { Self.isRight($0, question) ? (question: question, at: $0.used.millisecondsSince1970) : nil } }
-        checked = Set(Dictionary(grouping: right, by: \.question.topicID).values.flatMap { right in
+        // The ones from a session on her gaps are extra, and take no other question's place.
+        let gaps = Set(record.sessions.filter(\.isOnGaps).map(\.id))
+        let isExtra = { (id: String) in spent[id]?.first.map { gaps.contains($0.sessionID) } ?? false }
+        checked = Set(right.map(\.question.id).filter(isExtra)).union(Dictionary(grouping: right.filter { !isExtra($0.question.id) }, by: \.question.topicID).values.flatMap { right in
             right.sorted { ($0.at, $0.question.id) < ($1.at, $1.question.id) }.prefix(Self.checksPerTopic).map(\.question.id)
         })
     }
@@ -216,9 +229,9 @@ public struct QuestionBank: Sendable {
             var standing = standings[question.topicID] ?? Standing()
             switch status(question) {
             case .unused: standing.unused += 1
-            case .missed(let use): if Self.daysAway(use, isCheck: false, at: now) == 0 { standing.due += 1 } else { standing.waiting += 1 }
+            case .missed(let use): if daysAway(use, isCheck: false, at: now) == 0 { standing.due += 1 } else { standing.waiting += 1 }
             // One still to come is not work left over from a miss.
-            case .check(let use): if Self.daysAway(use, isCheck: true, at: now) == 0 { standing.due += 1 }
+            case .check(let use): if daysAway(use, isCheck: true, at: now) == 0 { standing.due += 1 }
             case .done: break
             }
             standings[question.topicID] = standing
@@ -228,10 +241,14 @@ public struct QuestionBank: Sendable {
 
     /// Every question that comes back, now or later, whatever its topic.
     public func reviews(at now: StudyMoment) -> [Review] {
-        questions.compactMap { question in
+        func review(_ question: BankQuestion, _ use: QuestionUse, isCheck: Bool) -> Review {
+            let days = daysAway(use, isCheck: isCheck, at: now)
+            return Review(question: question, last: use, isCheck: isCheck, daysAway: days, isHeld: days > 0 && Self.daysLeft(isCheck ? Self.daysToCheck : 1, since: use.used, at: now) == 0)
+        }
+        return questions.compactMap { question in
             switch status(question) {
-            case .missed(let use): Review(question: question, last: use, isCheck: false, daysAway: Self.daysAway(use, isCheck: false, at: now))
-            case .check(let use): Review(question: question, last: use, isCheck: true, daysAway: Self.daysAway(use, isCheck: true, at: now))
+            case .missed(let use): review(question, use, isCheck: false)
+            case .check(let use): review(question, use, isCheck: true)
             case .unused, .done: nil
             }
         }
@@ -269,8 +286,8 @@ public struct QuestionBank: Sendable {
         for question in questions where (session.coversAllTopics || question.topicID == session.topicID) && !shown.contains(question.id) {
             switch status(question) {
             case .unused: unused.append(question)
-            case .missed(let use): if Self.daysAway(use, isCheck: false, at: now) == 0 { due.append((question, false, use.used.millisecondsSince1970)) }
-            case .check(let use): if Self.daysAway(use, isCheck: true, at: now) == 0 { due.append((question, true, use.used.millisecondsSince1970)) }
+            case .missed(let use): if daysAway(use, isCheck: false, at: now) == 0 { due.append((question, false, use.used.millisecondsSince1970)) }
+            case .check(let use): if daysAway(use, isCheck: true, at: now) == 0 { due.append((question, true, use.used.millisecondsSince1970)) }
             case .done: break
             }
         }
@@ -292,9 +309,13 @@ public struct QuestionBank: Sendable {
     private static func isRight(_ use: QuestionUse, _ question: BankQuestion) -> Bool { use.optionID == question.content.keyID && !use.wasHinted }
 
     /// A negative count means the clock was ahead at the time. Waiting could take months, so it can come back now.
-    private static func daysAway(_ use: QuestionUse, isCheck: Bool, at now: StudyMoment) -> Int {
-        let days = now.days(since: use.used)
-        return days < 0 ? 0 : max(0, (isCheck ? daysToCheck : 1) - days)
+    private static func daysLeft(_ wait: Int, since moment: StudyMoment, at now: StudyMoment) -> Int {
+        let days = now.days(since: moment)
+        return days < 0 ? 0 : max(0, wait - days)
+    }
+
+    private func daysAway(_ use: QuestionUse, isCheck: Bool, at now: StudyMoment) -> Int {
+        max(Self.daysLeft(isCheck ? Self.daysToCheck : 1, since: use.used, at: now), discussed.last(use.questionID).map { Self.daysLeft(1, since: $0, at: now) } ?? 0)
     }
 
     /// Whether this use is the first time the question was answered or its hint opened.

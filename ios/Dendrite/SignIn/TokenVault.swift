@@ -96,7 +96,7 @@ actor TokenVault {
 
     /// Returns a usable access token, refreshing near expiry or when `rejected` is still the current token.
     func accessToken(rejected: String? = nil) async throws -> String {
-        if let refreshing { return try await usable(refreshing.value) }
+        if let refreshing { return try await usable(Self.result(of: refreshing)) }
         if needsSave, let cached {
             try save(cached, as: .credentials)
             needsSave = false
@@ -105,9 +105,31 @@ actor TokenVault {
         guard current.hasPlan else { throw Failure(.scopes, .noPlanAccess) }
         if current.accessToken != rejected, current.expiresAt.timeIntervalSince(now()) > 60 { return current.accessToken }
         // Not a child task: cancelling the caller must not lose a rotated token.
-        let task = Task { try await refresh(current) }
+        let task = Task {
+            // The caller may be gone by then, and its own time with it.
+            let background = await BackgroundTime()
+            do {
+                let new = try await refresh(current)
+                await background.end()
+                return new
+            } catch {
+                await background.end()
+                throw error
+            }
+        }
         refreshing = task
-        return try await usable(task.value)
+        return try await usable(Self.result(of: task))
+    }
+
+    /// Waits for a refresh, but no longer than the caller wants to. The refresh itself goes on, so a stalled one holds up
+    /// nobody and a rotated token is still saved.
+    private static func result(of refresh: Task<Credentials, any Error>) async throws -> Credentials {
+        let (results, result) = AsyncThrowingStream<Credentials, any Error>.makeStream()
+        Task {
+            do { result.yield(try await refresh.value) } catch { result.finish(throwing: error) }
+        }
+        for try await credentials in results { return credentials }
+        throw CancellationError()
     }
 
     private func usable(_ credentials: Credentials) throws -> String {

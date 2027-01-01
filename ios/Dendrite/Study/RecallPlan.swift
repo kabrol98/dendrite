@@ -157,10 +157,10 @@ final class RecallPlan {
         guard study.generation == generation else { return [] }
         if let kept: WeakTopics = study.load(Self.weakKey), kept.day == today { weak = kept; return kept.topics }
         // The question bank is large, so the loaded one is used wherever there is one.
-        let bank = exams.sessions.map { $0.isUnreadable ? nil : $0.bank } ?? (try? study.store.bank()).map(QuestionBank.init)
+        let bank = exams.sessions.map { $0.isUnreadable ? nil : $0.bank } ?? (try? study.store.bank()).map { QuestionBank($0, discussed: study.discussed) }
         guard let syllabus = schedule.cards.library?.syllabus, let bank, !exams.mistakes.isUnreadable else { return [] }
         let found = WeakTopics(day: today, topics: TopicStrengths(
-            syllabus: syllabus, curriculum: study.curriculum, history: study.history, bank: bank, cards: schedule, mistakes: exams.mistakes.log, before: moment
+            syllabus: syllabus, curriculum: study.curriculum, history: study.history, bank: bank, cards: schedule, mistakes: exams.mistakes.log, discussed: study.discussed, before: moment
         ).needingCards)
         // If this fails, the list still holds until the app closes.
         try? study.store.saveSetting(Self.weakKey, JSONEncoder().encode(found))
@@ -307,7 +307,7 @@ final class RecallPlan {
     /// Missed today and waiting for other cards.
     var retries: [RecallCard] {
         let due = Set(offer?.due ?? [])
-        return schedule?.waitingForRetry.filter { due.contains($0.id) } ?? []
+        return schedule?.waitingForRetry(at: moment).filter { due.contains($0.id) } ?? []
     }
 
     var scoredRows: [ResultRow] {

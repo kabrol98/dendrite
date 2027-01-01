@@ -90,13 +90,33 @@ final class TopicStrengthModel {
         dismissed = study.load(Self.dismissedKey) ?? [:]
     }
 
-    /// `nil` only if the topic list cannot be read. Goes through every answer, so read it once per screen update.
-    var overview: Overview? {
+    /// What the labels are worked out from.
+    private struct Basis: Equatable {
+        let answers, cards: Int
+        let mistakes: MistakeLog
+        let dismissed: [String: LocalDay]
+    }
+    /// Kept until something in it changes, because several screens ask and it goes through every answer.
+    @ObservationIgnored private var latest: (basis: Basis, strengths: TopicStrengths)?
+
+    /// `nil` only if the topic list cannot be read.
+    var strengths: TopicStrengths? {
         guard let syllabus else { return nil }
+        // A day still to come was saved while the clock was wrong.
+        let dismissed = dismissed.compactMapValues(LocalDay.init).filter { $0.value <= sessions.now.localDay }
+        // Every answer and logged lesson changes one of these counts.
+        let basis = Basis(answers: sessions.changes, cards: study.changes, mistakes: exams.mistakes.log, dismissed: dismissed)
+        if let latest, latest.basis == basis { return latest.strengths }
         let strengths = TopicStrengths(
             syllabus: syllabus, curriculum: study.curriculum, history: study.history, bank: sessions.bank, cards: study.schedule, mistakes: exams.mistakes.log,
-            // A day still to come was saved while the clock was wrong.
-            dismissed: dismissed.compactMapValues(LocalDay.init).filter { $0.value <= sessions.now.localDay })
+            dismissed: dismissed, discussed: study.discussed)
+        latest = (basis, strengths)
+        return strengths
+    }
+
+    /// `nil` only if the topic list cannot be read. Read it once per screen update.
+    var overview: Overview? {
+        guard let syllabus, let strengths else { return nil }
         let standings = sessions.bank.standings(at: sessions.now), hidden = Set(sessions.bank.hidden.map(\.topicID))
         let open = sessions.session.flatMap { $0.ended == nil ? $0.topicID : nil }
         func row(_ standing: TopicStrengths.Standing) -> Row {

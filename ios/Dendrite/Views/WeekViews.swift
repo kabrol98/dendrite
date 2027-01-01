@@ -4,6 +4,7 @@ import SwiftUI
 /// Today's part of the week, on Today.
 struct WeekCard: View {
     let week: WeekModel
+    let gaps: GapModel
     @Environment(Navigation.self) private var navigation
 
     var body: some View {
@@ -11,9 +12,12 @@ struct WeekCard: View {
         if !week.isUnreadable {
             VStack(alignment: .leading, spacing: 6) {
                 Text("Your week").font(.display(25)).accessibilityAddTraits(.isHeader)
-                if let day = week.plan?.days.first {
-                    if day.items.isEmpty { Text(week.plan?.items.isEmpty == true && day.rest == nil ? week.emptyWeek : week.emptyText(day)).foregroundStyle(Color.quiet).padding(.vertical, 4) }
-                    RowStack(items: week.rows(day.items)) { row in WeekRow(row: row) { week.open(row.item, navigation) } }
+                if let notice = gaps.notice { Label(notice, systemImage: "checkmark.circle").foregroundStyle(Color.ring).frame(minHeight: 44).accessibilityIdentifier("gap-notice") }
+                if let plan = week.plan, let day = plan.days.first {
+                    let today = week.today(day)
+                    if today.rows.isEmpty { Text(plan.items.isEmpty && day.rest == nil && !today.hasExtra && today.due == 0 ? week.emptyWeek : week.emptyText(day)).foregroundStyle(Color.quiet).padding(.vertical, 4) }
+                    RowStack(items: today.rows) { row in WeekItemRow(week: week, row: row) }
+                    WeekExtras(week: week, today: today)
                 } else {
                     Text("Working out your week…").foregroundStyle(Color.quiet).padding(.vertical, 4)
                 }
@@ -22,7 +26,8 @@ struct WeekCard: View {
             .fixedSize(horizontal: false, vertical: true)
             .card()
             // The plan moves what is below it.
-            .ignoresTapsAtFirst(week.plan?.items.map(\.id))
+            .ignoresTapsAtFirst(week.plan)
+            .onChange(of: gaps.notice) { _, notice in if let notice { AccessibilityNotification.Announcement(notice).post() } }
             .task(id: week.calendar) { await week.update() }
             .accessibilityElement(children: .contain).accessibilityIdentifier("week-card")
         }
@@ -41,7 +46,7 @@ private struct WeekRow: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(verbatim: row.title).font(.body.weight(.semibold))
                     Text(verbatim: row.item.why).font(.subheadline)
-                    if let goal = row.item.goal, !row.item.why.contains(goal) { Text(verbatim: WeekModel.goalNote(goal)).font(.subheadline) }
+                    if let goal = row.goal, !row.item.why.contains(goal) { Text(verbatim: WeekModel.goalNote(goal)).font(.subheadline) }
                     Text(row.detail).font(.subheadline).foregroundStyle(Color.quiet)
                 }
                 .fixedSize(horizontal: false, vertical: true)
@@ -54,12 +59,77 @@ private struct WeekRow: View {
     }
 }
 
+/// With its menu, while there is something to change.
+private struct WeekItemRow: View {
+    let week: WeekModel
+    let row: WeekModel.Row
+    @Environment(Navigation.self) private var navigation
+
+    var body: some View {
+        HStack(spacing: 8) {
+            WeekRow(row: row) { week.open(row.item, navigation) }
+            if !row.isDone, !row.isOpen {
+                Menu {
+                    Button("Swap for something else", systemImage: "arrow.triangle.2.circlepath") { Task { await week.swap(row.item) } }
+                    Button(row.item.isGap ? "Not today" : "Skip", systemImage: "forward.end") { week.skip(row.item) }
+                } label: {
+                    Image(systemName: "ellipsis").font(.body.weight(.semibold)).frame(minWidth: 44, minHeight: 44).contentShape(.rect)
+                }
+                .buttonStyle(.plain).hoverEffect().disabled(week.isBusy).accessibilityLabel("Skip or swap \(row.title)")
+            }
+        }
+    }
+}
+
+/// Questions due again and work on a gap that don't fit in today's 30 minutes.
+private struct WeekExtras: View {
+    let week: WeekModel
+    let today: WeekModel.Today
+
+    var body: some View {
+        if today.hasExtra {
+            Text("If you have time").font(.body.weight(.semibold)).accessibilityAddTraits(.isHeader).padding(.top, 8)
+            if today.dueIfTime > 0 {
+                DueQuestionsRow(week: week, due: today.dueIfTime)
+                if !today.extra.isEmpty { Color.line.frame(height: 1) }
+            }
+            RowStack(items: today.extra) { row in WeekItemRow(week: week, row: row) }
+        }
+    }
+}
+
+private struct DueQuestionsRow: View {
+    let week: WeekModel
+    let due: Int
+    @Environment(Navigation.self) private var navigation
+
+    var body: some View {
+        WeekFixedRow(title: "Questions due again", detail: "\(due) \(due == 1 ? "question" : "questions") · \(WeekModel.minutes(due * WeekPlanner.questionSeconds).lowercasedFirst)", goal: week.goalNote(.missedQuestions), icon: "arrow.counterclockwise") {
+            week.startReview(navigation)
+        }
+    }
+}
+
+/// Part of every day, so it can't be skipped here.
+private struct WeekFixedRow: View {
+    let title, detail: String
+    let goal: String?
+    let icon: String
+    var isDone = false
+    let action: () -> Void
+    var body: some View {
+        LinkRow(title: title, detail: [detail, goal].compactMap { $0 }.joined(separator: "\n"), icon: isDone ? "checkmark" : icon, color: isDone ? .chosen : .mint, action: action)
+    }
+}
+
 private extension WeekItem {
+    var isGap: Bool { if case .gap = activity { true } else { false } }
     var icon: String {
         switch activity {
         case .lesson: "book"
         case .practice: "checklist"
         case .recall: "rectangle.on.rectangle"
+        case .gap: "leaf"
         case .checkUp: "stethoscope"
         }
     }
@@ -68,6 +138,7 @@ private extension WeekItem {
         case .lesson: .lilac
         case .practice, .checkUp: .sage
         case .recall: .apricot
+        case .gap: .mint
         }
     }
 }
@@ -75,7 +146,6 @@ private extension WeekItem {
 /// The next 7 days, and the check-up.
 struct WeekPage: View {
     let week: WeekModel
-    let sessions: PracticeModel
     let plan: RecallPlan
     let review: RecallSession
     @Environment(Navigation.self) private var navigation
@@ -110,62 +180,36 @@ struct WeekPage: View {
     }
 
     private func card(_ day: WeekDay) -> some View {
-        let due = week.dueQuestions, fits = week.questionsFit(day)
+        let today = week.today(day), isStarted = today.rows.first?.isOpen == true
         return VStack(alignment: .leading, spacing: 6) {
             Text("Today").font(.display(25)).accessibilityAddTraits(.isHeader)
             if day.rest == nil {
-                let today = plan.today(isStarted: review.hasAnswers), hasCards = (plan.offer?.count ?? 0) > 0
-                fixed("Daily review", hasCards ? today.line : review.hasAnswers ? "Done" : "Nothing due today", hasCards ? week.goalNote(.dueCards) : nil, "rectangle.stack", isDone: !hasCards && review.hasAnswers) { navigation.openReview() }
-                if due > 0, fits {
-                    Color.line.frame(height: 1)
-                    dueQuestions(due)
-                }
+                let review = plan.today(isStarted: review.hasAnswers), hasCards = (plan.offer?.count ?? 0) > 0, isDone = !hasCards && self.review.hasAnswers
+                WeekFixedRow(title: "Daily review", detail: hasCards ? review.line : isDone ? "Done" : "Nothing due today", goal: hasCards ? week.goalNote(.dueCards) : nil, icon: "rectangle.stack", isDone: isDone) { navigation.openReview() }
+                // What she started goes before them.
+                if !isStarted { due(today) }
             }
             // The rows say it all when there is nothing else.
-            if day.rest != nil || due == 0 || !day.items.isEmpty {
+            if !today.rows.isEmpty {
                 if day.rest == nil { Color.line.frame(height: 1) }
-                items(day, isToday: true)
+                RowStack(items: today.rows) { row in WeekItemRow(week: week, row: row) }
+                if isStarted { due(today) }
+            } else if day.rest != nil || today.due == 0 && !today.hasExtra {
+                if day.rest == nil { Color.line.frame(height: 1) }
+                Text(week.emptyText(day)).foregroundStyle(Color.quiet).padding(.vertical, 6)
             }
-            if day.rest == nil, due > 0, !fits {
-                Text("If you have time").font(.body.weight(.semibold)).accessibilityAddTraits(.isHeader).padding(.top, 8)
-                dueQuestions(due)
-            }
+            WeekExtras(week: week, today: today)
         }
         .fixedSize(horizontal: false, vertical: true)
         .card()
         .accessibilityElement(children: .contain)
     }
 
-    private func dueQuestions(_ due: Int) -> some View {
-        fixed("Questions due again", "\(due) \(due == 1 ? "question" : "questions") · \(WeekModel.minutes(due * WeekPlanner.questionSeconds).lowercasedFirst)", week.goalNote(.missedQuestions), "arrow.counterclockwise", isDone: false) {
-            sessions.startReview()
-            navigation.openPractice()
+    @ViewBuilder private func due(_ today: WeekModel.Today) -> some View {
+        if today.due > 0 {
+            Color.line.frame(height: 1)
+            DueQuestionsRow(week: week, due: today.due)
         }
-    }
-
-    /// Part of every day, so it can't be skipped here.
-    private func fixed(_ title: String, _ detail: String, _ goal: String?, _ icon: String, isDone: Bool, _ action: @escaping () -> Void) -> some View {
-        LinkRow(title: title, detail: [detail, goal].compactMap { $0 }.joined(separator: "\n"), icon: isDone ? "checkmark" : icon, color: isDone ? .chosen : .mint, action: action)
-    }
-
-    @ViewBuilder private func items(_ day: WeekDay, isToday: Bool) -> some View {
-        if day.items.isEmpty { Text(week.emptyText(day)).foregroundStyle(Color.quiet).padding(.vertical, 6) }
-        RowStack(items: week.rows(day.items, isToday: isToday)) { row in
-            HStack(spacing: 8) {
-                WeekRow(row: row) { week.open(row.item, navigation) }
-                if !row.isDone { options(row) }
-            }
-        }
-    }
-
-    private func options(_ row: WeekModel.Row) -> some View {
-        Menu {
-            Button("Swap for something else", systemImage: "arrow.triangle.2.circlepath") { Task { await week.swap(row.item) } }
-            Button("Skip", systemImage: "forward.end") { week.skip(row.item) }
-        } label: {
-            Image(systemName: "ellipsis").font(.body.weight(.semibold)).frame(minWidth: 44, minHeight: 44).contentShape(.rect)
-        }
-        .buttonStyle(.plain).hoverEffect().disabled(week.isBusy).accessibilityLabel("Skip or swap \(row.title)")
     }
 
     private func later(_ days: ArraySlice<WeekDay>) -> some View {
@@ -182,7 +226,8 @@ struct WeekPage: View {
                     VStack(alignment: .leading, spacing: 2) {
                         name.accessibilityAddTraits(.isHeader)
                         if let text = load(day) { Text(text).font(.subheadline).foregroundStyle(Color.quiet) }
-                        items(day, isToday: false)
+                        if day.items.isEmpty { Text(week.emptyText(day)).foregroundStyle(Color.quiet).padding(.vertical, 6) }
+                        RowStack(items: week.rows(day.items, isToday: false)) { row in WeekItemRow(week: week, row: row) }
                     }
                 }
                 if day.id != days.last?.id { Color.line.frame(height: 1) }

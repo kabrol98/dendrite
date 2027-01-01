@@ -29,20 +29,25 @@ public struct WeekSource: Sendable {
     public var goals: [Goal] = []
     public var lessons: [Lesson] = []
     public var skipped: [String: String] = [:]
+    /// Broad topics that work on a gap can start on, and the one that is open.
+    public var gaps: Set<String> = []
+    public var open: WeekItem?
     let syllabus: Syllabus, curriculum: Curriculum, history: StudyHistory, bank: QuestionBank, schedule: CardSchedule, mistakes: MistakeLog
     /// Today's review, as shown.
     let offer: CardSchedule.Offer, order: CardOrder
+    /// What `bank` and `schedule` were made with.
+    let discussed: Discussions
 
     public init(
         now: StudyMoment, syllabus: Syllabus, curriculum: Curriculum, history: StudyHistory, bank: QuestionBank, schedule: CardSchedule,
-        mistakes: MistakeLog, offer: CardSchedule.Offer, order: CardOrder
+        mistakes: MistakeLog, offer: CardSchedule.Offer, order: CardOrder, discussed: Discussions
     ) {
         (self.now, self.syllabus, self.curriculum, self.history, self.bank) = (now, syllabus, curriculum, history, bank)
-        (self.schedule, self.mistakes, self.offer, self.order) = (schedule, mistakes, offer, order)
+        (self.schedule, self.mistakes, self.offer, self.order, self.discussed) = (schedule, mistakes, offer, order, discussed)
     }
 
     public func planner() -> WeekPlanner {
-        let strengths = TopicStrengths(syllabus: syllabus, curriculum: curriculum, history: history, bank: bank, cards: schedule, mistakes: mistakes, before: now)
+        let strengths = TopicStrengths(syllabus: syllabus, curriculum: curriculum, history: history, bank: bank, cards: schedule, mistakes: mistakes, discussed: discussed, before: now)
         let lessonTopics = TopicStrengths.LessonTopics(syllabus), broad = lessonTopics.broad
         let standings = Dictionary(uniqueKeysWithValues: strengths.standings.map { ($0.id, $0) })
         let reviewDays = schedule.reviewDays(offer, at: now, order: order), left = bank.standings(at: now), unused = bank.unused
@@ -59,13 +64,17 @@ public struct WeekSource: Sendable {
                 (stage.seconds, stage.end, stage.isNew) = (lesson.minutes * 60, end, attempted.isDisjoint(with: lesson.questionIDs))
                 stages.append(stage)
             }
+            // For each question a session has, what it does for the goal.
+            let goalQuestions = goal.map { goal in goal.activity == .practice(id) ? unused.count { $0.topicID == id && goal.items.contains($0.id) } : 0 } ?? 0
+            if gaps.contains(id), standings[id]?.strength == .needsWork {
+                var stage = WeekPlanner.Stage(.gap(id))
+                (stage.seconds, stage.goalItems, stage.goalItemsMet) = (WeekPlanner.gapSeconds, goalQuestions, goalQuestions)
+                stages.append(stage)
+            }
             if let count = left[id].map({ $0.unused + $0.due }), count > 0 {
                 var stage = WeekPlanner.Stage(.practice(id))
                 (stage.seconds, stage.target) = (WeekPlanner.practiceSeconds, min(count, WeekPlanner.practiceQuestions))
-                if let goal, goal.activity == stage.activity {
-                    stage.goalItems = unused.count { $0.topicID == id && goal.items.contains($0.id) }
-                    stage.goalItemsMet = stage.goalItems
-                }
+                (stage.goalItems, stage.goalItemsMet) = (goalQuestions, goalQuestions)
                 stages.append(stage)
             }
             var exercise: RecallExercise?
@@ -74,16 +83,18 @@ public struct WeekSource: Sendable {
             if !cards.isEmpty {
                 var stage = WeekPlanner.Stage(.recall(id, exercise))
                 (stage.cards, stage.met) = (cards.count, cards.count { schedule.isSeen($0.id) })
+                stage.held = cards.count { schedule.isHeld($0.id, at: now) }
                 stage.cardSeconds = cards.reduce(0) { $0 + CardSchedule.seconds($1, isNew: !schedule.isSeen($1.id)) } / cards.count
                 stage.inReview = inReview.map { review in cards.count { review.contains($0.id) } }
                 if let goal, goal.activity == stage.activity {
-                    let open = cards.filter { goal.items.contains($0.id) }
+                    let open = cards.filter { goal.items.contains($0.id) && !schedule.isHeld($0.id, at: now) }
                     (stage.goalItems, stage.goalItemsMet) = (open.count, open.count { schedule.isSeen($0.id) })
                 }
                 stages.append(stage)
             }
             // The goal first. The rest keep their order.
-            return stages.filter { $0.activity == goal?.activity } + stages.filter { $0.activity != goal?.activity }
+            func isForGoal(_ stage: WeekPlanner.Stage) -> Bool { stage.activity == goal?.activity || stage.goalItems > 0 }
+            return stages.filter(isForGoal) + stages.filter { !isForGoal($0) }
         }
         func topic(_ id: String, _ why: String, teaches: Bool, goal: Goal?) -> WeekPlanner.Topic? {
             guard let standing = standings[id] else { return nil }
@@ -94,7 +105,8 @@ public struct WeekSource: Sendable {
         }
 
         let goalByTopic = Dictionary(goals.compactMap { goal in goal.activity.topicID.map { ($0, goal) } }) { first, _ in first }
-        let logged = logged(lessonTopics), weak = strengths.needingCards
+        let logged = logged(lessonTopics), gapsFirst = strengths.weakest.map(\.id).filter(gaps.contains)
+        let weak = gapsFirst + strengths.needingCards.filter { !gapsFirst.contains($0) }
         var topics: [WeekPlanner.Topic] = [], listed = Set<String>()
         for id in weak {
             guard let standing = standings[id], listed.insert(id).inserted else { continue }
@@ -113,6 +125,7 @@ public struct WeekSource: Sendable {
 
         var planner = WeekPlanner(today: now.localDay)
         (planner.mcat, planner.exams, planner.topics, planner.skipped) = (mcat, exams.map { ($0.name, $0.day) }, topics, skipped)
+        planner.open = open
         planner.reviewSeconds = schedule.expectedSeconds(offer, reviewDays, at: now, mcat: mcat, practiceExams: exams.map(\.day), days: WeekPlanner.length)
         planner.questions = bank.reviews(at: now).reduce(into: Array(repeating: 0, count: WeekPlanner.length)) { if $1.daysAway < WeekPlanner.length { $0[$1.daysAway] += 1 } }
         // One taken today stays in today's plan, as done.
@@ -197,15 +210,17 @@ extension CardSchedule {
         return load
     }
 
-    /// The cards for a short recall session on one topic: due ones, then new ones, then those seen longest ago.
+    /// The cards for a short recall session on one topic: due ones, then new ones, then those seen longest ago. One she went
+    /// over today waits until tomorrow.
     /// - Parameters:
     ///   - onlyMet: nothing new, as in the last two weeks.
     ///   - goal: cards that a goal still needs, which go before all others.
     public func weekCards(
         topicID: String, _ exercise: RecallExercise?, count: Int, at now: StudyMoment, order: CardOrder?, onlyMet: Bool, goal: Set<String> = []
     ) -> [RecallCard] {
-        guard onlyMet || !goal.isEmpty else { return session(topicID: topicID, exercise, length: count, at: now, order: order) }
-        let cards = session(topicID: topicID, exercise, length: .max, at: now, order: order).filter { !onlyMet || isSeen($0.id) }
+        let all = session(topicID: topicID, exercise, length: .max, at: now, order: order)
+        guard onlyMet || !goal.isEmpty || all.contains(where: { isHeld($0.id, at: now) }) else { return session(topicID: topicID, exercise, length: count, at: now, order: order) }
+        let cards = all.filter { (!onlyMet || isSeen($0.id)) && !isHeld($0.id, at: now) }
         return Self.apart(Array((cards.filter { goal.contains($0.id) } + cards.filter { !goal.contains($0.id) }).prefix(count)))
     }
 }
@@ -217,8 +232,11 @@ public struct WeekWork: Sendable {
     /// Answered today in the check-up that got furthest.
     private var checkUp = 0
     private var hasFinishedCheckUp = false
+    private let gaps: Set<String>
 
-    public init(history: StudyHistory, bank: QuestionBank, schedule: CardSchedule?, at now: StudyMoment) {
+    /// - Parameter gaps: topics whose work on a gap was finished today.
+    public init(history: StudyHistory, bank: QuestionBank, schedule: CardSchedule?, gaps: Set<String> = [], at now: StudyMoment) {
+        self.gaps = gaps
         let start = now.millisecondsSince1970 - 2 * 86_400_000
         func isToday(_ moment: StudyMoment) -> Bool { moment.millisecondsSince1970 > start && now.days(since: moment) <= 0 }
         // A hidden or withdrawn question is not a result anywhere else either.
@@ -240,6 +258,7 @@ public struct WeekWork: Sendable {
         case .lesson: item.end.map(items.contains) == true ? item.target : 0
         case .practice(let id): questions[id]?.count ?? 0
         case .recall(let id, let exercise): (schedule?.topicCards(id, exercise) ?? []).count { cards.contains($0.id) }
+        case .gap(let id): gaps.contains(id) ? item.target : 0
         case .checkUp: hasFinishedCheckUp ? item.target : checkUp
         }
         return min(count, item.target)

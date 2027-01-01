@@ -97,7 +97,7 @@ import Testing
         }
         let full = try day(1_780, 0), free = try day(600, 0)
         #expect(full.questionsFit && !week.questionsFit(full) && week.questionsFit(free))
-        #expect(week.emptyText(full) == "Just your daily review. If you have time, some questions are due again.")
+        #expect(week.emptyText(full) == "Just your daily review.")
         #expect(week.emptyText(free) == "Just your daily review and the questions due again.")
         // Answering most of them doesn't move the rest.
         #expect(try !week.questionsFit(day(1_200, 11)))
@@ -142,7 +142,7 @@ import Testing
 
     @Test func aSkipLastsThroughARelaunchAndCanBeUndone() async throws {
         var models = try await weak()
-        let before = try #require(models.week.plan), item = try #require(before.items.first)
+        let before = try #require(models.week.plan), item = try #require(before.items.first { $0.activity == .practice("enzymes") })
         models.week.skip(item)
         #expect(models.week.notice?.canUndo == true && models.week.plan?.items.contains(item) == false)
         models.week.undo()

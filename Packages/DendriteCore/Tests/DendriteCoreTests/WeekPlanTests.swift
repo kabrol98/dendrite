@@ -4,13 +4,15 @@ import Testing
 
 private let today = LocalDay("2030-04-10")!
 
-private func topic(_ id: String, daysAgo: Int? = nil, goal: (String, Int)? = nil, lesson: Bool = true, isStarted: Bool = false, inReview: [Int] = [], cards: Int = 12, met: Int = 6) -> WeekPlanner.Topic {
+private func topic(_ id: String, daysAgo: Int? = nil, goal: (String, Int)? = nil, lesson: Bool = true, isStarted: Bool = false, inReview: [Int] = [], cards: Int = 12, met: Int = 6, gap: Bool = false) -> WeekPlanner.Topic {
     var teach = WeekPlanner.Stage(.lesson(id)), ask = WeekPlanner.Stage(.practice(id)), recall = WeekPlanner.Stage(.recall(id, nil))
     (teach.seconds, teach.end, teach.isNew) = (480, "lesson.\(id).end", !isStarted)
     (ask.seconds, ask.target) = (300, 3)
-    if goal != nil { (ask.goalItems, ask.goalItemsMet) = (3, 3) }
+    var work = WeekPlanner.Stage(.gap(id))
+    work.seconds = WeekPlanner.gapSeconds
+    if goal != nil { (ask.goalItems, ask.goalItemsMet, work.goalItems, work.goalItemsMet) = (3, 3, 3, 3) }
     (recall.cards, recall.met, recall.inReview, recall.cardSeconds) = (cards, met, inReview, 30)
-    var topic = WeekPlanner.Topic(id: id, name: id.capitalized, why: "Why \(id).", stages: (lesson ? [teach] : []) + [ask, recall])
+    var topic = WeekPlanner.Topic(id: id, name: id.capitalized, why: "Why \(id).", stages: (lesson ? [teach] : []) + (gap ? [work] : []) + [ask, recall])
     topic.goal = goal.map { ($0.0, today.adding(days: $0.1)) }
     topic.daysAgo = daysAgo
     return topic
@@ -36,7 +38,7 @@ private func ids(_ plan: WeekPlan) -> [[String]] { plan.days.map { $0.items.map(
             for (index, day) in plan.days.enumerated() {
                 guard let item = day.items.first(where: { $0.activity.topicID == topic.id }) else { continue }
                 #expect(last.map { index - $0 >= (item.goal == nil ? 2 : 1) } ?? true, note)
-                #expect(item.goal == nil || item.activity == .practice(topic.id), note)
+                #expect(item.goal == nil || [.practice(topic.id), .gap(topic.id)].contains(item.activity), note)
                 last = index
             }
         }
@@ -44,6 +46,9 @@ private func ids(_ plan: WeekPlan) -> [[String]] { plan.days.map { $0.items.map(
         #expect(Set(plan.items.map(\.id)).count == plan.items.count, note)
         for (index, day) in plan.days.enumerated() {
             let date = planner.today.adding(days: index), added = day.items.reduce(0) { $0 + $1.seconds }
+            let gaps = day.items.count { if case .gap = $0.activity { true } else { false } }
+            #expect(gaps <= 1 && (day.extra == nil || index == 0 && gaps == 0 && day.rest == nil && day.seconds + day.extra!.seconds > 1_800), note)
+            #expect(day.extra.map { !planner.isSkipped($0.activity) } ?? true, note)
             #expect(day.items.count <= 2 && (added == 0 || day.seconds <= 1_800), note)
             #expect(Set(day.items.compactMap(\.activity.topicID)).count == day.items.count { $0.activity.topicID != nil }, note)
             #expect(day.items.allSatisfy { !planner.isSkipped($0.activity) && !$0.why.isEmpty && $0.target > 0 }, note)
@@ -61,19 +66,27 @@ private func ids(_ plan: WeekPlan) -> [[String]] { plan.days.map { $0.items.map(
         for round in 0..<400 {
             let topics = (0..<roll(12)).map { index in
                 topic("t\(index)", daysAgo: roll(3) == 0 ? 1 + roll(6) : nil, goal: roll(5) == 0 ? ("Trial", roll(14)) : nil, lesson: roll(2) == 0, isStarted: roll(3) == 0,
-                      inReview: (0..<7).map { _ in roll(9) }, cards: roll(15), met: roll(4))
+                      inReview: (0..<7).map { _ in roll(9) }, cards: roll(15), met: roll(4), gap: roll(2) == 0)
             }
             var planner = planner(topics, mcat: roll(3) == 0 ? nil : roll(40) - 5, exams: (0..<roll(3)).map { _ in roll(9) - 1 })
             planner.reviewSeconds = (0..<7).map { _ in roll(2_200) }
             planner.questions = (0..<7).map { _ in roll(6) }
             planner.checkUp = roll(2) == 0 ? 10 : nil
             for topic in topics where roll(4) == 0 { planner.skipped["practice:\(topic.id)"] = today.adding(days: -roll(20)).description }
-            let plan = planner.plan()
+            if roll(5) == 0 { planner.open = WeekItem(activity: .gap("t0"), topic: "T0", why: "Step 1.", goal: nil, seconds: 60 * (1 + roll(15)), target: 1, end: nil) }
+            for topic in topics where topic.id != "t0" && roll(6) == 0 { planner.skipped["gap:\(topic.id)"] = today.description }
+            let plan = planner.plan(), before = planner.skipped
             check(plan, planner, "round \(round)")
             #expect(planner.plan() == plan, "the same records always give the same plan")
             if let item = plan.items.first {
                 planner.skipped[item.id] = today.description
                 if let swapped = planner.swapping(item.id, in: plan) { check(swapped, planner, "swap in round \(round)") }
+            }
+            if let extra = plan.days[0].extra, planner.open == nil {
+                #expect(plan.days[0].items.allSatisfy { $0.isInReview }, "something else did fit in round \(round)")
+                planner.skipped = before
+                planner.skipped[extra.id] = today.description
+                if let swapped = planner.swapping(extra.id, in: plan) { check(swapped, planner, "extra in round \(round)"); #expect(swapped.days[0].extra?.id != extra.id) }
             }
         }
     }
@@ -117,6 +130,65 @@ private func ids(_ plan: WeekPlan) -> [[String]] { plan.days.map { $0.items.map(
         var busy = planner([topic("a")], review: 900)
         busy.questions[0] = 8
         #expect(ids(busy.plan())[0] == ["practice:a"])
+    }
+
+    // MARK: Work on a gap
+
+    @Test func workOnAGapTakesItsPlaceAndItsTime() throws {
+        // Questions and recall on the same topic come later in the week.
+        let week = planner([topic("a", lesson: false, gap: true)], review: 900).plan()
+        #expect(ids(week) == [["gap:a"], [], ["practice:a"], [], ["recall:a"], [], []] && week.days[0].seconds == 1_800 && week.days[0].extra == nil)
+        // One a day, however much room there is.
+        let two = planner([topic("a", lesson: false, gap: true), topic("b", lesson: false, gap: true)], review: 0).plan()
+        #expect(ids(two)[0] == ["gap:a", "practice:b"])
+        // One minute too many: a shorter thing fits, so nothing is left for later.
+        let short = planner([topic("a", lesson: false, gap: true)], review: 960).plan()
+        #expect(ids(short)[0] == ["practice:a"] && short.days[0].extra == nil && ids(short)[2].isEmpty == false)
+        #expect(planner([topic("a", lesson: false, gap: true)], exams: [0]).plan().days[0].items.isEmpty)
+    }
+
+    @Test func withoutRoomItIsThereIfSheHasTime() throws {
+        var full = planner([topic("a", gap: true), topic("b", gap: true)], review: 1_790)
+        let plan = full.plan()
+        #expect(plan.days[0].items.isEmpty && plan.days[0].extra?.id == "gap:a" && plan.days.dropFirst().allSatisfy { $0.extra == nil })
+        #expect(plan.days[0].seconds == 1_790 && plan.items.isEmpty)
+        // Recall that the review holds anyway doesn't count as something extra.
+        #expect(planner([topic("a", inReview: [5], gap: true)], review: 1_790).plan().days[0].extra?.id == "gap:a")
+        #expect(planner([topic("a", gap: true)], review: 1_790, exams: [0]).plan().days[0].extra == nil)
+        #expect(planner([topic("a", gap: true)], review: 1_790, exams: [-1]).plan().days[0].extra == nil)
+        // A swap brings the next topic's, and a skip lasts until tomorrow.
+        full.skipped["gap:a"] = today.description
+        let swapped = try #require(full.swapping("gap:a", in: plan))
+        #expect(swapped.days[0].extra?.id == "gap:b" && full.plan().days[0].extra?.id == "gap:b")
+        full.skipped["gap:b"] = today.description
+        #expect(full.swapping("gap:b", in: swapped) == nil && full.plan().days[0].extra == nil)
+        full.today = today.adding(days: 1)
+        #expect(full.plan().days[0].extra?.id == "gap:a")
+        // The topic she worked on yesterday waits behind the other.
+        #expect(planner([topic("a", daysAgo: 1, gap: true), topic("b", gap: true)], review: 1_790).plan().days[0].extra?.id == "gap:b")
+        let data = try JSONEncoder().encode(plan)
+        #expect(try JSONDecoder().decode(WeekPlan.self, from: data) == plan)
+    }
+
+    @Test func openWorkComesFirstAndNoOtherStartsBesideIt() {
+        var source = planner([topic("b", gap: true), topic("a", gap: true)], review: 900)
+        source.open = WeekItem(activity: .gap("a"), topic: "A", why: "Step 2.", goal: nil, seconds: 600, target: 1, end: nil)
+        let plan = source.plan()
+        #expect(ids(plan)[0] == ["gap:a", "practice:b"] && ids(plan)[1].allSatisfy { !$0.hasSuffix(":a") })
+        source.reviewSeconds[0] = 1_500
+        let full = source.plan()
+        #expect(full.days[0].extra?.id == "gap:a" && full.days[0].items.allSatisfy { $0.id == "practice:b" })
+        source.exams = [("Trial", today)]
+        #expect(source.plan().days[0].items.isEmpty && source.plan().days[0].extra == nil)
+    }
+
+    @Test func workOnAGapCountsTowardAGoalOnlyWithItsQuestions() {
+        var goal = topic("g", goal: ("Trial 5", 5), lesson: false, gap: true)
+        #expect(planner([goal], exams: [5]).plan().days[0].items.first?.goal == "Trial 5")
+        #expect(planner([goal], review: 1_800, exams: [5]).plan().days[0].extra?.goal == "Trial 5")
+        (goal.stages[0].goalItems, goal.stages[0].goalItemsMet) = (0, 0)
+        #expect(planner([goal], review: 1_800, exams: [5]).plan().days[0].extra?.goal == nil)
+        #expect(ids(planner([goal], exams: [5]).plan())[0] == ["practice:g"], "what counts toward it goes first")
     }
 
     // MARK: Exams
@@ -217,7 +289,7 @@ private func ids(_ plan: WeekPlan) -> [[String]] { plan.days.map { $0.items.map(
     }
 
     @Test func activitiesAndPlansSurviveSaving() throws {
-        for activity in [WeekActivity.lesson("a_b"), .practice("a"), .recall("a", nil), .recall("a", .name), .checkUp] { #expect(WeekActivity(rawValue: activity.rawValue) == activity) }
+        for activity in [WeekActivity.lesson("a_b"), .practice("a"), .gap("a"), .recall("a", nil), .recall("a", .name), .checkUp] { #expect(WeekActivity(rawValue: activity.rawValue) == activity) }
         #expect(WeekActivity(rawValue: "recall:a:other") == nil && WeekActivity(rawValue: "") == nil)
         let plan = planner([topic("a", goal: ("Trial", 5)), topic("b")], exams: [5]).plan(), data = try JSONEncoder().encode(plan)
         #expect(try JSONDecoder().decode(WeekPlan.self, from: data) == plan && String(decoding: data, as: UTF8.self).contains(#""activity":"lesson:a""#))
@@ -229,7 +301,7 @@ private func ids(_ plan: WeekPlan) -> [[String]] { plan.days.map { $0.items.map(
     private typealias Evidence = TopicStrengthTests.Evidence
     private static let lesson = WeekSource.Lesson(topicID: "enzymes", minutes: 8, questionIDs: ["lesson.enzymes.1", "lesson.enzymes.2"])
 
-    private func source(_ evidence: Evidence, at now: StudyMoment, exams: [WeekSource.Exam] = [], mcat: String? = "2027-03-01") throws -> WeekSource {
+    private func source(_ evidence: Evidence, at now: StudyMoment, exams: [WeekSource.Exam] = [], mcat: String? = "2027-03-01", discussed: Discussions = Discussions()) throws -> WeekSource {
         var bank = evidence.bank
         bank.questions = evidence.questions
         let cards = (1...30).map { ["id": "t\($0)", "topic": "kinetics", "kind": "typed", "prompt": "P\($0)?", "answer": "yes", "accepted_answers": ["yes"], "explanation": "E", "sources": ["s"], "core": evidence.cardsAreCore] as [String: Any] }
@@ -237,11 +309,11 @@ private func ids(_ plan: WeekPlan) -> [[String]] { plan.days.map { $0.items.map(
             "schema_version": 1, "category": "1A", "sources": [["id": "s", "title": "T", "url": "https://example.org/a"]], "cards": cards, "drawings_needed": [],
         ] as [String: Any])
         let library = try CardLibrary(syllabus: syllabusJSON(), cardFiles: [file]), history = StudyHistory(evidence.observations)
-        let schedule = CardSchedule(cards: RecallCards(library: library), record: evidence.facts, history: history), order = schedule.cards.order
+        let schedule = CardSchedule(cards: RecallCards(library: library), record: evidence.facts, history: history, discussed: discussed), order = schedule.cards.order
         let day = mcat.flatMap(LocalDay.init)
         var source = WeekSource(
-            now: now, syllabus: library.syllabus, curriculum: evidence.curriculum, history: history, bank: QuestionBank(bank), schedule: schedule, mistakes: evidence.mistakes,
-            offer: schedule.offer(at: now, mcat: day, practiceExams: exams.map(\.day), order: order), order: order)
+            now: now, syllabus: library.syllabus, curriculum: evidence.curriculum, history: history, bank: QuestionBank(bank, discussed: discussed), schedule: schedule, mistakes: evidence.mistakes,
+            offer: schedule.offer(at: now, mcat: day, practiceExams: exams.map(\.day), order: order), order: order, discussed: discussed)
         (source.mcat, source.exams, source.lessons) = (day, exams, [Self.lesson])
         return source
     }
@@ -333,6 +405,49 @@ private func ids(_ plan: WeekPlan) -> [[String]] { plan.days.map { $0.items.map(
         let recall = try #require(both.planner().topics[0].stages.first)
         #expect(recall.activity == .recall("enzymes", nil) && recall.goalItems == 1 && recall.goalItemsMet == 0)
         #expect(both.schedule.weekCards(topicID: "enzymes", nil, count: 5, at: noon(3), order: nil, onlyMet: false, goal: ["t30"]).first?.id == "t30")
+    }
+
+    @Test func workOnAGapNeedsATopicThatNeedsWorkAndSomethingToGoOver() throws {
+        var evidence = Evidence()
+        evidence.session(noon(1), right: ids(1...2), wrong: ids(3...5))
+        var source = try source(evidence, at: noon(3))
+        #expect(!source.planner().topics[0].stages.contains { $0.activity == .gap("enzymes") }, "nothing to go over")
+        source.gaps = ["enzymes", "cells"]
+        #expect(source.planner().topics.map(\.id) == ["enzymes"])
+        #expect(source.planner().topics[0].stages.map(\.activity) == [.lesson("enzymes"), .gap("enzymes"), .practice("enzymes"), .recall("enzymes", nil)])
+        let exam = WeekSource.Exam(name: "Trial", day: noon(9).localDay)
+        source.goals = [.init(exam: exam, activity: .practice("enzymes"), items: ["q5", "q6"])]
+        #expect(source.planner().topics[0].stages.prefix(2).map(\.activity) == [.gap("enzymes"), .practice("enzymes")])
+        // Only missed questions are left in the goal, and the session asks new ones.
+        source.goals = [.init(exam: exam, activity: .practice("enzymes"), items: ["q5"])]
+        #expect(source.planner().topics[0].stages.first { $0.activity == .gap("enzymes") }?.goalItems == 0)
+    }
+
+    /// Yesterday's misses are due today, until she goes over them.
+    @Test func whatSheWentOverTodayIsNotDueOrPlanned() throws {
+        var evidence = Evidence()
+        evidence.session(noon(1), wrong: ids(1...5))
+        for card in 1...4 { evidence.card("t\(card)", .shown, noon(1, 10 + card)) }
+        let before = try source(evidence, at: noon(3))
+        #expect(before.planner().questions[0] == 5 && before.planner().topics[0].stages.last?.held == 0)
+        var discussed = Discussions()
+        discussed.add(["q1", "q2", "t1", "t2"], at: noon(3))
+        let after = try source(evidence, at: noon(3, 5), discussed: discussed), planner = after.planner()
+        #expect(planner.questions.prefix(2) == [3, 2] && after.bank.reviews(at: noon(3, 5)).filter(\.isHeld).map(\.question.id).sorted() == ["q1", "q2"])
+        #expect(planner.topics[0].stages.last?.held == 2 && planner.reviewSeconds[0] < before.planner().reviewSeconds[0])
+        let cards = after.schedule.weekCards(topicID: "enzymes", nil, count: 50, at: noon(3, 5), order: nil, onlyMet: false).map(\.id)
+        #expect(cards.count == 28 && !cards.contains("t1") && !cards.contains("t2"))
+        #expect(try source(evidence, at: noon(4), discussed: discussed).planner().questions[0] == 5)
+        // An answer given right after seeing it says nothing, for the plan's reasons either.
+        evidence.session(noon(3, 10), right: ["q1", "q2"])
+        #expect(try source(evidence, at: noon(4), discussed: discussed).planner().topics[0].why == "You missed 5 of your last 5 questions on this.")
+    }
+
+    @Test func workOnAGapIsDoneOnlyForTheTopicThatWasFinished() throws {
+        let source = try source(Evidence(), at: noon(3))
+        func item(_ id: String) -> WeekItem { WeekItem(activity: .gap(id), topic: id, why: "", goal: nil, seconds: 900, target: 1, end: nil) }
+        let work = WeekWork(history: source.history, bank: source.bank, schedule: source.schedule, gaps: ["cells"], at: noon(3))
+        #expect(work.isDone(item("cells"), source.schedule) && !work.isDone(item("enzymes"), source.schedule))
     }
 
     /// The same moment on another day of the calendar, and back.
@@ -491,7 +606,7 @@ private func ids(_ plan: WeekPlan) -> [[String]] { plan.days.map { $0.items.map(
         let now = StudyMoment(noon(1).instant + 30 * 86_400, in: newYork), schedule = CardSchedule(cards: cards, record: facts), full = QuestionBank(bank)
         let offer = schedule.offer(at: now, mcat: now.localDay.adding(days: 60), practiceExams: [], order: cards.order)
         let source = WeekSource(
-            now: now, syllabus: syllabus, curriculum: Curriculum(), history: StudyHistory([]), bank: full, schedule: schedule, mistakes: MistakeLog(), offer: offer, order: cards.order)
+            now: now, syllabus: syllabus, curriculum: Curriculum(), history: StudyHistory([]), bank: full, schedule: schedule, mistakes: MistakeLog(), offer: offer, order: cards.order, discussed: Discussions())
         var (plan, item): (WeekPlan?, WeekItem?)
         let planning = ContinuousClock().measure { plan = source.planner().plan() }
         item = plan?.items.first

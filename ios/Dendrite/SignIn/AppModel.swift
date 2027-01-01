@@ -36,13 +36,16 @@ final class AppModel {
     private(set) var activity: Activity?
     /// Questions are being written in the background. Chat, signing out and studying go on as usual.
     private(set) var isMakingSession = false
-    private var model: Model?
+    /// What the provider lists, in its order. Asked for once per sign-in.
+    private var models: [Model] = []
     private(set) var notice = ""
     let mode: Mode
 
     @ObservationIgnored private(set) var task: Task<Void, Never>?
     /// The questions being written, so that Disconnect can stop them at once.
     @ObservationIgnored private var writing: Task<StudySession, any Error>?
+    /// The same for the drawing being checked. Chat and signing out go on as usual meanwhile.
+    @ObservationIgnored private var checkingDrawing: Task<String, any Error>?
     /// Called when any request meets the plan's usage limit, from the tutor or from writing questions.
     @ObservationIgnored var onUsageLimit: @MainActor () -> Void = {}
     /// Called when the account goes: at the tap on Disconnect, or when access turns out to be gone.
@@ -62,6 +65,7 @@ final class AppModel {
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("-demo") {
             let mock = MockProvider()
+            mock.gapReplies = UserDefaults.standard.string(forKey: "gap-replies").flatMap(MockProvider.GapReplies.init) ?? .good
             return AppModel(mode: .mock, backend: Backend(
                 config: MockProvider.config, transport: mock, store: KeychainStore(service: "dendrite.mock"),
                 browser: SystemAuthBrowser(), log: StepLog(log: log, mode: .mock), authorizePage: { try await mock.startPage() }), log: log)
@@ -83,7 +87,7 @@ final class AppModel {
         if connection == .unreadable { onSignOut() }
         run(.signIn, .callback) { [self] in
             let credentials = try await backend.signIn.signIn(askForConsent: askForConsent)
-            model = nil
+            models = []
             notice = credentials.hasPlan ? "Signed in. " + (mode == .live ? "Questions use your ChatGPT plan." : "This is the fake provider, so nothing is sent.") : "Signed in, but no plan access. Questions are off."
         }
     }
@@ -91,6 +95,22 @@ final class AppModel {
     /// Sends one tutor request, using the first model the provider lists.
     func reply(to chat: ChatPrompt, onText: @escaping @MainActor (String) -> Void) async throws {
         try await generating { try await backend.inference.generate(.chat(chat), model: $0, onText: onText) }
+    }
+
+    /// Once the models are known, also whether one of them is good enough.
+    var canCheckDrawings: Bool { connection == .signedIn(plan: true) && (models.isEmpty || Model.forDrawings(from: models) != nil) }
+
+    /// Sends one drawing to the model that was tested on drawings, or to the tutor's if that isn't offered. A new check stops the last.
+    func checkDrawing(_ check: DrawingCheck, jpeg: Data, willSend: @escaping @MainActor () throws -> Void) async throws -> String {
+        guard activity == nil else { throw Failure(.app, .busy) }
+        checkingDrawing?.cancel()
+        let work = Task {
+            try await asking(pick: Model.forDrawings) {
+                try await backend.inference.generate(.drawing(check, jpeg: jpeg), model: $0, willSend: willSend) { _ in }.text
+            }
+        }
+        checkingDrawing = work
+        return try await withTaskCancellationHandler { try await work.value } onCancel: { work.cancel() }
     }
 
     func makeSession(_ request: SessionRequest, onStage: @escaping @MainActor (SessionStage) -> Void) async throws -> StudySession {
@@ -119,14 +139,14 @@ final class AppModel {
         return try await asking(work)
     }
 
-    /// Uses the first model the provider lists.
-    private func asking<T>(_ work: @MainActor (String) async throws -> T) async throws -> T {
+    /// Uses the first model the provider lists, unless `pick` chooses another.
+    private func asking<T>(pick: ([Model]) -> Model? = \.first, _ work: @MainActor (String) async throws -> T) async throws -> T {
         let background = BackgroundTime()
         defer { background.end() }
         let result: T
         do {
-            if model == nil { model = try await backend.inference.models().first }
-            guard let model else { throw Failure(.models, .malformed) }
+            if models.isEmpty { models = try await backend.inference.models() }
+            guard let model = pick(models) else { throw Failure(.models, models.isEmpty ? .malformed : .noSuitableModel) }
             result = try await work(model.slug)
         } catch {
             if let failure = error as? Failure { backend.log.fail(failure) } else if error is CancellationError { backend.log.cancelled(.stream) }
@@ -145,11 +165,12 @@ final class AppModel {
         guard activity == nil else { return }
         // Revoking can take a while, and no request may go out after the tap.
         writing?.cancel()
+        checkingDrawing?.cancel()
         onSignOut()
         run(.disconnect, .revoke) { [self] in
             let result = try await backend.vault.disconnect()
             backend.log.ok(.storage, "tokens removed from this iPad")
-            model = nil
+            models = []
             notice = switch result {
             case .confirmed: "Disconnected. Access was revoked and tokens were removed."
             case .notConfirmed: "Tokens were removed from this iPad, but the provider did not confirm the revocation. Disconnect Dendrite in ChatGPT settings too."
@@ -222,7 +243,7 @@ final class AppModel {
     }
 }
 
-extension AppModel: TutorService, SessionService {}
+extension AppModel: TutorService, SessionService, DrawingService {}
 
 private final class AnswerCount: Sendable {
     private let count = OSAllocatedUnfairLock(initialState: 0)
@@ -253,7 +274,7 @@ private struct AnsweredTransport: Transport {
 /// Extra time to run after leaving the app. It must be given back when it runs out, or iPadOS ends the app,
 /// which would lose a sign-in while the user fetches a two-factor code.
 @MainActor
-private final class BackgroundTime {
+final class BackgroundTime {
     private var id = UIBackgroundTaskIdentifier.invalid
 
     init() {
