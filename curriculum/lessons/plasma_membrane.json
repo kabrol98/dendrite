@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.plasma_membrane",
+  "category": "2A",
+  "topic": "plasma_membrane",
+  "title": "A door, or an engine?",
+  "minutes": 9,
+  "goal": "Look at where a substance is and which way it moves, and say whether its journey has to be paid for.",
+  "mix_up": "Thinking that crossing through a protein always costs energy, or that a protein which uses no ATP can't move anything uphill.",
+  "conventions": [
+    "“Uphill” means against the electrochemical gradient: the pull of the concentration difference and the pull of the voltage, taken together.",
+    "This lesson covers single molecules and ions. Material that crosses inside vesicles is left out."
+  ],
+  "sources": [
+    {
+      "id": "os_bio_5_1",
+      "title": "Biology 2e, 5.1 Components and Structure",
+      "url": "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
+    },
+    {
+      "id": "os_bio_5_2",
+      "title": "Biology 2e, 5.2 Passive Transport",
+      "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
+    },
+    {
+      "id": "os_bio_5_3",
+      "title": "Biology 2e, 5.3 Active Transport",
+      "url": "https://openstax.org/books/biology-2e/pages/5-3-active-transport"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.plasma_membrane.claim.core",
+      "text": "The inside of a membrane is hydrophobic. Small nonpolar molecules slip through it, but charge keeps even small ions out.",
+      "sources": [
+        "os_bio_5_1",
+        "os_bio_5_2"
+      ]
+    },
+    {
+      "id": "lesson.plasma_membrane.claim.facilitated",
+      "text": "Channels and carriers let substances cross down their gradient without any energy from the cell.",
+      "sources": [
+        "os_bio_5_2"
+      ]
+    },
+    {
+      "id": "lesson.plasma_membrane.claim.uphill",
+      "text": "Moving a substance against its concentration or electrochemical gradient takes energy.",
+      "sources": [
+        "os_bio_5_3"
+      ]
+    },
+    {
+      "id": "lesson.plasma_membrane.claim.two_pulls",
+      "text": "An ion is pulled by its concentration difference and by the voltage. The inside of a living cell is negative compared with the outside.",
+      "sources": [
+        "os_bio_5_3"
+      ]
+    },
+    {
+      "id": "lesson.plasma_membrane.claim.primary",
+      "text": "Primary active transport uses ATP directly.",
+      "sources": [
+        "os_bio_5_3"
+      ]
+    },
+    {
+      "id": "lesson.plasma_membrane.claim.secondary",
+      "text": "Secondary active transport doesn't use ATP directly. One substance moves down its gradient, and that moves another against its own.",
+      "sources": [
+        "os_bio_5_3"
+      ]
+    },
+    {
+      "id": "lesson.plasma_membrane.claim.directions",
+      "text": "A carrier can move two substances the same way (a symporter) or opposite ways (an antiporter).",
+      "sources": [
+        "os_bio_5_3"
+      ]
+    },
+    {
+      "id": "lesson.plasma_membrane.claim.proton",
+      "text": "A proton pump can use ATP to build an H⁺ gradient, and H⁺ coming back through a shared carrier can bring in a solute against its gradient.",
+      "sources": [
+        "os_bio_5_3"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "What needs a door",
+      "teach": [
+        "The middle of a membrane is oily. Small nonpolar molecules, such as O₂, dissolve in it and slip through.",
+        "An ion is different. Water molecules cling to its charge, and the oily middle has nothing to replace them. So a charge keeps out even a very small particle. Ions, sugars and amino acids cross mainly through proteins."
+      ],
+      "claims": [
+        "lesson.plasma_membrane.claim.core"
+      ],
+      "question": {
+        "id": "lesson.plasma_membrane.one_lost_proton",
+        "scenario": "A small drug is uncharged when it holds on to one H⁺, and negative when it loses it. The same concentration is added to two dishes of droplets. Each droplet is wrapped in a plain lipid bilayer with no proteins.",
+        "prompt": "Dish 1 is acidic, and nearly every molecule of the drug has kept its H⁺. Dish 2 is neutral, and nearly every molecule has lost it. In which dish does the drug enter the droplets faster?",
+        "options": {
+          "a": "Dish 2, because the drug is smaller without its H⁺",
+          "b": "Dish 2, because the lipid heads attract the charged drug",
+          "c": "Dish 1, because the drug there has no charge",
+          "d": "Neither, because it is the same drug at the same concentration"
+        },
+        "key": "c",
+        "hint": "What does losing an H⁺ do to the charge on the molecule? Then picture the middle of the membrane.",
+        "replies": {
+          "a": "Not quite. It is smaller, but only by one H⁺. Ions much smaller than this drug are still held back. What else changed when the H⁺ left?",
+          "b": "Not quite. A charged molecule may well sit near the heads, which face the water. But it still has to get through the middle. What is the middle like?",
+          "c": "Yes. With its H⁺, the drug is neutral, so it can pass through the oily middle. Without it, the drug is a negative ion and mostly stays out. One H⁺ changes how the whole molecule crosses.",
+          "d": "Not quite. The drug and its concentration do match. But the two dishes don't hold it in the same form. Compare the charge in each."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "A door doesn't push",
+      "teach": [
+        "Some membrane proteins simply give a substance a way through. Channels are open paths. Carriers bind the substance, change shape and let it go on the other side.",
+        "A path alone doesn't decide the direction. Molecules wander both ways at random, and more of them leave the crowded side because more of them are there. So net movement from high to low is free, with or without a protein. Net movement from low to high needs energy. To tell which you have, compare the two sides."
+      ],
+      "claims": [
+        "lesson.plasma_membrane.claim.facilitated",
+        "lesson.plasma_membrane.claim.uphill"
+      ],
+      "question": {
+        "id": "lesson.plasma_membrane.three_solutes",
+        "scenario": "Three uncharged solutes cross a cell's membrane, and only through proteins. The table gives their concentrations at one moment and the direction of net movement.",
+        "table": {
+          "columns": [
+            "Solute",
+            "Outside",
+            "Inside",
+            "Net movement"
+          ],
+          "rows": [
+            [
+              "P",
+              "10 mM",
+              "2 mM",
+              "Into the cell"
+            ],
+            [
+              "Q",
+              "2 mM",
+              "10 mM",
+              "Into the cell"
+            ],
+            [
+              "R",
+              "2 mM",
+              "10 mM",
+              "Out of the cell"
+            ]
+          ]
+        },
+        "prompt": "For which of these must the cell supply energy?",
+        "options": {
+          "a": "P and Q, because the cell is bringing both of them in",
+          "b": "Q only, because it moves toward its higher concentration",
+          "c": "R only, because the cell is pushing it out",
+          "d": "P, Q and R, because all of them cross by a protein"
+        },
+        "key": "b",
+        "hint": "For each row, ask whether the arrow runs from high to low or from low to high.",
+        "replies": {
+          "a": "Not quite. Both do go in. But going in can be downhill or uphill. Compare the two concentrations for each one.",
+          "b": "Yes. Q goes from 2 mM to 10 mM, which is uphill. P and R both go from high to low, so they only need a way through. Inward or outward makes no difference, and neither does needing a protein.",
+          "c": "Not quite. Leaving can happen without a push. Where is there more R, inside or outside?",
+          "d": "Not quite. A protein can be just a path. Look past the protein and compare the concentrations on the two sides."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "An ion feels two pulls",
+      "teach": [
+        "Concentration was the whole story for those solutes because they had no charge. An ion also feels the voltage. The inside of a living cell is negative, so it attracts positive ions and repels negative ones.",
+        "So ask twice: which way does concentration pull, and which way does voltage pull? If they agree, you have the answer. If they disagree, the stronger one wins, and you need more numbers."
+      ],
+      "worked_example": [
+        "A cell's inside is negative. The positive ion M⁺ is at 50 mM outside and 5 mM inside. Which direction is free?",
+        "Concentration: there is more outside, so it pulls M⁺ in.",
+        "Voltage: the inside is negative and M⁺ is positive, so it pulls M⁺ in too.",
+        "Both pulls agree. M⁺ can enter through an open channel for free. Sending M⁺ back out is against both pulls, so that takes energy."
+      ],
+      "claims": [
+        "lesson.plasma_membrane.claim.two_pulls",
+        "lesson.plasma_membrane.claim.uphill",
+        "lesson.plasma_membrane.claim.facilitated"
+      ],
+      "question": {
+        "id": "lesson.plasma_membrane.equal_but_charged",
+        "prompt": "A cell's inside is negative. The negative ion X⁻ is at 20 mM on both sides of the membrane. The cell brings in more X⁻. At that moment, does this take energy?",
+        "options": {
+          "a": "No, because the concentrations are equal on both sides",
+          "b": "No, because the voltage pulls X⁻ into the cell",
+          "c": "Yes, because ions always need energy to cross a membrane",
+          "d": "Yes, because the voltage pushes X⁻ out of the cell"
+        },
+        "key": "d",
+        "hint": "With equal concentrations, one of the two pulls is zero. What does the other one do to a negative ion?",
+        "replies": {
+          "a": "Not quite. Equal concentrations take away one pull. X⁻ has a charge, though, so there is a second pull to check.",
+          "b": "Not quite. You checked the right pull. Now check its direction: how do two negative charges act on each other?",
+          "c": "Not quite. Ions do need a protein. But they can cross for free when they go downhill, as M⁺ did in the example. What makes this trip different?",
+          "d": "Yes. The concentrations don't pull either way, but the negative inside repels X⁻. Going in is uphill, so it costs energy. For an ion, equal concentrations don't mean balance."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "One trip can pay for another",
+      "teach": [
+        "Energy for an uphill trip can come straight from ATP. That is primary active transport. A pump that does this can build a steep gradient.",
+        "That gradient is itself a store of energy. Some carriers move two substances only as a pair. If one goes downhill, it can drive the other uphill, and the carrier never touches ATP. This is secondary active transport. It works only if the downhill trip gives at least as much as the uphill trip takes. A bigger concentration ratio gives more."
+      ],
+      "claims": [
+        "lesson.plasma_membrane.claim.primary",
+        "lesson.plasma_membrane.claim.secondary",
+        "lesson.plasma_membrane.claim.directions"
+      ],
+      "question": {
+        "id": "lesson.plasma_membrane.four_swaps",
+        "scenario": "A carrier swaps one S coming in for one T going out. Both are uncharged, and the carrier doesn't use ATP. The table shows four cells, in mM.",
+        "table": {
+          "columns": [
+            "Cell",
+            "S outside",
+            "S inside",
+            "T outside",
+            "T inside"
+          ],
+          "rows": [
+            [
+              "1",
+              "10",
+              "40",
+              "50",
+              "5"
+            ],
+            [
+              "2",
+              "40",
+              "10",
+              "2",
+              "80"
+            ],
+            [
+              "3",
+              "10",
+              "40",
+              "2",
+              "80"
+            ],
+            [
+              "4",
+              "10",
+              "40",
+              "20",
+              "20"
+            ]
+          ]
+        },
+        "prompt": "In which cell can this carrier bring S in against its gradient?",
+        "options": {
+          "a": "Cell 1",
+          "b": "Cell 2",
+          "c": "Cell 3",
+          "d": "Cell 4"
+        },
+        "key": "c",
+        "hint": "Look for two things in one row: S going uphill as it enters, and T going downhill as it leaves.",
+        "replies": {
+          "a": "Not quite. S would go uphill here, as the question asks. Now follow T: does leaving this cell take T downhill or uphill?",
+          "b": "Not quite. T has a steep way out, so the swap would run. But check S. Is entering this cell uphill for it?",
+          "c": "Yes. S goes in from 10 to 40 mM, which is uphill by a ratio of 4. T goes out from 80 to 2 mM, which is downhill by a ratio of 40. T's trip more than pays for S's, and the carrier uses no ATP.",
+          "d": "Not quite. S would have to go uphill here. What would pay for it? Compare T on the two sides."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Small nonpolar molecules slip through the lipid. Ions and most polar molecules need a protein.",
+    "Needing a protein tells you nothing about cost. Direction does: downhill is free, and uphill needs energy.",
+    "For an ion, check two pulls: concentration and voltage.",
+    "Uphill trips are paid for by ATP directly, or by another substance going downhill through the same carrier."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.plasma_membrane.claim.proton",
+        "lesson.plasma_membrane.claim.secondary",
+        "lesson.plasma_membrane.claim.two_pulls"
+      ],
+      "question": {
+        "id": "lesson.plasma_membrane.root_and_mineral",
+        "scenario": "A root cell holds 5 mM of a mineral ion, N⁻. The soil water holds 0.1 mM. The cell's inside is negative. A carrier that doesn't split ATP brings in N⁻ together with H⁺, and there is more H⁺ outside than inside.",
+        "prompt": "What supplies the energy that brings N⁻ in through this carrier?",
+        "options": {
+          "a": "H⁺ moving in, which both of its pulls favor",
+          "b": "N⁻ moving in, which its concentration difference favors",
+          "c": "N⁻ moving in, which the voltage across the membrane favors",
+          "d": "ATP, which the carrier itself splits each time it moves N⁻"
+        },
+        "key": "a",
+        "hint": "Check both pulls on each ion. Which of the two is going downhill?",
+        "replies": {
+          "a": "Yes. There is more H⁺ outside, and the negative inside attracts it. So H⁺ goes down both pulls and carries N⁻ up against both of its own. The cell spends ATP elsewhere, to pump H⁺ back out.",
+          "b": "Not quite. Compare the two values again: 0.1 mM in the soil and 5 mM in the cell. Which way does that difference pull N⁻?",
+          "c": "Not quite. N⁻ is negative, and so is the inside of the cell. What does that do to N⁻? Then look at its partner.",
+          "d": "Not quite. ATP does matter to this cell, but the scenario says that the carrier doesn't split it. Something else must be moving downhill through the carrier."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.plasma_membrane.claim.facilitated",
+        "lesson.plasma_membrane.claim.uphill"
+      ],
+      "question": {
+        "id": "lesson.plasma_membrane.yeast_without_atp",
+        "scenario": "A yeast cell holds 30 mM of an uncharged solute, and the liquid around it holds 3 mM. The solute leaves the cell, and it can cross only through one membrane protein.",
+        "prompt": "A drug then uses up all of the cell's ATP. The protein itself isn't damaged. What happens to the solute in the next few seconds?",
+        "options": {
+          "a": "It stops crossing, because a membrane protein needs ATP",
+          "b": "It keeps leaving, because it is moving down its gradient",
+          "c": "It starts to enter, because nothing is pushing it out now",
+          "d": "It leaves through the lipid instead, because the pump is off"
+        },
+        "key": "b",
+        "hint": "Was the solute going uphill or downhill before the drug was added?",
+        "replies": {
+          "a": "Not quite. Some membrane proteins do use ATP. Did this one need to? Compare 30 mM with 3 mM.",
+          "b": "Yes. The solute goes from 30 mM to 3 mM, so the protein only has to give it a path. Running out of ATP doesn't close that path. An uphill trip would have needed energy.",
+          "c": "Not quite. This assumes that a push was sending it out. What would 30 mM inside and 3 mM outside do with no push at all?",
+          "d": "Not quite. The scenario says that it crosses only through the protein. Ask what that protein was doing: pushing, or giving a path?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "2a.crossing_unaided",
+    "2a.passive_with_a_protein",
+    "2a.electrochemical_gradient",
+    "2a.primary_vs_secondary",
+    "2a.opposite_direction_carrier",
+    "2a.pump_ion_ratio"
+  ]
+}

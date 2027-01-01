@@ -1,0 +1,324 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.cytoskeleton",
+  "category": "2A",
+  "topic": "cytoskeleton",
+  "title": "What does the pulling?",
+  "minutes": 9,
+  "goal": "Look at a movement in a cell, name what moves and what stays put, and say which way it goes.",
+  "mix_up": "Thinking that the filaments of the cytoskeleton do the moving themselves, when most often a motor protein walks along them.",
+  "conventions": [
+    "Filaments can also push or pull by growing and shrinking, as when a cell crawls. This lesson is only about motor proteins.",
+    "Most kinesins walk toward the plus end. The few exceptions are left out."
+  ],
+  "sources": [
+    {
+      "id": "os_bio_4_5",
+      "title": "Biology 2e, 4.5 The Cytoskeleton",
+      "url": "https://openstax.org/books/biology-2e/pages/4-5-the-cytoskeleton"
+    },
+    {
+      "id": "os_ap_10_3",
+      "title": "Anatomy and Physiology 2e, 10.3 Muscle Fiber Contraction and Relaxation",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-3-muscle-fiber-contraction-and-relaxation"
+    },
+    {
+      "id": "os_bio_38_4",
+      "title": "Biology 2e, 38.4 Muscle Contraction and Locomotion",
+      "url": "https://openstax.org/books/biology-2e/pages/38-4-muscle-contraction-and-locomotion"
+    },
+    {
+      "id": "wp_kinesin",
+      "title": "Kinesin (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Kinesin"
+    },
+    {
+      "id": "wp_axoneme",
+      "title": "Axoneme (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Axoneme"
+    },
+    {
+      "id": "lt_motors",
+      "title": "Cells - Molecules and Mechanisms, 12.6: Transport on the Cytoskeleton (LibreTexts)",
+      "url": "https://bio.libretexts.org/Bookshelves/Cell_and_Molecular_Biology/Book%3A_Cells_-_Molecules_and_Mechanisms_(Wong)/12%3A_Cytoskeleton/12.06%3A_Transport_on_the_Cytoskeleton"
+    },
+    {
+      "id": "lt_cytoskeleton",
+      "title": "Basic Cell and Molecular Biology, 18.3: The Molecular Structure and Sub-Cellular Organization of Cytoskeletal Components (LibreTexts)",
+      "url": "https://bio.libretexts.org/Bookshelves/Cell_and_Molecular_Biology/Book%3A_Basic_Cell_and_Molecular_Biology_(Bergtrom)/18%3A_The_Cytoskeleton_and_Cell_Motility/18.03%3A_The_Molecular_Structure_and_Sub-Cellular_Organization_of_Cytoskeletal_Components"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.cytoskeleton.claim.tracks",
+      "text": "Microtubules and actin filaments are tracks. Vesicles move along microtubules, and the motor myosin moves on actin.",
+      "sources": [
+        "os_bio_4_5"
+      ]
+    },
+    {
+      "id": "lesson.cytoskeleton.claim.motors_atp",
+      "text": "Kinesin and dynein are motors that walk along microtubules, and they are powered by splitting ATP.",
+      "sources": [
+        "wp_kinesin",
+        "lt_motors"
+      ]
+    },
+    {
+      "id": "lesson.cytoskeleton.claim.ends",
+      "text": "A microtubule's two ends differ. Kinesins generally walk toward the plus end, near the cell's edge, and dyneins toward the minus end, near its center.",
+      "sources": [
+        "lt_motors",
+        "wp_kinesin"
+      ]
+    },
+    {
+      "id": "lesson.cytoskeleton.claim.pulled_filament",
+      "text": "When myosin is held in place, its heads pull the actin filament past it. This takes ATP.",
+      "sources": [
+        "os_ap_10_3",
+        "os_bio_38_4"
+      ]
+    },
+    {
+      "id": "lesson.cytoskeleton.claim.same_length",
+      "text": "As a muscle shortens, its filaments slide past one another and keep their length.",
+      "sources": [
+        "os_bio_38_4"
+      ]
+    },
+    {
+      "id": "lesson.cytoskeleton.claim.cilium",
+      "text": "In a cilium or flagellum, dynein fixed to one microtubule doublet walks along the next. The doublets slide, and links limit the sliding, so the whole structure bends.",
+      "sources": [
+        "wp_axoneme",
+        "lt_cytoskeleton"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "A track and a walker",
+      "teach": [
+        "A microtubule is a good track, but a track doesn't carry anything by itself. A vesicle moves when a motor protein holds it with one end and steps along the microtubule with the other.",
+        "Each step needs energy. The motor splits ATP, and that changes its shape, so one foot lets go and lands farther along. So directed transport needs three things: a track, a motor and ATP."
+      ],
+      "claims": [
+        "lesson.cytoskeleton.claim.tracks",
+        "lesson.cytoskeleton.claim.motors_atp"
+      ],
+      "question": {
+        "id": "lesson.cytoskeleton.vesicles_sitting_still",
+        "scenario": "Researchers put purified microtubules in a dish of salt solution. They add vesicles with the motor kinesin attached. The vesicles stick to the microtubules but stay where they land.",
+        "prompt": "What should the researchers add to make the vesicles travel along the microtubules?",
+        "options": {
+          "a": "Free tubulin, so that the microtubules keep growing",
+          "b": "Actin filaments, so that the kinesin can pull on them",
+          "c": "ATP, so that the kinesin can change shape and step",
+          "d": "Myosin, so that there is a motor to move the vesicles"
+        },
+        "key": "c",
+        "hint": "List what this kind of movement needs. Which parts are already in the dish?",
+        "replies": {
+          "a": "Not quite. Growth would make the tracks longer. But these vesicles are already sitting on a track. What do their motors lack?",
+          "b": "Not quite. Actin is a track for a different motor, myosin. Kinesin already has its own kind of track here.",
+          "c": "Yes. The track and the motor are there, and the motor is even holding on. Without ATP it can grip but not step. A motor with no fuel acts like a clamp.",
+          "d": "Not quite. A motor is needed, and one is already attached to the vesicles. What else does a motor need before it can step?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Tracks have a direction",
+      "teach": [
+        "A microtubule's two ends are different. In many cells, the minus ends are gathered near the nucleus and the plus ends point outward to the cell's edge.",
+        "A motor fits onto the track only one way round, so it always faces the same end. Most kinesins walk toward the plus end, so they carry cargo outward. Dynein walks toward the minus end, so it carries cargo inward. The motor sets the direction, not the cargo."
+      ],
+      "claims": [
+        "lesson.cytoskeleton.claim.ends",
+        "lesson.cytoskeleton.claim.motors_atp"
+      ],
+      "question": {
+        "id": "lesson.cytoskeleton.granules_without_dynein",
+        "scenario": "In a cell, every plus end is at the edge. Granules are carried out by kinesin and back by dynein, again and again, and are spread through the cell.",
+        "prompt": "A drug now stops dynein only. Where will most of the granules be after an hour?",
+        "options": {
+          "a": "Near the nucleus, because that is where the tracks begin",
+          "b": "Near the cell's edge, because only outward trips still run",
+          "c": "Spread evenly, because the granules now just drift",
+          "d": "Exactly where they were, because the motors work as a pair"
+        },
+        "key": "b",
+        "hint": "Which trip can still happen, and which can't?",
+        "replies": {
+          "a": "Not quite. The tracks do start there. But which motor brings cargo back to that end?",
+          "b": "Yes. Kinesin keeps carrying granules toward the plus ends, and nothing brings them back. So they pile up at the edge. Blocking one direction doesn't freeze the cargo, it strands it.",
+          "c": "Not quite. Granules this large hardly drift in a crowded cell. And one of the two motors isn't blocked. What will it do?",
+          "d": "Not quite. The two motors do take turns with the same cargo. But each walks by itself. Does stopping one stop the other?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "If the motor can't move, the track does",
+      "teach": [
+        "Walking is a push between two things, the motor and the track. Which one moves depends on which one is held in place. Think of someone walking on a log that floats in water: they step forward, and the log slides back.",
+        "In muscle, the myosin motors are bundled together into a thick filament. Their heads step along the thin actin filaments, and the actin slides. Neither filament gets shorter. They overlap more, so the muscle does."
+      ],
+      "worked_example": [
+        "Kinesin walks toward a microtubule's plus end. Compare two setups, both with ATP.",
+        "Setup 1: the microtubule is glued to glass, and the kinesin is loose. The track can't move, so the kinesin travels toward the plus end.",
+        "Setup 2: the kinesin is glued to glass, and the microtubule is loose. The kinesin still steps toward the plus end, but it can't go anywhere. Each step pushes the microtubule the other way.",
+        "So in setup 2, the microtubule slides with its minus end in front. Same motor, same steps, but something else moves."
+      ],
+      "claims": [
+        "lesson.cytoskeleton.claim.pulled_filament",
+        "lesson.cytoskeleton.claim.same_length",
+        "lesson.cytoskeleton.claim.ends",
+        "lesson.cytoskeleton.claim.motors_atp"
+      ],
+      "question": {
+        "id": "lesson.cytoskeleton.myosin_on_glass",
+        "prompt": "Myosin molecules are glued by their tails to a glass slide, with their heads free. Loose actin filaments are laid on top, and ATP is added. What will a microscope show?",
+        "options": {
+          "a": "Actin filaments that shrink until they are gone",
+          "b": "Myosin molecules that travel across the slide",
+          "c": "No movement, because nothing here is alive",
+          "d": "Actin filaments that glide across the slide"
+        },
+        "key": "d",
+        "hint": "The heads will try to step. Which of the two, myosin or actin, is free to move?",
+        "replies": {
+          "a": "Not quite. Filaments can come apart, but that isn't what a motor does to them. Look back at what happens to filament length when a muscle shortens.",
+          "b": "Not quite. Myosin is the one that steps, so this is tempting. But what is holding its tails?",
+          "c": "Not quite. These are only proteins, but a motor needs just a track and ATP to step. Both are here. What is free to move when it does?",
+          "d": "Yes. The heads grip the actin and step, but their tails are glued down. So the track is the part that moves. This is how muscle works too: fixed motors pull filaments past them."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "From sliding to beating",
+      "teach": [
+        "A cilium or flagellum has a ring of paired microtubules running along its length. Dynein is fixed to each pair and reaches over to the next one. When it steps, it tries to slide the neighbor along.",
+        "The pairs are linked to one another, so they can't slide far. Push two strips of paper past each other while you pinch them together at one end, and they curve. In the same way, sliding becomes bending."
+      ],
+      "claims": [
+        "lesson.cytoskeleton.claim.cilium",
+        "lesson.cytoskeleton.claim.same_length"
+      ],
+      "question": {
+        "id": "lesson.cytoskeleton.links_missing",
+        "scenario": "Two mutant algae can't swim. The table shows what is normal in their flagella. Mutant 1's flagella stay straight and still.",
+        "table": {
+          "columns": [
+            "Part",
+            "Mutant 1",
+            "Mutant 2"
+          ],
+          "rows": [
+            [
+              "Paired microtubules",
+              "Normal",
+              "Normal"
+            ],
+            [
+              "Dynein",
+              "Missing",
+              "Normal"
+            ],
+            [
+              "Links between the pairs",
+              "Normal",
+              "Missing"
+            ],
+            [
+              "ATP",
+              "Normal",
+              "Normal"
+            ]
+          ]
+        },
+        "prompt": "What should mutant 2's flagella do, and why?",
+        "options": {
+          "a": "Nothing, because dynein can't step without the links",
+          "b": "Beat as usual, because dynein is the part that bends them",
+          "c": "Slide apart without beating well, because nothing limits the sliding",
+          "d": "Get shorter, because the links keep the microtubules long"
+        },
+        "key": "c",
+        "hint": "Take the two jobs one at a time. What makes the pairs slide? What turns that into a curve?",
+        "replies": {
+          "a": "Not quite. Dynein grips the next pair and uses ATP. Does either of those depend on the links? Look at what is normal in mutant 2.",
+          "b": "Not quite. Dynein does supply the force. But on its own, stepping only slides one pair along another. What stops them from simply sliding apart?",
+          "c": "Yes. Dynein still steps, so the pairs still move past each other. Without links, that movement isn't turned into a proper bend. It takes both a motor and something that holds on.",
+          "d": "Not quite. The links join pairs to each other. Do they have anything to do with length? Think about what dynein will do to pairs that aren't joined."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "A filament is usually a track. A motor protein does the walking, and ATP powers each step.",
+    "Most kinesins walk toward the plus end, outward in many cells. Dynein walks toward the minus end.",
+    "If the motor is held still, the filament slides instead. That is how muscle shortens.",
+    "In a cilium, dynein makes microtubules slide, and the links between them turn sliding into bending."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.cytoskeleton.claim.ends",
+        "lesson.cytoskeleton.claim.motors_atp"
+      ],
+      "question": {
+        "id": "lesson.cytoskeleton.in_from_the_tip",
+        "prompt": "A virus particle enters a nerve cell at the far tip of its axon. Plus ends point toward that tip. The particle reaches the cell body, near the nucleus, much faster than drifting allows. Which motor is most likely carrying it?",
+        "options": {
+          "a": "Dynein, because the cell body lies toward the minus ends",
+          "b": "Kinesin, because the virus entered near the plus ends",
+          "c": "Kinesin, because long trips along an axon always use it",
+          "d": "Myosin, because a virus particle has no motor of its own"
+        },
+        "key": "a",
+        "hint": "First find which end of the microtubules the particle is heading for.",
+        "replies": {
+          "a": "Yes. Plus ends point to the tip, so the way to the cell body is toward the minus ends. That is dynein's direction. Cargo made in the cell body goes the other way, on kinesin.",
+          "b": "Not quite. It does start near the plus ends. But a motor is chosen by where the cargo is heading, not where it starts. Which end is it heading for?",
+          "c": "Not quite. Kinesin does make long trips in axons. In which direction does it walk?",
+          "d": "Not quite. The particle does need to borrow a motor. But which kind of track does myosin use, and which kind is described here?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.cytoskeleton.claim.ends",
+        "lesson.cytoskeleton.claim.pulled_filament"
+      ],
+      "question": {
+        "id": "lesson.cytoskeleton.two_ends_alike",
+        "prompt": "Engineers build a strong protein fiber whose two ends are exactly alike, and a motor that can bind it and step along it. They want the fiber to carry every vesicle to the same end. What is the main problem?",
+        "options": {
+          "a": "The fiber is too strong to shorten and pull the vesicles in",
+          "b": "The motor will use up the fiber as it splits ATP",
+          "c": "The vesicles will be too heavy for a single motor to carry",
+          "d": "The motor has no way to tell one direction from the other"
+        },
+        "key": "d",
+        "hint": "On a microtubule, what makes a motor always step the same way?",
+        "replies": {
+          "a": "Not quite. Tracks don't need to shorten. What is it about a real track that gives the motor a direction?",
+          "b": "Not quite. ATP is the fuel, and the track isn't consumed. Think about direction instead. What would a motor meet at each end?",
+          "c": "Not quite. Nothing here says so, and motors carry large cargo in cells. Look at what is unusual about this fiber.",
+          "d": "Yes. On a microtubule, the ends differ, so the motor fits only one way round. On this fiber it could land either way, and some vesicles would go left and others right. A one-way track needs two different ends."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "2a.three_filaments",
+    "2a.hollow_tube_protein",
+    "2a.cilium_motor",
+    "2a.microtubule_organizer"
+  ]
+}

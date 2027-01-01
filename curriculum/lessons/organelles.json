@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.organelles",
+  "category": "2A",
+  "topic": "organelles",
+  "title": "How does a new protein find its place?",
+  "minutes": 8,
+  "goal": "Predict where a newly made protein ends up, and explain what an experiment says about how it got there.",
+  "mix_up": "Thinking that every new protein travels through the rough ER and the Golgi, or that each organelle makes its own proteins.",
+  "conventions": [
+    "“Address” here means a signal sequence: a stretch of a protein's own amino acids that transport proteins recognize.",
+    "The sugar tag that the Golgi adds to lysosomal enzymes works differently and is left out."
+  ],
+  "sources": [
+    {
+      "id": "os_bio_15_5",
+      "title": "Biology 2e, 15.5 Ribosomes and Protein Synthesis",
+      "url": "https://openstax.org/books/biology-2e/pages/15-5-ribosomes-and-protein-synthesis"
+    },
+    {
+      "id": "os_ap_3_2",
+      "title": "Anatomy and Physiology 2e, 3.2 The Cytoplasm and Cellular Organelles",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-2-the-cytoplasm-and-cellular-organelles"
+    },
+    {
+      "id": "wp_targeting",
+      "title": "Protein targeting (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Protein_targeting"
+    },
+    {
+      "id": "lt_traffic",
+      "title": "Basic Cell and Molecular Biology, 17.5: Directing the Traffic of Proteins in Cells (LibreTexts)",
+      "url": "https://bio.libretexts.org/Bookshelves/Cell_and_Molecular_Biology/Book%3A_Basic_Cell_and_Molecular_Biology_(Bergtrom)/17%3A_Membrane_Function/17.05%3A_Directing_the_Traffic_of_Proteins_in_Cells"
+    },
+    {
+      "id": "lt_wong",
+      "title": "Cells - Molecules and Mechanisms, 11.2: Protein Trafficking (LibreTexts)",
+      "url": "https://bio.libretexts.org/Bookshelves/Cell_and_Molecular_Biology/Book%3A_Cells_-_Molecules_and_Mechanisms_(Wong)/11%3A_Protein_Modification_and_Trafficking/11.02%3A_Protein_Trafficking"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.organelles.claim.address",
+      "text": "A signal sequence is a short stretch of a protein. It sends the protein to a particular compartment.",
+      "sources": [
+        "os_bio_15_5"
+      ]
+    },
+    {
+      "id": "lesson.organelles.claim.cytosol_start",
+      "text": "Almost all proteins are coded in the nucleus and made by ribosomes in the cytosol. Mitochondria make a few of their own.",
+      "sources": [
+        "lt_traffic",
+        "wp_targeting"
+      ]
+    },
+    {
+      "id": "lesson.organelles.claim.no_address",
+      "text": "A protein with no signal sequence stays in the cytosol.",
+      "sources": [
+        "wp_targeting",
+        "lt_wong"
+      ]
+    },
+    {
+      "id": "lesson.organelles.claim.er_route",
+      "text": "An ER signal is recognized as soon as it leaves the ribosome. The ribosome is brought to the ER, and the protein enters as it is made.",
+      "sources": [
+        "os_bio_15_5"
+      ]
+    },
+    {
+      "id": "lesson.organelles.claim.same_ribosomes",
+      "text": "Free and ER-bound ribosomes are the same. They differ in which protein they are making at the time.",
+      "sources": [
+        "wp_targeting",
+        "lt_traffic"
+      ]
+    },
+    {
+      "id": "lesson.organelles.claim.er_destinations",
+      "text": "Proteins that enter the rough ER mostly go on to the Golgi, which ships them to membranes, lysosomes or the outside.",
+      "sources": [
+        "os_ap_3_2"
+      ]
+    },
+    {
+      "id": "lesson.organelles.claim.direct",
+      "text": "Proteins for the nucleus, mitochondria and peroxisomes are usually finished in the cytosol first, and then brought in by their own signals.",
+      "sources": [
+        "wp_targeting",
+        "lt_traffic"
+      ]
+    },
+    {
+      "id": "lesson.organelles.claim.moved_signal",
+      "text": "Adding a peroxisome signal to a protein of the cytosol is enough to send it to peroxisomes.",
+      "sources": [
+        "wp_targeting",
+        "lt_wong"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "The address is in the protein",
+      "teach": [
+        "Nearly every protein starts the same way, on a ribosome in the cytosol. What happens next depends on the protein's own amino acids. A certain stretch of them can work as an address.",
+        "Other proteins in the cell bind that stretch and bring the protein to the matching organelle. If a protein has no address, nothing binds it and nothing carries it. It just stays where it was made."
+      ],
+      "claims": [
+        "lesson.organelles.claim.address",
+        "lesson.organelles.claim.cytosol_start",
+        "lesson.organelles.claim.no_address"
+      ],
+      "question": {
+        "id": "lesson.organelles.address_cut_off",
+        "prompt": "An enzyme that repairs DNA is too large to drift through the nuclear pores by itself. Researchers cut off its address but leave its repair part working. Where will new copies of it collect?",
+        "options": {
+          "a": "In the nucleus, because that is where the DNA is",
+          "b": "In the rough ER, because it handles lost proteins",
+          "c": "In the cytosol, because nothing carries it any further",
+          "d": "Outside the cell, because the cell doesn't need it"
+        },
+        "key": "c",
+        "hint": "What normally happens when a transport protein finds the address? Now take that step away.",
+        "replies": {
+          "a": "Not quite. The enzyme's work is there, but DNA doesn't reach out and bring it in. What did the missing part use to do?",
+          "b": "Not quite. The ER isn't a stop for proteins without an address. Entering it takes an address too. Where was this enzyme made?",
+          "c": "Yes. It is made in the cytosol, and no transport protein can bind it. It could still repair DNA if it got there. Being able to do a job and being taken to it are separate things.",
+          "d": "Not quite. Leaving the cell is a journey as well, and a protein needs the right address to start it. What happens to a protein with no address at all?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "One address is read early",
+      "teach": [
+        "The address for the rough ER is read while the protein is still being made. As soon as it sticks out of the ribosome, the whole ribosome is brought to the ER, and the growing protein is threaded inside.",
+        "From there, vesicles can take it to the Golgi, and then to a membrane, a lysosome or the outside. So “rough” ER isn't rough because it has special ribosomes. They are ordinary ones that happen to be making a protein with this address."
+      ],
+      "claims": [
+        "lesson.organelles.claim.er_route",
+        "lesson.organelles.claim.same_ribosomes",
+        "lesson.organelles.claim.er_destinations",
+        "lesson.organelles.claim.no_address"
+      ],
+      "question": {
+        "id": "lesson.organelles.next_message",
+        "prompt": "A ribosome on the rough ER finishes a protein for export and lets go. The next mRNA it picks up codes for a protein with no address. Where will it make that protein?",
+        "options": {
+          "a": "On the ER, because this ribosome is built to work there",
+          "b": "In the cytosol, because nothing brings it back to the ER",
+          "c": "In the Golgi, because that is the next stop after the ER",
+          "d": "In the nucleus, because that is where the mRNA is made"
+        },
+        "key": "b",
+        "hint": "What held this ribosome to the ER the first time, the ribosome itself or what it was making?",
+        "replies": {
+          "a": "Not quite. It did work there a moment ago. But is there anything about the ribosome itself that is different from the others?",
+          "b": "Yes. The first protein's address brought the ribosome to the ER. The new protein has none, so the ribosome stays free. The same ribosome can work in both places.",
+          "c": "Not quite. The Golgi is the next stop for the finished protein, which travels in a vesicle. Does the ribosome go along with it?",
+          "d": "Not quite. mRNA is copied in the nucleus, but it leaves before it is read. Ask what could pull this ribosome anywhere at all."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Three organelles that skip the ER",
+      "teach": [
+        "Proteins for the nucleus, mitochondria and peroxisomes mostly don't use the ER or the Golgi. Free ribosomes make them from start to finish. Only then is the address read, and the protein goes straight in from the cytosol.",
+        "This may seem odd for mitochondria, which have DNA and ribosomes of their own. But those make only a few of their proteins. Genes in the nucleus code for the rest."
+      ],
+      "worked_example": [
+        "A cell makes an enzyme that belongs inside peroxisomes. Trace its path.",
+        "Where is it made? Like nearly all proteins, on a ribosome in the cytosol.",
+        "Does it have an ER address? No. So the ribosome stays free and finishes the enzyme there.",
+        "Does it have another address? Yes, one for peroxisomes. A transport protein binds it and brings it to a peroxisome.",
+        "The path is cytosol, then peroxisome. It never enters the ER or the Golgi."
+      ],
+      "claims": [
+        "lesson.organelles.claim.direct",
+        "lesson.organelles.claim.cytosol_start",
+        "lesson.organelles.claim.er_destinations"
+      ],
+      "question": {
+        "id": "lesson.organelles.mitochondrial_ribosomes_off",
+        "prompt": "A drug stops the ribosomes inside mitochondria. It doesn't affect the ribosomes in the cytosol. Over the next few hours, what happens to the supply of new proteins in the mitochondria?",
+        "options": {
+          "a": "All of it stops, because mitochondria make their own proteins",
+          "b": "None of it stops, because all their proteins come from outside",
+          "c": "Most of it stops, because vesicles can't reach the mitochondria",
+          "d": "A small part stops, because only a few are made inside"
+        },
+        "key": "d",
+        "hint": "Sort the proteins of a mitochondrion by where they were made. Which group does the drug touch?",
+        "replies": {
+          "a": "Not quite. They make some of their own. Look again at where the rest of their proteins come from.",
+          "b": "Not quite. Most do come from outside. But why would mitochondria have ribosomes at all, if that were true of every protein?",
+          "c": "Not quite. These proteins don't come in vesicles, and the drug doesn't act on vesicles. Which ribosomes does it act on, and what do those make?",
+          "d": "Yes. The few proteins made inside are missing, and the many made in the cytosol still arrive. That small part can still matter a great deal, since a complex that lacks one piece may not work."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Needed, or enough?",
+      "teach": [
+        "How could you show that a stretch of amino acids is an address? You could cut it off and see whether the protein gets lost. That shows that the stretch is needed.",
+        "But a protein can get lost for other reasons. Cutting may have damaged it. A stronger test is to attach the stretch to a protein that normally stays in the cytosol. If that protein now travels, the stretch was enough to send it."
+      ],
+      "claims": [
+        "lesson.organelles.claim.address",
+        "lesson.organelles.claim.no_address",
+        "lesson.organelles.claim.moved_signal"
+      ],
+      "question": {
+        "id": "lesson.organelles.enough_alone",
+        "scenario": "Protein M belongs in mitochondria, and protein C belongs in the cytosol. M contains a stretch called S. Researchers make four versions and look for each in cells.",
+        "table": {
+          "columns": [
+            "Row",
+            "Protein made",
+            "Where it is found"
+          ],
+          "rows": [
+            [
+              "1",
+              "M, unchanged",
+              "Mitochondria"
+            ],
+            [
+              "2",
+              "M without S",
+              "Cytosol"
+            ],
+            [
+              "3",
+              "C, unchanged",
+              "Cytosol"
+            ],
+            [
+              "4",
+              "C with S attached",
+              "Mitochondria"
+            ]
+          ]
+        },
+        "prompt": "Which result best shows that stretch S is enough to send a protein to mitochondria?",
+        "options": {
+          "a": "Row 1",
+          "b": "Row 2",
+          "c": "Row 3",
+          "d": "Row 4"
+        },
+        "key": "d",
+        "hint": "“Enough” means that adding S is all it takes. Which row changes a protein by adding S and nothing else?",
+        "replies": {
+          "a": "Not quite. This row shows where M normally goes. But M has many other stretches besides S. How would you rule those out?",
+          "b": "Not quite. This is real evidence, but for a different claim. It shows that M fails without S. Would S work for a protein that isn't M?",
+          "c": "Not quite. This row matters as a comparison: it shows that C doesn't go to mitochondria by itself. What happens once S is added?",
+          "d": "Yes. C normally stays in the cytosol, as row 3 shows. The only change was adding S, and now C goes to mitochondria. Row 2 shows that S is needed, which is a different claim."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Nearly every protein starts on a ribosome in the cytosol. With no address, it stays there.",
+    "An ER address is read early and brings the ribosome along. That route leads to membranes, lysosomes and the outside.",
+    "Proteins for the nucleus, mitochondria and peroxisomes are finished in the cytosol and then go straight in.",
+    "Removing an address shows that it is needed. Adding it to another protein shows that it is enough."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.organelles.claim.er_route",
+        "lesson.organelles.claim.er_destinations",
+        "lesson.organelles.claim.moved_signal"
+      ],
+      "question": {
+        "id": "lesson.organelles.into_the_medium",
+        "prompt": "A silk protein builds up in the cytosol of cultured insect cells that were given its gene. Researchers would rather collect it from the liquid around the cells. Which change is most likely to work?",
+        "options": {
+          "a": "Add an ER address to the start of the protein",
+          "b": "Add a nuclear address to the end of the protein",
+          "c": "Give the cells extra free ribosomes in the cytosol",
+          "d": "Move the protein's gene into the mitochondrial DNA"
+        },
+        "key": "a",
+        "hint": "Work backward from the outside of the cell. What was the last compartment before it, and how does a protein get into that route?",
+        "replies": {
+          "a": "Yes. The address brings the ribosome to the ER, and the protein is threaded in as it is made. From there, vesicles can carry it through the Golgi and release it outside.",
+          "b": "Not quite. This would move the protein, but through the nuclear pores. Does that route lead out of the cell?",
+          "c": "Not quite. More ribosomes might make more of the protein. But where would all of it collect? The problem here is the route.",
+          "d": "Not quite. That would change where the protein is made, and it would then be inside a mitochondrion. Which organelle starts the route to the outside?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.organelles.claim.direct",
+        "lesson.organelles.claim.address",
+        "lesson.organelles.claim.no_address"
+      ],
+      "question": {
+        "id": "lesson.organelles.working_but_misplaced",
+        "scenario": "In a person's liver cells, one peroxisome enzyme is found in the cytosol. In a test tube, it works normally. The other peroxisome enzymes use the same transport protein, and they are all in the peroxisomes.",
+        "prompt": "What is the most likely cause?",
+        "options": {
+          "a": "The transport protein that reads the address is missing",
+          "b": "The enzyme's active site has changed its shape",
+          "c": "The address on this one enzyme has changed",
+          "d": "The Golgi ships this enzyme to the wrong place"
+        },
+        "key": "c",
+        "hint": "Compare this enzyme with the others. Would a fault in the shared machinery affect only one of them?",
+        "replies": {
+          "a": "Not quite. That would stop this enzyme, and it would leave it in the cytosol. But what would it do to the other enzymes that use the same transport protein?",
+          "b": "Not quite. An enzyme with a changed active site would probably work poorly. How did this one do in the test tube?",
+          "c": "Yes. The enzyme works, so its active site is fine. The others arrive, so the shared transport works. That leaves the part that only this enzyme carries. A protein can be healthy and still be in the wrong place.",
+          "d": "Not quite. The Golgi does sort proteins, but only those that came through the ER. Is that how proteins reach peroxisomes?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "2a.rough_vs_smooth_er",
+    "2a.secretion_route",
+    "2a.sorting_organelle",
+    "2a.nuclear_pore_job",
+    "2a.mitochondria_bacterial_origin",
+    "2a.peroxisome_jobs"
+  ]
+}

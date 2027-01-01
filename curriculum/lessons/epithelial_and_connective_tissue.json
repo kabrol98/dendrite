@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.epithelial_and_connective_tissue",
+  "category": "2A",
+  "topic": "epithelial_and_connective_tissue",
+  "title": "Mostly cells, or mostly what's between them?",
+  "minutes": 8,
+  "goal": "Look at how a tissue is built, say whether it is epithelium or connective tissue, and work out what does its job.",
+  "mix_up": "Thinking that a tissue's cells always do its work, so that a tissue must be hard or stringy to count as connective.",
+  "conventions": [
+    "Fat is a connective tissue with little material between its cells. It is an exception to the pattern in this lesson."
+  ],
+  "sources": [
+    {
+      "id": "os_ap_4_2",
+      "title": "Anatomy and Physiology 2e, 4.2 Epithelial Tissue",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-2-epithelial-tissue"
+    },
+    {
+      "id": "os_ap_4_3",
+      "title": "Anatomy and Physiology 2e, 4.3 Connective Tissue Supports and Protects",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-3-connective-tissue-supports-and-protects"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.epithelial_and_connective_tissue.claim.sheets",
+      "text": "Epithelium is packed cells with almost nothing between them. One side faces a free space, and the other sits on a basal lamina above connective tissue.",
+      "sources": [
+        "os_ap_4_2"
+      ]
+    },
+    {
+      "id": "lesson.epithelial_and_connective_tissue.claim.matrix",
+      "text": "Connective tissue cells are spread through a matrix that they make. The matrix has a large part in what the tissue does.",
+      "sources": [
+        "os_ap_4_3"
+      ]
+    },
+    {
+      "id": "lesson.epithelial_and_connective_tissue.claim.fluid_matrix",
+      "text": "The matrix can be liquid, as in blood and lymph, or hardened with mineral, as in bone.",
+      "sources": [
+        "os_ap_4_3"
+      ]
+    },
+    {
+      "id": "lesson.epithelial_and_connective_tissue.claim.collagen",
+      "text": "Collagen fibers resist stretching and make tendons strong. Cells called fibroblasts make the fibers.",
+      "sources": [
+        "os_ap_4_3"
+      ]
+    },
+    {
+      "id": "lesson.epithelial_and_connective_tissue.claim.shape_job",
+      "text": "Epithelium with one layer of boxy or tall cells absorbs and secretes. Epithelium with many layers protects against wear.",
+      "sources": [
+        "os_ap_4_2"
+      ]
+    },
+    {
+      "id": "lesson.epithelial_and_connective_tissue.claim.thin",
+      "text": "A single layer of flat cells lets substances cross quickly.",
+      "sources": [
+        "os_ap_4_2"
+      ]
+    },
+    {
+      "id": "lesson.epithelial_and_connective_tissue.claim.no_vessels",
+      "text": "Almost no blood vessels enter an epithelium. Nutrients diffuse in, mostly from the tissue below.",
+      "sources": [
+        "os_ap_4_2"
+      ]
+    },
+    {
+      "id": "lesson.epithelial_and_connective_tissue.claim.glands",
+      "text": "Most glands are made of epithelial cells. Some release their product through a duct that opens onto a surface.",
+      "sources": [
+        "os_ap_4_2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Two ways to build a tissue",
+      "teach": [
+        "An epithelium is a sheet of cells packed side by side. One face is free: it meets the air, a fluid or a hollow space. The other face is stuck to a thin layer, the basal lamina, with connective tissue below.",
+        "Connective tissue is built the other way. Its cells sit apart from each other, in a large amount of material called the matrix. The matrix can hold fibers, and it can be a gel, a hard mineral or even a liquid. So look at the spaces, not at how firm the tissue feels."
+      ],
+      "claims": [
+        "lesson.epithelial_and_connective_tissue.claim.sheets",
+        "lesson.epithelial_and_connective_tissue.claim.matrix",
+        "lesson.epithelial_and_connective_tissue.claim.fluid_matrix"
+      ],
+      "question": {
+        "id": "lesson.epithelial_and_connective_tissue.four_samples",
+        "table": {
+          "columns": [
+            "Sample",
+            "How the cells sit",
+            "Between the cells",
+            "Feel"
+          ],
+          "rows": [
+            [
+              "1",
+              "Touching, with one free side",
+              "Almost nothing",
+              "Firm"
+            ],
+            [
+              "2",
+              "Scattered",
+              "Fibers and mineral",
+              "Hard"
+            ],
+            [
+              "3",
+              "Scattered",
+              "Watery fluid with proteins",
+              "Liquid"
+            ]
+          ]
+        },
+        "prompt": "Which samples are most likely connective tissue?",
+        "options": {
+          "a": "2 only",
+          "b": "1 and 2",
+          "c": "2 and 3",
+          "d": "1 and 3"
+        },
+        "key": "c",
+        "hint": "Ignore the last column at first. What lies between the cells in each sample?",
+        "replies": {
+          "a": "Not quite. Sample 2 does fit. But check whether being solid is really part of the definition. What lies between the cells in the other samples?",
+          "b": "Not quite. Sample 2 fits. In sample 1, though, how much room is there between one cell and the next?",
+          "c": "Yes. In both, the cells are spread through a lot of matrix. In sample 2 it is hard, and in sample 3 it is liquid, as in blood and lymph. Firmness tells you about the matrix, not about the kind of tissue.",
+          "d": "Not quite. You saw that a liquid can count. Now compare samples 1 and 2. In which of them do the cells touch their neighbors?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "What does the job?",
+      "teach": [
+        "Each design has a consequence. In an epithelium, there is almost nothing but cells, so the cells do the work. They take substances in on one side and let them out on the other.",
+        "In many connective tissues, the matrix does the work that you notice. A tendon is hard to stretch because of collagen fibers, and those lie outside the cells. The cells' part is to make the fibers and replace them over time."
+      ],
+      "claims": [
+        "lesson.epithelial_and_connective_tissue.claim.sheets",
+        "lesson.epithelial_and_connective_tissue.claim.matrix",
+        "lesson.epithelial_and_connective_tissue.claim.collagen"
+      ],
+      "question": {
+        "id": "lesson.epithelial_and_connective_tissue.cells_killed",
+        "scenario": "Researchers treat a tendon and a piece of gut lining with something that kills every cell but leaves the material outside the cells unchanged.",
+        "prompt": "Which job will go on best in the minutes after the treatment?",
+        "options": {
+          "a": "The tendon resisting a pull",
+          "b": "The gut lining taking up sugar",
+          "c": "The gut lining releasing mucus",
+          "d": "The tendon making new collagen"
+        },
+        "key": "a",
+        "hint": "For each job, ask whether living cells have to do it at that moment.",
+        "replies": {
+          "a": "Yes. The collagen fibers are outside the cells, and the treatment left them intact. So the tendon is still strong for now. Nothing will repair it later, but that takes time to matter.",
+          "b": "Not quite. Taking up sugar needs carriers and ion gradients that working cells keep going. Which of these tissues works through something that isn't a cell?",
+          "c": "Not quite. Mucus is made and released by cells. What did the treatment do to those?",
+          "d": "Not quite. The tendon is a good place to look. But what makes new collagen? Look for a job that uses the collagen already there."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Reading an epithelium's shape",
+      "teach": [
+        "Since the cells do the work, their shape gives a clue to it. Ask two things. How many layers are there? How tall are the cells?",
+        "One flat layer is a short path, so substances cross it fast. One layer of boxy or tall cells has room for the machinery that absorbs or secretes. Many layers can lose cells from the top and still cover what is below, so they protect against wear."
+      ],
+      "worked_example": [
+        "An organ has two surfaces. Surface A has one layer of very flat cells. Surface B has twelve layers, and the top cells are flat and dead. What is each good for?",
+        "Surface A: one layer, and hardly any height. Substances have almost no distance to cross. It suits rapid exchange.",
+        "Surface B: many layers. The top ones can rub off while new cells come up from below. It suits a place that gets rubbed.",
+        "The top cells are flat on both. So the shape alone isn't enough. Count the layers too."
+      ],
+      "claims": [
+        "lesson.epithelial_and_connective_tissue.claim.shape_job",
+        "lesson.epithelial_and_connective_tissue.claim.thin",
+        "lesson.epithelial_and_connective_tissue.claim.sheets"
+      ],
+      "question": {
+        "id": "lesson.epithelial_and_connective_tissue.lining_of_a_duct",
+        "prompt": "A lizard's gland has a duct lined with one layer of tall cells. Each is full of mitochondria, and the free side has many tiny folds. What does this lining most likely do?",
+        "options": {
+          "a": "Lets gases drift across as fast as possible",
+          "b": "Shields the duct from scraping and harsh fluids",
+          "c": "Stretches the duct wide when fluid builds up",
+          "d": "Pumps chosen substances into or out of the fluid"
+        },
+        "key": "d",
+        "hint": "What would a cell need many mitochondria for? What does a folded surface add?",
+        "replies": {
+          "a": "Not quite. A single layer does suit crossing. But compare the height of these cells with the flat cells from the example. Is this a short path?",
+          "b": "Not quite. Protection is a common job for an epithelium. How many layers did the protective kind have?",
+          "c": "Not quite. Nothing in the description is about stretching. Use the mitochondria: what do they supply, and what could the cell spend it on?",
+          "d": "Yes. Tall cells hold a lot of machinery, mitochondria supply ATP for pumping, and the folds add membrane where transport happens. Each clue points to cells that change the fluid as it passes."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "How a sheet of cells is fed",
+      "teach": [
+        "Packed cells leave little room for anything else, and blood vessels almost never enter an epithelium. They stop in the connective tissue below. Nutrients have to diffuse up from there, through the basal lamina and from cell to cell.",
+        "So the two tissues depend on each other. The sheet covers the connective tissue, and the connective tissue feeds the sheet."
+      ],
+      "claims": [
+        "lesson.epithelial_and_connective_tissue.claim.no_vessels",
+        "lesson.epithelial_and_connective_tissue.claim.sheets"
+      ],
+      "question": {
+        "id": "lesson.epithelial_and_connective_tissue.height_and_survival",
+        "scenario": "Skin cells are grown in the lab on a gel that holds all of their nutrients. Oxygen is plentiful everywhere. The cells pile up into many layers.",
+        "table": {
+          "columns": [
+            "Height above the gel",
+            "Living cells"
+          ],
+          "rows": [
+            [
+              "0.05 mm",
+              "98%"
+            ],
+            [
+              "0.15 mm",
+              "81%"
+            ],
+            [
+              "0.25 mm",
+              "40%"
+            ],
+            [
+              "0.35 mm",
+              "3%"
+            ]
+          ]
+        },
+        "prompt": "What best explains the pattern?",
+        "options": {
+          "a": "Dead cells rise because they are lighter than living ones",
+          "b": "The top layers die because air gets into their blood vessels",
+          "c": "Less and less of the nutrients reach cells farther from the gel",
+          "d": "The cells at the bottom take oxygen from the air above them"
+        },
+        "key": "c",
+        "hint": "Where does the supply start, and what happens to it along the way?",
+        "replies": {
+          "a": "Not quite. New cells at the bottom do push older ones up. But does weight explain why the cells die? Think about what has to reach them.",
+          "b": "Not quite. This needs blood vessels in the top layers. How far do blood vessels usually go?",
+          "c": "Yes. The gel plays the part of the connective tissue. Nutrients diffuse up from it, and each layer uses some. In skin, the top layers also die as part of their normal development, and those dead cells are useful armor.",
+          "d": "Not quite. The bottom cells are the farthest from the air, and the scenario says where the food comes from. Follow it from there."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Epithelium: packed cells, a free side, and a basal lamina below. The cells do the work.",
+    "Connective tissue: cells spread through matrix, which can be fibrous, hard or liquid. Often the matrix does the work, and the cells maintain it.",
+    "For an epithelium, count the layers and check the height of the cells to guess its job.",
+    "Epithelium has almost no blood vessels. It is fed from the connective tissue below."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.epithelial_and_connective_tissue.claim.matrix",
+        "lesson.epithelial_and_connective_tissue.claim.collagen"
+      ],
+      "question": {
+        "id": "lesson.epithelial_and_connective_tissue.graft_without_cells",
+        "prompt": "A tendon graft has had all its cells removed, and its fibers are intact. It holds normal loads at first. Suppose that no cells ever move into it. What is most likely over the years of use?",
+        "options": {
+          "a": "It gets stronger, because there are no cells to weaken it",
+          "b": "It slowly weakens, because worn fibers aren't replaced",
+          "c": "It fails on the first day, because dead tissue can't hold loads",
+          "d": "It stays the same for good, because fibers don't need cells"
+        },
+        "key": "b",
+        "hint": "The fibers suffer small damage with use. In a living tendon, what deals with that?",
+        "replies": {
+          "a": "Not quite. Cells take up some space, but they aren't a weak point. What do they do for the fibers?",
+          "b": "Yes. The strength is in the fibers, so it starts out strong. But fibroblasts make the fibers, and without them every small tear stays. The matrix does the work, and the cells keep the matrix going.",
+          "c": "Not quite. The question says that it holds loads at first. Which part of a tendon carries the load, and is that part alive?",
+          "d": "Not quite. Fibers don't need cells to hold a load today. But what happens as use damages them, little by little?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.epithelial_and_connective_tissue.claim.glands",
+        "lesson.epithelial_and_connective_tissue.claim.sheets"
+      ],
+      "question": {
+        "id": "lesson.epithelial_and_connective_tissue.coils_in_the_dermis",
+        "prompt": "A tiny coiled tube lies deep in the skin's connective tissue, far below the surface. Its wall is one or two layers of packed cells around a hollow center, which leads up to the skin's surface. What kind of tissue is the wall?",
+        "options": {
+          "a": "Connective tissue, because that is what surrounds it",
+          "b": "Connective tissue, because it lies under the skin's surface",
+          "c": "Neither, because an epithelium has to lie on a surface",
+          "d": "Epithelium, because its packed cells face a hollow space"
+        },
+        "key": "d",
+        "hint": "Don't go by where it is. How do its cells sit, and do they have a free side?",
+        "replies": {
+          "a": "Not quite. Its surroundings are connective tissue. But a tissue is named for its own build. How much matrix is there between the cells of the wall?",
+          "b": "Not quite. Depth isn't part of the definition. Compare the wall with the two designs: packed cells, or cells spread out?",
+          "c": "Not quite. An epithelium does need a free side. Could a hollow center count as one?",
+          "d": "Yes. The cells are packed, and their free side faces the center of the tube. This is a gland with a duct, and most glands are epithelial. An epithelium can be far from the body's outer surface."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "2a.epithelial_vs_connective",
+    "2a.simple_vs_stratified",
+    "2a.matrix_fiber_protein"
+  ]
+}
