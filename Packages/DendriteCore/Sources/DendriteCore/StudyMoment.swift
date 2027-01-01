@@ -63,6 +63,8 @@ public struct StudyMoment: Hashable, Sendable {
     /// so that travel alone never counts as a day. Negative if the clock was moved back.
     /// Falls back to the stored days when the zone is unknown on this device.
     public func days(since earlier: StudyMoment) -> Int {
+        // In one zone both days are known already. This runs for every answer, and working out a day takes time.
+        if timeZoneID == earlier.timeZoneID { return localDay.days(since: earlier.localDay) }
         guard let zone = TimeZone(identifier: timeZoneID) else {
             return localDay.days(since: earlier.localDay)
         }

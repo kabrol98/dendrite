@@ -21,9 +21,10 @@ struct CardView: View {
     private var isAnswered: Bool { model.result != nil || model.isRevealed }
     private var isDrawing: Bool { card.exercise == .draw }
     private var isWide: Bool { width == .regular && !textSize.isAccessibilitySize && room.width >= 900 }
-    private var isFact: Bool { card.fact != nil }
+    /// Words only. A problem has a side of its own, like a picture, so its numbers stay in view.
+    private var isText: Bool { !card.isStructure && card.exercise != .solve }
     private var hasPicture: Bool { card.exercise == .name || card.exercise == .find }
-    private var isSideBySide: Bool { !isFact && !isDrawing && (isWide || (isCramped && width == .regular)) }
+    private var isSideBySide: Bool { !isText && !isDrawing && (isWide || (isCramped && width == .regular)) }
     /// Large text leaves room above the keyboard for the picture and the field only. Return checks the answer.
     private var showsOnlyEssentials: Bool { isCramped && textSize.isAccessibilitySize }
 
@@ -60,7 +61,8 @@ struct CardView: View {
     /// Brings the answer's start into view where it is below the question, and its end where all of it fits.
     private func showAnswer() {
         guard room.height >= 560, !isSideBySide, !(isDrawing && isWide) else { return }
-        withAnimation { scroll.scrollTo("answer", anchor: textSize.isAccessibilitySize || isDrawing ? .top : .bottom) }
+        let isLong = isDrawing || [.solve, .equation, .order].contains(card.exercise)
+        withAnimation { scroll.scrollTo("answer", anchor: textSize.isAccessibilitySize || isLong ? .top : .bottom) }
     }
 
     // MARK: Typed answers
@@ -97,6 +99,10 @@ struct CardView: View {
             let structure = model.result == nil ? molecule.structure : shownPart.map(molecule.structure(highlighting:)) ?? molecule.structure
             caption("Which functional groups are in this molecule? Name each kind once.")
             MoleculeView(structure: structure, label: structure.spoken, emphasizes: true).frame(maxWidth: .infinity)
+        case .equation(let equation, .recall): EquationPrompt(equation: equation)
+        case .equation(_, .solve): if let problem = model.problem { ProblemView(problem: problem, isShort: showsOnlyEssentials) }
+        case .pathwayOrder(let pathway): OrderPrompt(pathway: pathway, isAnswered: isAnswered)
+        case .pathwayStep(let question): StepPrompt(question: question, pathway: study.cards.pathways?.pathway(question.pathwayID)?.name ?? "")
         case .sideChain, .groupDrawing: EmptyView()
         }
     }
@@ -128,13 +134,17 @@ struct CardView: View {
         case .aminoAcid: asksForCode ? "One letter" : "Full name"
         case .molecule: model.entries.isEmpty ? "Type a group" : "Another group"
         case .group: "Group name"
+        case .equation: "Number"
+        case .pathwayStep: "Enzyme name"
         default: "Your answer"
         }
     }
 
     @ViewBuilder private var entry: some View {
         VStack(alignment: .leading, spacing: isCramped ? 8 : 14) {
-            if card.isTyped {
+            if card.exercise == .order {
+                if let ordering = model.ordering { OrderRows(model: model, ordering: ordering) }
+            } else if card.isTyped {
                 field
                 if card.exercise == .find { chips }
                 if let hint = model.hint {
@@ -160,12 +170,14 @@ struct CardView: View {
                     isFocused = model.result == nil
                 }
                 .font(.title3).textInputAutocapitalization(asksForCode ? .characters : .never).autocorrectionDisabled().submitLabel(.done)
+                .keyboardType(card.exercise == .solve ? .numbersAndPunctuation : .default)
                 .focused($isFocused)
                 .onSubmit {
                     model.check()
                     isFocused = model.result == nil
                 }
                 .padding(.leading, 14).frame(minHeight: 52).accessibilityIdentifier("answer")
+            if let unit = model.problem?.answer.unit, !unit.isEmpty { StudyText(unit).font(.title3).foregroundStyle(Color.quiet).padding(.trailing, 14).accessibilityLabel("In \(unit)") }
             if card.exercise == .find {
                 Button("Add group", systemImage: "plus") { model.submitEntry(); isFocused = model.result == nil }.labelStyle(.iconOnly).buttonStyle(.plain)
                     .frame(width: 44, height: 44).background(Color.chosen, in: .rect(cornerRadius: 11)).hoverEffect().disabled(model.text.allSatisfy(\.isWhitespace))
@@ -219,6 +231,9 @@ struct CardView: View {
                 if let acid = study.deck.aminoAcid(question.aminoAcidID) { AnswerCard(aminoAcid: acid, showsStructure: question.prompt != .structure, note: model.note) }
             case .group(let group): GroupCard(group: group, showsStructure: false, note: model.note)
             case .molecule(let molecule): if case .molecule(let answer) = result { MoleculeResult(molecule: molecule, answer: answer, shown: $shownPart) }
+            case .equation(let equation, _): if let problem = model.problem { WorkedSteps(problem: problem, equation: equation, note: model.note) }
+            case .pathwayOrder: if let ordering = model.ordering { StepList(steps: ordering.solution, misplaced: model.misplaced) }
+            case .pathwayStep(let question): StepAnswer(question: question)
             case .sideChain, .groupDrawing: EmptyView()
             }
             ActionButtons(actions: model.actions)
@@ -228,6 +243,8 @@ struct CardView: View {
 
     private func verdict(_ result: RecallSession.Result) -> String {
         switch result {
+        case .wrong where card.exercise == .order:
+            "Not quite. \(model.misplaced.count) of \(model.steps.count) steps are out of place. It will come back."
         case .right(let spelling): spelling.map { "Correct. It’s spelled “\($0)”." } ?? "Correct"
         case .wrong(_, let named?): "Not quite. You named \(named). It will come back."
         case .wrong(let typed, nil): "Not quite. You typed “\(typed)”. It will come back."
@@ -237,10 +254,18 @@ struct CardView: View {
         }
     }
 
-    /// A fact she rates herself.
+    /// A card she rates herself.
     @ViewBuilder private var revealed: some View {
         VStack(alignment: .leading, spacing: 14) {
-            if let fact = card.fact { FactAnswer(card: fact).accessibilityFocused($readsResult) }
+            Group {
+                switch card.kind {
+                case .fact(let fact): FactAnswer(card: fact)
+                case .equation(let equation, _): EquationAnswer(equation: equation)
+                case .pathwayStep(let question): StepAnswer(question: question)
+                default: EmptyView()
+                }
+            }
+            .accessibilityFocused($readsResult)
             rating
         }
         .id("answer")

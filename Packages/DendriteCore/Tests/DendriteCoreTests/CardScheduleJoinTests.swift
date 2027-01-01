@@ -73,6 +73,44 @@ private let correct = FactReview.Response.typed("yes", isRight: true)
         #expect(Set(offer.due + offer.waiting) == Set(acids + facts))
     }
 
+    /// One answer at a time against all of them again, with structures, marks, hidden cards and a clock that was wrong.
+    @Test mutating func addingAnAnswerGivesTheSameScheduleAsStartingOver() {
+        let facts = ids(25) { $0.fact?.isCore == true } + ids(5) { $0.fact?.isCore == false }, others = ids(12) { $0.isStructure }
+        record.marks = [.added: [facts[25]: noon(1)], .flagged: [facts[3]: noon(1)], .known: [facts[4]: noon(1)]]
+        var (random, live): (UInt64, CardSchedule) = (3, schedule)
+        func roll(_ count: Int) -> Int {
+            random = random &* 6_364_136_223_846_793_005 &+ 1_442_695_040_888_963_407
+            return Int(random >> 33) % count
+        }
+        for step in 0..<240 {
+            // Every ninth day carries an earlier time, so some answers belong before those to structures.
+            let day = 1 + step / 12, now = noon(day % 9 == 0 ? day - 3 : day, step % 12)
+            if roll(6) == 0 {
+                answer(others[roll(others.count)], roll(5) > 0, now)
+                live = schedule
+                continue
+            }
+            let id = facts[roll(facts.count)], isTyped = cards.card(id)!.isTyped
+            let response: FactReview.Response = switch roll(8) {
+            case 0: isTyped ? .shown : .rated(.partial)
+            case 1, 2: isTyped ? .typed("a", isRight: false) : .rated(.missed)
+            case 3: isTyped ? .claimed("a") : .rated(.matched)
+            default: isTyped ? .typed("a", isRight: true) : .rated(.matched)
+            }
+            let review = FactReview(id: "f\(step)", cardID: id, response: response, moment: now)
+            record.reviews.append(review)
+            live.append(review)
+            let new = schedule
+            #expect(live.answers == new.answers && live.record == new.record && live.pending == new.pending, "\(step)")
+            #expect(live.queue.pending == ReviewQueue(reviews: new.answers.map(\.review)).pending && live.scheduled == new.scheduled, "\(step)")
+            #expect(live.recentOutcomes(300) == new.recentOutcomes(300) && live.results == new.results, "\(step)")
+            let (a, b) = (live.offer(at: now, mcat: nil, practiceExams: []), new.offer(at: now, mcat: nil, practiceExams: []))
+            #expect(a == b && live.next(in: a, at: now) == new.next(in: b, at: now), "\(step)")
+        }
+        let mcat = noon(22).localDay.adding(days: 58)
+        #expect(live.forecast(at: noon(22), mcat: mcat, practiceExams: []) == schedule.forecast(at: noon(22), mcat: mcat, practiceExams: []))
+    }
+
     // MARK: New cards
 
     @Test func aThirdOfNewCardsAreStructures() {
@@ -121,7 +159,7 @@ private let correct = FactReview.Response.typed("yes", isRight: true)
         var (last, topics, now): (RecallCard?, Int, Int) = (nil, 0, 0)
         for group in groups.groups.prefix(8) { answer(group.card.id, true, noon(1)); answer(group.drawingItemID, true, noon(1)) }
         for id in ids(8, { $0.fact?.isCore == true }) { answer(id, true, noon(1)) }
-        while let card = schedule.next(in: offer(noon(2, now)), at: noon(2, now)) {
+        while let card = schedule.next(in: offer(noon(2, now)), at: noon(2, now)), now < 200 {
             if let last { #expect(card.subjects.isDisjoint(with: last.subjects) || card.subjects.isEmpty, "\(last.id), \(card.id)") }
             topics += last.map { $0.topicID != card.topicID } ?? true ? 1 : 0
             answer(card.id, true, noon(2, now))

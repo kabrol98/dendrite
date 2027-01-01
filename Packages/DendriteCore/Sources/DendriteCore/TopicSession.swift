@@ -42,10 +42,12 @@ extension CardSchedule {
     }
 
     /// Keeps the order, except that a card never follows one that gives it away, as far as that is possible.
-    private static func apart(_ cards: [RecallCard]) -> [RecallCard] {
+    public static func apart(_ cards: [RecallCard]) -> [RecallCard] {
         func clash(_ a: RecallCard?, _ b: RecallCard?) -> Bool { a.flatMap { a in b.map { !a.subjects.isDisjoint(with: $0.subjects) } } ?? false }
         var (left, result) = (cards, [RecallCard]())
-        while let next = left.firstIndex(where: { !clash(result.last, $0) }) { result.append(left.remove(at: next)) }
+        /// The steps in order name the enzymes, so with nothing else left to go between, they come last.
+        func mustWait(_ card: RecallCard) -> Bool { card.exercise == .order && left.count > 1 && left.allSatisfy { $0 == card || card.givesAway($0) } }
+        while let next = left.firstIndex(where: { !clash(result.last, $0) && !mustWait($0) }) { result.append(left.remove(at: next)) }
         for card in left {
             let places = result.indices.reversed().filter { !clash(result[$0], card) && !clash($0 > 0 ? result[$0 - 1] : nil, card) }
             result.insert(card, at: places.first ?? result.endIndex)

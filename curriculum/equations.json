@@ -1,0 +1,2104 @@
+{
+  "schema_version": 1,
+  "content_status": "pending human review",
+  "schema_notes": {
+    "equations": "`equation` is the answer to the recall form and `use` is its prompt. `setup` opens a problem. `subject` is the symbol the equation is already solved for.",
+    "variables": "`values` are the numbers a problem may use. The one variable without them is `derived` and follows from the others. `min` and `max` bound what is shown. With `factor` and `base_unit`, the shown value times the factor is the value the equation uses.",
+    "numbers": "`whole` allows only whole numbers. `digits` is the most significant digits the derived number may have. Without `round`, a combination that needs more is not used. With `round`, it is rounded to them. Every expression in `where` must be above zero.",
+    "unknowns": "What the student can be asked for. `solve` is the equation rearranged, and the worked solution is made from it. An answer is right within 5%, or within `relative` or `absolute`. `digits` rounds how it is shown.",
+    "constants": "Rounded for mental math. The problem shows the value to use, unless the symbol is the number itself, which the equation then contains."
+  },
+  "constants": [
+    {"id": "g", "symbol": "g", "value": 10, "unit": "m/s²", "meaning": "acceleration of gravity"},
+    {"id": "k", "symbol": "k", "value": 9000000000.0, "unit": "N·m²/C²", "meaning": "Coulomb’s constant"},
+    {"id": "c0", "symbol": "c", "value": 300000000.0, "unit": "m/s", "meaning": "speed of light"},
+    {"id": "R_atm", "symbol": "R", "value": 0.08, "unit": "L·atm/(mol·K)", "meaning": "gas constant"},
+    {"id": "F_c", "symbol": "F", "value": 100000.0, "unit": "C/mol", "meaning": "Faraday’s constant"},
+    {"id": "S25", "symbol": "0.06", "value": 0.06, "unit": "V", "meaning": "2.3RT/F at 25 °C"},
+    {"id": "S37", "symbol": "60", "value": 60, "unit": "mV", "meaning": "2.3RT/F at 37 °C"},
+    {"id": "I0", "symbol": "I₀", "value": 1e-12, "unit": "W/m²", "meaning": "reference intensity"},
+    {"id": "v_air", "symbol": "v", "value": 340, "unit": "m/s", "meaning": "speed of sound in air"},
+    {"id": "h_p", "symbol": "h", "value": 6.6e-34, "unit": "J·s", "meaning": "Planck’s constant"},
+    {"id": "RT25", "symbol": "5.7", "value": 5.7, "unit": "kJ/mol", "meaning": "2.3RT at 25 °C"},
+    {"id": "ln2", "symbol": "0.69", "value": 0.69, "unit": "", "meaning": "natural log of 2"},
+    {"id": "pi8", "symbol": "π/8", "value": 0.4, "unit": "", "meaning": "π divided by 8"},
+    {"id": "eps0", "symbol": "ε₀", "value": 9e-12, "unit": "F/m", "meaning": "permittivity of free space"},
+    {"id": "Kw", "symbol": "Kw", "value": 1e-14, "unit": "", "meaning": "ion product of water at 25 °C"}
+  ],
+  "sources": [
+    {"id": "lt_michaelis_menten", "title": "Michaelis–Menten Kinetics (LibreTexts)", "url": "https://chem.libretexts.org/Bookshelves/Biological_Chemistry/Supplemental_Modules_(Biological_Chemistry)/Enzymes/Enzymatic_Kinetics/Michaelis-Menten_Kinetics"},
+    {"id": "lt_resting_potential", "title": "Human Physiology, 5.8 Resting Membrane Potential (LibreTexts)", "url": "https://bio.libretexts.org/Workbench/Human_Physiology:_A_Students_Open_Path_to_Understanding_the_Body/05:_Membrane_and_Movements_Across_It/5.08:_Resting_Membrane_PotentialIon_Gradients_Leak_Channels_and_the_Na_K_Pump"},
+    {"id": "os_11-4-colligative-properties", "title": "Chemistry 2e, 11.4 Colligative Properties (OpenStax)", "url": "https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties"},
+    {"id": "os_11-4-variation-of-pressure-with-depth-in-a-fluid", "title": "College Physics 2e, 11.4 Variation of Pressure with Depth in a Fluid (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/11-4-variation-of-pressure-with-depth-in-a-fluid"},
+    {"id": "os_11-5-pascals-principle", "title": "College Physics 2e, 11.5 Pascal’s Principle (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/11-5-pascals-principle"},
+    {"id": "os_11-7-archimedes-principle", "title": "College Physics 2e, 11.7 Archimedes’ Principle (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/11-7-archimedes-principle"},
+    {"id": "os_12-1-flow-rate-and-its-relation-to-velocity", "title": "College Physics 2e, 12.1 Flow Rate and Its Relation to Velocity (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/12-1-flow-rate-and-its-relation-to-velocity"},
+    {"id": "os_12-2-bernoullis-equation", "title": "College Physics 2e, 12.2 Bernoulli’s Equation (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/12-2-bernoullis-equation"},
+    {"id": "os_12-3-rate-laws", "title": "Chemistry 2e, 12.3 Rate Laws (OpenStax)", "url": "https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws"},
+    {"id": "os_12-4-integrated-rate-laws", "title": "Chemistry 2e, 12.4 Integrated Rate Laws (OpenStax)", "url": "https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws"},
+    {"id": "os_12-4-viscosity-and-laminar-flow-poiseuilles-law", "title": "College Physics 2e, 12.4 Viscosity and Laminar Flow; Poiseuille’s Law (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/12-4-viscosity-and-laminar-flow-poiseuilles-law"},
+    {"id": "os_14-1-bronsted-lowry-acids-and-bases", "title": "Chemistry 2e, 14.1 Brønsted-Lowry Acids and Bases (OpenStax)", "url": "https://openstax.org/books/chemistry-2e/pages/14-1-bronsted-lowry-acids-and-bases"},
+    {"id": "os_14-2-ph-and-poh", "title": "Chemistry 2e, 14.2 pH and pOH (OpenStax)", "url": "https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh"},
+    {"id": "os_14-3-phase-change-and-latent-heat", "title": "College Physics 2e, 14.3 Phase Change and Latent Heat (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/14-3-phase-change-and-latent-heat"},
+    {"id": "os_14-3-relative-strengths-of-acids-and-bases", "title": "Chemistry 2e, 14.3 Relative Strengths of Acids and Bases (OpenStax)", "url": "https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases"},
+    {"id": "os_14-6-buffers", "title": "Chemistry 2e, 14.6 Buffers (OpenStax)", "url": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"},
+    {"id": "os_14-7-acid-base-titrations", "title": "Chemistry 2e, 14.7 Acid-Base Titrations (OpenStax)", "url": "https://openstax.org/books/chemistry-2e/pages/14-7-acid-base-titrations"},
+    {"id": "os_14-7-ultraviolet-spectroscopy", "title": "Organic Chemistry, 14.7 Ultraviolet Spectroscopy (OpenStax)", "url": "https://openstax.org/books/organic-chemistry/pages/14-7-ultraviolet-spectroscopy"},
+    {"id": "os_15-1-precipitation-and-dissolution", "title": "Chemistry 2e, 15.1 Precipitation and Dissolution (OpenStax)", "url": "https://openstax.org/books/chemistry-2e/pages/15-1-precipitation-and-dissolution"},
+    {"id": "os_15-1-the-first-law-of-thermodynamics", "title": "College Physics 2e, 15.1 The First Law of Thermodynamics (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/15-1-the-first-law-of-thermodynamics"},
+    {"id": "os_15-2-the-first-law-of-thermodynamics-and-some-simple-processes", "title": "College Physics 2e, 15.2 The First Law of Thermodynamics and Some Simple Processes (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/15-2-the-first-law-of-thermodynamics-and-some-simple-processes"},
+    {"id": "os_16-1-hookes-law-stress-and-strain-revisited", "title": "College Physics 2e, 16.1 Hooke’s Law: Stress and Strain Revisited (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/16-1-hookes-law-stress-and-strain-revisited"},
+    {"id": "os_16-2-period-and-frequency-in-oscillations", "title": "College Physics 2e, 16.2 Period and Frequency in Oscillations (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/16-2-period-and-frequency-in-oscillations"},
+    {"id": "os_16-4-free-energy", "title": "Chemistry 2e, 16.4 Free Energy (OpenStax)", "url": "https://openstax.org/books/chemistry-2e/pages/16-4-free-energy"},
+    {"id": "os_16-9-waves", "title": "College Physics 2e, 16.9 Waves (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/16-9-waves"},
+    {"id": "os_17-3-electrode-and-cell-potentials", "title": "Chemistry 2e, 17.3 Electrode and Cell Potentials (OpenStax)", "url": "https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials"},
+    {"id": "os_17-3-sound-intensity-and-sound-level", "title": "College Physics 2e, 17.3 Sound Intensity and Sound Level (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/17-3-sound-intensity-and-sound-level"},
+    {"id": "os_17-4-doppler-effect-and-sonic-booms", "title": "College Physics 2e, 17.4 Doppler Effect and Sonic Booms (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/17-4-doppler-effect-and-sonic-booms"},
+    {"id": "os_17-4-potential-free-energy-and-equilibrium", "title": "Chemistry 2e, 17.4 Potential, Free Energy, and Equilibrium (OpenStax)", "url": "https://openstax.org/books/chemistry-2e/pages/17-4-potential-free-energy-and-equilibrium"},
+    {"id": "os_17-7-electrolysis", "title": "Chemistry 2e, 17.7 Electrolysis (OpenStax)", "url": "https://openstax.org/books/chemistry-2e/pages/17-7-electrolysis"},
+    {"id": "os_18-3-coulombs-law", "title": "College Physics 2e, 18.3 Coulomb’s Law (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/18-3-coulombs-law"},
+    {"id": "os_18-4-electric-field-concept-of-a-field-revisited", "title": "College Physics 2e, 18.4 Electric Field: Concept of a Field Revisited (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/18-4-electric-field-concept-of-a-field-revisited"},
+    {"id": "os_19-1-electric-potential-energy-potential-difference", "title": "College Physics 2e, 19.1 Electric Potential Energy: Potential Difference (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/19-1-electric-potential-energy-potential-difference"},
+    {"id": "os_19-1-population-evolution", "title": "Biology 2e, 19.1 Population Evolution (OpenStax)", "url": "https://openstax.org/books/biology-2e/pages/19-1-population-evolution"},
+    {"id": "os_19-3-electrical-potential-due-to-a-point-charge", "title": "College Physics 2e, 19.3 Electrical Potential Due to a Point Charge (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/19-3-electrical-potential-due-to-a-point-charge"},
+    {"id": "os_19-5-capacitors-and-dielectrics", "title": "College Physics 2e, 19.5 Capacitors and Dielectrics (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/19-5-capacitors-and-dielectrics"},
+    {"id": "os_19-6-capacitors-in-series-and-parallel", "title": "College Physics 2e, 19.6 Capacitors in Series and Parallel (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/19-6-capacitors-in-series-and-parallel"},
+    {"id": "os_19-7-energy-stored-in-capacitors", "title": "College Physics 2e, 19.7 Energy Stored in Capacitors (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/19-7-energy-stored-in-capacitors"},
+    {"id": "os_2-5-motion-equations-for-constant-acceleration-in-one-dimension", "title": "College Physics 2e, 2.5 Motion Equations for Constant Acceleration in One Dimension (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension"},
+    {"id": "os_20-2-ohms-law-resistance-and-simple-circuits", "title": "College Physics 2e, 20.2 Ohm’s Law: Resistance and Simple Circuits (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/20-2-ohms-law-resistance-and-simple-circuits"},
+    {"id": "os_20-3-resistance-and-resistivity", "title": "College Physics 2e, 20.3 Resistance and Resistivity (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/20-3-resistance-and-resistivity"},
+    {"id": "os_20-4-electric-power-and-energy", "title": "College Physics 2e, 20.4 Electric Power and Energy (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/20-4-electric-power-and-energy"},
+    {"id": "os_21-1-resistors-in-series-and-parallel", "title": "College Physics 2e, 21.1 Resistors in Series and Parallel (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/21-1-resistors-in-series-and-parallel"},
+    {"id": "os_22-4-magnetic-field-strength-force-on-a-moving-charge-in-a-magnetic-field", "title": "College Physics 2e, 22.4 Magnetic Field Strength: Force on a Moving Charge in a Magnetic Field (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/22-4-magnetic-field-strength-force-on-a-moving-charge-in-a-magnetic-field"},
+    {"id": "os_25-3-the-law-of-refraction", "title": "College Physics 2e, 25.3 The Law of Refraction (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/25-3-the-law-of-refraction"},
+    {"id": "os_25-6-image-formation-by-lenses", "title": "College Physics 2e, 25.6 Image Formation by Lenses (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/25-6-image-formation-by-lenses"},
+    {"id": "os_3-3-molarity", "title": "Chemistry 2e, 3.3 Molarity (OpenStax)", "url": "https://openstax.org/books/chemistry-2e/pages/3-3-molarity"},
+    {"id": "os_31-5-half-life-and-activity", "title": "College Physics 2e, 31.5 Half-Life and Activity (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/31-5-half-life-and-activity"},
+    {"id": "os_4-3-newtons-second-law-of-motion-concept-of-a-system", "title": "College Physics 2e, 4.3 Newton’s Second Law of Motion: Concept of a System (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/4-3-newtons-second-law-of-motion-concept-of-a-system"},
+    {"id": "os_4-5-normal-tension-and-other-examples-of-forces", "title": "College Physics 2e, 4.5 Normal, Tension, and Other Examples of Forces (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/4-5-normal-tension-and-other-examples-of-forces"},
+    {"id": "os_5-1-friction", "title": "College Physics 2e, 5.1 Friction (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/5-1-friction"},
+    {"id": "os_5-2-calorimetry", "title": "Chemistry 2e, 5.2 Calorimetry (OpenStax)", "url": "https://openstax.org/books/chemistry-2e/pages/5-2-calorimetry"},
+    {"id": "os_6-1-electromagnetic-energy", "title": "Chemistry 2e, 6.1 Electromagnetic Energy (OpenStax)", "url": "https://openstax.org/books/chemistry-2e/pages/6-1-electromagnetic-energy"},
+    {"id": "os_7-1-work-the-scientific-definition", "title": "College Physics 2e, 7.1 Work: The Scientific Definition (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/7-1-work-the-scientific-definition"},
+    {"id": "os_7-2-kinetic-energy-and-the-work-energy-theorem", "title": "College Physics 2e, 7.2 Kinetic Energy and the Work-Energy Theorem (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/7-2-kinetic-energy-and-the-work-energy-theorem"},
+    {"id": "os_7-3-gravitational-potential-energy", "title": "College Physics 2e, 7.3 Gravitational Potential Energy (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/7-3-gravitational-potential-energy"},
+    {"id": "os_7-4-conservative-forces-and-potential-energy", "title": "College Physics 2e, 7.4 Conservative Forces and Potential Energy (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/7-4-conservative-forces-and-potential-energy"},
+    {"id": "os_7-7-power", "title": "College Physics 2e, 7.7 Power (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/7-7-power"},
+    {"id": "os_9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law", "title": "Chemistry 2e, 9.2 Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law (OpenStax)", "url": "https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law"},
+    {"id": "os_9-2-the-second-condition-for-equilibrium", "title": "College Physics 2e, 9.2 The Second Condition for Equilibrium (OpenStax)", "url": "https://openstax.org/books/college-physics-2e/pages/9-2-the-second-condition-for-equilibrium"},
+    {"id": "os_9-3-stoichiometry-of-gaseous-substances-mixtures-and-reactions", "title": "Chemistry 2e, 9.3 Stoichiometry of Gaseous Substances, Mixtures, and Reactions (OpenStax)", "url": "https://openstax.org/books/chemistry-2e/pages/9-3-stoichiometry-of-gaseous-substances-mixtures-and-reactions"},
+    {"id": "wiki_goldman", "title": "Goldman equation (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Goldman_equation"},
+    {"id": "wiki_michaelis_menten", "title": "Michaelis–Menten kinetics (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Michaelis%E2%80%93Menten_kinetics"}
+  ],
+  "equations": [
+    {
+      "id": "eq.velocity_time",
+      "topic": "motion",
+      "name": "Velocity after constant acceleration",
+      "equation": "v = v₀ + at",
+      "use": "Finds the final velocity from the starting velocity, the acceleration and the time.",
+      "applies": "The acceleration is constant and the motion is along one line.",
+      "mistake": "Leaving out the starting velocity, or its sign when the object slows down.",
+      "setup": "An object speeds up along a straight line at a constant rate.",
+      "subject": "v",
+      "variables": [
+        {"id": "v", "symbol": "v", "meaning": "final velocity", "unit": "m/s", "min": 4, "max": 80},
+        {"id": "v0", "symbol": "v₀", "meaning": "starting velocity", "unit": "m/s", "values": [2, 3, 4, 5, 6, 8, 10, 12, 15, 20], "min": 2, "max": 20},
+        {"id": "a", "symbol": "a", "meaning": "acceleration", "unit": "m/s²", "values": [1, 2, 3, 4, 5, 6, 8, 10], "min": 1, "max": 10},
+        {"id": "t", "symbol": "t", "meaning": "time", "unit": "s", "values": [2, 3, 4, 5, 6], "min": 2, "max": 6}
+      ],
+      "constants": [],
+      "derived": "v",
+      "digits": 2,
+      "unknowns": [
+        {"id": "v", "solve": "v0 + a * t"},
+        {"id": "v0", "solve": "v - a * t"},
+        {"id": "a", "solve": "(v - v0) / t"},
+        {"id": "t", "solve": "(v - v0) / a"}
+      ],
+      "sources": ["os_2-5-motion-equations-for-constant-acceleration-in-one-dimension"]
+    },
+    {
+      "id": "eq.displacement_time",
+      "topic": "motion",
+      "name": "Displacement under constant acceleration",
+      "equation": "Δx = v₀t + ½at²",
+      "use": "Finds the displacement along a line from the starting velocity, the acceleration and the time.",
+      "applies": "The acceleration is constant and the motion is along one line.",
+      "mistake": "Forgetting to square the time, or to halve the acceleration term.",
+      "setup": "An object speeds up along a straight line at a constant rate.",
+      "subject": "dx",
+      "variables": [
+        {"id": "dx", "symbol": "Δx", "meaning": "displacement", "unit": "m", "min": 3, "max": 300},
+        {"id": "v0", "symbol": "v₀", "meaning": "starting velocity", "unit": "m/s", "values": [1, 2, 3, 4, 5, 8, 10, 15, 20], "min": 1, "max": 20},
+        {"id": "a", "symbol": "a", "meaning": "acceleration", "unit": "m/s²", "values": [2, 4, 6, 8, 10], "min": 2, "max": 10},
+        {"id": "t", "symbol": "t", "meaning": "time", "unit": "s", "values": [1, 2, 3, 4, 5], "min": 1, "max": 5}
+      ],
+      "constants": [],
+      "derived": "dx",
+      "digits": 3,
+      "unknowns": [
+        {"id": "dx", "solve": "v0 * t + 0.5 * a * t^2"},
+        {"id": "v0", "solve": "(dx - 0.5 * a * t^2) / t"},
+        {"id": "a", "solve": "2 * (dx - v0 * t) / t^2"}
+      ],
+      "sources": ["os_2-5-motion-equations-for-constant-acceleration-in-one-dimension"]
+    },
+    {
+      "id": "eq.velocity_displacement",
+      "topic": "motion",
+      "name": "Velocity without the time",
+      "equation": "v² = v₀² + 2aΔx",
+      "use": "Links the starting and final velocity to the acceleration and the displacement when no time is given.",
+      "applies": "The acceleration is constant and the motion is along one line. The root can be positive or negative. Here the object moves in the positive direction.",
+      "mistake": "Forgetting the square root at the end, or adding the velocities before squaring them.",
+      "setup": "An object speeds up along a straight line at a constant rate.",
+      "subject": "v",
+      "variables": [
+        {"id": "v", "symbol": "v", "meaning": "final velocity", "unit": "m/s", "values": [4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 25, 30], "min": 4, "max": 30},
+        {"id": "v0", "symbol": "v₀", "meaning": "starting velocity", "unit": "m/s", "values": [2, 3, 4, 5, 6, 8, 10, 15, 20], "min": 2, "max": 20},
+        {"id": "a", "symbol": "a", "meaning": "acceleration", "unit": "m/s²", "values": [1, 2, 3, 4, 5, 8, 10], "min": 1, "max": 10},
+        {"id": "dx", "symbol": "Δx", "meaning": "displacement", "unit": "m", "min": 2, "max": 400}
+      ],
+      "constants": [],
+      "derived": "dx",
+      "digits": 2,
+      "where": ["v - v0"],
+      "unknowns": [
+        {"id": "v", "solve": "sqrt(v0^2 + 2 * a * dx)"},
+        {"id": "dx", "solve": "(v^2 - v0^2) / (2 * a)"},
+        {"id": "a", "solve": "(v^2 - v0^2) / (2 * dx)"}
+      ],
+      "sources": ["os_2-5-motion-equations-for-constant-acceleration-in-one-dimension"]
+    },
+    {
+      "id": "eq.newton_second_law",
+      "topic": "forces",
+      "name": "Newton’s second law",
+      "equation": "F = ma",
+      "use": "Links the net force on an object to its acceleration.",
+      "applies": "F is the sum of all the forces on the object. The mass does not change.",
+      "mistake": "Using one of the forces instead of the net force.",
+      "setup": "A net force accelerates an object.",
+      "subject": "F",
+      "variables": [
+        {"id": "F", "symbol": "F", "meaning": "net force", "unit": "N", "min": 1, "max": 5000},
+        {"id": "m", "symbol": "m", "meaning": "mass", "unit": "kg", "values": [2, 3, 4, 5, 8, 10, 20, 50, 60, 80, 200], "min": 2, "max": 200},
+        {"id": "a", "symbol": "a", "meaning": "acceleration", "unit": "m/s²", "values": [0.5, 1.5, 2, 3, 4, 5, 8, 10], "min": 0.5, "max": 10}
+      ],
+      "constants": [],
+      "derived": "F",
+      "digits": 2,
+      "unknowns": [
+        {"id": "F", "solve": "m * a"},
+        {"id": "m", "solve": "F / a"},
+        {"id": "a", "solve": "F / m"}
+      ],
+      "sources": ["os_4-3-newtons-second-law-of-motion-concept-of-a-system"]
+    },
+    {
+      "id": "eq.weight_on_incline",
+      "topic": "forces",
+      "name": "Pull of gravity along a slope",
+      "equation": "F = mg sin θ",
+      "use": "Finds the part of an object’s weight that points down a slope.",
+      "applies": "θ is the angle between the slope and the horizontal. Friction is a separate force.",
+      "mistake": "Using cos θ, which gives the part of the weight that presses into the slope.",
+      "setup": "A box sits on a slope.",
+      "subject": "F",
+      "variables": [
+        {"id": "F", "symbol": "F∥", "meaning": "part of the weight along the slope", "unit": "N", "min": 3, "max": 1000},
+        {"id": "m", "symbol": "m", "meaning": "mass", "unit": "kg", "values": [1, 2, 3, 4, 5, 8, 10, 15, 20, 50, 100], "min": 1, "max": 100},
+        {"id": "s", "symbol": "sin θ", "meaning": "sine of the slope’s angle", "unit": "", "values": [0.1, 0.2, 0.3, 0.5, 0.6, 0.8], "min": 0.1, "max": 0.8}
+      ],
+      "constants": ["g"],
+      "derived": "F",
+      "digits": 2,
+      "unknowns": [
+        {"id": "F", "solve": "m * g * s"},
+        {"id": "m", "solve": "F / (g * s)"},
+        {"id": "s", "solve": "F / (m * g)"}
+      ],
+      "sources": ["os_4-5-normal-tension-and-other-examples-of-forces"]
+    },
+    {
+      "id": "eq.kinetic_friction",
+      "topic": "forces",
+      "name": "Kinetic friction",
+      "equation": "f = μN",
+      "use": "Finds the friction on an object that is sliding.",
+      "applies": "The object is already sliding. Static friction can be anything up to its own maximum.",
+      "mistake": "Using the weight as the normal force on a slope or when another force pushes down or pulls up.",
+      "setup": "An object slides across a rough floor.",
+      "subject": "f",
+      "variables": [
+        {"id": "f", "symbol": "f", "meaning": "kinetic friction", "unit": "N", "min": 0.5, "max": 500},
+        {"id": "mu", "symbol": "μ", "meaning": "coefficient of kinetic friction", "unit": "", "values": [0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], "min": 0.05, "max": 0.6},
+        {"id": "N", "symbol": "N", "meaning": "normal force", "unit": "N", "values": [10, 20, 30, 40, 50, 80, 100, 200, 500], "min": 10, "max": 500}
+      ],
+      "constants": [],
+      "derived": "f",
+      "digits": 2,
+      "unknowns": [
+        {"id": "f", "solve": "mu * N"},
+        {"id": "mu", "solve": "f / N"},
+        {"id": "N", "solve": "f / mu"}
+      ],
+      "sources": ["os_5-1-friction"]
+    },
+    {
+      "id": "eq.torque",
+      "topic": "mechanical_equilibrium",
+      "name": "Torque",
+      "equation": "τ = rF sin θ",
+      "use": "Finds how strongly a force turns an object around a pivot.",
+      "applies": "r runs from the pivot to the point where the force acts, and θ is the angle from r to the force.",
+      "mistake": "Measuring r from the end of the lever instead of from the pivot.",
+      "setup": "A force acts on a lever that can turn around a pivot.",
+      "subject": "tau",
+      "variables": [
+        {"id": "tau", "symbol": "τ", "meaning": "torque", "unit": "N·m", "min": 0.5, "max": 200},
+        {"id": "r", "symbol": "r", "meaning": "distance from the pivot", "unit": "m", "values": [0.1, 0.2, 0.3, 0.4, 0.5, 1, 2], "min": 0.1, "max": 2},
+        {"id": "F", "symbol": "F", "meaning": "force", "unit": "N", "values": [10, 20, 30, 40, 50, 60, 100], "min": 10, "max": 100},
+        {"id": "s", "symbol": "sin θ", "meaning": "sine of the angle between r and the force", "unit": "", "values": [0.5, 0.6, 0.8, 1], "min": 0.5, "max": 1}
+      ],
+      "constants": [],
+      "derived": "tau",
+      "digits": 2,
+      "unknowns": [
+        {"id": "tau", "solve": "r * F * s"},
+        {"id": "F", "solve": "tau / (r * s)"},
+        {"id": "r", "solve": "tau / (F * s)"}
+      ],
+      "sources": ["os_9-2-the-second-condition-for-equilibrium"]
+    },
+    {
+      "id": "eq.lever_balance",
+      "topic": "mechanical_equilibrium",
+      "name": "Balanced lever",
+      "equation": "F₁d₁ = F₂d₂",
+      "use": "Finds the force or distance that keeps a lever from turning.",
+      "applies": "The lever is at rest and both forces act at right angles to it, on opposite sides of the pivot. Its own weight is left out.",
+      "mistake": "Pairing a force with the distance of the other force.",
+      "setup": "Two weights balance on a light beam, one on each side of the pivot.",
+      "subject": "F2",
+      "variables": [
+        {"id": "F1", "symbol": "F₁", "meaning": "first force", "unit": "N", "values": [10, 20, 30, 40, 50, 60, 100, 200], "min": 10, "max": 200},
+        {"id": "d1", "symbol": "d₁", "meaning": "distance of the first force from the pivot", "unit": "m", "values": [0.2, 0.3, 0.4, 0.5, 0.6, 1, 1.5, 2], "min": 0.2, "max": 2},
+        {"id": "F2", "symbol": "F₂", "meaning": "second force", "unit": "N", "min": 2, "max": 600},
+        {"id": "d2", "symbol": "d₂", "meaning": "distance of the second force from the pivot", "unit": "m", "values": [0.1, 0.2, 0.4, 0.5, 0.8, 1, 2], "min": 0.1, "max": 2}
+      ],
+      "constants": [],
+      "derived": "F2",
+      "digits": 2,
+      "where": ["(d1 - d2)^2"],
+      "unknowns": [
+        {"id": "F2", "solve": "F1 * d1 / d2"},
+        {"id": "d2", "solve": "F1 * d1 / F2"},
+        {"id": "F1", "solve": "F2 * d2 / d1"},
+        {"id": "d1", "solve": "F2 * d2 / F1"}
+      ],
+      "sources": ["os_9-2-the-second-condition-for-equilibrium"]
+    },
+    {
+      "id": "eq.work",
+      "topic": "work",
+      "name": "Work done by a force",
+      "equation": "W = Fd cos θ",
+      "use": "Finds the energy a constant force transfers to an object that moves.",
+      "applies": "The force is constant. θ is measured from the direction of motion to the force.",
+      "mistake": "Counting a force at right angles to the motion, which does no work.",
+      "setup": "A rope pulls a crate across a floor at an angle.",
+      "subject": "W",
+      "variables": [
+        {"id": "W", "symbol": "W", "meaning": "work", "unit": "J", "min": 2, "max": 5000},
+        {"id": "F", "symbol": "F", "meaning": "force", "unit": "N", "values": [10, 20, 30, 40, 50, 80, 100, 200], "min": 10, "max": 200},
+        {"id": "d", "symbol": "d", "meaning": "distance moved", "unit": "m", "values": [2, 3, 4, 5, 8, 10, 20], "min": 2, "max": 20},
+        {"id": "c", "symbol": "cos θ", "meaning": "cosine of the angle between force and motion", "unit": "", "values": [0.5, 0.6, 0.8, 1], "min": 0.5, "max": 1}
+      ],
+      "constants": [],
+      "derived": "W",
+      "digits": 2,
+      "unknowns": [
+        {"id": "W", "solve": "F * d * c"},
+        {"id": "F", "solve": "W / (d * c)"},
+        {"id": "d", "solve": "W / (F * c)"}
+      ],
+      "sources": ["os_7-1-work-the-scientific-definition"]
+    },
+    {
+      "id": "eq.work_energy_theorem",
+      "topic": "work",
+      "name": "Work and kinetic energy",
+      "equation": "W = ½mv² − ½mv₀²",
+      "use": "Finds the total work that changed an object’s speed.",
+      "applies": "W is the work done by all the forces together.",
+      "mistake": "Squaring the change in speed instead of subtracting the squares.",
+      "setup": "The net force on an object raises its speed.",
+      "subject": "W",
+      "variables": [
+        {"id": "W", "symbol": "W", "meaning": "net work", "unit": "J", "min": 1, "max": 100000},
+        {"id": "m", "symbol": "m", "meaning": "mass", "unit": "kg", "values": [1, 2, 4, 5, 6, 8, 10, 20, 50, 60, 80, 1000], "min": 1, "max": 1000},
+        {"id": "v", "symbol": "v", "meaning": "final speed", "unit": "m/s", "values": [2, 3, 4, 5, 6, 7, 8, 10, 12], "min": 2, "max": 12},
+        {"id": "v0", "symbol": "v₀", "meaning": "starting speed", "unit": "m/s", "values": [1, 2, 3, 4, 5, 6, 8], "min": 1, "max": 8}
+      ],
+      "constants": [],
+      "derived": "W",
+      "digits": 2,
+      "where": ["v - v0"],
+      "unknowns": [
+        {"id": "W", "solve": "0.5 * m * (v^2 - v0^2)"},
+        {"id": "m", "solve": "2 * W / (v^2 - v0^2)"},
+        {"id": "v", "solve": "sqrt(v0^2 + 2 * W / m)"}
+      ],
+      "sources": ["os_7-2-kinetic-energy-and-the-work-energy-theorem"]
+    },
+    {
+      "id": "eq.kinetic_energy",
+      "topic": "mechanical_energy",
+      "name": "Kinetic energy",
+      "equation": "KE = ½mv²",
+      "use": "Finds the energy an object has because it moves.",
+      "applies": "The speed is far below the speed of light.",
+      "mistake": "Forgetting to square the speed. Twice the speed means four times the energy.",
+      "setup": "An object moves at a steady speed.",
+      "subject": "KE",
+      "variables": [
+        {"id": "KE", "symbol": "KE", "meaning": "kinetic energy", "unit": "J", "min": 1, "max": 500000},
+        {"id": "m", "symbol": "m", "meaning": "mass", "unit": "kg", "values": [0.5, 1, 2, 4, 5, 8, 10, 50, 60, 80, 1000], "min": 0.5, "max": 1000},
+        {"id": "v", "symbol": "v", "meaning": "speed", "unit": "m/s", "values": [2, 3, 4, 5, 6, 8, 10, 20, 30], "min": 2, "max": 30}
+      ],
+      "constants": [],
+      "derived": "KE",
+      "digits": 2,
+      "unknowns": [
+        {"id": "KE", "solve": "0.5 * m * v^2"},
+        {"id": "m", "solve": "2 * KE / v^2"},
+        {"id": "v", "solve": "sqrt(2 * KE / m)"}
+      ],
+      "sources": ["os_7-2-kinetic-energy-and-the-work-energy-theorem"]
+    },
+    {
+      "id": "eq.gravitational_energy",
+      "topic": "mechanical_energy",
+      "name": "Gravitational potential energy",
+      "equation": "PE = mgh",
+      "use": "Finds the energy an object gains when it is lifted.",
+      "applies": "The object stays near Earth’s surface, where g hardly changes. Only the height difference matters.",
+      "mistake": "Using the length of the path instead of the height gained.",
+      "setup": "An object is lifted straight up.",
+      "subject": "PE",
+      "variables": [
+        {"id": "PE", "symbol": "PE", "meaning": "gain in potential energy", "unit": "J", "min": 1, "max": 100000},
+        {"id": "m", "symbol": "m", "meaning": "mass", "unit": "kg", "values": [0.5, 1, 2, 3, 4, 5, 8, 10, 20, 50, 60, 80], "min": 0.5, "max": 80},
+        {"id": "h", "symbol": "h", "meaning": "height gained", "unit": "m", "values": [0.5, 1, 1.5, 2, 3, 4, 5, 10, 20, 50], "min": 0.5, "max": 50}
+      ],
+      "constants": ["g"],
+      "derived": "PE",
+      "digits": 2,
+      "unknowns": [
+        {"id": "PE", "solve": "m * g * h"},
+        {"id": "m", "solve": "PE / (g * h)"},
+        {"id": "h", "solve": "PE / (m * g)"}
+      ],
+      "sources": ["os_7-3-gravitational-potential-energy"]
+    },
+    {
+      "id": "eq.spring_energy",
+      "topic": "mechanical_energy",
+      "name": "Energy stored in a spring",
+      "equation": "PE = ½kx²",
+      "use": "Finds the energy stored in a stretched or squeezed spring.",
+      "applies": "The spring obeys Hooke’s law. x is measured from its resting length.",
+      "mistake": "Using the spring’s full length for x instead of the change in length.",
+      "setup": "A spring is stretched from its resting length.",
+      "subject": "PE",
+      "variables": [
+        {"id": "PE", "symbol": "PE", "meaning": "stored energy", "unit": "J", "min": 0.01, "max": 500},
+        {"id": "k", "symbol": "k", "meaning": "spring constant", "unit": "N/m", "values": [50, 100, 200, 400, 500, 800, 1000], "min": 50, "max": 1000},
+        {"id": "x", "symbol": "x", "meaning": "change in length", "unit": "m", "values": [0.02, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5], "min": 0.02, "max": 0.5}
+      ],
+      "constants": [],
+      "derived": "PE",
+      "digits": 2,
+      "unknowns": [
+        {"id": "PE", "solve": "0.5 * k * x^2"},
+        {"id": "k", "solve": "2 * PE / x^2"},
+        {"id": "x", "solve": "sqrt(2 * PE / k)"}
+      ],
+      "sources": ["os_7-4-conservative-forces-and-potential-energy"]
+    },
+    {
+      "id": "eq.power",
+      "topic": "mechanical_energy",
+      "name": "Power",
+      "equation": "P = W / t",
+      "use": "Finds how fast work is done or energy is transferred.",
+      "applies": "This gives the average power over the time t.",
+      "mistake": "Leaving the time in minutes. A watt is a joule per second.",
+      "setup": "A motor does work at a steady rate.",
+      "subject": "P",
+      "variables": [
+        {"id": "P", "symbol": "P", "meaning": "power", "unit": "W", "min": 5, "max": 5000},
+        {"id": "W", "symbol": "W", "meaning": "work", "unit": "J", "values": [100, 200, 300, 400, 600, 1000, 1200, 2000, 3000, 6000], "min": 100, "max": 6000},
+        {"id": "t", "symbol": "t", "meaning": "time", "unit": "s", "values": [2, 3, 4, 5, 10, 15, 20, 30, 60], "min": 2, "max": 60}
+      ],
+      "constants": [],
+      "derived": "P",
+      "digits": 2,
+      "unknowns": [
+        {"id": "P", "solve": "W / t"},
+        {"id": "W", "solve": "P * t"},
+        {"id": "t", "solve": "W / P"}
+      ],
+      "sources": ["os_7-7-power"]
+    },
+    {
+      "id": "eq.hookes_law",
+      "topic": "waves_basics",
+      "name": "Hooke’s law",
+      "equation": "F = −kx",
+      "use": "Links the pull of a spring to how far it is stretched.",
+      "applies": "The spring is stretched little enough that its force grows evenly with x. The minus sign says that the spring pulls back towards its resting length.",
+      "mistake": "Leaving a length in centimeters when k is in N/m.",
+      "setup": "A spring is held stretched. Find sizes only, without the sign.",
+      "subject": "F",
+      "variables": [
+        {"id": "F", "symbol": "|F|", "meaning": "size of the spring’s force", "unit": "N", "min": 0.5, "max": 500},
+        {"id": "k", "symbol": "k", "meaning": "spring constant", "unit": "N/m", "values": [50, 100, 200, 300, 400, 500, 1000], "min": 50, "max": 1000},
+        {"id": "x", "symbol": "|x|", "meaning": "change in length", "unit": "cm", "values": [1, 2, 3, 4, 5, 10, 20, 30], "min": 1, "max": 30, "factor": 0.01, "base_unit": "m"}
+      ],
+      "constants": [],
+      "derived": "F",
+      "digits": 2,
+      "unknowns": [
+        {"id": "F", "solve": "k * x"},
+        {"id": "k", "solve": "F / x"},
+        {"id": "x", "solve": "F / k"}
+      ],
+      "sources": ["os_16-1-hookes-law-stress-and-strain-revisited"]
+    },
+    {
+      "id": "eq.period_frequency",
+      "topic": "waves_basics",
+      "name": "Period and frequency",
+      "equation": "f = 1 / T",
+      "use": "Turns the time for one cycle into the number of cycles in a second.",
+      "applies": "It holds for anything that repeats regularly.",
+      "mistake": "Leaving the period in milliseconds when the frequency is in hertz.",
+      "setup": "Something repeats at a regular rate.",
+      "subject": "f",
+      "variables": [
+        {"id": "f", "symbol": "f", "meaning": "frequency", "unit": "Hz", "min": 1, "max": 1000},
+        {"id": "T", "symbol": "T", "meaning": "period", "unit": "ms", "values": [1, 2, 4, 5, 8, 10, 12.5, 20, 25, 40, 50, 80, 100, 125, 200, 250, 400, 500, 800], "min": 1, "max": 800, "factor": 0.001, "base_unit": "s"}
+      ],
+      "constants": [],
+      "derived": "f",
+      "digits": 3,
+      "unknowns": [
+        {"id": "f", "solve": "1 / T"},
+        {"id": "T", "solve": "1 / f"}
+      ],
+      "sources": ["os_16-2-period-and-frequency-in-oscillations"]
+    },
+    {
+      "id": "eq.wave_speed",
+      "topic": "waves_basics",
+      "name": "Wave speed",
+      "equation": "v = fλ",
+      "use": "Links a wave’s speed to its frequency and its wavelength.",
+      "applies": "It holds for every periodic wave. The source sets the frequency and the medium sets the speed.",
+      "mistake": "Thinking that a higher frequency always makes the wave faster. If the speed stays the same, twice the frequency means half the wavelength.",
+      "setup": "A wave travels through one medium.",
+      "subject": "v",
+      "variables": [
+        {"id": "v", "symbol": "v", "meaning": "wave speed", "unit": "m/s", "min": 1, "max": 2000},
+        {"id": "f", "symbol": "f", "meaning": "frequency", "unit": "Hz", "values": [2, 4, 5, 10, 20, 50, 100, 200, 500, 1000], "min": 2, "max": 1000},
+        {"id": "l", "symbol": "λ", "meaning": "wavelength", "unit": "m", "values": [0.1, 0.2, 0.3, 0.4, 0.5, 0.8, 1.5, 2, 3, 4], "min": 0.1, "max": 4}
+      ],
+      "constants": [],
+      "derived": "v",
+      "digits": 2,
+      "unknowns": [
+        {"id": "v", "solve": "f * l"},
+        {"id": "f", "solve": "v / l"},
+        {"id": "l", "solve": "v / f"}
+      ],
+      "sources": ["os_16-9-waves"]
+    },
+    {
+      "id": "eq.hydrostatic_pressure",
+      "topic": "fluids",
+      "name": "Pressure at a depth",
+      "equation": "P = P₀ + ρgh",
+      "use": "Finds the pressure below the surface of a liquid.",
+      "applies": "The liquid is at rest and its density is the same at every depth.",
+      "mistake": "Leaving out the pressure on the surface when the absolute pressure is asked for.",
+      "setup": "A pressure sensor is under the surface of a liquid in an open tank.",
+      "subject": "P",
+      "variables": [
+        {"id": "P", "symbol": "P", "meaning": "absolute pressure", "unit": "Pa", "min": 100000.0, "max": 700000.0},
+        {"id": "P0", "symbol": "P₀", "meaning": "pressure on the surface", "unit": "Pa", "values": [100000.0], "min": 100000.0, "max": 100000.0},
+        {"id": "rho", "symbol": "ρ", "meaning": "density of the liquid", "unit": "kg/m³", "values": [800, 1000, 1200], "min": 800, "max": 1200},
+        {"id": "h", "symbol": "h", "meaning": "depth", "unit": "m", "values": [1, 2, 3, 4, 5, 8, 10, 15, 20, 25, 30, 40, 50], "min": 1, "max": 50}
+      ],
+      "constants": ["g"],
+      "derived": "P",
+      "digits": 3,
+      "unknowns": [
+        {"id": "P", "solve": "P0 + rho * g * h"},
+        {"id": "h", "solve": "(P - P0) / (rho * g)"},
+        {"id": "rho", "solve": "(P - P0) / (g * h)"}
+      ],
+      "sources": ["os_11-4-variation-of-pressure-with-depth-in-a-fluid"]
+    },
+    {
+      "id": "eq.buoyancy",
+      "topic": "fluids",
+      "name": "Buoyant force",
+      "equation": "F = ρVg",
+      "use": "Finds the upward push of a fluid on an object in it.",
+      "applies": "ρ is the density of the fluid, and V is the volume of fluid pushed aside.",
+      "mistake": "Using the object’s density, or its whole volume when it floats.",
+      "setup": "An object is fully under the surface of a liquid.",
+      "subject": "F",
+      "variables": [
+        {"id": "F", "symbol": "F", "meaning": "buoyant force", "unit": "N", "min": 1, "max": 1000},
+        {"id": "rho", "symbol": "ρ", "meaning": "density of the liquid", "unit": "kg/m³", "values": [800, 900, 1000, 1200], "min": 800, "max": 1200},
+        {"id": "Vd", "symbol": "V", "meaning": "volume of liquid pushed aside", "unit": "L", "values": [0.2, 0.5, 1, 2, 3, 4, 5, 10, 20, 50], "min": 0.2, "max": 50, "factor": 0.001, "base_unit": "m³"}
+      ],
+      "constants": ["g"],
+      "derived": "F",
+      "digits": 2,
+      "unknowns": [
+        {"id": "F", "solve": "rho * Vd * g"},
+        {"id": "Vd", "solve": "F / (rho * g)"},
+        {"id": "rho", "solve": "F / (Vd * g)"}
+      ],
+      "sources": ["os_11-7-archimedes-principle"]
+    },
+    {
+      "id": "eq.continuity",
+      "topic": "fluids",
+      "name": "Continuity of flow",
+      "equation": "A₁v₁ = A₂v₂",
+      "use": "Finds how a fluid’s speed changes when its pipe gets wider or narrower.",
+      "applies": "The fluid cannot be compressed and none leaks out.",
+      "mistake": "Using diameters in place of areas. Half the diameter means a quarter of the area.",
+      "setup": "Water flows through a pipe that changes width.",
+      "subject": "v2",
+      "variables": [
+        {"id": "A1", "symbol": "A₁", "meaning": "area of the first part", "unit": "cm²", "values": [2, 3, 4, 5, 6, 8, 10, 12, 20], "min": 2, "max": 20},
+        {"id": "v1", "symbol": "v₁", "meaning": "speed in the first part", "unit": "m/s", "values": [0.2, 0.5, 1, 1.5, 2, 3, 4, 5], "min": 0.2, "max": 5},
+        {"id": "A2", "symbol": "A₂", "meaning": "area of the second part", "unit": "cm²", "values": [1, 2, 3, 4, 5, 6, 8, 10, 20], "min": 1, "max": 20},
+        {"id": "v2", "symbol": "v₂", "meaning": "speed in the second part", "unit": "m/s", "min": 0.1, "max": 15}
+      ],
+      "constants": [],
+      "derived": "v2",
+      "digits": 2,
+      "where": ["(A1 - A2)^2"],
+      "unknowns": [
+        {"id": "v2", "solve": "A1 * v1 / A2"},
+        {"id": "A2", "solve": "A1 * v1 / v2"},
+        {"id": "v1", "solve": "A2 * v2 / A1"},
+        {"id": "A1", "solve": "A2 * v2 / v1"}
+      ],
+      "sources": ["os_12-1-flow-rate-and-its-relation-to-velocity"]
+    },
+    {
+      "id": "eq.bernoulli_level",
+      "topic": "fluids",
+      "name": "Bernoulli’s equation at one height",
+      "equation": "P₁ − P₂ = ½ρ(v₂² − v₁²)",
+      "use": "Finds how much the pressure drops when a fluid speeds up in a level pipe.",
+      "applies": "The flow is steady and smooth, the fluid has no viscosity and cannot be compressed, and the height stays the same.",
+      "mistake": "Expecting the pressure to be higher where the fluid is faster. It is lower there.",
+      "setup": "A fluid speeds up as a level pipe gets narrower.",
+      "subject": "dP",
+      "variables": [
+        {"id": "dP", "symbol": "P₁ − P₂", "meaning": "pressure drop", "unit": "Pa", "min": 500, "max": 100000},
+        {"id": "rho", "symbol": "ρ", "meaning": "density of the fluid", "unit": "kg/m³", "values": [800, 1000, 1200], "min": 800, "max": 1200},
+        {"id": "v1", "symbol": "v₁", "meaning": "speed in the wide part", "unit": "m/s", "values": [1, 2, 3, 4, 5, 6], "min": 1, "max": 6},
+        {"id": "v2", "symbol": "v₂", "meaning": "speed in the narrow part", "unit": "m/s", "values": [2, 3, 4, 5, 6, 7, 8, 10, 12], "min": 2, "max": 12}
+      ],
+      "constants": [],
+      "derived": "dP",
+      "digits": 3,
+      "where": ["v2 - v1"],
+      "unknowns": [
+        {"id": "dP", "solve": "0.5 * rho * (v2^2 - v1^2)"},
+        {"id": "v2", "solve": "sqrt(v1^2 + 2 * dP / rho)"},
+        {"id": "rho", "solve": "2 * dP / (v2^2 - v1^2)"}
+      ],
+      "sources": ["os_12-2-bernoullis-equation"]
+    },
+    {
+      "id": "eq.pascal",
+      "topic": "fluids",
+      "name": "Hydraulic press",
+      "equation": "F₁ / A₁ = F₂ / A₂",
+      "use": "Finds the force on one piston from the force on the other.",
+      "applies": "The fluid is enclosed and at rest, and the pistons are at the same height.",
+      "mistake": "Thinking that the press creates energy. The larger force moves a shorter distance.",
+      "setup": "A small piston pushes on a fluid that lifts a large piston.",
+      "subject": "F2",
+      "variables": [
+        {"id": "F1", "symbol": "F₁", "meaning": "force on the small piston", "unit": "N", "values": [10, 20, 30, 40, 50, 100, 200], "min": 10, "max": 200},
+        {"id": "A1", "symbol": "A₁", "meaning": "area of the small piston", "unit": "cm²", "values": [2, 4, 5, 10, 20], "min": 2, "max": 20},
+        {"id": "F2", "symbol": "F₂", "meaning": "force on the large piston", "unit": "N", "min": 50, "max": 20000},
+        {"id": "A2", "symbol": "A₂", "meaning": "area of the large piston", "unit": "cm²", "values": [50, 100, 200, 400, 500], "min": 50, "max": 500}
+      ],
+      "constants": [],
+      "derived": "F2",
+      "digits": 2,
+      "unknowns": [
+        {"id": "F2", "solve": "F1 * A2 / A1"},
+        {"id": "F1", "solve": "F2 * A1 / A2"},
+        {"id": "A2", "solve": "F2 * A1 / F1"}
+      ],
+      "sources": ["os_11-5-pascals-principle"]
+    },
+    {
+      "id": "eq.poiseuille_radius",
+      "topic": "fluids",
+      "name": "Flow and vessel radius",
+      "equation": "Q₂ / Q₁ = (r₂ / r₁)⁴",
+      "use": "Finds how the flow through a tube changes when only its radius changes.",
+      "applies": "The flow is steady and smooth (laminar) in a round, straight tube. The pressure difference, the length and the viscosity stay the same. A real blood vessel only comes close to this.",
+      "mistake": "Squaring the ratio as for an area. The flow depends on the fourth power of the radius.",
+      "setup": "A blood vessel changes its radius, and nothing else changes.",
+      "subject": "Q2",
+      "variables": [
+        {"id": "Q1", "symbol": "Q₁", "meaning": "flow before", "unit": "mL/min", "values": [1, 2, 3, 4, 5, 8, 10, 16, 20, 32, 48, 80, 160, 200, 240, 320, 400, 800], "min": 1, "max": 800},
+        {"id": "Q2", "symbol": "Q₂", "meaning": "flow after", "unit": "mL/min", "min": 0.5, "max": 2000},
+        {"id": "x", "symbol": "r₂ / r₁", "meaning": "new radius divided by the old one", "unit": "", "values": [0.5, 1.5, 2, 3], "min": 0.5, "max": 3}
+      ],
+      "constants": [],
+      "derived": "Q2",
+      "digits": 3,
+      "unknowns": [
+        {"id": "Q2", "solve": "Q1 * x^4"},
+        {"id": "Q1", "solve": "Q2 / x^4"},
+        {"id": "x", "solve": "(Q2 / Q1)^(1 / 4)", "tip": "Take the square root twice."}
+      ],
+      "sources": ["os_12-4-viscosity-and-laminar-flow-poiseuilles-law"]
+    },
+    {
+      "id": "eq.ideal_gas",
+      "topic": "gases",
+      "name": "Ideal gas law",
+      "equation": "PV = nRT",
+      "use": "Links the pressure, volume, amount and temperature of a gas.",
+      "applies": "The gas is near ideal: low pressure and a temperature well above its boiling point. T is in kelvin.",
+      "mistake": "Using degrees Celsius, or an R whose units don’t match P and V.",
+      "setup": "A gas is kept in a closed container.",
+      "subject": "P",
+      "variables": [
+        {"id": "P", "symbol": "P", "meaning": "pressure", "unit": "atm", "min": 0.2, "max": 20},
+        {"id": "Vg", "symbol": "V", "meaning": "volume", "unit": "L", "values": [2, 4, 5, 8, 10, 20, 40], "min": 2, "max": 40},
+        {"id": "n", "symbol": "n", "meaning": "amount of gas", "unit": "mol", "values": [0.1, 0.2, 0.5, 1, 2, 3, 4], "min": 0.1, "max": 4},
+        {"id": "T", "symbol": "T", "meaning": "temperature", "unit": "K", "values": [250, 300, 350, 400, 500], "min": 250, "max": 500}
+      ],
+      "constants": ["R_atm"],
+      "derived": "P",
+      "digits": 2,
+      "unknowns": [
+        {"id": "P", "solve": "n * R_atm * T / Vg"},
+        {"id": "Vg", "solve": "n * R_atm * T / P"},
+        {"id": "n", "solve": "P * Vg / (R_atm * T)"},
+        {"id": "T", "solve": "P * Vg / (n * R_atm)"}
+      ],
+      "sources": ["os_9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law"]
+    },
+    {
+      "id": "eq.combined_gas",
+      "topic": "gases",
+      "name": "Combined gas law",
+      "equation": "P₁V₁ / T₁ = P₂V₂ / T₂",
+      "use": "Compares a gas before and after a change.",
+      "applies": "The amount of gas stays the same. T is in kelvin. Any quantity that stays the same cancels.",
+      "mistake": "Using degrees Celsius. 20 °C to 40 °C is not twice the temperature.",
+      "setup": "A sealed sample of gas goes from one state to another.",
+      "subject": "P2",
+      "variables": [
+        {"id": "P1", "symbol": "P₁", "meaning": "pressure before", "unit": "atm", "values": [1, 2, 3, 4, 5], "min": 1, "max": 5},
+        {"id": "V1", "symbol": "V₁", "meaning": "volume before", "unit": "L", "values": [1, 2, 3, 4, 5, 6, 10], "min": 1, "max": 10},
+        {"id": "T1", "symbol": "T₁", "meaning": "temperature before", "unit": "K", "values": [200, 250, 300, 400], "min": 200, "max": 400},
+        {"id": "P2", "symbol": "P₂", "meaning": "pressure after", "unit": "atm", "min": 0.2, "max": 20},
+        {"id": "V2", "symbol": "V₂", "meaning": "volume after", "unit": "L", "values": [1, 2, 3, 4, 5, 6, 10], "min": 1, "max": 10},
+        {"id": "T2", "symbol": "T₂", "meaning": "temperature after", "unit": "K", "values": [200, 250, 300, 400, 500, 600], "min": 200, "max": 600}
+      ],
+      "constants": [],
+      "derived": "P2",
+      "digits": 2,
+      "where": ["(T1 - T2)^2", "(V1 - V2)^2"],
+      "unknowns": [
+        {"id": "P2", "solve": "P1 * V1 * T2 / (T1 * V2)"},
+        {"id": "V2", "solve": "P1 * V1 * T2 / (T1 * P2)"},
+        {"id": "T2", "solve": "P2 * V2 * T1 / (P1 * V1)"}
+      ],
+      "sources": ["os_9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law"]
+    },
+    {
+      "id": "eq.dalton",
+      "topic": "gases",
+      "name": "Partial pressure",
+      "equation": "Pₐ = Xₐ × P",
+      "use": "Finds the pressure of one gas in a mixture.",
+      "applies": "The gases behave ideally and do not react with each other.",
+      "mistake": "Using the fraction of the mass in place of the fraction of the moles.",
+      "setup": "A tank holds a mixture of gases.",
+      "subject": "Pa",
+      "variables": [
+        {"id": "Pa", "symbol": "Pₐ", "meaning": "partial pressure of gas A", "unit": "mmHg", "min": 5, "max": 1600},
+        {"id": "X", "symbol": "Xₐ", "meaning": "mole fraction of gas A", "unit": "", "values": [0.05, 0.1, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.8], "min": 0.05, "max": 0.8},
+        {"id": "P", "symbol": "P", "meaning": "total pressure", "unit": "mmHg", "values": [200, 400, 500, 600, 700, 760, 800, 1000, 1500, 2000], "min": 200, "max": 2000}
+      ],
+      "constants": [],
+      "derived": "Pa",
+      "digits": 3,
+      "unknowns": [
+        {"id": "Pa", "solve": "X * P"},
+        {"id": "X", "solve": "Pa / P"},
+        {"id": "P", "solve": "Pa / X"}
+      ],
+      "sources": ["os_9-3-stoichiometry-of-gaseous-substances-mixtures-and-reactions"]
+    },
+    {
+      "id": "eq.coulomb",
+      "topic": "electrostatics",
+      "name": "Coulomb’s law",
+      "equation": "F = kq₁q₂ / r²",
+      "use": "Finds the force between two point charges.",
+      "applies": "The charges are at rest and small compared with the distance between them, with air or vacuum in between.",
+      "mistake": "Forgetting to square the distance. Twice the distance means a quarter of the force.",
+      "setup": "Two small charged spheres are held apart in air. Find sizes only, without signs.",
+      "subject": "F",
+      "variables": [
+        {"id": "F", "symbol": "F", "meaning": "size of the electric force", "unit": "N", "min": 0.001, "max": 500},
+        {"id": "q1", "symbol": "q₁", "meaning": "size of the first charge", "unit": "μC", "values": [1, 2, 3, 4, 5, 8, 10], "min": 1, "max": 10, "factor": 1e-06, "base_unit": "C"},
+        {"id": "q2", "symbol": "q₂", "meaning": "size of the second charge", "unit": "μC", "values": [1, 2, 3, 4, 5, 6, 10], "min": 1, "max": 10, "factor": 1e-06, "base_unit": "C"},
+        {"id": "r", "symbol": "r", "meaning": "distance between the charges", "unit": "m", "values": [0.1, 0.2, 0.3, 0.5, 0.6, 1, 2, 3], "min": 0.1, "max": 3}
+      ],
+      "constants": ["k"],
+      "derived": "F",
+      "digits": 2,
+      "unknowns": [
+        {"id": "F", "solve": "k * q1 * q2 / r^2"},
+        {"id": "r", "solve": "sqrt(k * q1 * q2 / F)"},
+        {"id": "q1", "solve": "F * r^2 / (k * q2)"}
+      ],
+      "sources": ["os_18-3-coulombs-law"]
+    },
+    {
+      "id": "eq.field_force",
+      "topic": "electrostatics",
+      "name": "Force in an electric field",
+      "equation": "F = qE",
+      "use": "Finds how hard a field pushes on a charge.",
+      "applies": "E is the field from the other charges, at the place where q is.",
+      "mistake": "Giving a negative charge a force along the field. It is pushed the opposite way.",
+      "setup": "A charged bead is in an even electric field. Find sizes only, without signs.",
+      "subject": "F",
+      "variables": [
+        {"id": "F", "symbol": "F", "meaning": "size of the electric force", "unit": "N", "min": 0.0001, "max": 10},
+        {"id": "q", "symbol": "q", "meaning": "size of the charge", "unit": "μC", "values": [1, 2, 3, 4, 5, 6, 8, 10, 20], "min": 1, "max": 20, "factor": 1e-06, "base_unit": "C"},
+        {"id": "E", "symbol": "E", "meaning": "electric field strength", "unit": "N/C", "values": [200, 500, 1000, 2000, 3000, 5000, 10000, 50000], "min": 200, "max": 50000}
+      ],
+      "constants": [],
+      "derived": "F",
+      "digits": 2,
+      "unknowns": [
+        {"id": "F", "solve": "q * E"},
+        {"id": "q", "solve": "F / E"},
+        {"id": "E", "solve": "F / q"}
+      ],
+      "sources": ["os_18-4-electric-field-concept-of-a-field-revisited"]
+    },
+    {
+      "id": "eq.voltage_work",
+      "topic": "electrostatics",
+      "name": "Energy and voltage",
+      "equation": "ΔU = qΔV",
+      "use": "Finds the energy a charge gains or loses between two points.",
+      "applies": "ΔV is the difference in potential between the two points. The path does not matter.",
+      "mistake": "Mixing up potential, in volts, with potential energy, in joules.",
+      "setup": "A charge moves between two points that differ in electric potential.",
+      "subject": "U",
+      "variables": [
+        {"id": "U", "symbol": "ΔU", "meaning": "change in potential energy", "unit": "J", "min": 1e-06, "max": 10},
+        {"id": "q", "symbol": "q", "meaning": "charge", "unit": "μC", "values": [1, 2, 3, 4, 5, 6, 8, 10, 20], "min": 1, "max": 20, "factor": 1e-06, "base_unit": "C"},
+        {"id": "dV", "symbol": "ΔV", "meaning": "potential difference", "unit": "V", "values": [5, 10, 12, 20, 50, 100, 200, 500, 1000, 5000], "min": 5, "max": 5000}
+      ],
+      "constants": [],
+      "derived": "U",
+      "digits": 2,
+      "unknowns": [
+        {"id": "U", "solve": "q * dV"},
+        {"id": "q", "solve": "U / dV"},
+        {"id": "dV", "solve": "U / q"}
+      ],
+      "sources": ["os_19-1-electric-potential-energy-potential-difference"]
+    },
+    {
+      "id": "eq.ohm",
+      "topic": "circuits",
+      "name": "Ohm’s law",
+      "equation": "V = IR",
+      "use": "Links the voltage across a resistor to the current through it.",
+      "applies": "The resistance stays the same as the voltage changes.",
+      "mistake": "Using the battery’s whole voltage for one of several resistors in series.",
+      "setup": "A current flows through a resistor.",
+      "subject": "V",
+      "variables": [
+        {"id": "V", "symbol": "V", "meaning": "voltage", "unit": "V", "min": 1, "max": 240},
+        {"id": "I", "symbol": "I", "meaning": "current", "unit": "A", "values": [0.1, 0.2, 0.3, 0.5, 1.5, 2, 3, 4, 5], "min": 0.1, "max": 5},
+        {"id": "R", "symbol": "R", "meaning": "resistance", "unit": "Ω", "values": [2, 3, 4, 5, 6, 8, 10, 12, 20, 30, 40, 50, 100], "min": 2, "max": 100}
+      ],
+      "constants": [],
+      "derived": "V",
+      "digits": 2,
+      "unknowns": [
+        {"id": "V", "solve": "I * R"},
+        {"id": "I", "solve": "V / R"},
+        {"id": "R", "solve": "V / I"}
+      ],
+      "sources": ["os_20-2-ohms-law-resistance-and-simple-circuits"]
+    },
+    {
+      "id": "eq.electric_power",
+      "topic": "circuits",
+      "name": "Electric power",
+      "equation": "P = IV",
+      "use": "Finds the rate at which a device in a circuit uses energy.",
+      "applies": "V is the voltage across the device itself. With Ohm’s law it also gives I²R and V²/R.",
+      "mistake": "Using V²/R with the voltage of the battery when the device gets only part of it.",
+      "setup": "A device runs on a steady current.",
+      "subject": "P",
+      "variables": [
+        {"id": "P", "symbol": "P", "meaning": "power", "unit": "W", "min": 0.5, "max": 3000},
+        {"id": "I", "symbol": "I", "meaning": "current", "unit": "A", "values": [0.1, 0.2, 0.5, 1.5, 2, 3, 4, 5, 8, 10], "min": 0.1, "max": 10},
+        {"id": "V", "symbol": "V", "meaning": "voltage", "unit": "V", "values": [3, 5, 6, 9, 12, 20, 24, 120, 200, 240], "min": 3, "max": 240}
+      ],
+      "constants": [],
+      "derived": "P",
+      "digits": 2,
+      "unknowns": [
+        {"id": "P", "solve": "I * V"},
+        {"id": "I", "solve": "P / V"},
+        {"id": "V", "solve": "P / I"}
+      ],
+      "sources": ["os_20-4-electric-power-and-energy"]
+    },
+    {
+      "id": "eq.power_resistance",
+      "topic": "circuits",
+      "name": "Heating in a resistor",
+      "equation": "P = I²R",
+      "use": "Finds the power a resistor turns into heat from the current through it.",
+      "applies": "The resistance stays the same. I is the current through this resistor.",
+      "mistake": "Forgetting to square the current. Twice the current means four times the heat.",
+      "setup": "A resistor warms up as a current flows through it.",
+      "subject": "P",
+      "variables": [
+        {"id": "P", "symbol": "P", "meaning": "power", "unit": "W", "min": 0.1, "max": 2000},
+        {"id": "I", "symbol": "I", "meaning": "current", "unit": "A", "values": [0.1, 0.2, 0.3, 0.5, 2, 3, 4, 5, 10], "min": 0.1, "max": 10},
+        {"id": "R", "symbol": "R", "meaning": "resistance", "unit": "Ω", "values": [2, 3, 4, 5, 6, 8, 10, 20, 50, 100], "min": 2, "max": 100}
+      ],
+      "constants": [],
+      "derived": "P",
+      "digits": 2,
+      "unknowns": [
+        {"id": "P", "solve": "I^2 * R"},
+        {"id": "R", "solve": "P / I^2"},
+        {"id": "I", "solve": "sqrt(P / R)"}
+      ],
+      "sources": ["os_20-4-electric-power-and-energy"]
+    },
+    {
+      "id": "eq.resistivity",
+      "topic": "circuits",
+      "name": "Resistance of a wire",
+      "equation": "R = ρL / A",
+      "use": "Finds a wire’s resistance from its material, length and thickness.",
+      "applies": "The wire has the same thickness all along and a steady temperature.",
+      "mistake": "Using the diameter in place of the area. Twice the diameter means a quarter of the resistance.",
+      "setup": "A wire has the same thickness all along.",
+      "subject": "R",
+      "variables": [
+        {"id": "R", "symbol": "R", "meaning": "resistance", "unit": "Ω", "min": 0.001, "max": 100},
+        {"id": "rho", "symbol": "ρ", "meaning": "resistivity", "unit": "Ω·m", "values": [2e-08, 3e-08, 1e-07, 5e-07, 1e-06], "min": 2e-08, "max": 1e-06},
+        {"id": "L", "symbol": "L", "meaning": "length", "unit": "m", "values": [1, 2, 3, 4, 5, 10, 20, 50], "min": 1, "max": 50},
+        {"id": "A", "symbol": "A", "meaning": "cross-sectional area", "unit": "m²", "values": [1e-07, 2e-07, 5e-07, 1e-06, 2e-06, 4e-06], "min": 1e-07, "max": 4e-06}
+      ],
+      "constants": [],
+      "derived": "R",
+      "digits": 2,
+      "unknowns": [
+        {"id": "R", "solve": "rho * L / A"},
+        {"id": "L", "solve": "R * A / rho"},
+        {"id": "A", "solve": "rho * L / R"}
+      ],
+      "sources": ["os_20-3-resistance-and-resistivity"]
+    },
+    {
+      "id": "eq.resistors_series",
+      "topic": "circuits",
+      "name": "Resistors in series",
+      "equation": "R = R₁ + R₂",
+      "use": "Finds one resistance that can replace two resistors in a row.",
+      "applies": "The same current flows through both, one after the other.",
+      "mistake": "Adding resistors that are in parallel.",
+      "setup": "Two resistors are connected one after the other.",
+      "subject": "Rs",
+      "variables": [
+        {"id": "Rs", "symbol": "R", "meaning": "total resistance", "unit": "Ω", "min": 3, "max": 400},
+        {"id": "R1", "symbol": "R₁", "meaning": "first resistance", "unit": "Ω", "values": [2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 30, 50, 100], "min": 2, "max": 100},
+        {"id": "R2", "symbol": "R₂", "meaning": "second resistance", "unit": "Ω", "values": [1, 2, 3, 4, 5, 6, 8, 10, 20, 25, 40, 60, 100], "min": 1, "max": 100}
+      ],
+      "constants": [],
+      "derived": "Rs",
+      "digits": 3,
+      "unknowns": [
+        {"id": "Rs", "solve": "R1 + R2"},
+        {"id": "R1", "solve": "Rs - R2"}
+      ],
+      "sources": ["os_21-1-resistors-in-series-and-parallel"]
+    },
+    {
+      "id": "eq.resistors_parallel",
+      "topic": "circuits",
+      "name": "Resistors in parallel",
+      "equation": "1 / R = 1 / R₁ + 1 / R₂",
+      "use": "Finds one resistance that can replace two resistors side by side.",
+      "applies": "Both resistors have the same voltage across them.",
+      "mistake": "Forgetting to turn the sum over at the end. The total is always smaller than the smallest resistor.",
+      "setup": "Two resistors are connected side by side.",
+      "subject": "Rp",
+      "variables": [
+        {"id": "Rp", "symbol": "R", "meaning": "total resistance", "unit": "Ω", "min": 0.5, "max": 100},
+        {"id": "R1", "symbol": "R₁", "meaning": "first resistance", "unit": "Ω", "values": [2, 3, 4, 5, 6, 10, 12, 15, 20, 24, 30, 40, 60, 100], "min": 2, "max": 100},
+        {"id": "R2", "symbol": "R₂", "meaning": "second resistance", "unit": "Ω", "values": [2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 30, 40, 60, 100], "min": 2, "max": 100}
+      ],
+      "constants": [],
+      "derived": "Rp",
+      "digits": 2,
+      "unknowns": [
+        {"id": "Rp", "solve": "1 / (1 / R1 + 1 / R2)", "tip": "For two resistors this is the product divided by the sum."},
+        {"id": "R1", "solve": "1 / (1 / Rp - 1 / R2)"}
+      ],
+      "sources": ["os_21-1-resistors-in-series-and-parallel"]
+    },
+    {
+      "id": "eq.capacitance",
+      "topic": "circuits",
+      "name": "Charge on a capacitor",
+      "equation": "Q = CV",
+      "use": "Links the charge on a capacitor to the voltage across it.",
+      "applies": "Q is the size of the charge on one plate. C depends only on how the capacitor is built.",
+      "mistake": "Thinking that C grows with the voltage. Only the charge does.",
+      "setup": "A capacitor is connected to a battery.",
+      "subject": "Q",
+      "variables": [
+        {"id": "Q", "symbol": "Q", "meaning": "charge on one plate", "unit": "μC", "min": 1, "max": 10000, "factor": 1e-06, "base_unit": "C"},
+        {"id": "Cap", "symbol": "C", "meaning": "capacitance", "unit": "μF", "values": [1, 2, 3, 4, 5, 8, 10, 20, 50], "min": 1, "max": 50, "factor": 1e-06, "base_unit": "F"},
+        {"id": "V", "symbol": "V", "meaning": "voltage", "unit": "V", "values": [1.5, 3, 5, 6, 9, 12, 20, 50, 100, 200], "min": 1.5, "max": 200}
+      ],
+      "constants": [],
+      "derived": "Q",
+      "digits": 2,
+      "unknowns": [
+        {"id": "Q", "solve": "Cap * V"},
+        {"id": "Cap", "solve": "Q / V"},
+        {"id": "V", "solve": "Q / Cap"}
+      ],
+      "sources": ["os_19-5-capacitors-and-dielectrics"]
+    },
+    {
+      "id": "eq.capacitor_energy",
+      "topic": "circuits",
+      "name": "Energy in a capacitor",
+      "equation": "U = ½CV²",
+      "use": "Finds the energy stored in a charged capacitor.",
+      "applies": "V is the voltage across the capacitor.",
+      "mistake": "Forgetting the half. On average the charge moves through half of the final voltage.",
+      "setup": "A capacitor is fully charged.",
+      "subject": "U",
+      "variables": [
+        {"id": "U", "symbol": "U", "meaning": "stored energy", "unit": "J", "min": 1e-05, "max": 500},
+        {"id": "Cap", "symbol": "C", "meaning": "capacitance", "unit": "μF", "values": [1, 2, 4, 5, 8, 10, 20, 50, 100], "min": 1, "max": 100, "factor": 1e-06, "base_unit": "F"},
+        {"id": "V", "symbol": "V", "meaning": "voltage", "unit": "V", "values": [10, 20, 30, 50, 100, 200, 300, 1000, 2000], "min": 10, "max": 2000}
+      ],
+      "constants": [],
+      "derived": "U",
+      "digits": 2,
+      "unknowns": [
+        {"id": "U", "solve": "0.5 * Cap * V^2"},
+        {"id": "Cap", "solve": "2 * U / V^2"},
+        {"id": "V", "solve": "sqrt(2 * U / Cap)"}
+      ],
+      "sources": ["os_19-7-energy-stored-in-capacitors"]
+    },
+    {
+      "id": "eq.magnetic_force",
+      "topic": "magnetism",
+      "name": "Magnetic force on a moving charge",
+      "equation": "F = qvB sin θ",
+      "use": "Finds the force on a charge that moves through a magnetic field.",
+      "applies": "θ is the angle between the velocity and the field. A charge at rest, or moving along the field, feels no magnetic force.",
+      "mistake": "Thinking that this force changes the speed. It is always at right angles to the motion.",
+      "setup": "A charged particle moves through an even magnetic field.",
+      "subject": "F",
+      "variables": [
+        {"id": "F", "symbol": "F", "meaning": "magnetic force", "unit": "N", "min": 1e-05, "max": 50},
+        {"id": "q", "symbol": "q", "meaning": "size of the charge", "unit": "μC", "values": [1, 2, 3, 4, 5, 10], "min": 1, "max": 10, "factor": 1e-06, "base_unit": "C"},
+        {"id": "v", "symbol": "v", "meaning": "speed", "unit": "m/s", "values": [1000.0, 2000.0, 5000.0, 10000.0, 20000.0, 100000.0], "min": 1000.0, "max": 100000.0},
+        {"id": "B", "symbol": "B", "meaning": "magnetic field", "unit": "T", "values": [0.1, 0.2, 0.5, 1.5, 2, 3], "min": 0.1, "max": 3},
+        {"id": "s", "symbol": "sin θ", "meaning": "sine of the angle from v to B", "unit": "", "values": [0.5, 0.6, 0.8, 1], "min": 0.5, "max": 1}
+      ],
+      "constants": [],
+      "derived": "F",
+      "digits": 2,
+      "unknowns": [
+        {"id": "F", "solve": "q * v * B * s"},
+        {"id": "B", "solve": "F / (q * v * s)"},
+        {"id": "v", "solve": "F / (q * B * s)"}
+      ],
+      "sources": ["os_22-4-magnetic-field-strength-force-on-a-moving-charge-in-a-magnetic-field"]
+    },
+    {
+      "id": "eq.cell_potential",
+      "topic": "electrochemistry",
+      "name": "Standard cell potential",
+      "equation": "E°cell = E°cathode − E°anode",
+      "use": "Finds a cell’s standard voltage from two reduction potentials.",
+      "applies": "Both values are standard reduction potentials. In a galvanic cell the result is positive.",
+      "mistake": "Turning the anode’s sign around and then subtracting as well, or multiplying a potential by the number of electrons.",
+      "setup": "A galvanic cell is at standard conditions. Both half-cell values are reduction potentials.",
+      "subject": "Ecell",
+      "variables": [
+        {"id": "Ecell", "symbol": "E°cell", "meaning": "standard cell potential", "unit": "V", "min": 0.02, "max": 2.2},
+        {"id": "Ec", "symbol": "E°cathode", "meaning": "reduction potential at the cathode", "unit": "V", "values": [1.36, 0.8, 0.77, 0.34, -0.13, -0.25, -0.44, -0.76], "min": -0.76, "max": 1.36},
+        {"id": "Ea", "symbol": "E°anode", "meaning": "reduction potential at the anode", "unit": "V", "values": [1.36, 0.8, 0.77, 0.34, -0.13, -0.25, -0.44, -0.76], "min": -0.76, "max": 1.36}
+      ],
+      "constants": [],
+      "derived": "Ecell",
+      "digits": 3,
+      "unknowns": [
+        {"id": "Ecell", "solve": "Ec - Ea", "absolute": 0.01},
+        {"id": "Ec", "solve": "Ecell + Ea", "absolute": 0.01},
+        {"id": "Ea", "solve": "Ec - Ecell", "absolute": 0.01}
+      ],
+      "sources": ["os_17-3-electrode-and-cell-potentials"]
+    },
+    {
+      "id": "eq.cell_free_energy",
+      "topic": "electrochemistry",
+      "name": "Free energy of a cell",
+      "equation": "ΔG° = −nFE°cell",
+      "use": "Links a cell’s voltage to the free energy of its reaction.",
+      "applies": "n is the number of electrons moved in the balanced reaction. A volt is a joule per coulomb.",
+      "mistake": "Losing the minus sign. A positive voltage means a negative ΔG°.",
+      "setup": "An electrochemical cell runs at standard conditions.",
+      "subject": "G",
+      "variables": [
+        {"id": "G", "symbol": "ΔG°", "meaning": "standard free energy change", "unit": "kJ/mol", "min": -600, "max": -5, "factor": 1000, "base_unit": "J/mol"},
+        {"id": "n", "symbol": "n", "meaning": "moles of electrons per mole of reaction", "unit": "", "values": [1, 2, 3, 4], "min": 1, "max": 4},
+        {"id": "E", "symbol": "E°cell", "meaning": "standard cell potential", "unit": "V", "values": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1.1, 1.2, 1.5], "min": 0.1, "max": 1.5}
+      ],
+      "constants": ["F_c"],
+      "derived": "G",
+      "digits": 2,
+      "unknowns": [
+        {"id": "G", "solve": "-n * F_c * E"},
+        {"id": "E", "solve": "-G / (n * F_c)"},
+        {"id": "n", "solve": "-G / (F_c * E)"}
+      ],
+      "sources": ["os_17-4-potential-free-energy-and-equilibrium"]
+    },
+    {
+      "id": "eq.electrolysis",
+      "topic": "electrochemistry",
+      "name": "Electrons moved by a current",
+      "equation": "n = It / F",
+      "use": "Finds the moles of electrons that a current delivers.",
+      "applies": "The current is steady. Divide by the electrons each ion needs to get moles of metal.",
+      "mistake": "Stopping at moles of electrons. Cu²⁺ needs two for each atom.",
+      "setup": "A steady current runs through an electrolytic cell.",
+      "subject": "ne",
+      "variables": [
+        {"id": "ne", "symbol": "n", "meaning": "amount of electrons", "unit": "mol", "min": 0.001, "max": 5},
+        {"id": "I", "symbol": "I", "meaning": "current", "unit": "A", "values": [0.5, 1, 2, 3, 4, 5, 8, 10, 20], "min": 0.5, "max": 20},
+        {"id": "t", "symbol": "t", "meaning": "time", "unit": "s", "values": [500, 1000, 2000, 3000, 5000, 10000, 20000], "min": 500, "max": 20000}
+      ],
+      "constants": ["F_c"],
+      "derived": "ne",
+      "digits": 2,
+      "unknowns": [
+        {"id": "ne", "solve": "I * t / F_c"},
+        {"id": "I", "solve": "ne * F_c / t"},
+        {"id": "t", "solve": "ne * F_c / I"}
+      ],
+      "sources": ["os_17-7-electrolysis"]
+    },
+    {
+      "id": "eq.nernst_cell",
+      "topic": "nernst_and_concentration_cells",
+      "name": "Nernst equation at 25 °C",
+      "equation": "E = E° − (0.06 / n) log Q",
+      "use": "Finds a cell’s voltage when its concentrations are not 1 M.",
+      "applies": "The temperature is 25 °C. 0.06 V is 0.0592 V rounded, and the log is base 10. Q has products over reactants, each raised to its coefficient, without solids and pure liquids.",
+      "mistake": "Turning Q upside down. More product lowers the voltage.",
+      "setup": "An electrochemical cell runs at 25 °C away from standard conditions.",
+      "subject": "E",
+      "variables": [
+        {"id": "E", "symbol": "E", "meaning": "cell potential", "unit": "V", "min": 0.1, "max": 1.6},
+        {"id": "E0", "symbol": "E°", "meaning": "standard cell potential", "unit": "V", "values": [0.3, 0.46, 0.5, 0.8, 1.1, 1.2, 1.5], "min": 0.3, "max": 1.5},
+        {"id": "n", "symbol": "n", "meaning": "moles of electrons per mole of reaction", "unit": "", "values": [1, 2, 3], "min": 1, "max": 3},
+        {"id": "Q", "symbol": "Q", "meaning": "reaction quotient", "unit": "", "values": [0.0001, 0.001, 0.01, 0.1, 10, 100, 1000, 10000.0], "min": 0.0001, "max": 10000.0}
+      ],
+      "constants": ["S25"],
+      "derived": "E",
+      "digits": 3,
+      "unknowns": [
+        {"id": "E", "solve": "E0 - S25 / n * log(Q)", "absolute": 0.01},
+        {"id": "E0", "solve": "E + S25 / n * log(Q)", "absolute": 0.01}
+      ],
+      "sources": ["os_17-4-potential-free-energy-and-equilibrium"]
+    },
+    {
+      "id": "eq.membrane_potential",
+      "topic": "nernst_and_concentration_cells",
+      "name": "Equilibrium potential of an ion",
+      "equation": "E = (60 / z) log([out] / [in])",
+      "use": "Finds the membrane voltage at which an ion has no net flow.",
+      "applies": "The temperature is about 37 °C, and 60 mV is 61.5 mV rounded. The voltage is inside relative to outside. A membrane that lets only this ion through settles at it.",
+      "mistake": "Turning the ratio upside down, or leaving out the sign of the ion’s charge.",
+      "setup": "A membrane at body temperature lets only one kind of ion through.",
+      "subject": "E",
+      "variables": [
+        {"id": "E", "symbol": "E", "meaning": "equilibrium potential", "unit": "mV", "min": -130, "max": 130},
+        {"id": "z", "symbol": "z", "meaning": "charge of the ion", "unit": "", "values": [-1, 1, 2], "min": -1, "max": 2},
+        {"id": "co", "symbol": "[out]", "meaning": "concentration outside", "unit": "mM", "values": [0.5, 1, 1.5, 2, 4, 5, 10, 12, 15, 20, 40, 50, 100, 120, 150], "min": 0.5, "max": 150},
+        {"id": "ci", "symbol": "[in]", "meaning": "concentration inside", "unit": "mM", "values": [0.5, 1, 1.5, 2, 4, 5, 10, 12, 15, 20, 40, 50, 100, 120, 150], "min": 0.5, "max": 150}
+      ],
+      "constants": ["S37"],
+      "derived": "E",
+      "digits": 2,
+      "unknowns": [
+        {"id": "E", "solve": "S37 / z * log(co / ci)", "absolute": 4}
+      ],
+      "sources": ["lt_resting_potential", "wiki_goldman"]
+    },
+    {
+      "id": "eq.sound_level",
+      "topic": "sound",
+      "name": "Sound level",
+      "equation": "β = 10 log(I / I₀)",
+      "use": "Turns a sound’s intensity into decibels.",
+      "applies": "I₀ is 10⁻¹² W/m², about the quietest sound people can hear.",
+      "mistake": "Treating decibels as if they add up. Ten times the intensity adds 10 dB.",
+      "setup": "A sound reaches a listener.",
+      "subject": "b",
+      "variables": [
+        {"id": "b", "symbol": "β", "meaning": "sound level", "unit": "dB", "min": 10, "max": 130},
+        {"id": "I", "symbol": "I", "meaning": "intensity", "unit": "W/m²", "values": [0.01, 0.02, 0.04, 0.05, 0.001, 0.002, 0.004, 0.005, 0.0001, 0.0002, 0.0004, 0.0005, 1e-05, 2e-05, 4e-05, 5e-05, 1e-06, 2e-06, 4e-06, 5e-06, 1e-07, 2e-07, 4e-07, 5e-07, 1e-08, 2e-08, 4e-08, 5e-08, 1e-09, 2e-09, 4e-09, 5e-09, 1e-10, 2e-10, 4e-10, 5e-10, 1e-11, 2e-11, 4e-11, 5e-11], "min": 1e-11, "max": 0.05}
+      ],
+      "constants": ["I0"],
+      "derived": "b",
+      "digits": 3,
+      "round": true,
+      "unknowns": [
+        {"id": "b", "solve": "10 * log(I / I0)", "absolute": 1, "tip": "log 2 ≈ 0.3, log 4 ≈ 0.6 and log 5 ≈ 0.7."},
+        {"id": "I", "solve": "I0 * 10^(b / 10)", "digits": 2, "tip": "10^0.3 ≈ 2, 10^0.6 ≈ 4 and 10^0.7 ≈ 5."}
+      ],
+      "sources": ["os_17-3-sound-intensity-and-sound-level"]
+    },
+    {
+      "id": "eq.doppler_approach",
+      "topic": "sound",
+      "name": "Doppler effect, source coming closer",
+      "equation": "f′ = f × v / (v − vₛ)",
+      "use": "Finds the pitch heard from a source that moves towards the listener.",
+      "applies": "The listener stands still and the source moves straight towards them. If it moves away, add the speeds instead.",
+      "mistake": "Picking the sign that lowers the frequency. A source coming closer always sounds higher.",
+      "setup": "A fast train sounds its horn as it moves straight towards someone who is standing still.",
+      "subject": "fo",
+      "variables": [
+        {"id": "fo", "symbol": "f′", "meaning": "frequency heard", "unit": "Hz", "min": 300, "max": 3000},
+        {"id": "f", "symbol": "f", "meaning": "frequency of the horn", "unit": "Hz", "values": [360, 400, 450, 480, 540, 600, 640, 720, 750, 800, 900, 1000, 1200, 1500, 1800], "min": 360, "max": 1800},
+        {"id": "vs", "symbol": "vₛ", "meaning": "speed of the source", "unit": "m/s", "values": [34, 68, 85], "min": 34, "max": 85}
+      ],
+      "constants": ["v_air"],
+      "derived": "fo",
+      "digits": 3,
+      "unknowns": [
+        {"id": "fo", "solve": "f * v_air / (v_air - vs)", "relative": 0.02, "tip": "34, 68 and 85 m/s are a tenth, a fifth and a quarter of 340 m/s."},
+        {"id": "f", "solve": "fo * (v_air - vs) / v_air", "relative": 0.02, "tip": "34, 68 and 85 m/s are a tenth, a fifth and a quarter of 340 m/s."}
+      ],
+      "sources": ["os_17-4-doppler-effect-and-sonic-booms"]
+    },
+    {
+      "id": "eq.photon_energy",
+      "topic": "electronic_structure",
+      "name": "Energy of a photon",
+      "equation": "E = hf",
+      "use": "Finds the energy of one photon from its frequency.",
+      "applies": "It is the energy of one photon. It also equals hc/λ, where λ is the wavelength in vacuum.",
+      "mistake": "Thinking that brighter light has photons with more energy. It has more photons.",
+      "setup": "Light has one frequency.",
+      "subject": "E",
+      "variables": [
+        {"id": "E", "symbol": "E", "meaning": "energy of one photon", "unit": "J", "min": 1e-20, "max": 1e-17},
+        {"id": "f", "symbol": "f", "meaning": "frequency", "unit": "Hz", "values": [100000000000000.0, 200000000000000.0, 300000000000000.0, 400000000000000.0, 500000000000000.0, 600000000000000.0, 700000000000000.0, 800000000000000.0, 1000000000000000.0, 1500000000000000.0, 2000000000000000.0, 3000000000000000.0, 5000000000000000.0, 1e+16], "min": 100000000000000.0, "max": 1e+16}
+      ],
+      "constants": ["h_p"],
+      "derived": "E",
+      "digits": 3,
+      "unknowns": [
+        {"id": "E", "solve": "h_p * f"},
+        {"id": "f", "solve": "E / h_p"}
+      ],
+      "sources": ["os_6-1-electromagnetic-energy"]
+    },
+    {
+      "id": "eq.beer_lambert",
+      "topic": "spectroscopy",
+      "name": "Beer–Lambert law",
+      "equation": "A = εcl",
+      "use": "Links how much light a solution absorbs to its concentration.",
+      "applies": "The light has one wavelength and the solution is dilute.",
+      "mistake": "Mixing up absorbance with transmittance. An absorbance of 1 lets 10% of the light through.",
+      "setup": "Light of one wavelength passes through a dilute solution.",
+      "subject": "A",
+      "variables": [
+        {"id": "A", "symbol": "A", "meaning": "absorbance", "unit": "", "min": 0.05, "max": 1.5},
+        {"id": "e", "symbol": "ε", "meaning": "molar absorptivity", "unit": "M⁻¹·cm⁻¹", "values": [1000, 2000, 3000, 5000, 6000, 10000, 20000], "min": 1000, "max": 20000},
+        {"id": "c", "symbol": "c", "meaning": "concentration", "unit": "μM", "values": [10, 20, 25, 30, 40, 50, 80, 100, 150, 200], "min": 10, "max": 200, "factor": 1e-06, "base_unit": "M"},
+        {"id": "l", "symbol": "l", "meaning": "path length", "unit": "cm", "values": [0.5, 1, 2], "min": 0.5, "max": 2}
+      ],
+      "constants": [],
+      "derived": "A",
+      "digits": 2,
+      "unknowns": [
+        {"id": "A", "solve": "e * c * l"},
+        {"id": "c", "solve": "A / (e * l)"},
+        {"id": "e", "solve": "A / (c * l)"}
+      ],
+      "sources": ["os_14-7-ultraviolet-spectroscopy"]
+    },
+    {
+      "id": "eq.refractive_index",
+      "topic": "optics",
+      "name": "Refractive index",
+      "equation": "n = c / v",
+      "use": "Links the speed of light in a material to its refractive index.",
+      "applies": "n is at least 1 for the materials on the exam. The frequency of the light does not change.",
+      "mistake": "Turning the ratio upside down. An index below 1 would mean faster than in vacuum.",
+      "setup": "Light enters a clear material.",
+      "subject": "n",
+      "variables": [
+        {"id": "n", "symbol": "n", "meaning": "refractive index", "unit": "", "values": [1.2, 1.25, 1.33, 1.36, 1.4, 1.44, 1.5, 1.6, 1.7, 1.8, 2, 2.4], "min": 1.2, "max": 2.4},
+        {"id": "v", "symbol": "v", "meaning": "speed of light in the material", "unit": "m/s", "min": 100000000.0, "max": 300000000.0}
+      ],
+      "constants": ["c0"],
+      "derived": "v",
+      "digits": 3,
+      "round": true,
+      "unknowns": [
+        {"id": "n", "solve": "c0 / v"},
+        {"id": "v", "solve": "c0 / n"}
+      ],
+      "sources": ["os_25-3-the-law-of-refraction"]
+    },
+    {
+      "id": "eq.snell",
+      "topic": "optics",
+      "name": "Snell’s law",
+      "equation": "n₁ sin θ₁ = n₂ sin θ₂",
+      "use": "Finds how light bends when it enters another material.",
+      "applies": "Both angles are measured from the normal, the line at right angles to the surface.",
+      "mistake": "Measuring the angles from the surface.",
+      "setup": "A ray of light passes from one material into another.",
+      "subject": "s2",
+      "variables": [
+        {"id": "n1", "symbol": "n₁", "meaning": "index of the first material", "unit": "", "values": [1, 1.2, 1.25, 1.5, 1.6, 2], "min": 1, "max": 2},
+        {"id": "s1", "symbol": "sin θ₁", "meaning": "sine of the first angle", "unit": "", "values": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8], "min": 0.1, "max": 0.8},
+        {"id": "n2", "symbol": "n₂", "meaning": "index of the second material", "unit": "", "values": [1, 1.2, 1.25, 1.5, 1.6, 2, 2.4], "min": 1, "max": 2.4},
+        {"id": "s2", "symbol": "sin θ₂", "meaning": "sine of the second angle", "unit": "", "min": 0.05, "max": 0.95}
+      ],
+      "constants": [],
+      "derived": "s2",
+      "digits": 2,
+      "where": ["(n1 - n2)^2"],
+      "unknowns": [
+        {"id": "s2", "solve": "n1 * s1 / n2"},
+        {"id": "n2", "solve": "n1 * s1 / s2"},
+        {"id": "n1", "solve": "n2 * s2 / s1"}
+      ],
+      "sources": ["os_25-3-the-law-of-refraction"]
+    },
+    {
+      "id": "eq.thin_lens",
+      "topic": "optics",
+      "name": "Thin lens equation",
+      "equation": "1 / f = 1 / dₒ + 1 / dᵢ",
+      "use": "Finds where a lens or a curved mirror forms an image.",
+      "applies": "The lens is thin. f is positive for a converging lens. A negative dᵢ means a virtual image.",
+      "mistake": "Forgetting to turn 1/dᵢ over at the end, or losing its sign.",
+      "setup": "An object stands in front of a converging lens.",
+      "subject": "di",
+      "variables": [
+        {"id": "f", "symbol": "f", "meaning": "focal length", "unit": "cm", "values": [4, 5, 6, 8, 10, 12, 15, 20, 24, 30, 40], "min": 4, "max": 40},
+        {"id": "do", "symbol": "dₒ", "meaning": "distance of the object", "unit": "cm", "values": [3, 4, 5, 6, 8, 10, 12, 15, 20, 24, 30, 40, 60, 120], "min": 3, "max": 120},
+        {"id": "di", "symbol": "dᵢ", "meaning": "distance of the image", "unit": "cm", "min": -150, "max": 150}
+      ],
+      "constants": [],
+      "derived": "di",
+      "digits": 2,
+      "where": ["(do - f)^2"],
+      "unknowns": [
+        {"id": "di", "solve": "1 / (1 / f - 1 / do)"},
+        {"id": "f", "solve": "1 / (1 / do + 1 / di)"},
+        {"id": "do", "solve": "1 / (1 / f - 1 / di)"}
+      ],
+      "sources": ["os_25-6-image-formation-by-lenses"]
+    },
+    {
+      "id": "eq.magnification",
+      "topic": "optics",
+      "name": "Magnification",
+      "equation": "m = −dᵢ / dₒ",
+      "use": "Finds how large an image is and whether it is upside down.",
+      "applies": "It holds for one lens or mirror. A negative m means an upside-down image.",
+      "mistake": "Leaving out the minus sign. A real image from one lens is upside down.",
+      "setup": "A lens forms an image of an object. A negative image distance means a virtual image.",
+      "subject": "m",
+      "variables": [
+        {"id": "m", "symbol": "m", "meaning": "magnification", "unit": "", "min": -10, "max": 10},
+        {"id": "di", "symbol": "dᵢ", "meaning": "distance of the image", "unit": "cm", "values": [-60, -40, -30, -20, -10, 5, 10, 12, 15, 20, 30, 40, 60], "min": -60, "max": 60},
+        {"id": "do", "symbol": "dₒ", "meaning": "distance of the object", "unit": "cm", "values": [5, 8, 10, 15, 20, 25, 30, 40, 50, 60], "min": 5, "max": 60}
+      ],
+      "constants": [],
+      "derived": "m",
+      "digits": 2,
+      "where": ["(di + do)^2"],
+      "unknowns": [
+        {"id": "m", "solve": "-di / do"},
+        {"id": "di", "solve": "-m * do"},
+        {"id": "do", "solve": "-di / m"}
+      ],
+      "sources": ["os_25-6-image-formation-by-lenses"]
+    },
+    {
+      "id": "eq.lens_power",
+      "topic": "optics",
+      "name": "Lens power",
+      "equation": "P = 1 / f",
+      "use": "Turns a focal length into the strength of a lens in diopters.",
+      "applies": "f is in meters. Diverging lenses have a negative f and a negative power.",
+      "mistake": "Leaving the focal length in centimeters.",
+      "setup": "An optician measures a lens. A negative focal length means a diverging lens.",
+      "subject": "P",
+      "variables": [
+        {"id": "P", "symbol": "P", "meaning": "power of the lens", "unit": "D", "min": -20, "max": 20},
+        {"id": "f", "symbol": "f", "meaning": "focal length", "unit": "cm", "values": [-200, -100, -80, -50, -40, -25, -20, -10, 5, 10, 12.5, 20, 25, 40, 50, 80, 100, 200], "min": -200, "max": 200, "factor": 0.01, "base_unit": "m"}
+      ],
+      "constants": [],
+      "derived": "P",
+      "digits": 3,
+      "unknowns": [
+        {"id": "P", "solve": "1 / f"},
+        {"id": "f", "solve": "1 / P"}
+      ],
+      "sources": ["os_25-6-image-formation-by-lenses"]
+    },
+    {
+      "id": "eq.radioactive_decay",
+      "topic": "nucleus_of_the_atom",
+      "name": "Radioactive decay and half-life",
+      "equation": "N = N₀ × (1/2)^(t / T)",
+      "use": "Finds how much of a radioactive sample is left after some time.",
+      "applies": "Every half-life leaves half of what was there. T is the half-life.",
+      "mistake": "Dividing by the number of half-lives instead of halving once for each.",
+      "setup": "A radioactive sample decays.",
+      "subject": "N",
+      "variables": [
+        {"id": "N", "symbol": "N", "meaning": "mass left", "unit": "mg", "min": 0.5, "max": 800},
+        {"id": "N0", "symbol": "N₀", "meaning": "mass at the start", "unit": "mg", "values": [16, 24, 32, 40, 48, 64, 80, 96, 100, 120, 160, 200, 240, 320, 400, 800], "min": 16, "max": 800},
+        {"id": "t", "symbol": "t", "meaning": "time passed", "unit": "days", "values": [2, 3, 4, 6, 8, 9, 10, 12, 15, 16, 18, 20, 24, 30, 32, 40], "min": 2, "max": 40},
+        {"id": "T", "symbol": "T", "meaning": "half-life", "unit": "days", "values": [2, 3, 4, 5, 6, 8, 10], "min": 2, "max": 10}
+      ],
+      "constants": [],
+      "derived": "N",
+      "digits": 3,
+      "where": ["5.5 - t / T"],
+      "unknowns": [
+        {"id": "N", "solve": "N0 * 0.5^(t / T)"},
+        {"id": "N0", "solve": "N / 0.5^(t / T)"},
+        {"id": "t", "solve": "T * log(N0 / N) / log(2)", "tip": "No logs needed: count how many times the sample was halved."},
+        {"id": "T", "solve": "t * log(2) / log(N0 / N)", "tip": "No logs needed: count how many times the sample was halved."}
+      ],
+      "sources": ["os_31-5-half-life-and-activity"]
+    },
+    {
+      "id": "eq.dilution",
+      "topic": "solubility",
+      "name": "Dilution",
+      "equation": "M₁V₁ = M₂V₂",
+      "use": "Finds a concentration or volume when solvent is added.",
+      "applies": "The amount of solute stays the same. V₂ is the total volume at the end.",
+      "mistake": "Using the volume of water added for V₂ instead of the total.",
+      "setup": "Water is added to a stock solution.",
+      "subject": "M2",
+      "variables": [
+        {"id": "M1", "symbol": "M₁", "meaning": "concentration before", "unit": "M", "values": [0.5, 1, 2, 3, 4, 5, 6, 8, 10, 12], "min": 0.5, "max": 12},
+        {"id": "V1", "symbol": "V₁", "meaning": "volume before", "unit": "mL", "values": [5, 10, 15, 20, 25, 40, 50, 100], "min": 5, "max": 100},
+        {"id": "M2", "symbol": "M₂", "meaning": "concentration after", "unit": "M", "min": 0.01, "max": 6},
+        {"id": "V2", "symbol": "V₂", "meaning": "total volume after", "unit": "mL", "values": [50, 100, 150, 200, 250, 300, 400, 500, 1000], "min": 50, "max": 1000}
+      ],
+      "constants": [],
+      "derived": "M2",
+      "digits": 2,
+      "where": ["V2 - V1"],
+      "unknowns": [
+        {"id": "M2", "solve": "M1 * V1 / V2"},
+        {"id": "V2", "solve": "M1 * V1 / M2"},
+        {"id": "V1", "solve": "M2 * V2 / M1"}
+      ],
+      "sources": ["os_3-3-molarity"]
+    },
+    {
+      "id": "eq.solubility_product",
+      "topic": "solubility",
+      "name": "Solubility product of a 1:1 salt",
+      "equation": "Ksp = s²",
+      "use": "Links the solubility of a salt with two single ions to its Ksp.",
+      "applies": "The salt splits into one cation and one anion, in pure water. Other salts need other powers.",
+      "mistake": "Using s² for a salt such as CaF₂, where Ksp = 4s³.",
+      "setup": "A salt MX dissolves in pure water until the solution is saturated.",
+      "subject": "Ksp",
+      "variables": [
+        {"id": "Ksp", "symbol": "Ksp", "meaning": "solubility product", "unit": "", "min": 1e-14, "max": 0.0001},
+        {"id": "s", "symbol": "s", "meaning": "molar solubility", "unit": "M", "values": [0.001, 0.002, 0.003, 0.004, 0.005, 0.006, 0.007, 0.008, 0.009, 0.0001, 0.0002, 0.0003, 0.0004, 0.0005, 0.0006, 0.0007, 0.0008, 0.0009, 1e-05, 2e-05, 3e-05, 4e-05, 5e-05, 6e-05, 7e-05, 8e-05, 9e-05, 1e-06, 2e-06, 3e-06, 4e-06, 5e-06, 6e-06, 7e-06, 8e-06, 9e-06, 1e-07, 2e-07, 3e-07, 4e-07, 5e-07, 6e-07, 7e-07, 8e-07, 9e-07], "min": 1e-07, "max": 0.009}
+      ],
+      "constants": [],
+      "derived": "Ksp",
+      "digits": 2,
+      "unknowns": [
+        {"id": "Ksp", "solve": "s^2"},
+        {"id": "s", "solve": "sqrt(Ksp)", "tip": "Make the power of ten even before you take the root."}
+      ],
+      "sources": ["os_15-1-precipitation-and-dissolution"]
+    },
+    {
+      "id": "eq.osmotic_pressure",
+      "topic": "solubility",
+      "name": "Osmotic pressure",
+      "equation": "Π = iMRT",
+      "use": "Finds the pressure that stops water from moving into a solution by osmosis.",
+      "applies": "The solution is dilute. i counts the particles each formula unit gives, if it splits completely.",
+      "mistake": "Forgetting i. NaCl gives two particles, and glucose one.",
+      "setup": "A semipermeable membrane separates a solution from pure water.",
+      "subject": "Pi",
+      "variables": [
+        {"id": "Pi", "symbol": "Π", "meaning": "osmotic pressure", "unit": "atm", "min": 0.1, "max": 10},
+        {"id": "i", "symbol": "i", "meaning": "particles per formula unit", "unit": "", "values": [1, 2, 3], "min": 1, "max": 3},
+        {"id": "M", "symbol": "M", "meaning": "concentration", "unit": "M", "values": [0.01, 0.02, 0.025, 0.04, 0.05, 0.075, 0.1], "min": 0.01, "max": 0.1},
+        {"id": "T", "symbol": "T", "meaning": "temperature", "unit": "K", "values": [300, 310], "min": 300, "max": 310}
+      ],
+      "constants": ["R_atm"],
+      "derived": "Pi",
+      "digits": 3,
+      "unknowns": [
+        {"id": "Pi", "solve": "i * M * R_atm * T"},
+        {"id": "M", "solve": "Pi / (i * R_atm * T)"},
+        {"id": "i", "solve": "Pi / (M * R_atm * T)"}
+      ],
+      "sources": ["os_11-4-colligative-properties"]
+    },
+    {
+      "id": "eq.ph",
+      "topic": "acids_and_bases",
+      "name": "pH",
+      "equation": "pH = −log[H⁺]",
+      "use": "Turns a hydrogen ion concentration into a pH.",
+      "applies": "[H⁺] is in mol/L. Each step of one pH unit is a factor of ten.",
+      "mistake": "Reading 5 × 10⁻⁴ M as a pH above 4. It is below 4, because 5 is more than 1.",
+      "setup": "A water solution is at 25 °C.",
+      "subject": "pH",
+      "variables": [
+        {"id": "pH", "symbol": "pH", "meaning": "pH of the solution", "unit": "", "min": 1, "max": 13},
+        {"id": "H", "symbol": "[H⁺]", "meaning": "hydrogen ion concentration", "unit": "M", "values": [0.1, 0.2, 0.5, 0.01, 0.02, 0.05, 0.001, 0.002, 0.005, 0.0001, 0.0002, 0.0005, 1e-05, 2e-05, 5e-05, 1e-06, 2e-06, 5e-06, 1e-07, 2e-07, 5e-07, 1e-08, 2e-08, 5e-08, 1e-09, 2e-09, 5e-09, 1e-10, 2e-10, 5e-10, 1e-11, 2e-11, 5e-11, 1e-12, 2e-12, 5e-12], "min": 1e-12, "max": 0.5}
+      ],
+      "constants": [],
+      "derived": "pH",
+      "digits": 3,
+      "round": true,
+      "unknowns": [
+        {"id": "pH", "solve": "-log(H)", "absolute": 0.1, "tip": "log 2 ≈ 0.3 and log 5 ≈ 0.7."},
+        {"id": "H", "solve": "10^(-pH)", "relative": 0.1, "digits": 2, "tip": "10^0.3 ≈ 2 and 10^0.7 ≈ 5."}
+      ],
+      "sources": ["os_14-2-ph-and-poh"]
+    },
+    {
+      "id": "eq.weak_acid",
+      "topic": "acids_and_bases",
+      "name": "Hydrogen ions from a weak acid",
+      "equation": "[H⁺] = √(KₐC)",
+      "use": "Estimates the hydrogen ion concentration in a weak acid’s solution.",
+      "applies": "Only a small part of the acid splits, less than about 5%. The acid is the only one in the solution.",
+      "mistake": "Treating the acid as strong and using C itself as [H⁺].",
+      "setup": "A weak acid is the only solute in water.",
+      "subject": "H",
+      "variables": [
+        {"id": "H", "symbol": "[H⁺]", "meaning": "hydrogen ion concentration", "unit": "M", "min": 1e-06, "max": 0.05},
+        {"id": "Ka", "symbol": "Kₐ", "meaning": "acid dissociation constant", "unit": "", "values": [0.0001, 4e-05, 2e-05, 1e-05, 5e-06, 4e-06, 1e-06, 4e-07, 9e-07, 1e-08], "min": 1e-08, "max": 0.0001},
+        {"id": "C", "symbol": "C", "meaning": "starting concentration of the acid", "unit": "M", "values": [0.01, 0.04, 0.05, 0.09, 0.1, 0.2, 0.4, 0.5, 0.9, 1], "min": 0.01, "max": 1}
+      ],
+      "constants": [],
+      "derived": "H",
+      "digits": 2,
+      "where": ["0.05 * C - H"],
+      "unknowns": [
+        {"id": "H", "solve": "sqrt(Ka * C)", "tip": "Make the power of ten even before you take the root."},
+        {"id": "Ka", "solve": "H^2 / C"},
+        {"id": "C", "solve": "H^2 / Ka"}
+      ],
+      "sources": ["os_14-3-relative-strengths-of-acids-and-bases"]
+    },
+    {
+      "id": "eq.henderson_hasselbalch",
+      "topic": "acids_and_bases",
+      "name": "Henderson–Hasselbalch equation",
+      "equation": "pH = pKₐ + log([A⁻] / [HA])",
+      "use": "Finds the pH of a buffer.",
+      "applies": "Both the weak acid and its conjugate base are present in fair amounts.",
+      "mistake": "Turning the ratio upside down. More base must raise the pH.",
+      "setup": "A buffer holds a weak acid HA and its conjugate base A⁻.",
+      "subject": "pH",
+      "variables": [
+        {"id": "pH", "symbol": "pH", "meaning": "pH of the solution", "unit": "", "min": 2, "max": 12},
+        {"id": "pKa", "symbol": "pKₐ", "meaning": "pKₐ of the acid", "unit": "", "values": [3.9, 4.8, 6.1, 7.2, 9.2], "min": 3.9, "max": 9.2},
+        {"id": "A", "symbol": "[A⁻]", "meaning": "concentration of the base", "unit": "M", "values": [0.01, 0.02, 0.04, 0.05, 0.1, 0.2, 0.4, 0.5, 1], "min": 0.01, "max": 1},
+        {"id": "HA", "symbol": "[HA]", "meaning": "concentration of the acid", "unit": "M", "values": [0.01, 0.02, 0.04, 0.05, 0.1, 0.2, 0.4, 0.5, 1], "min": 0.01, "max": 1}
+      ],
+      "constants": [],
+      "derived": "pH",
+      "digits": 3,
+      "round": true,
+      "where": ["10.5 - A / HA", "10.5 - HA / A"],
+      "unknowns": [
+        {"id": "pH", "solve": "pKa + log(A / HA)", "absolute": 0.1, "tip": "log 2 ≈ 0.3, log 4 ≈ 0.6 and log 5 ≈ 0.7."},
+        {"id": "pKa", "solve": "pH - log(A / HA)", "absolute": 0.1, "tip": "log 2 ≈ 0.3, log 4 ≈ 0.6 and log 5 ≈ 0.7."},
+        {"id": "A", "solve": "HA * 10^(pH - pKa)", "relative": 0.1, "digits": 2, "tip": "10^0.3 ≈ 2, 10^0.4 ≈ 2.5, 10^0.6 ≈ 4 and 10^0.7 ≈ 5."}
+      ],
+      "sources": ["os_14-6-buffers"]
+    },
+    {
+      "id": "eq.titration",
+      "topic": "titration",
+      "name": "Equivalence point, one H⁺ for one OH⁻",
+      "equation": "M(acid) × V(acid) = M(base) × V(base)",
+      "use": "Finds an unknown concentration or volume at the equivalence point.",
+      "applies": "The acid gives one H⁺ and the base takes one. At this point they have been added in equal moles.",
+      "mistake": "Using it for an acid such as H₂SO₄ without counting both protons.",
+      "setup": "A base neutralizes an acid that gives one H⁺. The equivalence point is reached.",
+      "subject": "Ma",
+      "variables": [
+        {"id": "Ma", "symbol": "M(acid)", "meaning": "concentration of the acid", "unit": "M", "min": 0.01, "max": 5},
+        {"id": "Va", "symbol": "V(acid)", "meaning": "volume of the acid", "unit": "mL", "values": [10, 20, 25, 40, 50, 100], "min": 10, "max": 100},
+        {"id": "Mb", "symbol": "M(base)", "meaning": "concentration of the base", "unit": "M", "values": [0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 1, 2], "min": 0.1, "max": 2},
+        {"id": "Vb", "symbol": "V(base)", "meaning": "volume of the base", "unit": "mL", "values": [5, 10, 15, 20, 25, 30, 40, 50], "min": 5, "max": 50}
+      ],
+      "constants": [],
+      "derived": "Ma",
+      "digits": 2,
+      "unknowns": [
+        {"id": "Ma", "solve": "Mb * Vb / Va"},
+        {"id": "Vb", "solve": "Ma * Va / Mb"},
+        {"id": "Mb", "solve": "Ma * Va / Vb"}
+      ],
+      "sources": ["os_14-7-acid-base-titrations"]
+    },
+    {
+      "id": "eq.heat_capacity",
+      "topic": "thermodynamics",
+      "name": "Heat and temperature change",
+      "equation": "Q = mcΔT",
+      "use": "Finds the heat needed to change something’s temperature.",
+      "applies": "Nothing melts, freezes, boils or condenses, and c stays the same.",
+      "mistake": "Using it across a change of phase, when heat goes in but the temperature stands still.",
+      "setup": "A sample is warmed without melting or boiling.",
+      "subject": "Q",
+      "variables": [
+        {"id": "Q", "symbol": "Q", "meaning": "heat", "unit": "J", "min": 10, "max": 200000},
+        {"id": "m", "symbol": "m", "meaning": "mass", "unit": "g", "values": [5, 10, 20, 50, 100, 200, 500, 1000], "min": 5, "max": 1000},
+        {"id": "c", "symbol": "c", "meaning": "specific heat", "unit": "J/(g·°C)", "values": [0.4, 0.9, 2, 4.2], "min": 0.4, "max": 4.2},
+        {"id": "dT", "symbol": "ΔT", "meaning": "temperature change", "unit": "°C", "values": [2, 5, 10, 20, 30, 40, 50], "min": 2, "max": 50}
+      ],
+      "constants": [],
+      "derived": "Q",
+      "digits": 2,
+      "unknowns": [
+        {"id": "Q", "solve": "m * c * dT"},
+        {"id": "dT", "solve": "Q / (m * c)"},
+        {"id": "m", "solve": "Q / (c * dT)"},
+        {"id": "c", "solve": "Q / (m * dT)"}
+      ],
+      "sources": ["os_5-2-calorimetry"]
+    },
+    {
+      "id": "eq.first_law",
+      "topic": "thermodynamics",
+      "name": "First law of thermodynamics",
+      "equation": "ΔU = Q − W",
+      "use": "Finds the change in a system’s internal energy.",
+      "applies": "Q is heat added to the system and W is work done by it. Many chemistry books count work done on the system and write Q + W.",
+      "mistake": "Mixing the two sign conventions.",
+      "setup": "A gas exchanges heat and work with its surroundings. W is the work done by the gas.",
+      "subject": "U",
+      "variables": [
+        {"id": "U", "symbol": "ΔU", "meaning": "change in internal energy", "unit": "J", "min": -1000, "max": 1000},
+        {"id": "Q", "symbol": "Q", "meaning": "heat added to the gas", "unit": "J", "values": [-400, -300, -200, -100, -50, 50, 100, 200, 250, 300, 400, 500, 600, 800], "min": -400, "max": 800},
+        {"id": "W", "symbol": "W", "meaning": "work done by the gas", "unit": "J", "values": [-300, -200, -100, -50, 50, 80, 100, 120, 150, 200, 300, 400], "min": -300, "max": 400}
+      ],
+      "constants": [],
+      "derived": "U",
+      "digits": 3,
+      "unknowns": [
+        {"id": "U", "solve": "Q - W"},
+        {"id": "Q", "solve": "U + W"},
+        {"id": "W", "solve": "Q - U"}
+      ],
+      "sources": ["os_15-1-the-first-law-of-thermodynamics"]
+    },
+    {
+      "id": "eq.pv_work",
+      "topic": "thermodynamics",
+      "name": "Work done by a gas",
+      "equation": "W = PΔV",
+      "use": "Finds the work a gas does as it expands.",
+      "applies": "P is the steady outside pressure that the gas pushes against. A gas that shrinks does negative work.",
+      "mistake": "Counting work when the volume is fixed. Then it is zero.",
+      "setup": "A gas expands at a steady pressure.",
+      "subject": "W",
+      "variables": [
+        {"id": "W", "symbol": "W", "meaning": "work done by the gas", "unit": "J", "min": 10, "max": 10000},
+        {"id": "P", "symbol": "P", "meaning": "pressure", "unit": "kPa", "values": [50, 100, 150, 200, 300, 400, 500], "min": 50, "max": 500, "factor": 1000, "base_unit": "Pa"},
+        {"id": "dV", "symbol": "ΔV", "meaning": "increase in volume", "unit": "L", "values": [0.5, 1, 2, 3, 4, 5, 8, 10, 20], "min": 0.5, "max": 20, "factor": 0.001, "base_unit": "m³"}
+      ],
+      "constants": [],
+      "derived": "W",
+      "digits": 2,
+      "unknowns": [
+        {"id": "W", "solve": "P * dV", "tip": "One kPa times one liter is one joule."},
+        {"id": "P", "solve": "W / dV"},
+        {"id": "dV", "solve": "W / P"}
+      ],
+      "sources": ["os_15-2-the-first-law-of-thermodynamics-and-some-simple-processes"]
+    },
+    {
+      "id": "eq.gibbs",
+      "topic": "thermodynamics",
+      "name": "Gibbs free energy",
+      "equation": "ΔG = ΔH − TΔS",
+      "use": "Decides whether a process is spontaneous from its enthalpy and entropy changes.",
+      "applies": "The temperature and pressure stay the same. T is in kelvin.",
+      "mistake": "Leaving ΔS in joules while ΔH is in kilojoules.",
+      "setup": "A reaction runs at a steady temperature and pressure.",
+      "subject": "G",
+      "variables": [
+        {"id": "G", "symbol": "ΔG", "meaning": "free energy change", "unit": "kJ/mol", "min": -300, "max": 300, "factor": 1000, "base_unit": "J/mol"},
+        {"id": "H", "symbol": "ΔH", "meaning": "enthalpy change", "unit": "kJ/mol", "values": [-100, -80, -60, -50, -40, -20, 20, 40, 50, 60, 80, 100], "min": -100, "max": 100, "factor": 1000, "base_unit": "J/mol"},
+        {"id": "T", "symbol": "T", "meaning": "temperature", "unit": "K", "values": [200, 250, 300, 400, 500], "min": 200, "max": 500},
+        {"id": "S", "symbol": "ΔS", "meaning": "entropy change", "unit": "J/(mol·K)", "values": [-200, -150, -100, -50, 50, 100, 150, 200], "min": -200, "max": 200}
+      ],
+      "constants": [],
+      "derived": "G",
+      "digits": 3,
+      "unknowns": [
+        {"id": "G", "solve": "H - T * S"},
+        {"id": "H", "solve": "G + T * S"},
+        {"id": "S", "solve": "(H - G) / T"},
+        {"id": "T", "solve": "(H - G) / S"}
+      ],
+      "sources": ["os_16-4-free-energy"]
+    },
+    {
+      "id": "eq.free_energy_k",
+      "topic": "chemical_equilibrium",
+      "name": "Free energy and the equilibrium constant",
+      "equation": "ΔG° = −RT ln K",
+      "use": "Links a reaction’s standard free energy change to its equilibrium constant.",
+      "applies": "Use the standard value, ΔG°, not ΔG. At 25 °C it becomes −5.7 log K in kJ/mol.",
+      "mistake": "Giving a large K a positive ΔG°. A K above 1 means a negative ΔG°.",
+      "setup": "A reaction is at 25 °C. Use ΔG° = −5.7 log K.",
+      "subject": "G",
+      "variables": [
+        {"id": "G", "symbol": "ΔG°", "meaning": "standard free energy change", "unit": "kJ/mol", "min": -50, "max": 50},
+        {"id": "K", "symbol": "K", "meaning": "equilibrium constant", "unit": "", "values": [1e-07, 1e-06, 1e-05, 0.0001, 0.001, 0.01, 0.1, 10, 100, 1000, 10000.0, 100000.0, 1000000.0, 10000000.0], "min": 1e-07, "max": 10000000.0}
+      ],
+      "constants": ["RT25"],
+      "derived": "G",
+      "digits": 3,
+      "unknowns": [
+        {"id": "G", "solve": "-RT25 * log(K)"},
+        {"id": "K", "solve": "10^(-G / RT25)"}
+      ],
+      "sources": ["os_16-4-free-energy"]
+    },
+    {
+      "id": "eq.rate_law",
+      "topic": "reaction_kinetics",
+      "name": "Rate law",
+      "equation": "rate = k[A][B]²",
+      "use": "Finds a reaction’s rate from its concentrations. Here the order is 1 in A and 2 in B.",
+      "applies": "The orders come from experiments. The coefficients are sure to give them only for a single elementary step.",
+      "mistake": "Taking the orders from the coefficients of the overall equation.",
+      "setup": "Experiments give a reaction order of 1 in A and 2 in B.",
+      "subject": "r",
+      "variables": [
+        {"id": "r", "symbol": "rate", "meaning": "rate of reaction", "unit": "M/s", "min": 1e-06, "max": 10},
+        {"id": "k", "symbol": "k", "meaning": "rate constant", "unit": "M⁻²·s⁻¹", "values": [0.1, 0.2, 0.5, 2, 3, 5, 10, 20], "min": 0.1, "max": 20},
+        {"id": "A", "symbol": "[A]", "meaning": "concentration of A", "unit": "M", "values": [0.1, 0.2, 0.3, 0.4, 0.5, 1, 2], "min": 0.1, "max": 2},
+        {"id": "B", "symbol": "[B]", "meaning": "concentration of B", "unit": "M", "values": [0.1, 0.2, 0.3, 0.5, 1, 2], "min": 0.1, "max": 2}
+      ],
+      "constants": [],
+      "derived": "r",
+      "digits": 2,
+      "unknowns": [
+        {"id": "r", "solve": "k * A * B^2"},
+        {"id": "k", "solve": "r / (A * B^2)"},
+        {"id": "A", "solve": "r / (k * B^2)"}
+      ],
+      "sources": ["os_12-3-rate-laws"]
+    },
+    {
+      "id": "eq.first_order_half_life",
+      "topic": "reaction_kinetics",
+      "name": "Half-life of a first-order reaction",
+      "equation": "t½ = 0.69 / k",
+      "use": "Links a first-order rate constant to its half-life.",
+      "applies": "The reaction is first order. Then the half-life does not depend on the concentration. 0.69 is ln 2.",
+      "mistake": "Using it for zero-order or second-order reactions, whose half-life changes with the concentration.",
+      "setup": "A reaction is first order.",
+      "subject": "th",
+      "variables": [
+        {"id": "th", "symbol": "t½", "meaning": "half-life", "unit": "s", "min": 0.1, "max": 2000},
+        {"id": "k", "symbol": "k", "meaning": "rate constant", "unit": "s⁻¹", "values": [0.001, 0.002, 0.003, 0.01, 0.02, 0.03, 0.05, 0.06, 0.1, 0.15, 0.2, 0.3, 0.5, 0.6, 1, 1.5, 2, 3, 0.0023, 0.0069, 0.023, 0.046, 0.069, 0.23, 0.46, 0.69, 2.3], "min": 0.001, "max": 3}
+      ],
+      "constants": ["ln2"],
+      "derived": "th",
+      "digits": 3,
+      "unknowns": [
+        {"id": "th", "solve": "ln2 / k"},
+        {"id": "k", "solve": "ln2 / th"}
+      ],
+      "sources": ["os_12-4-integrated-rate-laws"]
+    },
+    {
+      "id": "eq.michaelis_menten",
+      "topic": "enzyme_control",
+      "name": "Michaelis–Menten equation",
+      "equation": "v = Vmax[S] / (Kₘ + [S])",
+      "use": "Finds an enzyme’s starting rate at a given substrate concentration.",
+      "applies": "The enzyme shows simple saturation, not cooperative binding. v is the rate at the start, before product builds up.",
+      "mistake": "Saying that Kₘ is half of Vmax. It is the substrate concentration that gives half of Vmax.",
+      "setup": "An enzyme follows Michaelis–Menten kinetics.",
+      "subject": "v",
+      "variables": [
+        {"id": "v", "symbol": "v", "meaning": "starting rate", "unit": "μM/s", "min": 1, "max": 500},
+        {"id": "Vmax", "symbol": "Vmax", "meaning": "maximum rate", "unit": "μM/s", "values": [10, 20, 30, 40, 50, 60, 80, 90, 100, 120, 150, 200, 300], "min": 10, "max": 300},
+        {"id": "S", "symbol": "[S]", "meaning": "substrate concentration", "unit": "mM", "values": [0.5, 1, 2, 3, 4, 5, 6, 8, 10, 20], "min": 0.5, "max": 20},
+        {"id": "Km", "symbol": "Kₘ", "meaning": "Michaelis constant", "unit": "mM", "values": [0.5, 1, 2, 3, 4, 5, 10], "min": 0.5, "max": 10}
+      ],
+      "constants": [],
+      "derived": "v",
+      "digits": 2,
+      "unknowns": [
+        {"id": "v", "solve": "Vmax * S / (Km + S)"},
+        {"id": "Vmax", "solve": "v * (Km + S) / S"},
+        {"id": "Km", "solve": "S * (Vmax - v) / v"},
+        {"id": "S", "solve": "Km * v / (Vmax - v)"}
+      ],
+      "sources": ["lt_michaelis_menten", "wiki_michaelis_menten"]
+    },
+    {
+      "id": "eq.hardy_weinberg",
+      "topic": "genetic_analysis",
+      "name": "Hardy–Weinberg carriers",
+      "equation": "p² + 2pq + q² = 1",
+      "use": "Finds how many people carry a recessive allele from how many have the trait.",
+      "applies": "The trait is recessive, not sex-linked, and shows in everyone with two copies. Mating is random and the population is large, with no selection, mutation or migration. There are two alleles, so p + q = 1.",
+      "mistake": "Using the share of affected people as q. It is q², so take the root first.",
+      "setup": "A recessive trait is in Hardy–Weinberg equilibrium. Carriers have one copy of its allele. Their share is 2pq.",
+      "subject": "c",
+      "variables": [
+        {"id": "c", "symbol": "2pqN", "meaning": "expected number of carriers", "unit": "", "min": 1, "max": 50000, "whole": true},
+        {"id": "q2", "symbol": "q²", "meaning": "share of people with the trait", "unit": "", "values": [0.0001, 0.0004, 0.0009, 0.0025, 0.01, 0.04, 0.09, 0.16, 0.25, 0.36], "min": 0.0001, "max": 0.36},
+        {"id": "Npop", "symbol": "N", "meaning": "number of people in the population", "unit": "", "values": [100, 200, 500, 1000, 2000, 5000, 10000, 50000], "min": 100, "max": 50000}
+      ],
+      "constants": [],
+      "derived": "c",
+      "digits": 3,
+      "where": ["c - 1", "q2 * Npop - 0.5"],
+      "unknowns": [
+        {"id": "c", "solve": "2 * (1 - sqrt(q2)) * sqrt(q2) * Npop", "tip": "First q = √q², then p = 1 − q."},
+        {"id": "Npop", "solve": "c / (2 * (1 - sqrt(q2)) * sqrt(q2))"}
+      ],
+      "sources": ["os_19-1-population-evolution"]
+    },
+    {
+      "id": "eq.bernoulli",
+      "topic": "fluids",
+      "name": "Bernoulli’s equation",
+      "equation": "P₁ + ½ρv₁² + ρgh₁ = P₂ + ½ρv₂² + ρgh₂",
+      "use": "Compares the pressure, speed and height of a fluid at two points along its flow.",
+      "applies": "The flow is steady and smooth, and the fluid has no viscosity and cannot be compressed.",
+      "mistake": "Leaving out a term that changed. A fluid that rises and speeds up loses pressure for both reasons.",
+      "setup": "Water flows through a pipe that changes both its height and its width.",
+      "subject": "P2",
+      "variables": [
+        {"id": "P1", "symbol": "P₁", "meaning": "pressure at the first point", "unit": "kPa", "values": [150, 200, 250, 300], "min": 150, "max": 300, "factor": 1000, "base_unit": "Pa"},
+        {"id": "v1", "symbol": "v₁", "meaning": "speed at the first point", "unit": "m/s", "values": [1, 2, 3, 4, 5, 6], "min": 1, "max": 6},
+        {"id": "h1", "symbol": "h₁", "meaning": "height of the first point", "unit": "m", "values": [1, 2, 3, 4, 5, 10], "min": 1, "max": 10},
+        {"id": "P2", "symbol": "P₂", "meaning": "pressure at the second point", "unit": "kPa", "min": 50, "max": 450, "factor": 1000, "base_unit": "Pa"},
+        {"id": "v2", "symbol": "v₂", "meaning": "speed at the second point", "unit": "m/s", "values": [1, 2, 3, 4, 5, 6, 8], "min": 1, "max": 8},
+        {"id": "h2", "symbol": "h₂", "meaning": "height of the second point", "unit": "m", "values": [1, 2, 3, 4, 5, 10], "min": 1, "max": 10},
+        {"id": "rho", "symbol": "ρ", "meaning": "density of water", "unit": "kg/m³", "values": [1000], "min": 1000, "max": 1000}
+      ],
+      "constants": ["g"],
+      "derived": "P2",
+      "digits": 3,
+      "where": ["(v1 - v2)^2", "(h1 - h2)^2"],
+      "unknowns": [
+        {"id": "P2", "solve": "P1 + 0.5 * rho * (v1^2 - v2^2) + rho * g * (h1 - h2)", "tip": "For water in kPa, ½ρv² is v² / 2 and ρgh is 10 times h."},
+        {"id": "P1", "solve": "P2 + 0.5 * rho * (v2^2 - v1^2) + rho * g * (h2 - h1)", "tip": "For water in kPa, ½ρv² is v² / 2 and ρgh is 10 times h."}
+      ],
+      "sources": ["os_12-2-bernoullis-equation"]
+    },
+    {
+      "id": "eq.poiseuille",
+      "topic": "fluids",
+      "name": "Poiseuille’s law",
+      "equation": "Q = πr⁴ΔP / (8ηL)",
+      "use": "Finds how much fluid flows through a narrow tube each second.",
+      "applies": "The flow is steady and smooth (laminar) in a round, straight tube, and the viscosity stays the same.",
+      "mistake": "Using the diameter for r. The radius counts to the fourth power, so that makes the flow 16 times too large.",
+      "setup": "A liquid flows smoothly through a narrow round tube. Use π/8 ≈ 0.4.",
+      "subject": "Q",
+      "variables": [
+        {"id": "Q", "symbol": "Q", "meaning": "flow rate", "unit": "mL/s", "min": 0.005, "max": 2.2, "factor": 1e-06, "base_unit": "m³/s"},
+        {"id": "r", "symbol": "r", "meaning": "radius of the tube", "unit": "mm", "values": [0.5, 1, 2], "min": 0.5, "max": 2, "factor": 0.001, "base_unit": "m"},
+        {"id": "dP", "symbol": "ΔP", "meaning": "pressure difference", "unit": "Pa", "values": [100, 200, 400, 500, 1000], "min": 100, "max": 1000},
+        {"id": "eta", "symbol": "η", "meaning": "viscosity", "unit": "Pa·s", "values": [0.001, 0.002, 0.004], "min": 0.001, "max": 0.004},
+        {"id": "L", "symbol": "L", "meaning": "length of the tube", "unit": "m", "values": [0.1, 0.2, 0.4, 0.5, 1], "min": 0.1, "max": 1}
+      ],
+      "constants": ["pi8"],
+      "derived": "Q",
+      "digits": 3,
+      "unknowns": [
+        {"id": "Q", "solve": "pi8 * r^4 * dP / (eta * L)", "tip": "With r in mm, r⁴ in m⁴ is (r in mm)⁴ × 10⁻¹²."},
+        {"id": "dP", "solve": "Q * eta * L / (pi8 * r^4)", "tip": "With r in mm, r⁴ in m⁴ is (r in mm)⁴ × 10⁻¹²."},
+        {"id": "L", "solve": "pi8 * r^4 * dP / (eta * Q)", "tip": "With r in mm, r⁴ in m⁴ is (r in mm)⁴ × 10⁻¹²."}
+      ],
+      "sources": ["os_12-4-viscosity-and-laminar-flow-poiseuilles-law"]
+    },
+    {
+      "id": "eq.parallel_plates",
+      "topic": "circuits",
+      "name": "Parallel-plate capacitor",
+      "equation": "C = ε₀A / d",
+      "use": "Finds a capacitor’s capacitance from the size and the distance of its plates.",
+      "applies": "The gap is narrow and holds vacuum or air. Another insulator multiplies C by its dielectric constant.",
+      "mistake": "Thinking that a wider gap stores more. Twice the distance means half the capacitance.",
+      "setup": "Two parallel metal plates face each other with air in between.",
+      "subject": "Cap",
+      "variables": [
+        {"id": "Cap", "symbol": "C", "meaning": "capacitance", "unit": "pF", "min": 20, "max": 10000, "factor": 1e-12, "base_unit": "F"},
+        {"id": "A", "symbol": "A", "meaning": "area of one plate", "unit": "cm²", "values": [100, 200, 300, 400, 500, 1000], "min": 100, "max": 1000, "factor": 0.0001, "base_unit": "m²"},
+        {"id": "d", "symbol": "d", "meaning": "distance between the plates", "unit": "mm", "values": [0.1, 0.2, 0.3, 0.5, 1, 2, 3], "min": 0.1, "max": 3, "factor": 0.001, "base_unit": "m"}
+      ],
+      "constants": ["eps0"],
+      "derived": "Cap",
+      "digits": 2,
+      "unknowns": [
+        {"id": "Cap", "solve": "eps0 * A / d"},
+        {"id": "A", "solve": "Cap * d / eps0"},
+        {"id": "d", "solve": "eps0 * A / Cap"}
+      ],
+      "sources": ["os_19-5-capacitors-and-dielectrics"]
+    },
+    {
+      "id": "eq.capacitors_parallel",
+      "topic": "circuits",
+      "name": "Capacitors in parallel",
+      "equation": "C = C₁ + C₂",
+      "use": "Finds one capacitance that can replace two capacitors side by side.",
+      "applies": "Both capacitors have the same voltage across them, and their charges add up.",
+      "mistake": "Using the rule for resistors in parallel. Capacitors side by side simply add.",
+      "setup": "Two capacitors are connected side by side.",
+      "subject": "Cp",
+      "variables": [
+        {"id": "Cp", "symbol": "C", "meaning": "total capacitance", "unit": "μF", "min": 2, "max": 200},
+        {"id": "C1", "symbol": "C₁", "meaning": "first capacitance", "unit": "μF", "values": [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 30, 40, 60, 100], "min": 1, "max": 100},
+        {"id": "C2", "symbol": "C₂", "meaning": "second capacitance", "unit": "μF", "values": [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 30, 40, 60, 100], "min": 1, "max": 100}
+      ],
+      "constants": [],
+      "derived": "Cp",
+      "digits": 3,
+      "unknowns": [
+        {"id": "Cp", "solve": "C1 + C2"},
+        {"id": "C1", "solve": "Cp - C2"}
+      ],
+      "sources": ["os_19-6-capacitors-in-series-and-parallel"]
+    },
+    {
+      "id": "eq.capacitors_series",
+      "topic": "circuits",
+      "name": "Capacitors in series",
+      "equation": "1 / C = 1 / C₁ + 1 / C₂",
+      "use": "Finds one capacitance that can replace two capacitors in a row.",
+      "applies": "Both capacitors hold the same charge, and their voltages add up.",
+      "mistake": "Forgetting to turn the sum over at the end. The total is always smaller than the smallest capacitor.",
+      "setup": "Two capacitors are connected one after the other.",
+      "subject": "Cs",
+      "variables": [
+        {"id": "Cs", "symbol": "C", "meaning": "total capacitance", "unit": "μF", "min": 0.5, "max": 100},
+        {"id": "C1", "symbol": "C₁", "meaning": "first capacitance", "unit": "μF", "values": [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 30, 40, 60, 100], "min": 1, "max": 100},
+        {"id": "C2", "symbol": "C₂", "meaning": "second capacitance", "unit": "μF", "values": [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 30, 40, 60, 100], "min": 1, "max": 100}
+      ],
+      "constants": [],
+      "derived": "Cs",
+      "digits": 2,
+      "unknowns": [
+        {"id": "Cs", "solve": "1 / (1 / C1 + 1 / C2)", "tip": "For two capacitors this is the product divided by the sum."},
+        {"id": "C1", "solve": "1 / (1 / Cs - 1 / C2)"}
+      ],
+      "sources": ["os_19-6-capacitors-in-series-and-parallel"]
+    },
+    {
+      "id": "eq.point_charge_field",
+      "topic": "electrostatics",
+      "name": "Field of a point charge",
+      "equation": "E = kQ / r²",
+      "use": "Finds how strong the electric field is at a distance from a point charge.",
+      "applies": "The charge is small compared with the distance, with air or vacuum around it. The field points away from a positive charge and towards a negative one.",
+      "mistake": "Forgetting to square the distance, or mixing up the charge that makes the field with the one that feels it.",
+      "setup": "A small charged sphere stands alone in air. Find sizes only, without signs.",
+      "subject": "E",
+      "variables": [
+        {"id": "E", "symbol": "E", "meaning": "electric field strength", "unit": "N/C", "min": 10, "max": 20000},
+        {"id": "q", "symbol": "Q", "meaning": "size of the charge", "unit": "nC", "values": [1, 2, 3, 4, 5, 6, 8, 10, 20], "min": 1, "max": 20, "factor": 1e-09, "base_unit": "C"},
+        {"id": "r", "symbol": "r", "meaning": "distance from the charge", "unit": "m", "values": [0.1, 0.2, 0.3, 0.5, 0.6, 1, 2, 3], "min": 0.1, "max": 3}
+      ],
+      "constants": ["k"],
+      "derived": "E",
+      "digits": 2,
+      "unknowns": [
+        {"id": "E", "solve": "k * q / r^2"},
+        {"id": "q", "solve": "E * r^2 / k"},
+        {"id": "r", "solve": "sqrt(k * q / E)"}
+      ],
+      "sources": ["os_18-4-electric-field-concept-of-a-field-revisited"]
+    },
+    {
+      "id": "eq.point_charge_potential",
+      "topic": "electrostatics",
+      "name": "Potential of a point charge",
+      "equation": "V = kQ / r",
+      "use": "Finds the electric potential at a distance from a point charge.",
+      "applies": "The potential is zero very far away, and the charge has air or vacuum around it. A negative charge gives a negative potential.",
+      "mistake": "Squaring the distance, as for the field.",
+      "setup": "A small, positively charged sphere stands alone in air.",
+      "subject": "V",
+      "variables": [
+        {"id": "V", "symbol": "V", "meaning": "electric potential", "unit": "V", "min": 5, "max": 2000},
+        {"id": "q", "symbol": "Q", "meaning": "charge", "unit": "nC", "values": [1, 2, 3, 4, 5, 6, 8, 10, 20], "min": 1, "max": 20, "factor": 1e-09, "base_unit": "C"},
+        {"id": "r", "symbol": "r", "meaning": "distance from the charge", "unit": "m", "values": [0.1, 0.2, 0.3, 0.5, 0.6, 1, 2, 3], "min": 0.1, "max": 3}
+      ],
+      "constants": ["k"],
+      "derived": "V",
+      "digits": 2,
+      "unknowns": [
+        {"id": "V", "solve": "k * q / r"},
+        {"id": "q", "solve": "V * r / k"},
+        {"id": "r", "solve": "k * q / V"}
+      ],
+      "sources": ["os_19-3-electrical-potential-due-to-a-point-charge"]
+    },
+    {
+      "id": "eq.latent_heat",
+      "topic": "thermodynamics",
+      "name": "Heat and a change of phase",
+      "equation": "Q = mL",
+      "use": "Finds the heat needed to melt or boil something.",
+      "applies": "The temperature stays at the melting or boiling point. L is for that substance and that change.",
+      "mistake": "Using mcΔT for this part. The temperature doesn’t change until all of it has melted or boiled.",
+      "setup": "Ice melts at 0 °C or water boils at 100 °C. Melting takes about 330 J/g and boiling about 2,300 J/g.",
+      "subject": "Q",
+      "variables": [
+        {"id": "Q", "symbol": "Q", "meaning": "heat", "unit": "kJ", "min": 3, "max": 1200, "factor": 1000, "base_unit": "J"},
+        {"id": "m", "symbol": "m", "meaning": "mass", "unit": "g", "values": [10, 20, 30, 40, 50, 100, 200, 300, 500], "min": 10, "max": 500},
+        {"id": "L", "symbol": "L", "meaning": "latent heat", "unit": "J/g", "values": [330, 2300], "min": 330, "max": 2300}
+      ],
+      "constants": [],
+      "derived": "Q",
+      "digits": 3,
+      "unknowns": [
+        {"id": "Q", "solve": "m * L"},
+        {"id": "m", "solve": "Q / L"}
+      ],
+      "sources": ["os_14-3-phase-change-and-latent-heat"]
+    },
+    {
+      "id": "eq.water_ions",
+      "topic": "acids_and_bases",
+      "name": "Ion product of water",
+      "equation": "Kw = [H⁺][OH⁻]",
+      "use": "Links the hydrogen and hydroxide ion concentrations in a dilute water solution.",
+      "applies": "Kw is 10⁻¹⁴ at 25 °C. It grows as water gets warmer.",
+      "mistake": "Thinking that a base has no H⁺. It has little, but the product stays the same.",
+      "setup": "A water solution is at 25 °C.",
+      "subject": "Kw",
+      "variables": [
+        {"id": "H", "symbol": "[H⁺]", "meaning": "hydrogen ion concentration", "unit": "M", "values": [0.01, 0.02, 0.04, 0.05, 0.001, 0.002, 0.004, 0.005, 0.0001, 0.0002, 0.0004, 0.0005, 1e-05, 2e-05, 4e-05, 5e-05, 1e-06, 2e-06, 4e-06, 5e-06, 1e-07, 2e-07, 4e-07, 5e-07, 1e-08, 2e-08, 4e-08, 5e-08, 1e-09, 2e-09, 4e-09, 5e-09, 1e-10, 2e-10, 4e-10, 5e-10, 1e-11, 2e-11, 4e-11, 5e-11, 1e-12, 2e-12, 4e-12, 5e-12], "min": 1e-12, "max": 0.05},
+        {"id": "OH", "symbol": "[OH⁻]", "meaning": "hydroxide ion concentration", "unit": "M", "min": 1e-13, "max": 0.02}
+      ],
+      "constants": ["Kw"],
+      "derived": "OH",
+      "digits": 2,
+      "unknowns": [
+        {"id": "OH", "solve": "Kw / H"},
+        {"id": "H", "solve": "Kw / OH"}
+      ],
+      "sources": ["os_14-1-bronsted-lowry-acids-and-bases"]
+    },
+    {
+      "id": "eq.free_energy_q",
+      "topic": "chemical_equilibrium",
+      "name": "Free energy away from standard conditions",
+      "equation": "ΔG = ΔG° + RT ln Q",
+      "use": "Finds which way a reaction goes at the concentrations it really has.",
+      "applies": "The temperature stays the same. Q has products over reactants. At 25 °C, RT ln Q is 5.7 log Q in kJ/mol.",
+      "mistake": "Judging the direction from ΔG°. A large enough or small enough Q can turn it around.",
+      "setup": "A reaction is at 25 °C. Use ΔG = ΔG° + 5.7 log Q.",
+      "subject": "G",
+      "variables": [
+        {"id": "G", "symbol": "ΔG", "meaning": "free energy change", "unit": "kJ/mol", "min": -60, "max": 60},
+        {"id": "G0", "symbol": "ΔG°", "meaning": "standard free energy change", "unit": "kJ/mol", "values": [-30, -20, -15, -10, -5, 5, 10, 15, 20, 30], "min": -30, "max": 30},
+        {"id": "Q", "symbol": "Q", "meaning": "reaction quotient", "unit": "", "values": [1e-05, 0.0001, 0.001, 0.01, 0.1, 10, 100, 1000, 10000.0, 100000.0], "min": 1e-05, "max": 100000.0}
+      ],
+      "constants": ["RT25"],
+      "derived": "G",
+      "digits": 3,
+      "unknowns": [
+        {"id": "G", "solve": "G0 + RT25 * log(Q)", "absolute": 0.3},
+        {"id": "G0", "solve": "G - RT25 * log(Q)", "absolute": 0.3},
+        {"id": "Q", "solve": "10^((G - G0) / RT25)", "tip": "The difference is a whole number of 5.7s, and that number is the power of ten."}
+      ],
+      "sources": ["os_16-4-free-energy"]
+    }
+  ]
+}

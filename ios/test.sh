@@ -5,6 +5,8 @@ cd "$(dirname "$0")" || exit 1
 to="platform=iOS Simulator,name=${1:-iPad Pro 11-inch (M5)}"
 app() { xcodebuild "$@" -project Dendrite.xcodeproj -scheme Dendrite -destination "$to" -derivedDataPath DerivedData 2>&1; }
 mkdir -p DerivedData
+# Most app tests need the main thread. Started all at once, some wait minutes for it on a slow machine and time out.
+export TEST_RUNNER_SWT_EXPERIMENTAL_MAXIMUM_PARALLELIZATION_WIDTH=8
 # Stop here if the build fails. Otherwise the last build's tests would run and pass.
 app build-for-testing -quiet > DerivedData/build.log; built=$?
 grep -E 'error:|warning:|FAILED' DerivedData/build.log | sort -u

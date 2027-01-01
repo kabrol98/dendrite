@@ -69,8 +69,11 @@ struct ProfileSheet: View {
     let study: StudyModel
     let account: AppModel
     let topUps: TopUpModel
+    /// Missing where Profile opens over a question, so the tour can't interrupt it.
+    let tour: TourModel?
+    /// Missing there too.
+    let share: (() -> ProgressShare)?
     @Environment(\.dismiss) private var dismiss
-    @State private var name: String
     @State private var examDate: Date
     @State private var confirmsErase = false
     @State private var confirmsForget = false
@@ -78,11 +81,12 @@ struct ProfileSheet: View {
     @State private var logCopies = 0
     @State private var showsCopied = false
 
-    init(study: StudyModel, account: AppModel, topUps: TopUpModel) {
+    init(study: StudyModel, account: AppModel, topUps: TopUpModel, tour: TourModel? = nil, share: (() -> ProgressShare)? = nil) {
         self.study = study
         self.account = account
         self.topUps = topUps
-        _name = State(initialValue: study.preferences.tutorName)
+        self.tour = tour
+        self.share = share
         _examDate = State(initialValue: study.preferences.examDate)
     }
 
@@ -90,14 +94,8 @@ struct ProfileSheet: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("Tutor name", text: $name)
-                        .onChange(of: name) { _, text in
-                            if text.count > Preferences.maximumNameLength { name = String(text.prefix(Preferences.maximumNameLength)) }
-                            study.update { $0.rename(name) }
-                        }
-                    Picker("Teaching style", selection: Binding(get: { study.preferences.style }, set: { style in study.update { $0.style = style } })) {
-                        ForEach(TeachingStyle.allCases) { Text($0.title).tag($0) }
-                    }
+                    TutorNameField(study: study)
+                    TeachingStylePicker(study: study)
                     DatePicker("MCAT date", selection: $examDate, displayedComponents: .date)
                         .onChange(of: examDate) { _, date in
                             study.setExamDay(LocalDay(containing: date, in: .current))
@@ -106,6 +104,13 @@ struct ProfileSheet: View {
                 connection
                 TopUpSection(model: topUps)
                 Section {
+                    if let tour {
+                        Button("Show the tour") {
+                            tour.replay()
+                            dismiss()
+                        }
+                    }
+                    if let share { NavigationLink("Share your progress") { ShareProgressView(model: share()) } }
                     NavigationLink("Back up and restore") { BackupView(study: study) }
                     copyLog
                     Button("Erase all study data", role: .destructive) { confirmsErase = true }
@@ -113,7 +118,7 @@ struct ProfileSheet: View {
                             Button("Erase everything", role: .destructive) { study.eraseEverything() }
                         } message: { Text(EraseWarning.text) }
                 } header: { Text("Help and data") } footer: {
-                    Text("Dendrite \(AppInfo.version). Study data stays on this iPad and in its backups. The log holds no messages, names or sign-in codes. Deleting the app erases your history, so save a backup first.")
+                    Text("Dendrite \(AppInfo.version). Study data stays on this iPad and in its backups, unless you share your progress or save a backup somewhere else. The log holds no messages, names or sign-in codes. Deleting the app erases your history, so save a backup first.")
                 }
             }
             // Disconnecting puts the sign-in button where Disconnect was.
@@ -147,34 +152,75 @@ struct ProfileSheet: View {
 
     private var connection: some View {
         Section {
-            LabeledContent("ChatGPT", value: status)
-            if let activity = account.activity {
-                HStack {
-                    ProgressView()
-                    Text(activity.rawValue)
-                    Spacer()
-                    if activity == .signIn { Button("Cancel") { account.cancel() } }
-                }
-            }
-            if !account.notice.isEmpty { Text(account.notice).foregroundStyle(Color.quiet) }
+            ConnectionControls(account: account)
             switch account.connection {
             case .signedOut(let registered):
-                Button("Continue with ChatGPT") { account.signIn() }.disabled(!isIdle)
                 if registered {
                     Button("Reset saved registration", role: .destructive) { confirmsForget = true }.disabled(!isIdle)
                         .confirmationDialog("Register again next time?", isPresented: $confirmsForget, titleVisibility: .visible) {
                             Button("Reset registration", role: .destructive) { account.forgetRegistration() }
                         } message: { Text("Use this only if connecting keeps failing.") }
                 }
-            case .signedIn(let plan):
-                if !plan { Button("Allow plan use") { account.signIn() }.disabled(!isIdle) }
-                Button("Disconnect", role: .destructive) { account.disconnect() }.disabled(!isIdle)
-            case .unreadable:
-                Button("Connect again") { account.signIn() }.disabled(!isIdle)
+            case .signedIn, .unreadable:
                 Button("Disconnect", role: .destructive) { account.disconnect() }.disabled(!isIdle)
             }
         } header: { Text(account.mode == .mock ? "Connection (demo)" : "Connection") } footer: {
-            Text("Questions to your tutor use your ChatGPT plan and its limits. Dendrite never turns on paid use. Dendrite is not made or endorsed by OpenAI.")
+            Text(ConnectionControls.note)
+        }
+    }
+}
+
+struct TutorNameField: View {
+    let study: StudyModel
+    @State private var name: String
+
+    init(study: StudyModel) {
+        self.study = study
+        _name = State(initialValue: study.preferences.tutorName)
+    }
+
+    var body: some View {
+        TextField("Tutor name", text: $name).submitLabel(.done)
+            .onChange(of: name) { _, text in
+                if text.count > Preferences.maximumNameLength { name = String(text.prefix(Preferences.maximumNameLength)) }
+                study.update { $0.rename(name) }
+            }
+    }
+}
+
+struct TeachingStylePicker: View {
+    let study: StudyModel
+    var body: some View {
+        Picker("Teaching style", selection: Binding(get: { study.preferences.style }, set: { style in study.update { $0.style = style } })) {
+            ForEach(TeachingStyle.allCases) { Text($0.title).tag($0) }
+        }
+    }
+}
+
+/// Whether ChatGPT is connected, and the button to connect it. Nothing starts without a tap.
+struct ConnectionControls: View {
+    static let note = "Questions to your tutor use your ChatGPT plan and its limits. Dendrite never turns on paid use. Dendrite is not made or endorsed by OpenAI."
+    let account: AppModel
+
+    var body: some View {
+        LabeledContent("ChatGPT", value: status)
+        if let activity = account.activity {
+            HStack {
+                ProgressView()
+                Text(activity.rawValue)
+                Spacer()
+                if activity == .signIn { Button("Cancel") { account.cancel() } }
+            }
+        }
+        if !account.notice.isEmpty { Text(account.notice).foregroundStyle(Color.quiet) }
+        if let connect { Button(connect) { account.signIn() }.disabled(account.activity != nil) }
+    }
+
+    private var connect: String? {
+        switch account.connection {
+        case .signedOut: "Continue with ChatGPT"
+        case .signedIn(let plan): plan ? nil : "Allow plan use"
+        case .unreadable: "Connect again"
         }
     }
 
