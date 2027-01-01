@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.estimating_fire_causes",
+  "section": "PS",
+  "title": "Estimating the Causes of House Fires",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_2_3",
+      "title": "Psychology 2e, 2.3 Analyzing Findings",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
+    },
+    {
+      "id": "os_psy_7_3",
+      "title": "Psychology 2e, 7.3 Problem Solving",
+      "url": "https://openstax.org/books/psychology-2e/pages/7-3-problem-solving"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Residents of a city were invited to help plan a fire-safety campaign. In the first study, 180 of them read a two-page briefing. A table in it stated that, of every 1,000 house fires in the region, 480 began with cooking, 300 with electrical faults and 60 with candles. Half of the readers, chosen by chance, also received a third page: a detailed account of one family's escape from a fire started by a candle. A week later, and without the briefing, all of them estimated how many of every 1,000 fires each cause was responsible for."
+    },
+    {
+      "kind": "text",
+      "text": "Readers of the briefing alone gave an average estimate of 80 candle fires. Readers who had also seen the family's story gave an average of 220. The two groups gave similar estimates for cooking. Within the story group, the people who were quickest to describe a candle fire when asked for an example gave the highest estimates. A further group read the same three pages, but listed five other causes of fire just before estimating. Their average for candles was 95."
+    },
+    {
+      "kind": "text",
+      "text": "In the second study, 100 new residents, who had read nothing, watched a researcher draw a numbered ball from a bag. They were told that the number was random. They first said whether the true number of candle fires in every 1,000 was above or below the number on the ball, and then gave their own estimate. The bag had been arranged to give only 20 or 400. The average estimate was 70 after a 20 and 190 after a 400."
+    },
+    {
+      "kind": "text",
+      "text": "In the third study, 120 residents who had named candles as the main cause of fires were asked to check their view by choosing one of four reports. Three of the reports dealt only with candle fires. The fourth compared the yearly counts for every cause. Only 18 people chose the fourth report."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.estimating_fire_causes.q1",
+      "topic": "cognition",
+      "subtopic": "Shortcuts and biases",
+      "needs_passage": true,
+      "prompt": "The story described a single fire, yet it raised the estimates a week later. Which process best accounts for this?",
+      "options": {
+        "a": "Judging a number by staying close to the first value that was given",
+        "b": "Judging an event as having been predictable once its outcome is known",
+        "c": "Judging how common an event is by how easily an example comes to mind",
+        "d": "Judging how common an event is by how closely it fits a typical case"
+      },
+      "key": "c",
+      "hint": "Within the story group, what did the people with the highest estimates have in common?",
+      "explanation": "The highest estimates came from those who were quickest to bring a candle fire to mind, which is the mark of the availability heuristic. The story added a vivid example but no information about how common such fires are. Staying close to a starting value is anchoring, which the second study tested. The briefing's own number for candles, 60, was the same for both groups.",
+      "sources": [
+        "os_psy_7_3"
+      ]
+    },
+    {
+      "id": "ps.p.estimating_fire_causes.q2",
+      "topic": "cognition",
+      "subtopic": "Shortcuts and biases",
+      "needs_passage": true,
+      "prompt": "Why did the number on the ball most likely affect the estimates in the second study?",
+      "options": {
+        "a": "People adjusted the briefing's count to bring it closer to the number",
+        "b": "People treated the number as evidence supplied by someone who knew the answer",
+        "c": "People who saw a high number found candle fires easier to remember in detail",
+        "d": "People started from the number and did not move far enough away from it"
+      },
+      "key": "d",
+      "hint": "What had these participants been told about the number, and what had they read beforehand?",
+      "explanation": "The estimates were pulled toward the number, to 70 after a 20 and 190 after a 400. This is anchoring: a first value sets the starting point, even when it is irrelevant. They had been told that the number was random, so it couldn't count as expert evidence. They also hadn't read the briefing, so they had no count to adjust.",
+      "sources": [
+        "os_psy_7_3"
+      ]
+    },
+    {
+      "id": "ps.p.estimating_fire_causes.q3",
+      "topic": "cognition",
+      "subtopic": "Shortcuts and biases",
+      "needs_passage": true,
+      "prompt": "Readers who listed five other causes before estimating gave an average of 95 for candles. What does this suggest about the average of 220 in the original story group?",
+      "options": {
+        "a": "It depended on what came to mind most readily at the time of the estimate",
+        "b": "It came from reading the table less carefully once a story was included",
+        "c": "It came from a lasting belief that the briefing's table was mistaken",
+        "d": "It depended on how much time had passed since the story was read"
+      },
+      "key": "a",
+      "hint": "The listing came a week after the reading. What could it have changed, and what was already settled?",
+      "explanation": "The listing group had read the same three pages and waited the same week, so their reading and their memory of the table should match those of the original story group. The listing changed only what was on their minds when they answered. With other causes in mind, the effect of the story nearly vanished. A lasting belief or careless reading would still have raised the estimate.",
+      "sources": [
+        "os_psy_7_3"
+      ]
+    },
+    {
+      "id": "ps.p.estimating_fire_causes.q4",
+      "topic": "cognition",
+      "subtopic": "Shortcuts and biases",
+      "needs_passage": true,
+      "prompt": "What does the third study illustrate best?",
+      "options": {
+        "a": "Sticking to a method that worked before although the problem has changed",
+        "b": "Seeking information that fits a view while passing over what could correct it",
+        "c": "Believing after the fact that an outcome had been obvious all along",
+        "d": "Seeing an object only in terms of the use that it was designed for"
+      },
+      "key": "b",
+      "hint": "Which of the four reports could have shown these people to be wrong?",
+      "explanation": "Only the report comparing all causes could have shown that candles aren't the main cause, and only 18 of 120 people chose it. Preferring information that agrees with a belief is confirmation bias. Keeping to an old method is a mental set, and seeing only an object's usual use is functional fixedness. Both concern solving problems, not choosing evidence.",
+      "sources": [
+        "os_psy_7_3"
+      ]
+    },
+    {
+      "id": "ps.p.estimating_fire_causes.q5",
+      "topic": "cognition",
+      "subtopic": "Shortcuts and biases",
+      "needs_passage": true,
+      "prompt": "A critic says that the story raised estimates only because it mentioned candles more often, not because it was vivid. Which third page for the comparison group would best test this?",
+      "options": {
+        "a": "A plain summary of house fires that does not mention candles",
+        "b": "A copy of the briefing's table with the candle row in bold type",
+        "c": "A plain summary of candle fires that is as long as the story",
+        "d": "A vivid story of equal length about a fire started by cooking"
+      },
+      "key": "c",
+      "hint": "The two groups should now differ in only one way. Which way does the critic's idea turn on?",
+      "explanation": "The groups should match in length and in how much they read about candles, and differ only in vividness. A plain summary of candle fires of the same length does this. If the story still gave higher estimates, extra mention couldn't be the reason. A vivid story about cooking would change the topic as well, and a bold row would not match the story in amount of text.",
+      "sources": [
+        "os_psy_2_3"
+      ]
+    }
+  ]
+}
