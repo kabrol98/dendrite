@@ -10,6 +10,7 @@ Dendrite is the practice layer beside the student's MCAT course. The course teac
 - **Lessons:** 139 short ones, one for nearly every topic. Each clears up one common mix-up, and works offline.
 - **Tutor:** a chat she can open on any topic, or from any answered question or report.
 - **Progress:** coverage, performance and confidence stay separate. It names stronger and weaker topics, and suggests a video to rewatch after misses on two different days.
+- **Sharing:** she can send a summary of her progress, and what she marked as wrong, when she chooses to.
 - **Exam plan:** practice exams, goals before each one and logged mistakes shape what comes next.
 
 The rules behind these are in [learning.md](learning.md).

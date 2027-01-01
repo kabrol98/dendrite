@@ -26,10 +26,12 @@ struct ExamPlanSheet: View {
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
             .navigationDestination(for: Page.self) { page in
                 switch page {
-                case .add: AddExams(plan: plan)
+                case .add:
+                    // The tour opens this page directly, so it needs its own way out.
+                    AddExams(plan: plan).toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
                 case .exam(let id): ExamDetail(plan: plan, id: id, open: open)
                 case .mistakes(let id):
-                    // Today opens this page directly, so it needs its own way out.
+                    // So does this one, from Today.
                     MistakesPage(plan: plan, examID: id).toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
                 }
             }

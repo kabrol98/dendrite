@@ -460,6 +460,7 @@ import UIKit
 
     @Test func theExamPromptOpensThatExamsLog() throws {
         let models = try launch(), navigation = Navigation(), study = models.practice.study
+        models.tour.finish()
         models.exams.add("Trial", on: clock.now.localDay)
         navigation.sheet = .examLog(try #require(models.examLog.exam).id)
         let window = try show(RootView(study: study, account: Harness().app(), navigation: navigation, models: models), size: CGSize(width: 820, height: 1180))
