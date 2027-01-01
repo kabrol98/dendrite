@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "category": "2C",
+  "topics": {
+    "cell_division": [
+      {
+        "id": "checkpoints",
+        "name": "What a checkpoint does",
+        "mix_up": "Thinks a cell under a checkpoint always goes on to divide"
+      },
+      {
+        "id": "cyclins",
+        "name": "Cyclins and Cdks",
+        "mix_up": "Thinks the amount of Cdk rises and falls, when it is the cyclin"
+      },
+      {
+        "id": "brakes",
+        "name": "Oncogenes and tumor suppressors",
+        "mix_up": "Thinks losing one copy of a brake gene is enough to start a tumor"
+      },
+      {
+        "id": "counting_dna",
+        "name": "Chromosomes, chromatids and DNA amount",
+        "mix_up": "Thinks copying the DNA doubles the number of chromosomes"
+      },
+      {
+        "id": "stages",
+        "name": "Stages of mitosis and their timing",
+        "mix_up": "Mixes up lining up in metaphase with separating in anaphase"
+      },
+      {
+        "id": "cytokinesis",
+        "name": "Splitting the cell after the nucleus",
+        "mix_up": "Thinks a cell always splits whenever its nucleus divides"
+      },
+      {
+        "id": "resting_cells",
+        "name": "Cells that stop dividing",
+        "mix_up": "Thinks all the cells of an adult keep dividing"
+      }
+    ],
+    "development": [
+      {
+        "id": "gene_use",
+        "name": "Same genes, different use",
+        "mix_up": "Thinks specialized cells have lost the genes they don't use"
+      },
+      {
+        "id": "potency",
+        "name": "What a stem cell can become",
+        "mix_up": "Thinks any stem cell can become any type of cell"
+      },
+      {
+        "id": "commitment",
+        "name": "When a cell's fate is set",
+        "mix_up": "Thinks a cell's fate is set only once it looks different"
+      },
+      {
+        "id": "signals",
+        "name": "Signals between embryonic cells",
+        "mix_up": "Thinks all signals between cells spread freely through the fluid"
+      },
+      {
+        "id": "cell_death",
+        "name": "Why healthy tissues lose cells",
+        "mix_up": "Thinks cell death is always a sign of damage"
+      },
+      {
+        "id": "aging",
+        "name": "Limits on cell division",
+        "mix_up": "Thinks ordinary body cells can go on dividing without limit"
+      }
+    ],
+    "gametes_and_reproduction": [
+      {
+        "id": "egg_pauses",
+        "name": "When an egg finishes meiosis",
+        "mix_up": "Thinks an egg has finished meiosis by the time it is released"
+      },
+      {
+        "id": "gamete_count",
+        "name": "Counting sperm and eggs",
+        "mix_up": "Thinks one oocyte gives four eggs, as a spermatocyte gives four sperm"
+      },
+      {
+        "id": "sperm_path",
+        "name": "Where sperm are made and mature",
+        "mix_up": "Thinks sperm can already swim when they leave the testis"
+      },
+      {
+        "id": "hormone_loops",
+        "name": "Hormones that run the gonads",
+        "mix_up": "Thinks low sex hormones always mean that the pituitary has failed"
+      },
+      {
+        "id": "fertilization",
+        "name": "Meeting of sperm and egg",
+        "mix_up": "Thinks sperm and egg survive equally long after release"
+      },
+      {
+        "id": "pregnancy",
+        "name": "Hormones of pregnancy and birth",
+        "mix_up": "Thinks the ovaries make the progesterone for a whole pregnancy"
+      }
+    ],
+    "embryogenesis": [
+      {
+        "id": "cleavage",
+        "name": "What cleavage does",
+        "mix_up": "Thinks the embryo gets bigger with each early division"
+      },
+      {
+        "id": "extra_sperm",
+        "name": "Blocking extra sperm",
+        "mix_up": "Thinks one quick change shuts out extra sperm for good"
+      },
+      {
+        "id": "blastocyst",
+        "name": "Blastocyst, implantation and placenta",
+        "mix_up": "Thinks the inner cell mass makes the placenta"
+      },
+      {
+        "id": "germ_layers",
+        "name": "What each germ layer makes",
+        "mix_up": "Sorts organs by how deep they lie, not by where their cells began"
+      },
+      {
+        "id": "neural_tube",
+        "name": "Forming the neural tube",
+        "mix_up": "Thinks the brain and spinal cord come from mesoderm, because they lie deep"
+      },
+      {
+        "id": "neural_crest",
+        "name": "Where neural crest cells go",
+        "mix_up": "Thinks neural crest cells form only nerves"
+      }
+    ]
+  },
+  "questions": {
+    "2c.q.unattached_kinetochores": "cell_division.checkpoints",
+    "2c.q.p53_loss": "cell_division.brakes",
+    "2c.q.locked_rb": "cell_division.brakes",
+    "2c.q.anaphase_duration": "cell_division.stages",
+    "2c.q.actin_ring_blocked": "cell_division.cytokinesis",
+    "2c.q.gene_in_a_neuron": "development.gene_use",
+    "2c.q.marrow_cell_potential": "development.potency",
+    "2c.q.silent_growth_factors": "development.signals",
+    "2c.q.webbed_toes": "development.cell_death",
+    "2c.q.patients_own_cells": "development.potency",
+    "2c.q.surge_blocked": "gametes_and_reproduction.egg_pauses",
+    "2c.q.after_a_vasectomy": "gametes_and_reproduction.sperm_path",
+    "2c.q.brain_blind_to_testosterone": "gametes_and_reproduction.hormone_loops",
+    "2c.q.count_the_gametes": "gametes_and_reproduction.gamete_count",
+    "2c.q.hcg_without_an_embryo": "gametes_and_reproduction.pregnancy",
+    "2c.q.five_rounds_of_cleavage": "embryogenesis.cleavage",
+    "2c.q.granules_stay_put": "embryogenesis.extra_sperm",
+    "2c.q.labeled_middle_layer": "embryogenesis.germ_layers",
+    "2c.q.outer_cells_fail": "embryogenesis.blastocyst",
+    "2c.q.open_lower_spine": "embryogenesis.neural_tube",
+    "2c.q.count_the_chromatids": "cell_division.counting_dna",
+    "2c.q.steady_kinase": "cell_division.cyclins",
+    "2c.q.one_copy_or_two": "cell_division.brakes",
+    "2c.q.too_late_to_stop": "cell_division.checkpoints",
+    "2c.q.double_the_dna": "cell_division.counting_dna",
+    "2c.q.not_ready_to_swim": "gametes_and_reproduction.sperm_path",
+    "2c.q.which_day": "gametes_and_reproduction.fertilization",
+    "2c.q.stopped_at_the_coat": "gametes_and_reproduction.fertilization",
+    "2c.q.placenta_without_atp": "gametes_and_reproduction.pregnancy",
+    "2c.q.silent_cervix": "gametes_and_reproduction.pregnancy",
+    "2c.q.three_sperm_one_egg": "embryogenesis.extra_sperm",
+    "2c.q.slow_journey": "embryogenesis.blastocyst",
+    "2c.q.no_way_through": "embryogenesis.germ_layers",
+    "2c.q.stranded_crest": "embryogenesis.neural_crest",
+    "2c.q.missing_blocks": "embryogenesis.germ_layers",
+    "2c.q.quiet_cell_death": "development.cell_death",
+    "2c.q.one_added_gene": "development.gene_use",
+    "2c.q.delayed_stop": "development.aging",
+    "2c.q.let_go_and_live": "development.cell_death",
+    "2c.q.moved_early_or_late": "development.commitment",
+    "2c.q.cyclin_that_stays": "cell_division.cyclins",
+    "2c.q.condensed_too_soon": "cell_division.counting_dna",
+    "2c.q.spared_by_the_drug": "cell_division.resting_cells",
+    "2c.q.nuclei_without_walls": "cell_division.cytokinesis",
+    "2c.q.one_copy_already_lost": "cell_division.brakes",
+    "2c.q.touch_or_no_effect": "development.signals",
+    "2c.q.still_open_to_change": "development.commitment",
+    "2c.q.ten_years_in_the_freezer": "development.aging",
+    "2c.q.two_embryo_cells": "development.potency",
+    "2c.q.half_the_deaths": "development.cell_death",
+    "2c.q.two_reasons_for_no_periods": "gametes_and_reproduction.hormone_loops",
+    "2c.q.one_cell_type_missing": "gametes_and_reproduction.hormone_loops",
+    "2c.q.sperm_with_an_x": "gametes_and_reproduction.gamete_count",
+    "2c.q.one_polar_body_or_two": "gametes_and_reproduction.egg_pauses",
+    "2c.q.ovaries_no_longer_needed": "gametes_and_reproduction.pregnancy",
+    "2c.q.rescued_by_the_outside": "embryogenesis.blastocyst",
+    "2c.q.second_rod": "embryogenesis.neural_tube",
+    "2c.q.pale_fur_odd_face": "embryogenesis.neural_crest",
+    "2c.q.seven_cells_are_enough": "embryogenesis.cleavage",
+    "2c.q.green_cells_in_the_lung": "embryogenesis.germ_layers"
+  },
+  "cards": {
+    "2c.metaphase_name": "cell_division.stages",
+    "2c.chromatids_part": "cell_division.stages",
+    "2c.prophase_events": "cell_division.stages",
+    "2c.spindle_attachment_site": "cell_division.stages",
+    "2c.cytoplasm_split": "cell_division.cytokinesis",
+    "2c.dna_copying_phase": "cell_division.counting_dna",
+    "2c.nondividing_state": "cell_division.resting_cells",
+    "2c.three_checkpoints": "cell_division.checkpoints",
+    "2c.cycle_enzyme_partner": "cell_division.cyclins",
+    "2c.totipotent_vs_pluripotent": "development.potency",
+    "2c.same_genes_different_cells": "development.gene_use",
+    "2c.determined_vs_differentiated": "development.commitment",
+    "2c.nearby_signal": "development.signals",
+    "2c.neighbor_directs_fate": "development.signals",
+    "2c.programmed_death": "development.cell_death",
+    "2c.apoptosis_vs_necrosis": "development.cell_death",
+    "2c.permanent_division_stop": "development.aging",
+    "2c.sperm_vs_egg_yield": "gametes_and_reproduction.gamete_count",
+    "2c.oocyte_pauses": "gametes_and_reproduction.egg_pauses",
+    "2c.sperm_enzyme_cap": "gametes_and_reproduction.fertilization",
+    "2c.fertilization_site": "gametes_and_reproduction.fertilization",
+    "2c.one_sperm_only": "gametes_and_reproduction.fertilization",
+    "2c.implantation_site": "gametes_and_reproduction.pregnancy",
+    "2c.solid_vs_hollow_ball": "embryogenesis.cleavage",
+    "2c.blastocyst_fates": "embryogenesis.blastocyst",
+    "2c.placental_exchange": "embryogenesis.blastocyst",
+    "2c.three_layer_stage": "embryogenesis.germ_layers",
+    "2c.skin_and_nerve_layer": "embryogenesis.germ_layers",
+    "2c.muscle_and_blood_layer": "embryogenesis.germ_layers",
+    "2c.gut_lining_layer": "embryogenesis.germ_layers",
+    "2c.neural_tube_fate": "embryogenesis.neural_tube",
+    "2c.migrating_neural_cells": "embryogenesis.neural_crest",
+    "2c.notochord_role": "embryogenesis.neural_tube"
+  }
+}

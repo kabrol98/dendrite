@@ -24,6 +24,11 @@
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-1-the-embryologic-perspective"
     },
     {
+      "id": "os_ap_17_11",
+      "title": "Anatomy and Physiology 2e, 17.11 Development and Aging of the Endocrine System",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-11-development-and-aging-of-the-endocrine-system"
+    },
+    {
       "id": "os_ap_27_1",
       "title": "Anatomy and Physiology 2e, 27.1 Anatomy and Physiology of the Testicular Reproductive System",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-testicular-reproductive-system"
@@ -47,6 +52,16 @@
       "id": "os_ap_28_4",
       "title": "Anatomy and Physiology 2e, 28.4 Changes During Pregnancy, Labor, and Birth",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-4-changes-during-pregnancy-labor-and-birth"
+    },
+    {
+      "id": "os_bio_4_6",
+      "title": "Biology 2e, 4.6 Connections between Cells and Cellular Activities",
+      "url": "https://openstax.org/books/biology-2e/pages/4-6-connections-between-cells-and-cellular-activities"
+    },
+    {
+      "id": "os_bio_9_1",
+      "title": "Biology 2e, 9.1 Signaling Molecules and Cellular Receptors",
+      "url": "https://openstax.org/books/biology-2e/pages/9-1-signaling-molecules-and-cellular-receptors"
     },
     {
       "id": "os_bio_9_3",
@@ -79,9 +94,34 @@
       "url": "https://openstax.org/books/biology-2e/pages/14-5-dna-replication-in-eukaryotes"
     },
     {
+      "id": "os_bio_27_1",
+      "title": "Biology 2e, 27.1 Features of the Animal Kingdom",
+      "url": "https://openstax.org/books/biology-2e/pages/27-1-features-of-the-animal-kingdom"
+    },
+    {
+      "id": "os_bio_27_2",
+      "title": "Biology 2e, 27.2 Features Used to Classify Animals",
+      "url": "https://openstax.org/books/biology-2e/pages/27-2-features-used-to-classify-animals"
+    },
+    {
+      "id": "os_bio_29_1",
+      "title": "Biology 2e, 29.1 Chordates",
+      "url": "https://openstax.org/books/biology-2e/pages/29-1-chordates"
+    },
+    {
+      "id": "os_bio_37_3",
+      "title": "Biology 2e, 37.3 Regulation of Body Processes",
+      "url": "https://openstax.org/books/biology-2e/pages/37-3-regulation-of-body-processes"
+    },
+    {
       "id": "os_bio_43_3",
       "title": "Biology 2e, 43.3 Human Reproductive Anatomy and Gametogenesis",
       "url": "https://openstax.org/books/biology-2e/pages/43-3-human-reproductive-anatomy-and-gametogenesis"
+    },
+    {
+      "id": "os_bio_43_4",
+      "title": "Biology 2e, 43.4 Hormonal Control of Human Reproduction",
+      "url": "https://openstax.org/books/biology-2e/pages/43-4-hormonal-control-of-human-reproduction"
     },
     {
       "id": "os_bio_43_5",
@@ -97,6 +137,11 @@
       "id": "os_bio_43_7",
       "title": "Biology 2e, 43.7 Organogenesis and Vertebrate Axis Formation",
       "url": "https://openstax.org/books/biology-2e/pages/43-7-organogenesis-and-vertebrate-axis-formation"
+    },
+    {
+      "id": "os_chem_21_6",
+      "title": "Chemistry 2e, 21.6 Biological Effects of Radiation",
+      "url": "https://openstax.org/books/chemistry-2e/pages/21-6-biological-effects-of-radiation"
     }
   ],
   "questions": [
@@ -839,6 +884,378 @@
         "os_ap_28_2",
         "os_bio_43_7",
         "os_ap_3_6"
+      ]
+    },
+    {
+      "id": "2c.q.cyclin_that_stays",
+      "topic": "cell_division",
+      "subtopic": "Cyclins and Cdks",
+      "prompt": "One cyclin normally builds up in G1, helps the cell past the G1 checkpoint and is then broken down. In a mutant cell, this cyclin can't be broken down. What should the daughter cells do after the cell divides?",
+      "options": {
+        "a": "Stay in G1 for good, because the checkpoint was already used",
+        "b": "Divide at the normal times, because the Cdk level sets the pace",
+        "c": "Start to copy their DNA even without a signal to divide",
+        "d": "Pause in S phase, because their Cdk is soon used up"
+      },
+      "key": "c",
+      "hint": "What does this cyclin switch on, and what normally makes that activity end?",
+      "explanation": "The cyclin switches on its Cdk, which pushes the cell past the G1 checkpoint. Normally, breaking down the cyclin ends this push until a new signal comes. Here the cyclin is still there after division, so the daughters' Cdk stays active and drives them into S phase without waiting. The amount of Cdk stays about the same through the cycle and doesn't set its pace.",
+      "sources": [
+        "os_bio_10_3"
+      ]
+    },
+    {
+      "id": "2c.q.condensed_too_soon",
+      "topic": "cell_division",
+      "subtopic": "Chromosomes and chromatids",
+      "prompt": "Cytoplasm from a cell in mitosis is injected into a cell in G1. The G1 cell's chromosomes condense at once. How do they differ from the chromosomes of a normal cell in metaphase?",
+      "options": {
+        "a": "There are half as many, because the two sets have been separated",
+        "b": "Each is a single chromatid, because its DNA hasn't been copied",
+        "c": "Each has two chromatids, but only one of the two has condensed",
+        "d": "There are twice as many, because the two chromatids have separated"
+      },
+      "key": "b",
+      "hint": "What happens between G1 and a normal mitosis that this cell skipped?",
+      "explanation": "DNA is copied in S phase, which comes after G1. This cell went straight from G1 to condensing, so each chromosome is still one DNA molecule, or a single chromatid. In a normal metaphase, each has two sister chromatids. The number of chromosomes is the same in both cells, because copying the DNA adds chromatids, not chromosomes.",
+      "sources": [
+        "os_bio_10_2"
+      ]
+    },
+    {
+      "id": "2c.q.spared_by_the_drug",
+      "topic": "cell_division",
+      "subtopic": "Cells that don't divide",
+      "prompt": "A cancer drug kills any cell that is copying its DNA. Which healthy tissue should it harm the least directly?",
+      "options": {
+        "a": "Cells lining the intestine",
+        "b": "Blood-forming cells in the marrow",
+        "c": "Cells at the base of growing hairs",
+        "d": "Nerve cells in the brain"
+      },
+      "key": "d",
+      "hint": "Which of these cells have left the cell cycle?",
+      "explanation": "Most nerve cells in an adult stay in G0 and never copy their DNA again, so the drug finds nothing to attack. The lining of the intestine, the marrow and the base of each hair all depend on cells that keep dividing. That is why such drugs often harm these tissues along with the tumor.",
+      "sources": [
+        "os_bio_10_2",
+        "os_chem_21_6"
+      ]
+    },
+    {
+      "id": "2c.q.nuclei_without_walls",
+      "topic": "cell_division",
+      "subtopic": "Cytokinesis",
+      "prompt": "In an early insect embryo, the nucleus goes through four rounds of DNA copying and mitosis, but the cell never splits. The first nucleus has 8 chromosomes. What does the cell contain after the fourth round?",
+      "options": {
+        "a": "16 nuclei with 8 chromosomes each",
+        "b": "16 nuclei with 4 chromosomes each",
+        "c": "4 nuclei with 32 chromosomes each",
+        "d": "1 nucleus with 128 chromosomes"
+      },
+      "key": "a",
+      "hint": "How does each round change the number of nuclei, and how does it change the chromosomes in each one?",
+      "explanation": "Each mitosis turns one nucleus into two with the same chromosomes, so four rounds give 2⁴ = 16 nuclei with 8 each. Without cytokinesis, they all share one cytoplasm. The chromosomes would collect in a single nucleus only if the chromatids separated but the nucleus didn't divide. Their number is halved in meiosis, not in mitosis.",
+      "sources": [
+        "os_bio_10_2"
+      ]
+    },
+    {
+      "id": "2c.q.one_copy_already_lost",
+      "topic": "cell_division",
+      "subtopic": "Oncogenes and tumor suppressors",
+      "prompt": "A certain tumor starts only in a cell that has lost both copies of a brake gene. Over a lifetime, each working copy in a cell has a 1 in 10⁵ chance of being lost, independent of the other. A person is born with one faulty copy in every cell. Compared with other people, how many times as likely is any one of their cells to start the tumor?",
+      "options": {
+        "a": "2 times",
+        "b": "50 times",
+        "c": "10⁵ times",
+        "d": "10¹⁰ times"
+      },
+      "key": "c",
+      "hint": "How many losses does a cell of each person still need?",
+      "explanation": "Most people's cells need two separate losses, with a chance of 10⁻⁵ × 10⁻⁵ = 10⁻¹⁰. This person's cells need only one more, with a chance of 10⁻⁵. The ratio is 10⁻⁵/10⁻¹⁰ = 10⁵. An answer of 2 compares the number of losses needed, but the chances multiply. A cell with one good copy still has its brake, so the inherited copy alone doesn't start the tumor.",
+      "sources": [
+        "os_bio_10_4",
+        "os_ap_3_5"
+      ]
+    },
+    {
+      "id": "2c.q.touch_or_no_effect",
+      "topic": "development",
+      "subtopic": "Cell signaling",
+      "prompt": "Cells A become bone cells when they are grown touching cells B. They don't when a filter keeps them apart, though the filter lets proteins through. Fluid taken from a dish of cells B has no effect on them either. What kind of signal do cells B most likely use?",
+      "options": {
+        "a": "One that reaches cells A only through the blood",
+        "b": "One that cells B release into the fluid around them",
+        "c": "One that cells A release and then detect themselves",
+        "d": "One that stays attached to the surface of cells B"
+      },
+      "key": "d",
+      "hint": "If the signal were a protein dissolved in the fluid, what should the filter and the fluid have shown?",
+      "explanation": "A released protein would pass the filter and would be present in the fluid, so cells A should have responded in both tests. They responded only when the cells touched, so the signal seems to stay on the surface of cells B. Most of the signals met in courses are released, which makes that answer tempting. If cells A made their own signal, they wouldn't need cells B.",
+      "sources": [
+        "os_bio_4_6",
+        "os_bio_9_1"
+      ]
+    },
+    {
+      "id": "2c.q.still_open_to_change",
+      "topic": "development",
+      "subtopic": "How cells commit",
+      "prompt": "A patch of cells from a frog embryo is tested on two days. On day 5, it forms muscle when grown alone, but it forms skin when moved to a region that makes skin. On day 6, it forms muscle in both places. On neither day does it look like muscle yet. How would you describe the patch?",
+      "options": {
+        "a": "On day 5 its plan could still change, and by day 6 its fate was set",
+        "b": "On both days its fate was set, because it formed muscle when alone",
+        "c": "On day 5 it had no plan, and by day 6 it was working muscle",
+        "d": "On day 5 its fate was set, and by day 6 its plan could still change"
+      },
+      "key": "a",
+      "hint": "What does growing alone show, and what does moving to a new region show?",
+      "explanation": "Growing alone shows the plan that the cells already have. On both days it was muscle. Moving them shows whether new neighbors can change that plan. On day 5 they could, and on day 6 they couldn't, so the fate was set in between. It was set before the cells looked like muscle, so a fixed fate comes before the specialized form.",
+      "sources": [
+        "os_bio_27_2"
+      ]
+    },
+    {
+      "id": "2c.q.ten_years_in_the_freezer",
+      "topic": "development",
+      "subtopic": "Telomeres and cell division",
+      "prompt": "In a dish, a line of normal human fibroblasts stops for good after about 50 divisions. Some of these cells are frozen after 20 divisions and stored for 10 years without dividing. They are thawed unharmed and grown again. About how many more divisions should they go through?",
+      "options": {
+        "a": "0",
+        "b": "20",
+        "c": "30",
+        "d": "50"
+      },
+      "key": "c",
+      "hint": "Does the limit depend on how much time has passed, or on something that changes with each division?",
+      "explanation": "The ends of the chromosomes get a little shorter each time the DNA is copied, and the cells stop when the ends are too short. Frozen cells don't copy their DNA, so the ends stay as they were. The cells have used 20 of about 50 divisions and have about 30 left. They would have 0 left if age in years set the limit, and 50 if freezing reset it.",
+      "sources": [
+        "os_bio_14_5"
+      ]
+    },
+    {
+      "id": "2c.q.two_embryo_cells",
+      "topic": "development",
+      "subtopic": "Stem cells",
+      "prompt": "A single cell from a four-cell mouse embryo can form a whole mouse and its placenta. A cell from the inner cell mass can't do this alone. When it is added to another embryo, though, its descendants appear in every tissue of the mouse's body. How should the two cells be described?",
+      "options": {
+        "a": "The first is totipotent, and the second is pluripotent",
+        "b": "The first is totipotent, and the second is multipotent",
+        "c": "The first is pluripotent, and the second is totipotent",
+        "d": "Both are totipotent, because both can form every tissue"
+      },
+      "key": "a",
+      "hint": "Which of the two can form everything a pregnancy needs, and which forms only the body?",
+      "explanation": "A totipotent cell can form a whole organism, along with tissues such as the placenta that support it. The first cell does this. The second can form every tissue of the body but not a whole organism by itself, so it is pluripotent. A multipotent cell forms only a small family of types, such as blood cells.",
+      "sources": [
+        "os_ap_3_6"
+      ]
+    },
+    {
+      "id": "2c.q.half_the_deaths",
+      "topic": "development",
+      "subtopic": "Programmed cell death",
+      "prompt": "Each day, the cells of a healthy tissue divide enough to add 10% to their number, and the same number die by apoptosis. In a mutant, half as many cells die each day, but cells divide as often as before. What should happen to the mutant tissue at first?",
+      "options": {
+        "a": "It grows by about 10% a day, because apoptosis no longer matters",
+        "b": "It stays the same size, because its cells divide at the normal rate",
+        "c": "It shrinks by about 5% a day, because worn-out cells aren't replaced",
+        "d": "It grows by about 5% a day, even though division hasn't sped up"
+      },
+      "key": "d",
+      "hint": "What two rates set the number of cells, and what is the difference between them now?",
+      "explanation": "The number of cells depends on how many are added and how many are lost. Normally both are 10%, so they cancel. With only 5% lost, the tissue gains 10 − 5 = 5% a day. So a tissue can overgrow, as a tumor does, without dividing any faster. Apoptosis is part of normal upkeep, not only a response to damage.",
+      "sources": [
+        "os_bio_10_4"
+      ]
+    },
+    {
+      "id": "2c.q.two_reasons_for_no_periods",
+      "topic": "gametes_and_reproduction",
+      "subtopic": "Hormone feedback",
+      "prompt": "Two people have stopped having periods, and both have low estrogen. Person 1 has very high FSH. Person 2 has very low FSH. Where is the problem most likely to be in each?",
+      "options": {
+        "a": "In the ovaries of person 1, and in the pituitary of person 2",
+        "b": "In the pituitary of both, because both have abnormal FSH",
+        "c": "In the pituitary of person 1, and in the ovaries of person 2",
+        "d": "In the ovaries of both, because both have low estrogen"
+      },
+      "key": "a",
+      "hint": "What does a healthy pituitary do when estrogen is low?",
+      "explanation": "Estrogen normally holds back FSH. When ovaries fail, estrogen falls and a healthy pituitary releases more FSH, as in person 1. In person 2, FSH stays low even though estrogen is low, so the fault is above the ovaries, in the pituitary or the hypothalamus. Low estrogen alone can't separate the two.",
+      "sources": [
+        "os_bio_37_3",
+        "os_ap_28_4",
+        "os_ap_17_11"
+      ]
+    },
+    {
+      "id": "2c.q.one_cell_type_missing",
+      "topic": "gametes_and_reproduction",
+      "subtopic": "Hormone feedback",
+      "prompt": "A man has almost no sperm. His testosterone and LH are normal, but his FSH is high. Which cells in his testes are most likely working poorly?",
+      "options": {
+        "a": "Cells of the epididymis",
+        "b": "Sertoli cells",
+        "c": "Leydig cells",
+        "d": "Cells of the vas deferens"
+      },
+      "key": "b",
+      "hint": "Which testis cells does each pituitary hormone act on, and what do those cells send back?",
+      "explanation": "Sertoli cells respond to FSH. They support developing sperm and release inhibin, which holds FSH back. If they work poorly, sperm are few, inhibin is low and FSH rises. Leydig cells respond to LH and make testosterone, and both of those are normal. A problem in the ducts could keep sperm out of the semen, but it wouldn't explain the high FSH.",
+      "sources": [
+        "os_bio_37_3",
+        "os_bio_43_3",
+        "os_bio_43_4"
+      ]
+    },
+    {
+      "id": "2c.q.sperm_with_an_x",
+      "topic": "gametes_and_reproduction",
+      "subtopic": "Meiosis in each sex",
+      "prompt": "A man's primary spermatocytes each have one X and one Y chromosome. If 50 of them complete meiosis normally, how many of the sperm carry an X?",
+      "options": {
+        "a": "25",
+        "b": "50",
+        "c": "100",
+        "d": "200"
+      },
+      "key": "c",
+      "hint": "How many sperm come from each spermatocyte, and what share of them gets the X?",
+      "explanation": "Each primary spermatocyte gives four sperm, so 50 give 200. The X and Y separate in meiosis I, so half of the sperm carry an X, which is 100. An answer of 50 counts two sperm from each spermatocyte, and 200 forgets that half carry a Y. An egg would be different: one primary oocyte gives only one.",
+      "sources": [
+        "os_bio_43_3",
+        "os_ap_27_1"
+      ]
+    },
+    {
+      "id": "2c.q.one_polar_body_or_two",
+      "topic": "gametes_and_reproduction",
+      "subtopic": "Oogenesis",
+      "prompt": "Sperm are added to a dish of newly ovulated human oocytes. Hours later, oocyte 1 has two small polar bodies that weren't there when it was still in the ovary. Oocyte 2 has just one. What does the second polar body on oocyte 1 most likely show?",
+      "options": {
+        "a": "A sperm has entered, and meiosis II is complete",
+        "b": "A sperm has entered, and cleavage has begun",
+        "c": "Two sperm have entered, and one was pushed out",
+        "d": "No sperm has entered, and meiosis I is complete"
+      },
+      "key": "a",
+      "hint": "Which division makes each polar body, and what sets off the second one?",
+      "explanation": "The first polar body forms when meiosis I ends, just before ovulation. The oocyte then waits in meiosis II and finishes it only if a sperm enters. That makes the second polar body. Oocyte 2 is still waiting. Cleavage divides the zygote into cells of similar size, not into one large cell and one tiny one.",
+      "sources": [
+        "os_bio_43_3",
+        "os_ap_28_1"
+      ]
+    },
+    {
+      "id": "2c.q.ovaries_no_longer_needed",
+      "topic": "gametes_and_reproduction",
+      "subtopic": "Early pregnancy",
+      "prompt": "In a human pregnancy, removing both ovaries at week 5 would end it unless progesterone is given. Removing them at week 20 doesn't end it, and no progesterone has to be given. What best explains the difference?",
+      "options": {
+        "a": "By week 20, hCG does the work of progesterone",
+        "b": "By week 20, the placenta makes enough progesterone",
+        "c": "By week 20, the pituitary makes enough progesterone",
+        "d": "By week 20, the uterus no longer needs progesterone"
+      },
+      "key": "b",
+      "hint": "Where does progesterone come from early on, and what has grown by week 20 that wasn't there at week 5?",
+      "explanation": "At first, the corpus luteum in the ovary makes the progesterone that keeps the uterine lining in place. As the placenta grows, it takes over, and the corpus luteum breaks down. Progesterone is still needed at week 20, partly to keep the uterus from contracting. hCG keeps the corpus luteum working, but it can't replace progesterone in the uterus.",
+      "sources": [
+        "os_ap_28_4"
+      ]
+    },
+    {
+      "id": "2c.q.rescued_by_the_outside",
+      "topic": "embryogenesis",
+      "subtopic": "Blastocyst",
+      "prompt": "Mouse embryos that lack gene G die soon after implanting. Researchers put the inner cell mass of an embryo without gene G inside the outer cell layer of a normal one. A healthy pup is born, and none of its own cells have gene G. Where is gene G needed?",
+      "options": {
+        "a": "In the placenta, which forms mostly from the inner cell mass",
+        "b": "In the body of the pup, which forms from the inner cell mass",
+        "c": "In the body of the pup, which forms from the outer layer",
+        "d": "In the placenta, which forms mostly from the outer layer"
+      },
+      "key": "d",
+      "hint": "Which part of the combined embryo had gene G, and what does that part become?",
+      "explanation": "The inner cell mass forms the embryo's body, and here it lacked gene G. The pup was healthy, so its body doesn't need the gene to develop. Only the outer layer, the trophoblast, had the gene, and that layer forms much of the placenta. So the original embryos most likely died because the placenta failed.",
+      "sources": [
+        "os_ap_28_2"
+      ]
+    },
+    {
+      "id": "2c.q.second_rod",
+      "topic": "embryogenesis",
+      "subtopic": "Neurulation",
+      "prompt": "In an early chick embryo, researchers place a second notochord under ectoderm that would normally become skin. The ectoderm there can still respond to signals. What should form at that spot?",
+      "options": {
+        "a": "Skin as usual, because the graft is made of mesoderm",
+        "b": "Muscle in place of skin, because the graft is mesoderm",
+        "c": "A second neural plate, made by the ectoderm above the graft",
+        "d": "A second neural plate, made by the cells of the graft itself"
+      },
+      "key": "c",
+      "hint": "What does a notochord normally do to the ectoderm above it?",
+      "explanation": "The notochord signals the ectoderm above it to thicken into a neural plate, which folds into a neural tube. A second notochord should do the same where it is placed. It sends the signal but doesn't turn into nervous tissue. The notochord is mesoderm, yet the brain and spinal cord come from the ectoderm that it signals.",
+      "sources": [
+        "os_bio_29_1",
+        "os_ap_28_2"
+      ]
+    },
+    {
+      "id": "2c.q.pale_fur_odd_face",
+      "topic": "embryogenesis",
+      "subtopic": "Neural crest",
+      "prompt": "A newborn mouse has white patches in its dark fur and misshapen bones in its face. Its brain, spinal cord and ribs are normal. A fault in which group of embryonic cells best explains all of this?",
+      "options": {
+        "a": "Cells of the endoderm",
+        "b": "Neural crest cells",
+        "c": "Cells of the neural tube",
+        "d": "Cells of the somites"
+      },
+      "key": "b",
+      "hint": "Which cells travel far and form both pigment cells and parts of the face?",
+      "explanation": "Neural crest cells leave the edges of the closing neural tube and travel through the embryo. They form pigment cells and much of the cartilage and bone of the face, as well as many peripheral nerves. The neural tube forms the brain and spinal cord, and somites form the ribs. All of those are normal here.",
+      "sources": [
+        "os_ap_13_1"
+      ]
+    },
+    {
+      "id": "2c.q.seven_cells_are_enough",
+      "topic": "embryogenesis",
+      "subtopic": "Cleavage",
+      "prompt": "One cell is taken from an eight-cell human embryo for a genetic test. The other seven go on to form a complete, healthy baby. What does this show about the cells of an eight-cell embryo?",
+      "options": {
+        "a": "Their fates aren't set yet, so the others can make up for a lost one",
+        "b": "Each one holds only an eighth of the genes, so one isn't missed",
+        "c": "Each one is still growing, so the others get larger to fill the gap",
+        "d": "Their fates are set, but the cell that was taken had no role to play"
+      },
+      "key": "a",
+      "hint": "If each cell already had its own fixed job, what would the baby be missing?",
+      "explanation": "If each cell were already set to form one part, losing it would leave a gap. The baby is complete, so the remaining cells could still take on any role. Each cell also has a full set of genes, because DNA is copied before every division. Cells don't grow during cleavage. They get smaller with each division.",
+      "sources": [
+        "os_bio_27_2",
+        "os_bio_27_1"
+      ]
+    },
+    {
+      "id": "2c.q.green_cells_in_the_lung",
+      "topic": "embryogenesis",
+      "subtopic": "Germ layers",
+      "prompt": "In a mouse embryo, every endoderm cell is given a permanent green marker that its descendants keep. Later, researchers look at a slice of the grown mouse's lung. Which cells should be green?",
+      "options": {
+        "a": "Those of the blood vessels and smooth muscle",
+        "b": "Every cell of the lung, because it is an internal organ",
+        "c": "None, because lungs form from mesoderm",
+        "d": "Those lining the airways and air sacs"
+      },
+      "key": "d",
+      "hint": "Is a lung made from just one layer? Which part of it came from the gut tube?",
+      "explanation": "The lung's inner lining grows out from the gut tube, so it comes from endoderm and is green. Its blood vessels, smooth muscle and connective tissue come from mesoderm and aren't marked. Most organs combine cells from more than one layer, so being inside the body doesn't make a whole organ endoderm.",
+      "sources": [
+        "os_bio_27_2",
+        "os_ap_28_2"
       ]
     }
   ]
