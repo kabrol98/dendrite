@@ -54,7 +54,7 @@ import UIKit
         let models = ScreenModels(study: study, account: Harness().app())
         return size(TodayView(
             study: study, guided: models.guided, lessons: models.lessons, exams: models.exams, sessions: models.practice, plan: models.plan, review: models.review,
-            session: models.session, catalog: models.catalog, examLog: models.examLog).oneTopic)
+            session: models.session, catalog: models.catalog, examLog: models.examLog, week: models.week).oneTopic)
     }
 
     @Test func todayOffersSessionsOnlyWhenThereAreQuestions() throws {

@@ -31,6 +31,7 @@ final class Navigation {
         /// A topic in Recall, with the exercise to pick if it was opened for one.
         case topic(String, RecallExercise? = nil)
         case review, session
+        case week
         case tutorTopic(String)
         case lesson(Lesson)
         /// By its ID.
@@ -69,6 +70,7 @@ final class Navigation {
         case nil: place.tab == .tutor ? "All topics" : place.tab.rawValue
         case .subject(let subject): subject.title
         case .practice: "Study session"
+        case .week: "Your week"
         case .connections: "Topic connections"
         case .lesson(let lesson): lesson.title
         case .topic, .tutorTopic, .review, .session, .guidedLesson: "Back"
@@ -76,6 +78,7 @@ final class Navigation {
     }
 
     func openPractice() { open(.practice, in: .today) }
+    func openWeek() { open(.week, in: .today) }
     func openConnections() { open(.connections, in: .progress) }
     func open(_ subject: Subject) { open(.subject(subject), in: destination) }
     func openTopic(_ id: String, _ exercise: RecallExercise? = nil) { open(.topic(id, exercise), in: .recall) }

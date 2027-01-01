@@ -35,6 +35,8 @@ public enum PracticeLength: Int, CaseIterable, Hashable, Sendable {
 public struct PracticeSession: Hashable, Identifiable, Sendable {
     /// Stands in for `topicID` in a review across topics. It is stored, so never change it. No syllabus ID has a dot.
     public static let allTopics = "review.all"
+    /// The same for a short check-up. All its questions are saved as shown when it starts, so they stay the same after a relaunch.
+    public static let checkUp = "review.checkup"
 
     public let id: String
     public let topicID: String
@@ -54,8 +56,9 @@ public struct PracticeSession: Hashable, Identifiable, Sendable {
         (self.activeMilliseconds, self.started, self.ended) = (activeMilliseconds, started, ended)
     }
 
-    /// Asks the missed questions of every topic, and nothing new.
-    public var coversAllTopics: Bool { topicID == Self.allTopics }
+    /// Asks about more than one topic: the missed questions of every topic and nothing new, or a check-up.
+    public var coversAllTopics: Bool { topicID == Self.allTopics || isCheckUp }
+    public var isCheckUp: Bool { topicID == Self.checkUp }
 
     /// `nil` when there is no limit. The question on screen may always be finished.
     public var millisecondsLeft: Int? {
@@ -255,6 +258,7 @@ public struct QuestionBank: Sendable {
     public func next(in session: PracticeSession, at now: StudyMoment) -> Next {
         // Hiding a question and then undoing it can leave one that was shown and passed over.
         if let passed = uses(in: session.id).first(where: { $0.optionID == nil }) { return .question(byID[passed.questionID]!) }
+        if session.isCheckUp { return .nothingLeft }
         let shown = Set(record.uses.filter { $0.sessionID == session.id }.map(\.questionID)).union(record.unreadableUses[session.id] ?? [])
         var unused: [BankQuestion] = [], due: [(question: BankQuestion, isCheck: Bool, used: Int64)] = []
         for question in questions where (session.coversAllTopics || question.topicID == session.topicID) && !shown.contains(question.id) {

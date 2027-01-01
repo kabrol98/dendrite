@@ -93,7 +93,7 @@ final class PracticeModel {
     var dueCount: Int { bank.reviews(at: now).count(where: \.isDue) }
 
     /// Reads well inside a sentence. A review across topics has no topic name.
-    func name(of topicID: String) -> String { topicID == PracticeSession.allTopics ? "your review" : study.starter?.syllabus.topics.first { $0.id == topicID }?.name ?? "This topic" }
+    func name(of topicID: String) -> String { topicID == PracticeSession.allTopics ? "your review" : topicID == PracticeSession.checkUp ? "your check-up" : study.starter?.syllabus.topics.first { $0.id == topicID }?.name ?? "This topic" }
 
     /// Topics with questions, by exam category. Goes through the whole bank, so read it once per screen update.
     var groups: [TopicGroup] {
@@ -111,6 +111,8 @@ final class PracticeModel {
     var isNew: Bool { current.map(bank.isNew) ?? true }
     /// The place of the one on screen, leaving out hidden ones.
     var number: Int { session.flatMap { bank.uses(in: $0.id).firstIndex { $0.questionID == current?.questionID } }.map { $0 + 1 } ?? 0 }
+    /// How many a check-up has, without hidden ones.
+    var questionCount: Int { session.map { bank.uses(in: $0.id).count } ?? 0 }
     var report: SessionReport? { session.map(bank.report) }
 
     /// The latest finished session that has results to show.
@@ -185,6 +187,24 @@ final class PracticeModel {
         begin(PracticeSession(id: UUID().uuidString, topicID: PracticeSession.allTopics, length: .freestyle, isReviewOnly: true, started: now))
     }
 
+    /// One question on each topic, which are all saved now.
+    func startCheckUp(_ questions: [BankQuestion]) {
+        now = study.now()
+        let new = PracticeSession(id: UUID().uuidString, topicID: PracticeSession.checkUp, length: .freestyle, started: now)
+        let uses = questions.map { QuestionUse(sessionID: new.id, questionID: $0.id, used: now) }
+        guard isIdle, !uses.isEmpty else { return }
+        guard write({
+            do { for use in uses { try study.store.saveSession(new, use: use) } } catch {
+                // Never leaves half of one open.
+                var ended = new
+                ended.ended = now
+                try? study.store.saveSession(ended, use: nil)
+                throw error
+            }
+        }, then: { record in for use in uses { record.save(new, use: use) } }) else { return }
+        begin(new)
+    }
+
     private func begin(_ new: PracticeSession) {
         guard session == nil || session?.ended != nil else { return }
         let previous = (session, runningSince)
@@ -244,6 +264,7 @@ final class PracticeModel {
         case .offerReview(let count):
             guard id == nil || save(hiding: id) else { return false }
             (current, screen) = (nil, .outOfQuestions(reviews: count))
+        case .nothingLeft where session.isCheckUp: return finish(hiding: id)
         case .nothingLeft where QuestionBank(record).reviews(at: moment).contains { $0.isDue && (session.coversAllTopics || $0.question.topicID == session.topicID) }:
             // What it asked on an earlier day is due again, and a session never repeats a question, so a new one has to.
             return finish(hiding: id)

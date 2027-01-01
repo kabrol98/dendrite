@@ -48,7 +48,7 @@ private struct Title: View {
 
 extension PracticeModel {
     /// A session's name as a heading.
-    fileprivate func title(of session: PracticeSession) -> String { session.coversAllTopics ? "Your review" : name(of: session.topicID) }
+    fileprivate func title(of session: PracticeSession) -> String { session.isCheckUp ? "Short check-up" : session.coversAllTopics ? "Your review" : name(of: session.topicID) }
 }
 
 private func questions(_ count: Int) -> String { "\(count) \(count == 1 ? "question" : "questions")" }
@@ -297,7 +297,7 @@ private struct QuestionPage: View {
     private func card(_ question: BankQuestion, _ use: QuestionUse) -> some View {
         let content = question.content
         return VStack(alignment: .leading, spacing: 14) {
-            Text("Question \(model.number) · \(model.isNew ? "New" : "Review")" + (model.session?.coversAllTopics == true ? " · \(model.name(of: question.topicID))" : "") + question.origin.label).eyebrow()
+            Text("Question \(model.number)\(model.session?.isCheckUp == true ? " of \(model.questionCount)" : "") · \(model.isNew ? "New" : "Review")" + (model.session?.coversAllTopics == true ? " · \(model.name(of: question.topicID))" : "") + question.origin.label).eyebrow()
             StudyText(content.prompt).font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)
             ForEach(content.options) { option in
                 let isPicked = (use.optionID ?? model.picked) == option.id
@@ -398,7 +398,7 @@ struct ReportPage: View {
                 if report.items.isEmpty {
                     Text("Every question from this session is hidden, so there are no results.").card()
                 } else {
-                    summary(report)
+                    if session.isCheckUp { CheckUpSummary(model: model, report: report) } else { summary(report) }
                     list("What went well", report.wentWell, empty: "Nothing was right without help this time.")
                     list("What didn’t", report.didNot, empty: "Nothing. Every answer was right without help.")
                 }
