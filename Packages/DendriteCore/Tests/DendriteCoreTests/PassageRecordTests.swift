@@ -92,6 +92,29 @@ func fillPassages(_ store: some StudyStore) throws {
         #expect(record.heldQuestionIDs.isEmpty && bank(record, own).reviews(at: noon(5)).map(\.question.id) == ["a"])
     }
 
+    /// She may have seen it, so it isn't new any more, but there is no answer to bring it back for either.
+    @Test func aTimedQuestionWithoutAnAnswerIsNotNewAfterwards() {
+        let own = BankSnapshot(questions: ["a", "b", "c"].map { sum($0, topic: "enzymes") })
+        var record = PassageRecord(
+            sessions: [PassageSession(id: "t1", kind: .timed, section: "BB", started: noon(4), ended: noon(4, 9))], uses: [use("t1", "a", noon(4)), use("t1", "b", "b", noon(4, 1))])
+        record.unreadableUses = ["t1": ["c"]]
+        let bank = bank(record, own), practice = session("s1", topic: "enzymes", .five, at: noon(4, 20))
+        #expect(bank.standing("enzymes", at: noon(4, 20)) == .init(waiting: 1) && bank.next(in: practice, at: noon(4, 20)) == .nothingLeft)
+        #expect(bank.reviews(at: noon(30)).map(\.question.id) == ["b"] && bank.record.uses.map(\.questionID) == ["b"])
+        #expect(bank.unsettled.map(\.id) == ["b"])
+    }
+
+    /// The iPad's date was moved back between the section and the review.
+    @Test func aReviewSettlesATimedMissWhateverTheDateSaid() {
+        let own = BankSnapshot(questions: [sum("a", topic: "enzymes")], uses: [use("s1", "a", "a", noon(2))])
+        let record = PassageRecord(
+            sessions: [PassageSession(id: "t1", kind: .timed, section: "BB", started: noon(4), ended: noon(4, 9))],
+            uses: [use("t1", "a", "b", noon(4, 1)), use("t1", q[0], "b", noon(4, 2)), use("s1", q[0], "a", noon(2, 1))])
+        let bank = bank(record, own)
+        #expect(bank.reviews(at: noon(20)).isEmpty && bank.record.uses.map(\.sessionID) == ["t1", "s1", "t1", "s1"])
+        #expect(bank.record.uses.filter { $0.sessionID == "t1" }.allSatisfy(bank.isNew))
+    }
+
     /// A passage opened on day 4 and left open, with the same question missed there after it was settled elsewhere.
     @Test func theLatestAnswerCountsNotTheLatestStart() {
         var record = PassageRecord(

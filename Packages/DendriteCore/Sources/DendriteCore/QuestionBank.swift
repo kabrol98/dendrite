@@ -99,6 +99,8 @@ public struct BankSnapshot: Hashable, Sendable {
     public var passageSessions: [String: StudyMoment] = [:]
     /// Waiting in a timed section, so never asked in an ordinary session meanwhile.
     public var heldQuestionIDs: Set<String> = []
+    /// Asked in any timed section, so never new again. She may have read one without answering it.
+    public var timedQuestionIDs: Set<String> = []
 
     /// Stands in for the time of a flag whose own cannot be read. The question stays hidden.
     public static let unknownTime = StudyMoment(millisecondsSince1970: 0, timeZoneID: "GMT", localDay: LocalDay("1970-01-01")!)
@@ -281,7 +283,7 @@ public struct QuestionBank: Sendable {
     private func status(_ question: BankQuestion) -> Status {
         if record.heldQuestionIDs.contains(question.id) { return .done }
         // A passage question is new only with the rest of its passage. One can be here unused after it was hidden and brought back.
-        guard let uses = spent[question.id], let last = uses.last else { return question.passageID == nil ? .unused : .done }
+        guard let uses = spent[question.id], let last = uses.last else { return question.passageID == nil && !record.timedQuestionIDs.contains(question.id) ? .unused : .done }
         guard Self.isRight(last, question) else { return .missed(last) }
         return uses.count == 1 && checked.contains(question.id) ? .check(last) : .done
     }

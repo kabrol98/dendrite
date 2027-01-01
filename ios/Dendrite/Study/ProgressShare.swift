@@ -338,7 +338,7 @@ final class ProgressShare {
         ("Each answer and drawing, including answers to science passages: the day, what kind it was, the topic, which question or card, and how it went", ["answers.day", "answers.kind", "answers.topic", "answers.item", "answers.result"]),
         ("Each study session: the day, the topic, the time you chose, the time you spent, and if you finished it. Also your total time",
          ["sessions.day", "sessions.topic", "sessions.minutesChosen", "sessions.secondsSpent", "sessions.isFinished", "studySessionSeconds"]),
-        ("Each timed section: the day, which section, the time allowed, the time you spent, and how many questions you got right",
+        ("Each timed section: the day, which section, the time allowed, the time you spent, how many questions counted, and how many you got right",
          ["day", "section", "minutesAllowed", "secondsSpent", "questionsRight", "questions"].map { "timedSections." + $0 }),
         ("Each lesson you logged: the day and topic", ["loggedLessons.day", "loggedLessons.topic"]),
         ("Results by topic, and how many reviews are due",

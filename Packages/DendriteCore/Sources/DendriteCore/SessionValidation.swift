@@ -92,11 +92,11 @@ public struct SessionScreen: Sendable {
     public private(set) var dropped: [SessionDrop] = []
 
     /// Screens the draft. Options are shuffled, because models favor some positions for the right answer.
-    /// A draft that repeats one of the request's existing prompts is dropped.
+    /// A draft that repeats one of the request's existing or held prompts is dropped.
     public init(_ draft: SessionDraft, for request: SessionRequest, returned: [String], using random: inout some RandomNumberGenerator) {
         let pages = Set(returned.compactMap(SourcePolicy.canonical))
         var kept: [SessionQuestion] = []
-        var seen = Set(request.existing.map(Self.wording))
+        var seen = Set((request.existing + request.held).map(Self.wording))
         // The report shows this text, and no later pass sees it, so only our own names are used.
         let names = Dictionary(request.subtopics.map { (Self.wording($0), $0) }) { first, _ in first }
         for item in draft.questions {

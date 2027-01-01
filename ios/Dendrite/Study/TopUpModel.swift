@@ -104,12 +104,14 @@ final class TopUpModel {
         settle()
         addHeld()
         guard isOn, account.connection == .signedIn(plan: true) else { task?.cancel(); return }
+        // Nothing starts during a timed section.
+        guard practice.bank.record.heldQuestionIDs.isEmpty else { return }
         let now = study.now(), record = ledger.record
         guard task == nil, account.activity == nil, !account.isMakingSession, !ledger.isStuck, record.canStart(now),
             let syllabus = study.starter?.syllabus, let topicID = plan?.topicIDs.first(where: { !record.hasFailed($0, now) }),
             let request = SessionRequest(
                 topicID: topicID, syllabus: syllabus, cards: study.factCards?.cards(topicID: topicID) ?? [],
-                existing: practice.bank.record.questions.filter { $0.topicID == topicID && $0.passageID == nil }.map(\.content.prompt), length: TopUpPlan.batch)
+                bank: practice.bank.record, length: TopUpPlan.batch)
         else { return }
         // Counted before anything is sent, so closing the app cannot lead to more than the limit.
         let id = UUID().uuidString

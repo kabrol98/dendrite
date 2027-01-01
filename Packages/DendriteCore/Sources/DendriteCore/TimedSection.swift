@@ -28,17 +28,45 @@ public struct SectionPool: Sendable {
     }
 
     /// How many more sections of this length can be made.
-    public func left(_ length: SectionLength) -> Int {
-        let counts = passages.map(\.questions.count).sorted(by: >)
-        guard counts.count >= length.passages, length.questions - counts.prefix(length.passages).reduce(0, +) <= questions.count else { return 0 }
-        return max(1, min(counts.count / length.passages, questions.count / length.singles))
+    public func left(_ length: SectionLength) -> Int { Self.deal(passages, singles: questions.count, length).count }
+
+    /// The passages of as many sections as can be made, or none. It takes the longest passages, which need the fewest single questions,
+    /// and shares them out evenly.
+    private static func deal(_ passages: [Passage], singles: Int, _ length: SectionLength) -> [[Passage]] {
+        func questions(_ passages: some Sequence<Passage>) -> Int { passages.reduce(0) { $0 + $1.questions.count } }
+        let sorted = passages.sorted { $0.questions.count > $1.questions.count }
+        for count in stride(from: passages.count / length.passages, to: 0, by: -1) {
+            let size = count * length.passages, total = count * length.questions
+            // If nearly all were long, they would be too many questions even without single ones.
+            guard let chosen = (0...(sorted.count - size)).lazy.map({ sorted[$0..<$0 + size] }).first(where: { questions($0) <= total }),
+                total - questions(chosen) <= singles else { continue }
+            var sections = Array(repeating: [Passage](), count: count)
+            for passage in chosen {
+                let open = sections.indices.filter { sections[$0].count < length.passages }
+                sections[open.min { questions(sections[$0]) < questions(sections[$1]) }!].append(passage)
+            }
+            if sections.allSatisfy({ questions($0) <= length.questions }) { return sections }
+        }
+        return []
     }
 
     /// The question IDs of a new section, in the order to ask them, or `nil` if not enough is left. Each passage's questions stay
-    /// together, with groups of single questions in between, on as many topics as possible. The total is always exact.
+    /// together, with groups of single questions in between, on as many topics as possible. The total is always exact, and the number
+    /// of sections left goes down by only one.
     public func section(_ length: SectionLength, using random: inout some RandomNumberGenerator) -> [String]? {
-        guard let chosen = passages(length, using: &random) else { return nil }
-        let singles = singles(length.questions - chosen.reduce(0) { $0 + $1.questions.count }, using: &random)
+        let pool = passages.shuffled(using: &random), sections = Self.deal(pool, singles: questions.count, length)
+        guard !sections.isEmpty else { return nil }
+        func needed(_ chosen: [Passage]) -> Int { length.questions - chosen.reduce(0) { $0 + $1.questions.count } }
+        var chosen = average(pool, length)
+        let ids = Set(chosen.map(\.id))
+        // When single questions are scarce, any passages at all could cost a later section.
+        if chosen.isEmpty || Self.deal(pool.filter { !ids.contains($0.id) }, singles: questions.count - needed(chosen), length).count < sections.count - 1 {
+            chosen = sections.randomElement(using: &random)!.shuffled(using: &random)
+        }
+        return order(chosen, singles(needed(chosen), using: &random), length)
+    }
+
+    private func order(_ chosen: [Passage], _ singles: [String], _ length: SectionLength) -> [String] {
         let groups = length == .full ? 4 : 2
         var ids: [String] = [], asked = 0, group = 1
         for (index, passage) in chosen.enumerated() {
@@ -52,10 +80,9 @@ public struct SectionPool: Sendable {
     }
 
     /// Any whose number of questions is the average for what is left, so that later sections have a fair share of short and long
-    /// passages. The passages that ship average 43 to 48 questions for ten, close to the exam's 44.
-    private func passages(_ length: SectionLength, using random: inout some RandomNumberGenerator) -> [Passage]? {
-        let pool = passages.shuffled(using: &random), count = length.passages
-        guard pool.count >= count else { return nil }
+    /// passages. The passages that ship average 43 to 48 questions for ten, close to the exam's 44. Empty if none fit.
+    private func average(_ pool: [Passage], _ length: SectionLength) -> [Passage] {
+        let count = length.passages
         let goal = Int((Double(pool.reduce(0) { $0 + $1.questions.count } * count) / Double(pool.count)).rounded())
         // For each number of passages, one choice of them for every total they can reach.
         var reached: [[Int: [Int]]] = [[0: []]] + Array(repeating: [:], count: count)
@@ -67,7 +94,7 @@ public struct SectionPool: Sendable {
             }
         }
         let fitting = reached[count].filter { (0...questions.count).contains(length.questions - $0.key) }
-        return fitting.min { (abs($0.key - goal), $0.key) < (abs($1.key - goal), $1.key) }?.value.map { pool[$0] }
+        return fitting.min { (abs($0.key - goal), $0.key) < (abs($1.key - goal), $1.key) }?.value.map { pool[$0] } ?? []
     }
 
     private func singles(_ count: Int, using random: inout some RandomNumberGenerator) -> [String] {

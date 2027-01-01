@@ -68,8 +68,13 @@ public struct PassageRecord: Hashable, Sendable {
     public var usedQuestionIDs: Set<String> { unreadableUses.values.reduce(into: Set(uses.map(\.questionID))) { $0.formUnion($1) } }
     /// Waiting in a timed section that has not ended. They must not come up anywhere else meanwhile.
     public var heldQuestionIDs: Set<String> {
-        let open = Set(sessions.filter { $0.kind == .timed && $0.ended == nil }.map(\.id))
-        return Set(uses.filter { open.contains($0.sessionID) }.map(\.questionID)).union(open.flatMap { unreadableUses[$0] ?? [] })
+        questionIDs(in: sessions.filter { $0.kind == .timed && $0.ended == nil })
+    }
+    /// In any timed section, answered or not.
+    public var timedQuestionIDs: Set<String> { questionIDs(in: sessions.filter { $0.kind == .timed }) }
+    private func questionIDs(in sessions: [PassageSession]) -> Set<String> {
+        let ids = Set(sessions.map(\.id))
+        return Set(uses.filter { ids.contains($0.sessionID) }.map(\.questionID)).union(ids.flatMap { unreadableUses[$0] ?? [] })
     }
     public var usedPassageIDs: Set<String> { Set(usedQuestionIDs.compactMap(Passage.id(ofQuestion:))) }
 
@@ -122,13 +127,25 @@ extension BankSnapshot {
         all.flags.merge(record.flags) { first, _ in first }
         all.passageSessions = own.mapValues(\.started)
         all.unreadableUses.merge(record.unreadableUses) { $0.union($1) }
-        all.heldQuestionIDs = record.heldQuestionIDs
+        (all.heldQuestionIDs, all.timedQuestionIDs) = (record.heldQuestionIDs, record.timedQuestionIDs)
         // A passage's questions are saved when it starts, so their place says nothing about when they were answered. In an ordinary
         // session it does, whatever happened to the iPad's clock, so those keep their order.
         let reserved = counted.filter { own[$0.sessionID] != nil }.enumerated()
             .sorted { ($0.element.used.millisecondsSince1970, $0.offset) < ($1.element.used.millisecondsSince1970, $1.offset) }.map(\.element)
-        all.uses = Self.merged(Self.merged(uses, counted.filter { own[$0.sessionID] == nil }), reserved)
+        let timed = reserved.filter { own[$0.sessionID]?.kind == .timed }
+        all.uses = Self.leading(timed, in: Self.merged(Self.merged(uses, counted.filter { own[$0.sessionID] == nil }), reserved))
         return all
+    }
+
+    /// A timed section takes only new questions and holds them until it ends, so its answer to one came before any other. That is
+    /// certain, and the time may not be: the iPad's date can have been changed since.
+    private static func leading(_ timed: [QuestionUse], in uses: [QuestionUse]) -> [QuestionUse] {
+        var waiting = Dictionary(timed.map { ($0.questionID, $0) }) { first, _ in first }
+        let firsts = waiting
+        return uses.flatMap { use in
+            let first = waiting.removeValue(forKey: use.questionID)
+            return use == firsts[use.questionID] ? [first].compactMap { $0 } : [first, use].compactMap { $0 }
+        }
     }
 
     /// By time, with each list in its own order.

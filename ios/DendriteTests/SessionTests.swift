@@ -130,6 +130,18 @@ import Testing
         #expect(session.dropped == [.duplicateQuestion] && session.questions.count == 5 && !session.questions.contains { $0.prompt.contains("question 2:") })
     }
 
+    @Test func aQuestionInAnOpenTimedSectionIsComparedButNeverSent() async throws {
+        let (h, app) = await signedIn(), starter = try StarterBank.demo()
+        let own = try #require(starter.questions.first { $0.topicID == "transcription" }), prompt = "demo question 2: what is 2 plus 10?"
+        let held = try #require(BankQuestion(topicID: "transcription", origin: .starter, content: SessionQuestion(
+            id: "held", subtopic: "Sums", prompt: prompt, options: own.content.options, keyID: "a", hint: "h", explanation: "e", sources: own.content.sources)))
+        var bank = BankSnapshot(questions: [held])
+        bank.heldQuestionIDs = ["held"]
+        let session = try await app.makeSession(#require(SessionRequest(topicID: "transcription", syllabus: starter.syllabus, bank: bank, length: .five))) { _ in }
+        #expect(session.dropped == [.duplicateQuestion] && !session.questions.contains { $0.prompt.contains("question 2:") })
+        #expect(!String(decoding: try JSONSerialization.data(withJSONObject: body(#require(h.requests("/responses").first))), as: UTF8.self).contains("what is 2 plus 10"))
+    }
+
     @Test func tooFewLeftIsAFailureAndIsNotRetried() async {
         var (h, app) = await signedIn()
         h.provider.editCheck = edit("results", first: 6) { $0["issue"] = "factual_error" }

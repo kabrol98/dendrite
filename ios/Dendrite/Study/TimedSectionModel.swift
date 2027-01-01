@@ -23,6 +23,13 @@ final class TimedSectionModel {
         var milliseconds = 0
     }
 
+    /// An ended section in the list.
+    struct Past: Identifiable {
+        let session: PassageSession
+        let score: Tally
+        var id: String { session.id }
+    }
+
     /// What a section needs besides its answers. `scrolls` is how far down each passage is, from 0 to 1.
     private struct Place: Codable {
         let session: String
@@ -51,8 +58,16 @@ final class TimedSectionModel {
     private var uses: [String: QuestionUse] = [:]
     private var marks: [String: PassageMark] = [:]
     private var place: Place?
-    /// Minutes left when the one warning came, until it is closed.
-    private(set) var warning: Int?
+    /// What the time left is counted from. After a restart the saved clock has to go by the date once, and from then on this runs by itself.
+    private var clock: SectionClock?
+    /// The one warning is showing.
+    private(set) var isWarning = false
+    /// Misses of the section in the results that still come back.
+    private var returning: [String: QuestionUse] = [:]
+    /// Ended sections, newest first. Worked out once for each change.
+    private(set) var past: [Past] = []
+    /// Everything that ships with the app, by ID.
+    @ObservationIgnored private let shipped: [String: (content: SessionQuestion, topicID: String, passage: Passage?)]
     /// The question open in the review after a section.
     private(set) var reviewedID: String?
     private var pools: [ExamSection: SectionPool] = [:]
@@ -69,6 +84,9 @@ final class TimedSectionModel {
         (self.practice, generation) = (practice, study.generation)
         self.read = read ?? { .current(at: study.now()) }
         do { (record, isUnreadable) = (try study.store.passages(), false) } catch { (record, isUnreadable) = (PassageRecord(), true) }
+        var shipped = Dictionary((study.starter?.questions ?? []).map { ($0.id, (content: $0.content, topicID: $0.topicID, passage: Passage?.none)) }) { first, _ in first }
+        for passage in study.starter?.passages ?? [] { for question in passage.questions { shipped[question.id] = (question.content, question.topicID, passage) } }
+        self.shipped = shipped
         guard let open = record.sessions.last(where: { $0.kind == .timed && $0.ended == nil }) else { return }
         show(open)
         let saved: Place? = study.load(Self.placeKey)
@@ -78,6 +96,10 @@ final class TimedSectionModel {
             place = Place(session: open.id, clock: SectionClock(ClockReading(boot: "", uptime: 0, wall: open.started.millisecondsSince1970 + Int64(used)), elapsed: used))
         }
         if item == nil { place?.question = (items.first { !isAnswered($0) } ?? items.first)?.id }
+        if let place {
+            let now = self.read()
+            clock = SectionClock(now, elapsed: place.clock.elapsed(at: now))
+        }
         screen = .running
         schedule()
     }
@@ -91,7 +113,7 @@ final class TimedSectionModel {
     func appeared() {
         guard study.generation == generation, !isUnreadable else { return }
         if let saved = try? study.store.passages() { record = saved }
-        if let session, screen == .results { show(session) }
+        refresh()
         recount()
         if left(section, length) == 0 { length = left(section, .full) > 0 ? .full : .half }
     }
@@ -110,8 +132,18 @@ final class TimedSectionModel {
         length = left(section, .full) > 0 ? .full : .half
     }
 
-    /// Ended sections, newest first.
-    var past: [PassageSession] { record.sessions.filter { $0.kind == .timed && $0.ended != nil }.reversed() }
+    /// The list of past sections, and the results on screen.
+    private func refresh() {
+        if let session, screen == .results { show(session) }
+        let ended = record.sessions.filter { $0.kind == .timed && $0.ended != nil }, flags = practice.bank.record.flags
+        var scores = Dictionary(ended.map { ($0.id, Tally()) }) { first, _ in first }
+        for use in record.uses where scores[use.sessionID] != nil {
+            guard let question = shipped[use.questionID], record.flags[use.questionID] == nil, flags[use.questionID] == nil else { continue }
+            scores[use.sessionID]!.total += 1
+            scores[use.sessionID]!.correct += use.optionID == question.content.keyID ? 1 : 0
+        }
+        past = ended.reversed().map { Past(session: $0, score: scores[$0.id] ?? Tally()) }
+    }
 
     /// Uses up every question of the section at once, so none of them can come up anywhere else.
     func start() {
@@ -124,7 +156,7 @@ final class TimedSectionModel {
         guard write({ try study.store.startPassages(new, reserving: uses) }, then: { $0.save(new, uses: uses) }) else { return }
         practice.reload()
         show(new)
-        (self.place, screen, notice, warning) = (place, .running, nil, nil)
+        (self.place, clock, screen, notice, isWarning) = (place, place.clock, .running, nil, false)
         // Should this fail, the time it started still tells how much is left.
         save()
         schedule()
@@ -133,8 +165,10 @@ final class TimedSectionModel {
     // MARK: The clock
 
     var limit: Int { session?.limitMilliseconds ?? 0 }
-    private var elapsed: Int { min(place?.clock.elapsed(at: read()) ?? 0, limit) }
+    private var elapsed: Int { min(clock?.elapsed(at: read()) ?? 0, limit) }
     var remaining: Int { max(0, limit - elapsed) }
+    /// Rounded up, so that five minutes are left until the clock shows 4:59.
+    var minutesLeft: Int { (remaining + 59_999) / 60_000 }
     var hidesClock: Bool { place?.hidesClock == true }
 
     func toggleClock() {
@@ -142,15 +176,17 @@ final class TimedSectionModel {
         save { $0.hidesClock.toggle() }
     }
 
-    func closeWarning() { warning = nil }
+    func closeWarning() { isWarning = false }
 
     /// Ends the section if its time is up, and warns once when little is left.
     func tick() {
         guard isGoing(), let place else { return }
-        let left = remaining
-        if !place.wasWarned, left <= Self.warningMilliseconds {
-            warning = (left + 59_999) / 60_000
+        if !place.wasWarned, remaining <= Self.warningMilliseconds {
+            isWarning = true
             self.place?.wasWarned = true
+            save()
+        } else if place.clock.reading.boot != clock?.reading.boot {
+            // So that the next launch doesn't have to go by the date again.
             save()
         }
         schedule()
@@ -161,8 +197,8 @@ final class TimedSectionModel {
 
     /// `false` once the time is up, whatever else was asked.
     private func isGoing() -> Bool {
-        guard screen == .running, let place else { return false }
-        let over = place.clock.elapsed(at: read()) - limit
+        guard screen == .running, let clock else { return false }
+        let over = clock.elapsed(at: read()) - limit
         guard over >= 0 else { return true }
         let now = study.now()
         finish(at: StudyMoment(now.instant.addingTimeInterval(-Double(over) / 1000), in: TimeZone(identifier: now.timeZoneID) ?? .current))
@@ -218,7 +254,7 @@ final class TimedSectionModel {
     @discardableResult
     private func save(use: QuestionUse? = nil, flips: Bool = false, ended: StudyMoment? = nil, _ change: (inout Place) -> Void = { _ in }) -> Bool {
         guard var place, var session else { return false }
-        let reading = read(), elapsed = min(place.clock.elapsed(at: reading), limit)
+        let reading = read(), elapsed = min(clock?.elapsed(at: reading) ?? place.clock.elapsed, limit)
         var mark = item.map { marks[$0.id] ?? PassageMark(sessionID: session.id, questionID: $0.id) }
         mark?.milliseconds += max(0, elapsed - place.clock.elapsed)
         if flips { mark?.isFlagged.toggle() }
@@ -232,7 +268,7 @@ final class TimedSectionModel {
             if let mark { $0.save(mark) }
         })
         guard isSaved else { return false }
-        (self.session, self.place) = (session, ended == nil ? place : nil)
+        (self.session, self.place, clock) = (session, ended == nil ? place : nil, ended == nil ? place.clock : nil)
         if let use { uses[use.questionID] = use }
         if let mark { marks[mark.questionID] = mark }
         return true
@@ -243,8 +279,8 @@ final class TimedSectionModel {
         guard save(ended: moment), let session else { return }
         timer?.cancel()
         practice.reload()
-        show(session)
-        (screen, warning, notice) = (.results, nil, nil)
+        (self.session, screen, isWarning, notice) = (session, .results, false, nil)
+        refresh()
         study.onAnswer()
     }
 
@@ -284,14 +320,14 @@ final class TimedSectionModel {
         return order.compactMap { parts[$0] }
     }
 
-    /// Wrong answers return like any other. A question without an answer does not, since nothing is known about it.
+    /// Wrong answers return like any other, until one is right. A question without an answer does not, since nothing is known about it.
     var comingBack: (count: Int, from: LocalDay)? {
-        let missed = items.filter { isAnswered($0) && !isRight($0) }.compactMap { uses[$0.id]?.used }
-        return missed.max { $0.millisecondsSince1970 < $1.millisecondsSince1970 }.map { (missed.count, $0.localDay.adding(days: 1)) }
+        returning.values.map(\.used).max { $0.millisecondsSince1970 < $1.millisecondsSince1970 }.map { (returning.count, $0.localDay.adding(days: 1)) }
     }
-
-    /// For the list of past sections.
-    func score(of session: PassageSession) -> Tally { let found = find(session); return Tally(correct: found.items.count { found.uses[$0.id]?.optionID == $0.content.keyID }, total: found.items.count) }
+    /// The day has come, or passed.
+    var isBackNow: Bool { comingBack.map { $0.from <= study.now().localDay } == true }
+    /// A wrong answer not made up for since.
+    func comesBack(_ item: Item) -> Bool { returning[item.id] != nil }
 
     func open(_ past: PassageSession) {
         guard screen == .choosing else { return }
@@ -301,7 +337,7 @@ final class TimedSectionModel {
 
     func closeResults() {
         guard screen == .results else { return }
-        (session, items, uses, marks, reviewedID, notice, screen) = (nil, [], [:], [:], nil, nil, .choosing)
+        (session, items, uses, marks, returning, reviewedID, notice, screen) = (nil, [], [:], [:], [:], nil, nil, .choosing)
         appeared()
     }
 
@@ -329,7 +365,7 @@ final class TimedSectionModel {
     private func setFlag(_ id: String, _ moment: StudyMoment?) -> Bool {
         guard write({ try study.store.setFlag(id, moment) }, then: { if Passage.id(ofQuestion: id) != nil { $0.flags[id] = moment } }) else { return false }
         practice.reload()
-        if let session { show(session) }
+        refresh()
         study.onAnswer()
         return true
     }
@@ -337,20 +373,15 @@ final class TimedSectionModel {
     // MARK: Reading and saving
 
     private func show(_ session: PassageSession) {
-        let found = find(session)
-        (self.session, items, uses, marks) = (session, found.items, found.uses, found.marks)
-    }
-
-    private func find(_ session: PassageSession) -> (items: [Item], uses: [String: QuestionUse], marks: [String: PassageMark]) {
-        let used = record.uses(in: session.id), ids = Set(used.map(\.questionID))
-        var questions: [String: (SessionQuestion, String, Passage?)] = [:]
-        for question in study.starter?.questions ?? [] where ids.contains(question.id) { questions[question.id] = (question.content, question.topicID, nil) }
-        for passage in study.starter?.passages ?? [] { for question in passage.questions where ids.contains(question.id) { questions[question.id] = (question.content, question.topicID, passage) } }
-        let shown = used.filter { record.flags[$0.questionID] == nil && practice.bank.record.flags[$0.questionID] == nil }.compactMap { questions[$0.questionID] }
-        return (
-            shown.enumerated().map { Item(number: $0 + 1, content: $1.0, topicID: $1.1, passage: $1.2) },
-            Dictionary(used.map { ($0.questionID, $0) }) { _, last in last },
-            Dictionary(record.marks.filter { $0.sessionID == session.id }.map { ($0.questionID, $0) }) { _, last in last })
+        let used = record.uses(in: session.id), flags = practice.bank.record.flags
+        let shown = used.filter { record.flags[$0.questionID] == nil && flags[$0.questionID] == nil }.compactMap { shipped[$0.questionID] }
+        self.session = session
+        items = shown.enumerated().map { Item(number: $0 + 1, content: $1.content, topicID: $1.topicID, passage: $1.passage) }
+        uses = Dictionary(used.map { ($0.questionID, $0) }) { _, last in last }
+        marks = Dictionary(record.marks.filter { $0.sessionID == session.id }.map { ($0.questionID, $0) }) { _, last in last }
+        guard session.ended != nil else { returning = [:]; return }
+        let missed = Set(items.filter { isAnswered($0) && !isRight($0) }.map(\.id))
+        returning = Dictionary(practice.bank.reviews(at: study.now()).filter { !$0.isCheck && missed.contains($0.question.id) }.map { ($0.question.id, $0.last) }) { first, _ in first }
     }
 
     /// Changes what is shown only after the store has it. Data that was erased or replaced is never written to.
@@ -374,6 +405,11 @@ enum ClockText {
     static func clock(_ milliseconds: Int) -> String {
         let seconds = (milliseconds + 999) / 1000
         return seconds < 3600 ? String(format: "%d:%02d", seconds / 60, seconds % 60) : String(format: "%d:%02d:%02d", seconds / 3600, seconds / 60 % 60, seconds % 60)
+    }
+
+    /// The same seconds as `clock` shows, for VoiceOver.
+    static func spoken(_ milliseconds: Int) -> String {
+        Duration.seconds((milliseconds + 999) / 1000).formatted(.units(allowed: [.hours, .minutes, .seconds], width: .wide))
     }
 
     static func words(_ milliseconds: Int) -> String {

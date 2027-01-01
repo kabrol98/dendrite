@@ -108,6 +108,8 @@ struct RootView: View {
         .onChange(of: timed.screen) { _, screen in
             models.passages.appeared()
             if screen == .results, navigation.screen != .timed { navigation.openTimed() }
+            // None started while it was open.
+            if screen == .results { topUps.run() }
         }
         // When only a bar is left of the keyboard, its frame changes but it never hides.
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { isKeyboardUp = Self.isOnScreenKeyboard($0) }

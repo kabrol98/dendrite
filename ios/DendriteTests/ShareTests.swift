@@ -212,6 +212,7 @@ import Testing
         }
         walk(object, "")
         let listed = ProgressShare.included.flatMap(\.fields)
+        #expect(ProgressShare.included.first { $0.fields.contains("timedSections.questions") }?.text.contains("how many questions counted") == true)
         #expect(Set(listed).count == listed.count && found == Set(listed))
         // The key is the one thing kept out of the file.
         #expect(fields(try #require(share.progress)) == Set(listed + ["flagged.key"]))

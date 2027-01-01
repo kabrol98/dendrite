@@ -95,7 +95,7 @@ import UIKit
         #expect(practice.dueCount == wrong)
         model.closeResults()
         #expect(model.screen == .choosing && model.left(section, length) == (length == .full ? 2 : 5) && model.past.count == 1)
-        model.open(model.past[0])
+        model.open(model.past[0].session)
         #expect(model.screen == .results && model.score.correct == right)
     }
 
@@ -175,18 +175,19 @@ import UIKit
         try answer(model)
         clock.advance(minutes: 42)
         model.tick()
-        #expect(model.warning == nil)
+        #expect(!model.isWarning)
         clock.advance(minutes: 1)
         model.toggleClock()
         model.tick()
-        #expect(model.warning == 5 && model.screen == .running, "also with the clock hidden")
-        model.closeWarning()
+        #expect(model.isWarning && model.minutesLeft == 5 && model.screen == .running, "also with the clock hidden")
         clock.advance(minutes: 1)
+        #expect(model.isWarning && model.minutesLeft == 4, "it keeps time while it shows")
+        model.closeWarning()
         model.tick()
-        #expect(model.warning == nil, "only once")
+        #expect(!model.isWarning, "only once")
         let again = try launch()
         again.tick()
-        #expect(again.warning == nil && again.remaining == 4 * 60_000, "nor after a relaunch")
+        #expect(!again.isWarning && again.remaining == 4 * 60_000, "nor after a relaunch")
         clock.advance(minutes: 4)
         model.tick()
         #expect(model.screen == .results && model.ranOutOfTime && model.score == Tally(correct: 1, total: 30))
@@ -226,6 +227,14 @@ import UIKit
         model = try launch()
         model.tick()
         #expect(model.screen == .running && model.remaining == 80 * 60_000)
+        // The clock goes on from there, even though the date won't catch up for a day.
+        clock.advance(minutes: 1)
+        #expect(model.remaining == 79 * 60_000)
+        model = try launch()
+        #expect(model.remaining == 79 * 60_000, "and after another relaunch")
+        clock.advance(minutes: 79)
+        model.tick()
+        #expect(model.screen == .results && model.ranOutOfTime && model.byPassage.reduce(0) { $0 + $1.milliseconds } == 95 * 60_000)
     }
 
     @Test func itsOwnTimerEndsIt() async throws {
@@ -373,7 +382,42 @@ import UIKit
         #expect(other.openPassage == nil)
     }
 
+    @Test func whatHadNoAnswerIsNotOfferedAsNew() throws {
+        let model = try launch()
+        begin(model)
+        let single = try #require(model.items.first { $0.passage == nil })
+        model.end()
+        func unused(_ practice: PracticeModel) -> Int? { practice.bank.standings(at: clock.now)[single.topicID]?.unused }
+        #expect(unused(model.practice) == 4 && model.practice.bank.reviews(at: clock.now).isEmpty)
+        let practice = try launch().practice
+        #expect(unused(practice) == 4)
+        practice.start(single.topicID, .thirty)
+        for _ in 0..<4 {
+            #expect(practice.question?.id != single.id)
+            practice.answer(try #require(practice.question).content.keyID)
+            practice.next()
+        }
+        #expect(practice.question == nil)
+    }
+
     // MARK: Results
+
+    @Test func pastResultsPromiseOnlyWhatStillComesBack() throws {
+        let model = try launch(), practice = model.practice
+        begin(model)
+        try answer(model, right: false)
+        let missed = try #require(model.item)
+        model.end()
+        #expect(model.comingBack?.count == 1 && model.comesBack(missed) && !model.isBackNow)
+        model.closeResults()
+        clock.advance(days: 1)
+        practice.refresh()
+        practice.startReview()
+        practice.answer(missed.content.keyID)
+        practice.finish()
+        model.open(try #require(model.past.first).session)
+        #expect(model.comingBack == nil && model.score.correct == 0 && !model.comesBack(missed))
+    }
 
     @Test func reasonsAndHidingInTheReview() throws {
         var model = try launch()
@@ -391,7 +435,8 @@ import UIKit
         model.setReason(.didNotKnow, single)
         model.setReason(.didNotKnow, single)
         model = try launch()
-        model.open(try #require(model.past.first))
+        model.appeared()
+        model.open(try #require(model.past.first).session)
         #expect(model.reason(model.items[1]) == .misread && model.reason(model.items[10]) == .ranOutOfTime && model.reason(single) == nil)
         #expect(try model.practice.study.store.mistakeLog().mistakes.isEmpty, "no practice exam is made up")
 
@@ -405,6 +450,28 @@ import UIKit
             #expect(model.score.total == 59 && model.notice == nil && model.practice.bank.reviews(at: clock.now).count == 3)
         }
         #expect(model.reason(missed) == .misread)
+    }
+
+    @Test func thePastListIsWorkedOutOnceAndFollowsHiding() throws {
+        let model = try launch()
+        for isRight in [true, false] {
+            begin(model)
+            try answer(model, right: isRight)
+            model.end()
+            model.closeResults()
+        }
+        #expect(model.past.map(\.score) == [Tally(correct: 0, total: 59), Tally(correct: 1, total: 59)])
+        model.open(model.past[1].session)
+        model.hide(model.items[0])
+        #expect(model.past[1].score == Tally(correct: 0, total: 58) && model.score == model.past[1].score)
+        model.undoHide()
+        #expect(model.past[1].score == Tally(correct: 1, total: 59))
+        #expect(try launch().past.isEmpty, "not before the page opens")
+    }
+
+    @Test func voiceOverSaysWhatTheClockShows() {
+        #expect([5_699_001, 299_001, 1_000, 1].map(ClockText.spoken) == ["1 hour, 35 minutes", "5 minutes", "1 second", "1 second"])
+        #expect(ClockText.spoken(5_697_000) == "1 hour, 34 minutes, 57 seconds" && ClockText.clock(5_697_000) == "1:34:57")
     }
 
     @Test func timesReadWell() {

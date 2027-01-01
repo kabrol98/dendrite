@@ -59,6 +59,28 @@ private struct Dice: RandomNumberGenerator {
         #expect(made == promised && made == (length == .full ? 3 : 6))
     }
 
+    /// With few single questions left, the number promised is the most the passages allow, and it goes down by one each time.
+    @Test(arguments: [ExamSection.bioBiochem, .chemPhys, .psychSoc], SectionLength.allCases) func theNumberLeftHoldsWithFewSingleQuestions(_ section: ExamSection, _ length: SectionLength) throws {
+        let all = pool(section), counts = all.passages.map(\.questions.count).sorted(by: >)
+        for available in 0...60 {
+            let bank = BankSnapshot(questions: Array(all.questions.prefix(available)))
+            // Sections made of the longest passages need the fewest single questions.
+            let most = (1...(30 / length.passages)).last { $0 * length.questions - counts.prefix($0 * length.passages).reduce(0, +) <= available } ?? 0
+            var record = PassageRecord(), dice = Dice(state: UInt64(available)), left = pool(section, bank: bank).left(length)
+            #expect(left == most, "\(available) single questions")
+            while left > 0 {
+                let ids = try #require(pool(section, record, bank: bank).section(length, using: &dice), "\(available) single questions, \(left) left")
+                #expect(ids.count == length.questions && Set(ids).count == ids.count)
+                let session = PassageSession(id: "t\(left)", kind: .timed, section: section.rawValue, started: noon(1))
+                record.save(session, uses: session.reserve([], questionIDs: ids))
+                left -= 1
+                #expect(pool(section, record, bank: bank).left(length) == left, "\(available) single questions")
+            }
+            #expect(pool(section, record, bank: bank).section(length, using: &dice) == nil)
+        }
+        if length == .full { #expect(length.questions * 3 - counts.reduce(0, +) == [.bioBiochem: 34, .chemPhys: 37, .psychSoc: 47][section]) }
+    }
+
     @Test func aSectionStartsAndEndsSensibly() throws {
         var dice = Dice(state: 1)
         let ids = try #require(pool(.chemPhys).section(.full, using: &dice))

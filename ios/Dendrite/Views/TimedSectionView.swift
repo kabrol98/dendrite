@@ -79,9 +79,8 @@ private struct TimedChooser: View {
     private var past: some View {
         VStack(alignment: .leading, spacing: 6) {
             heading("Past sections")
-            RowStack(items: model.past) { session in
-                let score = model.score(of: session)
-                LinkRow(title: model.title(of: session), detail: "\(session.started.localDay.friendly) · \(score.correct) of \(score.total) right", icon: "list.bullet.clipboard", color: .sage) { model.open(session) }
+            RowStack(items: model.past) { past in
+                LinkRow(title: model.title(of: past.session), detail: "\(past.session.started.localDay.friendly) · \(past.score.correct) of \(past.score.total) right", icon: "list.bullet.clipboard", color: .sage) { model.open(past.session) }
             }
         }
         .card()
@@ -149,7 +148,7 @@ struct TimedSectionPage: View {
         }
         .onAppear { model.tick() }
         .onChange(of: model.item?.id) { if let item = model.item { AccessibilityNotification.Announcement("Question \(item.number) of \(model.items.count)").post() } }
-        .onChange(of: model.warning) { _, minutes in if let minutes { AccessibilityNotification.Announcement(Self.warning(minutes)).post() } }
+        .onChange(of: model.isWarning) { _, isWarning in if isWarning { AccessibilityNotification.Announcement(TimeWarning.text(model.minutesLeft)).post() } }
         .sheet(isPresented: $showsList) { TimedList(model: model).preferredColorScheme(.light).tint(.evergreen).staysOpenAtFirst() }
     }
 
@@ -171,20 +170,13 @@ struct TimedSectionPage: View {
         .id(item.id)
     }
 
-    private static func warning(_ minutes: Int) -> String { "\(minutes) \(minutes == 1 ? "minute" : "minutes") left" }
-
     @ViewBuilder private var top: some View {
         ViewThatFits(in: .horizontal) {
             HStack(spacing: 14) { clock; title.fixedSize(); Spacer(minLength: 0); flag; list; EndButton(model: model) }
             VStack(alignment: .leading, spacing: 8) { HStack { clock; Spacer(minLength: 0); EndButton(model: model) }; HStack { title.fixedSize(); Spacer(minLength: 0); flag; list } }
             VStack(alignment: .leading, spacing: 8) { clock; title; Flow { flag; list; EndButton(model: model) } }
         }
-        if let minutes = model.warning {
-            HStack {
-                Label(Self.warning(minutes), systemImage: "clock.badge.exclamationmark").font(.body.weight(.semibold)).foregroundStyle(Color.sideChain).accessibilityIdentifier("timed-warning")
-                Button("OK") { model.closeWarning() }.buttonStyle(.quiet).accessibilityLabel("Close the time warning")
-            }
-        }
+        TimeWarning(model: model)
     }
 
     private var title: some View {
@@ -200,7 +192,7 @@ struct TimedSectionPage: View {
                 TimelineView(.periodic(from: .now, by: 1)) { _ in
                     let left = model.remaining
                     Label(ClockText.clock(left), systemImage: "clock").font(.title3.weight(.semibold)).monospacedDigit()
-                        .accessibilityElement().accessibilityLabel("\(ClockText.words(left)) left").accessibilityAddTraits(.updatesFrequently).accessibilityIdentifier("timed-clock")
+                        .accessibilityElement().accessibilityLabel("\(ClockText.spoken(left)) left").accessibilityAddTraits(.updatesFrequently).accessibilityIdentifier("timed-clock")
                 }
                 Button("Hide clock", systemImage: "eye.slash") { model.toggleClock() }.labelStyle(.iconOnly).foregroundStyle(Color.quiet)
                     .frame(minWidth: 44, minHeight: 44).contentShape(.rect).buttonStyle(.plain).hoverEffect()
@@ -229,6 +221,22 @@ struct TimedSectionPage: View {
         .overlay(alignment: .top) { Color.line.frame(height: 1) }
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
+}
+
+/// Comes once, and keeps time until it is closed.
+private struct TimeWarning: View {
+    let model: TimedSectionModel
+    var body: some View {
+        if model.isWarning {
+            HStack {
+                TimelineView(.periodic(from: .now, by: 1)) { _ in
+                    Label(Self.text(model.minutesLeft), systemImage: "clock.badge.exclamationmark").font(.body.weight(.semibold)).foregroundStyle(Color.sideChain).accessibilityIdentifier("timed-warning")
+                }
+                Button("OK") { model.closeWarning() }.buttonStyle(.quiet).accessibilityLabel("Close the time warning")
+            }
+        }
+    }
+    static func text(_ minutes: Int) -> String { "\(minutes) \(minutes == 1 ? "minute" : "minutes") left" }
 }
 
 private struct OptionLabel: View {
@@ -264,6 +272,10 @@ private struct TimedList: View {
                 group("Unanswered", model.unanswered, empty: "You answered every question.")
                 group("All questions", model.items, empty: "")
                 EndButton(model: model)
+            }
+            // The sheet covers the warning on the page.
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if model.isWarning { TimeWarning(model: model).padding(.horizontal, 18).padding(.vertical, 8).frame(maxWidth: .infinity).background(Color.canvas).dynamicTypeSize(...DynamicTypeSize.accessibility1) }
             }
             .background(Color.canvas).foregroundStyle(Color.ink)
             .navigationTitle("Questions").navigationBarTitleDisplayMode(.inline)
@@ -346,7 +358,7 @@ private struct TimedResults: View {
             Text("\(score.correct) of \(score.total) right").font(.display(34, relativeTo: .title)).accessibilityIdentifier("timed-score")
             Text(model.ranOutOfTime ? "Time ran out, so the section ended. Every answer you picked was kept." : "You used \(ClockText.words(model.session?.activeMilliseconds ?? 0)) of \(model.limit / 60_000) min.")
             if left > 0 { Text("\(questions(left)) had no answer, and \(left == 1 ? "counts" : "count") as not right.") }
-            if let back = model.comingBack { Text("\(questions(back.count)) you got wrong \(back.count == 1 ? "comes" : "come") back in Study session from \(back.from.friendly).") }
+            if let back = model.comingBack { Text("\(questions(back.count)) you got wrong \(back.count == 1 ? "comes" : "come") back in Study session\(model.isBackNow ? "" : " from \(back.from.friendly)").") }
             Text(TimedSectionView.noScore).font(.subheadline).foregroundStyle(Color.quiet)
         }
         .fixedSize(horizontal: false, vertical: true)
@@ -459,7 +471,7 @@ private struct TimedReview: View {
                         .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(isChosen ? Color.ring : Color.line) }
                         .accessibilityElement().accessibilityLabel(option.text + (isChosen ? ", your answer" : "") + (isKey ? ", correct" : ""))
                 }
-                Reply((isRight ? "Right." : chosen == nil ? "You didn’t answer this one." : "Not quite. This one comes back on a later day.") + " " + content.explanation)
+                Reply((isRight ? "Right." : chosen == nil ? "You didn’t answer this one." : model.comesBack(item) ? "Not quite. This one comes back in Study session." : "Not quite. You’ve got it right since.") + " " + content.explanation)
                 SourceLinks(title: StudySession.label, links: content.sources.map { ($0.title, $0.url) })
                 if !isRight {
                     Text("Why did you miss it?").font(.body.weight(.semibold)).accessibilityAddTraits(.isHeader)

@@ -92,7 +92,7 @@ Profile → **Share your progress** lists what is included, then opens the iPad'
 | File | Holds |
 |---|---|
 | Text | Days used, time in study sessions, results by topic, reviews due, features used, exam mistakes by section, topic and reason, and items marked as looking wrong, including ones ChatGPT wrote, with their ID, text and her optional note of up to 500 characters |
-| JSON, `version` 1 | The same, with each answer's day (science passages included), kind, topic, item ID and result, each session's day, topic, chosen and spent time and whether it was finished, each timed section's day, section, time allowed and spent, and questions right, each logged lesson's day and syllabus topic, and which exam each mistake was on, by order among all her exams |
+| JSON, `version` 1 | The same, with each answer's day (science passages included), kind, topic, item ID and result, each session's day, topic, chosen and spent time and whether it was finished, each timed section's day, section, time allowed and spent, how many questions counted and how many were right, each logged lesson's day and syllabus topic, and which exam each mistake was on, by order among all her exams |
 
 Left out: tutor chats, drawings, what she typed as answers, topic titles she made up, exam names, dates and notes, her name, the tutor's name, the MCAT date, and anything from sign-in.
 
