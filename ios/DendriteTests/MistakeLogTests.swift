@@ -180,7 +180,7 @@ import Testing
             let model = BackupModel(study: target, folder: folder.appending(path: "work"))
             await model.open(.success(file))
             model.restore()
-            #expect(target.wasRestored && model.notice == nil)
+            #expect(target.generation > 0 && model.notice == nil)
         }
         try await restore(source)
         #expect(!replaced.plan.mistakes.save(draft(), to: replaced.exam.id, on: replaced.exam), "a screen from before cannot write")

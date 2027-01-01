@@ -18,7 +18,7 @@ enum Destination: String, CaseIterable, Identifiable {
 /// Which screen and sheet are showing. Opening a screen remembers the one before it, so Back always returns there.
 @MainActor @Observable
 final class Navigation {
-    enum Sheet: Hashable, Identifiable { case log, profile, exams, examLog(String), question(AnsweredQuestion); var id: Self { self } }
+    enum Sheet: Hashable, Identifiable { case log, profile, exams, addExams, share, examLog(String), question(AnsweredQuestion); var id: Self { self } }
 
     /// A screen opened from a tab's first page.
     enum Screen: Hashable {
@@ -38,7 +38,9 @@ final class Navigation {
     }
 
     private struct Place { let tab: Destination; var screen: Screen? }
-    private var places = [Place(tab: .today)]
+    private var places = [Place(tab: .today)] { didSet { moves += 1 } }
+    /// Counts every time a screen is opened, even the one that is already showing.
+    private(set) var moves = 0
 
     /// Choosing any tab, even the one that is showing, opens its first page.
     var destination: Destination {

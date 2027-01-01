@@ -11,14 +11,27 @@ import SwiftUI
     var lessons: [TutorModel] { [tutor, operons] }
     lazy var guided = GuidedLessonShelf(study: study)
     lazy var catalog = TopicCatalog(study: study, practice: practice)
-    lazy var exams = ExamPlanModel(study: study, sessions: practice)
+    /// Made together, since an exam's goals ask the recall plan which cards are due.
+    private lazy var plans: (exams: ExamPlanModel, recall: RecallPlan) = {
+        let exams = ExamPlanModel(study: study, sessions: practice)
+        return (exams, RecallPlan(study: study, exams: exams))
+    }()
+    var exams: ExamPlanModel { plans.exams }
     lazy var practice = PracticeModel(study: study)
-    lazy var plan = RecallPlan(study: study, exams: exams)
+    var plan: RecallPlan { plans.recall }
     lazy var review = RecallSession(.review, study: study, plan: plan)
     lazy var session = RecallSession(.topic, study: study, plan: plan)
     lazy var topUps = TopUpModel(study: study, practice: practice, account: account)
     lazy var examLog = ExamLogPrompt(study: study, exams: exams)
     lazy var strengths = TopicStrengthModel(study: study, sessions: practice, exams: exams)
+    lazy var tour = TourModel(study: study) { [unowned self] in
+        // Answers that can't be read are still answers.
+        !study.history.entries.isEmpty || study.schedule?.record.reviews.isEmpty != true || !practice.bank.record.uses.isEmpty
+    }
+    /// Restoring from the tour's first step.
+    lazy var backup = BackupModel(study: study)
+    /// Made again each time, since it holds a copy of the records.
+    func share() -> ProgressShare { ProgressShare(study: study, sessions: practice, plan: plan, exams: exams) }
     let network: Connectivity
 
     private var chats: [String: TutorChat] = [:]
@@ -71,18 +84,21 @@ struct RootView: View {
     private var exams: ExamPlanModel { models.exams }
     private var practice: PracticeModel { models.practice }
     private var topUps: TopUpModel { models.topUps }
+    private var tour: TourModel { models.tour }
 
     private var isCompact: Bool { width == .compact || type.isAccessibilitySize }
 
     var body: some View {
         VStack(spacing: 0) {
-            header
-            screen.frame(maxWidth: .infinity, maxHeight: .infinity)
-                // The button that led here is gone, and something else is in its place.
-                .ignoresTapsAtFirst(navigation.destination).ignoresTapsAtFirst(navigation.screen)
-            // Above the keyboard it would cover what is being typed.
-            if isCompact, !isKeyboardUp { tabs.padding(.vertical, 6).frame(maxWidth: .infinity).background(Color.paper).overlay(alignment: .top) { Color.line.frame(height: 1) } }
+            if tour.isShowing {
+                TourView(tour: tour, study: study, account: account, exams: exams, sessions: practice, backup: models.backup)
+            } else {
+                if tour.isAside { TourBar(tour: tour) }
+                pages
+            }
         }
+        // Opening a screen from the tour, or from a sheet over it, makes way for that screen.
+        .onChange(of: navigation.moves) { tour.stepAside() }
         // When only a bar is left of the keyboard, its frame changes but it never hides.
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { isKeyboardUp = Self.isOnScreenKeyboard($0) }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in isKeyboardUp = false }
@@ -96,8 +112,10 @@ struct RootView: View {
             Group {
                 switch sheet {
                 case .log: LogLessonSheet(study: study)
-                case .profile: ProfileSheet(study: study, account: account, topUps: topUps)
+                case .profile: ProfileSheet(study: study, account: account, topUps: topUps, tour: tour, share: models.share)
                 case .exams: ExamPlanSheet(plan: exams, navigation: navigation)
+                case .share: ShareProgressSheet(model: models.share())
+                case .addExams: ExamPlanSheet(plan: exams, navigation: navigation, path: [.add])
                 case .examLog(let id): ExamPlanSheet(plan: exams, navigation: navigation, path: [.mistakes(id)])
                 case .question(let answered): QuestionTutorSheet(study: study, account: account, topUps: topUps, chat: models.chat(about: answered)).environment(navigation).environment(models.network)
                 }
@@ -108,7 +126,6 @@ struct RootView: View {
         .alert("That could not be saved", isPresented: $study.saveFailed) {} message: {
             Text("Nothing changed. Check that the iPad has free storage, then try again.")
         }
-        .alert("Backup restored", isPresented: $study.wasRestored) {} message: { Text("Everything on this iPad now comes from the backup.") }
         .task {
             // Made before anything is sent, so a limit the tutor meets is noted.
             _ = topUps
@@ -140,6 +157,17 @@ struct RootView: View {
             refreshCards()
             topUps.run()
             Task { await account.returnedToForeground() }
+        }
+    }
+
+    private var pages: some View {
+        VStack(spacing: 0) {
+            header
+            screen.frame(maxWidth: .infinity, maxHeight: .infinity)
+                // The button that led here is gone, and something else is in its place.
+                .ignoresTapsAtFirst(navigation.destination).ignoresTapsAtFirst(navigation.screen)
+            // Above the keyboard it would cover what is being typed.
+            if isCompact, !isKeyboardUp { tabs.padding(.vertical, 6).frame(maxWidth: .infinity).background(Color.paper).overlay(alignment: .top) { Color.line.frame(height: 1) } }
         }
     }
 
@@ -236,7 +264,7 @@ struct RootView: View {
     }
 }
 
-private extension View {
+extension View {
     /// Moves aside for the close, minimize and resize buttons iPadOS puts in the corner of a window.
     @ViewBuilder func clearOfWindowControls() -> some View {
         if #available(iOS 26, *) { containerCornerOffset(.leading, sizeToFit: true) } else { self }
