@@ -58,6 +58,7 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `Study/TopUpModel` | [Adds those questions to the bank](../docs/tasks/007-question-top-ups.md), within a limit |
 | `Study/TopUpLedger` | The switch and the limits, in a file outside the study data |
 | `Study/TopicStrengthModel` | [Stronger and weaker topics, and videos to rewatch](../docs/learning.md#stronger-and-weaker-topics) |
+| `Study/WeekModel` | [Your week and the short check-up](../docs/learning.md#your-week): saving the plan, skipping, swapping and opening. The rules are in DendriteCore |
 | `Study/ProgressShare` | [The two files the student can share](#sharing-progress), built field by field |
 | `Study/GapModel` | [Which topic to work on](../docs/learning.md#working-on-a-gap), and the open session on it |
 | `Study/GapSession`, `Study/GapMaterial` | The steps of that session, and what was missed |
@@ -94,9 +95,9 @@ Profile → **Share your progress** lists what is included, then opens the iPad'
 | File | Holds |
 |---|---|
 | Text | Days used, time in study sessions, results by topic, reviews due, features used, exam mistakes by section, topic and reason, and items marked as looking wrong, including ones ChatGPT wrote, with their ID, text and her optional note of up to 500 characters |
-| JSON, `version` 1 | The same, with each answer's day, kind, topic, item ID and result, each session's day, topic, chosen and spent time and whether it was finished, each logged lesson's day and syllabus topic, and which exam each mistake was on, by order among all her exams |
+| JSON, `version` 1 | The same, with each answer's day, kind, topic, item ID and result, each session's day, topic, chosen and spent time, whether it was finished and whether it was a short check-up, each logged lesson's day and syllabus topic, and which exam each mistake was on, by order among all her exams |
 
-Left out: tutor chats, drawings, what she typed as answers, topic titles she made up, exam names, dates and notes, her name, the tutor's name, the MCAT date, and anything from sign-in.
+Left out: tutor chats, drawings, what she typed as answers, topic titles she made up, exam names, dates and notes, her name, the tutor's name, the MCAT date, the plan in Your week with what she skipped or swapped, and anything from sign-in.
 
 `SharedProgress` is the whole list of fields. It is filled in one by one, never from the database as a whole. Each line of `ProgressShare.included`, which the screen shows, names the fields it stands for. To add a field, add it there and to the table above, or a test fails.
 
@@ -114,10 +115,10 @@ Profile → **Back up and restore** saves all of it to one unencrypted `.dendrit
 
 Practice exams and their goals are one setting, `exam.plan`, with a version number. What a goal is about is the text in `place` (`GoalPlace`). A version that does not know one keeps the goal but cannot count or open it. For a suggested goal, `isTicked` means it was finished once, so it stays finished, unless `isLowered` says it was finished with fewer than it first asked for. The app ships with none. The MCAT date is separate, in the preferences. A plan that is damaged or from a newer version is left as it is until the student chooses to start a new one. Logged mistakes are in their own tables (`v6-exam-mistakes`), so they outlast the plan. The exams she chose not to log are the setting `today.examLogDismissed`. Unfinished entries are the setting `mistake.drafts`, so backups hold them, like the tutor's drafts.
 
-The place in each unfinished guided lesson is the setting `lessons.open`.
+The place in each unfinished guided lesson is the setting `lessons.open`. Your week is the setting `week.plan`, with a version number. A plan that is damaged or from a newer version is copied to `week.plan.kept.1` (up to 9) before a new one is saved, and the page says so.
 
 Notes on marked items, for sharing, are the setting `share.notes`. Backups hold them too.
-Work on a gap is settings too: the open session with its conversation (`gaps.open`), what she is typing (`gaps.draft`, `gaps.sideDraft`), topics put off or finished today (`gaps.notToday`, `gaps.finished`), and when she went over each question or card (`gaps.discussed`). Its answers are ordinary session answers.
+Work on a gap is settings too: the open session with its conversation (`gaps.open`), what she is typing (`gaps.draft`, `gaps.sideDraft`), topics finished today (`gaps.finished`), and when she went over each question or card (`gaps.discussed`). Its answers are ordinary session answers.
 
 The Keychain holds the tokens, granted scopes, host ID, issued client ID and account subject. Items are device-only and do not sync. The email and name claims are not stored separately, but the retained ID token contains them. **Disconnect** removes the tokens and keeps the identifiers, so the next sign-in reuses the registration. iPadOS may keep Keychain items after the app is deleted, so disconnect first.
 

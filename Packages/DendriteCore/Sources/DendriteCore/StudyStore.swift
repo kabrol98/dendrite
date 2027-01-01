@@ -53,6 +53,8 @@ public protocol StudyStore: MistakeStore {
     func addGeneratedQuestions(_ questions: [SessionQuestion], topicID: String) throws -> [BankQuestion]
     /// Inserts or updates a session, together with one question's use and one flag when given. All of it is saved or none.
     func saveSession(_ session: PracticeSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?) throws
+    /// Inserts a session together with all the questions it will ask, or nothing.
+    func startSession(_ session: PracticeSession, uses: [QuestionUse]) throws
     /// Hides a question, or brings it back when `flagged` is `nil`.
     func setFlag(_ questionID: String, _ flagged: StudyMoment?) throws
 
@@ -285,6 +287,16 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
                 throw StudyStoreError.unknownQuestion(id)
             }
             questionBank.save(session, use: use, hiding: flag)
+        }
+    }
+
+    public func startSession(_ session: PracticeSession, uses: [QuestionUse]) throws {
+        try lock.withLock {
+            let known = Set(questionBank.questions.map(\.id))
+            if let use = uses.first(where: { !known.contains($0.questionID) }) { throw StudyStoreError.unknownQuestion(use.questionID) }
+            guard !questionBank.sessions.contains(where: { $0.id == session.id }) else { throw StudyStoreError.duplicateID(session.id) }
+            questionBank.save(session, use: nil)
+            for use in uses { questionBank.save(session, use: use) }
         }
     }
 

@@ -35,6 +35,8 @@ public enum PracticeLength: Int, CaseIterable, Hashable, Sendable {
 public struct PracticeSession: Hashable, Identifiable, Sendable {
     /// Stands in for `topicID` in a review across topics. It is stored, so never change it. No syllabus ID has a dot.
     public static let allTopics = "review.all"
+    /// The same for a short check-up. All its questions are saved as shown when it starts, so they stay the same after a relaunch.
+    public static let checkUp = "review.checkup"
 
     public let id: String
     public let topicID: String
@@ -60,8 +62,9 @@ public struct PracticeSession: Hashable, Identifiable, Sendable {
     /// Every question answered right the first time in one of these comes back once, a week later.
     var isOnGaps: Bool { id.hasPrefix(Self.gapPrefix) }
 
-    /// Asks the missed questions of every topic, and nothing new.
-    public var coversAllTopics: Bool { topicID == Self.allTopics }
+    /// Asks about more than one topic: the missed questions of every topic and nothing new, or a check-up.
+    public var coversAllTopics: Bool { topicID == Self.allTopics || isCheckUp }
+    public var isCheckUp: Bool { topicID == Self.checkUp }
 
     /// `nil` when there is no limit. The question on screen may always be finished.
     public var millisecondsLeft: Int? {
@@ -101,6 +104,8 @@ public struct BankSnapshot: Hashable, Sendable {
     public var unreadable = 0
     /// Questions by session where that row holds how the question was used. Asking one again there would overwrite the row.
     public var unreadableUses: [String: Set<String>] = [:]
+    /// Waiting in a timed section, so never asked in an ordinary session meanwhile.
+    public var heldQuestionIDs: Set<String> = []
 
     /// Stands in for the time of a flag whose own cannot be read. The question stays hidden.
     public static let unknownTime = StudyMoment(millisecondsSince1970: 0, timeZoneID: "GMT", localDay: LocalDay("1970-01-01")!)
@@ -149,6 +154,8 @@ public struct QuestionBank: Sendable {
         public let isCheck: Bool
         /// 0 when it can be asked now.
         public let daysAway: Int
+        /// It would be due, but she went over it today.
+        public let isHeld: Bool
         public var isDue: Bool { daysAway == 0 }
     }
 
@@ -234,10 +241,14 @@ public struct QuestionBank: Sendable {
 
     /// Every question that comes back, now or later, whatever its topic.
     public func reviews(at now: StudyMoment) -> [Review] {
-        questions.compactMap { question in
+        func review(_ question: BankQuestion, _ use: QuestionUse, isCheck: Bool) -> Review {
+            let days = daysAway(use, isCheck: isCheck, at: now)
+            return Review(question: question, last: use, isCheck: isCheck, daysAway: days, isHeld: days > 0 && Self.daysLeft(isCheck ? Self.daysToCheck : 1, since: use.used, at: now) == 0)
+        }
+        return questions.compactMap { question in
             switch status(question) {
-            case .missed(let use): Review(question: question, last: use, isCheck: false, daysAway: daysAway(use, isCheck: false, at: now))
-            case .check(let use): Review(question: question, last: use, isCheck: true, daysAway: daysAway(use, isCheck: true, at: now))
+            case .missed(let use): review(question, use, isCheck: false)
+            case .check(let use): review(question, use, isCheck: true)
             case .unused, .done: nil
             }
         }
@@ -249,6 +260,9 @@ public struct QuestionBank: Sendable {
         let reviews = reviews(at: now)
         return Standing(due: reviews.count(where: \.isDue), waiting: reviews.count { !$0.isDue && !$0.isCheck })
     }
+
+    /// Questions never used that an ordinary session could ask.
+    public var unused: [BankQuestion] { questions.filter { if case .unused = status($0) { true } else { false } } }
 
     /// Questions not yet answered right without help, whether they can be asked now or later.
     public var unsettled: [BankQuestion] { questions.filter { switch status($0) { case .unused, .missed: true; case .check, .done: false } } }
@@ -266,6 +280,7 @@ public struct QuestionBank: Sendable {
     public func next(in session: PracticeSession, at now: StudyMoment) -> Next {
         // Hiding a question and then undoing it can leave one that was shown and passed over.
         if let passed = uses(in: session.id).first(where: { $0.optionID == nil }) { return .question(byID[passed.questionID]!) }
+        if session.isCheckUp { return .nothingLeft }
         let shown = Set(record.uses.filter { $0.sessionID == session.id }.map(\.questionID)).union(record.unreadableUses[session.id] ?? [])
         var unused: [BankQuestion] = [], due: [(question: BankQuestion, isCheck: Bool, used: Int64)] = []
         for question in questions where (session.coversAllTopics || question.topicID == session.topicID) && !shown.contains(question.id) {
@@ -285,6 +300,7 @@ public struct QuestionBank: Sendable {
 
     /// An answer that was right without help settles a question, except for the one check of some. Anything else brings it back.
     private func status(_ question: BankQuestion) -> Status {
+        if record.heldQuestionIDs.contains(question.id) { return .done }
         guard let uses = spent[question.id], let last = uses.last else { return .unused }
         guard Self.isRight(last, question) else { return .missed(last) }
         return uses.count == 1 && checked.contains(question.id) ? .check(last) : .done
@@ -293,12 +309,13 @@ public struct QuestionBank: Sendable {
     private static func isRight(_ use: QuestionUse, _ question: BankQuestion) -> Bool { use.optionID == question.content.keyID && !use.wasHinted }
 
     /// A negative count means the clock was ahead at the time. Waiting could take months, so it can come back now.
+    private static func daysLeft(_ wait: Int, since moment: StudyMoment, at now: StudyMoment) -> Int {
+        let days = now.days(since: moment)
+        return days < 0 ? 0 : max(0, wait - days)
+    }
+
     private func daysAway(_ use: QuestionUse, isCheck: Bool, at now: StudyMoment) -> Int {
-        func left(_ wait: Int, since moment: StudyMoment) -> Int {
-            let days = now.days(since: moment)
-            return days < 0 ? 0 : max(0, wait - days)
-        }
-        return max(left(isCheck ? Self.daysToCheck : 1, since: use.used), discussed.last(use.questionID).map { left(1, since: $0) } ?? 0)
+        max(Self.daysLeft(isCheck ? Self.daysToCheck : 1, since: use.used, at: now), discussed.last(use.questionID).map { Self.daysLeft(1, since: $0, at: now) } ?? 0)
     }
 
     /// Whether this use is the first time the question was answered or its hint opened.

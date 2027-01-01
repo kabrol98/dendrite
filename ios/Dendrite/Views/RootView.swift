@@ -25,6 +25,7 @@ import SwiftUI
     lazy var topUps = TopUpModel(study: study, practice: practice, account: account)
     lazy var examLog = ExamLogPrompt(study: study, exams: exams)
     lazy var strengths = TopicStrengthModel(study: study, sessions: practice, exams: exams)
+    lazy var week = WeekModel(study: study, exams: exams, sessions: practice, recall: plan, guided: guided, session: session, gaps: gaps)
     lazy var tour = TourModel(study: study) { [unowned self] in
         // Answers that can't be read are still answers.
         !study.history.entries.isEmpty || study.schedule?.record.reviews.isEmpty != true || !practice.bank.record.uses.isEmpty
@@ -177,6 +178,7 @@ struct RootView: View {
     private func refreshCards() {
         models.review.refresh()
         models.session.refresh()
+        Task { await models.week.update() }
     }
 
     /// Not the shortcut bar of a hardware keyboard, nor another app's keyboard. One that is leaving keeps its height, but below the screen.
@@ -241,6 +243,7 @@ struct RootView: View {
         case nil: firstPage
         case .practice: PracticeView(model: practice, topUps: topUps)
         case .connections: TopicsScreen(study: study)
+        case .week: WeekPage(week: models.week, plan: models.plan, review: models.review)
         case .subject(let subject): SubjectPage(catalog: models.catalog, subject: subject)
         case .topic(let id, let exercise):
             TopicPage(study: study, plan: models.plan, session: models.session, practice: practice, catalog: models.catalog, guided: models.guided, topicID: id, exercise: exercise).id(navigation.screen)
@@ -262,7 +265,7 @@ struct RootView: View {
     @ViewBuilder private var firstPage: some View {
         switch navigation.destination {
         case .today:
-            TodayView(study: study, guided: models.guided, lessons: models.lessons, exams: exams, sessions: practice, plan: models.plan, review: models.review, session: models.session, catalog: models.catalog, examLog: models.examLog, gaps: models.gaps)
+            TodayView(study: study, guided: models.guided, lessons: models.lessons, exams: exams, sessions: practice, plan: models.plan, review: models.review, session: models.session, catalog: models.catalog, examLog: models.examLog, week: models.week, gaps: models.gaps)
         case .tutor: TutorHome(catalog: models.catalog, guided: models.guided, lessons: models.lessons)
         case .recall: RecallHome(study: study, plan: models.plan, review: models.review, session: models.session, catalog: models.catalog)
         case .progress: ProgressScreen(study: study, plan: models.plan, sessions: practice, strengths: models.strengths, gaps: models.gaps, guided: models.guided)

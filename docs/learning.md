@@ -28,13 +28,13 @@ Today shows one main suggestion. It is the first of these that applies, worked o
 7. **What follows that lesson** (`LessonNextStep`): questions on its topic, or else the operon lesson.
 8. **Any topic with new questions**, or else Recall, to pick a topic.
 
-Today's review has its own card below when it isn't the suggestion. Under it is [one topic to work on](#working-on-a-gap), or the work in progress. The other ways in are short rows: recall, questions or the tutor for one topic, and the topics used last, with the latest [guided lesson](#guided-lessons) still open. The lessons in points 4, 6 and 7 are the two older ones on gene regulation.
+Today's review has its own card below when it isn't the suggestion. Then comes today's part of [Your week](#your-week), which is the one place on Today for extra work, such as [work on a gap](#working-on-a-gap). The other ways in are short rows: recall, questions or the tutor for one topic, and the topics used last, with the latest [guided lesson](#guided-lessons) still open. The lessons in points 4, 6 and 7 are the two older ones on gene regulation.
 
 ## Working on a gap
 
 One weak topic at a time: find the mix-up, fix it, then answer new questions without help. The app picks the topic, runs the steps, grades and sets the label. [The tutor](tutor.md#working-on-a-gap) only writes the text of a step.
 
-**Which topic.** Today offers the topic with the lowest share right among those that need work and have something to go over and a question left. Without one, it offers a topic missed on a practice exam with too few answers for a label, and asks up to 3 new questions first. Progress and the topic's page in Tutor offer the same for any such topic. **Not today** hides it on Today until tomorrow. A topic finished today isn't offered again that day.
+**Which topic.** Any topic that needs work, with something to go over and a question left. [Your week](#your-week) plans it, the lowest share right first, and **Not today** there hides it until tomorrow. Progress and the topic's page in Tutor offer it at any time. They also offer a topic missed on a practice exam with too few answers for a label, and ask up to 3 new questions first. Your week gives such a topic its lesson, a study session or recall instead. A topic finished today isn't offered again that day.
 
 **Ways.** With the tutor, with the topic's guided lesson, or going over what she missed alone. The last two work offline and signed out. She can leave the tutor for the last one at any step.
 
@@ -317,6 +317,56 @@ So one bad session never triggers it, and it goes away once the student logs a r
 - **Coverage** is any topic with a logged lesson or any practice, right or wrong.
 - **Performance** is the label.
 - **Confidence** is the student's own latest ratings of cards and drawings, shown under each topic in the full list.
+
+## Your week
+
+A plan for the next 7 days, with today's part on Today and the rest on its own page. `WeekPlanner` in DendriteCore chooses it with the rules below. No model is involved and nothing is sent. It is stored as the setting `week.plan`.
+
+**What can be in it.** A guided lesson, [work on a gap](#working-on-a-gap), a 5-minute study session, recall of 5 to 10 cards on one topic, or a [short check-up](#short-check-up). Each has one line that says why, from her records, such as "You missed 3 of your last 5 questions on this."
+
+**Time.** The daily review comes first, and its rules and limit don't change. Its expected time, a minute for each question due again and the items must fit in the same 30 minutes. If the questions due again don't fit beside the review, they are listed under "If you have time", and nothing that takes time is planned that day. Work on a gap counts as 15 minutes. When it doesn't fit today and nothing else that takes time does, it is under "If you have time" too. Future days are estimates, and count new cards and when those come back. A day has at most two items, one lesson, one piece of work on a gap and one item per topic. Nothing comes twice in a week. Recall of cards that the day's review already holds adds no time, and is done through either one. On a day when the review fills the time, that is all that fits. A later day with nothing extra is one short line.
+
+**Order.**
+
+1. Open [goals](#goals-before-a-practice-exam) for the next practice exam that are about a topic or amino acids. A topic on the list for another reason too appears once, with both. "Counts toward your goal" is shown only on an activity with questions or cards that the goal still needs, and recall asks those first. Goals about missed questions or due cards are noted in the same way on the rows for those.
+2. A check-up, if one is due.
+3. Topics to work on: first those with a gap to work on, by the lowest share right, then the rest in the order of [What to work on](#what-to-work-on).
+4. Topics of lessons logged in the last 14 days that are still "Not enough yet".
+
+Topics she worked on in the last 7 days wait behind the others. Each topic starts with its guided lesson if she hasn't finished it, then work on its gap, then a study session, then recall. The first that fits is taken. A "Reasoning slip" on an exam, or a lesson just logged, skips the guided lesson. The same topic comes up again after two days at the earliest, or one if the activity counts toward a goal. Swaps keep that distance too.
+
+**Exams.** Nothing is planned on a practice exam day, the day after, on MCAT day or later. In the 14 days before the MCAT there are no lessons she hasn't started, no cards she hasn't met and no suggested check-up. An MCAT date that is unset or has passed is ignored.
+
+**Work in progress.** An open session on a gap comes first today, with the time it still needs, and no other is planned beside it that day. On a day with no plan it is under "If you have time".
+
+**Held back.** A question or card she [went over today](#working-on-a-gap) isn't counted as due or planned until tomorrow.
+
+**Skip and swap.** What she skips or swaps stays away for 14 days, 7 for a check-up, or until tomorrow for work on a gap. Either can be undone until the page is opened again. A swap takes something that isn't planned, or else something from a later day, and prefers another topic.
+
+**Done.** There is no tick. Only answers from that day count, and a later day never shows as done. Answers to hidden questions and cards don't count. An item whose lesson, questions or cards are gone is left out.
+
+| Item | Done when |
+|---|---|
+| Lesson | Its last question is answered |
+| Study session | 3 different questions on the topic are answered, or all that are left if fewer |
+| Work on a gap | The session on that topic is finished |
+| Recall | That many different cards on the topic are answered, in the daily review too |
+| Check-up | It is finished with at least one answer, or every question is answered |
+
+**When it changes.** It is made once a day, from what was recorded before that day, so an answer never moves it. Work on a gap that she started or finished today leaves the later days. It is made again only when a practice exam or the MCAT date changes. Each day starts fresh, so a missed day leaves nothing behind.
+
+### Short check-up
+
+One question on each of up to 10 topics that are "Not enough yet", to find weak spots without covering everything. The exam sections take turns, and so do the categories in each. Topics closest to a label go first. A question she has never used goes before one that is due again. Questions held for a timed section (`BankSnapshot.heldQuestionIDs`) are left out, as in ordinary sessions. Your week suggests one only when at least 5 topics qualify and none was taken in the last 7 days. She can start one from the page at any time, and stop and come back.
+
+Its answers count like any others, so one answer never labels a topic. The results use the label each topic has afterwards:
+
+| Result | Label |
+|---|---|
+| Need work | Needs work |
+| Getting there | Getting there |
+| Look fine | Strong, Right so far, or Getting there with at least 80% right |
+| Not enough yet | Not enough yet, with how many more answers it takes |
 
 ## Mistakes on a practice exam
 

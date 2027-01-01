@@ -232,10 +232,10 @@ import Testing
     }
 }
 
-/// An in-memory store that can refuse new observations, as when the iPad is full.
+/// An in-memory store that can refuse new observations or settings, as when the iPad is full.
 final class FailingStore: StudyStore, @unchecked Sendable {
     private let store = InMemoryStudyStore()
-    var failsToAppend = false, failsToSaveSettings = false
+    var failsToAppend = false, failsToSaveSettings = false, failsToReadSettings = false, failsToStartSessions = false
 
     func append(_ observations: [StudyObservation], with setting: SettingChange?) throws {
         if failsToAppend { throw CocoaError(.fileWriteOutOfSpace) }
@@ -246,7 +246,10 @@ final class FailingStore: StudyStore, @unchecked Sendable {
     func saveCards(_ cards: [ReviewCard]) throws { try store.saveCards(cards) }
     func deleteObservation(id: String) throws { try store.deleteObservation(id: id) }
     func deleteAll() throws { store.deleteAll() }
-    func setting(_ key: String) throws -> Data? { store.setting(key) }
+    func setting(_ key: String) throws -> Data? {
+        if failsToReadSettings { throw CocoaError(.fileReadUnknown) }
+        return store.setting(key)
+    }
     func saveSetting(_ key: String, _ value: Data?) throws {
         if failsToSaveSettings { throw CocoaError(.fileWriteOutOfSpace) }
         store.saveSetting(key, value)
@@ -259,6 +262,10 @@ final class FailingStore: StudyStore, @unchecked Sendable {
     func addGeneratedQuestions(_ questions: [SessionQuestion], topicID: String) throws -> [BankQuestion] { try store.addGeneratedQuestions(questions, topicID: topicID) }
     func saveSession(_ session: PracticeSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?) throws {
         try store.saveSession(session, use: use, hiding: flag)
+    }
+    func startSession(_ session: PracticeSession, uses: [QuestionUse]) throws {
+        if failsToStartSessions { throw CocoaError(.fileWriteOutOfSpace) }
+        try store.startSession(session, uses: uses)
     }
     func setFlag(_ questionID: String, _ flagged: StudyMoment?) throws { try store.setFlag(questionID, flagged) }
     func facts() throws -> FactRecord { store.facts() }

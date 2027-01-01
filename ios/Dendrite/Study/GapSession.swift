@@ -224,6 +224,18 @@ final class GapSession {
     /// For the ways back to it: "Working on your gaps · step 2 of 4, fix it".
     var position: String { "Working on your gaps · step \(stepIndex + 1) of \(steps.count), \(steps[stepIndex].lowercasedFirst)" }
 
+    /// Roughly what is left, of `WeekPlanner.gapSeconds` at most.
+    var secondsLeft: Int {
+        let all = WeekPlanner.gapSeconds, questions = (Self.newQuestions + 1) * WeekPlanner.questionSeconds
+        return switch place.step {
+        case .mixUp, .lesson: all
+        case .fix: all * 2 / 3
+        case .review: min(all, (material.missed.count - place.item) * WeekPlanner.questionSeconds + questions)
+        case .questions: max(1, (run?.ids.count ?? 0) - (run?.index ?? 0)) * WeekPlanner.questionSeconds
+        case .end: 0
+        }
+    }
+
     /// What she sent last, while there is no reply to it.
     var pendingText: String? {
         switch place.pending {

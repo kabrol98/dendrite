@@ -12,6 +12,7 @@ struct TodayView: View {
     let session: RecallSession
     let catalog: TopicCatalog
     let examLog: ExamLogPrompt
+    let week: WeekModel
     let gaps: GapModel
     @Environment(Navigation.self) private var navigation
     @Environment(\.horizontalSizeClass) private var width
@@ -28,7 +29,7 @@ struct TodayView: View {
             hero(step)
             // One tap away whatever is suggested above it.
             if step != .review { DailyReviewCard(plan: plan, review: review) }
-            GapTodayCard(gaps: gaps, guided: guided)
+            WeekCard(week: week, gaps: gaps)
             Columns(ratio: 1) { oneTopic } trailing: { jumpBackIn }
             NextExamCard(plan: exams)
             milestone
