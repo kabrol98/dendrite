@@ -86,16 +86,16 @@
       "topic": "group_decisions",
       "subtopic": "Group polarization",
       "needs_passage": true,
-      "prompt": "What happened in the A panels during discussion?",
+      "prompt": "Which of these changed by at least 5 points in the A panels?",
       "options": {
-        "a": "The average stayed in place, and the highest and lowest ratings stayed as far apart",
-        "b": "The average stayed in place, while the highest and lowest ratings moved closer together",
-        "c": "The average moved, and the highest and lowest ratings moved closer together as well",
-        "d": "The average moved, while the highest and lowest ratings stayed about as far apart"
+        "a": "Neither the average rating nor the average gap",
+        "b": "The average gap, but not the average rating",
+        "c": "Both the average rating and the average gap",
+        "d": "The average rating, but not the average gap"
       },
       "key": "b",
-      "hint": "The table gives two kinds of number for each panel. Check whether each one changed.",
-      "explanation": "The average hardly changed, from 50 to 51, while the average gap between the highest and lowest ratings fell from 58 to 30. An average alone can hide a change like this, because shifts in opposite directions cancel out. The table doesn't show how each member moved. The B and C panels did the reverse: their averages moved by 12 points, and their gaps hardly changed.",
+      "hint": "Subtract before from after for each of the two kinds of number.",
+      "explanation": "The average rating rose by only 1 point, from 50 to 51, while the average gap between the highest and lowest ratings fell by 28, from 58 to 30. An average alone can hide a change like this, because shifts in opposite directions cancel out. The table doesn't show how each member moved. The B and C panels did the reverse: their averages moved by 12 points, and their gaps changed by only 1 or 2.",
       "sources": [
         "os_psy_12_4"
       ]
