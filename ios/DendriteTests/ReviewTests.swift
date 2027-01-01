@@ -416,6 +416,30 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         for days in [16, 14, -1, nil] as [Int?] { plan(days); #expect(!model.moreNote.contains("every core card")) }
     }
 
+    /// Misses on one topic bring its new cards forward from the next day, and the note says so.
+    @Test func aTopicThatNeedsWorkComesFirstFromTheNextDay() throws {
+        let files = try [Self.file(typed: 200), Self.file("1D", typed: 200)]
+        let study = try study(CardLibrary(syllabus: #require(CardLibrary.bundledSyllabus()), cardFiles: files)), model = facts(study)
+        study.update { $0.examDay = clock.now.localDay.adding(days: 30).description }
+        func isEnzyme(_ id: String) -> Bool { id.hasPrefix("1A") }
+        var missed: Set<String> = []
+        let planned = try #require(model.plan.offer?.new)
+        while missed.count < 5 {
+            let card = try #require(model.card)
+            if isEnzyme(card.id) { missed.insert(card.id) }
+            try pass(model, right: !isEnzyme(card.id))
+        }
+        let left = try #require(model.plan.offer?.new)
+        #expect(left == Array(planned.filter { study.schedule?.isSeen($0) == false }.prefix(left.count)), "answers never change today's order")
+        #expect(!model.planNote.contains("need work"))
+        clock.advance(days: 1)
+        model.refresh()
+        #expect(model.planNote.hasSuffix("The most useful come first: topics that need work, mixed with some from every exam section."))
+        let new = try #require(model.plan.offer?.new)
+        #expect(new.count > 3 && new.enumerated().allSatisfy { ($0 % 2 == 0) == isEnzyme($1) })
+        #expect(facts(study).plan.offer?.new == new, "a relaunch gives the same order")
+    }
+
     /// Four days of about five minutes, not the 30 that the app starts out assuming.
     @Test func thePromiseFollowsWhatSheHasBeenDoing() throws {
         let study = try study(Self.library(typed: 400, rated: 400)), model = facts(study)

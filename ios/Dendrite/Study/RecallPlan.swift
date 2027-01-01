@@ -92,6 +92,8 @@ final class RecallPlan {
         var forecast: CardForecast??
     }
     @ObservationIgnored private var saved: Plan?
+    /// Topics that need work, worked out once a day.
+    @ObservationIgnored private var weak: (day: LocalDay, topics: [String])?
 
     init(study: StudyModel, exams: ExamPlanModel) {
         (self.study, self.exams) = (study, exams)
@@ -109,7 +111,8 @@ final class RecallPlan {
         if study.generation == generation { study.readFactsAgain() }
     }
 
-    /// Depends on the exam calendar, the MCAT date and the logged lessons, so changing one changes it at once.
+    /// Depends on the exam calendar, the MCAT date and the logged lessons, so changing one changes it at once. A topic that starts
+    /// to need work counts from the next day.
     var offer: CardSchedule.Offer? { plan?.offer }
 
     /// The next card of the review, or `nil` when only misses waiting for other cards are left, or nothing.
@@ -122,7 +125,14 @@ final class RecallPlan {
         let inputs = Inputs(
             moment: moment, mcat: LocalDay(study.preferences.examDay), exams: exams.exams.map(\.day), extra: extra, lessons: lessons, changes: study.changes)
         if let saved, saved.inputs == inputs { return saved }
-        let (order, watchesLessons) = if let saved, saved.inputs.lessons == lessons { (saved.order, saved.watchesLessons) } else { Self.order(study, lessons) }
+        // An answer never changes the order of today's new cards. A logged lesson or another day does.
+        let (order, watchesLessons): (CardOrder, Bool)
+        if let saved, saved.inputs.lessons == lessons, saved.inputs.moment.localDay == moment.localDay {
+            (order, watchesLessons) = (saved.order, saved.watchesLessons)
+        } else {
+            if weak?.day != moment.localDay { weak = (moment.localDay, Self.weakTopics(schedule, study, at: moment)) }
+            (order, watchesLessons) = Self.order(schedule, lessons, weak: weak?.topics ?? [], at: moment)
+        }
         let offer = schedule.offer(at: moment, mcat: inputs.mcat, practiceExams: inputs.exams, extra: extra, order: order)
         saved = Plan(inputs: inputs, order: order, watchesLessons: watchesLessons, offer: offer)
         return saved
@@ -133,19 +143,26 @@ final class RecallPlan {
         Dictionary(study.lessons.map { ($0.topicID, study.title(of: $0.topicID)) }) { first, _ in first }
     }
 
-    /// Cards from logged lessons first. Also says whether there are any.
-    private static func order(_ study: StudyModel, _ lessons: [String: String]) -> (CardOrder, Bool) {
-        let cards = study.cards
-        guard !lessons.isEmpty, let syllabus = cards.library?.syllabus else { return (cards.order, false) }
-        let topics = lessons.reduce(into: Set<String>()) { $0.formUnion(syllabus.topics(forLesson: $1.key, title: $1.value)) }
-        return (CardOrder(cards, watched: topics), cards.all.contains { $0.isCore && topics.contains($0.topicID) })
+    /// Broad topics that need work, by what was saved before today, so the list is the same after a relaunch. Empty if that cannot be read.
+    private static func weakTopics(_ schedule: CardSchedule, _ study: StudyModel, at now: StudyMoment) -> [String] {
+        guard let syllabus = schedule.cards.library?.syllabus, let bank = try? study.store.bank(), let mistakes = try? study.store.mistakeLog() else { return [] }
+        return TopicStrengths(
+            syllabus: syllabus, curriculum: study.curriculum, history: study.history, bank: QuestionBank(bank), cards: schedule, mistakes: mistakes, before: now
+        ).needingCards
+    }
+
+    /// Topics that need work, then logged lessons, then the most important. Also says whether there are any cards from logged lessons.
+    private static func order(_ schedule: CardSchedule, _ lessons: [String: String], weak: [String], at now: StudyMoment) -> (CardOrder, Bool) {
+        let cards = schedule.cards
+        let topics = lessons.reduce(into: Set<String>()) { $0.formUnion(cards.library?.syllabus.topics(forLesson: $1.key, title: $1.value) ?? []) }
+        return (schedule.order(watched: topics, weak: weak, at: now), cards.all.contains { $0.isCore && topics.contains($0.topicID) })
     }
 
     var order: CardOrder? { plan?.order }
 
     /// `reviewDays` for a plan of exams that is not saved yet, without a model.
     static func reviewDays(_ schedule: CardSchedule, _ study: StudyModel, exams: [LocalDay]) -> [String: Int] {
-        let (now, order) = (study.now(), order(study, lessons(study)).0)
+        let now = study.now(), order = order(schedule, lessons(study), weak: weakTopics(schedule, study, at: now), at: now).0
         let offer = schedule.offer(at: now, mcat: LocalDay(study.preferences.examDay), practiceExams: exams, extra: study.load(extraKey), order: order)
         return schedule.reviewDays(offer, at: now, order: order)
     }
@@ -219,7 +236,8 @@ final class RecallPlan {
         case .restarting: "If you pick this up again at about \(forecast.minutesPerDay) min a day"
         }
         guard !forecast.meetsAll else { return "\(pace), you’ll likely meet every core card before the last two weeks." }
-        let first = plan?.watchesLessons == true ? "lessons you’ve logged, then some from every exam section" : "some from every exam section"
+        let isWeak = plan.map { schedule?.hasWeakCardsLeft($0.order) == true } ?? false
+        let first = (isWeak ? "topics that need work, mixed with " : "") + (plan?.watchesLessons == true ? "lessons you’ve logged, then some from every exam section" : "some from every exam section")
         return "\(pace), you’d meet about \(likelyMet(forecast)) of \(forecast.total) core cards before the last two weeks. The most useful come first: \(first)."
     }
 

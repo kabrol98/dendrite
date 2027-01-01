@@ -16,6 +16,12 @@ struct Student {
     var limit = Int.max
     var seed: UInt64 = 1
     var right = 0.85
+    /// Broad topics on which she missed five practice questions the day before she starts, and is right on 60% of the cards.
+    var struggles: Set<String> = []
+    /// Whether topics that need work go first, as in the app.
+    var putsWeakTopicsFirst = true
+    /// Topics of lessons logged on the first day.
+    var watched: Set<String> = []
     /// Days on which to note the forecast.
     var notes: Set<Int> = Set(stride(from: 3, to: 77, by: 7))
 
@@ -27,25 +33,39 @@ struct Student {
 
     func play() -> Outcome {
         var (record, outcome, random, seen) = (FactRecord(), Outcome(), seed, Set<String>())
-        func isRight() -> Bool {
+        let broad = TopicStrengths.LessonTopics(cards.library!.syllabus).broad
+        func isRight(_ card: RecallCard) -> Bool {
             random = random &* 6_364_136_223_846_793_005 &+ 1_442_695_040_888_963_407
-            return Double(random >> 33) / Double(1 << 31) < right
+            return Double(random >> 33) / Double(1 << 31) < (struggles.contains(broad[card.topicID]!) ? 0.6 : right)
         }
+        var practice = BankSnapshot()
+        for topic in struggles.sorted() {
+            let at = Self.noon(-1), questions = (1...5).map { sum("\(topic).\($0)", topic: topic) }
+            practice.questions += questions
+            practice.sessions.append(PracticeSession(id: topic, topicID: topic, length: .freestyle, started: at, ended: at))
+            practice.uses += questions.map { QuestionUse(sessionID: topic, questionID: $0.id, optionID: "b", used: at) }
+        }
+        let bank = QuestionBank(practice)
         for day in 0..<Self.days {
             var time = 0
+            let morning = CardSchedule(cards: cards, record: record)
+            let weak = !putsWeakTopicsFirst ? [] : TopicStrengths(
+                syllabus: cards.library!.syllabus, curriculum: Curriculum(), history: StudyHistory([]), bank: bank, cards: morning,
+                mistakes: MistakeLog(), before: Self.noon(day)).needingCards
+            let order = morning.order(watched: watched, weak: weak, at: Self.noon(day))
             // On a day off she only opens the app.
             if notes.contains(day) {
-                outcome.forecasts[day] = CardSchedule(cards: cards, record: record).forecast(at: Self.noon(day), mcat: Self.mcat, practiceExams: Self.exams)
+                outcome.forecasts[day] = morning.forecast(at: Self.noon(day), mcat: Self.mcat, practiceExams: Self.exams, order: order)
             }
             studying: while !missed.contains(day) {
                 let now = Self.noon(day, time), schedule = CardSchedule(cards: cards, record: record)
-                let offer = schedule.offer(at: now, mcat: Self.mcat, practiceExams: Self.exams)
+                let offer = schedule.offer(at: now, mcat: Self.mcat, practiceExams: Self.exams, order: order)
                 if time == 0 { outcome.mostDue = max(outcome.mostDue, offer.due.count) }
                 let batch = (offer.due + offer.new).prefix(15)
                 if batch.isEmpty { break }
                 for id in batch {
                     if time >= limit { break studying }
-                    let isTyped = schedule.card(id)!.isTyped, right = isRight()
+                    let card = schedule.card(id)!, isTyped = card.isTyped, right = isRight(card)
                     record.reviews.append(FactReview(
                         id: "\(record.reviews.count)", cardID: id, response: isTyped ? .typed("", isRight: right) : .rated(right ? .matched : .missed),
                         moment: Self.noon(day, time)))
@@ -100,6 +120,38 @@ struct Student {
         let sections = Dictionary(grouping: facts) { section[$0.categoryID]! }
         #expect(sections.count == 3)
         for (name, cards) in sections { #expect(abs(Double(cards.count { met.contains($0.id) }) / Double(cards.count) - factShare) < 0.05, "\(name)") }
+    }
+}
+
+/// A student who struggles with every broad topic of a few categories. The numbers are printed for docs/learning.md.
+@Suite struct WeakTopicLoadTests {
+    @Test(arguments: [["1D"], ["1A", "5D", "7C", "9A"]]) func weakTopicsComeSoonerAndBlockNothing(_ categories: [String]) throws {
+        let cards = try loadCards(), syllabus = cards.library!.syllabus
+        let struggles = Set(syllabus.topics.filter { $0.parentID == nil && categories.contains($0.categoryID) }.map(\.id))
+        let facts = cards.all.filter(\.isCore).compactMap(\.fact), hard = facts.filter { categories.contains($0.categoryID) }
+        let hardIDs = Set(hard.map(\.id)), section = Dictionary(uniqueKeysWithValues: syllabus.categories.map { ($0.id, $0.section) })
+        func play(_ isFirst: Bool) -> Student.Outcome { Student(cards: cards, struggles: struggles, putsWeakTopicsFirst: isFirst).play() }
+        let (plain, weak) = (play(false), play(true))
+        func met(_ outcome: Student.Outcome) -> Int { outcome.order.count(where: hardIDs.contains) }
+        /// How many cards she meets before half of the hard facts are behind her.
+        func half(_ outcome: Student.Outcome) -> String {
+            let places = outcome.order.indices.filter { hardIDs.contains(outcome.order[$0]) }
+            return places.count * 2 < hard.count ? "never" : "\(places[(hard.count + 1) / 2 - 1] + 1)"
+        }
+        func average(_ outcome: Student.Outcome) -> Double { (outcome.minutes.reduce(0, +) / Double(outcome.minutes.count)).rounded() }
+        func shares(_ outcome: Student.Outcome) -> [String: Double] {
+            let met = Set(outcome.order)
+            return Dictionary(grouping: facts.filter { !hardIDs.contains($0.id) }) { section[$0.categoryID]! }
+                .mapValues { Double($0.count { met.contains($0.id) }) / Double($0.count) }
+        }
+        print("weak in \(categories.joined(separator: " ")): \(met(plain)) then \(met(weak)) of \(hard.count) weak facts, half after \(half(plain)) then \(half(weak)) cards, met \(plain.met) then \(weak.met), average \(average(plain)) then \(average(weak)) min, most \(weak.minutes.max()!.rounded()), most due \(weak.mostDue), other facts \(shares(plain).sorted { $0.key < $1.key }.map { "\($0.key) \(Int($0.value * 100))%" }) then \(shares(weak).sorted { $0.key < $1.key }.map { "\($0.key) \(Int($0.value * 100))%" }), forecasts \(weak.forecasts.sorted { $0.key < $1.key }.map(\.value.met))")
+        #expect(met(weak) >= met(plain) * 2)
+        #expect(average(weak) <= 32 && weak.minutes.max()! <= 40 && weak.mostDue <= 90)
+        // The other topics go slower but never stop, and every exam section gets its share.
+        let (others, before) = (shares(weak), shares(plain)), mean = others.values.reduce(0, +) / Double(others.count)
+        for (name, share) in others { #expect(share >= before[name]! * 0.35 && abs(share - mean) < 0.05, "\(name)") }
+        // The forecast can be too low while she works on what is hard for her, but it doesn't promise too much.
+        for (day, forecast) in weak.forecasts where day >= 7 { #expect(forecast.met * 100 >= weak.met * 70 && forecast.met * 100 <= weak.met * 120, "day \(day): \(forecast.met)") }
     }
 }
 

@@ -270,6 +270,14 @@ public struct CardSchedule: Sendable {
             .map(\.0.cardID)
     }
 
+    /// The order of new cards for a whole day. It looks only at cards met before today, so an answer never changes what follows.
+    public func order(watched: Set<String>, weak: [String], at now: StudyMoment) -> CardOrder {
+        CardOrder(cards, watched: watched, weak: weak, met: Set(answers.filter { now.days(since: $0.moment) >= 1 }.map(\.cardID)))
+    }
+
+    /// Whether a core card on a topic that needs work is still to come.
+    public func hasWeakCardsLeft(_ order: CardOrder) -> Bool { scheduled.contains { $0.isCore && !seen.contains($0.id) && order.isWeak($0.id) } }
+
     /// Adds one step to what is offered now: reviews that wait, or else new cards.
     public func more(than offer: Offer, at now: StudyMoment) -> ExtraCards {
         let isWaiting = !offer.waiting.isEmpty

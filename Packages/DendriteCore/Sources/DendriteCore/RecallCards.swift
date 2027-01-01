@@ -75,7 +75,7 @@ public struct RecallCards: Sendable {
         }
         let structures = Self.alternating(aminoAcids.map(Self.cards) ?? [], groups.map(Self.cards) ?? [])
         all = facts + structures
-        order = CardOrder(all, library: library, watched: [])
+        order = CardOrder(all, library: library)
         byID = Dictionary(all.map { ($0.id, $0) }) { first, _ in first }
         self.structures = Dictionary(grouping: structures, by: \.topicID)
     }
@@ -139,21 +139,60 @@ public struct RecallCards: Sendable {
     }
 }
 
-/// Which cards come first: core cards of the lessons she has watched, then the other core cards, then the rest. Core facts
-/// are spread so that every category, and so every exam section, is equally far along whenever she stops. Every third card
-/// is a structure.
+/// Which new cards come first. Topics that need work supply every other card. The rest starts with the lessons she has
+/// logged, then goes by importance, spread so that every category, and so every exam section, is equally far along whenever
+/// she stops. Every third card is a structure. Cards outside the core come last. docs/learning.md has this in words.
 public struct CardOrder: Hashable, Sendable {
     private let ranks: [String: Int]
+    /// Core cards on the topics that need work.
+    private let weakCards: Set<String>
 
-    /// - Parameter watched: topics, from `Syllabus.topics(forLesson:title:)`.
-    public init(_ cards: RecallCards, watched: Set<String>) { self.init(cards.all, library: cards.library, watched: watched) }
+    /// - Parameters:
+    ///   - watched: topics, from `Syllabus.topics(forLesson:title:)`.
+    ///   - weak: broad topics that need work, the most pressing first, from `TopicStrengths.needingCards`.
+    ///   - met: cards answered on an earlier day. Turns start again with the others each day, so cards already met leave no gaps.
+    public init(_ cards: RecallCards, watched: Set<String> = [], weak: [String] = [], met: Set<String> = []) {
+        self.init(cards.all, library: cards.library, watched: watched, weak: weak, met: met)
+    }
 
-    fileprivate init(_ cards: [RecallCard], library: CardLibrary?, watched: Set<String>) {
-        let core = cards.filter(\.isCore), facts = core.compactMap(\.fact), structures = core.filter(\.isStructure)
-        let spread = Self.spread(facts.filter { watched.contains($0.topicID) }) + Self.spread(facts.filter { !watched.contains($0.topicID) })
-        let ordered = Self.thirds(
-            spread.map(\.id), structures.filter { watched.contains($0.topicID) }.map(\.id) + structures.filter { !watched.contains($0.topicID) }.map(\.id))
-        ranks = Dictionary((ordered + cards.filter { !$0.isCore }.map(\.id)).enumerated().map { ($1, $0) }) { first, _ in first }
+    fileprivate init(_ cards: [RecallCard], library: CardLibrary?, watched: Set<String> = [], weak: [String] = [], met: Set<String> = []) {
+        let core = cards.filter(\.isCore), facts = core.compactMap(\.fact)
+        let broad = library.map { TopicStrengths.LessonTopics($0.syllabus).broad } ?? [:]
+        let places = Dictionary(weak.enumerated().map { ($1, $0) }) { first, _ in first }
+        func weakPlace(_ topicID: String) -> Int? { places[broad[topicID] ?? topicID] }
+        func importance(_ topicID: String) -> Int { sizes[broad[topicID] ?? topicID] ?? 0 }
+        let sizes = Dictionary(grouping: facts) { broad[$0.topicID] ?? $0.topicID }.mapValues(\.count)
+
+        // Weak topics take turns, whatever their size. Those with the fewest cards met so far go first.
+        var rounds: [Int: Int] = [:]
+        let weakFacts = Self.spread(facts.filter { weakPlace($0.topicID) != nil }, importance).enumerated().map { index, card in
+            let place = weakPlace(card.topicID)!
+            defer { rounds[place, default: 0] += 1 }
+            return (round: rounds[place, default: 0], place: place, index: index, id: card.id)
+        }.sorted { ($0.round, $0.place, $0.index) < ($1.round, $1.place, $1.index) }.map(\.id)
+        let others = facts.filter { weakPlace($0.topicID) == nil }
+        let otherFacts = (Self.spread(others.filter { watched.contains($0.topicID) }, importance)
+            + Self.spread(others.filter { !watched.contains($0.topicID) }, importance)).map(\.id)
+
+        let structures = core.filter(\.isStructure), otherStructures = structures.filter { weakPlace($0.topicID) == nil }
+        let weakStructures = structures.filter { weakPlace($0.topicID) != nil }.map(\.id)
+        let sortedStructures = (otherStructures.filter { watched.contains($0.topicID) } + otherStructures.filter { !watched.contains($0.topicID) }).map(\.id)
+        func joined(_ isIncluded: (String) -> Bool) -> [String] {
+            Self.thirds(
+                Self.alternating(weakFacts.filter(isIncluded), otherFacts.filter(isIncluded)),
+                Self.alternating(weakStructures.filter(isIncluded), sortedStructures.filter(isIncluded)))
+        }
+        let ordered = joined(met.contains) + joined { !met.contains($0) } + cards.filter { !$0.isCore }.map(\.id)
+        ranks = Dictionary(ordered.enumerated().map { ($1, $0) }) { first, _ in first }
+        weakCards = Set(weakFacts + weakStructures)
+    }
+
+    /// Whether a core card is on a topic that needs work.
+    public func isWeak(_ cardID: String) -> Bool { weakCards.contains(cardID) }
+
+    /// One of each in turn, then what is left of the longer list.
+    private static func alternating(_ a: [String], _ b: [String]) -> [String] {
+        (0..<max(a.count, b.count)).flatMap { index in [a, b].compactMap { $0.indices.contains(index) ? $0[index] : nil } }
     }
 
     func rank(_ cardID: String) -> Int { ranks[cardID] ?? .max }
@@ -178,16 +217,19 @@ public struct CardOrder: Hashable, Sendable {
         return joined
     }
 
-    /// Within a category, the first card of each topic, then the second of each. Then each category's cards at even steps.
-    private static func spread(_ cards: [FactCard]) -> [FactCard] {
+    /// Within a category, the first card of each topic, then the second of each, the more important topics first each time.
+    /// Then each category's cards at even steps. A broad topic's importance is how many core facts it has: the curriculum's own
+    /// judgment of how much there is to know, not an exam statistic.
+    private static func spread(_ cards: [FactCard], _ importance: (String) -> Int) -> [FactCard] {
         var (categories, used): ([String: [(card: FactCard, turn: Int)]], [String: Int]) = ([:], [:])
         for card in cards {
             categories[card.categoryID, default: []].append((card, used[card.topicID, default: 0]))
             used[card.topicID, default: 0] += 1
         }
         let steps = categories.sorted { $0.key < $1.key }.flatMap { _, cards in
-            // Sorting with the index keeps file order within a turn.
-            cards.enumerated().sorted { ($0.element.turn, $0.offset) < ($1.element.turn, $1.offset) }.enumerated()
+            // Sorting with the index keeps file order between topics that are equally important.
+            cards.enumerated().map { (turn: $1.turn, size: -importance($1.card.topicID), offset: $0, element: $1) }
+                .sorted { ($0.turn, $0.size, $0.offset) < ($1.turn, $1.size, $1.offset) }.enumerated()
                 .map { (card: $1.element.card, step: (Double($0) + 0.5) / Double(cards.count)) }
         }
         return steps.enumerated().sorted { ($0.element.step, $0.offset) < ($1.element.step, $1.offset) }.map(\.element.card)
