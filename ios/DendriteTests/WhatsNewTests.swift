@@ -23,8 +23,7 @@ import UIKit
     private func launch(_ sets: [WhatsNew], _ name: String = "study") throws -> ScreenModels { try models(study(name), sets) }
     private func models(_ study: StudyModel, _ sets: [WhatsNew]) -> ScreenModels {
         let models = ScreenModels(study: study, account: Harness().app())
-        let hasStudied = !study.history.entries.isEmpty
-        models.whatsNew = WhatsNewModel(study: study, tour: models.tour, sets: sets) { hasStudied }
+        models.whatsNew = WhatsNewModel(study: study, tour: models.tour, sets: sets)
         return models
     }
     private func ids(_ models: ScreenModels) -> [String] { models.whatsNew.isOffered ? models.whatsNew.unseen.map(\.id) : [] }
@@ -70,6 +69,17 @@ import UIKit
         #expect(Set(items.map(\.id)).isSuperset(of: ["week", "check-up", "passages", "timed", "gaps", "drawings"]) && toured.isDisjoint(with: items.map(\.id)))
         for item in items { #expect(!["up from", "sooner", "new in", " now "].contains { "\(item.title) \(item.text)".lowercased().contains($0) }, "\(item.id)") }
         #expect(models.whatsNew.all.count == WhatsNew.released.flatMap(\.items).count, "Profile has everything")
+    }
+
+    /// From a version without a tour, where she only looked around or set something.
+    @Test func whoeverOpenedAnEarlierVersionIsNotNew() throws {
+        try study("set").setExamDay(clock.now.localDay.adding(days: 90))
+        _ = try study("opened")
+        for name in ["set", "opened"] {
+            let models = try launch([one], name)
+            models.tour.finish()
+            #expect(ids(models) == ["a"] && !models.whatsNew.isForNew, "\(name)")
+        }
     }
 
     /// Installed with the version before this one, which told her nothing.

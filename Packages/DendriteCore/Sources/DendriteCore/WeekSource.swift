@@ -108,8 +108,9 @@ public struct WeekSource: Sendable {
         }
 
         let goalByTopic = Dictionary(goals.compactMap { goal in goal.activity.topicID.map { ($0, goal) } }) { first, _ in first }
-        let reasons = WeekReasons(curriculum: curriculum, history: history, mistakes: mistakes, lessonTopics: lessonTopics, now: now)
-        let logged = reasons.logged(1...WeekReasons.recentDays), gapsFirst = strengths.weakest.map(\.id).filter(gaps.contains)
+        let reasons = WeekReasons(mistakes: mistakes, lessonTopics: lessonTopics, now: now)
+        let logged = strengths.standings.compactMap { standing in reasons.logged(standing).map { (id: standing.id, moment: $0) } }.sorted { $0.moment.millisecondsSince1970 > $1.moment.millisecondsSince1970 }
+        let gapsFirst = strengths.weakest.map(\.id).filter(gaps.contains)
         let weak = gapsFirst + strengths.needingCards.filter { !gapsFirst.contains($0) }
         var topics: [WeekPlanner.Topic] = [], listed = Set<String>()
         for id in weak {
@@ -177,31 +178,31 @@ public struct WeekReasons: Sendable {
 
     /// A lesson she logged counts for this long.
     static let recentDays = 14
+    /// For a check-up that has nothing to ask.
+    public static let nothingToCheck = "Every topic with new questions has enough answers, so there is nothing to check."
     static let checkUp = "Some topics have too few answers to tell how they’re going."
     private static let missed = "You missed "
 
-    let curriculum: Curriculum, history: StudyHistory, mistakes: MistakeLog, lessonTopics: TopicStrengths.LessonTopics, now: StudyMoment
+    let mistakes: MistakeLog, lessonTopics: TopicStrengths.LessonTopics, now: StudyMoment
 
-    public init(curriculum: Curriculum, history: StudyHistory, mistakes: MistakeLog, lessonTopics: TopicStrengths.LessonTopics, now: StudyMoment) {
-        (self.curriculum, self.history, self.mistakes, self.lessonTopics, self.now) = (curriculum, history, mistakes, lessonTopics, now)
+    public init(mistakes: MistakeLog, lessonTopics: TopicStrengths.LessonTopics, now: StudyMoment) {
+        (self.mistakes, self.lessonTopics, self.now) = (mistakes, lessonTopics, now)
     }
 
     /// `strengths` are those Progress shows, with today's answers. `goal` is the exam of the open goal that the item counts towards.
-    /// The reasons are tried in the order the planner goes by.
-    public func reason(for item: WeekItem, _ strengths: TopicStrengths, goal: String?) -> Reason {
+    /// `canCheck` is whether a check-up has anything to ask. The reasons are tried in the order the planner goes by.
+    /// It runs with every screen update, so it never goes through the history.
+    public func reason(for item: WeekItem, _ strengths: TopicStrengths, goal: String?, canCheck: Bool) -> Reason {
         let more = " It’s still here if you want more practice."
-        guard let id = item.activity.topicID else {
-            let isNeeded = strengths.standings.contains { $0.strength == .notEnough }
-            return Reason(text: isNeeded ? Self.checkUp : "Every topic has enough answers now." + more, isNeeded: isNeeded)
-        }
+        guard let id = item.activity.topicID else { return Reason(text: canCheck ? Self.checkUp : Self.nothingToCheck, isNeeded: canCheck) }
         guard let standing = strengths.standings.first(where: { $0.id == id }) else { return Reason(text: item.why, isNeeded: true) }
         if standing.strength == .needsWork || standing.examMistakes > 0 { return Reason(text: weak(standing).why, isNeeded: true) }
-        if standing.strength == .notEnough, let lesson = logged(1...Self.recentDays).first(where: { $0.id == id }) { return Reason(text: Self.logged(lesson.moment), isNeeded: true) }
+        if standing.strength == .notEnough, let lesson = logged(standing) { return Reason(text: Self.logged(lesson), isNeeded: true) }
         if let goal { return Reason(text: Self.goal(goal), isNeeded: true) }
         // Hiding questions can take the label away too, and that is no improvement.
         let answered = standing.lastAnswered.map { now.days(since: $0) <= 0 } ?? false
         if answered, standing.strength != .notEnough, item.why.hasPrefix(Self.missed) { return Reason(text: "You’ve improved on this today." + more, isNeeded: false) }
-        let isWorkedOn = answered || logged(0...0).contains { $0.id == id }
+        let isWorkedOn = answered || standing.lessons.last.map { now.days(since: $0) <= 0 } ?? false
         return Reason(text: (isWorkedOn ? "You’ve worked on this today." : "You don’t have to do this one now.") + more, isNeeded: false)
     }
 
@@ -224,15 +225,8 @@ public struct WeekReasons: Sendable {
         return (isGap ? "You didn’t know this on \(exam)." : "You had a reasoning slip on this in \(exam).", isGap)
     }
 
-    /// Broad topics of lessons logged this many days ago, the latest first.
-    func logged(_ days: ClosedRange<Int>) -> [(id: String, moment: StudyMoment)] {
-        let studied = Dictionary(curriculum.topics.map { ($0.id, $0) }) { first, _ in first }
-        return history.entries.reversed().compactMap { entry in
-            let observation = entry.observation
-            guard observation.body == .exposure, days.contains(now.days(since: observation.occurred)) else { return nil }
-            return lessonTopics.broadTopic(of: studied[observation.topicID] ?? Topic(id: observation.topicID)).map { ($0, observation.occurred) }
-        }
-    }
+    /// The latest lesson logged on a topic lately, before today.
+    func logged(_ standing: TopicStrengths.Standing) -> StudyMoment? { standing.lessons.last { (1...Self.recentDays).contains(now.days(since: $0)) } }
 }
 
 extension CardSchedule {

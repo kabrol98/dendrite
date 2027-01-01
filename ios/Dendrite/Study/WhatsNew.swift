@@ -60,13 +60,13 @@ final class WhatsNewModel {
     private var record: WhatsNewRecord?
 
     /// Make it before she can do anything, since a first launch is told from an update by what is saved.
-    init(study: StudyModel, tour: TourModel, sets: [WhatsNew] = WhatsNew.released, hasStudied: () -> Bool) {
+    init(study: StudyModel, tour: TourModel, sets: [WhatsNew] = WhatsNew.released) {
         (self.study, self.tour, self.sets, generation) = (study, tour, sets, study.generation)
         let saved, place: Data?
         do { (saved, place) = (try study.store.setting(Self.key), try study.store.setting(TourModel.key)) } catch { return }
         // A damaged one counts as empty, so at worst she sees a set again.
         record = saved.flatMap { try? JSONDecoder().decode(WhatsNewRecord.self, from: $0) } ?? WhatsNewRecord()
-        if saved == nil, place == nil, !hasStudied() { save { ($0.installed, $0.isNew) = (Set(sets.map(\.id)), true) } }
+        if saved == nil, place == nil, study.isFirstLaunch { save { ($0.installed, $0.isNew) = (Set(sets.map(\.id)), true) } }
     }
 
     /// Everything, for Profile. The newest comes first.

@@ -267,7 +267,7 @@ struct WeekPage: View {
                         name.accessibilityAddTraits(.isHeader)
                         if let text = load(day) { Text(text).font(.subheadline).foregroundStyle(Color.quiet) }
                         if day.items.isEmpty { Text(week.emptyText(day)).foregroundStyle(Color.quiet).padding(.vertical, 6) }
-                        RowStack(items: week.rows(day.items, isToday: false)) { row in WeekItemRow(week: week, row: row) }
+                        RowStack(items: week.rows(day.items, isToday: false, on: day.day)) { row in WeekItemRow(week: week, row: row) }
                     }
                 }
                 if day.id != days.last?.id { Color.line.frame(height: 1) }

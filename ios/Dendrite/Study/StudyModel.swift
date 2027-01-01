@@ -92,6 +92,8 @@ final class StudyModel {
     /// Changes when all data is erased or replaced, so screens drop what they hold. Work that can finish later
     /// must compare it before saving.
     private(set) var generation = 0
+    /// There was nothing saved when it opened, not even by an earlier version that she only looked at.
+    @ObservationIgnored private(set) var isFirstLaunch = false
     @ObservationIgnored let now: () -> StudyMoment
     /// What is on each open pad right now, by its key. Saved ink can be older if saving failed.
     @ObservationIgnored var openInk: [String: @MainActor () -> Data?] = [:]
@@ -146,14 +148,16 @@ final class StudyModel {
 
     /// Adds topics, cards and questions this version needs and keeps every edit already made.
     private func prepare() throws {
-        try Self.addMissing(to: store, cards, starter)
+        isFirstLaunch = try Self.addMissing(to: store, cards, starter)
         preferences = Self.load("preferences", from: store) ?? Preferences()
         discussed = Self.load(Self.discussedKey, from: store) ?? Discussions()
         missedDrills = Self.load(MissedDrill.key, from: store) ?? [:]
         try refresh()
     }
 
-    private static func addMissing(to store: any StudyStore, _ cards: RecallCards, _ starter: StarterBank?) throws {
+    /// True if there were no topics, which every version saves when it first opens.
+    @discardableResult
+    private static func addMissing(to store: any StudyStore, _ cards: RecallCards, _ starter: StarterBank?) throws -> Bool {
         var saved = try store.snapshot().curriculum
         let isNew = saved.topics.isEmpty
         let known = Set(saved.topics.map(\.id))
@@ -171,6 +175,7 @@ final class StudyModel {
         try store.saveCards((cards.aminoAcids?.cards ?? []) + (cards.groups?.cards ?? []))
         // Study history, chats and backups must open even if the question bank cannot be updated. The next launch tries again.
         if let starter { try? store.saveStarterQuestions(starter.questions) }
+        return isNew
     }
 
     private func refresh() throws { show(try store.snapshot()) }

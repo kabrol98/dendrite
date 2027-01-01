@@ -37,6 +37,13 @@ public enum CheckUp {
         return chosen
     }
 
+    /// Whether `questions` would find any.
+    public static func canAsk(_ strengths: TopicStrengths, _ bank: QuestionBank, at now: StudyMoment) -> Bool {
+        let topics = Set(strengths.standings.filter { $0.strength == .notEnough }.map(\.id))
+        return bank.unused.contains { topics.contains($0.topicID) }
+            || bank.reviews(at: now).contains { $0.isDue && $0.question.passageID == nil && topics.contains($0.question.topicID) }
+    }
+
     /// What the answers say about a topic, by its label. Never by the check-up's one answer alone.
     public enum Verdict: CaseIterable, Sendable { case needsWork, gettingThere, fine, notEnough }
 

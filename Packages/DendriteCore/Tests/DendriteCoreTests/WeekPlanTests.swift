@@ -419,8 +419,9 @@ private func ids(_ plan: WeekPlan) -> [[String]] { plan.days.map { $0.items.map(
     }
     private func reason(_ item: WeekItem, _ evidence: Evidence, at now: StudyMoment, goal: String? = nil) throws -> WeekReasons.Reason {
         let source = try source(evidence, at: now)
-        return WeekReasons(curriculum: source.curriculum, history: source.history, mistakes: source.mistakes, lessonTopics: .init(source.syllabus), now: now)
-            .reason(for: item, try evidence.strengths(), goal: goal)
+        let strengths = try evidence.strengths()
+        return WeekReasons(mistakes: source.mistakes, lessonTopics: .init(source.syllabus), now: now)
+            .reason(for: item, strengths, goal: goal, canCheck: CheckUp.canAsk(strengths, source.bank, at: now))
     }
     private static let more = " It’s still here if you want more practice."
 
@@ -482,7 +483,7 @@ private func ids(_ plan: WeekPlan) -> [[String]] { plan.days.map { $0.items.map(
         let topics = try evidence.strengths().standings.map(\.id)
         evidence.questions = topics.flatMap { topic in (1...5).map { sum("\(topic)\($0)", topic: topic) } }
         evidence.session(noon(1), right: evidence.questions.map(\.id))
-        #expect(try reason(item, evidence, at: noon(3)) == .init(text: "Every topic has enough answers now." + Self.more, isNeeded: false))
+        #expect(try reason(item, evidence, at: noon(3)) == .init(text: WeekReasons.nothingToCheck, isNeeded: false))
     }
 
     @Test func nothingSavedMeansNothingPlanned() throws {
