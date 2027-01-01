@@ -30,7 +30,7 @@ enum TodayStep: Equatable {
     }
 
     /// The first lesson is the one to start with, and the one whose next step counts once it is finished.
-    /// - Parameter open: what she left unfinished, the latest first. It goes ahead of everything, except around a practice exam.
+    /// - Parameter open: what she left unfinished and opened today or yesterday, the latest first. It goes ahead of everything, except around a practice exam.
     @MainActor static func next(lessons: [TutorModel], sessions: PracticeModel, plan: RecallPlan, examLog: ExamLogPrompt, open: [OpenWork] = []) -> TodayStep {
         if sessions.isInTimedSection { return .timedSection }
         if let latest = open.first, !examLog.isExamDayOrDayAfter { return .continuing(latest) }

@@ -20,7 +20,7 @@ For factual recall, use stable cards per concept, direction and skill. For the f
 Today shows one main suggestion. It is the first of these that applies, worked out each time by `TodayStep.next`:
 
 1. **An open [timed section](tasks/010-timed-sections.md).** It fills the screen, so Today normally isn't seen before it ends.
-2. **Whatever she left unfinished:** a study session, recall on a topic, the daily review, a passage, a guided lesson, an older lesson or work on a gap. If there are several, the one she opened last (`OpenWorkModel`). On a practice exam day and the day after, this point is skipped.
+2. **Whatever she left unfinished:** a study session, recall on a topic, the daily review, a passage, a guided lesson, an older lesson or work on a gap. Only what she last opened today or yesterday counts, and the latest comes first (`OpenWorkModel`). Older work waits under Jump back in. On a practice exam day and the day after, this point is skipped.
 3. **An open study session.** Only one can be open, so nothing else can start until it is finished.
 4. **A practice exam to log**, from the exam's own day until she logs one missed question, says "No thanks" or two weeks pass. Only the latest exam taken counts. An exam moved to another day asks again.
 5. **Missed questions that are due**, all of them in one review across topics.

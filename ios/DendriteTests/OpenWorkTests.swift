@@ -25,7 +25,7 @@ import Testing
         return models
     }
     private func step(_ models: ScreenModels) -> TodayStep {
-        .next(lessons: models.lessons, sessions: models.practice, plan: models.plan, examLog: models.examLog, open: models.openWork.all)
+        .next(lessons: models.lessons, sessions: models.practice, plan: models.plan, examLog: models.examLog, open: models.openWork.recent)
     }
     private func beginLesson(_ models: ScreenModels, _ topic: String) throws {
         let lesson = try #require(models.guided.lesson(on: topic)), model = try #require(models.guided.model(lesson.id))
@@ -97,6 +97,37 @@ import Testing
         models = try await launch()
         let keys = models.openWork.all.map(\.key)
         #expect(keys == ["passage", "guided.lesson.enzymes"])
+        #expect(models.openWork.recent.isEmpty && models.openWork.waiting(besides: step(models)).map(\.key) == keys, "only under Jump back in")
+    }
+
+    @Test func workGoesFirstOnlyTheDayItWasOpenedAndTheNext() async throws {
+        var models = try await launch()
+        let lesson = OpenWork.guidedLesson("lesson.enzymes")
+        clock.advance(minutes: 8 * 60 + 59) // From 15:00 to 23:59.
+        try beginLesson(models, "enzymes")
+        // Two minutes later it is the next day, and a day after that the last moment it goes first has passed.
+        clock.advance(minutes: 2)
+        #expect(step(models) == .open(lesson))
+        clock.advance(minutes: 60 * 24 - 3)
+        models = try await launch()
+        #expect(step(models) == .open(lesson), "the last minute of the next day")
+        clock.advance(minutes: 2)
+        models = try await launch()
+        #expect(step(models) != .open(lesson) && models.openWork.recent.isEmpty)
+        #expect(models.openWork.waiting(besides: step(models)) == [lesson])
+        // Opening it again is enough, though it was the last one opened.
+        models.openWork.opened(.guidedLesson("lesson.enzymes"))
+        #expect(step(models) == .open(lesson))
+    }
+
+    @Test func anOpenStudySessionIsNeverLeftOutOfTheRows() async throws {
+        let models = try await launch()
+        models.practice.start("enzymes", .five)
+        models.openWork.opened(.practice)
+        for topic in ["enzymes", "protein_structure", "fluids", "circuits"] { try beginLesson(models, topic) }
+        #expect(models.openWork.all.last == .session(topicID: "enzymes"))
+        let rows = models.openWork.waiting(besides: step(models)).map(\.key)
+        #expect(rows == ["session", "guided.lesson.fluids", "guided.lesson.protein_structure"])
     }
 
     @Test func aPracticeExamKeepsItsOwnRuleThatDayAndTheNext() async throws {
@@ -112,6 +143,7 @@ import Testing
         }
         clock.advance(days: 1)
         models.exams.refresh()
+        models.openWork.opened(.guidedLesson("lesson.enzymes"))
         #expect(step(models) == open, "two days after")
     }
 }

@@ -70,7 +70,7 @@ struct TodayView: View {
     private var stacksArt: Bool { width == .compact || type.isAccessibilitySize }
 
     /// Works through every question and card, so read it once per screen update.
-    private var step: TodayStep { .next(lessons: lessons, sessions: sessions, plan: plan, examLog: examLog, open: openWork.all) }
+    private var step: TodayStep { .next(lessons: lessons, sessions: sessions, plan: plan, examLog: examLog, open: openWork.recent) }
 
     private func hero(_ step: TodayStep) -> some View {
         let heroText = heroText(step)
@@ -230,11 +230,9 @@ struct TodayView: View {
         return rows
     }
 
-    /// What else is unfinished, an open study session before the latest of the rest, then topics. The daily review has its own card, and work on a gap is in Your week.
+    /// What else is unfinished, an open study session before the latest of the rest, then topics.
     private func jumpBackIn(_ step: TodayStep) -> some View {
-        let waiting = openWork.all.filter { TodayStep.continuing($0) != step }
-        // No study session can start before the open one is finished, so that one is never left out.
-        let open = (waiting.filter(\.isSession) + waiting.filter { !$0.isSession }).compactMap(row).prefix(3)
+        let open = openWork.waiting(besides: step).compactMap(row)
         let recalled = session.isPaused ? session.round.topicID : nil
         let topics = catalog.suggested(3 - open.count, except: recalled).map { topic in
             Row(title: topic.name, detail: catalog.detail(topic.id), icon: topic.subject.icon, color: topic.subject.color) { navigation.openTopic(topic.id) }

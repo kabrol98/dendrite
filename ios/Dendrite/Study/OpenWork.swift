@@ -59,7 +59,13 @@ final class OpenWorkModel {
     private let review: RecallSession
     private let recall: RecallSession
     /// Which screens were opened, the latest first. Whether their work is still open is asked each time.
-    private var opened: [String]
+    private var opened: [Opened]
+
+    private struct Opened: Codable {
+        let key: String
+        /// `yyyy-MM-dd`
+        let day: String
+    }
 
     init(study: StudyModel, sessions: PracticeModel, passages: PassageModel, guided: GuidedLessonShelf, lessons: [TutorModel], gaps: GapModel, review: RecallSession, recall: RecallSession) {
         (self.study, self.sessions, self.passages, self.guided, self.lessons, self.gaps, self.review, self.recall) = (study, sessions, passages, guided, lessons, gaps, review, recall)
@@ -69,8 +75,9 @@ final class OpenWorkModel {
 
     /// If it can't be saved, only the order is off next time, so nothing is reported.
     func opened(_ screen: Navigation.Screen?) {
-        guard let key = OpenWork.key(screen), opened.first != key, study.generation == generation else { return }
-        opened = Array(([key] + opened.filter { $0 != key }).prefix(20))
+        let day = study.now().localDay.description
+        guard let key = OpenWork.key(screen), opened.first?.key != key || opened.first?.day != day, study.generation == generation else { return }
+        opened = Array(([Opened(key: key, day: day)] + opened.filter { $0.key != key }).prefix(20))
         if let data = try? JSONEncoder().encode(opened) { try? study.store.saveSetting(Self.key, data) }
     }
 
@@ -84,7 +91,23 @@ final class OpenWorkModel {
         if let gap = gaps.open { open.append(.gap(topicID: gap.topicID)) }
         open += guided.open.map { .guidedLesson($0.id) }
         open += lessons.filter { $0.progress.hasStarted && !$0.isAtEnd }.map { .lesson($0.lesson) }
-        let places = Dictionary(uniqueKeysWithValues: opened.enumerated().map { ($0.element, $0.offset) })
+        let places = Dictionary(uniqueKeysWithValues: opened.enumerated().map { ($0.element.key, $0.offset) })
         return open.enumerated().sorted { a, b in (places[a.element.key] ?? .max, a.offset) < (places[b.element.key] ?? .max, b.offset) }.map(\.element)
+    }
+
+    /// What she last opened today or yesterday, the latest first. Only this goes ahead of everything else on Today.
+    var recent: [OpenWork] {
+        let today = study.now().localDay
+        let keys = Set(opened.filter { LocalDay($0.day).map { today.days(since: $0) <= 1 } == true }.map(\.key))
+        return all.filter { keys.contains($0.key) }
+    }
+
+    /// For "Jump back in": the rest. No study session can start before the open one is finished, so that one comes first and is never
+    /// left out. The daily review has its own card, and work on a gap is in Your week.
+    func waiting(besides step: TodayStep) -> [OpenWork] {
+        let rest = all.filter { work in
+            switch work { case .review, .gap: false; default: TodayStep.continuing(work) != step }
+        }
+        return Array((rest.filter(\.isSession) + rest.filter { !$0.isSession }).prefix(3))
     }
 }
