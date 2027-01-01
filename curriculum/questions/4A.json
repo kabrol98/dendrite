@@ -257,7 +257,7 @@
       },
       "key": "d",
       "hint": "Find the direction of motion first. Then ask which way the velocity is changing.",
-      "explanation": "The elevator moves down, so its velocity is negative. When an object slows, its acceleration points opposite to its motion, which here is up, or positive. Calling the acceleration negative because the elevator is slowing confuses losing speed with a negative direction.",
+      "explanation": "The elevator moves down, so its velocity is negative. When an object slows along a straight line, its acceleration points opposite to its motion, which here is up, or positive. Calling the acceleration negative because the elevator is slowing confuses losing speed with a negative direction.",
       "sources": [
         "os_phys_2_4"
       ]
@@ -584,12 +584,12 @@
       "options": {
         "a": "Friction does twice as much work, and gravity does none",
         "b": "Friction does the same work, and gravity does twice as much",
-        "c": "Friction and gravity each do twice as much work",
+        "c": "Friction does twice as much work, and gravity does negative work",
         "d": "Friction and gravity each do the same work as before"
       },
       "key": "a",
       "hint": "For which of these forces does the work depend only on where the crate starts and ends?",
-      "explanation": "Friction always acts against the motion, so its work is negative, and the size of that work grows with the length of the path. Gravity is conservative: its work depends only on the change in height, and here that is zero on both routes. Friction isn't conservative, so sharing the same start and end points doesn't make its work equal.",
+      "explanation": "On this stationary floor, kinetic friction acts against the crate's motion, so its work is negative, and the size of that work grows with the length of the path. Gravity is conservative: its work depends only on the change in height, and here that is zero on both routes. Friction isn't conservative, so sharing the same start and end points doesn't make its work equal.",
       "sources": [
         "os_phys_7_5",
         "os_phys_7_4",
@@ -737,7 +737,7 @@
       },
       "key": "d",
       "hint": "Separate two things: the motion of the disturbance and the motion of the material.",
-      "explanation": "The end was moved along the spring, so the disturbance runs along the same line as the pulse. That makes this a longitudinal wave, and each coil moves forward and back. The pulse carries energy to the far end, but the coils themselves aren't carried along. Sideways motion would make a transverse wave.",
+      "explanation": "The end was moved along the spring, so each coil moves parallel to the direction the pulse travels. That makes this a longitudinal wave, and each coil moves forward and back. The pulse carries energy to the far end, but the coils themselves aren't carried along. Sideways motion would make a transverse wave.",
       "sources": [
         "os_phys_16_9"
       ]
@@ -1424,7 +1424,7 @@
         "d": "26 m"
       },
       "key": "a",
-      "hint": "How far does the cart move in each second? What is the pattern in those numbers?",
+      "hint": "What is the change in position in each second? What is the pattern in those numbers?",
       "explanation": "In the first three seconds the cart moves 6, 4 and 2 m. Each displacement is 2 m less than the last, as constant acceleration requires, so the next two are 0 and −2 m. The cart slows to a stop at 3.5 s, at 22.25 m, and turns back. At 4 s it passes 22 m again, now moving backward, and at 5 s it is at 22 − 2 = 20 m. The value 22 m is tempting because the position is the same at 3 s and 4 s, but the cart isn’t at rest at either time.",
       "sources": [
         "os_phys_2_4",
@@ -1646,7 +1646,7 @@
       },
       "key": "a",
       "hint": "Take the trip in two halves. For each force, does the sign of its work change on the way back?",
-      "explanation": "Gravity does −60 J on the way up and +60 J on the way down, which adds to zero. Friction always points against the motion, so it does −50 J each way, −100 J in all. Friction’s direction does reverse, but so does the motion, so its work stays negative and doesn’t cancel. This is what separates a conservative force from a nonconservative one.",
+      "explanation": "Gravity does −60 J on the way up and +60 J on the way down, which adds to zero. On this fixed ramp, friction points against the motion on both legs, so it does −50 J each way, −100 J in all. Friction’s direction does reverse, but so does the motion, so its work stays negative and doesn’t cancel. This is what separates a conservative force from a nonconservative one.",
       "sources": [
         "os_phys_7_5",
         "os_phys_7_4"
