@@ -132,18 +132,18 @@
         "scenario": "A reaction follows rate = k[A][B]. Two flasks at the same temperature each start with A at 0.20 M and B at 0.10 M. Right away, an equal volume of water at that temperature is mixed into flask 2.",
         "prompt": "Just after the mixing, how does the rate in flask 2, in M/s, compare with the rate in flask 1?",
         "options": {
-          "a": "It is half, because everything is half as concentrated",
-          "b": "It is one-fourth, because k falls to one-fourth",
+          "a": "It is the same, because k is the same",
+          "b": "It is half, because everything is half as concentrated",
           "c": "It is one-fourth, because [A] and [B] both halve",
-          "d": "It is the same, because k is the same"
+          "d": "It is one-fourth, because k falls to one-fourth"
         },
         "key": "c",
         "hint": "Write the new [A] and the new [B]. Then put both of them into the rate law.",
         "replies": {
-          "a": "Not quite. Both concentrations are halved, and that’s the point. How many of them are in this rate law?",
-          "b": "Not quite. What can change k? Did anything here change the temperature, or the path of the reaction?",
+          "a": "Not quite. You’re right about k. But the rate also depends on [A] and [B]. What did the water do to them?",
+          "b": "Not quite. Both concentrations are halved, and that’s the point. How many of them are in this rate law?",
           "c": "Yes. Flask 2 now has 0.10 M A and 0.050 M B. Each concentration brings in a factor of one-half, and k is the same in both flasks.",
-          "d": "Not quite. You’re right about k. But the rate also depends on [A] and [B]. What did the water do to them?"
+          "d": "Not quite. What can change k? Did anything here change the temperature, or the path of the reaction?"
         }
       }
     },
@@ -165,18 +165,18 @@
         "id": "lesson.reaction_kinetics.equal_rates_unequal_flasks",
         "prompt": "Two flasks hold the same reaction, with rate = k[A]. Flask 1 has a catalyst and 0.10 M A. Flask 2 has no catalyst and 0.40 M A. Both are at the same temperature, and right now both react at the same rate. Which has the larger k?",
         "options": {
-          "a": "Neither, because the same rate means the same k",
-          "b": "Flask 1, and its k is 4 times as large",
-          "c": "Flask 2, and its k is 4 times as large",
-          "d": "Flask 1, and its k is 16 times as large"
+          "a": "Flask 2, and its k is 4 times as large",
+          "b": "Flask 1, and its k is 16 times as large",
+          "c": "Neither, because the same rate means the same k",
+          "d": "Flask 1, and its k is 4 times as large"
         },
-        "key": "b",
+        "key": "d",
         "hint": "k × [A] comes to the same number in both flasks. So if [A] is smaller in one, what must k be?",
         "replies": {
-          "a": "Not quite. The rate is k times [A]. Is [A] the same in the two flasks?",
-          "b": "Yes. Flask 1 keeps up with only one-fourth as much A, so its k must be 4 times as large. That is the catalyst at work.",
-          "c": "Not quite. Flask 2 has 4 times as much A, and yet it’s no faster. What does that say about its k?",
-          "d": "Not quite. That would fit a rate law with [A] squared. Write k × [A] for each flask, and set the two equal."
+          "a": "Not quite. Flask 2 has 4 times as much A, and yet it’s no faster. What does that say about its k?",
+          "b": "Not quite. That would fit a rate law with [A] squared. Write k × [A] for each flask, and set the two equal.",
+          "c": "Not quite. The rate is k times [A]. Is [A] the same in the two flasks?",
+          "d": "Yes. Flask 1 keeps up with only one-fourth as much A, so its k must be 4 times as large. That is the catalyst at work."
         }
       }
     },
@@ -226,18 +226,18 @@
         },
         "prompt": "What was done to flask 2?",
         "options": {
-          "a": "Water was added, which cut [A] in half at once",
-          "b": "More A was added, which raised the rate",
-          "c": "Product was taken out, which raised the rate",
-          "d": "It was warmed, which made k larger"
+          "a": "More A was added, which raised the rate",
+          "b": "Water was added, which cut [A] in half at once",
+          "c": "It was warmed, which made k larger",
+          "d": "Product was taken out, which raised the rate"
         },
-        "key": "d",
+        "key": "c",
         "hint": "For flask 2, find the fraction of A left over each 10 minutes: from 10 to 20, and then from 20 to 30.",
         "replies": {
-          "a": "Not quite. That fits the reading at 20 minutes. Afterward, though, flask 2 would again lose half every 10 minutes. Does it?",
-          "b": "Not quite. That would push [A] up at first, and the fraction lost in 10 minutes would be the same as before. What do the readings show?",
-          "c": "Not quite. The products of this reaction don’t affect its rate. What does?",
-          "d": "Yes. After the change, only one-fourth is left every 10 minutes, where it used to be one-half. That holds from 10 to 20 and from 20 to 30, so k has become larger and has stayed so."
+          "a": "Not quite. That would push [A] up at first, and the fraction lost in 10 minutes would be the same as before. What do the readings show?",
+          "b": "Not quite. That fits the reading at 20 minutes. Afterward, though, flask 2 would again lose half every 10 minutes. Does it?",
+          "c": "Yes. After the change, only one-fourth is left every 10 minutes, where it used to be one-half. That holds from 10 to 20 and from 20 to 30, so k has become larger and has stayed so.",
+          "d": "Not quite. The products of this reaction don’t affect its rate. What does?"
         }
       }
     }
@@ -259,18 +259,18 @@
         "scenario": "An ester reacts with hydroxide in water: rate = k[ester][OH⁻]. The reaction is started at pH 11, and then again at pH 12. The ester concentration and the temperature are the same both times.",
         "prompt": "How do the starting rate and k at pH 12 compare with those at pH 11?",
         "options": {
-          "a": "Both are 10 times as large",
-          "b": "Both are the same, because [ester] is the same",
-          "c": "The rate is 10 times as large, and k is the same",
-          "d": "The rate is the same, and k is 10 times as large"
+          "a": "Both are the same, because [ester] is the same",
+          "b": "The rate is the same, and k is 10 times as large",
+          "c": "Both are 10 times as large",
+          "d": "The rate is 10 times as large, and k is the same"
         },
-        "key": "c",
+        "key": "d",
         "hint": "Find out how much [OH⁻] changes when the pH goes up by 1. Which part of the rate law is that?",
         "replies": {
-          "a": "Not quite. In this rate law, [OH⁻] is written separately from k. Take the two parts one at a time: what changed, and what can change k?",
-          "b": "Not quite. [ester] is the same, but it isn’t the only concentration in the rate law. What happens to the other one?",
-          "c": "Yes. One pH unit means 10 times as much OH⁻, so k[ester][OH⁻] is 10 times as large. The temperature and the path are the same, so k is too.",
-          "d": "Not quite. Look at k[ester][OH⁻] at each pH. What does more OH⁻ do to it, and what can change k?"
+          "a": "Not quite. [ester] is the same, but it isn’t the only concentration in the rate law. What happens to the other one?",
+          "b": "Not quite. Look at k[ester][OH⁻] at each pH. What does more OH⁻ do to it, and what can change k?",
+          "c": "Not quite. In this rate law, [OH⁻] is written separately from k. Take the two parts one at a time: what changed, and what can change k?",
+          "d": "Yes. One pH unit means 10 times as much OH⁻, so k[ester][OH⁻] is 10 times as large. The temperature and the path are the same, so k is too."
         }
       }
     },
@@ -284,18 +284,18 @@
         "id": "lesson.reaction_kinetics.make_up_for_the_cold",
         "prompt": "A reaction follows rate = k[A]². Cooling it makes k one-fourth as large. How large must [A] be, compared with before, to get the old rate back?",
         "options": {
-          "a": "2 times as large",
-          "b": "4 times as large",
-          "c": "16 times as large",
-          "d": "No [A] is large enough, because k is smaller"
+          "a": "4 times as large",
+          "b": "No [A] is large enough, because k is smaller",
+          "c": "2 times as large",
+          "d": "16 times as large"
         },
-        "key": "a",
+        "key": "c",
         "hint": "[A]² has to make up for the smaller k. By what factor must [A]² grow? Then find the factor for [A].",
         "replies": {
-          "a": "Yes. [A]² must be 4 times as large to cancel the smaller k, so [A] must be 2 times as large. The rate is back, but k is still one-fourth of what it was.",
-          "b": "Not quite. Check what 4 times as much A does to [A]². Is that more than you need?",
-          "c": "Not quite. That would be the change in [A]² if [A] grew 4 times. Work backward from the factor you need.",
-          "d": "Not quite. k stays small, but the rate has another part. Can a larger [A] make up for it?"
+          "a": "Not quite. Check what 4 times as much A does to [A]². Is that more than you need?",
+          "b": "Not quite. k stays small, but the rate has another part. Can a larger [A] make up for it?",
+          "c": "Yes. [A]² must be 4 times as large to cancel the smaller k, so [A] must be 2 times as large. The rate is back, but k is still one-fourth of what it was.",
+          "d": "Not quite. That would be the change in [A]² if [A] grew 4 times. Work backward from the factor you need."
         }
       }
     }

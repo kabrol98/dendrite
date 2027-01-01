@@ -96,18 +96,18 @@
         "scenario": "Two cells use the same metal and its ion, with the same volumes and at the same temperature. Cell 1 has 1.0 M on one side and 0.10 M on the other. Cell 2 has 0.010 M and 0.0010 M.",
         "prompt": "Which cell has the higher voltage at the start?",
         "options": {
-          "a": "Cell 1, because its solutions hold more ions",
-          "b": "Cell 1, because its concentrations differ by more",
-          "c": "Cell 2, because its solutions are more dilute",
-          "d": "Neither, because both ratios are ten to one"
+          "a": "Neither, because both ratios are ten to one",
+          "b": "Cell 1, because its solutions hold more ions",
+          "c": "Cell 1, because its concentrations differ by more",
+          "d": "Cell 2, because its solutions are more dilute"
         },
-        "key": "d",
+        "key": "a",
         "hint": "For each cell, divide the stronger concentration by the weaker one.",
         "replies": {
-          "a": "Not quite. More ions let a cell move more electrons before it runs down. But voltage is about the energy for each electron that moves. How many times do the concentrations differ in each cell?",
-          "b": "Not quite. The difference is larger: 0.90 M against 0.0090 M. But the voltage doesn't depend on a subtraction. Divide instead.",
-          "c": "Not quite. Being dilute doesn't raise the voltage if both sides are. Compare the stronger side with the weaker one in each cell.",
-          "d": "Yes. In both cells the weaker solution is ten times more dilute. So each electron gives up the same energy and the voltages match. Cell 1 can move more electrons in all, because it holds more ions."
+          "a": "Yes. In both cells the weaker solution is ten times more dilute. So each electron gives up the same energy and the voltages match. Cell 1 can move more electrons in all, because it holds more ions.",
+          "b": "Not quite. More ions let a cell move more electrons before it runs down. But voltage is about the energy for each electron that moves. How many times do the concentrations differ in each cell?",
+          "c": "Not quite. The difference is larger: 0.90 M against 0.0090 M. But the voltage doesn't depend on a subtraction. Divide instead.",
+          "d": "Not quite. Being dilute doesn't raise the voltage if both sides are. Compare the stronger side with the weaker one in each cell."
         }
       }
     },
@@ -304,17 +304,17 @@
         "prompt": "A concentration cell has 0.50 M and 0.050 M solutions of an ion with a 1+ charge. It gives 0.059 V. Which change would triple the voltage?",
         "options": {
           "a": "Diluting the 0.050 M solution to a hundredth",
-          "b": "Diluting the 0.050 M solution to a third",
-          "c": "Using three times as much of both solutions",
-          "d": "Diluting both solutions to a hundredth"
+          "b": "Using three times as much of both solutions",
+          "c": "Diluting both solutions to a hundredth",
+          "d": "Diluting the 0.050 M solution to a third"
         },
         "key": "a",
         "hint": "How many steps is 0.059 V when n is 1? How many would triple it, and what ratio gives that many?",
         "replies": {
           "a": "Yes. The weaker solution becomes 0.00050 M, so the ratio goes from 10 to 1,000. That is three steps instead of one. Tripling the ratio would add only about half a step.",
-          "b": "Not quite. This triples the ratio, from 10 to 30. But that is less than one more factor of ten. How many steps do you need in all?",
-          "c": "Not quite. This lets the cell move more electrons in all. But what does it do to the ratio of the concentrations?",
-          "d": "Not quite. Both concentrations change, so look at the ratio. Is it any different from before?"
+          "b": "Not quite. This lets the cell move more electrons in all. But what does it do to the ratio of the concentrations?",
+          "c": "Not quite. Both concentrations change, so look at the ratio. Is it any different from before?",
+          "d": "Not quite. This triples the ratio, from 10 to 30. But that is less than one more factor of ten. How many steps do you need in all?"
         }
       }
     }

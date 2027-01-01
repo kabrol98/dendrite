@@ -107,18 +107,18 @@
         "id": "lesson.circuits.move_the_meter",
         "prompt": "A battery, a 5 Ω resistor and a 10 Ω resistor form a single loop, in that order. A good current meter between the battery and the 5 Ω resistor reads 0.30 A. What would it read between the two resistors, and what if the resistors traded places?",
         "options": {
-          "a": "Less than 0.30 A between them, and a new value after the trade",
+          "a": "0.30 A between them, and still 0.30 A after the trade",
           "b": "Less than 0.30 A between them, and the same value after the trade",
-          "c": "0.30 A between them, and a new value after the trade",
-          "d": "0.30 A between them, and still 0.30 A after the trade"
+          "c": "Less than 0.30 A between them, and a new value after the trade",
+          "d": "0.30 A between them, and a new value after the trade"
         },
-        "key": "d",
+        "key": "a",
         "hint": "Two questions. Does any charge go missing on the way? Does the trade change the total resistance?",
         "replies": {
-          "a": "Not quite. This would mean that the first resistor keeps some charge. Where would that charge go, second after second?",
+          "a": "Yes. All the charge that enters a resistor leaves it again, so the reading is the same everywhere in the loop. The trade doesn't change the total of 15 Ω, and it is the total that sets the current. No part comes “first.”",
           "b": "Not quite. This has the first resistor use up some of the current. Can less charge leave a resistor each second than enters it?",
-          "c": "Not quite. This has the order of the resistors matter. What sets the size of the current in a loop? Does trading places change it?",
-          "d": "Yes. All the charge that enters a resistor leaves it again, so the reading is the same everywhere in the loop. The trade doesn't change the total of 15 Ω, and it is the total that sets the current. No part comes “first.”"
+          "c": "Not quite. This would mean that the first resistor keeps some charge. Where would that charge go, second after second?",
+          "d": "Not quite. This has the order of the resistors matter. What sets the size of the current in a loop? Does trading places change it?"
         }
       }
     },
@@ -145,17 +145,17 @@
         "prompt": "A 9.0 V battery, a fixed 3.0 Ω resistor and a resistor with a dial form a single loop. The dial is turned from 3.0 Ω to 6.0 Ω. What happens to the voltage across the fixed resistor?",
         "options": {
           "a": "It stays at 4.5 V, because that resistor didn't change",
-          "b": "It falls from 4.5 V to 3.0 V, because the current falls",
+          "b": "It rises from 4.5 V to 9.0 V, because the dial blocks the current",
           "c": "It rises from 4.5 V to 6.0 V, because the total resistance rises",
-          "d": "It rises from 4.5 V to 9.0 V, because the dial blocks the current"
+          "d": "It falls from 4.5 V to 3.0 V, because the current falls"
         },
-        "key": "b",
+        "key": "d",
         "hint": "Find the current before and after. Then find the fixed resistor's share each time.",
         "replies": {
           "a": "Not quite. The resistor is the same. But its voltage is current × resistance. What did the dial do to the current?",
-          "b": "Yes. The total goes from 6.0 to 9.0 Ω, so the current falls from 1.5 to 1.0 A. The fixed resistor then gets 1.0 × 3.0 = 3.0 V. Changing one part changes the share of every other part.",
+          "b": "Not quite. If the current were blocked completely, what would 0 A × 3.0 Ω give? Work out the current for the new total.",
           "c": "Not quite. This gives the fixed resistor a larger share when the other one grows. Work out the new current first. Then multiply it by 3.0 Ω.",
-          "d": "Not quite. If the current were blocked completely, what would 0 A × 3.0 Ω give? Work out the current for the new total."
+          "d": "Yes. The total goes from 6.0 to 9.0 Ω, so the current falls from 1.5 to 1.0 A. The fixed resistor then gets 1.0 × 3.0 = 3.0 V. Changing one part changes the share of every other part."
         }
       }
     },
@@ -175,17 +175,17 @@
         "prompt": "Someone connects a 10 Ω resistor in parallel with a second resistor and measures their total resistance. The meter shows 12 Ω. What does this tell you?",
         "options": {
           "a": "The second one is 2 Ω, because the two add up to 12 Ω",
-          "b": "The second one is 14 Ω, because 12 Ω is the average",
-          "c": "Something is wrong, because a second path can't raise the total",
-          "d": "The second one is 60 Ω, because a large one adds a little"
+          "b": "Something is wrong, because a second path can't raise the total",
+          "c": "The second one is 60 Ω, because a large one adds a little",
+          "d": "The second one is 14 Ω, because 12 Ω is the average"
         },
-        "key": "c",
+        "key": "b",
         "hint": "Is it easier or harder for charge to get across when there is a second path? What does that do to the total?",
         "replies": {
           "a": "Not quite. Resistances add when the current has to go through one after the other. Here it has two separate paths. What does a second path do?",
-          "b": "Not quite. Parallel resistances don't average. Think of the current at a fixed voltage: does a second path add some or take some away?",
-          "c": "Yes. However poor the second path is, it lets a little more current through at the same voltage. So the total has to be below 10 Ω, whatever the second one is. A reading of 12 Ω means a wrong connection or a faulty meter.",
-          "d": "Not quite. A 60 Ω path does carry only a little current. But does that little bit make the total current larger or smaller than with 10 Ω alone?"
+          "b": "Yes. However poor the second path is, it lets a little more current through at the same voltage. So the total has to be below 10 Ω, whatever the second one is. A reading of 12 Ω means a wrong connection or a faulty meter.",
+          "c": "Not quite. A 60 Ω path does carry only a little current. But does that little bit make the total current larger or smaller than with 10 Ω alone?",
+          "d": "Not quite. Parallel resistances don't average. Think of the current at a fixed voltage: does a second path add some or take some away?"
         }
       }
     },
@@ -207,18 +207,18 @@
         "scenario": "A 12 V battery feeds a pair of heated gloves through a thin cable. The cable has a resistance of 2.0 Ω and is in series with the gloves. The gloves are in parallel with each other, and each has a steady 4.0 Ω. At first only the left glove is switched on.",
         "prompt": "What happens to the left glove when the right one is switched on?",
         "options": {
-          "a": "It gives the same heat, because parallel parts each get the full 12 V",
-          "b": "It gives more heat, because the battery now delivers more current",
-          "c": "It gives less heat, because the cable now takes a larger share of the voltage",
-          "d": "It gives half the heat, because one battery current is now split in two"
+          "a": "It gives less heat, because the cable now takes a larger share of the voltage",
+          "b": "It gives half the heat, because one battery current is now split in two",
+          "c": "It gives the same heat, because parallel parts each get the full 12 V",
+          "d": "It gives more heat, because the battery now delivers more current"
         },
-        "key": "c",
+        "key": "a",
         "hint": "Find the total resistance before and after, and then the battery's current. How much voltage does the cable take each time?",
         "replies": {
-          "a": "Not quite. The gloves do get the same voltage as each other. But the cable is in the loop too. What is left after the cable's share?",
-          "b": "Not quite. The battery does deliver more. But that current is shared by two gloves. Work out the current through the left one, before and after.",
-          "c": "Yes. The total falls from 2 + 4 = 6 Ω to 2 + 2 = 4 Ω, so the battery's current rises from 2.0 to 3.0 A. The cable's share rises from 4.0 to 6.0 V. The left glove drops from 8.0 to 6.0 V, and its current from 2.0 to 1.5 A.",
-          "d": "Not quite. This keeps the battery's current the same. What does a second path do to the total resistance, and then to that current?"
+          "a": "Yes. The total falls from 2 + 4 = 6 Ω to 2 + 2 = 4 Ω, so the battery's current rises from 2.0 to 3.0 A. The cable's share rises from 4.0 to 6.0 V. The left glove drops from 8.0 to 6.0 V, and its current from 2.0 to 1.5 A.",
+          "b": "Not quite. This keeps the battery's current the same. What does a second path do to the total resistance, and then to that current?",
+          "c": "Not quite. The gloves do get the same voltage as each other. But the cable is in the loop too. What is left after the cable's share?",
+          "d": "Not quite. The battery does deliver more. But that current is shared by two gloves. Work out the current through the left one, before and after."
         }
       }
     }
@@ -241,18 +241,18 @@
         "id": "lesson.circuits.cooler_heated_socks",
         "prompt": "One long wire runs through a heated sock, and a battery holds a steady voltage across it. The sock gives off 6 W, which is too hot. With the same battery, and wire of the same metal and thickness, how long should it be to give 3 W?",
         "options": {
-          "a": "Half as long, because half the wire gives off half the heat",
-          "b": "The same length, because the battery sets the power",
-          "c": "Four times as long, because voltage and current must both halve",
-          "d": "Twice as long, because that halves the current at the same voltage"
+          "a": "Four times as long, because voltage and current must both halve",
+          "b": "Half as long, because half the wire gives off half the heat",
+          "c": "Twice as long, because that halves the current at the same voltage",
+          "d": "The same length, because the battery sets the power"
         },
-        "key": "d",
+        "key": "c",
         "hint": "Work backward: power, current, resistance, length. What does the battery keep the same?",
         "replies": {
-          "a": "Not quite. Less wire sounds like less heat. But what does a shorter wire do to the resistance, and then to the current?",
-          "b": "Not quite. The battery sets the voltage. Power is voltage × current. What sets the current?",
-          "c": "Not quite. Check each change against what the battery does. Then work out how far the power would fall.",
-          "d": "Yes. At a fixed voltage, half the power needs half the current, and that takes twice the resistance. Resistance goes with length, so the wire must be twice as long. At a fixed voltage, more resistance means less power."
+          "a": "Not quite. Check each change against what the battery does. Then work out how far the power would fall.",
+          "b": "Not quite. Less wire sounds like less heat. But what does a shorter wire do to the resistance, and then to the current?",
+          "c": "Yes. At a fixed voltage, half the power needs half the current, and that takes twice the resistance. Resistance goes with length, so the wire must be twice as long. At a fixed voltage, more resistance means less power.",
+          "d": "Not quite. The battery sets the voltage. Power is voltage × current. What sets the current?"
         }
       }
     },
@@ -267,18 +267,18 @@
         "scenario": "A battery, a buzzer and a 400 Ω resistor form a single loop. The buzzer acts like a steady 200 Ω. Wires from the two ends of the resistor lead to two pins in a flowerpot. Dry soil carries no current between the pins. Wet soil acts like a 400 Ω resistor between them.",
         "prompt": "What happens to the voltage across the buzzer when the soil gets wet?",
         "options": {
-          "a": "It rises, because the loop's total resistance falls",
-          "b": "It stays the same, because the buzzer itself didn't change",
-          "c": "It falls, because some current now goes through the soil",
-          "d": "It falls to zero, because the soil breaks the loop"
+          "a": "It falls to zero, because the soil breaks the loop",
+          "b": "It falls, because some current now goes through the soil",
+          "c": "It stays the same, because the buzzer itself didn't change",
+          "d": "It rises, because the loop's total resistance falls"
         },
-        "key": "a",
+        "key": "d",
         "hint": "The wet soil is a second path beside the resistor. What does that do to the loop's total, and then to the current?",
         "replies": {
-          "a": "Yes. The soil and the resistor in parallel make 200 Ω instead of 400 Ω, so the total falls from 600 to 400 Ω. The current rises, and all of it goes through the buzzer. Its share grows from a third of the battery's voltage to a half.",
-          "b": "Not quite. The buzzer is the same. But its voltage is current × resistance. Did the current in the loop change?",
-          "c": "Not quite. Some current does go through the soil. But does it skip the buzzer, or does it still have to pass through it?",
-          "d": "Not quite. A broken loop has a gap that charge can't cross. Does wet soil make a gap, or one more way across?"
+          "a": "Not quite. A broken loop has a gap that charge can't cross. Does wet soil make a gap, or one more way across?",
+          "b": "Not quite. Some current does go through the soil. But does it skip the buzzer, or does it still have to pass through it?",
+          "c": "Not quite. The buzzer is the same. But its voltage is current × resistance. Did the current in the loop change?",
+          "d": "Yes. The soil and the resistor in parallel make 200 Ω instead of 400 Ω, so the total falls from 600 to 400 Ω. The current rises, and all of it goes through the buzzer. Its share grows from a third of the battery's voltage to a half."
         }
       }
     }

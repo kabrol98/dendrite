@@ -127,18 +127,18 @@
         "id": "lesson.sugar_tautomerism.heavy_oxygen_on_five",
         "prompt": "The oxygen on carbon 5 of open-chain glucose is ¹⁸O. After the chain closes into a six-membered ring, where is the ¹⁸O?",
         "options": {
-          "a": "In the new OH group on carbon 1",
-          "b": "In the ring, between carbons 1 and 5",
-          "c": "In water, which is lost as the ring closes",
-          "d": "Still in an OH group on carbon 5"
+          "a": "In the ring, between carbons 1 and 5",
+          "b": "In the new OH group on carbon 1",
+          "c": "Still in an OH group on carbon 5",
+          "d": "In water, which is lost as the ring closes"
         },
-        "key": "b",
+        "key": "a",
         "hint": "Which oxygen attacks carbon 1? What is it already bonded to?",
         "replies": {
-          "a": "Not quite. The OH on carbon 1 was the C=O oxygen. Which oxygen brought its electrons to carbon 1?",
-          "b": "Yes. The carbon 5 oxygen attacks carbon 1 while it stays attached to carbon 5. So it becomes the sixth atom of the ring. The old C=O oxygen is now the OH on carbon 1.",
-          "c": "Not quite. Closing a ring like this only adds an OH across C=O. Count the atoms before and after. Is anything lost?",
-          "d": "Not quite. It is still attached to carbon 5. But it has done something, or there would be no ring. What did it attack?"
+          "a": "Yes. The carbon 5 oxygen attacks carbon 1 while it stays attached to carbon 5. So it becomes the sixth atom of the ring. The old C=O oxygen is now the OH on carbon 1.",
+          "b": "Not quite. The OH on carbon 1 was the C=O oxygen. Which oxygen brought its electrons to carbon 1?",
+          "c": "Not quite. It is still attached to carbon 5. But it has done something, or there would be no ring. What did it attack?",
+          "d": "Not quite. Closing a ring like this only adds an OH across C=O. Count the atoms before and after. Is anything lost?"
         }
       }
     },
@@ -166,16 +166,16 @@
         "id": "lesson.sugar_tautomerism.mannose_overnight",
         "prompt": "Mannose differs from glucose only in the arrangement at carbon 2. Pure α-mannose is left overnight in neutral water. What does the water contain the next day?",
         "options": {
-          "a": "α-Mannose only, because nothing in the water attacks it",
-          "b": "α- and β-Mannose, with α- and β-glucose",
+          "a": "α- and β-Mannose, with α- and β-glucose",
+          "b": "α-Mannose only, because nothing in the water attacks it",
           "c": "α-Mannose and α-glucose, in equal amounts",
           "d": "α- and β-Mannose, with a trace of open chain"
         },
         "key": "d",
         "hint": "Which carbon can change when a ring opens and closes? Is it the one that makes mannose different from glucose?",
         "replies": {
-          "a": "Not quite. Nothing needs to attack it. What does the ring do by itself in water?",
-          "b": "Not quite. To become glucose, carbon 2 would have to change. Does ring opening break any bond at carbon 2?",
+          "a": "Not quite. To become glucose, carbon 2 would have to change. Does ring opening break any bond at carbon 2?",
+          "b": "Not quite. Nothing needs to attack it. What does the ring do by itself in water?",
           "c": "Not quite. That changes carbon 2 and leaves carbon 1 alone. Which of them was C=O while the ring was open?",
           "d": "Yes. Opening and closing mixes up carbon 1, so both ring forms appear. Carbon 2 keeps its bonds, so the sugar stays mannose."
         }
@@ -198,18 +198,18 @@
         "id": "lesson.sugar_tautomerism.hydrogen_to_carbon_one",
         "prompt": "Base turns some open-chain glucose into the enediol. This time, the hydrogen comes back to carbon 1 instead of carbon 2. Which sugar forms, and what do its first two carbons look like?",
         "options": {
-          "a": "Glucose, O=CH–CH(OH)–",
+          "a": "Fructose, O=CH–CH(OH)–",
           "b": "Mannose, HOCH₂–C(=O)–",
           "c": "Fructose, HOCH₂–C(=O)–",
-          "d": "Fructose, O=CH–CH(OH)–"
+          "d": "Glucose, O=CH–CH(OH)–"
         },
         "key": "c",
         "hint": "Draw carbons 1 and 2 of the enediol. Add the hydrogen to carbon 1, and then give each carbon four bonds.",
         "replies": {
-          "a": "Not quite. Count the hydrogens on carbon 1 in this formula. Has it gained one since the enediol?",
+          "a": "Not quite. Where does the open chain of fructose have its C=O group? Compare that with this formula.",
           "b": "Not quite. Where does the open chain of mannose have its C=O group? Compare that with this formula.",
           "c": "Yes. Carbon 1 now has two hydrogens and an OH, so it is CH₂OH. Carbon 2 becomes C=O. That makes a ketose, and it is fructose. The molecule has the same atoms as glucose, but it is a different sugar.",
-          "d": "Not quite. Where does the open chain of fructose have its C=O group? Compare that with this formula."
+          "d": "Not quite. Count the hydrogens on carbon 1 in this formula. Has it gained one since the enediol?"
         }
       }
     },
@@ -246,18 +246,18 @@
         },
         "prompt": "Which swap best explains the result for S?",
         "options": {
-          "a": "CH₃ in place of the H on carbon 2",
-          "b": "H in place of the OH on carbon 6",
-          "c": "CH₃ in place of the H on carbon 3",
-          "d": "F in place of the OH on carbon 4"
+          "a": "CH₃ in place of the H on carbon 3",
+          "b": "F in place of the OH on carbon 4",
+          "c": "CH₃ in place of the H on carbon 2",
+          "d": "H in place of the OH on carbon 6"
         },
-        "key": "a",
+        "key": "c",
         "hint": "β-S did form. Which of the two changes does that show? What does the other change need?",
         "replies": {
-          "a": "Yes. β-S appears, so the ring of S opens and its C=O group forms. But base then needs a hydrogen on carbon 2, and S has CH₃ there. No enediol can form, so no new sugar does.",
-          "b": "Not quite. Carbon 6 is far from the C=O group. Does either of the two changes use it?",
-          "c": "Not quite. Carbon 3 isn’t beside the C=O group of the open chain. Which hydrogen does base take first?",
-          "d": "Not quite. Carbon 4 keeps its bonds in both changes. Which carbons are the ones that change?"
+          "a": "Not quite. Carbon 3 isn’t beside the C=O group of the open chain. Which hydrogen does base take first?",
+          "b": "Not quite. Carbon 4 keeps its bonds in both changes. Which carbons are the ones that change?",
+          "c": "Yes. β-S appears, so the ring of S opens and its C=O group forms. But base then needs a hydrogen on carbon 2, and S has CH₃ there. No enediol can form, so no new sugar does.",
+          "d": "Not quite. Carbon 6 is far from the C=O group. Does either of the two changes use it?"
         }
       }
     }
@@ -281,17 +281,17 @@
         "prompt": "Galactose differs from glucose only in the arrangement at carbon 4. After a short time in dilute base, glucose has given some mannose and fructose, but no galactose. Why?",
         "options": {
           "a": "Carbon 4 has no hydrogen that could be removed",
-          "b": "Carbon 4 isn’t beside the C=O, so it keeps its hydrogen",
-          "c": "Galactose forms, but it closes into a ring of glucose",
-          "d": "Carbon 4 is held in the ring, even in the open chain"
+          "b": "Galactose forms, but it closes into a ring of glucose",
+          "c": "Carbon 4 is held in the ring, even in the open chain",
+          "d": "Carbon 4 isn’t beside the C=O, so it keeps its hydrogen"
         },
-        "key": "b",
+        "key": "d",
         "hint": "Say where C=O is in the open chain of glucose, and in fructose. Which carbons are its neighbors?",
         "replies": {
           "a": "Not quite. Carbon 4 holds an H and an OH, just as carbon 2 does. What is different about its surroundings?",
-          "b": "Yes. To form an enediol, base takes a hydrogen from a carbon next to C=O. In glucose, C=O is on carbon 1, and in fructose it is on carbon 2. Carbon 4 isn’t next to either, so its arrangement stays as it was.",
-          "c": "Not quite. Closing a ring can change only the C=O carbon. It couldn’t change carbon 4.",
-          "d": "Not quite. In the open chain there is no ring to hold it. Look at how far carbon 4 is from C=O."
+          "b": "Not quite. Closing a ring can change only the C=O carbon. It couldn’t change carbon 4.",
+          "c": "Not quite. In the open chain there is no ring to hold it. Look at how far carbon 4 is from C=O.",
+          "d": "Yes. To form an enediol, base takes a hydrogen from a carbon next to C=O. In glucose, C=O is on carbon 1, and in fructose it is on carbon 2. Carbon 4 isn’t next to either, so its arrangement stays as it was."
         }
       }
     },
@@ -307,16 +307,16 @@
         "options": {
           "a": "None",
           "b": "One",
-          "c": "Two",
-          "d": "Three"
+          "c": "Three",
+          "d": "Two"
         },
         "key": "b",
         "hint": "Compare the end carbon before and after. How many hydrogens did it have, and how many did it gain?",
         "replies": {
           "a": "Not quite. The end carbon goes from CH₂ to CH₃. Where does the extra hydrogen come from, in this water?",
           "b": "Yes. The carbon already had two ordinary hydrogens. It gains one more as the double bond moves to C=O, and that one comes from the D₂O. So the group is CH₂D.",
-          "c": "Not quite. Two is the number of hydrogens that the carbon already had. Did those come from the D₂O?",
-          "d": "Not quite. That would need the two hydrogens already on the carbon to be swapped as well. Does the scenario allow that?"
+          "c": "Not quite. That would need the two hydrogens already on the carbon to be swapped as well. Does the scenario allow that?",
+          "d": "Not quite. Two is the number of hydrogens that the carbon already had. Did those come from the D₂O?"
         }
       }
     }

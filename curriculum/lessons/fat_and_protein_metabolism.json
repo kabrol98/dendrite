@@ -97,18 +97,18 @@
         "scenario": "A tube holds cytoplasm from liver cells, with all the mitochondria and other organelles removed. Acetyl CoA, ATP, bicarbonate and NADPH are added, plus a trace of a labeled 16-carbon chain joined to CoA.",
         "prompt": "What happens in the tube?",
         "options": {
-          "a": "The labeled chain is cut up, and no new chains are made",
-          "b": "New chains are made, and the labeled chain is cut up",
-          "c": "New chains are made, and the labeled chain isn’t cut up",
-          "d": "No new chains are made, because none are being cut up"
+          "a": "No new chains are made, because none are being cut up",
+          "b": "New chains are made, and the labeled chain isn’t cut up",
+          "c": "The labeled chain is cut up, and no new chains are made",
+          "d": "New chains are made, and the labeled chain is cut up"
         },
-        "key": "c",
+        "key": "b",
         "hint": "Decide which of the two sets of enzymes is still in the tube.",
         "replies": {
-          "a": "Not quite. Where does a cell keep the enzymes that cut up long chains? Are they in this tube?",
-          "b": "Not quite. Check where each route runs. Then check what was taken out of the tube.",
-          "c": "Yes. The cytoplasm has the enzymes that build chains, and the tube has what they need. The enzymes of β-oxidation left with the organelles, so the labeled chain stays whole.",
-          "d": "Not quite. New chains are built from acetyl CoA. Does it have to come from an old chain?"
+          "a": "Not quite. New chains are built from acetyl CoA. Does it have to come from an old chain?",
+          "b": "Yes. The cytoplasm has the enzymes that build chains, and the tube has what they need. The enzymes of β-oxidation left with the organelles, so the labeled chain stays whole.",
+          "c": "Not quite. Where does a cell keep the enzymes that cut up long chains? Are they in this tube?",
+          "d": "Not quite. Check where each route runs. Then check what was taken out of the tube."
         }
       }
     },
@@ -197,18 +197,18 @@
         },
         "prompt": "What is going on in tube 3?",
         "options": {
-          "a": "Neither route is running, since acetyl CoA didn’t change",
-          "b": "Both routes are running, each at the same pace",
-          "c": "Only building is running, since NADPH was used",
-          "d": "Only cutting is running, since NADH and FADH₂ were made"
+          "a": "Both routes are running, each at the same pace",
+          "b": "Only building is running, since NADPH was used",
+          "c": "Only cutting is running, since NADH and FADH₂ were made",
+          "d": "Neither route is running, since acetyl CoA didn’t change"
         },
-        "key": "b",
+        "key": "a",
         "hint": "Compare each column of tube 3 with the same column for tubes 1 and 2.",
         "replies": {
-          "a": "Not quite. An amount can hold steady in two ways: nothing happens, or gains match losses. What do the carriers say?",
-          "b": "Yes. The carriers fit 1 µmol of chains cut and 1 µmol built. Cutting makes 8 µmol of acetyl CoA and building uses 8, so that column hides them both.",
-          "c": "Not quite. Would building alone fill every column of tube 3? Compare it with tube 2.",
-          "d": "Not quite. Would cutting alone fill every column of tube 3? Compare it with tube 1."
+          "a": "Yes. The carriers fit 1 µmol of chains cut and 1 µmol built. Cutting makes 8 µmol of acetyl CoA and building uses 8, so that column hides them both.",
+          "b": "Not quite. Would building alone fill every column of tube 3? Compare it with tube 2.",
+          "c": "Not quite. Would cutting alone fill every column of tube 3? Compare it with tube 1.",
+          "d": "Not quite. An amount can hold steady in two ways: nothing happens, or gains match losses. What do the carriers say?"
         }
       }
     },
@@ -228,18 +228,18 @@
         "scenario": "Liver cells have plenty of ATP and are building fatty acids. They are given an amino acid that they break down to acetyl CoA. Its carbon carries one label and its nitrogen carries another.",
         "prompt": "Where could each label turn up?",
         "options": {
-          "a": "Carbon in new fatty acids, and nitrogen in urea",
-          "b": "Carbon in new fatty acids, and nitrogen in them too",
-          "c": "Carbon in NADPH, and nitrogen in new fatty acids",
-          "d": "Carbon in stored amino acids, and nitrogen in urea"
+          "a": "Carbon in stored amino acids, and nitrogen in urea",
+          "b": "Carbon in NADPH, and nitrogen in new fatty acids",
+          "c": "Carbon in new fatty acids, and nitrogen in urea",
+          "d": "Carbon in new fatty acids, and nitrogen in them too"
         },
-        "key": "a",
+        "key": "c",
         "hint": "Follow the two labels separately. What does acetyl CoA get used for in these cells?",
         "replies": {
-          "a": "Yes. The amino acid comes apart. Its carbon can join a growing chain as acetyl groups, and its nitrogen leaves through the urea cycle.",
-          "b": "Not quite. Look at what a fatty acid is made of. Does it have any nitrogen?",
-          "c": "Not quite. NADPH brings electrons to the chain. What supplies the chain’s carbon? And does the chain have any nitrogen?",
-          "d": "Not quite. Does the body keep a store of extra amino acids?"
+          "a": "Not quite. Does the body keep a store of extra amino acids?",
+          "b": "Not quite. NADPH brings electrons to the chain. What supplies the chain’s carbon? And does the chain have any nitrogen?",
+          "c": "Yes. The amino acid comes apart. Its carbon can join a growing chain as acetyl groups, and its nitrogen leaves through the urea cycle.",
+          "d": "Not quite. Look at what a fatty acid is made of. Does it have any nitrogen?"
         }
       }
     }
@@ -262,16 +262,16 @@
         "scenario": "A cell breaks one 16-carbon chain into acetyl CoA. Later it builds one 16-carbon chain from the same number of acetyl CoA.",
         "prompt": "Compared with the start, what has changed?",
         "options": {
-          "a": "Nothing, because the second route undoes the first",
-          "b": "The cell has 7 more ATP, because burning fat releases energy",
+          "a": "The cell has 7 more ATP, because burning fat releases energy",
+          "b": "Nothing, because the second route undoes the first",
           "c": "7 NADH and 7 FADH₂ were made and then used up again",
           "d": "7 ATP and 14 NADPH were used, and 7 NADH and 7 FADH₂ were made"
         },
         "key": "d",
         "hint": "Write one list for the way down and one for the way up. Do any items cancel?",
         "replies": {
-          "a": "Not quite. The chain is back. But were the carriers that were loaded the same ones that were used?",
-          "b": "Not quite. The energy of burning went into carriers here. And what does building do with ATP?",
+          "a": "Not quite. The energy of burning went into carriers here. And what does building do with ATP?",
+          "b": "Not quite. The chain is back. But were the carriers that were loaded the same ones that were used?",
           "c": "Not quite. They were made. But which carrier does building take its electrons from?",
           "d": "Yes. Seven rounds down loaded NAD⁺ and FAD. Seven rounds up used one ATP and two NADPH each. The chain is the same, but the trip wasn’t free."
         }
@@ -287,18 +287,18 @@
         "scenario": "Cells build fatty acids with NADPH that carries heavy hydrogen. In each round, NADPH puts two of them on one carbon of the chain. Later, the cells break these chains down. The two oxidation steps of each round take hydrogen from that same carbon.",
         "prompt": "Which carriers can pick up heavy hydrogen directly from the chains?",
         "options": {
-          "a": "NADPH only, because it was the one that brought it",
-          "b": "NADH only, because NAD⁺ is what takes up hydrogen",
-          "c": "NADH and FADH₂, because they take hydrogen from the chain",
-          "d": "None of them, because all of it stays in the acetyl CoA"
+          "a": "NADH only, because NAD⁺ is what takes up hydrogen",
+          "b": "NADH and FADH₂, because they take hydrogen from the chain",
+          "c": "None of them, because all of it stays in the acetyl CoA",
+          "d": "NADPH only, because it was the one that brought it"
         },
-        "key": "c",
+        "key": "b",
         "hint": "Forget how the hydrogen got there. What does β-oxidation load in each round?",
         "replies": {
-          "a": "Not quite. That would be the first route run backward. Which carriers take electrons in β-oxidation?",
-          "b": "Not quite. Each round has two oxidation steps. Which carrier is loaded at each of them?",
-          "c": "Yes. Building and burning work on the same carbons but with different carriers. So hydrogen that came in on NADPH can leave on NADH and FADH₂.",
-          "d": "Not quite. The scenario says that the oxidation steps take hydrogen from that carbon. Where does it go?"
+          "a": "Not quite. Each round has two oxidation steps. Which carrier is loaded at each of them?",
+          "b": "Yes. Building and burning work on the same carbons but with different carriers. So hydrogen that came in on NADPH can leave on NADH and FADH₂.",
+          "c": "Not quite. The scenario says that the oxidation steps take hydrogen from that carbon. Where does it go?",
+          "d": "Not quite. That would be the first route run backward. Which carriers take electrons in β-oxidation?"
         }
       }
     }

@@ -77,18 +77,18 @@
         "scenario": "A dish holds a saturated solution of MX with some solid MX on the bottom. Half of the water evaporates, and the dish is brought back to its first temperature.",
         "prompt": "What has changed once the solution has settled again?",
         "options": {
-          "a": "The concentration of ions has doubled, and the solid is the same",
-          "b": "The concentration of ions is the same, and there is more solid",
-          "c": "The concentration of ions is the same, and the solid is the same",
-          "d": "The concentration of ions has halved, and there is more solid"
+          "a": "The concentration of ions is the same, and there is more solid",
+          "b": "The concentration of ions is the same, and the solid is the same",
+          "c": "The concentration of ions has halved, and there is more solid",
+          "d": "The concentration of ions has doubled, and the solid is the same"
         },
-        "key": "b",
+        "key": "a",
         "hint": "As water leaves, the ions are crowded together. What does that do to the number that stick to the crystals each second?",
         "replies": {
-          "a": "Not quite. They would double if every ion stayed in the water. But crowded ions hit the crystals more often. Where do the extra ones go?",
-          "b": "Yes. Crowding makes ions stick faster than they leave, until the old concentration is back. Half the water can hold only half the ions, and the rest have joined the solid.",
-          "c": "Not quite. How many ions can half the water hold at balance, compared with all of it?",
-          "d": "Not quite. At the original temperature, what sets the concentration at saturation?"
+          "a": "Yes. Crowding makes ions stick faster than they leave, until the old concentration is back. Half the water can hold only half the ions, and the rest have joined the solid.",
+          "b": "Not quite. How many ions can half the water hold at balance, compared with all of it?",
+          "c": "Not quite. At the original temperature, what sets the concentration at saturation?",
+          "d": "Not quite. They would double if every ion stayed in the water. But crowded ions hit the crystals more often. Where do the extra ones go?"
         }
       }
     },
@@ -113,18 +113,18 @@
         "scenario": "A solution has an X⁻ concentration of 0.020 M. The salt MX₂ has a Ksp of 4.0 × 10⁻¹⁰.",
         "prompt": "What is the highest concentration of M²⁺ that can stay dissolved?",
         "options": {
-          "a": "2.0 × 10⁻⁸ M",
-          "b": "2.5 × 10⁻⁷ M",
-          "c": "1.0 × 10⁻⁶ M",
-          "d": "2.0 × 10⁻⁵ M"
+          "a": "2.0 × 10⁻⁵ M",
+          "b": "2.0 × 10⁻⁸ M",
+          "c": "2.5 × 10⁻⁷ M",
+          "d": "1.0 × 10⁻⁶ M"
         },
-        "key": "c",
+        "key": "d",
         "hint": "Write the Ksp expression for this salt before you put any numbers in. How often does X⁻ appear in it?",
         "replies": {
-          "a": "Not quite. This divides Ksp by 0.020 once. How many X⁻ go with each M²⁺?",
-          "b": "Not quite. This doubles 0.020 before squaring it. But 0.020 M is already the full concentration of X⁻. Does it need the 2 again?",
-          "c": "Yes. (0.020)² = 4.0 × 10⁻⁴, and 4.0 × 10⁻¹⁰ ÷ 4.0 × 10⁻⁴ = 1.0 × 10⁻⁶ M. With more X⁻, even less M²⁺ could stay.",
-          "d": "Not quite. This is the square root of Ksp, which would fit equal amounts of two ions in a one-to-one salt. What is [X⁻] here?"
+          "a": "Not quite. This is the square root of Ksp, which would fit equal amounts of two ions in a one-to-one salt. What is [X⁻] here?",
+          "b": "Not quite. This divides Ksp by 0.020 once. How many X⁻ go with each M²⁺?",
+          "c": "Not quite. This doubles 0.020 before squaring it. But 0.020 M is already the full concentration of X⁻. Does it need the 2 again?",
+          "d": "Yes. (0.020)² = 4.0 × 10⁻⁴, and 4.0 × 10⁻¹⁰ ÷ 4.0 × 10⁻⁴ = 1.0 × 10⁻⁶ M. With more X⁻, even less M²⁺ could stay."
         }
       }
     },
@@ -161,18 +161,18 @@
         },
         "prompt": "What has happened to the two positive ions by then?",
         "options": {
-          "a": "Both are still fully dissolved",
-          "b": "Both have mostly become solid",
-          "c": "Most of N⁺ is solid, and all of M⁺ is dissolved",
-          "d": "Most of M⁺ is solid, and all of N⁺ is dissolved"
+          "a": "Most of M⁺ is solid, and all of N⁺ is dissolved",
+          "b": "Both are still fully dissolved",
+          "c": "Both have mostly become solid",
+          "d": "Most of N⁺ is solid, and all of M⁺ is dissolved"
         },
-        "key": "d",
+        "key": "a",
         "hint": "For each salt, find the concentration of its positive ion that would fit with this much A⁻. Compare that with 0.010 M.",
         "replies": {
-          "a": "Not quite. Multiply 0.010 by the concentration of A⁻. Is the result below both values in the table?",
-          "b": "Not quite. One of the two products is above its Ksp. Is the other?",
-          "c": "Not quite. Work out how much of each positive ion fits with this much A⁻. Which salt allows less to stay in the water?",
-          "d": "Yes. For MA, 1.0 × 10⁻¹⁰ ÷ 1.0 × 10⁻⁵ = 1.0 × 10⁻⁵ M, so 99.9% of M⁺ has gone into the solid. For NA, the product is 0.010 × 10⁻⁵ = 1.0 × 10⁻⁷, still below its Ksp. This is how one metal can be separated from another."
+          "a": "Yes. For MA, 1.0 × 10⁻¹⁰ ÷ 1.0 × 10⁻⁵ = 1.0 × 10⁻⁵ M, so 99.9% of M⁺ has gone into the solid. For NA, the product is 0.010 × 10⁻⁵ = 1.0 × 10⁻⁷, still below its Ksp. This is how one metal can be separated from another.",
+          "b": "Not quite. Multiply 0.010 by the concentration of A⁻. Is the result below both values in the table?",
+          "c": "Not quite. One of the two products is above its Ksp. Is the other?",
+          "d": "Not quite. Work out how much of each positive ion fits with this much A⁻. Which salt allows less to stay in the water?"
         }
       }
     },
@@ -193,18 +193,18 @@
         "scenario": "Two equal crystals of MX, a slightly soluble salt, are placed in pure water at the same temperature. One lies in a small closed jar, where the water is saturated within a day and most of the crystal is left. The other lies in a stream that always brings fresh water.",
         "prompt": "After a month, which crystal has lost more, and why?",
         "options": {
-          "a": "The one in the jar, because still water has more time to dissolve it",
+          "a": "The one in the stream, because its ions never build up around it",
           "b": "The one in the stream, because moving water raises the Ksp of MX",
-          "c": "The one in the stream, because its ions never build up around it",
-          "d": "Neither, because both are made of the same slightly soluble salt"
+          "c": "Neither, because both are made of the same slightly soluble salt",
+          "d": "The one in the jar, because still water has more time to dissolve it"
         },
-        "key": "c",
+        "key": "a",
         "hint": "Picture the water right next to each crystal after the first hour. How many ions does it hold?",
         "replies": {
-          "a": "Not quite. It does have time. But what happens to the dissolving once ions have collected in a small volume of water?",
+          "a": "Yes. In the jar, the product soon reaches Ksp, and the loss stops. In the stream, fresh water replaces the old, so the product next to the crystal stays below Ksp. A tiny solubility, repeated all month, adds up.",
           "b": "Not quite. Ksp depends only on the salt and the temperature. What else does moving water change?",
-          "c": "Yes. In the jar, the product soon reaches Ksp, and the loss stops. In the stream, fresh water replaces the old, so the product next to the crystal stays below Ksp. A tiny solubility, repeated all month, adds up.",
-          "d": "Not quite. The Ksp values match. But is the product of the ion concentrations the same around both crystals?"
+          "c": "Not quite. The Ksp values match. But is the product of the ion concentrations the same around both crystals?",
+          "d": "Not quite. It does have time. But what happens to the dissolving once ions have collected in a small volume of water?"
         }
       }
     }
@@ -281,18 +281,18 @@
         "scenario": "A closed bottle holds a saturated solution of MX over plenty of solid MX. You pour off half of the clear solution, put in the same volume of pure water, and wait. Some solid is still there at the end.",
         "prompt": "What will the bottle be like a few days later?",
         "options": {
-          "a": "The ions are at their first concentration, and there is less solid",
-          "b": "The ions are at half their first concentration, and the solid is the same",
-          "c": "The ions are at their first concentration, and the solid is the same",
-          "d": "The ions are at half their first concentration, and there is less solid"
+          "a": "The ions are at their first concentration, and the solid is the same",
+          "b": "The ions are at half their first concentration, and there is less solid",
+          "c": "The ions are at half their first concentration, and the solid is the same",
+          "d": "The ions are at their first concentration, and there is less solid"
         },
-        "key": "a",
+        "key": "d",
         "hint": "Just after the water goes in, is the product above or below Ksp? What happens next, and where does it stop?",
         "replies": {
-          "a": "Yes. Halving both concentrations puts the product below Ksp, so solid dissolves until it is back. The ions that were poured away have been replaced from the crystals. Do this often enough, and no solid would be left.",
-          "b": "Not quite. That is the bottle right after the water goes in. Is it at balance then, with solid still there?",
-          "c": "Not quite. Right after the water goes in, is the product above or below Ksp? What does the solid do then?",
-          "d": "Not quite. Solid is still there at the end. What must the product equal once the bottle has settled?"
+          "a": "Not quite. Right after the water goes in, is the product above or below Ksp? What does the solid do then?",
+          "b": "Not quite. Solid is still there at the end. What must the product equal once the bottle has settled?",
+          "c": "Not quite. That is the bottle right after the water goes in. Is it at balance then, with solid still there?",
+          "d": "Yes. Halving both concentrations puts the product below Ksp, so solid dissolves until it is back. The ions that were poured away have been replaced from the crystals. Do this often enough, and no solid would be left."
         }
       }
     }

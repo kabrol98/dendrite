@@ -112,17 +112,17 @@
         "id": "lesson.bacterial_genetics.only_by_contact",
         "prompt": "Which of these can happen to a bacterium in conjugation but doesn't happen in an ordinary division?",
         "options": {
-          "a": "DNA is copied, and one copy ends up in another cell",
-          "b": "The number of bacteria in the culture goes up by one",
-          "c": "A cell gains working genes that its parent never had",
+          "a": "A cell gains working genes that its parent never had",
+          "b": "DNA is copied, and one copy ends up in another cell",
+          "c": "The number of bacteria in the culture goes up by one",
           "d": "A cell passes on its genes to the cells it splits into"
         },
-        "key": "c",
+        "key": "a",
         "hint": "For each one, ask whether division does it too.",
         "replies": {
-          "a": "Not quite. Both halves of this happen in conjugation. But what does a cell do with its DNA before it splits?",
-          "b": "Not quite. That is the mark of one of the two processes. Count the cells before and after conjugation.",
-          "c": "Yes. Division only hands on what the parent had, apart from rare mutations. Conjugation brings in genes from a neighbor, and the cell that receives them can use them during its own life.",
+          "a": "Yes. Division only hands on what the parent had, apart from rare mutations. Conjugation brings in genes from a neighbor, and the cell that receives them can use them during its own life.",
+          "b": "Not quite. Both halves of this happen in conjugation. But what does a cell do with its DNA before it splits?",
+          "c": "Not quite. That is the mark of one of the two processes. Count the cells before and after conjugation.",
           "d": "Not quite. This describes one generation leading to the next. Does either cell split during conjugation?"
         }
       }
@@ -150,17 +150,17 @@
         "prompt": "A dish holds 100 F⁺ cells and 100 F⁻ cells. None of them divide or die. In one hour, 60 pairs complete conjugation, each with a different F⁺ cell and a different F⁻ cell. What is in the dish now?",
         "options": {
           "a": "200 cells, and 100 of them are F⁺",
-          "b": "260 cells, and 160 of them are F⁺",
+          "b": "200 cells, and 160 of them are F⁺",
           "c": "260 cells, and 100 of them are F⁺",
-          "d": "200 cells, and 160 of them are F⁺"
+          "d": "260 cells, and 160 of them are F⁺"
         },
-        "key": "d",
+        "key": "b",
         "hint": "Do the cells first: does conjugation add any? Then do the plasmids: does a donor lose its own?",
         "replies": {
           "a": "Not quite. This number of F⁺ cells would fit if each donor gave its plasmid away. What stays behind in the donor?",
-          "b": "Not quite. Where would 60 extra cells come from? Two cells go in, and how many come out?",
+          "b": "Yes. No cell was added, so there are still 200. The 100 donors keep their plasmids, and 60 more cells gain one. Genes can spread through a culture that isn't growing at all.",
           "c": "Not quite. Check both numbers. Does a pair make a third cell? And does the donor still have its plasmid afterward?",
-          "d": "Yes. No cell was added, so there are still 200. The 100 donors keep their plasmids, and 60 more cells gain one. Genes can spread through a culture that isn't growing at all."
+          "d": "Not quite. Where would 60 extra cells come from? Two cells go in, and how many come out?"
         }
       }
     },
@@ -200,18 +200,18 @@
         },
         "prompt": "What best explains why so few cells gained gene S?",
         "options": {
-          "a": "S is on the plasmid, and only R and P are on the chromosome",
+          "a": "S can cross only after the cell that receives it has divided",
           "b": "S is farthest from the starting point, so most pairs part first",
           "c": "S harms the cells that receive it, so most of them have died",
-          "d": "S can cross only after the cell that receives it has divided"
+          "d": "S is on the plasmid, and only R and P are on the chromosome"
         },
         "key": "b",
         "hint": "All three genes travel in one line from the starting point. What stops the line from crossing completely?",
         "replies": {
-          "a": "Not quite. In an Hfr cell the plasmid is part of the chromosome, and the scenario puts all three genes there. Think about the order in which genes cross.",
+          "a": "Not quite. Conjugation doesn't wait for division. What decides whether a gene has time to cross?",
           "b": "Yes. The DNA crosses in order, and pairs drift apart at any time. R crosses early and reaches most cells. S comes last, so few pairs stay together long enough. Researchers used this to map the order of genes.",
           "c": "Not quite. That could lower the number, but the scenario rules it out. What differs between the genes that has to do with time?",
-          "d": "Not quite. Conjugation doesn't wait for division. What decides whether a gene has time to cross?"
+          "d": "Not quite. In an Hfr cell the plasmid is part of the chromosome, and the scenario puts all three genes there. Think about the order in which genes cross."
         }
       }
     },
@@ -233,17 +233,17 @@
         "prompt": "Which event best explains the sudden spread?",
         "options": {
           "a": "The gene moved from the chromosome into the plasmid",
-          "b": "The plasmid broke down in the cells that had the gene",
-          "c": "Cells with the gene began to divide faster than the others",
-          "d": "The other cells mutated until they had the same gene"
+          "b": "Cells with the gene began to divide faster than the others",
+          "c": "The other cells mutated until they had the same gene",
+          "d": "The plasmid broke down in the cells that had the gene"
         },
         "key": "a",
         "hint": "Before the change, which DNA was moving between cells, and was the gene on it?",
         "replies": {
           "a": "Yes. The plasmid was passing between cells all along, but the gene wasn't on it. If a transposon carried the gene into a plasmid, each transfer of that plasmid would take the gene too. It is the same gene in a new place.",
-          "b": "Not quite. Without the plasmid, how would those cells send any DNA to others? What was the plasmid doing all along?",
-          "c": "Not quite. The scenario says that no cells are dividing in those hours. How else can the number of cells with a gene go up?",
-          "d": "Not quite. A mutation changes DNA that a cell already has. How likely is it that thousands of cells would build one whole gene in a few hours?"
+          "b": "Not quite. The scenario says that no cells are dividing in those hours. How else can the number of cells with a gene go up?",
+          "c": "Not quite. A mutation changes DNA that a cell already has. How likely is it that thousands of cells would build one whole gene in a few hours?",
+          "d": "Not quite. Without the plasmid, how would those cells send any DNA to others? What was the plasmid doing all along?"
         }
       }
     }
@@ -266,16 +266,16 @@
         "prompt": "How many cells can be F⁺ after 40 minutes, at most, and how many cells are there in all?",
         "options": {
           "a": "5 F⁺ cells, and 1,000 cells in all",
-          "b": "16 F⁺ cells, and 1,015 cells in all",
-          "c": "16 F⁺ cells, and 1,000 cells in all",
+          "b": "16 F⁺ cells, and 1,000 cells in all",
+          "c": "16 F⁺ cells, and 1,015 cells in all",
           "d": "1 F⁺ cell, and 1,000 cells in all"
         },
-        "key": "c",
+        "key": "b",
         "hint": "After the first round, how many donors are there? What can each of them do in the next round?",
         "replies": {
           "a": "Not quite. This lets the first donor work alone, giving one plasmid each round. What can a cell do once it has received the plasmid?",
-          "b": "Not quite. Were the 15 extra cells added to the dish, or were they there from the start?",
-          "c": "Yes. Every F⁺ cell can donate, and each keeps its own copy, so the number doubles each round: 1, 2, 4, 8, 16. It grows like a dividing culture, yet no cell was added.",
+          "b": "Yes. Every F⁺ cell can donate, and each keeps its own copy, so the number doubles each round: 1, 2, 4, 8, 16. It grows like a dividing culture, yet no cell was added.",
+          "c": "Not quite. Were the 15 extra cells added to the dish, or were they there from the start?",
           "d": "Not quite. This would be right if the plasmid were handed on and lost each time. What does the donor still have after a transfer?"
         }
       }
@@ -290,18 +290,18 @@
         "scenario": "Cell 1 and cell 2 both started as F⁻. Cell 1 received a whole F plasmid that includes a gene for breaking down lactose. Cell 2 met an Hfr cell, and a short piece of chromosome with the same gene joined its own chromosome.",
         "prompt": "Each cell is then placed with fresh F⁻ cells that lack the gene. Which one is likely to pass the gene on by conjugation?",
         "options": {
-          "a": "Cell 1 only, because it received a whole F plasmid",
+          "a": "Neither, because only the first donor can start it",
           "b": "Cell 2 only, because its gene is on the chromosome",
-          "c": "Both, because each of them now has the gene",
-          "d": "Neither, because only the first donor can start it"
+          "c": "Cell 1 only, because it received a whole F plasmid",
+          "d": "Both, because each of them now has the gene"
         },
-        "key": "a",
+        "key": "c",
         "hint": "What does a cell need in order to start conjugation? Which of the two received that?",
         "replies": {
-          "a": "Yes. The plasmid carries the genes for making a pilus and starting transfer, so cell 1 is now a donor. Cell 2 copies its new gene when it divides, but it has no genes for starting a transfer.",
+          "a": "Not quite. Look at what one of these cells received along with the gene. Could it now do what the first donor did?",
           "b": "Not quite. Being on the chromosome helps a gene pass to the cells that this one divides into. But does it, by itself, let a cell make a pilus?",
-          "c": "Not quite. Both have it. But having a gene and being able to send it are different. What does sending it take?",
-          "d": "Not quite. Look at what one of these cells received along with the gene. Could it now do what the first donor did?"
+          "c": "Yes. The plasmid carries the genes for making a pilus and starting transfer, so cell 1 is now a donor. Cell 2 copies its new gene when it divides, but it has no genes for starting a transfer.",
+          "d": "Not quite. Both have it. But having a gene and being able to send it are different. What does sending it take?"
         }
       }
     }

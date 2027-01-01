@@ -87,18 +87,18 @@
         "scenario": "0.1 mol each of NaCl and KNO₃ go into a liter of water in beaker 1. In beaker 2, it is 0.1 mol each of KCl and NaNO₃.",
         "prompt": "How do the two beakers compare once everything has dissolved?",
         "options": {
-          "a": "They hold the same four kinds of ions, in the same amounts",
-          "b": "They hold the same four ions, but joined in different pairs",
-          "c": "Beaker 1 holds two salts, and beaker 2 holds two others",
-          "d": "Beaker 1 stays as it was, and beaker 2 makes new salts"
+          "a": "They hold the same four ions, but joined in different pairs",
+          "b": "Beaker 1 holds two salts, and beaker 2 holds two others",
+          "c": "Beaker 1 stays as it was, and beaker 2 makes new salts",
+          "d": "They hold the same four kinds of ions, in the same amounts"
         },
-        "key": "a",
+        "key": "d",
         "hint": "Write down the ions that each salt gives, and cross out nothing. Then compare the two lists.",
         "replies": {
-          "a": "Yes. Each holds 0.1 mol of Na⁺, K⁺, Cl⁻ and NO₃⁻. Nobody could tell which beaker was which. A name like “sodium chloride solution” tells you what went in, not what is floating there.",
-          "b": "Not quite. What holds a pair together once each ion has its own coat of water?",
-          "c": "Not quite. That describes the jars that the salts came from. What does each salt turn into when it dissolves?",
-          "d": "Not quite. All of these salts dissolve well. Does anything in either beaker leave the water or change?"
+          "a": "Not quite. What holds a pair together once each ion has its own coat of water?",
+          "b": "Not quite. That describes the jars that the salts came from. What does each salt turn into when it dissolves?",
+          "c": "Not quite. All of these salts dissolve well. Does anything in either beaker leave the water or change?",
+          "d": "Yes. Each holds 0.1 mol of Na⁺, K⁺, Cl⁻ and NO₃⁻. Nobody could tell which beaker was which. A name like “sodium chloride solution” tells you what went in, not what is floating there."
         }
       }
     },
@@ -147,18 +147,18 @@
         },
         "prompt": "Which positive ion is in the sample?",
         "options": {
-          "a": "Silver, Ag⁺",
+          "a": "Potassium, K⁺",
           "b": "Barium, Ba²⁺",
-          "c": "Magnesium, Mg²⁺",
-          "d": "Potassium, K⁺"
+          "c": "Silver, Ag⁺",
+          "d": "Magnesium, Mg²⁺"
         },
         "key": "b",
         "hint": "Take one test at a time. Which of the four ions does each result rule out?",
         "replies": {
-          "a": "Not quite. It would form a solid in test 2, as the sample does. But what would it have done in test 1?",
+          "a": "Not quite. Its compounds all dissolve. So what would have turned test 2 cloudy?",
           "b": "Yes. Test 1 stays clear, so it isn't silver. Test 2 turns cloudy, so it is an ion that sulfate holds on to. Only barium fits both. The sodium ions you added did nothing either time.",
-          "c": "Not quite. It fits the first test. Look up what this ion does with sulfate.",
-          "d": "Not quite. Its compounds all dissolve. So what would have turned test 2 cloudy?"
+          "c": "Not quite. It would form a solid in test 2, as the sample does. But what would it have done in test 1?",
+          "d": "Not quite. It fits the first test. Look up what this ion does with sulfate."
         }
       }
     },
@@ -186,18 +186,18 @@
         "scenario": "A solution with 0.3 mol of K₂CO₃ is mixed with one that has 0.1 mol of SrCl₂. Strontium carbonate, SrCO₃, is insoluble. Potassium compounds and SrCl₂ dissolve.",
         "prompt": "Which ions are left in the water in large amounts?",
         "options": {
-          "a": "K⁺ and Cl⁻ only",
-          "b": "K⁺, Cl⁻ and Sr²⁺",
-          "c": "Sr²⁺ and CO₃²⁻ only",
-          "d": "K⁺, Cl⁻ and CO₃²⁻"
+          "a": "K⁺, Cl⁻ and CO₃²⁻",
+          "b": "Sr²⁺ and CO₃²⁻ only",
+          "c": "K⁺, Cl⁻ and Sr²⁺",
+          "d": "K⁺ and Cl⁻ only"
         },
-        "key": "d",
+        "key": "a",
         "hint": "How many moles of Sr²⁺ and of CO₃²⁻ went in? They leave one to one.",
         "replies": {
-          "a": "Not quite. These two are spectators, so they stay. But did both of the other ions run out?",
-          "b": "Not quite. Sr²⁺ and CO₃²⁻ leave one to one. Which of them was there in the larger amount?",
-          "c": "Not quite. These are the two that form the solid. What does that do to their numbers in the water?",
-          "d": "Yes. All 0.1 mol of Sr²⁺ leaves with 0.1 mol of CO₃²⁻, and 0.2 mol of CO₃²⁻ remains. Check the charges: 0.6 of K⁺ against 0.2 of Cl⁻ and 2 × 0.2 of CO₃²⁻."
+          "a": "Yes. All 0.1 mol of Sr²⁺ leaves with 0.1 mol of CO₃²⁻, and 0.2 mol of CO₃²⁻ remains. Check the charges: 0.6 of K⁺ against 0.2 of Cl⁻ and 2 × 0.2 of CO₃²⁻.",
+          "b": "Not quite. These are the two that form the solid. What does that do to their numbers in the water?",
+          "c": "Not quite. Sr²⁺ and CO₃²⁻ leave one to one. Which of them was there in the larger amount?",
+          "d": "Not quite. These two are spectators, so they stay. But did both of the other ions run out?"
         }
       }
     },
@@ -218,17 +218,17 @@
         "scenario": "Some rules: compounds of potassium and sodium dissolve, and so do MgCl₂, CaCl₂ and MgSO₄. Carbonates and hydroxides of Mg²⁺ and Ca²⁺ dissolve very little. CH₃COO⁻ is acetate.",
         "prompt": "In which mixture do all of the ions stay free?",
         "options": {
-          "a": "CH₃COOK and HCl",
-          "b": "K₂SO₄ and MgCl₂",
-          "c": "Na₂CO₃ and CaCl₂",
+          "a": "K₂SO₄ and MgCl₂",
+          "b": "Na₂CO₃ and CaCl₂",
+          "c": "CH₃COOK and HCl",
           "d": "NaOH and MgCl₂"
         },
-        "key": "b",
+        "key": "a",
         "hint": "For each mixture, swap partners and check both new pairs against the rules.",
         "replies": {
-          "a": "Not quite. No solid appears here, which makes it tempting. But what does acetate, CH₃COO⁻, do when it meets H₃O⁺?",
-          "b": "Yes. The new pairs are K⁺ with Cl⁻ and Mg²⁺ with SO₄²⁻. Both dissolve, and neither makes a molecule. So there are still four kinds of free ions, just in more water.",
-          "c": "Not quite. One new pair is Na⁺ with Cl⁻, which dissolves. What about the other one?",
+          "a": "Yes. The new pairs are K⁺ with Cl⁻ and Mg²⁺ with SO₄²⁻. Both dissolve, and neither makes a molecule. So there are still four kinds of free ions, just in more water.",
+          "b": "Not quite. One new pair is Na⁺ with Cl⁻, which dissolves. What about the other one?",
+          "c": "Not quite. No solid appears here, which makes it tempting. But what does acetate, CH₃COO⁻, do when it meets H₃O⁺?",
           "d": "Not quite. One new pair is Na⁺ with Cl⁻. Check the other against the rule for hydroxides."
         }
       }
@@ -253,18 +253,18 @@
         "scenario": "Two clear streams meet. One carries dissolved CaCl₂, and the other carries dissolved Na₂CO₃. Neither leaves a crust upstream, but the rocks just below the meeting point are covered by a white one.",
         "prompt": "Compared with simple mixing of the two streams, which ions are scarcer in the water below the crust?",
         "options": {
-          "a": "Ca²⁺ and Cl⁻",
+          "a": "All four kinds",
           "b": "Na⁺ and CO₃²⁻",
-          "c": "Ca²⁺ and CO₃²⁻",
-          "d": "All four kinds"
+          "c": "Ca²⁺ and Cl⁻",
+          "d": "Ca²⁺ and CO₃²⁻"
         },
-        "key": "c",
+        "key": "d",
         "hint": "What must the crust be made of? Anything in the crust is no longer in the water.",
         "replies": {
-          "a": "Not quite. These two arrived together in one stream. Do they form a solid with each other?",
+          "a": "Not quite. The crust takes only some kinds of ions out of the water. Which of the new pairs is insoluble?",
           "b": "Not quite. These two arrived together in the other stream. If they formed a solid, where would the crust have been?",
-          "c": "Yes. Neither stream leaves a crust on its own, so the solid comes from a new pair. Na⁺ with Cl⁻ dissolves, so the crust is calcium carbonate. The other two flow on as if nothing had happened.",
-          "d": "Not quite. The crust takes only some kinds of ions out of the water. Which of the new pairs is insoluble?"
+          "c": "Not quite. These two arrived together in one stream. Do they form a solid with each other?",
+          "d": "Yes. Neither stream leaves a crust on its own, so the solid comes from a new pair. Na⁺ with Cl⁻ dissolves, so the crust is calcium carbonate. The other two flow on as if nothing had happened."
         }
       }
     },
@@ -280,17 +280,17 @@
         "prompt": "Which salt could be made into a clear 0.10 M solution that forms the same solid?",
         "options": {
           "a": "Barium chloride, which dissolves",
-          "b": "Barium carbonate, which is insoluble",
-          "c": "Sodium nitrate, which dissolves",
-          "d": "Magnesium nitrate, which dissolves"
+          "b": "Sodium nitrate, which dissolves",
+          "c": "Magnesium nitrate, which dissolves",
+          "d": "Barium carbonate, which is insoluble"
         },
         "key": "a",
         "hint": "Which ion from Ba(NO₃)₂ does the work, and which only comes along?",
         "replies": {
           "a": "Yes. The work is done by free Ba²⁺, which takes SO₄²⁻ out as BaSO₄. Chloride is a spectator, just as nitrate was. Any barium salt that dissolves and adds nothing harmful would do.",
-          "b": "Not quite. What would you see if you stirred 0.10 mol of it into a liter of pure water?",
-          "c": "Not quite. It shares nitrate with the old salt. Was nitrate the part that caught the sulfate?",
-          "d": "Not quite. It dissolves and brings nitrate. But what does its positive ion do with sulfate?"
+          "b": "Not quite. It shares nitrate with the old salt. Was nitrate the part that caught the sulfate?",
+          "c": "Not quite. It dissolves and brings nitrate. But what does its positive ion do with sulfate?",
+          "d": "Not quite. What would you see if you stirred 0.10 mol of it into a liter of pure water?"
         }
       }
     }

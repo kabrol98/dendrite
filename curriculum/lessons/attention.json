@@ -128,16 +128,16 @@
         "id": "lesson.attention.much_louder",
         "prompt": "You are repeating the left voice. Halfway through, the right voice changes in one way. Which change does Broadbent's model say you are most likely to notice?",
         "options": {
-          "a": "It changes from talking about sailing to talking about bread",
-          "b": "It starts to say things that don't make any sense",
+          "a": "It starts to say things that don't make any sense",
+          "b": "It changes from talking about sailing to talking about bread",
           "c": "It becomes much louder than it was before",
           "d": "It starts to tell the same story as the left voice"
         },
         "key": "c",
         "hint": "Which of the four changes could you notice in a language that you don't speak?",
         "replies": {
-          "a": "Not quite. You would need to understand the ignored words to notice this. In this model, do they get that far?",
-          "b": "Not quite. Nonsense is a matter of meaning. Does the model process the meaning of the ignored voice?",
+          "a": "Not quite. Nonsense is a matter of meaning. Does the model process the meaning of the ignored voice?",
+          "b": "Not quite. You would need to understand the ignored words to notice this. In this model, do they get that far?",
           "c": "Yes. Loudness is a physical feature, like pitch. In this model, physical features of everything are processed before the filter, so this change can be noticed.",
           "d": "Not quite. To notice that the stories match, you would need to know what both are about. What does the filter do with the right one?"
         }
@@ -160,18 +160,18 @@
         "id": "lesson.attention.treisman_predicts",
         "prompt": "By Treisman's model, which words in an ignored voice have the best chance of being noticed?",
         "options": {
-          "a": "Words that matter to you, such as the name of your child",
+          "a": "Rare and difficult words, since those take the most effort",
           "b": "All words equally, since each of them is fully understood",
           "c": "No words at all, since the filter stops every one of them",
-          "d": "Rare and difficult words, since those take the most effort"
+          "d": "Words that matter to you, such as the name of your child"
         },
-        "key": "a",
+        "key": "d",
         "hint": "The message is turned down. Which words can you recognize even when they are quiet?",
         "replies": {
-          "a": "Yes. The signal is weak. But words that matter to you need very little to be recognized, so a weak signal can be enough.",
+          "a": "Not quite. A word that takes a lot of effort needs a strong signal. Is the signal from an ignored voice strong?",
           "b": "Not quite. That is closer to Deutsch and Deutsch. What does Treisman say happens to the signal from an ignored voice?",
           "c": "Not quite. That is closer to Broadbent. Which result made Treisman change that model?",
-          "d": "Not quite. A word that takes a lot of effort needs a strong signal. Is the signal from an ignored voice strong?"
+          "d": "Yes. The signal is weak. But words that matter to you need very little to be recognized, so a weak signal can be enough."
         }
       }
     },
@@ -197,18 +197,18 @@
         "id": "lesson.attention.which_test",
         "prompt": "A researcher wants a result that Broadbent's model can't easily explain. Everyone repeats the left voice and ignores the right. Which result would do it?",
         "options": {
-          "a": "People can say that the right voice was louder than the left",
-          "b": "People can't recall a single word that the right voice said",
-          "c": "People repeat the left voice with hardly any mistakes",
-          "d": "People slow down when the right voice says a word related to the left"
+          "a": "People can't recall a single word that the right voice said",
+          "b": "People can say that the right voice was louder than the left",
+          "c": "People slow down when the right voice says a word related to the left",
+          "d": "People repeat the left voice with hardly any mistakes"
         },
-        "key": "d",
+        "key": "c",
         "hint": "Look for a result that depends on what the ignored words mean.",
         "replies": {
-          "a": "Not quite. Loudness is a physical feature. Does Broadbent's model let people notice it?",
-          "b": "Not quite. What does Broadbent's model predict about the words in the ignored voice?",
-          "c": "Not quite. All of the models let the chosen message through. Would this tell them apart?",
-          "d": "Yes. A relation between words is a matter of meaning. To be slowed by it, people must have processed the meaning of an ignored word. An early filter should have stopped that."
+          "a": "Not quite. What does Broadbent's model predict about the words in the ignored voice?",
+          "b": "Not quite. Loudness is a physical feature. Does Broadbent's model let people notice it?",
+          "c": "Yes. A relation between words is a matter of meaning. To be slowed by it, people must have processed the meaning of an ignored word. An early filter should have stopped that.",
+          "d": "Not quite. All of the models let the chosen message through. Would this tell them apart?"
         }
       }
     },
@@ -249,18 +249,18 @@
         },
         "prompt": "Which model fits these results best?",
         "options": {
-          "a": "Broadbent's, as hardly anyone could report the ignored words",
-          "b": "Treisman's, as the ignored words had a smaller effect of meaning",
-          "c": "Deutsch and Deutsch's, as the ignored words had some effect",
-          "d": "None of them, as people can't be affected by words they don't report"
+          "a": "Deutsch and Deutsch's, as the ignored words had some effect",
+          "b": "None of them, as people can't be affected by words they don't report",
+          "c": "Broadbent's, as hardly anyone could report the ignored words",
+          "d": "Treisman's, as the ignored words had a smaller effect of meaning"
         },
-        "key": "b",
+        "key": "d",
         "hint": "Ignored words could help as much as the others, not at all, or somewhere in between. What does each model expect?",
         "replies": {
-          "a": "Not quite. Look at the other column too. Would a word help with a related word if its meaning had never been processed?",
-          "b": "Yes. The ignored words did help, so their meaning was processed to some degree. But they helped far less than the words people followed. That fits a message that is turned down and not blocked.",
-          "c": "Not quite. Their model does expect an effect. But if all meaning is fully processed, how large should the effect be next to that of the other ear?",
-          "d": "Not quite. The gain leaves out every trial where the ignored word was reported. Did that word still help on the other trials?"
+          "a": "Not quite. Their model does expect an effect. But if all meaning is fully processed, how large should the effect be next to that of the other ear?",
+          "b": "Not quite. The gain leaves out every trial where the ignored word was reported. Did that word still help on the other trials?",
+          "c": "Not quite. Look at the other column too. Would a word help with a related word if its meaning had never been processed?",
+          "d": "Yes. The ignored words did help, so their meaning was processed to some degree. But they helped far less than the words people followed. That fits a message that is turned down and not blocked."
         }
       }
     }
@@ -283,18 +283,18 @@
         "id": "lesson.attention.unreported_words",
         "prompt": "Suppose that in another study, people can't report any word from the ignored ear. But every ignored word, ordinary or not, speeds up their response to a related word just as much as an attended word does. Which model would this support?",
         "options": {
-          "a": "Broadbent's, because people couldn't report any ignored word",
-          "b": "Treisman's, because the ignored words were weaker than the others",
+          "a": "None of them, because people must be aware of words to process them",
+          "b": "Broadbent's, because people couldn't report any ignored word",
           "c": "Deutsch and Deutsch's, because all of the meanings were processed",
-          "d": "None of them, because people must be aware of words to process them"
+          "d": "Treisman's, because the ignored words were weaker than the others"
         },
         "key": "c",
         "hint": "Compare the effect of ignored words with the effect of attended ones. Then ask which model expects that.",
         "replies": {
-          "a": "Not quite. They couldn't report them. But could a word help with a related word if its meaning had never been processed?",
-          "b": "Not quite. If they were weakened, would their effect be as large as that of attended words?",
+          "a": "Not quite. The results show an effect of words that people couldn't report. What does that say about this idea?",
+          "b": "Not quite. They couldn't report them. But could a word help with a related word if its meaning had never been processed?",
           "c": "Yes. Ignored words helped just as much as attended ones, though people couldn't report them. That is what late selection predicts. These results differ from the ones in the table, so a different model fits them best.",
-          "d": "Not quite. The results show an effect of words that people couldn't report. What does that say about this idea?"
+          "d": "Not quite. If they were weakened, would their effect be as large as that of attended words?"
         }
       }
     },
@@ -309,16 +309,16 @@
         "options": {
           "a": "When both voices have the same pitch, loudness and direction",
           "b": "When one voice is a low one and the other is much higher",
-          "c": "When the two voices are talking about very different things",
-          "d": "When one voice seems to be on the left and one on the right"
+          "c": "When one voice seems to be on the left and one on the right",
+          "d": "When the two voices are talking about very different things"
         },
         "key": "a",
         "hint": "What does the filter use to tell one message from another? Take that away.",
         "replies": {
           "a": "Yes. The early filter selects by physical features. If the two voices don't differ in any, it has nothing to select by.",
           "b": "Not quite. Is that a difference the early filter can use?",
-          "c": "Not quite. What they talk about is meaning. Does the early filter use meaning at all?",
-          "d": "Not quite. Direction is a physical feature. Would having this make the filter's job easier or harder?"
+          "c": "Not quite. Direction is a physical feature. Would having this make the filter's job easier or harder?",
+          "d": "Not quite. What they talk about is meaning. Does the early filter use meaning at all?"
         }
       }
     }

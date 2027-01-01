@@ -143,12 +143,6 @@ Copy this for each lesson. The reviewer didn't write it.
 - [ ] The cards fit the lesson.
 - [ ] Nothing is copied from a book, a course or a test.
 
-Two reviewers answered the first version of all 35 questions, and both agreed with every key. Both asked for changes, which are in. Questions whose wording changed need a second blind check.
+All 139 lessons were written on 2026-12-31 and are source-checked. Two models answered every question blind and checked each lesson. After the corrections, one of them answered every changed question blind again. That last check asked for small wording changes, which are in.
 
-| Lesson | Written | Blind check | Status |
-|---|---|---|---|
-| `enzyme_control` | 2026-12-31 | Two models, then a recheck of the changed questions | Source-checked |
-| `aldehydes_and_ketones` | 2026-12-31 | Two models, then a recheck of the changed questions | Source-checked |
-| `fluids` | 2026-12-31 | Two models, then a recheck of the changed questions | Source-checked |
-| `excretory_system` | 2026-12-31 | Two models, then a recheck of the changed questions | Source-checked |
-| `associative_learning` | 2026-12-31 | Two models, then a recheck of the changed questions | Source-checked |
+The answer order was then randomized once. In the first drafts, the first four right answers usually used each letter once, so the fourth could be guessed.

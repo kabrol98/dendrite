@@ -106,18 +106,18 @@
         "scenario": "Hydroquinone is a benzene ring with two OH groups on opposite sides, HO–C₆H₄–OH. It is dissolved in concentrated NaOH, far more than is needed. All air is kept out, and nothing else is added.",
         "prompt": "What is most of it turned into?",
         "options": {
-          "a": "O=C₆H₄=O, with no benzene ring left",
+          "a": "HO–C₆H₄–OH, because NaOH is too weak",
           "b": "⁻O–C₆H₄–O⁻, still with a benzene ring",
-          "c": "HO–C₆H₄–OH, because NaOH is too weak",
-          "d": "H₂O⁺–C₆H₄–OH₂⁺, still with a benzene ring"
+          "c": "H₂O⁺–C₆H₄–OH₂⁺, still with a benzene ring",
+          "d": "O=C₆H₄=O, with no benzene ring left"
         },
         "key": "b",
         "hint": "What does hydroxide take away, and what does it leave behind? Nothing else is there to react.",
         "replies": {
-          "a": "Not quite. To get there, the molecule would have to lose electrons as well as hydrogens. Hydroxide only takes H⁺. Is anything here able to take electrons?",
+          "a": "Not quite. That would be fair for an ordinary alcohol. But here the OH groups are on a benzene ring. What does the ring do for the charge?",
           "b": "Yes. Each OH gives H⁺ to hydroxide and keeps its electrons, so the charge is 2−. Nothing here accepts electrons, so the ring isn’t changed.",
-          "c": "Not quite. That would be fair for an ordinary alcohol. But here the OH groups are on a benzene ring. What does the ring do for the charge?",
-          "d": "Not quite. This molecule has gained charge in the wrong direction. A base removes H⁺. What is the sign of what remains?"
+          "c": "Not quite. This molecule has gained charge in the wrong direction. A base removes H⁺. What is the sign of what remains?",
+          "d": "Not quite. To get there, the molecule would have to lose electrons as well as hydrogens. Hydroxide only takes H⁺. Is anything here able to take electrons?"
         }
       }
     },
@@ -147,18 +147,18 @@
         "scenario": "The ion ⁻O–C₆H₄–O⁻ has the formula C₆H₄O₂²⁻. Now air is let in, and the ion is oxidized to quinone, C₆H₄O₂.",
         "prompt": "What does the ion lose as it becomes quinone?",
         "options": {
-          "a": "Two protons and two electrons",
-          "b": "Two protons and no electrons",
-          "c": "One electron and no protons",
-          "d": "Two electrons and no protons"
+          "a": "Two protons and no electrons",
+          "b": "Two protons and two electrons",
+          "c": "Two electrons and no protons",
+          "d": "One electron and no protons"
         },
-        "key": "d",
+        "key": "c",
         "hint": "Balance it as in the example: first the atoms, then the charge. Compare the formulas of the ion and the quinone.",
         "replies": {
-          "a": "Not quite. That was the change from hydroquinone itself. Count the hydrogens in this ion. Has anything already left?",
-          "b": "Not quite. Compare the hydrogens in the two formulas first. Then ask how a charge of 2− can become 0.",
-          "c": "Not quite. Write the total charge on each side, with the electron that you propose. Do the two sides match?",
-          "d": "Yes. The ion and quinone have the same atoms, C₆H₄O₂, so no protons leave. The charge goes from 2− to 0, so two electrons do. Taking the protons and taking the electrons are separate events."
+          "a": "Not quite. Compare the hydrogens in the two formulas first. Then ask how a charge of 2− can become 0.",
+          "b": "Not quite. That was the change from hydroquinone itself. Count the hydrogens in this ion. Has anything already left?",
+          "c": "Yes. The ion and quinone have the same atoms, C₆H₄O₂, so no protons leave. The charge goes from 2− to 0, so two electrons do. Taking the protons and taking the electrons are separate events.",
+          "d": "Not quite. Write the total charge on each side, with the electron that you propose. Do the two sides match?"
         }
       }
     },
@@ -203,18 +203,18 @@
         },
         "prompt": "A phenol with the formula C₈H₁₀O₂ goes through three separate changes. In which is it oxidized or reduced?",
         "options": {
-          "a": "Change 1 only",
+          "a": "Changes 1, 2 and 3",
           "b": "Change 2 only",
           "c": "Changes 1 and 3",
-          "d": "Changes 1, 2 and 3"
+          "d": "Change 1 only"
         },
         "key": "b",
         "hint": "For each row, write down two numbers: how many H were lost or gained, and how the charge moved. Do they match?",
         "replies": {
-          "a": "Not quite. One H is gone here, and the charge has moved from 0 to 1−. What left: a bare proton, or a proton with an electron?",
+          "a": "Not quite. Hydrogens move in all three. That alone doesn’t decide it. Check what the charge does in each row.",
           "b": "Yes. Two H are gone, and the charge is still 0, so two electrons left with the two protons. In the other rows, the charge moves by 1 for each H, so only protons moved.",
           "c": "Not quite. These two rows are mirror images of each other, which is a good thing to notice. But does the charge move along with each H, or stay put?",
-          "d": "Not quite. Hydrogens move in all three. That alone doesn’t decide it. Check what the charge does in each row."
+          "d": "Not quite. One H is gone here, and the charge has moved from 0 to 1−. What left: a bare proton, or a proton with an electron?"
         }
       }
     },
@@ -292,16 +292,16 @@
         "options": {
           "a": "It lost only H⁺ in dish 1 and was oxidized in dish 2",
           "b": "It was oxidized in dish 1 and lost only H⁺ in dish 2",
-          "c": "It lost only H⁺ in both, but more of it in dish 2",
-          "d": "It was oxidized in both, but more fully in dish 2"
+          "c": "It was oxidized in both, but more fully in dish 2",
+          "d": "It lost only H⁺ in both, but more of it in dish 2"
         },
         "key": "a",
         "hint": "Ask what each rescue supplies: protons, or electrons? What was missing must be the thing that brought the phenol back.",
         "replies": {
           "a": "Yes. In dish 1, giving back H⁺ was enough, so H⁺ was all that was missing. In dish 2, acid didn’t help. NaBH₄ supplies electrons, so electrons had been lost.",
           "b": "Not quite. Look at dish 1. HCl supplies H⁺ but no electrons. Could it alone bring back a phenol that had been oxidized?",
-          "c": "Not quite. If dish 2 had lost only H⁺, what should adding acid have done?",
-          "d": "Not quite. Acid supplies H⁺ and no electrons. Could acid alone bring back something that had lost electrons?"
+          "c": "Not quite. Acid supplies H⁺ and no electrons. Could acid alone bring back something that had lost electrons?",
+          "d": "Not quite. If dish 2 had lost only H⁺, what should adding acid have done?"
         }
       }
     },
@@ -316,18 +316,18 @@
         "scenario": "An artificial oily membrane holds a quinone. On the left side, something gives the quinone electrons, and it becomes a hydroquinone, which drifts across. On the right side, something takes the electrons away again. There is water on both sides.",
         "prompt": "Besides electrons, what does this carrier take up on the left and set free on the right?",
         "options": {
-          "a": "H⁺, two for each pair of electrons",
-          "b": "HO⁻, two for each pair of electrons",
-          "c": "Oxygen atoms, from its C=O groups",
-          "d": "Nothing else, because electrons move alone"
+          "a": "Nothing else, because electrons move alone",
+          "b": "Oxygen atoms, from its C=O groups",
+          "c": "HO⁻, two for each pair of electrons",
+          "d": "H⁺, two for each pair of electrons"
         },
-        "key": "a",
+        "key": "d",
         "hint": "Write the change on the left side and then the change on the right side. What is used up on one side and set free on the other?",
         "replies": {
-          "a": "Yes. On the left, quinone takes two electrons and two H⁺ from the water. On the right, the hydroquinone gives up two electrons and sets two H⁺ free. So the left loses H⁺, and the right gains it.",
-          "b": "Not quite. Some small particle does move with the electrons. Look at what the C=O groups need in order to become C–OH.",
-          "c": "Not quite. The oxygens stay on the ring the whole time. What gets added to them on the left?",
-          "d": "Not quite. That would leave an ion with a charge of 2−. The scenario says which form crosses the membrane. How does it differ from the quinone?"
+          "a": "Not quite. That would leave an ion with a charge of 2−. The scenario says which form crosses the membrane. How does it differ from the quinone?",
+          "b": "Not quite. The oxygens stay on the ring the whole time. What gets added to them on the left?",
+          "c": "Not quite. Some small particle does move with the electrons. Look at what the C=O groups need in order to become C–OH.",
+          "d": "Yes. On the left, quinone takes two electrons and two H⁺ from the water. On the right, the hydroquinone gives up two electrons and sets two H⁺ free. So the left loses H⁺, and the right gains it."
         }
       }
     }

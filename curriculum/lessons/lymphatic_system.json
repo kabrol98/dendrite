@@ -97,18 +97,18 @@
         "id": "lesson.lymphatic_system.tight_bandage",
         "prompt": "A bandage above the knee squeezes the veins that drain the lower leg, but not its arteries or lymph vessels. Blood backs up, so blood pressure in the lower leg’s capillaries rises. What happens to the amount of lymph that forms there?",
         "options": {
-          "a": "It falls, because less blood leaves the leg through its veins",
+          "a": "It falls, because the veins now take back more of the tissue’s fluid",
           "b": "It rises, because more fluid is pushed out into the tissue",
           "c": "It doesn’t change, because lymph vessels are separate from blood vessels",
-          "d": "It falls, because the veins now take back more of the tissue’s fluid"
+          "d": "It falls, because less blood leaves the leg through its veins"
         },
         "key": "b",
         "hint": "Lymph is what the capillaries lose and don’t take back. What does the extra pressure do to that?",
         "replies": {
-          "a": "Not quite. Less blood does leave at first. But lymph forms from what crosses the capillary walls. What does a higher pressure inside them do?",
+          "a": "Not quite. Fluid moves back into the blood when the proteins’ pull beats the blood pressure. That pressure has just gone up. Does this make it easier or harder to take fluid back?",
           "b": "Yes. Higher pressure in the capillaries pushes out more fluid, and the pull of the proteins hasn’t changed. More excess fluid in the tissue means more lymph.",
           "c": "Not quite. The two sets of tubes are separate. But think about where the fluid in the lymph vessels was before it got there.",
-          "d": "Not quite. Fluid moves back into the blood when the proteins’ pull beats the blood pressure. That pressure has just gone up. Does this make it easier or harder to take fluid back?"
+          "d": "Not quite. Less blood does leave at first. But lymph forms from what crosses the capillary walls. What does a higher pressure inside them do?"
         }
       }
     },
@@ -135,17 +135,17 @@
         "id": "lesson.lymphatic_system.wrong_drawing",
         "prompt": "A student draws one lymph vessel that leads from the heart to the toes and another that leads back. What is wrong with this drawing?",
         "options": {
-          "a": "It leaves out the lungs, where lymph should go to pick up oxygen",
+          "a": "It needs a second heart, because lymph has to be pumped both ways",
           "b": "It should show lymph going only outward, from the heart to the toes",
-          "c": "It needs a second heart, because lymph has to be pumped both ways",
+          "c": "It leaves out the lungs, where lymph should go to pick up oxygen",
           "d": "It shouldn’t have the outgoing vessel, because lymph starts in the tissues"
         },
         "key": "d",
         "hint": "Look again at the water molecule. What carried it to the toe?",
         "replies": {
-          "a": "Not quite. Blood goes to the lungs as part of its loop. But the drawing already has a bigger problem. Where does lymph start?",
+          "a": "Not quite. Lymph has no heart of its own. But the question is whether it travels both ways at all. Go back to where it starts.",
           "b": "Not quite. Go back to the water molecule. Where does fluid get into lymph vessels, and where does it get out?",
-          "c": "Not quite. Lymph has no heart of its own. But the question is whether it travels both ways at all. Go back to where it starts.",
+          "c": "Not quite. Blood goes to the lungs as part of its loop. But the drawing already has a bigger problem. Where does lymph start?",
           "d": "Yes. Blood brings the fluid out to the toes. Lymph vessels only carry the excess back. So there are lymph vessels leaving the toes, but none bringing lymph to them."
         }
       }
@@ -222,16 +222,16 @@
         "options": {
           "a": "Tumor cells have probably passed node 1 and settled in nodes 2 and 3",
           "b": "Nothing about nodes 2 and 3, because each node cleans its own lymph",
-          "c": "Nodes 2 and 3 are probably clear too, because their lymph came through node 1",
-          "d": "The tumor can’t shed cells at all, because node 1 would have been destroyed"
+          "c": "The tumor can’t shed cells at all, because node 1 would have been destroyed",
+          "d": "Nodes 2 and 3 are probably clear too, because their lymph came through node 1"
         },
-        "key": "c",
+        "key": "d",
         "hint": "Lymph flows one way. What must a cell go through before it can get to node 2?",
         "replies": {
           "a": "Not quite. Cells can slip past a node. But would many get past without leaving any behind? Node 1 is the first to meet them.",
           "b": "Not quite. Each node filters what reaches it. But where does the lymph that reaches node 2 come from?",
-          "c": "Yes. Any cells from this patch would meet node 1 first, and some would probably be caught there. This isn’t proof, because a few cells can slip through, but it makes spread along this path less likely.",
-          "d": "Not quite. The scenario says that the tumor can shed cells. Finding none in the first node tells you about what has arrived so far. What does it say about the nodes farther on?"
+          "c": "Not quite. The scenario says that the tumor can shed cells. Finding none in the first node tells you about what has arrived so far. What does it say about the nodes farther on?",
+          "d": "Yes. Any cells from this patch would meet node 1 first, and some would probably be caught there. This isn’t proof, because a few cells can slip through, but it makes spread along this path less likely."
         }
       }
     }
@@ -254,18 +254,18 @@
         "scenario": "For several hours, a tube carries all the lymph from a sleeping sheep’s largest lymph vessel into a bottle, just before it would have joined the blood. The sheep gets no fluids.",
         "prompt": "What happens to the volume of plasma, the liquid part of the sheep’s blood?",
         "options": {
-          "a": "It stays the same, because lymph and blood are two separate fluids",
-          "b": "It rises, because less lymph is being added to the blood",
-          "c": "It stays the same, because the capillaries take back all that they lose",
-          "d": "It falls, because capillaries leak but the excess doesn’t come back"
+          "a": "It rises, because less lymph is being added to the blood",
+          "b": "It stays the same, because the capillaries take back all that they lose",
+          "c": "It falls, because capillaries leak but the excess doesn’t come back",
+          "d": "It stays the same, because lymph and blood are two separate fluids"
         },
-        "key": "d",
+        "key": "c",
         "hint": "Where was the liquid in the bottle before it was lymph?",
         "replies": {
-          "a": "Not quite. They are in separate vessels, but where did the liquid in the bottle start out? And where would it have gone next?",
-          "b": "Not quite. Less is being added, that’s right. So is the blood gaining more than usual, or less?",
-          "c": "Not quite. If they took back everything, would there be any lymph to collect?",
-          "d": "Yes. The liquid in the bottle was plasma not long ago. Plasma keeps leaking into the tissues, and the part that usually returns as lymph is now lost."
+          "a": "Not quite. Less is being added, that’s right. So is the blood gaining more than usual, or less?",
+          "b": "Not quite. If they took back everything, would there be any lymph to collect?",
+          "c": "Yes. The liquid in the bottle was plasma not long ago. Plasma keeps leaking into the tissues, and the part that usually returns as lymph is now lost.",
+          "d": "Not quite. They are in separate vessels, but where did the liquid in the bottle start out? And where would it have gone next?"
         }
       }
     },
@@ -280,16 +280,16 @@
         "prompt": "What is most likely in the first days, until new lymph vessels grow?",
         "options": {
           "a": "The organ swells, because the excess tissue fluid can’t drain away",
-          "b": "The organ shrinks, because no lymph arrives to fill its tissue",
-          "c": "The organ is unchanged, because its vein carries all the fluid away",
+          "b": "The organ is unchanged, because its vein carries all the fluid away",
+          "c": "The organ shrinks, because no lymph arrives to fill its tissue",
           "d": "The organ lacks oxygen, because lymph brings part of its supply"
         },
         "key": "a",
         "hint": "List what comes into the organ’s tissue and what goes out. Which route has been closed?",
         "replies": {
           "a": "Yes. Blood flow is normal, so the capillaries leak as usual. The excess normally leaves as lymph. Now it stays in the tissue.",
-          "b": "Not quite. This would fit if lymph were delivered to organs. Which way does lymph flow: toward the tissues or away from them?",
-          "c": "Not quite. The vein carries off the blood and whatever the capillaries take back. Is that everything that leaked out?",
+          "b": "Not quite. The vein carries off the blood and whatever the capillaries take back. Is that everything that leaked out?",
+          "c": "Not quite. This would fit if lymph were delivered to organs. Which way does lymph flow: toward the tissues or away from them?",
           "d": "Not quite. The artery is connected and blood flows normally, so oxygen still arrives. What usually leaves through the lymph vessels?"
         }
       }

@@ -88,18 +88,18 @@
         "scenario": "A long, level beam is free to turn about a post at one end. One person pushes it clockwise with 150 N, 2.0 m from the post. Another pushes it counterclockwise with 250 N, 1.0 m from the post. Both push at right angles to the beam.",
         "prompt": "Which way does the beam start to turn?",
         "options": {
-          "a": "Counterclockwise, because 250 N is the larger force",
-          "b": "Counterclockwise, because a push near the post turns it more",
-          "c": "Clockwise, because 150 N has the larger turning effect",
-          "d": "Neither way, because the post holds the beam in place"
+          "a": "Clockwise, because 150 N has the larger turning effect",
+          "b": "Neither way, because the post holds the beam in place",
+          "c": "Counterclockwise, because a push near the post turns it more",
+          "d": "Counterclockwise, because 250 N is the larger force"
         },
-        "key": "c",
+        "key": "a",
         "hint": "What is the turning effect of each push? Multiply before you compare.",
         "replies": {
-          "a": "Not quite. It is the larger force. But it acts closer to the post. Work out the turning effect of each push before you compare them.",
-          "b": "Not quite. Try it with a door: is it easier to open from near the hinges or from far away? Then work out both turning effects.",
-          "c": "Yes. The torques are 150 × 2.0 = 300 N·m clockwise and 250 × 1.0 = 250 N·m counterclockwise. The smaller force wins, because it acts twice as far from the post.",
-          "d": "Not quite. The post keeps the beam's end from moving away. But the beam can still turn around it. What decides which way?"
+          "a": "Yes. The torques are 150 × 2.0 = 300 N·m clockwise and 250 × 1.0 = 250 N·m counterclockwise. The smaller force wins, because it acts twice as far from the post.",
+          "b": "Not quite. The post keeps the beam's end from moving away. But the beam can still turn around it. What decides which way?",
+          "c": "Not quite. Try it with a door: is it easier to open from near the hinges or from far away? Then work out both turning effects.",
+          "d": "Not quite. It is the larger force. But it acts closer to the post. Work out the turning effect of each push before you compare them."
         }
       }
     },
@@ -154,17 +154,17 @@
         "id": "lesson.mechanical_equilibrium.clay_on_a_paddle",
         "prompt": "A wooden canoe paddle has a wide blade and a long, thin handle. It balances level on a finger at a point close to the blade. Two equal lumps of clay are then stuck on, one at each end. What happens?",
         "options": {
-          "a": "It stays level, because the two lumps weigh the same",
+          "a": "The blade end goes down, because that is the heavier end",
           "b": "The handle end goes down, because its lump is farther from the finger",
-          "c": "The blade end goes down, because that is the heavier end",
+          "c": "It stays level, because the two lumps weigh the same",
           "d": "The blade end goes down, because its lump is closer to the finger"
         },
         "key": "b",
         "hint": "The paddle alone was balanced, so look only at what the lumps add. What is each lump's distance from the finger?",
         "replies": {
-          "a": "Not quite. The lumps add equal weights. But what has to match for the paddle to stay level?",
+          "a": "Not quite. The paddle balanced before the clay was added. So what do the two lumps change?",
           "b": "Yes. The paddle's own torques still cancel, so only the lumps matter. Their weights are equal, but the one on the long handle acts farther from the finger, so its torque is larger. Equal weights balance only at equal distances.",
-          "c": "Not quite. The paddle balanced before the clay was added. So what do the two lumps change?",
+          "c": "Not quite. The lumps add equal weights. But what has to match for the paddle to stay level?",
           "d": "Not quite. Does a weight close to the finger have a larger turning effect than the same weight far away, or a smaller one?"
         }
       }
@@ -248,18 +248,18 @@
         "id": "lesson.mechanical_equilibrium.two_carry_a_ladder",
         "prompt": "Two people hold a uniform 5 m ladder level and at rest, one at each end. Both push straight up. The person at the back then moves their hands 1 m closer to the middle. The front person stays put. How do they share the weight now?",
         "options": {
-          "a": "Each carries half, because the weight hasn't changed",
-          "b": "The front person carries more than half",
+          "a": "The front person carries more than half",
+          "b": "Both carry more, because they are closer together",
           "c": "The back person carries more than half",
-          "d": "Both carry more, because they are closer together"
+          "d": "Each carries half, because the weight hasn't changed"
         },
         "key": "c",
         "hint": "Use the front person's hands as your point. Which two forces still have a torque about it?",
         "replies": {
-          "a": "Not quite. The total hasn't changed, that's right. But does it have to be shared equally? Measure distances from the front person's hands.",
-          "b": "Not quite. Moving toward the middle may look like moving toward an easier spot. Take the front person's hands as your point. The back person's push now has a shorter distance to work with.",
+          "a": "Not quite. Moving toward the middle may look like moving toward an easier spot. Take the front person's hands as your point. The back person's push now has a shorter distance to work with.",
+          "b": "Not quite. The two pushes together must still equal the weight of the ladder. So can both of them go up?",
           "c": "Yes. Measure from the front person's hands. The ladder's weight still has the same torque, and the back person now balances it from a shorter distance, so they must push harder. The total is unchanged, so the front person carries less.",
-          "d": "Not quite. The two pushes together must still equal the weight of the ladder. So can both of them go up?"
+          "d": "Not quite. The total hasn't changed, that's right. But does it have to be shared equally? Measure distances from the front person's hands."
         }
       }
     }
@@ -281,18 +281,18 @@
         "id": "lesson.mechanical_equilibrium.tipping_wardrobe",
         "prompt": "Someone pushes a tall wardrobe across a floor with a level push near its top. Its back legs start to lift, and it begins to tip over its front edge. They keep pushing equally hard, and level. What would make it less likely to tip?",
         "options": {
-          "a": "Pushing higher, because the push then acts farther from the floor",
+          "a": "Nothing about the height, because the push is equally strong",
           "b": "Pushing lower, because the push then has a shorter lever arm",
-          "c": "Pushing lower, because the push then becomes a larger force",
-          "d": "Nothing about the height, because the push is equally strong"
+          "c": "Pushing higher, because the push then acts farther from the floor",
+          "d": "Pushing lower, because the push then becomes a larger force"
         },
         "key": "b",
         "hint": "Around which point does the wardrobe turn? For a level push, which distance from that point counts?",
         "replies": {
-          "a": "Not quite. Farther from the floor also means farther from the edge it tips over. What does that do to the turning effect of the push?",
+          "a": "Not quite. The force is the same at any height. Is its turning effect the same too? Find the point that the wardrobe tips around.",
           "b": "Yes. The wardrobe tips around its front bottom edge. The push is level, so its lever arm is its height above that edge. Lower down, the same push has less torque, and the wardrobe's weight can hold it down.",
-          "c": "Not quite. The question says that they push equally hard, so the force doesn't change. What about the push does change with its height?",
-          "d": "Not quite. The force is the same at any height. Is its turning effect the same too? Find the point that the wardrobe tips around."
+          "c": "Not quite. Farther from the floor also means farther from the edge it tips over. What does that do to the turning effect of the push?",
+          "d": "Not quite. The question says that they push equally hard, so the force doesn't change. What about the push does change with its height?"
         }
       }
     },
@@ -307,17 +307,17 @@
         "prompt": "How hard does the cable pull?",
         "options": {
           "a": "30 N",
-          "b": "50 N",
-          "c": "67 N",
-          "d": "38 N"
+          "b": "38 N",
+          "c": "50 N",
+          "d": "67 N"
         },
-        "key": "d",
+        "key": "b",
         "hint": "Take torques about the hinge. Each force has its own lever arm, because the forces point in different directions.",
         "replies": {
           "a": "Not quite. This uses 2.0 m, the length of the pole, for the cable. But the cable doesn't pull at right angles to the pole. Which way does it pull?",
-          "b": "Not quite. Both forces act at the same end of the pole, so it's tempting to call them equal. But they pull in different directions. Find the lever arm of each.",
-          "c": "Not quite. This swaps the two distances. Draw the line of each force. For a force that pulls straight down, which distance from the hinge counts?",
-          "d": "Yes. The lamp pulls straight down, so its lever arm is the sideways distance: 50 × 1.2 = 60 N·m. The cable pulls sideways, so its lever arm is the height: 60 ÷ 1.6 = 37.5, or about 38 N. Two forces at one point can have different lever arms."
+          "b": "Yes. The lamp pulls straight down, so its lever arm is the sideways distance: 50 × 1.2 = 60 N·m. The cable pulls sideways, so its lever arm is the height: 60 ÷ 1.6 = 37.5, or about 38 N. Two forces at one point can have different lever arms.",
+          "c": "Not quite. Both forces act at the same end of the pole, so it's tempting to call them equal. But they pull in different directions. Find the lever arm of each.",
+          "d": "Not quite. This swaps the two distances. Draw the line of each force. For a force that pulls straight down, which distance from the hinge counts?"
         }
       }
     }

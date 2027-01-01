@@ -88,18 +88,18 @@
         "scenario": "A student looks at 2CO + O₂ → 2CO₂ and says, “Three molecules go in and only two come out, so some matter is lost.”",
         "prompt": "Is the student right?",
         "options": {
-          "a": "Yes, because some of the matter leaves as heat and light",
-          "b": "Yes, because a balanced equation needs equal numbers of molecules",
+          "a": "Yes, because a balanced equation needs equal numbers of molecules",
+          "b": "No, because one O₂ is left over each time and isn't shown",
           "c": "No, because the same atoms are there, in fewer but larger molecules",
-          "d": "No, because one O₂ is left over each time and isn't shown"
+          "d": "Yes, because some of the matter leaves as heat and light"
         },
         "key": "c",
         "hint": "Count atoms, not molecules, on each side of the arrow.",
         "replies": {
-          "a": "Not quite. Burning does give out heat and light. But count the carbon and oxygen atoms on both sides. Are any missing?",
-          "b": "Not quite. What does a chemical reaction always keep: how many molecules there are, or how many atoms of each element?",
+          "a": "Not quite. What does a chemical reaction always keep: how many molecules there are, or how many atoms of each element?",
+          "b": "Not quite. Follow both atoms of the O₂. Where does each one end up?",
           "c": "Yes. Each side has 2 carbon atoms and 4 oxygen atoms. They are only joined differently, so the mass stays the same. “Three makes two” is true of molecules, and of moles, but not of grams.",
-          "d": "Not quite. Follow both atoms of the O₂. Where does each one end up?"
+          "d": "Not quite. Burning does give out heat and light. But count the carbon and oxygen atoms on both sides. Are any missing?"
         }
       }
     },
@@ -277,18 +277,18 @@
         "scenario": "X and Y react by 2X + Y → Z. A flask holds 5 mol of X and 3 mol of Y, and nothing has reacted yet.",
         "prompt": "What should you add so that both X and Y are used up completely?",
         "options": {
-          "a": "1 mol of X",
-          "b": "2 mol of Y",
+          "a": "2 mol of Y",
+          "b": "0.5 mol of X",
           "c": "0.5 mol of Y",
-          "d": "0.5 mol of X"
+          "d": "1 mol of X"
         },
-        "key": "a",
+        "key": "d",
         "hint": "How much X do 3 mol of Y need?",
         "replies": {
-          "a": "Yes. 3 mol of Y need 6 mol of X, and there are 5. So X is the one in short supply, even though there is more of it. One more mole makes the amounts match the equation.",
-          "b": "Not quite. This makes the two amounts equal. But does the equation use X and Y equally fast?",
+          "a": "Not quite. This makes the two amounts equal. But does the equation use X and Y equally fast?",
+          "b": "Not quite. Suppose you add that half a mole. Would there then be two X for every Y?",
           "c": "Not quite. X and Y are used two to one. Would more Y bring the flask closer to that ratio?",
-          "d": "Not quite. Suppose you add that half a mole. Would there then be two X for every Y?"
+          "d": "Yes. 3 mol of Y need 6 mol of X, and there are 5. So X is the one in short supply, even though there is more of it. One more mole makes the amounts match the equation."
         }
       }
     }

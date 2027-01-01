@@ -106,16 +106,16 @@
         "options": {
           "a": "Dish 2, because the drug is smaller without its H⁺",
           "b": "Dish 2, because the lipid heads attract the charged drug",
-          "c": "Dish 1, because the drug there has no charge",
-          "d": "Neither, because it is the same drug at the same concentration"
+          "c": "Neither, because it is the same drug at the same concentration",
+          "d": "Dish 1, because the drug there has no charge"
         },
-        "key": "c",
+        "key": "d",
         "hint": "What does losing an H⁺ do to the charge on the molecule? Then picture the middle of the membrane.",
         "replies": {
           "a": "Not quite. It is smaller, but only by one H⁺. Ions much smaller than this drug are still held back. What else changed when the H⁺ left?",
           "b": "Not quite. A charged molecule may well sit near the heads, which face the water. But it still has to get through the middle. What is the middle like?",
-          "c": "Yes. With its H⁺, the drug is neutral, so it passes through the oily middle far more easily. Without it, the drug is a negative ion and mostly stays out. One H⁺ changes how the whole molecule crosses.",
-          "d": "Not quite. The drug and its concentration do match. But the two dishes don't hold it in the same form. Compare the charge in each."
+          "c": "Not quite. The drug and its concentration do match. But the two dishes don't hold it in the same form. Compare the charge in each.",
+          "d": "Yes. With its H⁺, the drug is neutral, so it passes through the oily middle far more easily. Without it, the drug is a negative ion and mostly stays out. One H⁺ changes how the whole molecule crosses."
         }
       }
     },
@@ -165,16 +165,16 @@
         "options": {
           "a": "P and Q, because the cell is bringing both of them in",
           "b": "Q only, because it moves toward its higher concentration",
-          "c": "R only, because the cell is pushing it out",
-          "d": "P, Q and R, because all of them cross by a protein"
+          "c": "P, Q and R, because all of them cross by a protein",
+          "d": "R only, because the cell is pushing it out"
         },
         "key": "b",
         "hint": "For each row, ask whether the arrow runs from high to low or from low to high.",
         "replies": {
           "a": "Not quite. Both do go in. But going in can be downhill or uphill. Compare the two concentrations for each one.",
           "b": "Yes. Q goes from 2 mM to 10 mM, which is uphill. P and R both go from high to low, so they only need a way through. Inward or outward makes no difference, and neither does needing a protein.",
-          "c": "Not quite. Leaving can happen without a push. Where is there more R, inside or outside?",
-          "d": "Not quite. A protein can be just a path. Look past the protein and compare the concentrations on the two sides."
+          "c": "Not quite. A protein can be just a path. Look past the protein and compare the concentrations on the two sides.",
+          "d": "Not quite. Leaving can happen without a push. Where is there more R, inside or outside?"
         }
       }
     },
@@ -201,17 +201,17 @@
         "prompt": "A cell's inside is negative. The negative ion X⁻ is at 20 mM on both sides of the membrane. The cell brings in more X⁻. At that moment, does this take energy?",
         "options": {
           "a": "No, because the concentrations are equal on both sides",
-          "b": "No, because the voltage pulls X⁻ into the cell",
+          "b": "Yes, because the voltage pushes X⁻ out of the cell",
           "c": "Yes, because ions always need energy to cross a membrane",
-          "d": "Yes, because the voltage pushes X⁻ out of the cell"
+          "d": "No, because the voltage pulls X⁻ into the cell"
         },
-        "key": "d",
+        "key": "b",
         "hint": "With equal concentrations, one of the two pulls is zero. What does the other one do to a negative ion?",
         "replies": {
           "a": "Not quite. Equal concentrations take away one pull. X⁻ has a charge, though, so there is a second pull to check.",
-          "b": "Not quite. The inside is negative, and so is X⁻. How do two negative charges act on each other?",
+          "b": "Yes. The concentrations don't pull either way, but the negative inside repels X⁻. Going in is uphill, so it costs energy. For an ion, equal concentrations don't mean balance.",
           "c": "Not quite. Ions do need a protein. But they can cross for free when they go downhill, as M⁺ did in the example. What makes this trip different?",
-          "d": "Yes. The concentrations don't pull either way, but the negative inside repels X⁻. Going in is uphill, so it costs energy. For an ion, equal concentrations don't mean balance."
+          "d": "Not quite. The inside is negative, and so is X⁻. How do two negative charges act on each other?"
         }
       }
     },
@@ -305,18 +305,18 @@
         "scenario": "A root cell holds 5 mM of a mineral ion, N⁻. The soil water holds 0.1 mM. The cell's inside is negative. A carrier that doesn't split ATP brings in N⁻ together with H⁺, and there is more H⁺ outside than inside.",
         "prompt": "What supplies the energy that brings N⁻ in through this carrier?",
         "options": {
-          "a": "H⁺ moving in, which both of its pulls favor",
-          "b": "N⁻ moving in, which its concentration difference favors",
-          "c": "N⁻ moving in, which the voltage across the membrane favors",
-          "d": "ATP, which the carrier itself splits each time it moves N⁻"
+          "a": "N⁻ moving in, which the voltage across the membrane favors",
+          "b": "ATP, which the carrier itself splits each time it moves N⁻",
+          "c": "H⁺ moving in, which both of its pulls favor",
+          "d": "N⁻ moving in, which its concentration difference favors"
         },
-        "key": "a",
+        "key": "c",
         "hint": "Check both pulls on each ion. Which of the two is going downhill?",
         "replies": {
-          "a": "Yes. There is more H⁺ outside, and the negative inside attracts it. So H⁺ goes down both pulls and carries N⁻ up against both of its own. The cell spends ATP elsewhere, to pump H⁺ back out.",
-          "b": "Not quite. Compare the two values again: 0.1 mM in the soil and 5 mM in the cell. Which way does that difference pull N⁻?",
-          "c": "Not quite. N⁻ is negative, and so is the inside of the cell. What does that do to N⁻? Then look at its partner.",
-          "d": "Not quite. ATP does matter to this cell, but the scenario says that the carrier doesn't split it. Something else must be moving downhill through the carrier."
+          "a": "Not quite. N⁻ is negative, and so is the inside of the cell. What does that do to N⁻? Then look at its partner.",
+          "b": "Not quite. ATP does matter to this cell, but the scenario says that the carrier doesn't split it. Something else must be moving downhill through the carrier.",
+          "c": "Yes. There is more H⁺ outside, and the negative inside attracts it. So H⁺ goes down both pulls and carries N⁻ up against both of its own. The cell spends ATP elsewhere, to pump H⁺ back out.",
+          "d": "Not quite. Compare the two values again: 0.1 mM in the soil and 5 mM in the cell. Which way does that difference pull N⁻?"
         }
       }
     },
@@ -330,18 +330,18 @@
         "scenario": "A yeast cell holds 30 mM of an uncharged solute, and the liquid around it holds 3 mM. The solute leaves the cell, and it can cross only through one kind of membrane channel, which is open all the time.",
         "prompt": "A drug then uses up all of the cell's ATP. The channels aren't affected and stay open. What happens to the solute in the next few seconds?",
         "options": {
-          "a": "It stops crossing, because a membrane protein needs ATP",
+          "a": "It leaves through the lipid instead, because the pump is off",
           "b": "It keeps leaving, because it is moving down its gradient",
-          "c": "It starts to enter, because nothing is pushing it out now",
-          "d": "It leaves through the lipid instead, because the pump is off"
+          "c": "It stops crossing, because a membrane protein needs ATP",
+          "d": "It starts to enter, because nothing is pushing it out now"
         },
         "key": "b",
         "hint": "Was the solute going uphill or downhill before the drug was added?",
         "replies": {
-          "a": "Not quite. Some membrane proteins do use ATP. What does an open channel do for the solute? Compare 30 mM with 3 mM.",
+          "a": "Not quite. The scenario says that it crosses only through the channels. Ask what a channel does: does it push, or give a path?",
           "b": "Yes. The solute goes from 30 mM to 3 mM, so the channel only has to give it a path. Running out of ATP doesn't close that path. An uphill trip would have needed energy.",
-          "c": "Not quite. This assumes that a push was sending it out. What would 30 mM inside and 3 mM outside do with no push at all?",
-          "d": "Not quite. The scenario says that it crosses only through the channels. Ask what a channel does: does it push, or give a path?"
+          "c": "Not quite. Some membrane proteins do use ATP. What does an open channel do for the solute? Compare 30 mM with 3 mM.",
+          "d": "Not quite. This assumes that a push was sending it out. What would 30 mM inside and 3 mM outside do with no push at all?"
         }
       }
     }

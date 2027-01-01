@@ -138,17 +138,17 @@
         },
         "prompt": "A tRNA with the anticodon 5'-AAG-3' pairs with the mRNA codon 5'-CUU-3'. Which amino acid does this tRNA carry?",
         "options": {
-          "a": "Lysine",
+          "a": "Phenylalanine",
           "b": "Leucine",
-          "c": "Phenylalanine",
+          "c": "Lysine",
           "d": "Glutamic acid"
         },
         "key": "b",
         "hint": "Two triplets are named in the question. Which of them is part of the mRNA?",
         "replies": {
-          "a": "Not quite. AAG does stand for lysine in the table. But is AAG the codon here?",
+          "a": "Not quite. That is the amino acid for UUC, which you get by pairing AAG base by base without turning it around. You don't need to work out the codon here, because the question gives it.",
           "b": "Yes. The codon in the mRNA is CUU, and the table gives leucine. The anticodon AAG looks like the codon for lysine, but this tRNA doesn't carry lysine.",
-          "c": "Not quite. That is the amino acid for UUC, which you get by pairing AAG base by base without turning it around. You don't need to work out the codon here, because the question gives it.",
+          "c": "Not quite. AAG does stand for lysine in the table. But is AAG the codon here?",
           "d": "Not quite. That is the amino acid for GAA, the anticodon read backward. Which molecule does the table describe?"
         }
       }
@@ -228,17 +228,17 @@
         },
         "prompt": "A tRNA has the anticodon 5'-UGC-3'. Which amino acid does it carry?",
         "options": {
-          "a": "Cysteine",
-          "b": "Threonine",
-          "c": "Arginine",
+          "a": "Arginine",
+          "b": "Cysteine",
+          "c": "Threonine",
           "d": "Alanine"
         },
         "key": "d",
         "hint": "Write the partners below the anticodon, mark the ends, and read the codon from its 5' end.",
         "replies": {
-          "a": "Not quite. This comes from looking up UGC itself. Is that the codon or the anticodon?",
-          "b": "Not quite. You paired the bases, which gave 3'-ACG-5'. Now check the direction before you use the table.",
-          "c": "Not quite. This is the anticodon turned around, without pairing. Which move is missing?",
+          "a": "Not quite. This is the anticodon turned around, without pairing. Which move is missing?",
+          "b": "Not quite. This comes from looking up UGC itself. Is that the codon or the anticodon?",
+          "c": "Not quite. You paired the bases, which gave 3'-ACG-5'. Now check the direction before you use the table.",
           "d": "Yes. Pairing gives 3'-ACG-5'. Turned around, the codon is 5'-GCA-3', and that is alanine."
         }
       }
@@ -312,17 +312,17 @@
         "scenario": "A triplet in the template strand of a gene is transcribed into an mRNA codon. That codon then pairs with a tRNA's anticodon, all three bases in the ordinary way.",
         "prompt": "How does the anticodon compare with the template triplet, if both are written from the 3' end?",
         "options": {
-          "a": "It has the partner of each base, in the same order",
-          "b": "It has the same bases in reverse order, with U in place of T",
-          "c": "It has the same bases in the same order, with U in place of T",
+          "a": "It has the same bases in reverse order, with U in place of T",
+          "b": "It has the same bases in the same order, with U in place of T",
+          "c": "It has the partner of each base, in the same order",
           "d": "It has the partner of each base, in reverse order"
         },
-        "key": "c",
+        "key": "b",
         "hint": "Make up a template triplet. Write the mRNA below it, and the anticodon below that, marking the ends each time.",
         "replies": {
-          "a": "Not quite. One round of pairing gives you partners. How many rounds are there between the template and the anticodon?",
-          "b": "Not quite. Mark the ends at each step. The mRNA runs opposite to the template, and the anticodon opposite to the mRNA.",
-          "c": "Yes. For example, template 3'-CTA-5' gives codon 5'-GAU-3', which pairs with anticodon 3'-CUA-5'. Pairing twice brings you back to where you started, both in bases and in direction.",
+          "a": "Not quite. Mark the ends at each step. The mRNA runs opposite to the template, and the anticodon opposite to the mRNA.",
+          "b": "Yes. For example, template 3'-CTA-5' gives codon 5'-GAU-3', which pairs with anticodon 3'-CUA-5'. Pairing twice brings you back to where you started, both in bases and in direction.",
+          "c": "Not quite. One round of pairing gives you partners. How many rounds are there between the template and the anticodon?",
           "d": "Not quite. Pairing and turning each happen twice. What do you get when you take the partner of a partner?"
         }
       }

@@ -84,17 +84,17 @@
         "scenario": "A bead slides along a bent wire without friction. Right now it has 5 J of potential energy and 3 J of kinetic energy.",
         "prompt": "Ahead of it the wire slopes down to the first of four marks, then only rises. At the marks its potential energy would be −2 J, 6 J, 7 J and 9 J, in that order. Which mark can the bead not reach?",
         "options": {
-          "a": "The first, because its energy can't be below zero",
-          "b": "The second, because it is higher than where the bead is now",
-          "c": "The third, because it needs more than the 5 J it has now",
+          "a": "The third, because it needs more than the 5 J it has now",
+          "b": "The first, because its energy can't be below zero",
+          "c": "The second, because it is higher than where the bead is now",
           "d": "The fourth, because its kinetic energy would be below zero"
         },
         "key": "d",
         "hint": "Find the bead's total first. What would be left for kinetic energy at each mark?",
         "replies": {
-          "a": "Not quite. Potential energy is measured from a level that someone chose, so it can be below zero. Which form of energy can't be?",
-          "b": "Not quite. Higher places aren't out of reach, as long as there is kinetic energy to trade. How much does this climb need, and how much is there?",
-          "c": "Not quite. The bead doesn't have only its potential energy to spend. Add up everything it has.",
+          "a": "Not quite. The bead doesn't have only its potential energy to spend. Add up everything it has.",
+          "b": "Not quite. Potential energy is measured from a level that someone chose, so it can be below zero. Which form of energy can't be?",
+          "c": "Not quite. Higher places aren't out of reach, as long as there is kinetic energy to trade. How much does this climb need, and how much is there?",
           "d": "Yes. The total is 5 + 3 = 8 J, and it stays 8 J. At the fourth mark, kinetic energy would have to be 8 − 9 = −1 J, which is impossible. At the first it would be 8 − (−2) = 10 J."
         }
       }
@@ -187,18 +187,18 @@
         },
         "prompt": "On which stretch is mechanical energy lost overall?",
         "options": {
-          "a": "From P to Q, where potential energy falls by 300 J",
-          "b": "From Q to R, where the cart slows down",
-          "c": "From R to S, where the cart speeds up",
-          "d": "From S to T, where kinetic energy falls by 80 J"
+          "a": "From Q to R, where the cart slows down",
+          "b": "From R to S, where the cart speeds up",
+          "c": "From S to T, where kinetic energy falls by 80 J",
+          "d": "From P to Q, where potential energy falls by 300 J"
         },
-        "key": "c",
+        "key": "b",
         "hint": "Add a third column for the total. Between which two places does it drop?",
         "replies": {
-          "a": "Not quite. Potential energy does fall. But where did it go? Look at the other column over the same stretch.",
-          "b": "Not quite. The cart slows because it is climbing. Is the lost kinetic energy gone, or is it in the other column?",
-          "c": "Yes. The total goes from 500 J at R to 430 J at S, so 70 J of mechanical energy is gone. The cart still gains speed: it loses 250 J of potential energy and gains 180 J of kinetic energy. The table doesn't say what took the rest. Friction is the usual suspect.",
-          "d": "Not quite. Kinetic energy does fall here. Add the potential energy at both ends before you decide which way the total went."
+          "a": "Not quite. The cart slows because it is climbing. Is the lost kinetic energy gone, or is it in the other column?",
+          "b": "Yes. The total goes from 500 J at R to 430 J at S, so 70 J of mechanical energy is gone. The cart still gains speed: it loses 250 J of potential energy and gains 180 J of kinetic energy. The table doesn't say what took the rest. Friction is the usual suspect.",
+          "c": "Not quite. Kinetic energy does fall here. Add the potential energy at both ends before you decide which way the total went.",
+          "d": "Not quite. Potential energy does fall. But where did it go? Look at the other column over the same stretch."
         }
       }
     },
@@ -217,17 +217,17 @@
         "id": "lesson.mechanical_energy.two_pulleys",
         "prompt": "Kim uses a pulley to raise 200 N of bricks by 3.0 m in 4.0 s. Lou raises 300 N of bricks by 3.0 m in 9.0 s. Both lift at a steady speed. Who gives the bricks more energy, and who delivers it with more power?",
         "options": {
-          "a": "Kim gives more energy, and Lou delivers it with more power",
-          "b": "Lou gives more energy, and Kim delivers it with more power",
-          "c": "Kim does both, because the bricks go up in less time",
+          "a": "Kim does both, because the bricks go up in less time",
+          "b": "Kim gives more energy, and Lou delivers it with more power",
+          "c": "Lou gives more energy, and Kim delivers it with more power",
           "d": "Lou does both, because more bricks go up"
         },
-        "key": "b",
+        "key": "c",
         "hint": "Take the two questions one at a time. Which one doesn't need the times?",
         "replies": {
-          "a": "Not quite. Energy is the whole amount, and power is the amount per second. Work out the energy for each person before you use the times.",
-          "b": "Yes. Lou gives 300 × 3.0 = 900 J and Kim gives 600 J. But Kim's 600 ÷ 4.0 = 150 W beats Lou's 900 ÷ 9.0 = 100 W. The bigger job was done more slowly.",
-          "c": "Not quite. This lets the time settle both questions. Write down how to work out each quantity. Does the time appear in both?",
+          "a": "Not quite. This lets the time settle both questions. Write down how to work out each quantity. Does the time appear in both?",
+          "b": "Not quite. Energy is the whole amount, and power is the amount per second. Work out the energy for each person before you use the times.",
+          "c": "Yes. Lou gives 300 × 3.0 = 900 J and Kim gives 600 J. But Kim's 600 ÷ 4.0 = 150 W beats Lou's 900 ÷ 9.0 = 100 W. The bigger job was done more slowly.",
           "d": "Not quite. This lets the weight settle both questions. Write down how to work out each quantity. What else do you need besides weight and height?"
         }
       }
@@ -250,16 +250,16 @@
         "id": "lesson.mechanical_energy.drifting_seed",
         "prompt": "A seed with a tuft of fine hairs drifts straight down through still air at a steady speed. What is happening to its mechanical energy?",
         "options": {
-          "a": "It stays the same, because the speed is steady",
-          "b": "It falls, because the seed's height is dropping",
+          "a": "It falls, because the seed's height is dropping",
+          "b": "It stays the same, because the speed is steady",
           "c": "It rises, because gravity does work on the seed",
           "d": "It stays the same, because potential energy turns into kinetic energy"
         },
-        "key": "b",
+        "key": "a",
         "hint": "Look at each form in turn. Is it going up, going down or staying the same?",
         "replies": {
-          "a": "Not quite. Steady speed fixes one of the two forms. What is happening to the other one?",
-          "b": "Yes. Kinetic energy stays the same and potential energy falls, so the total falls. The lost energy warms the air and the seed slightly, through air resistance. If nothing took energy out, the seed would speed up.",
+          "a": "Yes. Kinetic energy stays the same and potential energy falls, so the total falls. The lost energy warms the air and the seed slightly, through air resistance. If nothing took energy out, the seed would speed up.",
+          "b": "Not quite. Steady speed fixes one of the two forms. What is happening to the other one?",
           "c": "Not quite. Gravity does do work on it. But that work comes out of its potential energy. And what does the air do?",
           "d": "Not quite. That would happen in a fall without air. But then the seed would be speeding up. Is it?"
         }
@@ -274,18 +274,18 @@
         "id": "lesson.mechanical_energy.same_motor_heavier_load",
         "prompt": "A hoist raises a load from the ground to a roof at a steady speed. The next load weighs twice as much and makes the same trip, also at a steady speed. The hoist delivers the same useful power both times. How does the second lift compare with the first?",
         "options": {
-          "a": "It gives the load the same energy, in the same time",
-          "b": "It gives the load the same energy, in twice the time",
-          "c": "It gives the load twice the energy, in the same time",
-          "d": "It gives the load twice the energy, in twice the time"
+          "a": "It gives the load the same energy, in twice the time",
+          "b": "It gives the load twice the energy, in twice the time",
+          "c": "It gives the load the same energy, in the same time",
+          "d": "It gives the load twice the energy, in the same time"
         },
-        "key": "d",
+        "key": "b",
         "hint": "Find the energy from the weight and the height. Then use the power to find the time.",
         "replies": {
-          "a": "Not quite. The same power means the same number of joules each second. Does a load twice as heavy need the same number in total?",
-          "b": "Not quite. Check whether the two halves fit together. At the same power, can a longer lift deliver the same energy?",
-          "c": "Not quite. Check whether the two halves fit together. To deliver twice as much in the same time, what would the power have to be?",
-          "d": "Yes. Twice the weight to the same height takes twice the energy. At the same number of joules each second, that takes twice as long, so the load rises at half the speed."
+          "a": "Not quite. Check whether the two halves fit together. At the same power, can a longer lift deliver the same energy?",
+          "b": "Yes. Twice the weight to the same height takes twice the energy. At the same number of joules each second, that takes twice as long, so the load rises at half the speed.",
+          "c": "Not quite. The same power means the same number of joules each second. Does a load twice as heavy need the same number in total?",
+          "d": "Not quite. Check whether the two halves fit together. To deliver twice as much in the same time, what would the power have to be?"
         }
       }
     }

@@ -120,17 +120,17 @@
         "prompt": "A large finished protein sits in the cytosol. It has an address for the nucleus, but a small molecule covers it. Then the small molecule comes off, and the protein isn't damaged. What happens to the protein next?",
         "options": {
           "a": "It goes to the rough ER, because that is where addresses are read",
-          "b": "It stays there, because it has to be made again to be moved",
+          "b": "It goes to the nucleus, because DNA pulls in what it needs",
           "c": "It goes to the nucleus, because a transport protein can bind it",
-          "d": "It goes to the nucleus, because DNA pulls in what it needs"
+          "d": "It stays there, because it has to be made again to be moved"
         },
         "key": "c",
         "hint": "What could reach the address only after the small molecule came off?",
         "replies": {
           "a": "Not quite. The rough ER takes proteins with an address of its own. Does this protein have that one?",
-          "b": "Not quite. Making it again would give the same protein. Was the address destroyed, or only covered?",
+          "b": "Not quite. DNA doesn't reach out into the cytosol. What does the moving, and what does it have to find on the protein?",
           "c": "Yes. The address was there all along, but nothing could bind it. Now a transport protein can, and it takes the protein in. An address works only if it can be read.",
-          "d": "Not quite. DNA doesn't reach out into the cytosol. What does the moving, and what does it have to find on the protein?"
+          "d": "Not quite. Making it again would give the same protein. Was the address destroyed, or only covered?"
         }
       }
     },
@@ -151,18 +151,18 @@
         "id": "lesson.organelles.next_message",
         "prompt": "A ribosome on the rough ER finishes a protein for export and lets go. The next mRNA it picks up codes for a protein with no address. Where will it make that protein?",
         "options": {
-          "a": "On the ER, because this ribosome is built to work there",
-          "b": "In the cytosol, because nothing brings it back to the ER",
-          "c": "In the Golgi, because that is the next stop after the ER",
-          "d": "In the nucleus, because that is where the mRNA is made"
+          "a": "In the cytosol, because nothing brings it back to the ER",
+          "b": "On the ER, because this ribosome is built to work there",
+          "c": "In the nucleus, because that is where the mRNA is made",
+          "d": "In the Golgi, because that is the next stop after the ER"
         },
-        "key": "b",
+        "key": "a",
         "hint": "What held this ribosome to the ER the first time, the ribosome itself or what it was making?",
         "replies": {
-          "a": "Not quite. It did work there a moment ago. But is there anything about the ribosome itself that is different from the others?",
-          "b": "Yes. The first protein's address brought the ribosome to the ER. The new protein has none, so the ribosome stays free. The same ribosome can work in both places.",
-          "c": "Not quite. The Golgi is the next stop for the finished protein, which travels in a vesicle. Does the ribosome go along with it?",
-          "d": "Not quite. mRNA is copied in the nucleus, but it leaves before it is read. Ask what could pull this ribosome anywhere at all."
+          "a": "Yes. The first protein's address brought the ribosome to the ER. The new protein has none, so the ribosome stays free. The same ribosome can work in both places.",
+          "b": "Not quite. It did work there a moment ago. But is there anything about the ribosome itself that is different from the others?",
+          "c": "Not quite. mRNA is copied in the nucleus, but it leaves before it is read. Ask what could pull this ribosome anywhere at all.",
+          "d": "Not quite. The Golgi is the next stop for the finished protein, which travels in a vesicle. Does the ribosome go along with it?"
         }
       }
     },
@@ -189,18 +189,18 @@
         "id": "lesson.organelles.mitochondrial_ribosomes_off",
         "prompt": "A drug stops the ribosomes inside mitochondria. It doesn't affect the ribosomes in the cytosol. Over the next few hours, what happens to the supply of new proteins in the mitochondria?",
         "options": {
-          "a": "All of it stops, because mitochondria make their own proteins",
-          "b": "None of it stops, because all their proteins come from outside",
-          "c": "Most of it stops, because vesicles can't reach the mitochondria",
-          "d": "A small part stops, because only a few are made inside"
+          "a": "None of it stops, because all their proteins come from outside",
+          "b": "Most of it stops, because vesicles can't reach the mitochondria",
+          "c": "A small part stops, because only a few are made inside",
+          "d": "All of it stops, because mitochondria make their own proteins"
         },
-        "key": "d",
+        "key": "c",
         "hint": "Sort the proteins of a mitochondrion by where they were made. Which group does the drug touch?",
         "replies": {
-          "a": "Not quite. They make some of their own. Look again at where the rest of their proteins come from.",
-          "b": "Not quite. Most do come from outside. But why would mitochondria have ribosomes at all, if that were true of every protein?",
-          "c": "Not quite. These proteins don't come in vesicles, and the drug doesn't act on vesicles. Which ribosomes does it act on, and what do those make?",
-          "d": "Yes. The few proteins made inside are missing, and the many made in the cytosol still arrive. That small part can still matter a great deal, since a complex that lacks one piece may not work."
+          "a": "Not quite. Most do come from outside. But why would mitochondria have ribosomes at all, if that were true of every protein?",
+          "b": "Not quite. These proteins don't come in vesicles, and the drug doesn't act on vesicles. Which ribosomes does it act on, and what do those make?",
+          "c": "Yes. The few proteins made inside are missing, and the many made in the cytosol still arrive. That small part can still matter a great deal, since a complex that lacks one piece may not work.",
+          "d": "Not quite. They make some of their own. Look again at where the rest of their proteins come from."
         }
       }
     },
@@ -283,18 +283,18 @@
         "id": "lesson.organelles.into_the_medium",
         "prompt": "A silk protein builds up in the cytosol of cultured insect cells that were given its gene. Researchers would rather collect it from the liquid around the cells. Which change is most likely to work?",
         "options": {
-          "a": "Add an ER address to the start of the protein",
-          "b": "Add a nuclear address to the end of the protein",
-          "c": "Give the cells extra free ribosomes in the cytosol",
-          "d": "Move the protein's gene into the mitochondrial DNA"
+          "a": "Move the protein's gene into the mitochondrial DNA",
+          "b": "Add an ER address to the start of the protein",
+          "c": "Add a nuclear address to the end of the protein",
+          "d": "Give the cells extra free ribosomes in the cytosol"
         },
-        "key": "a",
+        "key": "b",
         "hint": "Work backward from the outside of the cell. What was the last compartment before it, and how does a protein get into that route?",
         "replies": {
-          "a": "Yes. The address brings the ribosome to the ER, and the protein is threaded in as it is made. From there, vesicles can carry it through the Golgi and release it outside.",
-          "b": "Not quite. This would move the protein, but through the nuclear pores. Does that route lead out of the cell?",
-          "c": "Not quite. More ribosomes might make more of the protein. But where would all of it collect? The problem here is the route.",
-          "d": "Not quite. Even if the protein were made inside a mitochondrion, it would still be in the wrong place. Which organelle starts the route to the outside?"
+          "a": "Not quite. Even if the protein were made inside a mitochondrion, it would still be in the wrong place. Which organelle starts the route to the outside?",
+          "b": "Yes. The address brings the ribosome to the ER, and the protein is threaded in as it is made. From there, vesicles can carry it through the Golgi and release it outside.",
+          "c": "Not quite. This would move the protein, but through the nuclear pores. Does that route lead out of the cell?",
+          "d": "Not quite. More ribosomes might make more of the protein. But where would all of it collect? The problem here is the route."
         }
       }
     },
@@ -309,18 +309,18 @@
         "scenario": "In a person's liver cells, one peroxisome enzyme is found in the cytosol. In a test tube, it works normally. The other peroxisome enzymes use the same transport protein, and they are all in the peroxisomes.",
         "prompt": "What is the most likely cause?",
         "options": {
-          "a": "The transport protein that reads the address is missing",
-          "b": "The enzyme's active site has changed its shape",
-          "c": "The address on this one enzyme has changed",
-          "d": "The Golgi ships this enzyme to the wrong place"
+          "a": "The enzyme's active site has changed its shape",
+          "b": "The Golgi ships this enzyme to the wrong place",
+          "c": "The transport protein that reads the address is missing",
+          "d": "The address on this one enzyme has changed"
         },
-        "key": "c",
+        "key": "d",
         "hint": "Compare this enzyme with the others. Would a fault in the shared machinery affect only one of them?",
         "replies": {
-          "a": "Not quite. That would stop this enzyme, and it would leave it in the cytosol. But what would it do to the other enzymes that use the same transport protein?",
-          "b": "Not quite. An enzyme with a changed active site would probably work poorly. How did this one do in the test tube?",
-          "c": "Yes. The enzyme works, so its active site is fine. The others arrive, so the shared transport works. That leaves the part that only this enzyme carries. A protein can be healthy and still be in the wrong place.",
-          "d": "Not quite. The Golgi does sort proteins, but only those that came through the ER. Is that how proteins reach peroxisomes?"
+          "a": "Not quite. An enzyme with a changed active site would probably work poorly. How did this one do in the test tube?",
+          "b": "Not quite. The Golgi does sort proteins, but only those that came through the ER. Is that how proteins reach peroxisomes?",
+          "c": "Not quite. That would stop this enzyme, and it would leave it in the cytosol. But what would it do to the other enzymes that use the same transport protein?",
+          "d": "Yes. The enzyme works, so its active site is fine. The others arrive, so the shared transport works. That leaves the part that only this enzyme carries. A protein can be healthy and still be in the wrong place."
         }
       }
     }

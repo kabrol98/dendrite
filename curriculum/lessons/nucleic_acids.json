@@ -126,18 +126,18 @@
         "scenario": "Two samples hold the same DNA. One is heated until its strands separate. The other is kept cool and treated with an enzyme that cuts every phosphodiester bond in both strands. The enzyme is then removed, and both samples are kept at conditions in which matching strands pair.",
         "prompt": "Which sample can form its original double helix again?",
         "options": {
-          "a": "Both, because their bases are undamaged",
-          "b": "Only the heated one, because its strands are whole",
-          "c": "Only the one given the enzyme, because it was never heated",
-          "d": "Neither, because all of the links were broken"
+          "a": "Neither, because all of the links were broken",
+          "b": "Only the one given the enzyme, because it was never heated",
+          "c": "Both, because their bases are undamaged",
+          "d": "Only the heated one, because its strands are whole"
         },
-        "key": "b",
+        "key": "d",
         "hint": "For each sample, ask which kind of link was broken.",
         "replies": {
-          "a": "Not quite. The bases are fine in both. But what holds them in the right order along a strand, and what did the enzyme do to that?",
-          "b": "Yes. Heat broke only the attractions between the strands. Each strand kept its bases in order, so the two match again. Cutting the phosphodiester bonds leaves loose nucleotides with no order to match.",
-          "c": "Not quite. Being kept cool doesn't help if the strand has fallen to pieces. What does a phosphodiester bond join?",
-          "d": "Not quite. Heat separates the strands, so it can look just as destructive. Which links does it leave alone?"
+          "a": "Not quite. Heat separates the strands, so it can look just as destructive. Which links does it leave alone?",
+          "b": "Not quite. Being kept cool doesn't help if the strand has fallen to pieces. What does a phosphodiester bond join?",
+          "c": "Not quite. The bases are fine in both. But what holds them in the right order along a strand, and what did the enzyme do to that?",
+          "d": "Yes. Heat broke only the attractions between the strands. Each strand kept its bases in order, so the two match again. Cutting the phosphodiester bonds leaves loose nucleotides with no order to match."
         }
       }
     },
@@ -158,18 +158,18 @@
         "scenario": "A short DNA double helix is stable in salty water at 50 °C. It is moved into nearly pure water at the same temperature, and its two strands come apart.",
         "prompt": "Why do the strands come apart at a temperature they used to withstand?",
         "options": {
-          "a": "The water breaks the bonds along each strand",
+          "a": "The backbones are now less shielded from each other",
           "b": "Each base pair now forms fewer hydrogen bonds",
           "c": "The backbones have gained more negative charge",
-          "d": "The backbones are now less shielded from each other"
+          "d": "The water breaks the bonds along each strand"
         },
-        "key": "d",
+        "key": "a",
         "hint": "The DNA itself hasn't changed. What was around it before that is missing now?",
         "replies": {
-          "a": "Not quite. The strands come apart whole. Which links were weak enough to lose, and what was helping to keep them together?",
+          "a": "Yes. With few positive ions around, the two lines of negative charge repel each other more strongly. The same base pairs now have a stronger push to hold against, so less heat is enough.",
           "b": "Not quite. The number of hydrogen bonds depends on which bases are paired, and those are the same. What else affects whether the strands stay together?",
           "c": "Not quite. The number of phosphates is the same, so their charge is too. But something that used to sit around that charge has gone.",
-          "d": "Yes. With few positive ions around, the two lines of negative charge repel each other more strongly. The same base pairs now have a stronger push to hold against, so less heat is enough."
+          "d": "Not quite. The strands come apart whole. Which links were weak enough to lose, and what was helping to keep them together?"
         }
       }
     },
@@ -194,16 +194,16 @@
         "id": "lesson.nucleic_acids.share_apart_in_more_salt",
         "prompt": "A DNA sample has a Tm of 64 °C. In a saltier solution, its Tm is 9 °C away from that. How much of the DNA is single-stranded at 64 °C in the saltier solution?",
         "options": {
-          "a": "More than half",
-          "b": "Exactly half",
+          "a": "Exactly half",
+          "b": "More than half",
           "c": "Less than half",
           "d": "It can't be known"
         },
         "key": "c",
         "hint": "First decide which way salt moves the Tm. Then compare 64 °C with the new value.",
         "replies": {
-          "a": "Not quite. That would be right if salt made the strands easier to separate. What do extra positive ions do to the push between the backbones?",
-          "b": "Not quite. It was half in the first solution. Is 64 °C still the Tm when the solution changes?",
+          "a": "Not quite. It was half in the first solution. Is 64 °C still the Tm when the solution changes?",
+          "b": "Not quite. That would be right if salt made the strands easier to separate. What do extra positive ions do to the push between the backbones?",
           "c": "Yes. More salt shields the backbones, so the Tm rises from 64 °C to 73 °C. At 64 °C the DNA is now well below its Tm, and most of it is still paired.",
           "d": "Not quite. You can't give an exact number. But you can say whether 64 °C is above or below the new Tm. What does that tell you?"
         }
@@ -253,18 +253,18 @@
         },
         "prompt": "A student compares rows 2 and 3 and says that DNA 1 must have more G–C pairs. What do the data show?",
         "options": {
-          "a": "DNA 1 is more stable, because it has the highest Tm in the table",
-          "b": "DNA 2 is more stable, because it melts higher in the same salt",
-          "c": "They are equally stable, because salt accounts for all of the differences",
-          "d": "The two can't be compared, because each was tested in different salt"
+          "a": "The two can't be compared, because each was tested in different salt",
+          "b": "They are equally stable, because salt accounts for all of the differences",
+          "c": "DNA 2 is more stable, because it melts higher in the same salt",
+          "d": "DNA 1 is more stable, because it has the highest Tm in the table"
         },
-        "key": "b",
+        "key": "c",
         "hint": "Find two rows that differ only in the DNA.",
         "replies": {
-          "a": "Not quite. That high value came in a stronger salt solution. How do the two compare when the salt is the same?",
-          "b": "Yes. Rows 1 and 3 have the same salt, and DNA 2 melts 7 °C higher there. Since the lengths match, DNA 2 probably has more G–C pairs. DNA 1 reached 85 °C only because of the added salt.",
-          "c": "Not quite. Salt explains the difference between rows 1 and 2. Is there any difference left between the two DNAs once the salt is the same?",
-          "d": "Not quite. Rows 2 and 3 can't be compared fairly, that's true. Is there another pair of rows that can?"
+          "a": "Not quite. Rows 2 and 3 can't be compared fairly, that's true. Is there another pair of rows that can?",
+          "b": "Not quite. Salt explains the difference between rows 1 and 2. Is there any difference left between the two DNAs once the salt is the same?",
+          "c": "Yes. Rows 1 and 3 have the same salt, and DNA 2 melts 7 °C higher there. Since the lengths match, DNA 2 probably has more G–C pairs. DNA 1 reached 85 °C only because of the added salt.",
+          "d": "Not quite. That high value came in a stronger salt solution. How do the two compare when the salt is the same?"
         }
       }
     }
@@ -287,18 +287,18 @@
         "scenario": "A labeled DNA strand has paired with two targets on a sheet. One target matches it perfectly. The other has a few wrong bases, so it holds with fewer base pairs. In the current salt solution and at the current temperature, both stay on.",
         "prompt": "Which wash would best remove the strand from the near match but leave it on the perfect match?",
         "options": {
-          "a": "A wash with much more salt, at the same temperature",
-          "b": "A wash with the same salt, at a lower temperature",
-          "c": "A wash with somewhat less salt, at the same temperature",
-          "d": "A wash with much more salt, at a lower temperature"
+          "a": "A wash with much more salt, at a lower temperature",
+          "b": "A wash with somewhat less salt, at the same temperature",
+          "c": "A wash with much more salt, at the same temperature",
+          "d": "A wash with the same salt, at a lower temperature"
         },
-        "key": "c",
+        "key": "b",
         "hint": "Should the wash make all double helices a little more stable, or a little less? Which one would give way first?",
         "replies": {
-          "a": "Not quite. More positive ions would hide the backbones from each other. Does that loosen the near match or hold it on?",
-          "b": "Not quite. Cooling takes away the heat that shakes strands loose. Would the near match be more likely to leave, or to stay?",
-          "c": "Yes. With less salt the backbones push harder, and the piece held by fewer base pairs gives way first. “Somewhat” matters, because too big a change could strip off the perfect match too.",
-          "d": "Not quite. Both of these changes work in the same direction. Do they make the double helix easier or harder to separate?"
+          "a": "Not quite. Both of these changes work in the same direction. Do they make the double helix easier or harder to separate?",
+          "b": "Yes. With less salt the backbones push harder, and the piece held by fewer base pairs gives way first. “Somewhat” matters, because too big a change could strip off the perfect match too.",
+          "c": "Not quite. More positive ions would hide the backbones from each other. Does that loosen the near match or hold it on?",
+          "d": "Not quite. Cooling takes away the heat that shakes strands loose. Would the near match be more likely to leave, or to stay?"
         }
       }
     },
@@ -312,18 +312,18 @@
         "scenario": "Tube 1 holds an ordinary DNA double helix. In tube 2, one of the two strands has been replaced by a lab-made strand with the same bases but no charge on its backbone.",
         "prompt": "The salt is lowered a lot in both tubes. How does Tm change?",
         "options": {
-          "a": "It falls in both tubes by about the same amount",
+          "a": "It rises in both tubes by about the same amount",
           "b": "It falls a lot in tube 1 and changes little in tube 2",
           "c": "It falls a lot in tube 2 and changes little in tube 1",
-          "d": "It rises in both tubes by about the same amount"
+          "d": "It falls in both tubes by about the same amount"
         },
         "key": "b",
         "hint": "What does salt do for an ordinary double helix? Is that needed in tube 2?",
         "replies": {
-          "a": "Not quite. That would fit if salt helped both equally. What does salt shield in tube 1, and is there the same thing in tube 2?",
+          "a": "Not quite. Less salt means less shielding. Does that help two negative strands to stay together?",
           "b": "Yes. In tube 1, two negative backbones lose their shield and push apart. In tube 2 one backbone has no charge, so there is little push between the strands for the salt to hide.",
           "c": "Not quite. Look at each tube in turn. Does it have two negative backbones facing each other?",
-          "d": "Not quite. Less salt means less shielding. Does that help two negative strands to stay together?"
+          "d": "Not quite. That would fit if salt helped both equally. What does salt shield in tube 1, and is there the same thing in tube 2?"
         }
       }
     }

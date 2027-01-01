@@ -126,17 +126,17 @@
         "id": "lesson.hearing.two_notes",
         "prompt": "Two tones are played together: a loud one at 200 Hz and a soft one at 8,000 Hz. What does the basilar membrane do?",
         "options": {
-          "a": "One place halfway along moves, by a medium amount",
-          "b": "It moves a lot near the base and a little near the tip",
-          "c": "It moves only near the tip, since the loud tone wins",
+          "a": "It moves a lot near the base and a little near the tip",
+          "b": "It moves only near the tip, since the loud tone wins",
+          "c": "One place halfway along moves, by a medium amount",
           "d": "It moves a lot near the tip and a little near the base"
         },
         "key": "d",
         "hint": "Take the tones one at a time. For each, find the place first and then the amount.",
         "replies": {
-          "a": "Not quite. The strip doesn't average the two tones. If it did, could you hear two notes at once?",
-          "b": "Not quite. Take the tones one at a time. Which end responds most to fast vibrations such as 8,000 Hz?",
-          "c": "Not quite. A loud sound can hide a soft one that is close to it in pitch. Are these two close?",
+          "a": "Not quite. Take the tones one at a time. Which end responds most to fast vibrations such as 8,000 Hz?",
+          "b": "Not quite. A loud sound can hide a soft one that is close to it in pitch. Are these two close?",
+          "c": "Not quite. The strip doesn't average the two tones. If it did, could you hear two notes at once?",
           "d": "Yes. The slow 200 Hz tone moves the far end, and strongly because it is loud. The fast 8,000 Hz tone moves the base slightly. Each tone gets its own place and its own amount."
         }
       }
@@ -191,17 +191,17 @@
         },
         "prompt": "Which two tones are most likely to have the same pitch and a different loudness?",
         "options": {
-          "a": "Tones 1 and 3, because the same place is the most active in both",
-          "b": "Tones 1 and 2, because their highest firing rates are the same",
-          "c": "Tones 2 and 3, because the firing near the tip is the same in both",
+          "a": "Tones 1 and 2, because their highest firing rates are the same",
+          "b": "Tones 2 and 3, because the firing near the tip is the same in both",
+          "c": "Tones 1 and 3, because the same place is the most active in both",
           "d": "Tones 1 and 2, because one is near the base and one in the middle"
         },
-        "key": "a",
+        "key": "c",
         "hint": "Which feature of the firing goes with pitch, and which goes with loudness? Check both for each pair.",
         "replies": {
-          "a": "Yes. The middle fibers lead both times, so the pitch is about the same. They fire much faster for Tone 3, so it is louder.",
-          "b": "Not quite. Equal top rates suggest a similar strength. But do they come from the same place?",
-          "c": "Not quite. Near the tip, both are at the level seen in silence. Look at where the firing is well above that.",
+          "a": "Not quite. Equal top rates suggest a similar strength. But do they come from the same place?",
+          "b": "Not quite. Near the tip, both are at the level seen in silence. Look at where the firing is well above that.",
+          "c": "Yes. The middle fibers lead both times, so the pitch is about the same. They fire much faster for Tone 3, so it is louder.",
           "d": "Not quite. A different place means a different frequency. What should stay the same if the pitch is the same?"
         }
       }
@@ -222,18 +222,18 @@
         "id": "lesson.hearing.one_busy_fiber",
         "prompt": "A fiber that responds best to 1,000 Hz fires 50 times per second for a soft tone at 1,000 Hz. It also fires 50 times per second for a loud tone at 1,100 Hz. How could the brain tell the two tones apart?",
         "options": {
-          "a": "By checking whether this fiber's action potentials are larger",
-          "b": "By waiting to see whether the fiber stops when the tone ends",
-          "c": "By comparing it with fibers that prefer other frequencies",
-          "d": "By using this fiber alone, since each pitch has its own fiber"
+          "a": "By waiting to see whether the fiber stops when the tone ends",
+          "b": "By using this fiber alone, since each pitch has its own fiber",
+          "c": "By checking whether this fiber's action potentials are larger",
+          "d": "By comparing it with fibers that prefer other frequencies"
         },
-        "key": "c",
+        "key": "d",
         "hint": "Where on the strip would the movement be greatest for 1,100 Hz? Is it exactly at this fiber?",
         "replies": {
-          "a": "Not quite. An action potential in a fiber has about the same size whatever the sound. Where else could the brain look?",
-          "b": "Not quite. After either tone, the fiber goes back to the rate it has in silence. Would that tell you which tone had been playing?",
-          "c": "Yes. For the loud tone, fibers that prefer 1,100 Hz would be the busiest, and many neighbors would join in. For the soft one, this fiber would be among the busiest. The pattern tells them apart.",
-          "d": "Not quite. This fiber gave the same answer for two different tones. Can it be enough by itself?"
+          "a": "Not quite. After either tone, the fiber goes back to the rate it has in silence. Would that tell you which tone had been playing?",
+          "b": "Not quite. This fiber gave the same answer for two different tones. Can it be enough by itself?",
+          "c": "Not quite. An action potential in a fiber has about the same size whatever the sound. Where else could the brain look?",
+          "d": "Yes. For the loud tone, fibers that prefer 1,100 Hz would be the busiest, and many neighbors would join in. For the soft one, this fiber would be among the busiest. The pattern tells them apart."
         }
       }
     }
@@ -254,18 +254,18 @@
         "id": "lesson.hearing.more_current",
         "prompt": "A cochlear implant has a row of tiny electrodes along the cochlea. Each one stimulates the nerve fibers nearest to it. One electrode, close to the base, is given slightly more current. What will the person most likely notice?",
         "options": {
-          "a": "The same pitch as before, but lower in loudness",
-          "b": "About the same pitch as before, but louder",
-          "c": "A much higher pitch than before, equally loud",
-          "d": "A much lower pitch than before, equally loud"
+          "a": "A much higher pitch than before, equally loud",
+          "b": "A much lower pitch than before, equally loud",
+          "c": "About the same pitch as before, but louder",
+          "d": "The same pitch as before, but lower in loudness"
         },
-        "key": "b",
+        "key": "c",
         "hint": "Has the place changed, or the amount?",
         "replies": {
-          "a": "Not quite. More current makes the nearby fibers fire more. Which way should loudness go?",
-          "b": "Yes. The same place is stimulated, so the pitch stays about the same. The nearby fibers fire more, so the sound is louder. The device uses the code that the ear uses.",
-          "c": "Not quite. To change pitch a lot, you would stimulate another place. Did the electrode move?",
-          "d": "Not quite. Low pitch comes from fibers near the tip. Which electrode was used?"
+          "a": "Not quite. To change pitch a lot, you would stimulate another place. Did the electrode move?",
+          "b": "Not quite. Low pitch comes from fibers near the tip. Which electrode was used?",
+          "c": "Yes. The same place is stimulated, so the pitch stays about the same. The nearby fibers fire more, so the sound is louder. The device uses the code that the ear uses.",
+          "d": "Not quite. More current makes the nearby fibers fire more. Which way should loudness go?"
         }
       }
     },
@@ -278,18 +278,18 @@
         "id": "lesson.hearing.two_fibers_over_time",
         "prompt": "A simple tone makes a band of fibers near the tip fire 90 times per second, and all the others fire 10. Later, a band of just as many fibers near the base fires 90 times per second, and all the others fire 10. What most likely changed?",
         "options": {
-          "a": "The tone became higher in pitch, and about equally loud",
-          "b": "The tone became lower in pitch, and about equally loud",
-          "c": "The tone became much louder, and kept the same pitch",
-          "d": "The tone became much softer, and kept the same pitch"
+          "a": "The tone became lower in pitch, and about equally loud",
+          "b": "The tone became higher in pitch, and about equally loud",
+          "c": "The tone became much softer, and kept the same pitch",
+          "d": "The tone became much louder, and kept the same pitch"
         },
-        "key": "a",
+        "key": "b",
         "hint": "Ask the two questions separately. Did the busiest place change? Did the highest firing rate change?",
         "replies": {
-          "a": "Yes. The busiest place moved from near the tip to near the base, so the vibration became faster. Just as many fibers fire at the same rates, which suggests a similar loudness.",
-          "b": "Not quite. Which end of the strip responds most to slow vibrations, and when was that end busy?",
-          "c": "Not quite. If only the loudness had changed, which end would still be the busier one?",
-          "d": "Not quite. The fibers near the tip did slow down. But what did the ones near the base do, and would a softer tone explain it?"
+          "a": "Not quite. Which end of the strip responds most to slow vibrations, and when was that end busy?",
+          "b": "Yes. The busiest place moved from near the tip to near the base, so the vibration became faster. Just as many fibers fire at the same rates, which suggests a similar loudness.",
+          "c": "Not quite. The fibers near the tip did slow down. But what did the ones near the base do, and would a softer tone explain it?",
+          "d": "Not quite. If only the loudness had changed, which end would still be the busier one?"
         }
       }
     }

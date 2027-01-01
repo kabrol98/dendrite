@@ -104,18 +104,18 @@
         "id": "lesson.memory.same_song",
         "prompt": "A dancer learned one routine to a song last year. This year they learn a different routine to the same song. At a rehearsal of this year’s routine, last year’s steps keep coming out. What is happening?",
         "options": {
-          "a": "This year’s routine is hard to reach: proactive interference",
-          "b": "This year’s routine is hard to reach: retroactive interference",
-          "c": "Last year’s routine is hard to reach: proactive interference",
-          "d": "Last year’s routine is hard to reach: retroactive interference"
+          "a": "Last year’s routine is hard to reach: retroactive interference",
+          "b": "Last year’s routine is hard to reach: proactive interference",
+          "c": "This year’s routine is hard to reach: proactive interference",
+          "d": "This year’s routine is hard to reach: retroactive interference"
         },
-        "key": "a",
+        "key": "c",
         "hint": "Which routine is the dancer trying to do? Was it learned first or second?",
         "replies": {
-          "a": "Yes. The dancer wants the newer routine, and the older one gets in its way. The trouble travels forward in time, from old to new.",
-          "b": "Not quite. “Retro” means that newer learning gets in the way of something older. Which steps keep coming out: the newer routine's or the older one's?",
-          "c": "Not quite. Last year's steps come out easily, so that memory isn't the one in trouble. Which routine is the dancer trying to do?",
-          "d": "Not quite. Last year's steps are the ones that keep appearing. Which routine can't the dancer bring out?"
+          "a": "Not quite. Last year's steps are the ones that keep appearing. Which routine can't the dancer bring out?",
+          "b": "Not quite. Last year's steps come out easily, so that memory isn't the one in trouble. Which routine is the dancer trying to do?",
+          "c": "Yes. The dancer wants the newer routine, and the older one gets in its way. The trouble travels forward in time, from old to new.",
+          "d": "Not quite. “Retro” means that newer learning gets in the way of something older. Which steps keep coming out: the newer routine's or the older one's?"
         }
       }
     },
@@ -139,18 +139,18 @@
         "id": "lesson.memory.show_proactive",
         "prompt": "Which plan would best show proactive interference, with A learned before B?",
         "options": {
-          "a": "Group 1 learns A then B. Group 2 learns A then rests. Test both on A.",
+          "a": "Group 1 learns A then B. Test the same people on A and then on B.",
           "b": "Group 1 learns A then B. Group 2 rests then learns B. Test both on B.",
-          "c": "Group 1 learns A then B. Test the same people on A and then on B.",
-          "d": "Group 1 learns A then rests. Group 2 rests then learns B. Test both on A."
+          "c": "Group 1 learns A then rests. Group 2 rests then learns B. Test both on A.",
+          "d": "Group 1 learns A then B. Group 2 learns A then rests. Test both on A."
         },
         "key": "b",
         "hint": "In proactive interference, which list should suffer? Which list should the second group do without?",
         "replies": {
-          "a": "Not quite. That is the plan from the example. It shows whether B harms the older list. Which list should suffer when the trouble travels forward?",
+          "a": "Not quite. Lists A and B might differ in difficulty, and nobody did without the other list. Which group would show how well B is recalled when nothing came before it?",
           "b": "Yes. Both groups learn B at the same time and are tested on it. Only group 1 has A behind it. If group 1 does worse, older learning has hindered newer learning.",
-          "c": "Not quite. Lists A and B might differ in difficulty, and nobody did without the other list. Which group would show how well B is recalled when nothing came before it?",
-          "d": "Not quite. Group 2 never learned A, so testing it on A says nothing about interference. Which list should both groups have learned?"
+          "c": "Not quite. Group 2 never learned A, so testing it on A says nothing about interference. Which list should both groups have learned?",
+          "d": "Not quite. That is the plan from the example. It shows whether B harms the older list. Which list should suffer when the trouble travels forward?"
         }
       }
     },
@@ -188,18 +188,18 @@
         },
         "prompt": "Three groups, picked at random, learn to name the same 20 birds from their songs and are tested on them one hour later. Which explanation fits best?",
         "options": {
-          "a": "The bird names fade with time, whatever people do in that hour",
-          "b": "The bird names are harder to reach after learning something similar",
-          "c": "Any mental work in that hour does the same harm to the bird names",
-          "d": "The bird names get in the way of learning the frog names"
+          "a": "Any mental work in that hour does the same harm to the bird names",
+          "b": "The bird names get in the way of learning the frog names",
+          "c": "The bird names fade with time, whatever people do in that hour",
+          "d": "The bird names are harder to reach after learning something similar"
         },
-        "key": "b",
+        "key": "d",
         "hint": "The time is the same for everyone. What changes down the table, and how large is each change?",
         "replies": {
-          "a": "Not quite. Time alone would affect all three groups equally, since each waited one hour. Do they score the same?",
-          "b": "Yes. Math hardly lowers the score, but learning frog calls lowers it a lot. The cues are alike, so one name can come up in place of another. Newer learning hinders older here, so this is retroactive.",
-          "c": "Not quite. Compare the second row with the third. Both groups worked for the hour. Did it cost them the same?",
-          "d": "Not quite. That may also happen. But everyone here was tested on the birds. What does the table show about those?"
+          "a": "Not quite. Compare the second row with the third. Both groups worked for the hour. Did it cost them the same?",
+          "b": "Not quite. That may also happen. But everyone here was tested on the birds. What does the table show about those?",
+          "c": "Not quite. Time alone would affect all three groups equally, since each waited one hour. Do they score the same?",
+          "d": "Yes. Math hardly lowers the score, but learning frog calls lowers it a lot. The cues are alike, so one name can come up in place of another. Newer learning hinders older here, so this is retroactive."
         }
       }
     },
@@ -249,17 +249,17 @@
         "id": "lesson.memory.safest_memory",
         "prompt": "At noon today, a 50-year-old’s hippocampus is badly damaged. Which memory is most likely to survive?",
         "options": {
-          "a": "The name of a doctor they will meet tomorrow",
+          "a": "A concert that they went to last weekend",
           "b": "What they talked about over breakfast today",
-          "c": "A concert that they went to last weekend",
+          "c": "The name of a doctor they will meet tomorrow",
           "d": "The house they lived in as a small child"
         },
         "key": "d",
         "hint": "For each one, ask how long it has had to become stable.",
         "replies": {
-          "a": "Not quite. That hasn't happened yet, so it would have to be a new memory. What does a new long-term memory need?",
+          "a": "Not quite. That has had some days. But the process can take weeks or longer. Is there a memory that has had more time?",
           "b": "Not quite. That is only a few hours old. Is that long enough for a memory to become fully stable?",
-          "c": "Not quite. That has had some days. But the process can take weeks or longer. Is there a memory that has had more time?",
+          "c": "Not quite. That hasn't happened yet, so it would have to be a new memory. What does a new long-term memory need?",
           "d": "Yes. It has had decades to become stable, so it depends less on the hippocampus. Loss often falls mostly on recent memories, though in severe cases older ones can go too."
         }
       }
@@ -283,18 +283,18 @@
         "scenario": "A musician played the trumpet for years and then took up the French horn. In the first month on the horn, trumpet fingerings kept slipping in. Today, after a year of only the horn, they pick up the trumpet, and horn fingerings come out.",
         "prompt": "What kind of interference happened at each time?",
         "options": {
-          "a": "Proactive in the first month, and retroactive today",
-          "b": "Retroactive in the first month, and proactive today",
-          "c": "Proactive both times, because trumpet was learned first",
-          "d": "Retroactive both times, because horn was learned second"
+          "a": "Retroactive in the first month, and proactive today",
+          "b": "Proactive in the first month, and retroactive today",
+          "c": "Retroactive both times, because horn was learned second",
+          "d": "Proactive both times, because trumpet was learned first"
         },
-        "key": "a",
+        "key": "b",
         "hint": "Take one time at a time. What is the player trying to remember, and was it learned first or second?",
         "replies": {
-          "a": "Yes. In the first month, old trumpet fingerings hindered the new horn ones. Today the newer horn fingerings hinder the older trumpet ones. The same two skills can interfere in both directions.",
-          "b": "Not quite. Take the first month. Which fingerings did the player want, and which ones got in the way? Which of the two were learned first?",
-          "c": "Not quite. The order of learning hasn't changed. But the memory that is hard to reach has. Which instrument does the player want to play today?",
-          "d": "Not quite. The order of learning is right. But look at which fingerings the player wanted in the first month. Were those the older or the newer ones?"
+          "a": "Not quite. Take the first month. Which fingerings did the player want, and which ones got in the way? Which of the two were learned first?",
+          "b": "Yes. In the first month, old trumpet fingerings hindered the new horn ones. Today the newer horn fingerings hinder the older trumpet ones. The same two skills can interfere in both directions.",
+          "c": "Not quite. The order of learning is right. But look at which fingerings the player wanted in the first month. Were those the older or the newer ones?",
+          "d": "Not quite. The order of learning hasn't changed. But the memory that is hard to reach has. Which instrument does the player want to play today?"
         }
       }
     },
@@ -308,18 +308,18 @@
         "scenario": "Since an illness that damaged her hippocampus, a woman doesn’t recognize the staff who care for her every day. Her brother says, “She knows so many people already. The old names are blocking the new ones.”",
         "prompt": "Which fact is the best evidence against the brother’s idea?",
         "options": {
-          "a": "She recalls the names of her teachers from school",
-          "b": "She had met many people before her illness",
-          "c": "She forgets new people and events of every kind within minutes",
-          "d": "She sometimes mixes up two of the new nurses’ names"
+          "a": "She forgets new people and events of every kind within minutes",
+          "b": "She recalls the names of her teachers from school",
+          "c": "She sometimes mixes up two of the new nurses’ names",
+          "d": "She had met many people before her illness"
         },
-        "key": "c",
+        "key": "a",
         "hint": "If similar old memories were the cause, which new things should she still be able to remember?",
         "replies": {
-          "a": "Not quite. That shows that old memories are still there. The brother would agree, and he thinks that they are the cause. What would he have trouble explaining?",
-          "b": "Not quite. Most people have met many others, and they can still learn new names. Does this fact count against his idea, or fit with it?",
-          "c": "Yes. Old names getting in the way wouldn't explain forgetting new events that have nothing to do with names. Trouble keeping new facts and events of every kind points to anterograde amnesia.",
-          "d": "Not quite. Two new names might compete with each other. Would that rule out his idea about the old names?"
+          "a": "Yes. Old names getting in the way wouldn't explain forgetting new events that have nothing to do with names. Trouble keeping new facts and events of every kind points to anterograde amnesia.",
+          "b": "Not quite. That shows that old memories are still there. The brother would agree, and he thinks that they are the cause. What would he have trouble explaining?",
+          "c": "Not quite. Two new names might compete with each other. Would that rule out his idea about the old names?",
+          "d": "Not quite. Most people have met many others, and they can still learn new names. Does this fact count against his idea, or fit with it?"
         }
       }
     }

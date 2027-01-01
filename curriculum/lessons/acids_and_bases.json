@@ -107,18 +107,18 @@
         "scenario": "Each liter of a solution holds 5 mol of an acid. Out of every 100 acid molecules, 99 still have their proton.",
         "prompt": "Which words describe this solution?",
         "options": {
-          "a": "Strong and concentrated",
-          "b": "Strong and dilute",
+          "a": "Weak and dilute",
+          "b": "Strong and concentrated",
           "c": "Weak and concentrated",
-          "d": "Weak and dilute"
+          "d": "Strong and dilute"
         },
         "key": "c",
         "hint": "Answer the two questions one at a time. How much acid went in? What share of it let go of a proton?",
         "replies": {
-          "a": "Not quite. “Strong” is about letting go, not about the amount. What did 99 of every 100 molecules do?",
-          "b": "Not quite. Take the numbers one at a time. Which one tells you about letting go, and which about the amount per liter?",
+          "a": "Not quite. Which number tells you how much acid there is in each liter? Is that a small amount?",
+          "b": "Not quite. “Strong” is about letting go, not about the amount. What did 99 of every 100 molecules do?",
           "c": "Yes. 5 mol per liter is a lot, and only 1 in 100 molecules gave up its proton. So it is a concentrated solution of a weak acid. The label on a bottle can hide this: “5 M” says nothing about strength.",
-          "d": "Not quite. Which number tells you how much acid there is in each liter? Is that a small amount?"
+          "d": "Not quite. Take the numbers one at a time. Which one tells you about letting go, and which about the amount per liter?"
         }
       }
     },
@@ -174,18 +174,18 @@
         },
         "prompt": "Which of them could be a strong acid?",
         "options": {
-          "a": "Acid P",
-          "b": "Acid Q",
-          "c": "Acid R",
-          "d": "Acid S"
+          "a": "Acid S",
+          "b": "Acid P",
+          "c": "Acid Q",
+          "d": "Acid R"
         },
-        "key": "d",
+        "key": "a",
         "hint": "Turn each pH into a concentration of H₃O⁺. Then compare it with the amount of acid in the same row.",
         "replies": {
-          "a": "Not quite. It has the lowest pH, so it has the most H₃O⁺. But 0.01 M came from how much acid?",
-          "b": "Not quite. 0.001 M of H₃O⁺ from 0.20 M of acid. What share is that?",
-          "c": "Not quite. This one has the most acid by far. Did most of it ionize?",
-          "d": "Yes. pH 3.0 means about 0.0010 M H₃O⁺, which matches all the acid there was. So nearly every molecule let go. P, Q and R reach only 2%, 0.5% and 0.05%. P gives more H₃O⁺ than S because it is 500 times as concentrated."
+          "a": "Yes. pH 3.0 means about 0.0010 M H₃O⁺, which matches all the acid there was. So nearly every molecule let go. P, Q and R reach only 2%, 0.5% and 0.05%. P gives more H₃O⁺ than S because it is 500 times as concentrated.",
+          "b": "Not quite. It has the lowest pH, so it has the most H₃O⁺. But 0.01 M came from how much acid?",
+          "c": "Not quite. 0.001 M of H₃O⁺ from 0.20 M of acid. What share is that?",
+          "d": "Not quite. This one has the most acid by far. Did most of it ionize?"
         },
         "scenario": "Each acid in the table is alone in water and has one proton to give."
       }
@@ -240,17 +240,17 @@
         "prompt": "Where does the pH change noticeably, and which way?",
         "options": {
           "a": "In beaker 1 only, and the pH rises",
-          "b": "In beaker 2 only, and the pH rises",
-          "c": "In both beakers, and the pH falls",
-          "d": "In both beakers, and the pH rises"
+          "b": "In both beakers, and the pH rises",
+          "c": "In beaker 2 only, and the pH rises",
+          "d": "In both beakers, and the pH falls"
         },
         "key": "a",
         "hint": "In each beaker, ask whether the added negative ion will take a proton from H₃O⁺.",
         "replies": {
           "a": "Yes. Lactate takes protons from H₃O⁺ and becomes lactic acid, so the pH rises. HCl is strong: its chloride has almost no hold on a proton, so more chloride changes next to nothing.",
-          "b": "Not quite. HCl is a strong acid. How willing is its chloride to take a proton back? Ask the same about lactate.",
-          "c": "Not quite. For the pH to fall, more H₃O⁺ would have to form. Does either added ion release protons?",
-          "d": "Not quite. In each beaker, ask whether the reaction that makes H₃O⁺ also runs backward."
+          "b": "Not quite. In each beaker, ask whether the reaction that makes H₃O⁺ also runs backward.",
+          "c": "Not quite. HCl is a strong acid. How willing is its chloride to take a proton back? Ask the same about lactate.",
+          "d": "Not quite. For the pH to fall, more H₃O⁺ would have to form. Does either added ion release protons?"
         }
       }
     }
@@ -275,16 +275,16 @@
         "prompt": "What happens to the pH in the two beakers?",
         "options": {
           "a": "It rises by the same amount, because both started at pH 3.0",
-          "b": "It rises more in the weak acid, because weak acids resist less",
-          "c": "It rises more in the strong acid, because it has no reserve",
+          "b": "It rises more in the strong acid, because it has no reserve",
+          "c": "It rises more in the weak acid, because weak acids resist less",
           "d": "It doesn't rise in either, because the base is used up"
         },
-        "key": "c",
+        "key": "b",
         "hint": "How much acid of any kind, free or intact, is in each beaker before the base goes in?",
         "replies": {
           "a": "Not quite. The pH says that the free H₃O⁺ matches. What else is in one of the beakers that could make more?",
-          "b": "Not quite. “Weak” describes how little of it has ionized. What does that leave in the beaker?",
-          "c": "Yes. In the strong acid, only 0.0001 M of H₃O⁺ is left, so the pH goes up to 4.0. The weak acid started with the same H₃O⁺, but also with about 0.049 M of intact HA. Some of it ionizes and replaces part of what was removed, so the pH stays well below 4.",
+          "b": "Yes. In the strong acid, only 0.0001 M of H₃O⁺ is left, so the pH goes up to 4.0. The weak acid started with the same H₃O⁺, but also with about 0.049 M of intact HA. Some of it ionizes and replaces part of what was removed, so the pH stays well below 4.",
+          "c": "Not quite. “Weak” describes how little of it has ionized. What does that leave in the beaker?",
           "d": "Not quite. The base is used up, but it takes H₃O⁺ with it. In which beaker can that loss be made good?"
         }
       }

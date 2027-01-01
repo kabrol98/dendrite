@@ -102,18 +102,18 @@
         "id": "lesson.waves_basics.bigger_shakes",
         "prompt": "You shake a long rope up and down, making small waves. Then you make each swing twice as high, still small, and keep the same number of swings per second. What changes?",
         "options": {
-          "a": "The wave travels faster, and each bit of rope moves as before",
-          "b": "The wave travels as before, and each bit of rope moves faster",
-          "c": "The wave travels faster, and each bit of rope moves faster too",
-          "d": "Neither changes, because you swing the rope just as often"
+          "a": "The wave travels as before, and each bit of rope moves faster",
+          "b": "Neither changes, because you swing the rope just as often",
+          "c": "The wave travels faster, and each bit of rope moves as before",
+          "d": "The wave travels faster, and each bit of rope moves faster too"
         },
-        "key": "b",
+        "key": "a",
         "hint": "Ask two separate questions. Is the rope any different? How far does one bit have to move in each swing?",
         "replies": {
-          "a": "Not quite. Take the two speeds one at a time. What sets the speed of the wave? And how far does a bit of rope go now in each swing?",
-          "b": "Yes. Each bit now covers twice the distance in the same time, so it moves faster. But the rope itself is the same, and it hands the motion on just as quickly. The wave arrives no sooner.",
-          "c": "Not quite. This gives both speeds the same cause. But they depend on different things. What sets each one, and did it change?",
-          "d": "Not quite. The frequency is the same, that's true. But look at one bit of rope. How far does it move in one swing, compared with before?"
+          "a": "Yes. Each bit now covers twice the distance in the same time, so it moves faster. But the rope itself is the same, and it hands the motion on just as quickly. The wave arrives no sooner.",
+          "b": "Not quite. The frequency is the same, that's true. But look at one bit of rope. How far does it move in one swing, compared with before?",
+          "c": "Not quite. Take the two speeds one at a time. What sets the speed of the wave? And how far does a bit of rope go now in each swing?",
+          "d": "Not quite. This gives both speeds the same cause. But they depend on different things. What sets each one, and did it change?"
         }
       }
     },
@@ -205,18 +205,18 @@
         },
         "prompt": "Between two of these trials, someone pulled the rope tighter. Which trial was the first one with the tighter rope?",
         "options": {
-          "a": "Trial 2, when the waves got closer together",
+          "a": "None of them, because the speed stayed the same",
           "b": "Trial 3, when the waves got taller",
-          "c": "Trial 4, when the waves got longer again",
-          "d": "None of them, because the speed stayed the same"
+          "c": "Trial 2, when the waves got closer together",
+          "d": "Trial 4, when the waves got longer again"
         },
-        "key": "c",
+        "key": "d",
         "hint": "Work out one more column: the speed of the waves in each trial.",
         "replies": {
-          "a": "Not quite. They are closer together, but the hand also moved more often. Did the speed of the waves change?",
+          "a": "Not quite. Check it: multiply frequency and wavelength in every row.",
           "b": "Not quite. The height is what the hand does. Does the height of a wave tell you anything about its speed?",
-          "c": "Yes. Frequency × wavelength gives 6.0 m/s in trials 1, 2 and 3, and 8.0 m/s in trial 4. The hand can change how often and how high the rope swings, but a new speed means that the rope itself changed.",
-          "d": "Not quite. Check it: multiply frequency and wavelength in every row."
+          "c": "Not quite. They are closer together, but the hand also moved more often. Did the speed of the waves change?",
+          "d": "Yes. Frequency × wavelength gives 6.0 m/s in trials 1, 2 and 3, and 8.0 m/s in trial 4. The hand can change how often and how high the rope swings, but a new speed means that the rope itself changed."
         }
       }
     },
@@ -236,18 +236,18 @@
         "id": "lesson.waves_basics.harp_string_tightened",
         "prompt": "A harp string is tightened, and waves now travel along it 1.2 times as fast. Its length between the fixed ends is the same. What happens to the standing wave of its lowest note, on the string?",
         "options": {
-          "a": "The wavelength is the same, and the frequency is 1.2 times as high",
-          "b": "The wavelength is 1.2 times as long, and the frequency is the same",
-          "c": "Both the wavelength and the frequency are 1.2 times as large",
-          "d": "The wavelength is shorter by a factor of 1.2, and the frequency is the same"
+          "a": "The wavelength is 1.2 times as long, and the frequency is the same",
+          "b": "The wavelength is shorter by a factor of 1.2, and the frequency is the same",
+          "c": "The wavelength is the same, and the frequency is 1.2 times as high",
+          "d": "Both the wavelength and the frequency are 1.2 times as large"
         },
-        "key": "a",
+        "key": "c",
         "hint": "Which quantity can't change, because of the two fixed ends? Then see which one is left.",
         "replies": {
-          "a": "Yes. The lowest note's wave is still twice the length of the string, so the wavelength on the string can't change. The same wavelength at a higher speed means more swings per second, and a higher note.",
-          "b": "Not quite. That happens when a source fixes the frequency, as your hand does with a rope. What is fixed here?",
-          "c": "Not quite. Multiply those two: how much faster would the waves have to be? Then ask what sets the wavelength on this string.",
-          "d": "Not quite. Check this with speed = frequency × wavelength. Would the waves be faster or slower? And what decides which waves fit?"
+          "a": "Not quite. That happens when a source fixes the frequency, as your hand does with a rope. What is fixed here?",
+          "b": "Not quite. Check this with speed = frequency × wavelength. Would the waves be faster or slower? And what decides which waves fit?",
+          "c": "Yes. The lowest note's wave is still twice the length of the string, so the wavelength on the string can't change. The same wavelength at a higher speed means more swings per second, and a higher note.",
+          "d": "Not quite. Multiply those two: how much faster would the waves have to be? Then ask what sets the wavelength on this string."
         }
       }
     }
@@ -270,16 +270,16 @@
         "prompt": "Which way is the bead moving at the moment of the photo?",
         "options": {
           "a": "To the right, along with the wave",
-          "b": "It isn't moving, because it is at middle height",
-          "c": "Down, because the rope slopes down to the right",
+          "b": "Down, because the rope slopes down to the right",
+          "c": "It isn't moving, because it is at middle height",
           "d": "Up, because the crest on its left is on its way"
         },
         "key": "d",
         "hint": "Picture the same rope a moment later, with the whole shape moved a little to the right. What is the height at the bead?",
         "replies": {
           "a": "Not quite. The wave is moving to the right. Is the rope, or a bead fixed to it, carried along with it?",
-          "b": "Not quite. Middle height is where a swinging thing passes its resting place. Is that where it stops, or where it moves fastest?",
-          "c": "Not quite. The slope shows the shape of the rope at one moment, not a hill to slide down. Shift the whole shape slightly to the right. How high is the rope at the bead now?",
+          "b": "Not quite. The slope shows the shape of the rope at one moment, not a hill to slide down. Shift the whole shape slightly to the right. How high is the rope at the bead now?",
+          "c": "Not quite. Middle height is where a swinging thing passes its resting place. Is that where it stops, or where it moves fastest?",
           "d": "Yes. Slide the whole wave slightly to the right, and keep the bead at its own place along the rope. The crest gets closer, so the rope there is higher. The bead is moving straight up."
         }
       }
@@ -294,17 +294,17 @@
         "id": "lesson.waves_basics.drum_across_a_valley",
         "prompt": "A drum is played on one side of a valley, and people listen on the other side. The air is still. Which change would make each beat reach them sooner?",
         "options": {
-          "a": "Hitting the drum harder, so that the sound is louder",
+          "a": "Using a smaller drum, so that the sound is higher",
           "b": "Playing when the air is warmer, with the same drum",
-          "c": "Using a smaller drum, so that the sound is higher",
+          "c": "Hitting the drum harder, so that the sound is louder",
           "d": "Hitting the drum more often, so that beats come faster"
         },
         "key": "b",
         "hint": "The distance is fixed. So what would have to change for a sound to arrive sooner, and who sets that?",
         "replies": {
-          "a": "Not quite. A louder sound has a larger amplitude. Does that change how fast it crosses the valley?",
+          "a": "Not quite. A higher sound has a higher frequency. That is set by the drum. What sets the speed on the way?",
           "b": "Yes. Sound crosses warm air faster than cold air. The drum has no say in that: once the sound is on its way, only the air decides how fast it goes. A louder or higher sound crosses at practically the same speed.",
-          "c": "Not quite. A higher sound has a higher frequency. That is set by the drum. What sets the speed on the way?",
+          "c": "Not quite. A louder sound has a larger amplitude. Does that change how fast it crosses the valley?",
           "d": "Not quite. The beats then follow each other more closely. But how long does any one of them take to cross?"
         }
       }

@@ -99,16 +99,16 @@
         "options": {
           "a": "Gene G goes up, and gene H goes up as well",
           "b": "Gene G goes up, and gene H stays the same",
-          "c": "Gene G goes down, and gene H goes up",
-          "d": "Gene G goes down, and gene H stays the same"
+          "c": "Gene G goes down, and gene H stays the same",
+          "d": "Gene G goes down, and gene H goes up"
         },
         "key": "b",
         "hint": "Decide whether the lost contact was helping or holding back. Then ask whether repressor R itself has changed.",
         "replies": {
           "a": "Not quite. Take the genes one at a time. What has changed for each: its own DNA, or the repressor protein?",
           "b": "Yes. Gene G is free of its repressor, and its activator is still there, so it rises. The repressor protein is normal and still binds at H, so H stays as it was. A change in the protein itself could have affected both genes.",
-          "c": "Not quite. What was the repressor doing to gene G before the change? Take that away, and which way does G move?",
-          "d": "Not quite. What did the repressor do at gene G? Was the lost contact a push or a brake?"
+          "c": "Not quite. What did the repressor do at gene G? Was the lost contact a push or a brake?",
+          "d": "Not quite. What was the repressor doing to gene G before the change? Take that away, and which way does G move?"
         }
       }
     },
@@ -132,17 +132,17 @@
         "id": "lesson.gene_regulation.walk_a_longer_chain",
         "prompt": "Protein K activates L. L blocks M. M blocks N. N blocks gene G. A drug makes K more active. Which way does gene G go, and why?",
         "options": {
-          "a": "Up, because M becomes less active",
-          "b": "Up, because N becomes less active",
-          "c": "Down, because M becomes more active",
+          "a": "Down, because M becomes more active",
+          "b": "Up, because M becomes less active",
+          "c": "Up, because N becomes less active",
           "d": "Down, because N becomes more active"
         },
         "key": "d",
         "hint": "Start with K up. Write up or down under L, then M, then N, then G.",
         "replies": {
-          "a": "Not quite. You are right that M becomes less active. There are two more links after M. What does that do to N?",
-          "b": "Not quite. If N were less active, G would go up. But N is blocked by M, so what has happened to M?",
-          "c": "Not quite. Look at the link between L and M again. L is more active. Does L help M or block it?",
+          "a": "Not quite. Look at the link between L and M again. L is more active. Does L help M or block it?",
+          "b": "Not quite. You are right that M becomes less active. There are two more links after M. What does that do to N?",
+          "c": "Not quite. If N were less active, G would go up. But N is blocked by M, so what has happened to M?",
           "d": "Yes. K up, L up, M down, N up, G down. The chain has three blocking steps. An odd number turns the direction around, and an even number would have kept it."
         }
       }
@@ -191,18 +191,18 @@
         },
         "prompt": "Which chain fits all four rows?",
         "options": {
-          "a": "The signal blocks P, P blocks Q, and Q activates gene G",
-          "b": "The signal blocks Q, Q blocks P, and P activates gene G",
+          "a": "The signal activates P, P activates Q, and Q activates gene G",
+          "b": "The signal blocks P, P blocks Q, and Q activates gene G",
           "c": "The signal activates Q, Q blocks P, and P blocks gene G",
-          "d": "The signal activates P, P activates Q, and Q activates gene G"
+          "d": "The signal blocks Q, Q blocks P, and P activates gene G"
         },
-        "key": "a",
+        "key": "b",
         "hint": "Test each chain against the cells without P first. Then use the last row to choose between those that are left.",
         "replies": {
-          "a": "Yes. Without P, nothing holds Q back, so G is always on. Without Q, nothing switches G on. Without both, Q is still missing, so G stays off. The double loss looks like the loss of Q, so Q acts later.",
-          "b": "Not quite. In this chain P is what switches G on. What would then happen to G in cells without P?",
+          "a": "Not quite. In this chain P helps G. Does the gene go off when P is missing?",
+          "b": "Yes. Without P, nothing holds Q back, so G is always on. Without Q, nothing switches G on. Without both, Q is still missing, so G stays off. The double loss looks like the loss of Q, so Q acts later.",
           "c": "Not quite. This fits the cells without P and those without Q. Now remove both. Would anything still be blocking gene G?",
-          "d": "Not quite. In this chain P helps G. Does the gene go off when P is missing?"
+          "d": "Not quite. In this chain P is what switches G on. What would then happen to G in cells without P?"
         }
       }
     },
@@ -222,18 +222,18 @@
         "scenario": "In one cell, a mutation in one of the two copies of a proto-oncogene makes a protein that is always active. A drug destroys the changed protein. It doesn't touch the protein from the normal copy. Cells of this type need only one normal copy to divide normally.",
         "prompt": "What is the control of division like once the drug has worked?",
         "options": {
-          "a": "Lost, because the cell has no working accelerator left",
+          "a": "Normal, because the drug has repaired the mutation",
           "b": "Lost, because the normal copy is now always active",
           "c": "Normal, because the normal copy still does its job",
-          "d": "Normal, because the drug has repaired the mutation"
+          "d": "Lost, because the cell has no working accelerator left"
         },
         "key": "c",
         "hint": "Ask what each of the two copies still gives the cell once the drug is there.",
         "replies": {
-          "a": "Not quite. The drug destroys only one kind of protein. What does the other copy of the gene go on making?",
+          "a": "Not quite. The drug acts on a protein. Does that change the gene?",
           "b": "Not quite. Each copy is used on its own. Has anything changed the protein that the normal copy makes?",
           "c": "Yes. The faulty accelerator is gone, and the normal copy makes one that responds to signals. The mutation is still in the DNA, so the drug has to stay.",
-          "d": "Not quite. The drug acts on a protein. Does that change the gene?"
+          "d": "Not quite. The drug destroys only one kind of protein. What does the other copy of the gene go on making?"
         }
       }
     }
@@ -255,18 +255,18 @@
         "scenario": "In human cells, a microRNA pairs with the mRNA for protein R, so less R is made. Protein R is a repressor of gene G. Researchers add a short RNA that binds to the microRNA and keeps it from pairing with anything else.",
         "prompt": "What happens to the amounts of protein R and of gene G's mRNA?",
         "options": {
-          "a": "Protein R rises, and G's mRNA rises",
+          "a": "Protein R falls, and G's mRNA falls",
           "b": "Protein R falls, and G's mRNA rises",
-          "c": "Protein R rises, and G's mRNA falls",
-          "d": "Protein R falls, and G's mRNA falls"
+          "c": "Protein R rises, and G's mRNA rises",
+          "d": "Protein R rises, and G's mRNA falls"
         },
-        "key": "c",
+        "key": "d",
         "hint": "There are two blocking steps between the microRNA and gene G. Take them one at a time.",
         "replies": {
-          "a": "Not quite. Can these two go together? Ask what protein R does to gene G.",
+          "a": "Not quite. Take the first link again. A microRNA lowers the protein made from the mRNA it pairs with. What happens to R when that stops?",
           "b": "Not quite. Begin with the first link. What was the microRNA doing to R before it was tied up?",
-          "c": "Yes. The microRNA was lowering the amount of R. With the microRNA tied up, R rises, and R holds gene G back, so G's mRNA falls. In normal cells, then, this microRNA helps gene G.",
-          "d": "Not quite. Take the first link again. A microRNA lowers the protein made from the mRNA it pairs with. What happens to R when that stops?"
+          "c": "Not quite. Can these two go together? Ask what protein R does to gene G.",
+          "d": "Yes. The microRNA was lowering the amount of R. With the microRNA tied up, R rises, and R holds gene G back, so G's mRNA falls. In normal cells, then, this microRNA helps gene G."
         }
       }
     },
@@ -280,18 +280,18 @@
         "scenario": "Protein p53 holds back cell division. Protein E marks p53 for breakdown, and this is E's only effect on division in these cells. A drug blocks E and does nothing else. Line 1 has normal p53. Line 2 makes no p53 at all.",
         "prompt": "What should the drug do to cell division in the two cell lines?",
         "options": {
-          "a": "Slow it in line 1 but not in line 2",
-          "b": "Slow it in line 2 but not in line 1",
-          "c": "Slow it in both lines equally",
-          "d": "Speed it up in line 1 but not in line 2"
+          "a": "Speed it up in line 1 but not in line 2",
+          "b": "Slow it in line 1 but not in line 2",
+          "c": "Slow it in line 2 but not in line 1",
+          "d": "Slow it in both lines equally"
         },
-        "key": "a",
+        "key": "b",
         "hint": "Walk the chain from the drug to division. Then remove p53 from the chain and walk it again.",
         "replies": {
-          "a": "Yes. The drug blocks E, so p53 is no longer marked and builds up, and division slows. In line 2 there is no p53 to build up. This is the same reasoning as with a double loss: the later protein decides.",
-          "b": "Not quite. The drug can work only through a protein that the cell makes. Which line makes p53?",
-          "c": "Not quite. If the two lines responded equally, the drug would have to act in some way that doesn't involve p53. What does the scenario say about E?",
-          "d": "Not quite. Count the blocking steps: the drug blocks E, E lowers p53, and p53 holds back division. Is that an odd or an even number?"
+          "a": "Not quite. Count the blocking steps: the drug blocks E, E lowers p53, and p53 holds back division. Is that an odd or an even number?",
+          "b": "Yes. The drug blocks E, so p53 is no longer marked and builds up, and division slows. In line 2 there is no p53 to build up. This is the same reasoning as with a double loss: the later protein decides.",
+          "c": "Not quite. The drug can work only through a protein that the cell makes. Which line makes p53?",
+          "d": "Not quite. If the two lines responded equally, the drug would have to act in some way that doesn't involve p53. What does the scenario say about E?"
         }
       }
     }

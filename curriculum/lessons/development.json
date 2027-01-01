@@ -117,18 +117,18 @@
         "id": "lesson.development.same_signal_no_change",
         "prompt": "Cells P release a protein. Nearby cells Q turn into cartilage. Cells R get just as much of it, and their receptors for it switch on, but they don't make cartilage. What best explains this?",
         "options": {
-          "a": "The protein loses its cartilage instructions before it gets to R",
-          "b": "The steps after the receptor don't lead to cartilage genes in R",
+          "a": "The protein binds to Q, but it can't bind to any part of R",
+          "b": "The protein loses its cartilage instructions before it gets to R",
           "c": "The cells of R have lost the genes that cartilage is made with",
-          "d": "The protein binds to Q, but it can't bind to any part of R"
+          "d": "The steps after the receptor don't lead to cartilage genes in R"
         },
-        "key": "b",
+        "key": "d",
         "hint": "List what was the same in Q and R. Where could they still differ?",
         "replies": {
-          "a": "Not quite. This treats the protein as a message with a plan in it. What does a signal do when it meets a receptor?",
-          "b": "Yes. The same switch can be wired to different things. In Q, it leads to the cartilage genes. In R, those genes aren't linked to it or aren't ready for use. So the difference lies in the cells that receive the signal.",
+          "a": "Not quite. Check what was seen in R. Could its receptors switch on if nothing had bound to them?",
+          "b": "Not quite. This treats the protein as a message with a plan in it. What does a signal do when it meets a receptor?",
           "c": "Not quite. Cells rarely lose genes as they specialize. What can differ between two cells that hold the same DNA?",
-          "d": "Not quite. Check what was seen in R. Could its receptors switch on if nothing had bound to them?"
+          "d": "Yes. The same switch can be wired to different things. In Q, it leads to the cartilage genes. In R, those genes aren't linked to it or aren't ready for use. So the difference lies in the cells that receive the signal."
         }
       }
     },
@@ -153,18 +153,18 @@
         "id": "lesson.development.double_the_source",
         "prompt": "In the row above, the source now releases 160 units, so every cell gets double. The signal still halves every 2 cells. Gene A needs at least 30 units, and gene B at least 15. Of the cells at 0, 2, 4, 6 and 8, which change type?",
         "options": {
-          "a": "None of them, because the signal is still the same molecule",
-          "b": "Only the cell at 0, because it is right at the source",
+          "a": "Only the cell at 0, because it is right at the source",
+          "b": "Only the cells at 4 and 6, which each cross a threshold",
           "c": "All five of them, because each one gets twice as much",
-          "d": "Only the cells at 4 and 6, which each cross a threshold"
+          "d": "None of them, because the signal is still the same molecule"
         },
-        "key": "d",
+        "key": "b",
         "hint": "Double each amount, then check it against 30 and 15. The cell at 8 had 5 units before.",
         "replies": {
-          "a": "Not quite. The molecule is the same. But what did the cells in the example respond to, apart from its identity?",
-          "b": "Not quite. That cell goes from 80 to 160. Was it already above both of the thresholds?",
+          "a": "Not quite. That cell goes from 80 to 160. Was it already above both of the thresholds?",
+          "b": "Yes. The cell at 4 goes from 20 to 40, so gene A comes on: type 2 becomes type 1. The cell at 6 goes from 10 to 20, so gene B comes on: type 3 becomes type 2. The others stay on the same side of both thresholds.",
           "c": "Not quite. Each does get more. But a cell changes type only if it crosses a threshold. Does 5 to 10 cross one?",
-          "d": "Yes. The cell at 4 goes from 20 to 40, so gene A comes on: type 2 becomes type 1. The cell at 6 goes from 10 to 20, so gene B comes on: type 3 becomes type 2. The others stay on the same side of both thresholds."
+          "d": "Not quite. The molecule is the same. But what did the cells in the example respond to, apart from its identity?"
         }
       }
     },
@@ -229,18 +229,18 @@
         },
         "prompt": "What do these results show about the sender and the receiver?",
         "options": {
-          "a": "The receiver sets the kind of outgrowth, but it needs a sender",
-          "b": "The sender sets the kind of outgrowth, and the receiver follows",
-          "c": "The receiver does it all, and the sender makes no difference",
-          "d": "The sender and the receiver each set half of the outgrowth"
+          "a": "The receiver does it all, and the sender makes no difference",
+          "b": "The receiver sets the kind of outgrowth, but it needs a sender",
+          "c": "The sender and the receiver each set half of the outgrowth",
+          "d": "The sender sets the kind of outgrowth, and the receiver follows"
         },
-        "key": "a",
+        "key": "b",
         "hint": "Compare pairs 1 and 2, then pairs 1 and 3. Which swap changes the result? Then look at pairs 5 and 6.",
         "replies": {
-          "a": "Yes. Changing the sender makes no difference, and changing the receiver does. But with no sender, nothing grows. So in this animal the signal sets off growth, and the receiving tissue decides what kind it is.",
-          "b": "Not quite. Test this on pairs 1 and 2. The sender changes there. Does the kind of outgrowth change with it?",
-          "c": "Not quite. What happened in the two pairs that had no sender?",
-          "d": "Not quite. Then a mixed pair should give something in between. Is that what pairs 2 and 3 show?"
+          "a": "Not quite. What happened in the two pairs that had no sender?",
+          "b": "Yes. Changing the sender makes no difference, and changing the receiver does. But with no sender, nothing grows. So in this animal the signal sets off growth, and the receiving tissue decides what kind it is.",
+          "c": "Not quite. Then a mixed pair should give something in between. Is that what pairs 2 and 3 show?",
+          "d": "Not quite. Test this on pairs 1 and 2. The sender changes there. Does the kind of outgrowth change with it?"
         }
       }
     },
@@ -258,18 +258,18 @@
         "id": "lesson.development.protein_everywhere",
         "prompt": "A target releases a protein that keeps neurons alive. Researchers flood the region with it while neurons are growing toward the target. The neurons have receptors for it, and a lack of it is the only thing that kills them here. What should happen?",
         "options": {
-          "a": "Fewer neurons survive, because too many signals arrive at once",
+          "a": "The neurons turn into target cells, because the signal is theirs",
           "b": "The same number survive, because the embryo makes a set number",
           "c": "More neurons survive, even some that never reach the target",
-          "d": "The neurons turn into target cells, because the signal is theirs"
+          "d": "Fewer neurons survive, because too many signals arrive at once"
         },
         "key": "c",
         "hint": "Which neurons would normally die, and what are they missing?",
         "replies": {
-          "a": "Not quite. Nothing here says that a high dose does harm. What does the protein do for a neuron that detects it?",
+          "a": "Not quite. The protein comes from the target, but it isn't a plan for building one. What does it change in a neuron?",
           "b": "Not quite. The number made may well be the same. But is every neuron that is made also kept?",
           "c": "Yes. Normally, a neuron gets the protein only by reaching the target. Now it is all around, so a neuron that missed gets it too. The apoptosis that trims the number doesn't start.",
-          "d": "Not quite. The protein comes from the target, but it isn't a plan for building one. What does it change in a neuron?"
+          "d": "Not quite. Nothing here says that a high dose does harm. What does the protein do for a neuron that detects it?"
         }
       }
     }
@@ -291,16 +291,16 @@
         "scenario": "In a sheet of matching cells, one signal spreads from a source. Cells that detect a lot of it become type X. Cells that detect a little become type Y, and cells that detect none become type Z. No other signal affects the type.",
         "prompt": "One cell next to the source has a mutation, so it makes no working receptor for the signal. It stays alive. What type does it most likely become?",
         "options": {
-          "a": "Type X, because there is a lot of the signal around it",
-          "b": "Type Y, because it still detects a little of the signal",
+          "a": "Type Y, because it still detects a little of the signal",
+          "b": "Type X, because there is a lot of the signal around it",
           "c": "Type X, because its neighbors will pass on their type",
           "d": "Type Z, because to this cell it is as if there were no signal"
         },
         "key": "d",
         "hint": "What does the cell respond to: the signal around it, or the signal it can detect?",
         "replies": {
-          "a": "Not quite. There is plenty around it. But how would the cell's genes be affected by something it can't detect?",
-          "b": "Not quite. A weak receptor might do this. What does the question say about the receptors that this cell makes?",
+          "a": "Not quite. A weak receptor might do this. What does the question say about the receptors that this cell makes?",
+          "b": "Not quite. There is plenty around it. But how would the cell's genes be affected by something it can't detect?",
           "c": "Not quite. What sets a cell's type in this sheet? Does the scenario say that neighbors can do it?",
           "d": "Yes. Without a receptor, the cell's genes behave as they would far from the source. So it can become type Z right beside the source. What counts is the signal detected, not the signal present."
         }
@@ -316,18 +316,18 @@
         "scenario": "Some cells become bone when signal 1 binds receptor 1, and fat when signal 2 binds receptor 2. Researchers replace both receptors with a new one. Its outer part, which binds the signal, is from receptor 1. Its inner part, which acts inside the cell, is from receptor 2.",
         "prompt": "Signal 1 is added. What should the cells become?",
         "options": {
-          "a": "Fat, because the inner part starts the steps that lead to fat",
-          "b": "Bone, because signal 1 carries the instructions for bone",
-          "c": "Half bone and half fat, because each receptor gave one part",
-          "d": "Neither, because signal 1 can't bind to the new receptor"
+          "a": "Bone, because signal 1 carries the instructions for bone",
+          "b": "Fat, because the inner part starts the steps that lead to fat",
+          "c": "Neither, because signal 1 can't bind to the new receptor",
+          "d": "Half bone and half fat, because each receptor gave one part"
         },
-        "key": "a",
+        "key": "b",
         "hint": "Which part meets the signal? Which part acts inside the cell?",
         "replies": {
-          "a": "Yes. Signal 1 fits the outer part, so the receptor switches on. But the inner part is linked to the steps that lead to fat. The signal only flips the switch. What is wired to the switch decides the result.",
-          "b": "Not quite. This treats the signal as a plan for bone. What does a signal do once it binds a receptor?",
-          "c": "Not quite. Both receptors gave a part, but the two parts do different jobs. Which one sets off the changes inside the cell?",
-          "d": "Not quite. Check where the outer part came from. Which signal does that part bind?"
+          "a": "Not quite. This treats the signal as a plan for bone. What does a signal do once it binds a receptor?",
+          "b": "Yes. Signal 1 fits the outer part, so the receptor switches on. But the inner part is linked to the steps that lead to fat. The signal only flips the switch. What is wired to the switch decides the result.",
+          "c": "Not quite. Check where the outer part came from. Which signal does that part bind?",
+          "d": "Not quite. Both receptors gave a part, but the two parts do different jobs. Which one sets off the changes inside the cell?"
         }
       }
     }

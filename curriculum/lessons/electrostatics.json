@@ -129,16 +129,16 @@
         "options": {
           "a": "60 V",
           "b": "0 V",
-          "c": "90 V",
-          "d": "30 V"
+          "c": "30 V",
+          "d": "90 V"
         },
         "key": "a",
         "hint": "How much potential energy did it lose? Divide by the charge, sign included, to get the change in potential.",
         "replies": {
           "a": "Yes. It gained 60 µJ of kinetic energy, so it lost 60 µJ of potential energy. That takes a change of −60 ÷ −2.0 = +30 V, from 30 V up to 60 V. A negative charge picks up speed by going to higher potential.",
           "b": "Not quite. Which way does a negative charge go when it is let go: toward lower potential or higher?",
-          "c": "Not quite. This adds the 60 to the 30. But the 60 is an energy in µJ, not volts. How many volts does it take to give this charge that much?",
-          "d": "Not quite. The potential would be the same only if its energy hadn't changed. Where did the 60 µJ come from?"
+          "c": "Not quite. The potential would be the same only if its energy hadn't changed. Where did the 60 µJ come from?",
+          "d": "Not quite. This adds the 60 to the 30. But the 60 is an energy in µJ, not volts. How many volts does it take to give this charge that much?"
         }
       }
     },
@@ -185,18 +185,18 @@
         },
         "prompt": "Between which two marks is the average field along the line strongest?",
         "options": {
-          "a": "Between 0 and 1 cm, where the potential is highest",
-          "b": "Between 1 and 2 cm, where the potential starts to drop",
-          "c": "Between 3 and 4 cm, where the potential is lowest",
-          "d": "Between 2 and 3 cm, where the potential drops most"
+          "a": "Between 2 and 3 cm, where the potential drops most",
+          "b": "Between 3 and 4 cm, where the potential is lowest",
+          "c": "Between 1 and 2 cm, where the potential starts to drop",
+          "d": "Between 0 and 1 cm, where the potential is highest"
         },
-        "key": "d",
+        "key": "a",
         "hint": "Add a column for the change from each mark to the next.",
         "replies": {
-          "a": "Not quite. The potential is high there. But does it change at all from one mark to the next?",
-          "b": "Not quite. The drop starts here, so there is some field. How large is the drop, compared with the other gaps?",
-          "c": "Not quite. Low potential says no more about the field than high potential does. Look at differences.",
-          "d": "Yes. It falls by 80 V in that centimeter, so the average field there is 80 V ÷ 0.010 m = 8,000 V/m. From 0 to 1 cm it doesn't change, so along the line the average field is zero there, although the potential is 900 V."
+          "a": "Yes. It falls by 80 V in that centimeter, so the average field there is 80 V ÷ 0.010 m = 8,000 V/m. From 0 to 1 cm it doesn't change, so along the line the average field is zero there, although the potential is 900 V.",
+          "b": "Not quite. Low potential says no more about the field than high potential does. Look at differences.",
+          "c": "Not quite. The drop starts here, so there is some field. How large is the drop, compared with the other gaps?",
+          "d": "Not quite. The potential is high there. But does it change at all from one mark to the next?"
         }
       }
     },
@@ -215,18 +215,18 @@
         "id": "lesson.electrostatics.twice_as_far_out",
         "prompt": "At 10 cm from the center of a small charged sphere, the potential is 600 V and the field is 6,000 V/m. Nothing else is nearby, and the potential far away is zero. What are they at 20 cm?",
         "options": {
-          "a": "150 V and 1,500 V/m",
-          "b": "300 V and 3,000 V/m",
-          "c": "300 V and 1,500 V/m",
-          "d": "150 V and 3,000 V/m"
+          "a": "150 V and 3,000 V/m",
+          "b": "300 V and 1,500 V/m",
+          "c": "300 V and 3,000 V/m",
+          "d": "150 V and 1,500 V/m"
         },
-        "key": "c",
+        "key": "b",
         "hint": "The distance doubles. Find the factor for 1/r, and then the factor for 1/r².",
         "replies": {
-          "a": "Not quite. This uses 1/r² for both. Go back to the two rules. Does each of these quantities follow that one?",
-          "b": "Not quite. This uses 1/r for both. Go back to the two rules. Does each of these quantities follow that one?",
-          "c": "Yes. Twice the distance leaves half of the potential, 300 V, and a quarter of the field, 1,500 V/m. Neither one ends at some distance. The potential just fades more slowly.",
-          "d": "Not quite. Check which rule you used for which quantity. One is the height of the hill and one is its steepness. Which fades faster?"
+          "a": "Not quite. Check which rule you used for which quantity. One is the height of the hill and one is its steepness. Which fades faster?",
+          "b": "Yes. Twice the distance leaves half of the potential, 300 V, and a quarter of the field, 1,500 V/m. Neither one ends at some distance. The potential just fades more slowly.",
+          "c": "Not quite. This uses 1/r for both. Go back to the two rules. Does each of these quantities follow that one?",
+          "d": "Not quite. This uses 1/r² for both. Go back to the two rules. Does each of these quantities follow that one?"
         }
       }
     }
@@ -248,18 +248,18 @@
         "id": "lesson.electrostatics.ion_moves_in",
         "prompt": "The inside of a resting cell is at −70 mV, taking the outside as 0 mV. One ion moves from outside to inside. Looking only at electrical energy, which ion's potential energy rises the most?",
         "options": {
-          "a": "Ca²⁺, because it has two charges",
-          "b": "HPO₄²⁻, because it has two negative charges",
-          "c": "Na⁺, because it moves toward the negative side",
-          "d": "Cl⁻, because it has a negative charge"
+          "a": "Cl⁻, because it has a negative charge",
+          "b": "Ca²⁺, because it has two charges",
+          "c": "HPO₄²⁻, because it has two negative charges",
+          "d": "Na⁺, because it moves toward the negative side"
         },
-        "key": "b",
+        "key": "c",
         "hint": "Use q × change in potential for each ion. First the sign, then the size.",
         "replies": {
-          "a": "Not quite. Two charges do make the change larger. But does a positive charge gain or lose energy when it goes to a lower potential?",
-          "b": "Yes. The potential drops by 70 mV on the way in. For a negative charge, that raises the energy, and with two charges the rise is twice that of Cl⁻. Na⁺ and Ca²⁺ lose electrical energy on the way in.",
-          "c": "Not quite. It does move toward the negative side. Is that uphill or downhill for a positive charge?",
-          "d": "Not quite. This goes by the sign of the charge alone. The question asks for the largest rise. What else about the ion counts in q × change in potential?"
+          "a": "Not quite. This goes by the sign of the charge alone. The question asks for the largest rise. What else about the ion counts in q × change in potential?",
+          "b": "Not quite. Two charges do make the change larger. But does a positive charge gain or lose energy when it goes to a lower potential?",
+          "c": "Yes. The potential drops by 70 mV on the way in. For a negative charge, that raises the energy, and with two charges the rise is twice that of Cl⁻. Na⁺ and Ca²⁺ lose electrical energy on the way in.",
+          "d": "Not quite. It does move toward the negative side. Is that uphill or downhill for a positive charge?"
         }
       }
     },
@@ -273,17 +273,17 @@
         "id": "lesson.electrostatics.electron_at_two_places",
         "prompt": "Place A has a potential of 900 V and a field of 50 V/m. Place B has a potential of 100 V and a field of 4,000 V/m. An electron could be held at either place. Where is the force on it larger, and where is its potential energy higher?",
         "options": {
-          "a": "Larger force at A, and higher energy at A",
-          "b": "Larger force at B, and higher energy at A",
-          "c": "Larger force at A, and higher energy at B",
+          "a": "Larger force at A, and higher energy at B",
+          "b": "Larger force at A, and higher energy at A",
+          "c": "Larger force at B, and higher energy at A",
           "d": "Larger force at B, and higher energy at B"
         },
         "key": "d",
         "hint": "Use one number of each place for the force, and the other for the energy. Remember the sign of the charge.",
         "replies": {
-          "a": "Not quite. Both of these go by the potential alone. Which of the two numbers for a place tells you about force?",
-          "b": "Not quite. This takes high potential to mean high energy. Multiply each potential by the electron's charge, and keep the sign.",
-          "c": "Not quite. This takes high potential to mean a large force. Which of the two numbers for a place do you multiply the charge by to get a force?",
+          "a": "Not quite. This takes high potential to mean a large force. Which of the two numbers for a place do you multiply the charge by to get a force?",
+          "b": "Not quite. Both of these go by the potential alone. Which of the two numbers for a place tells you about force?",
+          "c": "Not quite. This takes high potential to mean high energy. Multiply each potential by the electron's charge, and keep the sign.",
           "d": "Yes. Force goes with the field, which is stronger at B. Energy is charge × potential. For an electron that is −900 eV at A and −100 eV at B, and −100 is higher. For a proton, the energy would be higher at A."
         }
       }

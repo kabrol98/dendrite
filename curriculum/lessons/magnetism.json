@@ -94,18 +94,18 @@
         "id": "lesson.magnetism.four_protons",
         "prompt": "Four protons are in the same uniform magnetic field. Which one feels the largest magnetic force? (sin 10° = 0.17, sin 30° = 0.50)",
         "options": {
-          "a": "One moving at 9 km/s at 10° to the field lines",
-          "b": "One moving at 5 km/s at 30° to the field lines",
-          "c": "One moving at 3 km/s straight across the field lines",
-          "d": "One moving at 2 km/s straight across the field lines"
+          "a": "One moving at 3 km/s straight across the field lines",
+          "b": "One moving at 9 km/s at 10° to the field lines",
+          "c": "One moving at 2 km/s straight across the field lines",
+          "d": "One moving at 5 km/s at 30° to the field lines"
         },
-        "key": "c",
+        "key": "a",
         "hint": "For each proton, find the part of its velocity that points across the lines.",
         "replies": {
-          "a": "Not quite. This is the fastest of the four. But how much of its velocity points across the lines?",
-          "b": "Not quite. This one is fast and does cross the lines. But only a part of its velocity counts. How large is that part?",
-          "c": "Yes. All of its 3 km/s is across the lines. At 30° the part is 5 × 0.50 = 2.5 km/s, and at 10° it is only 9 × 0.17 = 1.5 km/s. The fastest proton feels the smallest force.",
-          "d": "Not quite. All of its velocity counts, because it goes straight across. Does any other proton have a larger part across the lines?"
+          "a": "Yes. All of its 3 km/s is across the lines. At 30° the part is 5 × 0.50 = 2.5 km/s, and at 10° it is only 9 × 0.17 = 1.5 km/s. The fastest proton feels the smallest force.",
+          "b": "Not quite. This is the fastest of the four. But how much of its velocity points across the lines?",
+          "c": "Not quite. All of its velocity counts, because it goes straight across. Does any other proton have a larger part across the lines?",
+          "d": "Not quite. This one is fast and does cross the lines. But only a part of its velocity counts. How large is that part?"
         }
       }
     },
@@ -129,17 +129,17 @@
         "id": "lesson.magnetism.find_the_motion",
         "prompt": "In a lab, a uniform magnetic field points straight down to the floor. A positive ion crosses it at right angles and is pushed to the west. Which way is the ion moving?",
         "options": {
-          "a": "Down, along the field",
-          "b": "North",
-          "c": "South",
+          "a": "South",
+          "b": "Down, along the field",
+          "c": "North",
           "d": "West, the way it is pushed"
         },
-        "key": "b",
+        "key": "c",
         "hint": "Point your fingers along the field and turn your palm toward the push. Where is your thumb? On a map, west is to the left.",
         "replies": {
-          "a": "Not quite. This has the ion follow the field. Would a charge that moves along the field be pushed at all?",
-          "b": "Yes. Fingers down, palm facing west: your thumb then points north. The motion must be at right angles to both the field and the push, so only north and south were possible.",
-          "c": "Not quite. Check it with your right hand. Point your thumb south and your fingers down. Which way does your palm face?",
+          "a": "Not quite. Check it with your right hand. Point your thumb south and your fingers down. Which way does your palm face?",
+          "b": "Not quite. This has the ion follow the field. Would a charge that moves along the field be pushed at all?",
+          "c": "Yes. Fingers down, palm facing west: your thumb then points north. The motion must be at right angles to both the field and the push, so only north and south were possible.",
           "d": "Not quite. That is how a charge let go in an electric field would move. Can a magnetic force point along the motion?"
         }
       }
@@ -160,16 +160,16 @@
         "prompt": "Two identical ions circle in the same uniform magnetic field, both moving at right angles to it. One is twice as fast as the other. How do their times for one full circle compare?",
         "options": {
           "a": "The fast one takes half as long, because of its speed",
-          "b": "The fast one takes twice as long, because its circle is wider",
-          "c": "The fast one takes four times as long, because both effects add up",
+          "b": "The fast one takes four times as long, because both effects add up",
+          "c": "The fast one takes twice as long, because its circle is wider",
           "d": "Both take the same time, because path and speed both double"
         },
         "key": "d",
         "hint": "Time = distance ÷ speed. What happens to the distance around the circle when the speed doubles?",
         "replies": {
           "a": "Not quite. That would be right if both circles were the same size. What does twice the speed do to the radius?",
-          "b": "Not quite. Its circle is wider, that's right. But it also covers distance faster. Put the two together.",
-          "c": "Not quite. A longer path makes a lap take longer. Does a higher speed do that too, or the opposite?",
+          "b": "Not quite. A longer path makes a lap take longer. Does a higher speed do that too, or the opposite?",
+          "c": "Not quite. Its circle is wider, that's right. But it also covers distance faster. Put the two together.",
           "d": "Yes. Twice the speed doubles the radius, and so the length of the lap. Twice the path at twice the speed takes the same time. So in a given field the time for a lap depends on the ion's mass and charge, not on its speed."
         }
       }
@@ -221,17 +221,17 @@
         "prompt": "In which runs was the field electric?",
         "options": {
           "a": "Run 2 only",
-          "b": "Runs 1 and 3",
+          "b": "Runs 2, 3 and 4",
           "c": "Runs 2 and 3",
-          "d": "Runs 2, 3 and 4"
+          "d": "Runs 1 and 3"
         },
         "key": "c",
         "hint": "Which column shows something that a magnetic field can never change?",
         "replies": {
           "a": "Not quite. Look again at the other runs. Does any of them show something a magnetic field can't do?",
-          "b": "Not quite. Both of these paths bend. Is that enough to tell the fields apart? Look at the speeds.",
+          "b": "Not quite. Check each run on its own. In run 4 the particle is fast. But does its speed change?",
           "c": "Yes. In both, the speed changed, and a magnetic force can't do that. In runs 1 and 4 the path bent while the speed stayed steady all the way. A uniform electric field can't do that, so those fields were magnetic.",
-          "d": "Not quite. Check each run on its own. In run 4 the particle is fast. But does its speed change?"
+          "d": "Not quite. Both of these paths bend. Is that enough to tell the fields apart? Look at the speeds."
         }
       }
     }
@@ -253,17 +253,17 @@
         "prompt": "Salt water flows through a plastic pipe toward the left edge of the page. A magnet makes a field that points toward the bottom of the page. Which way does the field push the Na⁺ and Cl⁻ ions?",
         "options": {
           "a": "Both are pushed toward the front wall, because both move to the left",
-          "b": "Neither is pushed, because salt water has no net charge",
+          "b": "Na⁺ is pushed toward the front wall, and Cl⁻ toward the back wall",
           "c": "Na⁺ is pushed toward the back wall, and Cl⁻ toward the front wall",
-          "d": "Na⁺ is pushed toward the front wall, and Cl⁻ toward the back wall"
+          "d": "Neither is pushed, because salt water has no net charge"
         },
-        "key": "d",
+        "key": "b",
         "hint": "The front wall is the one nearest you. Work out the push on a positive ion first. Then ask what changes for a negative one.",
         "replies": {
           "a": "Not quite. They do move the same way. But does the same motion mean the same push for a positive and a negative charge?",
-          "b": "Not quite. The water as a whole is neutral. But the force acts on each ion separately, and each one is charged and moving.",
+          "b": "Yes. Thumb to the left, fingers toward the bottom: the palm faces you, so Na⁺ is pushed toward the front wall. Cl⁻ is pushed the other way. Some charge gathers at the walls, which sets up a voltage across the pipe.",
           "c": "Not quite. Check the direction for a positive ion with your right hand: thumb to the left, fingers toward the bottom. Which way does the palm face?",
-          "d": "Yes. Thumb to the left, fingers toward the bottom: the palm faces you, so Na⁺ is pushed toward the front wall. Cl⁻ is pushed the other way. Some charge gathers at the walls, which sets up a voltage across the pipe."
+          "d": "Not quite. The water as a whole is neutral. But the force acts on each ion separately, and each one is charged and moving."
         }
       }
     },
@@ -276,17 +276,17 @@
         "id": "lesson.magnetism.slanted_entry",
         "prompt": "A proton enters a uniform magnetic field at a slant, at 45° to the field lines. No other force acts on it. What does its path look like?",
         "options": {
-          "a": "A spiral along the field lines, at a steady speed",
-          "b": "A spiral along the field lines, going faster and faster",
-          "c": "A flat circle that stays in one place, at a steady speed",
+          "a": "A spiral along the field lines, going faster and faster",
+          "b": "A flat circle that stays in one place, at a steady speed",
+          "c": "A spiral along the field lines, at a steady speed",
           "d": "A curve that bends until the proton moves straight along the lines"
         },
-        "key": "a",
+        "key": "c",
         "hint": "Split the velocity into a part across the lines and a part along them. What does the field do to each?",
         "replies": {
-          "a": "Yes. Split the velocity in two. The part across the lines is bent into a circle. The part along the lines feels no force, so the proton drifts on. Together they make a spiral, and the speed never changes.",
-          "b": "Not quite. To go faster, the proton has to gain energy. Can a push that is always sideways to the motion do work on it?",
-          "c": "Not quite. That is the path when all of the velocity points across the lines. What happens to the part that points along them?",
+          "a": "Not quite. To go faster, the proton has to gain energy. Can a push that is always sideways to the motion do work on it?",
+          "b": "Not quite. That is the path when all of the velocity points across the lines. What happens to the part that points along them?",
+          "c": "Yes. Split the velocity in two. The part across the lines is bent into a circle. The part along the lines feels no force, so the proton drifts on. Together they make a spiral, and the speed never changes.",
           "d": "Not quite. The push is always sideways to the motion. Does it ever shrink the part of the velocity that points across the lines?"
         }
       }

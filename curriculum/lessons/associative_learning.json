@@ -107,18 +107,18 @@
         "id": "lesson.associative_learning.find_the_action",
         "prompt": "Which of these people is learning from the consequence of something they did?",
         "options": {
-          "a": "A boy feels sick at the smell of a soup that once made him ill",
-          "b": "A girl says “please” more often because it gets her a snack",
-          "c": "A man tenses at the beep that always comes before a loud bang",
-          "d": "A woman shivers when she sees a pool that is always icy cold"
+          "a": "A man tenses at the beep that always comes before a loud bang",
+          "b": "A woman shivers when she sees a pool that is always icy cold",
+          "c": "A boy feels sick at the smell of a soup that once made him ill",
+          "d": "A girl says “please” more often because it gets her a snack"
         },
-        "key": "b",
+        "key": "d",
         "hint": "In each one, ask whether the person's behavior makes the next event happen.",
         "replies": {
-          "a": "Not quite. The smell came before the illness and now signals it. Feeling sick is a reaction to the signal. Nothing that follows it makes him feel sick more often.",
-          "b": "Yes. She does something, a snack follows, and she does it more. The snack depends on what she says, so this is operant conditioning. In the other three, a signal sets off a reaction.",
-          "c": "Not quite. The bang comes whether he tenses or not. The beep has become a signal, and tensing is his reaction to it.",
-          "d": "Not quite. The sight of the pool has come to signal cold water. Shivering is a reaction, and it doesn't change what happens next."
+          "a": "Not quite. The bang comes whether he tenses or not. The beep has become a signal, and tensing is his reaction to it.",
+          "b": "Not quite. The sight of the pool has come to signal cold water. Shivering is a reaction, and it doesn't change what happens next.",
+          "c": "Not quite. The smell came before the illness and now signals it. Feeling sick is a reaction to the signal. Nothing that follows it makes him feel sick more often.",
+          "d": "Yes. She does something, a snack follows, and she does it more. The snack depends on what she says, so this is operant conditioning. In the other three, a signal sets off a reaction."
         }
       }
     },
@@ -172,18 +172,18 @@
         "id": "lesson.associative_learning.putting_it_off",
         "prompt": "Sam worries whenever he opens his essay. Each time, he closes it and scrubs the bathroom, a job he dislikes. The worry stops at once. He puts the essay off more and more. What keeps this going?",
         "options": {
-          "a": "Positive punishment, because worry is added when he opens the essay",
-          "b": "Negative punishment, because the essay is taken away from him",
+          "a": "Negative reinforcement, because putting it off ends the worry",
+          "b": "Positive punishment, because worry is added when he opens the essay",
           "c": "Positive reinforcement, because he gains time for something he likes",
-          "d": "Negative reinforcement, because putting it off ends the worry"
+          "d": "Negative punishment, because the essay is taken away from him"
         },
-        "key": "d",
+        "key": "a",
         "hint": "Name the behavior that is increasing. What changes right after he does it?",
         "replies": {
-          "a": "Not quite. That might explain why he opens it less. But the question is about putting it off, and that goes up. What happens right after he puts it off?",
-          "b": "Not quite. Taking away is part of it. But putting it off goes up, so it can't be punishment. What was taken away that he wanted to be rid of?",
+          "a": "Yes. Putting it off goes up, so it is reinforced. What followed was the end of something unpleasant, his worry, so it is negative. Closing the essay is escape, because the worry had already started. Never opening it would be avoidance.",
+          "b": "Not quite. That might explain why he opens it less. But the question is about putting it off, and that goes up. What happens right after he puts it off?",
           "c": "Not quite. Sam dislikes scrubbing. What changes just after he closes the essay, and how does that affect his next choice?",
-          "d": "Yes. Putting it off goes up, so it is reinforced. What followed was the end of something unpleasant, his worry, so it is negative. Closing the essay is escape, because the worry had already started. Never opening it would be avoidance."
+          "d": "Not quite. Taking away is part of it. But putting it off goes up, so it can't be punishment. What was taken away that he wanted to be rid of?"
         }
       }
     },
@@ -227,18 +227,18 @@
         },
         "prompt": "Which conclusion fits all three stages?",
         "options": {
-          "a": "Dimming the light reinforced pressing",
+          "a": "Pressing became a reflex to the light",
           "b": "The bright light itself made the rats press",
-          "c": "The light punished pressing in stage 3",
-          "d": "Pressing became a reflex to the light"
+          "c": "Dimming the light reinforced pressing",
+          "d": "The light punished pressing in stage 3"
         },
-        "key": "a",
+        "key": "c",
         "hint": "The light is bright in stages 2 and 3. What is different about the lever?",
         "replies": {
-          "a": "Yes. Pressing rose only when it dimmed the light, and fell when it no longer did. Something unpleasant was removed and the behavior grew, so this is negative reinforcement. Stage 3 shows extinction.",
+          "a": "Not quite. Compare stages 2 and 3. What changed about the light before a press? What changed about the effect of a press?",
           "b": "Not quite. That would explain stage 2. But in stage 3 the light is bright the whole time, and the rats hardly press. What changed between those two stages?",
-          "c": "Not quite. In stage 3 the light stays on whatever the rats do, so it isn't a consequence of pressing. What did pressing lose when stage 3 began?",
-          "d": "Not quite. Compare stages 2 and 3. What changed about the light before a press? What changed about the effect of a press?"
+          "c": "Yes. Pressing rose only when it dimmed the light, and fell when it no longer did. Something unpleasant was removed and the behavior grew, so this is negative reinforcement. Stage 3 shows extinction.",
+          "d": "Not quite. In stage 3 the light stays on whatever the rats do, so it isn't a consequence of pressing. What did pressing lose when stage 3 began?"
         }
       }
     },
@@ -260,16 +260,16 @@
         "id": "lesson.associative_learning.hill_road",
         "prompt": "Leo was once stuck in a dark road tunnel for hours. Now his heart races when he sees a tunnel entrance. He turns onto the hill road, feels calm again, and soon takes the hill road every time. Which part is operant conditioning?",
         "options": {
-          "a": "Being stuck, because it is the event that started his fear",
-          "b": "His racing heart, because it follows the sight of the tunnel",
+          "a": "His racing heart, because it follows the sight of the tunnel",
+          "b": "Being stuck, because it is the event that started his fear",
           "c": "The tunnel entrance, because it now comes before his fear",
           "d": "Taking the hill road, because relief makes him do it more"
         },
         "key": "d",
         "hint": "Which part links one event to another? Which part changes because of what comes after it?",
         "replies": {
-          "a": "Not quite. That event is what the tunnel was paired with, which belongs to the classical part. Look for something Leo does that has a consequence.",
-          "b": "Not quite. A racing heart is a reaction to a signal, so it is the classical part. What does he choose to do next, and what does it get him?",
+          "a": "Not quite. A racing heart is a reaction to a signal, so it is the classical part. What does he choose to do next, and what does it get him?",
+          "b": "Not quite. That event is what the tunnel was paired with, which belongs to the classical part. Look for something Leo does that has a consequence.",
           "c": "Not quite. The tunnel entrance has become a signal, which is the classical part. Operant conditioning needs an action and a consequence.",
           "d": "Yes. Taking the hill road is an action, its consequence is that the fear drops, and he does it more. That is negative reinforcement. The fear of the tunnel was learned earlier, by pairing."
         }
@@ -294,18 +294,18 @@
         "scenario": "A parrot shrieks while its owner is on the phone. The owner hands it a grape, and the shrieking stops. Over the next weeks, the parrot shrieks during more of the calls, and the owner answers more of the shrieks with a grape.",
         "prompt": "How is the behavior of each one being changed?",
         "options": {
-          "a": "The parrot's by negative reinforcement, the owner's by positive reinforcement",
+          "a": "The parrot's by positive reinforcement, the owner's by positive punishment",
           "b": "The parrot's by positive reinforcement, the owner's by negative reinforcement",
-          "c": "The parrot's by positive reinforcement, the owner's by positive punishment",
-          "d": "Both by positive reinforcement, because both of them do it more often"
+          "c": "Both by positive reinforcement, because both of them do it more often",
+          "d": "The parrot's by negative reinforcement, the owner's by positive reinforcement"
         },
         "key": "b",
         "hint": "Take the parrot and the owner one at a time. What does each do, and what is added or taken away right after?",
         "replies": {
-          "a": "Not quite. Follow each action separately. What changes right after the shriek? What changes right after the grape?",
+          "a": "Not quite. The parrot's half is right. The shrieking is unpleasant for the owner, but look at what the owner does. Handing over grapes goes up, so can it be punished?",
           "b": "Yes. Shrieking brings a grape, and the parrot shrieks more. Handing over a grape ends the shrieking, and the owner does it more. Each one is reinforcing the other, which is why this is hard to stop.",
-          "c": "Not quite. The parrot's half is right. The shrieking is unpleasant for the owner, but look at what the owner does. Handing over grapes goes up, so can it be punished?",
-          "d": "Not quite. Both are reinforced, because both behaviors go up. But “positive” needs something added. What changes for the owner when the grape is handed over?"
+          "c": "Not quite. Both are reinforced, because both behaviors go up. But “positive” needs something added. What changes for the owner when the grape is handed over?",
+          "d": "Not quite. Follow each action separately. What changes right after the shriek? What changes right after the grape?"
         }
       }
     },
@@ -319,18 +319,18 @@
         "scenario": "A girl was knocked over by a wave last summer. This year she panics as soon as she gets near the sea, even when it is calm. Each time, she runs back to the car and feels better, and she now turns back sooner on each visit. After ten visits the sea frightens her as much as ever.",
         "prompt": "What best explains why her fear hasn't faded?",
         "options": {
-          "a": "Leaving is a punishment, so she fears the sea even more",
-          "b": "A fear that was learned from a single event can never fade",
-          "c": "Leaving brings relief, so she never stays to see that nothing happens",
-          "d": "The sea is still paired with a wave each time she visits"
+          "a": "The sea is still paired with a wave each time she visits",
+          "b": "Leaving brings relief, so she never stays to see that nothing happens",
+          "c": "Leaving is a punishment, so she fears the sea even more",
+          "d": "A fear that was learned from a single event can never fade"
         },
-        "key": "c",
+        "key": "b",
         "hint": "What would have to happen for the fear to fade? What does she do just before that could happen?",
         "replies": {
-          "a": "Not quite. Punishment would weaken an action. Is she becoming more or less ready to leave? What does leaving keep her from learning?",
-          "b": "Not quite. Learned fears can fade. They need the signal to come again and again without the bad event. Does she stay long enough for that?",
-          "c": "Yes. Leaving is reinforced because the fear drops, so she does it sooner. But it also cuts short what could weaken the fear: being near the calm sea with nothing bad happening.",
-          "d": "Not quite. She was knocked over once, a year ago, and it hasn't happened again. So the pairing isn't being repeated. What does she do before the fear can drop by itself?"
+          "a": "Not quite. She was knocked over once, a year ago, and it hasn't happened again. So the pairing isn't being repeated. What does she do before the fear can drop by itself?",
+          "b": "Yes. Leaving is reinforced because the fear drops, so she does it sooner. But it also cuts short what could weaken the fear: being near the calm sea with nothing bad happening.",
+          "c": "Not quite. Punishment would weaken an action. Is she becoming more or less ready to leave? What does leaving keep her from learning?",
+          "d": "Not quite. Learned fears can fade. They need the signal to come again and again without the bad event. Does she stay long enough for that?"
         }
       }
     }

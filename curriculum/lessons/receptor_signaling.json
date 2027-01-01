@@ -130,16 +130,16 @@
         "prompt": "What should happen when the cells get hormone A?",
         "options": {
           "a": "Nothing, because A has to get in to reach the inner part",
-          "b": "They give the response that A's own receptor starts",
-          "c": "They give the response that B's own receptor starts",
+          "b": "They give the response that B's own receptor starts",
+          "c": "They give the response that A's own receptor starts",
           "d": "They give both of the responses at the same time"
         },
-        "key": "c",
+        "key": "b",
         "hint": "Which part of a receptor chooses the signal? Which part sets off the response?",
         "replies": {
           "a": "Not quite. A doesn't touch the inner part. How does a normal receptor tell its inner part that something has bound outside?",
-          "b": "Not quite. A does bind, because the outer part is A's. But which part decides what the cell does next?",
-          "c": "Yes. The outer part recognizes A, and the inner part starts B's response. The cell can't tell that the molecule outside was A, because A itself never gets in.",
+          "b": "Yes. The outer part recognizes A, and the inner part starts B's response. The cell can't tell that the molecule outside was A, because A itself never gets in.",
+          "c": "Not quite. A does bind, because the outer part is A's. But which part decides what the cell does next?",
           "d": "Not quite. Only A has been added, and there is one kind of receptor here. Which response can its inner part start?"
         }
       }
@@ -160,18 +160,18 @@
         "scenario": "A receptor is a channel that lets only Na⁺ through. Researchers replace all the Na⁺ outside the cell with a positive ion that is too big for the pore. Then they add the signal molecule.",
         "prompt": "What happens when the signal is added?",
         "options": {
-          "a": "The signal binds and the pore opens, but no ions come in",
-          "b": "The signal can't bind, because Na⁺ has to bind to it first",
-          "c": "The signal goes through the pore in place of the Na⁺",
-          "d": "The pore stays shut, because Na⁺ is what pushes it open"
+          "a": "The signal goes through the pore in place of the Na⁺",
+          "b": "The signal binds and the pore opens, but no ions come in",
+          "c": "The pore stays shut, because Na⁺ is what pushes it open",
+          "d": "The signal can't bind, because Na⁺ has to bind to it first"
         },
-        "key": "a",
+        "key": "b",
         "hint": "Take the events one at a time: binding, opening, flow. Which one needs Na⁺?",
         "replies": {
-          "a": "Yes. Opening the gate and passing through it are separate events. The signal still does its part, but there is no Na⁺ outside to come in, and the ion that replaced it doesn't fit.",
-          "b": "Not quite. Nothing here says that the signal needs Na⁺. They have different jobs. What does the signal do, and what does Na⁺ do?",
-          "c": "Not quite. The signal stays at its binding site on the outside. What is the pore for?",
-          "d": "Not quite. Na⁺ flows through once the pore is open. What is it that opens it?"
+          "a": "Not quite. The signal stays at its binding site on the outside. What is the pore for?",
+          "b": "Yes. Opening the gate and passing through it are separate events. The signal still does its part, but there is no Na⁺ outside to come in, and the ion that replaced it doesn't fit.",
+          "c": "Not quite. Na⁺ flows through once the pore is open. What is it that opens it?",
+          "d": "Not quite. Nothing here says that the signal needs Na⁺. They have different jobs. What does the signal do, and what does Na⁺ do?"
         }
       }
     },
@@ -199,17 +199,17 @@
         "prompt": "One hormone molecule binds a G protein-coupled receptor. A moment later there are thousands of new cyclic AMP molecules inside the cell. Where did they come from?",
         "options": {
           "a": "They came in through the receptor while it was active",
-          "b": "They broke off the hormone after it got into the cell",
-          "c": "They were released by the G protein along with its GDP",
-          "d": "They were made inside by an enzyme that uses ATP"
+          "b": "They were released by the G protein along with its GDP",
+          "c": "They were made inside by an enzyme that uses ATP",
+          "d": "They broke off the hormone after it got into the cell"
         },
-        "key": "d",
+        "key": "c",
         "hint": "Follow the relay: receptor, G protein, and then what? Which of these makes new molecules?",
         "replies": {
           "a": "Not quite. This kind of receptor has no pore, so nothing comes through it. What is already inside the cell that can make new molecules?",
-          "b": "Not quite. The hormone stays outside. Besides, one molecule couldn't supply thousands. What in the relay works on many molecules in a row?",
-          "c": "Not quite. The G protein lets go of one GDP each time it turns on. What does the G protein go and turn on?",
-          "d": "Yes. The enzyme is adenylyl cyclase, and it works on one ATP after another for as long as it is on. The hormone supplied the message and none of the material."
+          "b": "Not quite. The G protein lets go of one GDP each time it turns on. What does the G protein go and turn on?",
+          "c": "Yes. The enzyme is adenylyl cyclase, and it works on one ATP after another for as long as it is on. The hormone supplied the message and none of the material.",
+          "d": "Not quite. The hormone stays outside. Besides, one molecule couldn't supply thousands. What in the relay works on many molecules in a row?"
         }
       }
     },
@@ -254,16 +254,16 @@
         "options": {
           "a": "The broken receptors take the signal away from working ones",
           "b": "The broken receptors make cells destroy the working ones",
-          "c": "The broken receptors pair up with some of the working ones",
-          "d": "The broken receptors pass the signal into the cell and waste it"
+          "c": "The broken receptors pass the signal into the cell and waste it",
+          "d": "The broken receptors pair up with some of the working ones"
         },
-        "key": "c",
+        "key": "d",
         "hint": "A broken receptor can still bind the signal. What would it do next?",
         "replies": {
           "a": "Not quite. There is more than enough signal for every receptor, so none goes short. What else do receptors of this kind need besides the signal?",
           "b": "Not quite. Check the first column. How many working receptors are there in each row?",
-          "c": "Yes. A working receptor with a broken partner gets no phosphates and sends no message. The more broken receptors there are, the fewer working pairs form. So a broken copy can do harm even when good copies are there.",
-          "d": "Not quite. The signal stays outside with this kind of receptor, whether or not it works. What does a working receptor need in order to respond?"
+          "c": "Not quite. The signal stays outside with this kind of receptor, whether or not it works. What does a working receptor need in order to respond?",
+          "d": "Yes. A working receptor with a broken partner gets no phosphates and sends no message. The more broken receptors there are, the fewer working pairs form. So a broken copy can do harm even when good copies are there."
         }
       }
     },
@@ -282,18 +282,18 @@
         "id": "lesson.receptor_signaling.every_cell_few_respond",
         "prompt": "A steroid hormone reaches the whole body and can pass into nearly every cell. Yet only some tissues respond to it. What best explains this?",
         "options": {
-          "a": "Only those tissues have pores that let the hormone in",
-          "b": "Only those tissues have the hormone's receptor inside",
-          "c": "Only those tissues have the genes that the hormone affects",
-          "d": "Only those tissues turn the hormone into cyclic AMP"
+          "a": "Only those tissues have the genes that the hormone affects",
+          "b": "Only those tissues turn the hormone into cyclic AMP",
+          "c": "Only those tissues have pores that let the hormone in",
+          "d": "Only those tissues have the hormone's receptor inside"
         },
-        "key": "b",
+        "key": "d",
         "hint": "Getting in isn't the problem here. What must a cell contain for the hormone to have an effect?",
         "replies": {
-          "a": "Not quite. This hormone needs no pore. It can enter nearly every cell. What does it have to meet once it is inside?",
-          "b": "Yes. In the other cells the hormone goes in, finds nothing that fits it, and drifts out again. Having the receptor is what makes a cell a target, whether the receptor is inside or on the surface.",
-          "c": "Not quite. Almost all of a person's cells carry the same genes. So what has to be there to connect the hormone to them?",
-          "d": "Not quite. Cyclic AMP is made from ATP, and a hormone isn't turned into it. What does a steroid hormone bind to?"
+          "a": "Not quite. Almost all of a person's cells carry the same genes. So what has to be there to connect the hormone to them?",
+          "b": "Not quite. Cyclic AMP is made from ATP, and a hormone isn't turned into it. What does a steroid hormone bind to?",
+          "c": "Not quite. This hormone needs no pore. It can enter nearly every cell. What does it have to meet once it is inside?",
+          "d": "Yes. In the other cells the hormone goes in, finds nothing that fits it, and drifts out again. Having the receptor is what makes a cell a target, whether the receptor is inside or on the surface."
         }
       }
     }
@@ -315,17 +315,17 @@
         "scenario": "An antibody has two identical arms. Researchers use one whose arms bind the outer part of a receptor tyrosine kinase. It turns the receptors on, although the natural signal is absent. A version with one arm binds just as well but doesn't turn them on.",
         "prompt": "Why does the normal antibody turn the receptors on?",
         "options": {
-          "a": "Its two arms hold two receptors close together",
+          "a": "Its two arms open a pore through the receptor",
           "b": "Its two arms make it small enough to enter the cell",
-          "c": "Its two arms open a pore through the receptor",
+          "c": "Its two arms hold two receptors close together",
           "d": "Its two arms bind the receptor's inner part as well"
         },
-        "key": "a",
+        "key": "c",
         "hint": "What is the first thing these receptors do after their own signal binds?",
         "replies": {
-          "a": "Yes. What these receptors need is to be brought together so that each can act on the other. The natural signal does that, and here the antibody does it instead. With one arm, it can hold only one receptor.",
+          "a": "Not quite. This kind of receptor has no pore. How does it start its response?",
           "b": "Not quite. Two arms make it bigger, and it binds to the outer part anyway. What does having two arms let it do that one arm doesn't?",
-          "c": "Not quite. This kind of receptor has no pore. How does it start its response?",
+          "c": "Yes. What these receptors need is to be brought together so that each can act on the other. The natural signal does that, and here the antibody does it instead. With one arm, it can hold only one receptor.",
           "d": "Not quite. The inner part is on the other side of the membrane, out of reach. What could two arms hold on to outside the cell?"
         }
       }
@@ -340,18 +340,18 @@
         "id": "lesson.receptor_signaling.silent_binder",
         "prompt": "A drug binds tightly to a G protein-coupled receptor, in the same place as the hormone, but the receptor's shape doesn't change. What should it do?",
         "options": {
-          "a": "Act like the hormone, because it binds to the same place",
-          "b": "Have no effect, with or without the hormone",
-          "c": "Do nothing by itself, but make the hormone's effect weaker",
-          "d": "Do nothing by itself, but make the hormone's effect stronger"
+          "a": "Do nothing by itself, but make the hormone's effect stronger",
+          "b": "Do nothing by itself, but make the hormone's effect weaker",
+          "c": "Act like the hormone, because it binds to the same place",
+          "d": "Have no effect, with or without the hormone"
         },
-        "key": "c",
+        "key": "b",
         "hint": "Ask two questions. Does the message get through when the drug binds? Can the hormone bind while the drug is there?",
         "replies": {
-          "a": "Not quite. Binding is only the first step. What has to change before the G protein can turn on?",
-          "b": "Not quite. By itself, it may well do nothing. But think about the hormone. Where does it have to bind, and what is there now?",
-          "c": "Yes. No change of shape means no message. But while the drug is in place the hormone can't bind, so fewer receptors respond. Many useful drugs work like this. They are called antagonists.",
-          "d": "Not quite. Picture the binding site with the drug in it. What would have to happen for the hormone to bind better than before?"
+          "a": "Not quite. Picture the binding site with the drug in it. What would have to happen for the hormone to bind better than before?",
+          "b": "Yes. No change of shape means no message. But while the drug is in place the hormone can't bind, so fewer receptors respond. Many useful drugs work like this. They are called antagonists.",
+          "c": "Not quite. Binding is only the first step. What has to change before the G protein can turn on?",
+          "d": "Not quite. By itself, it may well do nothing. But think about the hormone. Where does it have to bind, and what is there now?"
         }
       }
     }

@@ -90,18 +90,18 @@
         "scenario": "Tamsin has taught swimming for 20 years and is very careful. Before a first lesson she speaks slowly, and she makes sure that the parents can see her checking the depth of the water.",
         "prompt": "Is this impression management?",
         "options": {
-          "a": "No, because she really is as careful as she looks",
-          "b": "No, because checking the depth is part of her job",
-          "c": "Yes, because she must be hiding some doubt about her skill",
-          "d": "Yes, because she is shaping how the parents see her"
+          "a": "Yes, because she must be hiding some doubt about her skill",
+          "b": "Yes, because she is shaping how the parents see her",
+          "c": "No, because checking the depth is part of her job",
+          "d": "No, because she really is as careful as she looks"
         },
-        "key": "d",
+        "key": "b",
         "hint": "Separate two things: doing the check, and letting others see it done.",
         "replies": {
-          "a": "Not quite. It is true that she isn’t pretending. But does the idea only cover false impressions? Think about why she lets the parents see the check.",
-          "b": "Not quite. Suppose the job does require the check. Does that explain why she makes sure that it is seen?",
-          "c": "Not quite. Nothing here suggests doubt. Can someone with nothing to hide still care about how they come across?",
-          "d": "Yes. She arranges what the parents see so that they will trust her. The impression happens to be accurate. Goffman’s idea covers honest and dishonest performances alike."
+          "a": "Not quite. Nothing here suggests doubt. Can someone with nothing to hide still care about how they come across?",
+          "b": "Yes. She arranges what the parents see so that they will trust her. The impression happens to be accurate. Goffman’s idea covers honest and dishonest performances alike.",
+          "c": "Not quite. Suppose the job does require the check. Does that explain why she makes sure that it is seen?",
+          "d": "Not quite. It is true that she isn’t pretending. But does the idea only cover false impressions? Think about why she lets the parents see the check."
         }
       }
     },
@@ -128,17 +128,17 @@
         "scenario": "Omar is alone at home, in an online class of 30 people. The class can use only live video and sound.",
         "prompt": "At which moment is he back stage, as far as the class is concerned?",
         "options": {
-          "a": "Camera off, microphone on, grumbling about the homework",
+          "a": "Camera and microphone off, still in his smart shirt",
           "b": "Camera on, microphone off, rolling his eyes at a question",
-          "c": "Camera and microphone off, still in his smart shirt",
+          "c": "Camera off, microphone on, grumbling about the homework",
           "d": "Camera and microphone on, sitting on his own bed"
         },
-        "key": "c",
+        "key": "a",
         "hint": "For each moment, ask what the other 29 people could see or hear.",
         "replies": {
-          "a": "Not quite. He may feel hidden, because nobody can see him. Is there another way for the class to notice what he does?",
+          "a": "Yes. Nothing he does now can reach the class, so he can drop the part. The shirt is left over from the performance. It doesn’t bring the audience back.",
           "b": "Not quite. Nobody hears him. But does what he is doing make a sound in the first place? Ask what the class can still take in.",
-          "c": "Yes. Nothing he does now can reach the class, so he can drop the part. The shirt is left over from the performance. It doesn’t bring the audience back.",
+          "c": "Not quite. He may feel hidden, because nobody can see him. Is there another way for the class to notice what he does?",
           "d": "Not quite. A bedroom is usually private, which makes this tempting. But it is the audience that counts, not the room. Who can see into it right now?"
         }
       }
@@ -182,17 +182,17 @@
         },
         "prompt": "What do these ratings show?",
         "options": {
-          "a": "People in Region B feel less anger toward older relatives",
-          "b": "The regions’ rules differ for one audience, older relatives",
-          "c": "People in Region B hide anger more, whoever they are with",
+          "a": "The regions’ rules differ for one audience, older relatives",
+          "b": "People in Region B hide anger more, whoever they are with",
+          "c": "People in Region B feel less anger toward older relatives",
           "d": "Region A has no display rules, because anger is allowed there"
         },
-        "key": "b",
+        "key": "a",
         "hint": "Compare the two regions one row at a time. Then reread what the adults were asked.",
         "replies": {
-          "a": "Not quite. That row does differ. But were people asked what they feel, or something else?",
-          "b": "Yes. Friends and customers get the same ratings in both regions. Only the rule about older relatives differs. The ratings are about what may be shown, so they can’t say who feels more anger.",
-          "c": "Not quite. Region B is lower in one row. Is it lower in the other two?",
+          "a": "Yes. Friends and customers get the same ratings in both regions. Only the rule about older relatives differs. The ratings are about what may be shown, so they can’t say who feels more anger.",
+          "b": "Not quite. Region B is lower in one row. Is it lower in the other two?",
+          "c": "Not quite. That row does differ. But were people asked what they feel, or something else?",
           "d": "Not quite. Anger is rated high for two audiences in Region A. Look at the third. Would people with no rules give that number?"
         }
       }
@@ -213,18 +213,18 @@
         "id": "lesson.self_presentation.drummer_and_teacher",
         "prompt": "Priya drums in a loud band and teaches very young children. She posts a video of a show. Some of the children’s parents, who follow her, are startled by it. In Goffman’s terms, what happened?",
         "options": {
-          "a": "A performance for one audience was seen by another one",
-          "b": "Her back stage behavior was seen by an audience",
-          "c": "One of her two performances was shown to be a lie",
-          "d": "The parents joined her back stage by following her"
+          "a": "The parents joined her back stage by following her",
+          "b": "One of her two performances was shown to be a lie",
+          "c": "Her back stage behavior was seen by an audience",
+          "d": "A performance for one audience was seen by another one"
         },
-        "key": "a",
+        "key": "d",
         "hint": "Was Priya on show when the video was made? If so, to whom?",
         "replies": {
-          "a": "Yes. Playing for the band’s fans was already front stage. The video carried that performance to people who know her in a different part. Nothing was false, and nothing private leaked out. Two audiences overlapped.",
-          "b": "Not quite. The parents did see a side of her that was new to them. But was Priya relaxing out of sight when she played the show? Ask who that show was for.",
-          "c": "Not quite. Being gentle at school and wild on a stage may feel like a contradiction. Must one of them be false? Think back to what “performance” means here.",
-          "d": "Not quite. Following someone gives you a view of what they post. Is a post made for no audience, or for one?"
+          "a": "Not quite. Following someone gives you a view of what they post. Is a post made for no audience, or for one?",
+          "b": "Not quite. Being gentle at school and wild on a stage may feel like a contradiction. Must one of them be false? Think back to what “performance” means here.",
+          "c": "Not quite. The parents did see a side of her that was new to them. But was Priya relaxing out of sight when she played the show? Ask who that show was for.",
+          "d": "Yes. Playing for the band’s fans was already front stage. The video carried that performance to people who know her in a different part. Nothing was false, and nothing private leaked out. Two audiences overlapped."
         }
       }
     }
@@ -246,17 +246,17 @@
         "scenario": "At a garden center, staff joke about customers in the potting shed, where customers can’t go. When a new trainee starts, the staff want to make a good impression. In the shed, they now talk politely about plants.",
         "prompt": "What best explains the change?",
         "options": {
-          "a": "The shed is back stage, so the polite talk must be their real manner",
-          "b": "The shed became front stage because customers could now hear them",
-          "c": "The trainee is a new audience, so for them the shed is front stage",
+          "a": "The shed became front stage because customers could now hear them",
+          "b": "The trainee is a new audience, so for them the shed is front stage",
+          "c": "The shed is back stage, so the polite talk must be their real manner",
           "d": "The trainee brought new display rules from a different culture"
         },
-        "key": "c",
+        "key": "b",
         "hint": "Compare the same room before and after the change. Whose opinion of them matters to the staff each time?",
         "replies": {
-          "a": "Not quite. Calling the shed back stage is right as far as customers go. But the jokes came first, and they stopped when one person arrived. What does that tell you about the politeness?",
-          "b": "Not quite. Nothing has changed for customers: they still can’t go in. What else is different in the shed from the day before?",
-          "c": "Yes. Back stage for customers isn’t back stage for everybody. With someone present whom they want to impress, the staff perform again. Once the trainee is one of the team, the jokes may come back.",
+          "a": "Not quite. Nothing has changed for customers: they still can’t go in. What else is different in the shed from the day before?",
+          "b": "Yes. Back stage for customers isn’t back stage for everybody. With someone present whom they want to impress, the staff perform again. Once the trainee is one of the team, the jokes may come back.",
+          "c": "Not quite. Calling the shed back stage is right as far as customers go. But the jokes came first, and they stopped when one person arrived. What does that tell you about the politeness?",
           "d": "Not quite. A new rule would need time to be learned and shared, and we know nothing about the trainee’s culture. Look at what the staff want from this person."
         }
       }
@@ -272,18 +272,18 @@
         "scenario": "Bea answers calls at a help line, where staff are expected to sound cheerful. A caller is rude. Bea’s voice stays bright, but she pulls a furious face at Raj, a close friend at the next desk.",
         "prompt": "Which account fits best?",
         "options": {
-          "a": "Her voice follows a rule meant for the caller, who can’t see her face",
+          "a": "She has no display rules to follow, since she lets her anger show",
           "b": "Her bright voice shows that the caller hasn’t made her angry",
-          "c": "She is back stage for the caller, who can’t see what she is doing",
-          "d": "She has no display rules to follow, since she lets her anger show"
+          "c": "Her voice follows a rule meant for the caller, who can’t see her face",
+          "d": "She is back stage for the caller, who can’t see what she is doing"
         },
-        "key": "a",
+        "key": "c",
         "hint": "Take the caller and Raj one at a time. What can each of them see or hear?",
         "replies": {
-          "a": "Yes. The caller can only hear her, so she keeps to the help line’s rule with her voice. Raj is a different audience, and to a close friend she lets the anger show. One moment can hold two audiences.",
+          "a": "Not quite. Her anger shows to one person. Why doesn’t she let it into her voice?",
           "b": "Not quite. Her voice does sound happy. But does a display rule tell you what someone feels? Look at her face.",
-          "c": "Not quite. The caller can’t see her. Is there another way for what she does to reach the caller?",
-          "d": "Not quite. Her anger shows to one person. Why doesn’t she let it into her voice?"
+          "c": "Yes. The caller can only hear her, so she keeps to the help line’s rule with her voice. Raj is a different audience, and to a close friend she lets the anger show. One moment can hold two audiences.",
+          "d": "Not quite. The caller can’t see her. Is there another way for what she does to reach the caller?"
         }
       }
     }

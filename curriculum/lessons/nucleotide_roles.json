@@ -127,18 +127,18 @@
         "scenario": "A made-up molecule X–Y reacts with water to give X–OH and Y–H. Breaking the old bonds takes 450 kJ per mole. Forming the new ones gives out 480 kJ per mole. So 30 kJ is released.",
         "prompt": "Where does the 30 kJ come from?",
         "options": {
-          "a": "From snapping X–Y, which sets its stored energy free",
-          "b": "From forming X–O and Y–H, which gives out more than breaking took in",
+          "a": "From forming X–O and Y–H, which gives out more than breaking took in",
+          "b": "From snapping both of the old bonds, which gives out 450 kJ for each mole",
           "c": "From the water, which always gives out heat when it reacts",
-          "d": "From snapping both of the old bonds, which gives out 450 kJ for each mole"
+          "d": "From snapping X–Y, which sets its stored energy free"
         },
-        "key": "b",
+        "key": "a",
         "hint": "Put a sign on each number: energy going in, or energy coming out. Then add them.",
         "replies": {
-          "a": "Not quite. Breaking X–Y is part of the 450 kJ that has to go in. Which step gives energy out?",
-          "b": "Yes. 450 kJ goes in to break the old bonds, and 480 kJ comes out as the new ones form. The difference is 30 kJ. ATP works in the same way: what matters is the whole reaction, not the one bond that breaks.",
+          "a": "Yes. 450 kJ goes in to break the old bonds, and 480 kJ comes out as the new ones form. The difference is 30 kJ. ATP works in the same way: what matters is the whole reaction, not the one bond that breaks.",
+          "b": "Not quite. 450 kJ is the right number for the old bonds, but it has the wrong sign. Do you need to pull bonded atoms apart, or do they fly apart?",
           "c": "Not quite. Water is a partner here, and one of its bonds has to be broken too. Look at the total for everything that breaks and everything that forms.",
-          "d": "Not quite. 450 kJ is the right number for the old bonds, but it has the wrong sign. Do you need to pull bonded atoms apart, or do they fly apart?"
+          "d": "Not quite. Breaking X–Y is part of the 450 kJ that has to go in. Which step gives energy out?"
         }
       }
     },
@@ -159,17 +159,17 @@
         "scenario": "A tube holds A and B, which hardly join by themselves, because A–B has more free energy than they do. Enzyme G joins A to B but can’t use ATP. Enzyme H only splits ATP with water. The tube is kept at a steady temperature.",
         "prompt": "ATP is added. What happens to the amount of A–B?",
         "options": {
-          "a": "It rises, because H sets free the energy that G needs",
-          "b": "It rises, because ATP speeds up every enzyme",
-          "c": "It stays very low, because nothing links H’s reaction to G’s",
+          "a": "It rises, because ATP speeds up every enzyme",
+          "b": "It stays very low, because nothing links H’s reaction to G’s",
+          "c": "It rises, because H sets free the energy that G needs",
           "d": "It stays very low, because H uses up the A and the B"
         },
-        "key": "c",
+        "key": "b",
         "hint": "Follow the phosphate that leaves ATP. Which molecule receives it, and does G ever meet that product?",
         "replies": {
-          "a": "Not quite. H does set energy free. But how would it get from H to G? Look for a molecule that both reactions share.",
-          "b": "Not quite. ATP isn’t a general booster. The scenario says what H and G can each do with it.",
-          "c": "Yes. H passes the phosphate to water, which only gives off heat. H makes nothing that G could use to join A to B.",
+          "a": "Not quite. ATP isn’t a general booster. The scenario says what H and G can each do with it.",
+          "b": "Yes. H passes the phosphate to water, which only gives off heat. H makes nothing that G could use to join A to B.",
+          "c": "Not quite. H does set energy free. But how would it get from H to G? Look for a molecule that both reactions share.",
           "d": "Not quite. H works on ATP and water only. A and B are still there. Why don’t they join?"
         }
       }
@@ -200,18 +200,18 @@
         "scenario": "An acid, R–CO₂⁻, takes the last phosphate of ATP and becomes R–CO–O–PO₃²⁻. An amine then attacks the C=O carbon, and the O–PO₃ group leaves. Both oxygens of the starting acid are ¹⁸O. All the others are ordinary.",
         "prompt": "Where are the two heavy oxygens after both steps?",
         "options": {
-          "a": "Both in the amide",
-          "b": "One in the amide, one in the phosphate",
-          "c": "Both in the phosphate",
-          "d": "One in the amide, one in water"
+          "a": "Both in the phosphate",
+          "b": "One in the amide, one in water",
+          "c": "Both in the amide",
+          "d": "One in the amide, one in the phosphate"
         },
-        "key": "b",
+        "key": "d",
         "hint": "In step 1, one of the acid’s oxygens becomes attached to phosphorus. In step 2, which side does it go with?",
         "replies": {
-          "a": "Not quite. An amide has room for only one oxygen on its C=O carbon. What happened to the other?",
-          "b": "Yes. One heavy oxygen stays as C=O. The other joined the phosphate in step 1 and left with it in step 2. Finding it there is good evidence that the acid really did carry the phosphate.",
-          "c": "Not quite. Follow the two oxygens one at a time: the one in C=O, and the one between carbon and phosphorus. Which bonds break?",
-          "d": "Not quite. That would happen if the oxygen left as water. What was it attached to when it left here?"
+          "a": "Not quite. Follow the two oxygens one at a time: the one in C=O, and the one between carbon and phosphorus. Which bonds break?",
+          "b": "Not quite. That would happen if the oxygen left as water. What was it attached to when it left here?",
+          "c": "Not quite. An amide has room for only one oxygen on its C=O carbon. What happened to the other?",
+          "d": "Yes. One heavy oxygen stays as C=O. The other joined the phosphate in step 1 and left with it in step 2. Finding it there is good evidence that the acid really did carry the phosphate."
         }
       }
     },
@@ -266,17 +266,17 @@
         "prompt": "Which conclusion do the four tubes support best?",
         "options": {
           "a": "The enzyme works once anything shaped like ATP has bound",
-          "b": "The enzyme needs free phosphate, and ATP is one source of it",
-          "c": "The enzyme needs ADP, which is what ATP turns into",
-          "d": "The enzyme needs ATP that can give up its last phosphate"
+          "b": "The enzyme needs ADP, which is what ATP turns into",
+          "c": "The enzyme needs ATP that can give up its last phosphate",
+          "d": "The enzyme needs free phosphate, and ATP is one source of it"
         },
-        "key": "d",
+        "key": "c",
         "hint": "Compare tube 2 with tube 3, and then with tube 4. What is missing each time?",
         "replies": {
           "a": "Not quite. Tube 3 tests exactly that. The look-alike binds in ATP’s place. What did it do for the product?",
-          "b": "Not quite. Tube 4 has plenty of free phosphate. Did that help?",
-          "c": "Not quite. Look for a tube that has ADP but no ATP. How much product did it make?",
-          "d": "Yes. The look-alike fits but can’t give up its phosphate, and nothing is made. ADP with free phosphate does nothing either. About one ATP is used for each A–B. The tubes don’t show which molecule receives the phosphate."
+          "b": "Not quite. Look for a tube that has ADP but no ATP. How much product did it make?",
+          "c": "Yes. The look-alike fits but can’t give up its phosphate, and nothing is made. ADP with free phosphate does nothing either. About one ATP is used for each A–B. The tubes don’t show which molecule receives the phosphate.",
+          "d": "Not quite. Tube 4 has plenty of free phosphate. Did that help?"
         }
       }
     },
@@ -330,18 +330,18 @@
         "scenario": "The pump that moves Na⁺ out of cells normally takes a phosphate from ATP onto itself, and this changes its shape. In a changed version of the pump, every phosphate goes straight to water. The pump never carries one.",
         "prompt": "What does the changed pump do when ATP is added?",
         "options": {
-          "a": "It moves Na⁺ as before, because ATP is still split",
-          "b": "It uses up ATP and gives out heat, but moves no Na⁺",
-          "c": "It doesn’t use ATP, because it can’t move any Na⁺",
-          "d": "It moves Na⁺ half as fast, because half the energy is lost"
+          "a": "It doesn’t use ATP, because it can’t move any Na⁺",
+          "b": "It moves Na⁺ as before, because ATP is still split",
+          "c": "It moves Na⁺ half as fast, because half the energy is lost",
+          "d": "It uses up ATP and gives out heat, but moves no Na⁺"
         },
-        "key": "b",
+        "key": "d",
         "hint": "What makes the normal pump change shape? Does that still happen here?",
         "replies": {
-          "a": "Not quite. ATP is split in both pumps. But what has to receive the phosphate before the pump changes shape?",
-          "b": "Yes. The pump itself has to carry the phosphate for a moment, because that is what changes its shape. When the phosphate goes straight to water, the link is gone. ATP falls, and only heat comes out.",
-          "c": "Not quite. Read what the changed pump does with the phosphate. Is ATP still being split?",
-          "d": "Not quite. Nothing here says that some of the phosphates still reach the pump. What happens to all of them?"
+          "a": "Not quite. Read what the changed pump does with the phosphate. Is ATP still being split?",
+          "b": "Not quite. ATP is split in both pumps. But what has to receive the phosphate before the pump changes shape?",
+          "c": "Not quite. Nothing here says that some of the phosphates still reach the pump. What happens to all of them?",
+          "d": "Yes. The pump itself has to carry the phosphate for a moment, because that is what changes its shape. When the phosphate goes straight to water, the link is gone. ATP falls, and only heat comes out."
         }
       }
     },
@@ -355,18 +355,18 @@
         "scenario": "Compound M has nearly the same shape as cAMP. It binds A-kinase at the same place and makes the same contacts with it. Its phosphate can’t be removed by any enzyme.",
         "prompt": "What is compound M most likely to do to A-kinase, and why?",
         "options": {
-          "a": "Nothing, because it can’t give its own phosphate to A-kinase",
-          "b": "Nothing, because it can’t be turned back into ATP",
-          "c": "Switch it on, because M gives it more energy than cAMP",
-          "d": "Switch it on, because M only has to bind in the right way"
+          "a": "Nothing, because it can’t be turned back into ATP",
+          "b": "Nothing, because it can’t give its own phosphate to A-kinase",
+          "c": "Switch it on, because M only has to bind in the right way",
+          "d": "Switch it on, because M gives it more energy than cAMP"
         },
-        "key": "d",
+        "key": "c",
         "hint": "The look-alike of ATP failed in the four tubes. Before you say the same here, ask what job cAMP does.",
         "replies": {
-          "a": "Not quite. That was the problem for the look-alike of ATP. Does cAMP’s job involve giving away a phosphate?",
-          "b": "Not quite. cAMP acts on A-kinase as it is. What does it do when it gets there?",
-          "c": "Not quite. This treats cAMP and M as fuel. What does the lesson say that cAMP is for?",
-          "d": "Yes. A signal works by fitting its protein and changing the protein’s shape. M makes the same contacts as cAMP, so it most likely causes the same change. Fitting the place alone wouldn’t be enough: some look-alikes bind and only block it."
+          "a": "Not quite. cAMP acts on A-kinase as it is. What does it do when it gets there?",
+          "b": "Not quite. That was the problem for the look-alike of ATP. Does cAMP’s job involve giving away a phosphate?",
+          "c": "Yes. A signal works by fitting its protein and changing the protein’s shape. M makes the same contacts as cAMP, so it most likely causes the same change. Fitting the place alone wouldn’t be enough: some look-alikes bind and only block it.",
+          "d": "Not quite. This treats cAMP and M as fuel. What does the lesson say that cAMP is for?"
         }
       }
     }

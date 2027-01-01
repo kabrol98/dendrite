@@ -122,18 +122,18 @@
         "id": "lesson.meiosis_and_variation.after_copying",
         "prompt": "A cell has the alleles A and a. It copies its DNA, ready to divide. Where are its copies of allele A now?",
         "options": {
-          "a": "On both sister chromatids of one chromosome",
-          "b": "On one sister chromatid of each homolog",
-          "c": "On one sister chromatid of one chromosome",
-          "d": "On all four of the chromatids in the pair"
+          "a": "On one sister chromatid of each homolog",
+          "b": "On all four of the chromatids in the pair",
+          "c": "On both sister chromatids of one chromosome",
+          "d": "On one sister chromatid of one chromosome"
         },
-        "key": "a",
+        "key": "c",
         "hint": "Start with the single chromosome that carries A. What does copying do to it?",
         "replies": {
-          "a": "Yes. Copying turns the chromosome with A into two sisters that both have A. Its homolog has become two sisters that both have a. So the cell now has A, A, a and a.",
-          "b": "Not quite. For this, a chromosome with A would need a sister that carries a. What is a sister chromatid copied from?",
-          "c": "Not quite. There was one copy of A at first. But then every chromosome was copied. What did the copy of this one carry?",
-          "d": "Not quite. The cell got A from only one parent. What did the chromosome from the other parent carry, and what are its sisters like?"
+          "a": "Not quite. For this, a chromosome with A would need a sister that carries a. What is a sister chromatid copied from?",
+          "b": "Not quite. The cell got A from only one parent. What did the chromosome from the other parent carry, and what are its sisters like?",
+          "c": "Yes. Copying turns the chromosome with A into two sisters that both have A. Its homolog has become two sisters that both have a. So the cell now has A, A, a and a.",
+          "d": "Not quite. There was one copy of A at first. But then every chromosome was copied. What did the copy of this one carry?"
         }
       }
     },
@@ -160,18 +160,18 @@
         "id": "lesson.meiosis_and_variation.skin_cell_instead",
         "prompt": "Now a skin cell with alleles B and b divides by mitosis. Homologs don’t pair up in mitosis, and the sisters are pulled apart. Which alleles do the two new cells have?",
         "options": {
-          "a": "One cell has only B, and the other has only b",
-          "b": "Each cell has B or b at random, but never both",
-          "c": "Each cell has both B and b, like the first cell",
-          "d": "Each cell has two copies of B and two copies of b"
+          "a": "Each cell has two copies of B and two copies of b",
+          "b": "Each cell has both B and b, like the first cell",
+          "c": "Each cell has B or b at random, but never both",
+          "d": "One cell has only B, and the other has only b"
         },
-        "key": "c",
+        "key": "b",
         "hint": "Draw B–B and b–b. This time, split each one down the middle.",
         "replies": {
-          "a": "Not quite. That happens when homologs are pulled away from each other. Here each chromosome lines up by itself. What gets separated?",
-          "b": "Not quite. A new cell in the skin needs both sets of chromosomes. Each chromosome splits into its two sisters. Where does each sister go?",
-          "c": "Yes. The B–B chromosome splits and sends one B each way. The b–b chromosome sends one b each way. Separating sisters gives both cells the same alleles.",
-          "d": "Not quite. That is what the cell held after copying its DNA and before dividing. What happens to the sisters when it divides?"
+          "a": "Not quite. That is what the cell held after copying its DNA and before dividing. What happens to the sisters when it divides?",
+          "b": "Yes. The B–B chromosome splits and sends one B each way. The b–b chromosome sends one b each way. Separating sisters gives both cells the same alleles.",
+          "c": "Not quite. A new cell in the skin needs both sets of chromosomes. Each chromosome splits into its two sisters. Where does each sister go?",
+          "d": "Not quite. That happens when homologs are pulled away from each other. Here each chromosome lines up by itself. What gets separated?"
         }
       }
     },
@@ -208,18 +208,18 @@
         },
         "prompt": "Why did the two cells give different sperm?",
         "options": {
-          "a": "In cell 2, one pair of sisters failed to separate in meiosis II",
+          "a": "In cell 2, one pair lined up the other way round in meiosis I",
           "b": "In cell 2, the DNA was copied twice before meiosis began",
           "c": "In cell 2, allele b had changed into allele B, and B into b",
-          "d": "In cell 2, one pair lined up the other way round in meiosis I"
+          "d": "In cell 2, one pair of sisters failed to separate in meiosis II"
         },
-        "key": "d",
+        "key": "a",
         "hint": "In each cell, which alleles ended up on the same side after the first division?",
         "replies": {
-          "a": "Not quite. Then some sperm would have an extra allele and others would lack one. Every sperm here has one allele of each gene, so what else can vary?",
+          "a": "Yes. In cell 1, A and B faced the same side. In cell 2, A and b did. Each cell makes only two kinds of sperm, but the mouse makes all four, because his cells line up both ways.",
           "b": "Not quite. An extra round of copying would leave too many alleles in each sperm. Count the alleles in each one.",
           "c": "Not quite. A mutation like that in both alleles at once is very unlikely. Look for something that differs from cell to cell in every meiosis.",
-          "d": "Yes. In cell 1, A and B faced the same side. In cell 2, A and b did. Each cell makes only two kinds of sperm, but the mouse makes all four, because his cells line up both ways."
+          "d": "Not quite. Then some sperm would have an extra allele and others would lack one. Every sperm here has one allele of each gene, so what else can vary?"
         }
       }
     },
@@ -275,18 +275,18 @@
         "scenario": "A male wasp grows from an unfertilized egg, so each of his body cells has only one set of chromosomes. His sperm also have one set.",
         "prompt": "Apart from new mutations, how do the sperm of one male compare with each other?",
         "options": {
-          "a": "They differ, because crossing over mixes his chromosomes",
-          "b": "They are all alike, because he has no homologs to mix",
-          "c": "They differ, because chromosomes line up at random",
-          "d": "They are all alike, because the egg already mixed them"
+          "a": "They are all alike, because the egg already mixed them",
+          "b": "They differ, because crossing over mixes his chromosomes",
+          "c": "They are all alike, because he has no homologs to mix",
+          "d": "They differ, because chromosomes line up at random"
         },
-        "key": "b",
+        "key": "c",
         "hint": "What do both kinds of mixing need that this male doesn’t have?",
         "replies": {
-          "a": "Not quite. Crossing over can make new combinations only when two partners carry different alleles. How many copies of each chromosome does he have?",
-          "b": "Yes. With one copy of each chromosome, there are no partners to line up, separate or swap pieces. Each sperm simply gets a copy of everything he has.",
-          "c": "Not quite. Random lining up matters when each pair can face two ways. Does he have any pairs?",
-          "d": "Not quite. His mother’s egg did get a mixed set when it formed. But that is one fixed set. Why can’t it be mixed again in him?"
+          "a": "Not quite. His mother’s egg did get a mixed set when it formed. But that is one fixed set. Why can’t it be mixed again in him?",
+          "b": "Not quite. Crossing over can make new combinations only when two partners carry different alleles. How many copies of each chromosome does he have?",
+          "c": "Yes. With one copy of each chromosome, there are no partners to line up, separate or swap pieces. Each sperm simply gets a copy of everything he has.",
+          "d": "Not quite. Random lining up matters when each pair can face two ways. Does he have any pairs?"
         }
       }
     },
@@ -302,16 +302,16 @@
         "scenario": "When an egg forms, the first division of meiosis makes one large cell and one tiny one, the first polar body. Only the large cell goes on to become the egg. In a mouse with alleles D and d, a tiny cell holds two copies of D and no d. No crossing over took place on this chromosome.",
         "prompt": "Which allele will the egg carry?",
         "options": {
-          "a": "D, because the tiny cell shows what is in the egg",
-          "b": "D or d with equal chances, as in any other egg",
+          "a": "D or d with equal chances, as in any other egg",
+          "b": "D, because the tiny cell shows what is in the egg",
           "c": "Both D and d, because the egg gets one of each",
           "d": "d, because the other homolog stayed in the large cell"
         },
         "key": "d",
         "hint": "Two copies of D in one cell are sisters. So what was pulled apart in the first division, and what stayed behind?",
         "replies": {
-          "a": "Not quite. The two cells divide the contents between them. They aren’t copies of each other. What did the tiny cell take away?",
-          "b": "Not quite. That was true before the division. Now you know where both copies of D went. What is left for the large cell?",
+          "a": "Not quite. That was true before the division. Now you know where both copies of D went. What is left for the large cell?",
+          "b": "Not quite. The two cells divide the contents between them. They aren’t copies of each other. What did the tiny cell take away?",
           "c": "Not quite. An egg has one allele of each gene. Besides, both copies of D have gone to the tiny cell. What did the other homolog carry?",
           "d": "Yes. Two copies of D are two sisters, so one whole homolog went to the tiny cell. The large cell kept the one with d and d. When those sisters part, the egg gets d either way."
         }

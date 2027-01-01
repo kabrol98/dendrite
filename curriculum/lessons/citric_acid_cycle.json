@@ -100,18 +100,18 @@
         "scenario": "A mitochondrion has 50 oxaloacetate and 1,000 acetyl CoA. NAD⁺ and FAD are kept supplied. The cycle runs until all of the acetyl CoA is gone and every turn is finished.",
         "prompt": "About how many oxaloacetate are there at the end?",
         "options": {
-          "a": "None, because each one was burned with an acetyl group",
+          "a": "950, because 50 acetyl groups were used to start the cycle",
           "b": "1,050, because each acetyl group becomes an oxaloacetate",
-          "c": "950, because 50 acetyl groups were used to start the cycle",
-          "d": "50, because each one is made again at the end of a turn"
+          "c": "50, because each one is made again at the end of a turn",
+          "d": "None, because each one was burned with an acetyl group"
         },
-        "key": "d",
+        "key": "c",
         "hint": "Count the carbons in one turn: how many come in, and how many leave?",
         "replies": {
-          "a": "Not quite. Carbons do leave as CO₂, but only two on each turn. How many carbons are left from the six, and what do they become?",
+          "a": "Not quite. Starting a turn does use one oxaloacetate. Follow one tray through the whole turn. What is there at the end?",
           "b": "Not quite. An acetyl group brings two carbons. How many carbons leave as CO₂ on each turn? So what is the net gain?",
-          "c": "Not quite. Starting a turn does use one oxaloacetate. Follow one tray through the whole turn. What is there at the end?",
-          "d": "Yes. Each oxaloacetate took up about 20 acetyl groups, one after another. Two carbons came in and two went out on every turn, so the stock of oxaloacetate stayed the same."
+          "c": "Yes. Each oxaloacetate took up about 20 acetyl groups, one after another. Two carbons came in and two went out on every turn, so the stock of oxaloacetate stayed the same.",
+          "d": "Not quite. Carbons do leave as CO₂, but only two on each turn. How many carbons are left from the six, and what do they become?"
         }
       }
     },
@@ -190,18 +190,18 @@
         },
         "prompt": "How many acetyl groups can join before the cycle stops, and what piles up?",
         "options": {
-          "a": "About 80, and succinate piles up",
-          "b": "About 80, and oxaloacetate piles up",
-          "c": "About 1,000, and succinate piles up",
-          "d": "None, because a blocked loop can’t start"
+          "a": "About 80, and oxaloacetate piles up",
+          "b": "About 1,000, and succinate piles up",
+          "c": "None, because a blocked loop can’t start",
+          "d": "About 80, and succinate piles up"
         },
-        "key": "a",
+        "key": "d",
         "hint": "Follow a single oxaloacetate. Where does it end up, and can it be used again?",
         "replies": {
-          "a": "Yes. Each oxaloacetate takes one acetyl group and gets as far as succinate. It can’t come back, so after 80 there is nothing left for acetyl groups to join. The fuel is still there, but the trays are stuck.",
-          "b": "Not quite. Oxaloacetate comes after the block. Which molecule comes just before it?",
-          "c": "Not quite. Each acetyl group needs an oxaloacetate to join. Can one oxaloacetate be used twice here?",
-          "d": "Not quite. The first steps still work. Follow one oxaloacetate from the start and see how far it gets."
+          "a": "Not quite. Oxaloacetate comes after the block. Which molecule comes just before it?",
+          "b": "Not quite. Each acetyl group needs an oxaloacetate to join. Can one oxaloacetate be used twice here?",
+          "c": "Not quite. The first steps still work. Follow one oxaloacetate from the start and see how far it gets.",
+          "d": "Yes. Each oxaloacetate takes one acetyl group and gets as far as succinate. It can’t come back, so after 80 there is nothing left for acetyl groups to join. The fuel is still there, but the trays are stuck."
         }
       }
     },
@@ -222,18 +222,18 @@
         "scenario": "A drug makes the electron transport chain unload NADH and FADH₂ much faster than usual, but it also stops the chain from making ATP. There is plenty of oxygen and acetyl CoA.",
         "prompt": "What happens to the amount of CO₂ that the cycle gives off each minute?",
         "options": {
-          "a": "It falls, because less ATP is made, and the cycle runs on ATP",
-          "b": "It falls, because NADH is low, and the cycle runs on NADH",
-          "c": "It stays the same, because the amount of acetyl CoA is unchanged",
-          "d": "It rises, because more NAD⁺ is free and less ATP and NADH hold it back"
+          "a": "It falls, because NADH is low, and the cycle runs on NADH",
+          "b": "It stays the same, because the amount of acetyl CoA is unchanged",
+          "c": "It rises, because more NAD⁺ is free and less ATP and NADH hold it back",
+          "d": "It falls, because less ATP is made, and the cycle runs on ATP"
         },
-        "key": "d",
+        "key": "c",
         "hint": "List what changes: NADH, NAD⁺ and ATP. What does each do to the cycle?",
         "replies": {
-          "a": "Not quite. The cycle doesn’t use ATP. What does ATP do to its control enzymes? And what comes back when NADH is unloaded?",
-          "b": "Not quite. NADH is something the cycle makes. Which form of the carrier does it need to keep going?",
-          "c": "Not quite. There was already plenty of acetyl CoA, so it wasn’t what held the cycle back. What did change?",
-          "d": "Yes. Fast unloading gives back NAD⁺ and keeps NADH low. With less ATP as well, both brakes are off. The cycle speeds up, though the cell gains little ATP from it."
+          "a": "Not quite. NADH is something the cycle makes. Which form of the carrier does it need to keep going?",
+          "b": "Not quite. There was already plenty of acetyl CoA, so it wasn’t what held the cycle back. What did change?",
+          "c": "Yes. Fast unloading gives back NAD⁺ and keeps NADH low. With less ATP as well, both brakes are off. The cycle speeds up, though the cell gains little ATP from it.",
+          "d": "Not quite. The cycle doesn’t use ATP. What does ATP do to its control enzymes? And what comes back when NADH is unloaded?"
         }
       }
     }
@@ -256,18 +256,18 @@
         "scenario": "Mitochondria are poisoned so that succinate can’t become fumarate. All of their oxaloacetate has been used, and succinate has piled up. Acetyl CoA is still plentiful.",
         "prompt": "Which added compound would let more acetyl groups join?",
         "options": {
-          "a": "α-Ketoglutarate, because it is in the middle of the cycle",
-          "b": "Succinate, because it is four carbons long like oxaloacetate",
-          "c": "Fumarate, because it can still be turned into oxaloacetate",
-          "d": "Acetyl CoA, because it is the fuel that the cycle burns"
+          "a": "Acetyl CoA, because it is the fuel that the cycle burns",
+          "b": "α-Ketoglutarate, because it is in the middle of the cycle",
+          "c": "Succinate, because it is four carbons long like oxaloacetate",
+          "d": "Fumarate, because it can still be turned into oxaloacetate"
         },
-        "key": "c",
+        "key": "d",
         "hint": "Find the block. Which of these compounds comes after it?",
         "replies": {
-          "a": "Not quite. It can go two steps forward. But where does it get stuck?",
-          "b": "Not quite. It does have the right number of carbons. But there is plenty of it already. Why isn’t it turning into oxaloacetate?",
-          "c": "Yes. Fumarate comes after the block, so the last two steps turn it into oxaloacetate. Each fumarate lets one more acetyl group in, before the path stops at succinate again.",
-          "d": "Not quite. Fuel isn’t what is missing here. What does an acetyl group need to join?"
+          "a": "Not quite. Fuel isn’t what is missing here. What does an acetyl group need to join?",
+          "b": "Not quite. It can go two steps forward. But where does it get stuck?",
+          "c": "Not quite. It does have the right number of carbons. But there is plenty of it already. Why isn’t it turning into oxaloacetate?",
+          "d": "Yes. Fumarate comes after the block, so the last two steps turn it into oxaloacetate. Each fumarate lets one more acetyl group in, before the path stops at succinate again."
         }
       }
     },

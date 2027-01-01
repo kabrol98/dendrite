@@ -109,17 +109,17 @@
         "prompt": "Which result would best show that the new cells came from existing cells in the sheet?",
         "options": {
           "a": "The fluid holds the same proteins and lipids as the cells",
-          "b": "The cells in the gap carry the mark",
+          "b": "The fluid in the gap has no mark in it",
           "c": "The cells in the gap are as large as the others",
-          "d": "The fluid in the gap has no mark in it"
+          "d": "The cells in the gap carry the mark"
         },
-        "key": "b",
+        "key": "d",
         "hint": "Where else could these cells have come from? Which result would rule that out?",
         "replies": {
           "a": "Not quite. That shows what the fluid is made of. Does it show where the new cells came from?",
-          "b": "Yes. The mark passes only from a cell to the cells it divides into, so marked cells in the gap came from the sheet. Cells that formed from the fluid would have no mark. This is the theory's third claim.",
+          "b": "Not quite. That tells you about the fluid. What would you need to check in the new cells themselves?",
           "c": "Not quite. Cells could match in size wherever they came from. What would link them to the sheet?",
-          "d": "Not quite. That tells you about the fluid. What would you need to check in the new cells themselves?"
+          "d": "Yes. The mark passes only from a cell to the cells it divides into, so marked cells in the gap came from the sheet. Cells that formed from the fluid would have no mark. This is the theory's third claim."
         }
       }
     },
@@ -139,17 +139,17 @@
         "id": "lesson.cell_theory.same_size_picture",
         "prompt": "Two dark granules in a cell are 0.5 µm apart. Microscope 1 has a resolving distance of 0.2 µm, and microscope 2 has one of 1 µm. Both are set to 400×. How will the two pictures differ?",
         "options": {
-          "a": "They won't, because both pictures are enlarged 400 times",
+          "a": "Only microscope 1 will show two separate granules",
           "b": "Only microscope 2 will show two separate granules",
-          "c": "Only microscope 1 will show two separate granules",
+          "c": "They won't, because both pictures are enlarged 400 times",
           "d": "The granules will look farther apart in microscope 2"
         },
-        "key": "c",
+        "key": "a",
         "hint": "Compare 0.5 µm with each resolving distance, one microscope at a time.",
         "replies": {
-          "a": "Not quite. The pictures will be the same size. But size is only one of the two numbers. Which microscope can keep these granules apart?",
+          "a": "Yes. The gap is wider than 0.2 µm but narrower than 1 µm. So the spots stay apart in microscope 1 and run together in microscope 2. Two pictures of the same size can hold very different amounts of detail.",
           "b": "Not quite. You may have read the larger number as the better one. What does a resolving distance of 1 µm say about a gap of 0.5 µm?",
-          "c": "Yes. The gap is wider than 0.2 µm but narrower than 1 µm. So the spots stay apart in microscope 1 and run together in microscope 2. Two pictures of the same size can hold very different amounts of detail.",
+          "c": "Not quite. The pictures will be the same size. But size is only one of the two numbers. Which microscope can keep these granules apart?",
           "d": "Not quite. Distances in the picture are set by the magnification, and that is the same in both. What is different about these two microscopes?"
         }
       }
@@ -205,17 +205,17 @@
         "id": "lesson.cell_theory.hidden_boundary",
         "prompt": "Two clear parts of a living cell lie side by side, each 5 µm wide. They let through equal amounts of light, but one slows it more. At 400×, with a resolving distance of 0.2 µm, they look like one part. What would show the boundary?",
         "options": {
-          "a": "A larger picture of the same view, at 1,000×",
-          "b": "A lens with a smaller resolving distance, at 400×",
-          "c": "A brighter lamp, with everything else the same",
+          "a": "A brighter lamp, with everything else the same",
+          "b": "A larger picture of the same view, at 1,000×",
+          "c": "A lens with a smaller resolving distance, at 400×",
           "d": "A phase-contrast microscope, at the same 400×"
         },
         "key": "d",
         "hint": "First name the problem: size, resolving distance or contrast? Then find the change that deals with it.",
         "replies": {
-          "a": "Not quite. At 400×, each part is already 2 mm wide in the picture. So it isn't too small. What else can hide it?",
-          "b": "Not quite. That helps when two things lie closer together than the lens can separate. How does 5 µm compare with that limit?",
-          "c": "Not quite. More light would brighten both parts equally. What has to differ between them before you can tell them apart?",
+          "a": "Not quite. More light would brighten both parts equally. What has to differ between them before you can tell them apart?",
+          "b": "Not quite. At 400×, each part is already 2 mm wide in the picture. So it isn't too small. What else can hide it?",
+          "c": "Not quite. That helps when two things lie closer together than the lens can separate. How does 5 µm compare with that limit?",
           "d": "Yes. The parts are large enough and far above the resolving distance. They match in brightness, so contrast is the problem. Phase contrast turns the difference in how much they slow light into light and dark."
         }
       }
@@ -240,16 +240,16 @@
         "options": {
           "a": "The whole cell looks larger than before",
           "b": "The clear parts of the cell become visible",
-          "c": "Points can lie closer together and still look separate",
-          "d": "Some close points that were separate now merge"
+          "c": "Some close points that were separate now merge",
+          "d": "Points can lie closer together and still look separate"
         },
-        "key": "c",
+        "key": "d",
         "hint": "Which of the microscope's two numbers depends on wavelength?",
         "replies": {
           "a": "Not quite. The size of the picture comes from the magnification. Did that change? Think about what shorter waves do to each fuzzy spot.",
           "b": "Not quite. Clear parts need contrast. Nothing in the question says that they take up violet light. What does wavelength change for the parts that are already dark?",
-          "c": "Yes. Shorter waves spread less, so each point makes a smaller spot, and close spots overlap less. An electron microscope takes the same idea much further.",
-          "d": "Not quite. Do shorter waves spread more or less than longer ones? Think about what that does to each fuzzy spot."
+          "c": "Not quite. Do shorter waves spread more or less than longer ones? Think about what that does to each fuzzy spot.",
+          "d": "Yes. Shorter waves spread less, so each point makes a smaller spot, and close spots overlap less. An electron microscope takes the same idea much further."
         }
       }
     },
@@ -264,17 +264,17 @@
         "scenario": "A student puts a thin slice of a fresh, colorless sea animal under an ordinary light microscope at 400×. No stain is used. Its cells would be about 15 µm wide. The student sees an even, blank field and reports that it has no cells.",
         "prompt": "Which doubt should be checked first?",
         "options": {
-          "a": "The cells may be too small to show up at 400×",
+          "a": "The cells may lie too close together to separate",
           "b": "The cells' edges may be too clear to show up",
-          "c": "The cells may lie too close together to separate",
+          "c": "The cells may be too small to show up at 400×",
           "d": "The cells may have died while they were being watched"
         },
         "key": "b",
         "hint": "Too small, too close together or too clear? At 400×, how wide would a cell of 15 µm look?",
         "replies": {
-          "a": "Not quite. A cell 15 µm wide would be 6 mm wide in the picture. Would you miss that because of its size?",
+          "a": "Not quite. Touching cells do lie close. But the centers of cells this wide are 15 µm apart. How does that compare with 0.2 µm?",
           "b": "Yes. The cells would be large in the picture and far above the resolving distance. But most cells are transparent, and nothing was done to add contrast. Not seeing something isn't evidence that it is absent, until you know that you could have seen it.",
-          "c": "Not quite. Touching cells do lie close. But the centers of cells this wide are 15 µm apart. How does that compare with 0.2 µm?",
+          "c": "Not quite. A cell 15 µm wide would be 6 mm wide in the picture. Would you miss that because of its size?",
           "d": "Not quite. Even a dead cell has edges. What could hide the edges of a whole sheet of cells, living or dead?"
         }
       }

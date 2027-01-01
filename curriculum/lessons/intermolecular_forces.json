@@ -77,18 +77,18 @@
         "scenario": "A plant stores ammonia, NH₃, as a cold liquid. It warms the liquid until it boils. Then it passes the vapor over a hot catalyst, and a mixture of nitrogen, N₂, and hydrogen, H₂, comes out.",
         "prompt": "When do the N–H bonds break?",
         "options": {
-          "a": "Only over the catalyst",
-          "b": "Both on boiling and over the catalyst",
-          "c": "Only on boiling",
-          "d": "In neither step"
+          "a": "In neither step",
+          "b": "Only on boiling",
+          "c": "Only over the catalyst",
+          "d": "Both on boiling and over the catalyst"
         },
-        "key": "a",
+        "key": "c",
         "hint": "After each step, ask what the molecules are made of. Are they still NH₃?",
         "replies": {
-          "a": "Yes. New substances come out there, so atoms have changed partners. Boiling only pulled whole NH₃ molecules away from one another.",
-          "b": "Not quite. Both steps need heat. But if N–H bonds broke on boiling, would the vapor still be ammonia?",
-          "c": "Not quite. Boiling pulls something apart. Is it the atoms of one molecule, or one molecule from the next?",
-          "d": "Not quite. Every atom is still there at the end. But is each one still joined to the same partners?"
+          "a": "Not quite. Every atom is still there at the end. But is each one still joined to the same partners?",
+          "b": "Not quite. Boiling pulls something apart. Is it the atoms of one molecule, or one molecule from the next?",
+          "c": "Yes. New substances come out there, so atoms have changed partners. Boiling only pulled whole NH₃ molecules away from one another.",
+          "d": "Not quite. Both steps need heat. But if N–H bonds broke on boiling, would the vapor still be ammonia?"
         }
       }
     },
@@ -114,17 +114,17 @@
         "prompt": "Which pure liquid has hydrogen bonds between its molecules?",
         "options": {
           "a": "Dimethyl ether, CH₃OCH₃",
-          "b": "Fluoromethane, CH₃F",
+          "b": "Acetaldehyde, CH₃CHO",
           "c": "Dimethylamine, CH₃NHCH₃",
-          "d": "Acetaldehyde, CH₃CHO"
+          "d": "Fluoromethane, CH₃F"
         },
         "key": "c",
         "hint": "Draw each molecule and find what every hydrogen is attached to.",
         "replies": {
           "a": "Not quite. Its oxygen has lone pairs. But what is each hydrogen attached to?",
-          "b": "Not quite. Fluorine is electronegative enough. But is any hydrogen attached to it?",
+          "b": "Not quite. The formula ends in HO. But draw it out. Is that last hydrogen on oxygen or on carbon?",
           "c": "Yes. One hydrogen is on nitrogen, and nitrogen also has a lone pair. So each molecule can bring either half of a hydrogen bond.",
-          "d": "Not quite. The formula ends in HO. But draw it out. Is that last hydrogen on oxygen or on carbon?"
+          "d": "Not quite. Fluorine is electronegative enough. But is any hydrogen attached to it?"
         }
       }
     },
@@ -185,17 +185,17 @@
         },
         "prompt": "Which pair gives the fairest idea of how much hydrogen bonding raises a boiling point?",
         "options": {
-          "a": "Butane and 1-propanol, 97 °C apart",
+          "a": "1-Propanol and 1-hexanol, 60 °C apart",
           "b": "Propanal and 1-propanol, 49 °C apart",
-          "c": "1-Propanol and 1-hexanol, 60 °C apart",
+          "c": "Butane and 1-propanol, 97 °C apart",
           "d": "Butane and propanal, 48 °C apart"
         },
         "key": "b",
         "hint": "You want hydrogen bonding to differ. Mass and polarity should be as alike as the table allows.",
         "replies": {
-          "a": "Not quite. These two do differ in hydrogen bonding. What else does the table say is different?",
+          "a": "Not quite. Look at the hydrogen-bond column. Do these two differ there?",
           "b": "Yes. They have almost the same mass and both are polar, so the main difference left is hydrogen bonding. Part of butane’s larger gap comes from polarity.",
-          "c": "Not quite. Look at the hydrogen-bond column. Do these two differ there?",
+          "c": "Not quite. These two do differ in hydrogen bonding. What else does the table say is different?",
           "d": "Not quite. These are well matched in size. But which kind of attraction does propanal add?"
         }
       }
@@ -217,16 +217,16 @@
         "prompt": "For which pair can you safely predict that the first one boils higher, without looking it up?",
         "options": {
           "a": "Methanol, CH₃OH, and dodecane, C₁₂H₂₆",
-          "b": "Ammonia, NH₃, and hexane, C₆H₁₄",
-          "c": "Pentane, C₅H₁₂, and 1-butanol, C₄H₉OH",
+          "b": "Pentane, C₅H₁₂, and 1-butanol, C₄H₉OH",
+          "c": "Ammonia, NH₃, and hexane, C₆H₁₄",
           "d": "1-Pentanol, C₅H₁₁OH, and ethanol, C₂H₅OH"
         },
         "key": "d",
         "hint": "Look for a pair where size and kind don’t pull in opposite directions.",
         "replies": {
           "a": "Not quite. Methanol can hydrogen-bond. But how do the sizes compare?",
-          "b": "Not quite. Ammonia has the stronger kind of attraction. Is this a pair of similar size?",
-          "c": "Not quite. These are close in size, so you can compare the kinds. Which of the two can hydrogen-bond?",
+          "b": "Not quite. These are close in size, so you can compare the kinds. Which of the two can hydrogen-bond?",
+          "c": "Not quite. Ammonia has the stronger kind of attraction. Is this a pair of similar size?",
           "d": "Yes. Each has one OH group, so the kinds match. 1-Pentanol is larger, so its dispersion forces are stronger. Nothing points the other way."
         }
       }
@@ -252,16 +252,16 @@
         "options": {
           "a": "Isomer 1, because its hydrogen bond holds each molecule together",
           "b": "Isomer 1, because it is the only one that forms hydrogen bonds",
-          "c": "Isomer 2, because more of its OH groups bond to neighboring molecules",
-          "d": "Isomer 2, because its molecules are larger and heavier than the others"
+          "c": "Isomer 2, because its molecules are larger and heavier than the others",
+          "d": "Isomer 2, because more of its OH groups bond to neighboring molecules"
         },
-        "key": "c",
+        "key": "d",
         "hint": "For each isomer, ask whether the hydrogen bond ties a molecule to itself or to a neighbor.",
         "replies": {
           "a": "Not quite. It may well hold its own shape more firmly. But does boiling pull a molecule apart, or pull molecules from each other?",
           "b": "Not quite. Isomer 2 has an OH and a second oxygen as well. If they can’t reach each other, what else could they bond to?",
-          "c": "Yes. Those bonds hold one molecule to the next, and boiling has to overcome them. In isomer 1, most OH groups are busy within their own molecule, so less holds the neighbors together.",
-          "d": "Not quite. They are isomers. What does that tell you about their masses?"
+          "c": "Not quite. They are isomers. What does that tell you about their masses?",
+          "d": "Yes. Those bonds hold one molecule to the next, and boiling has to overcome them. In isomer 1, most OH groups are busy within their own molecule, so less holds the neighbors together."
         }
       }
     },
@@ -277,17 +277,17 @@
         "prompt": "Why is the heavier molecule easier to turn into vapor?",
         "options": {
           "a": "The CH₃ groups weaken the covalent bonds of the ring",
-          "b": "It can’t hydrogen-bond with its own kind any more",
-          "c": "It has weaker dispersion forces, because it is larger",
-          "d": "It no longer has any oxygen atoms with lone pairs"
+          "b": "It no longer has any oxygen atoms with lone pairs",
+          "c": "It can’t hydrogen-bond with its own kind any more",
+          "d": "It has weaker dispersion forces, because it is larger"
         },
-        "key": "b",
+        "key": "c",
         "hint": "List what a molecule needs for a hydrogen bond. Which part did the chemist take away?",
         "replies": {
           "a": "Not quite. Does turning into vapor require those bonds to break?",
-          "b": "Yes. All of its hydrogens are now on carbon, so the molecules lose many hydrogen bonds to their neighbors. The added CH₃ groups do strengthen dispersion, but here the loss counts for more.",
-          "c": "Not quite. Check the direction. What does greater size do to dispersion forces?",
-          "d": "Not quite. Only hydrogens were replaced. So what is still there on each oxygen, and what is missing?"
+          "b": "Not quite. Only hydrogens were replaced. So what is still there on each oxygen, and what is missing?",
+          "c": "Yes. All of its hydrogens are now on carbon, so the molecules lose many hydrogen bonds to their neighbors. The added CH₃ groups do strengthen dispersion, but here the loss counts for more.",
+          "d": "Not quite. Check the direction. What does greater size do to dispersion forces?"
         }
       }
     }

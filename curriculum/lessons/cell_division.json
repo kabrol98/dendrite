@@ -135,18 +135,18 @@
         "id": "lesson.cell_division.fibers_cut_on_one_side",
         "prompt": "In metaphase, a laser cuts every fiber between one chromosome and the left pole. The fibers to the right pole and the cohesin aren't harmed. What does the chromosome do next?",
         "options": {
-          "a": "It stays in the middle until anaphase begins",
+          "a": "One chromatid moves right, and the other stays behind",
           "b": "Both chromatids move together toward the right pole",
-          "c": "One chromatid moves right, and the other stays behind",
-          "d": "One chromatid moves right, and the other moves left"
+          "c": "One chromatid moves right, and the other moves left",
+          "d": "It stays in the middle until anaphase begins"
         },
         "key": "b",
         "hint": "Which pulls are left? And are the two chromatids still joined?",
         "replies": {
-          "a": "Not quite. It was in the middle because two pulls balanced. Is there still a balance?",
+          "a": "Not quite. Only one of them is attached on the right. But what joins it to its sister?",
           "b": "Yes. The right side was pulling all along, and now nothing pulls back. Cohesin still joins the sisters, so they travel as a pair. This shows that the pull is there before anaphase.",
-          "c": "Not quite. Only one of them is attached on the right. But what joins it to its sister?",
-          "d": "Not quite. That is what happens in anaphase. Two things would be needed for it here. Are they both present?"
+          "c": "Not quite. That is what happens in anaphase. Two things would be needed for it here. Are they both present?",
+          "d": "Not quite. It was in the middle because two pulls balanced. Is there still a balance?"
         }
       }
     },
@@ -167,16 +167,16 @@
         "prompt": "A mutant cell makes cohesin that separase can't cut. All its chromosomes are attached to both poles, and separase is switched on as usual. What do the chromosomes do?",
         "options": {
           "a": "The sisters separate anyway, torn apart by the spindle",
-          "b": "The sisters separate late, when the nuclei form again",
-          "c": "Each pair moves as one to whichever pole is nearer",
+          "b": "Each pair moves as one to whichever pole is nearer",
+          "c": "The sisters separate late, when the nuclei form again",
           "d": "The sisters stay joined near the middle, still pulled"
         },
         "key": "d",
         "hint": "What was keeping the sisters together before? Has that changed?",
         "replies": {
           "a": "Not quite. The spindle does pull. But it was pulling in metaphase too. Did that break the link?",
-          "b": "Not quite. New nuclei form around chromosomes. Would that do anything to the protein that joins the sisters?",
-          "c": "Not quite. Are these chromosomes being pulled from one side or from two?",
+          "b": "Not quite. Are these chromosomes being pulled from one side or from two?",
+          "c": "Not quite. New nuclei form around chromosomes. Would that do anything to the protein that joins the sisters?",
           "d": "Yes. Both sides go on pulling, and the cohesin goes on holding, just as in metaphase. Having separase switched on doesn't help if it can't cut. The step that starts the movement is the cut."
         }
       }
@@ -262,17 +262,17 @@
         "prompt": "In another cell, all the cohesin is cut after the DNA is copied but before any fibers attach. The fibers then attach and shorten normally. The checkpoint is faulty, so the cell divides. How are the chromatids likely to be shared out?",
         "options": {
           "a": "They all stay in the middle, because nothing pulls them",
-          "b": "They all go to one pole, because nothing holds them back",
-          "c": "By chance, so both sisters may end up at the same pole",
-          "d": "Evenly, because each new cell always gets one of each"
+          "b": "Evenly, because each new cell always gets one of each",
+          "c": "They all go to one pole, because nothing holds them back",
+          "d": "By chance, so both sisters may end up at the same pole"
         },
-        "key": "c",
+        "key": "d",
         "hint": "What normally makes two sisters face opposite poles?",
         "replies": {
           "a": "Not quite. The fibers attach and shorten, so there is a pull. What is missing is something else. What did the cohesin do for the sisters' positions?",
-          "b": "Not quite. A single chromatid could be caught by fibers from either pole. Is there a reason for all of them to choose the same one?",
-          "c": "Yes. Once they are apart, each chromatid is caught by fibers from either pole, whatever its sister does. So some new cells get two copies of a chromosome and others get none. The link matters for sorting, not just for holding.",
-          "d": "Not quite. That is the usual result. But what arranges it? Ask whether that is still working here."
+          "b": "Not quite. That is the usual result. But what arranges it? Ask whether that is still working here.",
+          "c": "Not quite. A single chromatid could be caught by fibers from either pole. Is there a reason for all of them to choose the same one?",
+          "d": "Yes. Once they are apart, each chromatid is caught by fibers from either pole, whatever its sister does. So some new cells get two copies of a chromosome and others get none. The link matters for sorting, not just for holding."
         }
       }
     }
@@ -296,16 +296,16 @@
         "prompt": "What should go wrong in a cell that lacks the guard protein?",
         "options": {
           "a": "The homologous chromosomes can't part in the first division",
-          "b": "The sister chromatids lose their link a whole division too early",
-          "c": "The sister chromatids can't come apart in either division",
+          "b": "The sister chromatids can't come apart in either division",
+          "c": "The sister chromatids lose their link a whole division too early",
           "d": "The chromosomes aren't copied before the second division"
         },
-        "key": "b",
+        "key": "c",
         "hint": "In the first division, which link is supposed to stay whole? What will separase do to it now?",
         "replies": {
           "a": "Not quite. Cutting the cohesin along the arms is what lets them part. Does losing the guard stop that?",
-          "b": "Yes. Separase now cuts the cohesin at the centromere in the first division too. The sisters still go to the same pole, but nothing joins them. So the second division can share them out by chance.",
-          "c": "Not quite. That would happen if the cohesin could never be cut. Does losing a guard make cutting easier or harder?",
+          "b": "Not quite. That would happen if the cohesin could never be cut. Does losing a guard make cutting easier or harder?",
+          "c": "Yes. Separase now cuts the cohesin at the centromere in the first division too. The sisters still go to the same pole, but nothing joins them. So the second division can share them out by chance.",
           "d": "Not quite. They aren't copied then in normal cells either. Look at what the guard does, and when."
         }
       }
@@ -320,18 +320,18 @@
         "id": "lesson.cell_division.stuck_pair_molecules",
         "prompt": "A cell has 8 copied chromosomes. One pair of sisters stays joined and is attached only to the right pole. The rest separate normally. The checkpoint is faulty, so the cell divides. How many chromosomal DNA molecules does each new cell get?",
         "options": {
-          "a": "8 on the left and 8 on the right",
-          "b": "7 on the left and 8 on the right",
+          "a": "7 on the left and 9 on the right",
+          "b": "8 on the left and 8 on the right",
           "c": "8 on the left and 9 on the right",
-          "d": "7 on the left and 9 on the right"
+          "d": "7 on the left and 8 on the right"
         },
-        "key": "d",
+        "key": "a",
         "hint": "Sort out the 7 normal ones first. Then follow the one that is attached only on the right.",
         "replies": {
-          "a": "Not quite. That is the result when every pair comes apart. What does the faulty pair do?",
-          "b": "Not quite. This counts the joined pair as one unit. How many DNA molecules are in that unit?",
+          "a": "Yes. Each chromatid holds one DNA molecule. The 7 normal pairs send one each way. The joined pair goes right, which adds 2 there and none on the left. One link that isn't cut leaves both new cells with the wrong set.",
+          "b": "Not quite. That is the result when every pair comes apart. What does the faulty pair do?",
           "c": "Not quite. Add these up. How many DNA molecules were there before the cell divided?",
-          "d": "Yes. Each chromatid holds one DNA molecule. The 7 normal pairs send one each way. The joined pair goes right, which adds 2 there and none on the left. One link that isn't cut leaves both new cells with the wrong set."
+          "d": "Not quite. This counts the joined pair as one unit. How many DNA molecules are in that unit?"
         }
       }
     }

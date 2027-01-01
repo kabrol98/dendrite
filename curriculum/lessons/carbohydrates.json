@@ -149,18 +149,18 @@
         },
         "prompt": "Which carbon was the C=O carbon before the ring closed?",
         "options": {
-          "a": "P, because it holds an OH group",
-          "b": "Q, because it holds the ring oxygen",
-          "c": "R, because it holds two oxygens",
-          "d": "S, because it is beside other OH groups"
+          "a": "S, because it is beside other OH groups",
+          "b": "R, because it holds two oxygens",
+          "c": "Q, because it holds the ring oxygen",
+          "d": "P, because it holds an OH group"
         },
-        "key": "c",
+        "key": "b",
         "hint": "Count the oxygen atoms on each carbon.",
         "replies": {
-          "a": "Not quite. Most carbons in a sugar hold an OH group. What does the old C=O carbon have that they don’t?",
-          "b": "Not quite. The ring oxygen has two neighbors in the ring. This one brought the oxygen with it. How many oxygens is Q bonded to?",
-          "c": "Yes. One oxygen was there as C=O and is now the OH. The other is the ring oxygen, which came from the OH group that attacked. This is the anomeric carbon.",
-          "d": "Not quite. Being near OH groups doesn’t set a carbon apart in a sugar. Count the oxygens bonded directly to each carbon."
+          "a": "Not quite. Being near OH groups doesn’t set a carbon apart in a sugar. Count the oxygens bonded directly to each carbon.",
+          "b": "Yes. One oxygen was there as C=O and is now the OH. The other is the ring oxygen, which came from the OH group that attacked. This is the anomeric carbon.",
+          "c": "Not quite. The ring oxygen has two neighbors in the ring. This one brought the oxygen with it. How many oxygens is Q bonded to?",
+          "d": "Not quite. Most carbons in a sugar hold an OH group. What does the old C=O carbon have that they don’t?"
         }
       }
     },
@@ -181,18 +181,18 @@
         "scenario": "A chemist takes the pure α form of glucose and replaces the OH on C3 with OCH₃. Nothing else changes, and C1 is the anomeric carbon. The solid is dissolved in neutral water and left for a day.",
         "prompt": "What is in the solution the next day?",
         "options": {
-          "a": "Only α, because an OCH₃ group locks any sugar ring",
-          "b": "A mix of α and β, because C1 still holds an OH",
+          "a": "A mix of α and β, because C1 still holds an OH",
+          "b": "Only β, because the ring always closes the same way",
           "c": "Only α, because the solid was pure α at the start",
-          "d": "Only β, because the ring always closes the same way"
+          "d": "Only α, because an OCH₃ group locks any sugar ring"
         },
-        "key": "b",
+        "key": "a",
         "hint": "Find the anomeric carbon. Has anything on it changed?",
         "replies": {
-          "a": "Not quite. An OCH₃ group locks a ring only from one place. Which carbon has to let go for the ring to open?",
-          "b": "Yes. The ring opens and closes at C1, the anomeric carbon, and that carbon is still a hemiacetal. The OCH₃ sits on C3, which takes no part in opening the ring.",
+          "a": "Yes. The ring opens and closes at C1, the anomeric carbon, and that carbon is still a hemiacetal. The OCH₃ sits on C3, which takes no part in opening the ring.",
+          "b": "Not quite. When an open chain closes again, can the new OH end up on only one face?",
           "c": "Not quite. Being pure at the start doesn’t stop a change. Can this ring open in water?",
-          "d": "Not quite. When an open chain closes again, can the new OH end up on only one face?"
+          "d": "Not quite. An OCH₃ group locks a ring only from one place. Which carbon has to let go for the ring to open?"
         }
       }
     },
@@ -217,18 +217,18 @@
         "id": "lesson.carbohydrates.lactose_halves",
         "prompt": "In lactose, C1 of galactose is bonded to C4 of glucose. C1 is the anomeric carbon in both sugars. Lactose is dissolved in water. Which part of it switches between α and β forms?",
         "options": {
-          "a": "The galactose part only",
-          "b": "Both parts, since both are rings",
+          "a": "Both parts, since both are rings",
+          "b": "The glucose part only",
           "c": "Neither part, since they are bonded",
-          "d": "The glucose part only"
+          "d": "The galactose part only"
         },
-        "key": "d",
+        "key": "b",
         "hint": "For each sugar, is C1 in the bond or not?",
         "replies": {
-          "a": "Not quite. Look at which carbon galactose uses in the bond. Can a ring open when its anomeric carbon is tied up?",
-          "b": "Not quite. Being a ring isn’t enough. Check the anomeric carbon of each. Is it free?",
+          "a": "Not quite. Being a ring isn’t enough. Check the anomeric carbon of each. Is it free?",
+          "b": "Yes. The bond takes C4 of glucose, so its C1 still holds an OH and its ring can open. Galactose gave its C1 to the bond and is locked. The same free carbon makes lactose a reducing sugar.",
           "c": "Not quite. A bond locks only the sugar whose anomeric carbon is in it. Which carbon does glucose lend to the bond?",
-          "d": "Yes. The bond takes C4 of glucose, so its C1 still holds an OH and its ring can open. Galactose gave its C1 to the bond and is locked. The same free carbon makes lactose a reducing sugar."
+          "d": "Not quite. Look at which carbon galactose uses in the bond. Can a ring open when its anomeric carbon is tied up?"
         }
       }
     },
@@ -273,18 +273,18 @@
         },
         "prompt": "The number of glucose units never changes. Why does the color get stronger?",
         "options": {
-          "a": "More glucose units are made from the water as the bonds split",
-          "b": "More anomeric carbons become free as the bonds split",
-          "c": "The α links turn into β links, which react with copper",
-          "d": "The enzyme itself reacts with the copper as it works"
+          "a": "More anomeric carbons become free as the bonds split",
+          "b": "The α links turn into β links, which react with copper",
+          "c": "The enzyme itself reacts with the copper as it works",
+          "d": "More glucose units are made from the water as the bonds split"
         },
-        "key": "b",
+        "key": "a",
         "hint": "What does the copper react with? How does splitting a bond change the number of those?",
         "replies": {
-          "a": "Not quite. Water does take part. But the last column shows that no new units appear. What changes about the ones already there?",
-          "b": "Yes. Each split leaves an OH on an anomeric carbon that used to be in a bond. That ring can now open to an aldehyde. Same glucose, many more free ends.",
-          "c": "Not quite. The Benedict’s test needs an aldehyde, and a bonded anomeric carbon can’t give one, whether the link is α or β. What is left after a bond is split?",
-          "d": "Not quite. The enzyme is there from the start, when there is hardly any color. Look for something that grows with time."
+          "a": "Yes. Each split leaves an OH on an anomeric carbon that used to be in a bond. That ring can now open to an aldehyde. Same glucose, many more free ends.",
+          "b": "Not quite. The Benedict’s test needs an aldehyde, and a bonded anomeric carbon can’t give one, whether the link is α or β. What is left after a bond is split?",
+          "c": "Not quite. The enzyme is there from the start, when there is hardly any color. Look for something that grows with time.",
+          "d": "Not quite. Water does take part. But the last column shows that no new units appear. What changes about the ones already there?"
         }
       }
     }
@@ -307,18 +307,18 @@
         "scenario": "Sugar-free gum often contains a sugar alcohol. It is made from glucose by turning the C=O group at C1 into a CH₂OH group. Nothing else changes.",
         "prompt": "How does this sugar alcohol behave in water?",
         "options": {
-          "a": "It forms only the β ring, which is the more stable one",
+          "a": "It stays an open chain, because OH groups can’t react with carbon",
           "b": "It forms α and β rings, because it still has all its OH groups",
           "c": "It stays an open chain, because there is no C=O carbon to attack",
-          "d": "It stays an open chain, because OH groups can’t react with carbon"
+          "d": "It forms only the β ring, which is the more stable one"
         },
         "key": "c",
         "hint": "Which two groups have to meet for a sugar ring to close?",
         "replies": {
-          "a": "Not quite. Glucose does favor the β ring. But to close any ring like that, an OH has to attack something. Is it still there?",
+          "a": "Not quite. In glucose, an OH group does exactly that. What kind of carbon does it attack there?",
           "b": "Not quite. It does have plenty of OH groups. But they are only half of what ring closing needs. What was the other half?",
           "c": "Yes. A sugar ring closes when an OH adds to C=O. Here C1 is an alcohol, so no such ring and no α or β forms arise. With no aldehyde, it doesn’t reduce Benedict’s reagent either.",
-          "d": "Not quite. In glucose, an OH group does exactly that. What kind of carbon does it attack there?"
+          "d": "Not quite. Glucose does favor the β ring. But to close any ring like that, an OH has to attack something. Is it still there?"
         }
       }
     },
@@ -333,17 +333,17 @@
         "scenario": "Beans contain a sugar with three units in a row: galactose, glucose, fructose. C1 of galactose is bonded to C6 of glucose. C1 of glucose is bonded to C2 of fructose. The anomeric carbon is C1 in galactose and glucose, and C2 in fructose. An enzyme then splits off the galactose and leaves the other bond alone.",
         "prompt": "What reacts with Benedict’s reagent before and after the enzyme acts?",
         "options": {
-          "a": "Nothing before, and the freed galactose after",
-          "b": "Nothing before, and all three units after",
-          "c": "The fructose end before, and the same end after",
+          "a": "The fructose end before, and the same end after",
+          "b": "Nothing before, and the freed galactose after",
+          "c": "Nothing before, and all three units after",
           "d": "The galactose end before, and nothing after"
         },
-        "key": "a",
+        "key": "b",
         "hint": "Go through the three anomeric carbons and mark each as bonded or free. Then do it again after the split.",
         "replies": {
-          "a": "Yes. At first all three anomeric carbons are in bonds. The split frees C1 of galactose. Glucose and fructose are still joined through both of their anomeric carbons, so neither of those rings can open.",
-          "b": "Not quite. Check which bond was split. What holds glucose and fructose together afterward?",
-          "c": "Not quite. Fructose is at the end of the chain, but being at the end isn’t what counts. Which of its carbons is in the bond?",
+          "a": "Not quite. Fructose is at the end of the chain, but being at the end isn’t what counts. Which of its carbons is in the bond?",
+          "b": "Yes. At first all three anomeric carbons are in bonds. The split frees C1 of galactose. Glucose and fructose are still joined through both of their anomeric carbons, so neither of those rings can open.",
+          "c": "Not quite. Check which bond was split. What holds glucose and fructose together afterward?",
           "d": "Not quite. Look at which carbon galactose uses in its bond. Is that carbon free before the split, or after it?"
         }
       }

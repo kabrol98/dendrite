@@ -84,17 +84,17 @@
         "scenario": "A country’s birth rate has fallen from 40 to 22 in thirty years. Its death rate has stayed at 9 throughout. Nobody moves in or out. A headline says, “Births collapse: our country is shrinking.”",
         "prompt": "What is really happening to the population?",
         "options": {
-          "a": "It is shrinking, as births are nearly half of what they were",
+          "a": "It has stopped growing, because births and deaths now match",
           "b": "It is still growing, but more slowly than thirty years ago",
-          "c": "It has stopped growing, because births and deaths now match",
+          "c": "It is shrinking, as births are nearly half of what they were",
           "d": "It is growing faster, because births are above deaths"
         },
         "key": "b",
         "hint": "Work out births minus deaths, first for thirty years ago and then for now.",
         "replies": {
-          "a": "Not quite. The birth rate has fallen a lot. Which two numbers tell you whether people are being added today?",
+          "a": "Not quite. When they match, the gap is zero. What is 22 minus 9?",
           "b": "Yes. Thirty years ago the gap was 40 − 9 = 31 per 1,000. Now it is 22 − 9 = 13. That is a big drop, but 13 more people are still added for every 1,000 each year. Slower growth isn’t shrinking.",
-          "c": "Not quite. When they match, the gap is zero. What is 22 minus 9?",
+          "c": "Not quite. The birth rate has fallen a lot. Which two numbers tell you whether people are being added today?",
           "d": "Not quite. Whether the gap is above zero and whether it is getting wider are two questions. Work out the gap for both dates."
         }
       }
@@ -157,18 +157,18 @@
         },
         "prompt": "In which of these years is the population largest?",
         "options": {
-          "a": "1950, when the most babies are born for every 1,000 people",
-          "b": "1975, when the gap between births and deaths is widest",
-          "c": "2025, when births have fallen to the same level as deaths",
-          "d": "2050, because people have been added for the longest time"
+          "a": "1975, when the gap between births and deaths is widest",
+          "b": "2050, because people have been added for the longest time",
+          "c": "1950, when the most babies are born for every 1,000 people",
+          "d": "2025, when births have fallen to the same level as deaths"
         },
-        "key": "c",
+        "key": "d",
         "hint": "Find the gap in each row. What happens to the total while the gap is above zero, and what happens after that?",
         "replies": {
-          "a": "Not quite. Births are highest then. But people are added in 1975 and 2000 as well. Does the total stop rising after 1950?",
-          "b": "Not quite. That is when it grows fastest. Is anyone still being added after 1975?",
-          "c": "Yes. Births beat deaths all the way to 2025, so the total kept rising until then. After that, deaths are higher and it falls. The growth rate was highest in 1975, when the gap was 24, but the size was largest 50 years later.",
-          "d": "Not quite. Look at the last row. Are people being added, or lost?"
+          "a": "Not quite. That is when it grows fastest. Is anyone still being added after 1975?",
+          "b": "Not quite. Look at the last row. Are people being added, or lost?",
+          "c": "Not quite. Births are highest then. But people are added in 1975 and 2000 as well. Does the total stop rising after 1950?",
+          "d": "Yes. Births beat deaths all the way to 2025, so the total kept rising until then. After that, deaths are higher and it falls. The growth rate was highest in 1975, when the gap was 24, but the size was largest 50 years later."
         }
       }
     },
@@ -209,18 +209,18 @@
         },
         "prompt": "Why does Ardo have the higher birth rate?",
         "options": {
-          "a": "More of its people are women of an age to have children",
+          "a": "Its death rate is lower, so more of its babies survive",
           "b": "Its women have larger families than women in Bresk do",
           "c": "Its population is larger, so more babies are born there",
-          "d": "Its death rate is lower, so more of its babies survive"
+          "d": "More of its people are women of an age to have children"
         },
-        "key": "a",
+        "key": "d",
         "hint": "Which columns are the same for both countries, and which differ?",
         "replies": {
-          "a": "Yes. Women of the same age have children at the same rate in both countries. But Ardo has 270 women aged 15 to 49 in every 1,000 people, against 190 in Bresk, so more babies are born per 1,000 people. A birth rate reflects the ages of the people as well as the size of families.",
+          "a": "Not quite. Deaths affect how fast a population grows. Do they change how many babies are born, and does the table tell you about them?",
           "b": "Not quite. Larger families would raise the birth rate. Check the column that tells you about the number of children for each woman.",
           "c": "Not quite. A larger country could well have more births in all. But the last column is for every 1,000 people. What does that do to the size of the country?",
-          "d": "Not quite. Deaths affect how fast a population grows. Do they change how many babies are born, and does the table tell you about them?"
+          "d": "Yes. Women of the same age have children at the same rate in both countries. But Ardo has 270 women aged 15 to 49 in every 1,000 people, against 190 in Bresk, so more babies are born per 1,000 people. A birth rate reflects the ages of the people as well as the size of families."
         }
       }
     },
@@ -240,18 +240,18 @@
         "scenario": "In one country, 45% of people are under 15 and very few are old. Women suddenly go from having five children each to having two, and keep to two. Nearly everyone lives to old age, and nobody migrates.",
         "prompt": "What is most likely to happen to the population over the next 20 years?",
         "options": {
-          "a": "It falls, because families are less than half as big as before",
-          "b": "It stays the same, because two children replace two parents",
-          "c": "It keeps growing, because families soon return to five children",
-          "d": "It keeps growing, because so many people are about to be parents"
+          "a": "It keeps growing, because families soon return to five children",
+          "b": "It keeps growing, because so many people are about to be parents",
+          "c": "It falls, because families are less than half as big as before",
+          "d": "It stays the same, because two children replace two parents"
         },
-        "key": "d",
+        "key": "b",
         "hint": "Two children replace two parents. But does the number of people becoming parents match the number dying?",
         "replies": {
-          "a": "Not quite. Families are smaller. But how many new families will there be, as the under-15s grow up?",
-          "b": "Not quite. That would be so if each generation were the same size. Here, how does the number of children compare with the number of old people?",
-          "c": "Not quite. Check what the question says about the number of children. Then compare two groups: those about to become parents, and those old enough to die soon.",
-          "d": "Yes. The large group of children reaches the age to have families, while few people are old enough for deaths to match the births. Two children each is enough to stop growth in the end, but not at once."
+          "a": "Not quite. Check what the question says about the number of children. Then compare two groups: those about to become parents, and those old enough to die soon.",
+          "b": "Yes. The large group of children reaches the age to have families, while few people are old enough for deaths to match the births. Two children each is enough to stop growth in the end, but not at once.",
+          "c": "Not quite. Families are smaller. But how many new families will there be, as the under-15s grow up?",
+          "d": "Not quite. That would be so if each generation were the same size. Here, how does the number of children compare with the number of old people?"
         }
       }
     }
@@ -275,17 +275,17 @@
         "scenario": "For 50 years, women in a country have had about 1.3 children each. Then a new policy raises this to 2.1, and it stays there. Nearly everyone lives to old age, and nobody migrates. Twenty years later, the population is still falling.",
         "prompt": "What is the most likely reason?",
         "options": {
-          "a": "Few people are of an age to have children, and many are old",
-          "b": "The policy can’t have worked, or the population would be rising",
-          "c": "A figure of 2.1 is too low to replace two parents in the long run",
+          "a": "A figure of 2.1 is too low to replace two parents in the long run",
+          "b": "Few people are of an age to have children, and many are old",
+          "c": "The policy can’t have worked, or the population would be rising",
           "d": "Women in the country are having their children at a later age"
         },
-        "key": "a",
+        "key": "b",
         "hint": "Think about who was born during those 50 years, and how many of them there are.",
         "replies": {
-          "a": "Yes. Fifty years of small families left few young adults. Even with 2.1 children each, they have fewer babies than the number of older people who die. Momentum works in this direction too.",
-          "b": "Not quite. The scenario says that it worked: women now have 2.1 children. What else decides how many babies are born in all?",
-          "c": "Not quite. It is about the level that replaces them. So in the long run the fall should end. Why not yet?",
+          "a": "Not quite. It is about the level that replaces them. So in the long run the fall should end. Why not yet?",
+          "b": "Yes. Fifty years of small families left few young adults. Even with 2.1 children each, they have fewer babies than the number of older people who die. Momentum works in this direction too.",
+          "c": "Not quite. The scenario says that it worked: women now have 2.1 children. What else decides how many babies are born in all?",
           "d": "Not quite. That could delay some births, but nothing here tells us about it. What do 50 years of small families do to the mix of ages?"
         }
       }
@@ -299,18 +299,18 @@
         "scenario": "In a valley, there are 14 births and 9 deaths a year for every 1,000 people, just as there were ten years ago. Yet each year the population falls by 10 for every 1,000. The council blames smaller families.",
         "prompt": "What do the figures show instead?",
         "options": {
-          "a": "About 5 more people per 1,000 move out than move in",
-          "b": "About 10 more people per 1,000 move out than move in",
+          "a": "About 24 more people per 1,000 move out than move in",
+          "b": "About 5 more people per 1,000 move out than move in",
           "c": "About 15 more people per 1,000 move out than move in",
-          "d": "About 24 more people per 1,000 move out than move in"
+          "d": "About 10 more people per 1,000 move out than move in"
         },
         "key": "c",
         "hint": "Work out what births and deaths alone would do. Then ask what it takes to get from there to a fall of 10.",
         "replies": {
-          "a": "Not quite. You may have taken 5 from 10. Births and deaths alone would add 5. How far is it from a gain of 5 to a loss of 10?",
-          "b": "Not quite. That would give a fall of 10 if births and deaths canceled out. Do they?",
+          "a": "Not quite. You may have added 14 and 10. That counts the births. What have the deaths already done?",
+          "b": "Not quite. You may have taken 5 from 10. Births and deaths alone would add 5. How far is it from a gain of 5 to a loss of 10?",
           "c": "Yes. Births minus deaths is 14 − 9 = 5, a gain. To end with a loss of 10, migration must remove 15. Births still outnumber deaths, so they can’t be what makes the population fall. The council should ask what pushes people out, or what draws them elsewhere.",
-          "d": "Not quite. You may have added 14 and 10. That counts the births. What have the deaths already done?"
+          "d": "Not quite. That would give a fall of 10 if births and deaths canceled out. Do they?"
         }
       }
     }

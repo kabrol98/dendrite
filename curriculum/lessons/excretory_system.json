@@ -253,18 +253,18 @@
         },
         "prompt": "Where do these two kidneys work differently?",
         "options": {
-          "a": "In how much water leaves the collecting duct",
+          "a": "In how salty the tissue around the loop is",
           "b": "In how much salt the ascending limb pumps out",
-          "c": "In how salty the tissue around the loop is",
-          "d": "In how much water leaves the descending limb"
+          "c": "In how much water leaves the descending limb",
+          "d": "In how much water leaves the collecting duct"
         },
-        "key": "a",
+        "key": "d",
         "hint": "Read down both columns together. At which point do they first disagree, and what happens just before it?",
         "replies": {
-          "a": "Yes. The readings first differ at the end of the collecting duct. With salt handled alike, the rise in A points to more water leaving its duct than B's. B likely has fewer water channels there.",
+          "a": "Not quite. Fluid at the bottom of the loop has come to match the tissue around it, and both kidneys read 1,200 there. So the pull is equally strong in both.",
           "b": "Not quite. That limb takes the fluid from 1,200 down to 100. Compare the two kidneys at that point. Are they different yet?",
-          "c": "Not quite. Fluid at the bottom of the loop has come to match the tissue around it, and both kidneys read 1,200 there. So the pull is equally strong in both.",
-          "d": "Not quite. Water leaving there takes the fluid from 300 up to 1,200, and that happens in both kidneys. Find the first row where the numbers differ."
+          "c": "Not quite. Water leaving there takes the fluid from 300 up to 1,200, and that happens in both kidneys. Find the first row where the numbers differ.",
+          "d": "Yes. The readings first differ at the end of the collecting duct. With salt handled alike, the rise in A points to more water leaving its duct than B's. B likely has fewer water channels there."
         }
       }
     },
@@ -285,18 +285,18 @@
         "id": "lesson.excretory_system.a_dose_of_adh",
         "prompt": "A healthy volunteer sips water at a steady rate all day. At noon they are given a dose of ADH, and they keep sipping at the same rate. What changes over the next few hours?",
         "options": {
-          "a": "More urine, and the blood becomes more concentrated",
-          "b": "More urine, and the blood becomes more dilute",
-          "c": "Less urine, and the blood becomes more concentrated",
-          "d": "Less urine, and the blood becomes more dilute"
+          "a": "More urine, and the blood becomes more dilute",
+          "b": "More urine, and the blood becomes more concentrated",
+          "c": "Less urine, and the blood becomes more dilute",
+          "d": "Less urine, and the blood becomes more concentrated"
         },
-        "key": "d",
+        "key": "c",
         "hint": "ADH adds water channels to the collecting duct. Which way does the water go, and does salt go with it?",
         "replies": {
-          "a": "Not quite. Trace water through an ADH channel. Which compartment gains that water?",
-          "b": "Not quite. Put the two halves together. If more water left in the urine, could the blood also gain water?",
-          "c": "Not quite. Follow the water that crosses the duct wall. How much salt travels with it, and what happens where it arrives?",
-          "d": "Yes. ADH adds channels, so more water goes back to the blood and less becomes urine. The water comes without salt, and the volunteer keeps drinking, so the blood becomes more dilute. Normally the sensors would then lower ADH."
+          "a": "Not quite. Put the two halves together. If more water left in the urine, could the blood also gain water?",
+          "b": "Not quite. Trace water through an ADH channel. Which compartment gains that water?",
+          "c": "Yes. ADH adds channels, so more water goes back to the blood and less becomes urine. The water comes without salt, and the volunteer keeps drinking, so the blood becomes more dilute. Normally the sensors would then lower ADH.",
+          "d": "Not quite. Follow the water that crosses the duct wall. How much salt travels with it, and what happens where it arrives?"
         }
       }
     },
@@ -327,18 +327,18 @@
         "id": "lesson.excretory_system.after_giving_blood",
         "prompt": "Someone gives blood. They now have less blood, but what is left is no more concentrated than before. Their aldosterone rises. How does that help?",
         "options": {
-          "a": "The kidney filters more blood, so there is more water to take back",
+          "a": "The kidney puts more sodium in the urine, which draws water out",
           "b": "The kidney takes back more sodium, and water follows it",
           "c": "The kidney takes back more water, and sodium stays in the urine",
-          "d": "The kidney puts more sodium in the urine, which draws water out"
+          "d": "The kidney filters more blood, so there is more water to take back"
         },
         "key": "b",
         "hint": "Which substance does aldosterone act on directly? Which way must it go to help someone who has lost volume?",
         "replies": {
-          "a": "Not quite. Aldosterone doesn't work on the filter. It acts later, in the last part of the nephron. What does it move there?",
+          "a": "Not quite. That would lose even more volume. Turn it around: which way must sodium go to bring water back to the blood?",
           "b": "Yes. Sodium goes back to the blood and water goes with it, so the volume recovers without making the blood more dilute. That fits the problem: the volume was low, but the concentration was fine.",
           "c": "Not quite. That is mainly how ADH works, and on its own it would dilute the blood. Which substance does aldosterone move first?",
-          "d": "Not quite. That would lose even more volume. Turn it around: which way must sodium go to bring water back to the blood?"
+          "d": "Not quite. Aldosterone doesn't work on the filter. It acts later, in the last part of the nephron. What does it move there?"
         }
       }
     },
@@ -384,18 +384,18 @@
         },
         "prompt": "One patient makes far too much ADH, and the other makes far too much aldosterone. Which is which?",
         "options": {
-          "a": "Patient 1 has too much aldosterone, and patient 2 too much ADH",
-          "b": "You can't tell, because both hormones make the body keep water",
-          "c": "Patient 1 has too much ADH, and patient 2 too much aldosterone",
-          "d": "You can't tell, because patient 2's sodium should be very high"
+          "a": "You can't tell, because patient 2's sodium should be very high",
+          "b": "Patient 1 has too much aldosterone, and patient 2 too much ADH",
+          "c": "You can't tell, because both hormones make the body keep water",
+          "d": "Patient 1 has too much ADH, and patient 2 too much aldosterone"
         },
-        "key": "c",
+        "key": "d",
         "hint": "Which hormone would dilute the blood? Which one sends potassium into the urine?",
         "replies": {
-          "a": "Not quite. Start with the potassium and blood pressure rows. Which hormone sends potassium into the urine and raises blood volume? Which patient fits that?",
-          "b": "Not quite. Both do keep water. But only one of them saves sodium with it, and only one gets rid of potassium. Use those two rows.",
-          "c": "Yes. In patient 1, extra water has diluted the sodium, which points to ADH. Much of that water moves into the cells, so pressure hardly changes. In patient 2, low potassium and high pressure point to aldosterone. Sodium looks normal there because water came back with it.",
-          "d": "Not quite. Aldosterone does save sodium, but water follows it. So the amount in the body goes up much more than the concentration does. Use the potassium row."
+          "a": "Not quite. Aldosterone does save sodium, but water follows it. So the amount in the body goes up much more than the concentration does. Use the potassium row.",
+          "b": "Not quite. Start with the potassium and blood pressure rows. Which hormone sends potassium into the urine and raises blood volume? Which patient fits that?",
+          "c": "Not quite. Both do keep water. But only one of them saves sodium with it, and only one gets rid of potassium. Use those two rows.",
+          "d": "Yes. In patient 1, extra water has diluted the sodium, which points to ADH. Much of that water moves into the cells, so pressure hardly changes. In patient 2, low potassium and high pressure point to aldosterone. Sodium looks normal there because water came back with it."
         }
       }
     }
@@ -419,18 +419,18 @@
         "scenario": "A patient's body holds on to too much water, and their blood is too dilute. They have a normal amount of sodium, and both hormones are active. Drug A stops ADH from acting on the collecting duct. Drug B stops aldosterone from acting there.",
         "prompt": "Which drug fits the problem better?",
         "options": {
-          "a": "Drug B, because it makes sodium leave and water follow",
+          "a": "Drug A, because it makes water leave without much sodium",
           "b": "Either one, because both of them increase the urine",
           "c": "Drug B, because it keeps more potassium in the blood",
-          "d": "Drug A, because it makes water leave without much sodium"
+          "d": "Drug B, because it makes sodium leave and water follow"
         },
-        "key": "d",
+        "key": "a",
         "hint": "The blood has too much water for its salt. For each drug, what leaves the body along with the water?",
         "replies": {
-          "a": "Not quite. Drug B costs the patient sodium too. What happens to concentration if salt and water leave together?",
+          "a": "Yes. Without ADH's channels, water stays in the duct and leaves as dilute urine. The sodium stays behind, so the blood becomes more concentrated again. Drug B would also cost the patient sodium.",
           "b": "Not quite. Both do, but the urine isn't the same. Ask what leaves with the water in each case, and what that does to the blood.",
           "c": "Not quite. It does keep potassium, but potassium isn't the problem here. Which drug would make the blood less dilute?",
-          "d": "Yes. Without ADH's channels, water stays in the duct and leaves as dilute urine. The sodium stays behind, so the blood becomes more concentrated again. Drug B would also cost the patient sodium."
+          "d": "Not quite. Drug B costs the patient sodium too. What happens to concentration if salt and water leave together?"
         }
       }
     },
@@ -445,16 +445,16 @@
         "scenario": "Two matched groups of healthy volunteers take part in an experiment. One drinks 1 L of water. The other drinks 1 L of a salty drink exactly as concentrated as blood.",
         "prompt": "Which group passes more urine over the next two hours, and why?",
         "options": {
-          "a": "The salty drink group, because salt always pulls water into the urine",
-          "b": "Both groups the same, because they drank the same volume",
+          "a": "Both groups the same, because they drank the same volume",
+          "b": "The salty drink group, because salt always pulls water into the urine",
           "c": "The water group, because only their blood became more dilute",
           "d": "The water group, because the extra water made their ADH rise"
         },
         "key": "c",
         "hint": "Which drink changes how concentrated the blood is? Then follow ADH.",
         "replies": {
-          "a": "Not quite. Salt stays in the urine only if the kidney leaves it there. Start with the blood: which drink changes its concentration?",
-          "b": "Not quite. The volumes match, but ADH responds quickly to concentration. Which drink changes that?",
+          "a": "Not quite. The volumes match, but ADH responds quickly to concentration. Which drink changes that?",
+          "b": "Not quite. Salt stays in the urine only if the kidney leaves it there. Start with the blood: which drink changes its concentration?",
           "c": "Yes. Plain water dilutes the blood, so ADH falls, water channels are removed and the extra water leaves quickly. The salty drink adds volume but doesn't change the concentration, so ADH has little reason to fall.",
           "d": "Not quite. Trace the proposed rise in ADH. What would it do to water channels and urine volume?"
         }

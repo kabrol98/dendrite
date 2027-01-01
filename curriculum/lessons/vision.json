@@ -63,18 +63,18 @@
         "id": "lesson.vision.kettle_image",
         "prompt": "You look straight at a clock. A kettle stands to the right of it, and both eyes can see it. Where does the kettle's image fall?",
         "options": {
-          "a": "On the left side of the retina in both eyes",
-          "b": "On the right side of the retina in both eyes",
-          "c": "On the retina of the right eye only",
-          "d": "On the side of the retina nearest the nose in both eyes"
+          "a": "On the retina of the right eye only",
+          "b": "On the side of the retina nearest the nose in both eyes",
+          "c": "On the left side of the retina in both eyes",
+          "d": "On the right side of the retina in both eyes"
         },
-        "key": "a",
+        "key": "c",
         "hint": "Follow one straight ray from the kettle through the opening of each eye to the back.",
         "replies": {
-          "a": "Yes. Light from the right travels on toward the left side of the eye. The two eyes look the same way, so this is true in each of them.",
-          "b": "Not quite. Draw a straight line from the kettle through the pupil of each eye. Which way is it going when it reaches the back?",
-          "c": "Not quite. Close your right eye and look at something slightly to the right. Can you still see it?",
-          "d": "Not quite. Draw a line from the kettle through each pupil. Does it land near the nose in both eyes, or on the outer side in one of them?"
+          "a": "Not quite. Close your right eye and look at something slightly to the right. Can you still see it?",
+          "b": "Not quite. Draw a line from the kettle through each pupil. Does it land near the nose in both eyes, or on the outer side in one of them?",
+          "c": "Yes. Light from the right travels on toward the left side of the eye. The two eyes look the same way, so this is true in each of them.",
+          "d": "Not quite. Draw a straight line from the kettle through the pupil of each eye. Which way is it going when it reaches the back?"
         }
       }
     },
@@ -100,17 +100,17 @@
         "id": "lesson.vision.uncrossed_from_left",
         "prompt": "Now follow light from something on your right that lands in your left eye. Which route does its signal take?",
         "options": {
-          "a": "It lands on the nose side of the retina and crosses to the right brain",
+          "a": "It lands on the outer side of the retina and stays in the left brain",
           "b": "It lands on the outer side of the retina and crosses to the right brain",
-          "c": "It lands on the outer side of the retina and stays in the left brain",
+          "c": "It lands on the nose side of the retina and crosses to the right brain",
           "d": "It lands on the nose side of the retina and stays in the left brain"
         },
-        "key": "c",
+        "key": "a",
         "hint": "First find the side of the retina that light from the right reaches. Then ask whether that side is next to the nose in this eye.",
         "replies": {
-          "a": "Not quite. Take it in two parts. First find where the light lands in this eye. Then ask whether axons from that place cross.",
+          "a": "Yes. Light from the right lands on the left side of the left eye, which is its outer side. Those axons don't cross. The left brain gets this half of the scene from both eyes.",
           "b": "Not quite. Look again at the rule for the chiasm. Which axons cross there: those from the side near the nose, or those from the outer side?",
-          "c": "Yes. Light from the right lands on the left side of the left eye, which is its outer side. Those axons don't cross. The left brain gets this half of the scene from both eyes.",
+          "c": "Not quite. Take it in two parts. First find where the light lands in this eye. Then ask whether axons from that place cross.",
           "d": "Not quite. This breaks the rule for the chiasm, since axons from the nose side do cross. Start again with the light: which side of the left eye does it reach?"
         }
       }
@@ -156,16 +156,16 @@
         "options": {
           "a": "Ana's, because each eye still sees half of the scene",
           "b": "Ben's, because one eye sees nothing and the other sees everything",
-          "c": "Cal's, because the two eyes have lost different halves",
-          "d": "Ana's and Cal's, because both of their eyes are affected"
+          "c": "Ana's and Cal's, because both of their eyes are affected",
+          "d": "Cal's, because the two eyes have lost different halves"
         },
         "key": "b",
         "hint": "Where do the axons from just one eye travel without any from the other?",
         "replies": {
           "a": "Not quite. Ana lost the same half in both eyes. Where on the route do axons for one half of the scene, from both eyes, run together?",
           "b": "Yes. A single break can take out one whole eye only where that eye's axons are by themselves. That is in its optic nerve, or in the eye.",
-          "c": "Not quite. Cal lost the outer half in each eye. Which axons carry those halves, and where do they come together?",
-          "d": "Not quite. One break that affects both eyes must be where axons from both eyes meet. Is that in front of the chiasm?"
+          "c": "Not quite. One break that affects both eyes must be where axons from both eyes meet. Is that in front of the chiasm?",
+          "d": "Not quite. Cal lost the outer half in each eye. Which axons carry those halves, and where do they come together?"
         }
       }
     },
@@ -186,17 +186,17 @@
         "prompt": "Someone can't see the lower left quarter of the scene with either eye. Which axons are damaged?",
         "options": {
           "a": "Those from the lower left of each retina, in the left brain",
-          "b": "Those from the lower right of each retina, in the right brain",
-          "c": "Those from the upper left of each retina, in the left brain",
-          "d": "Those from the upper right of each retina, in the right brain"
+          "b": "Those from the upper right of each retina, in the right brain",
+          "c": "Those from the lower right of each retina, in the right brain",
+          "d": "Those from the upper left of each retina, in the left brain"
         },
-        "key": "d",
+        "key": "b",
         "hint": "Turn the missing quarter around twice: once for left and right, and once for up and down.",
         "replies": {
           "a": "Not quite. This is the place where the scene itself is missing. What does the eye do to the image, both sideways and up and down?",
-          "b": "Not quite. The eye turns the image around in two directions. Did you turn it in both of them?",
-          "c": "Not quite. The eye turns the image around in two directions. Check each one separately. Where does light from the left land?",
-          "d": "Yes. Light from the lower left lands on the upper right. Axons from the right side of both retinas run together in the right brain, and the upper ones keep their own place there."
+          "b": "Yes. Light from the lower left lands on the upper right. Axons from the right side of both retinas run together in the right brain, and the upper ones keep their own place there.",
+          "c": "Not quite. The eye turns the image around in two directions. Did you turn it in both of them?",
+          "d": "Not quite. The eye turns the image around in two directions. Check each one separately. Where does light from the left land?"
         }
       }
     }
@@ -217,16 +217,16 @@
         "id": "lesson.vision.every_axon_crosses",
         "prompt": "In one animal, every axon from both eyes crosses at the chiasm. Only its left tract is damaged, and no signal gets through. What can't it see?",
         "options": {
-          "a": "Things on the right, with either eye",
-          "b": "Anything at all with its right eye",
+          "a": "Anything at all with its right eye",
+          "b": "Things on the right, with either eye",
           "c": "Anything at all with its left eye",
           "d": "Things on the left, with either eye"
         },
-        "key": "b",
+        "key": "a",
         "hint": "List the axons in the left tract. Which eye, or eyes, did they come from?",
         "replies": {
-          "a": "Not quite. This uses the rule for people, where only the axons from the nose side cross. Which axons are in this animal's left tract?",
-          "b": "Yes. If every axon crosses, the left tract holds all the axons of the right eye and none from the left. Here the brain really is sorted by eye, which is the rule people often expect for humans.",
+          "a": "Yes. If every axon crosses, the left tract holds all the axons of the right eye and none from the left. Here the brain really is sorted by eye, which is the rule people often expect for humans.",
+          "b": "Not quite. This uses the rule for people, where only the axons from the nose side cross. Which axons are in this animal's left tract?",
           "c": "Not quite. Where do the axons of the left eye go in this animal once they have passed the chiasm?",
           "d": "Not quite. Do both eyes send axons into the left tract of this animal?"
         }
@@ -241,18 +241,18 @@
         "id": "lesson.vision.one_half_of_one_eye",
         "prompt": "A person looks straight ahead with one eye covered at a time. The left eye can't see the left half of the scene. The right eye sees everything. Which damage fits?",
         "options": {
-          "a": "The axons of the left optic nerve that come from the nose side",
-          "b": "The axons of the left optic nerve that come from the outer side",
-          "c": "The whole right optic tract, just behind the optic chiasm",
-          "d": "The crossing axons of both eyes, in the middle of the chiasm"
+          "a": "The crossing axons of both eyes, in the middle of the chiasm",
+          "b": "The axons of the left optic nerve that come from the nose side",
+          "c": "The axons of the left optic nerve that come from the outer side",
+          "d": "The whole right optic tract, just behind the optic chiasm"
         },
-        "key": "a",
+        "key": "b",
         "hint": "First find where the break must be if only one eye is affected. Then find which part of that retina is involved.",
         "replies": {
-          "a": "Yes. The left half of the scene lands on the right side of the left eye, next to the nose. The break must be before these axons join the ones from the other eye, since the right eye is normal.",
-          "b": "Not quite. Start with the light. It comes from the left and enters the left eye. Which side of the retina does it reach, and is that side near the nose?",
-          "c": "Not quite. Behind the chiasm, axons from the two eyes run together. Does that fit with a right eye that sees everything?",
-          "d": "Not quite. This would include the missing axons. But what would the right eye lose?"
+          "a": "Not quite. This would include the missing axons. But what would the right eye lose?",
+          "b": "Yes. The left half of the scene lands on the right side of the left eye, next to the nose. The break must be before these axons join the ones from the other eye, since the right eye is normal.",
+          "c": "Not quite. Start with the light. It comes from the left and enters the left eye. Which side of the retina does it reach, and is that side near the nose?",
+          "d": "Not quite. Behind the chiasm, axons from the two eyes run together. Does that fit with a right eye that sees everything?"
         }
       }
     }

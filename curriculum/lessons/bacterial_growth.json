@@ -132,18 +132,18 @@
         },
         "prompt": "What changed between the first half hour and the last?",
         "options": {
-          "a": "Each cell divided about four times as fast",
+          "a": "Fewer cells died, and the pace of division rose",
           "b": "There were more cells, each dividing at the same pace",
           "c": "Each cell split into more than two at a time",
-          "d": "Fewer cells died, and the pace of division rose"
+          "d": "Each cell divided about four times as fast"
         },
         "key": "b",
         "hint": "Compare the time it takes to double at the start with the time at the end.",
         "replies": {
-          "a": "Not quite. The last half hour did add four times as many cells. But how many cells were there to divide at the start of it?",
+          "a": "Not quite. The scenario says that no cells die. Look at how long each doubling takes.",
           "b": "Yes. The count doubles every 30 minutes, from start to finish. The last half hour adds more because 4,000 cells are dividing instead of 1,000. A steeper line can come from a larger crowd working at the same speed.",
           "c": "Not quite. Fission gives two cells each time. Could that alone make 4,000 new cells, if enough cells were present?",
-          "d": "Not quite. The scenario says that no cells die. Look at how long each doubling takes."
+          "d": "Not quite. The last half hour did add four times as many cells. But how many cells were there to divide at the start of it?"
         }
       }
     },
@@ -250,18 +250,18 @@
         },
         "prompt": "What happened between 10 and 12 hours?",
         "options": {
-          "a": "No cells divided, and no cells died",
-          "b": "No cells divided, and 0.6 billion cells died",
-          "c": "0.6 billion cells formed, and no cells died",
-          "d": "0.6 billion cells formed, and as many died"
+          "a": "0.6 billion cells formed, and no cells died",
+          "b": "0.6 billion cells formed, and as many died",
+          "c": "No cells divided, and 0.6 billion cells died",
+          "d": "No cells divided, and no cells died"
         },
-        "key": "d",
+        "key": "b",
         "hint": "Use the last column. How did the total change, and what must that mean if the living count didn't?",
         "replies": {
-          "a": "Not quite. That would leave both columns the same. Did the total change?",
-          "b": "Not quite. If cells only died, what would happen to the living count? Compare it at the two times.",
-          "c": "Not quite. If cells formed and none died, what would the living count have done? Compare it at the two times.",
-          "d": "Yes. The total rose by 0.6 billion, so that many new cells formed. The living count stayed at 4.0 billion, so just as many cells must have died. The flat line hides both."
+          "a": "Not quite. If cells formed and none died, what would the living count have done? Compare it at the two times.",
+          "b": "Yes. The total rose by 0.6 billion, so that many new cells formed. The living count stayed at 4.0 billion, so just as many cells must have died. The flat line hides both.",
+          "c": "Not quite. If cells only died, what would happen to the living count? Compare it at the two times.",
+          "d": "Not quite. That would leave both columns the same. Did the total change?"
         }
       }
     }
@@ -284,18 +284,18 @@
         "scenario": "Fresh, sterile broth drips into a tank of bacteria day and night. The mixed contents run out at the same rate, so the volume stays the same. For a week, the tank holds a steady 2 billion living cells per mL.",
         "prompt": "What are the bacteria in the tank doing?",
         "options": {
-          "a": "Dividing just fast enough to replace the cells that are lost",
+          "a": "Dying as fast as they divide, because their food has run out",
           "b": "Resting, because a flat count means that division has stopped",
-          "c": "Dying as fast as they divide, because their food has run out",
-          "d": "Dividing faster each day, because fresh broth keeps coming"
+          "c": "Dividing faster each day, because fresh broth keeps coming",
+          "d": "Dividing just fast enough to replace the cells that are lost"
         },
-        "key": "a",
+        "key": "d",
         "hint": "If the cells stopped dividing, what would the outflow do to the count?",
         "replies": {
-          "a": "Yes. Cells are washed out all the time, and a few may die. So a steady count means that new ones form at the same rate. Fresh broth keeps them growing. The count is flat, but this isn't the stationary phase of a closed flask.",
+          "a": "Not quite. That happens in a closed flask. What is different about the food here, and where do the missing cells go?",
           "b": "Not quite. Suppose that they did rest. The outflow would still carry cells away. What would happen to the count over the week?",
-          "c": "Not quite. That happens in a closed flask. What is different about the food here, and where do the missing cells go?",
-          "d": "Not quite. Fresh broth does keep them dividing. If they sped up each day while the outflow stayed the same, what would the count do?"
+          "c": "Not quite. Fresh broth does keep them dividing. If they sped up each day while the outflow stayed the same, what would the count do?",
+          "d": "Yes. Cells are washed out all the time, and a few may die. So a steady count means that new ones form at the same rate. Fresh broth keeps them growing. The count is flat, but this isn't the stationary phase of a closed flask."
         }
       }
     },
@@ -309,18 +309,18 @@
         "scenario": "A drug kills bacteria only while they are building new cell wall. Two flasks hold the same strain. Flask 1 has few cells and is in the log phase. Flask 2 has 1,000 times as many and is in the stationary phase, where division has slowed.",
         "prompt": "The drug is brought to the same concentration in both. Where does it kill the larger share of the cells in the next hour?",
         "options": {
-          "a": "In flask 2, because more cells means more targets",
-          "b": "In flask 2, because those cells are already weak",
-          "c": "In flask 1, because more of its cells are building wall",
-          "d": "In both the same, because the strain and concentration are the same"
+          "a": "In flask 1, because more of its cells are building wall",
+          "b": "In flask 2, because more cells means more targets",
+          "c": "In both the same, because the strain and concentration are the same",
+          "d": "In flask 2, because those cells are already weak"
         },
-        "key": "c",
+        "key": "a",
         "hint": "In which flask is a larger share of the cells growing and splitting?",
         "replies": {
-          "a": "Not quite. More cells could mean more deaths in total. But the question asks for the share. What must a cell be doing for the drug to kill it?",
-          "b": "Not quite. They may be short of food. But this drug acts only on wall that is being built. How much of that is going on there?",
-          "c": "Yes. Cells in the log phase grow and split all the time, and each needs new wall. In flask 2, division has slowed, so most cells make little wall and escape. What the cells are doing matters more than how many there are.",
-          "d": "Not quite. Those do match. What differs is the phase of growth. Does that change what the drug needs in order to work?"
+          "a": "Yes. Cells in the log phase grow and split all the time, and each needs new wall. In flask 2, division has slowed, so most cells make little wall and escape. What the cells are doing matters more than how many there are.",
+          "b": "Not quite. More cells could mean more deaths in total. But the question asks for the share. What must a cell be doing for the drug to kill it?",
+          "c": "Not quite. Those do match. What differs is the phase of growth. Does that change what the drug needs in order to work?",
+          "d": "Not quite. They may be short of food. But this drug acts only on wall that is being built. How much of that is going on there?"
         }
       }
     }

@@ -97,18 +97,18 @@
         "id": "lesson.motion.quickest_change",
         "prompt": "Each of these moves in a straight line. Which one has the largest average acceleration?",
         "options": {
-          "a": "An airliner that holds a steady 250 m/s",
-          "b": "A train that goes from 40 to 60 m/s in 40 s",
-          "c": "A frog that goes from 0 to 3.0 m/s in 0.10 s",
-          "d": "A car that goes from 0 to 20 m/s in 5.0 s"
+          "a": "A car that goes from 0 to 20 m/s in 5.0 s",
+          "b": "An airliner that holds a steady 250 m/s",
+          "c": "A train that goes from 40 to 60 m/s in 40 s",
+          "d": "A frog that goes from 0 to 3.0 m/s in 0.10 s"
         },
-        "key": "c",
+        "key": "d",
         "hint": "For each one, how much does the velocity change, and how long does that take?",
         "replies": {
-          "a": "Not quite. This is the fastest of the four. But its velocity isn't changing. How much does it gain or lose each second?",
-          "b": "Not quite. The train gains a lot of velocity, 20 m/s. But it takes its time. How much does it gain in each second?",
-          "c": "Yes. The frog gains 3.0 m/s in a tenth of a second, which is 3.0 ÷ 0.10 = 30 m/s². The car manages 4.0 m/s² and the train 0.50 m/s². A small change can be a large acceleration if it is quick.",
-          "d": "Not quite. The car ends up moving much faster than some of the others. Work out its change each second, and do the same for the rest."
+          "a": "Not quite. The car ends up moving much faster than some of the others. Work out its change each second, and do the same for the rest.",
+          "b": "Not quite. This is the fastest of the four. But its velocity isn't changing. How much does it gain or lose each second?",
+          "c": "Not quite. The train gains a lot of velocity, 20 m/s. But it takes its time. How much does it gain in each second?",
+          "d": "Yes. The frog gains 3.0 m/s in a tenth of a second, which is 3.0 ÷ 0.10 = 30 m/s². The car manages 4.0 m/s² and the train 0.50 m/s². A small change can be a large acceleration if it is quick."
         }
       }
     },
@@ -135,17 +135,17 @@
         "prompt": "Call east positive. A drone flies east at 6.0 m/s. For 4.0 s it has a steady acceleration of 4.0 m/s² toward the west. What is it doing at the end?",
         "options": {
           "a": "Flying east at 22 m/s",
-          "b": "Hovering at 0 m/s",
+          "b": "Flying west at 10 m/s",
           "c": "Flying east at 10 m/s",
-          "d": "Flying west at 10 m/s"
+          "d": "Hovering at 0 m/s"
         },
-        "key": "d",
+        "key": "b",
         "hint": "Find the total change in velocity first, with its sign. Then add it to the starting velocity.",
         "replies": {
           "a": "Not quite. This adds 16 m/s to the eastward motion. Which way does the acceleration point, and what sign does that give it?",
-          "b": "Not quite. The drone does pass through zero on the way. But the acceleration doesn't switch off there. How much of the 4.0 s is left?",
+          "b": "Yes. The change is −4.0 × 4.0 = −16 m/s, and 6.0 − 16 = −10 m/s. The drone slowed, stopped for an instant after 1.5 s, and then sped up toward the west. The acceleration was the same all along.",
           "c": "Not quite. Work out the change over the 4.0 s first, with its sign. Then add it to +6.0 m/s, and read the sign of the sum.",
-          "d": "Yes. The change is −4.0 × 4.0 = −16 m/s, and 6.0 − 16 = −10 m/s. The drone slowed, stopped for an instant after 1.5 s, and then sped up toward the west. The acceleration was the same all along."
+          "d": "Not quite. The drone does pass through zero on the way. But the acceleration doesn't switch off there. How much of the 4.0 s is left?"
         }
       }
     },
@@ -165,18 +165,18 @@
         "id": "lesson.motion.really_not_accelerating",
         "prompt": "Each of these has a velocity of zero right now. Which one also has an acceleration of zero?",
         "options": {
-          "a": "A bus that has been waiting at a stop for a minute",
+          "a": "A tennis ball that a racket is just about to send back",
           "b": "A gymnast at the lowest point of a trampoline bounce",
-          "c": "A tennis ball that a racket is just about to send back",
-          "d": "A sled that slid up a hill and is about to slide back"
+          "c": "A sled that slid up a hill and is about to slide back",
+          "d": "A bus that has been waiting at a stop for a minute"
         },
-        "key": "a",
+        "key": "d",
         "hint": "For each one, picture the velocity a moment earlier and a moment later.",
         "replies": {
-          "a": "Yes. Its velocity was zero a moment ago and will be zero a moment from now. Nothing is changing, so there is no acceleration. In the other three, a force is still pushing the object back the way it came.",
+          "a": "Not quite. The ball has stopped against the strings. But it arrived moving one way and leaves moving the other. Is its velocity staying the same?",
           "b": "Not quite. The gymnast has stopped going down. But what are they doing a moment later? Compare the velocity just before with the velocity just after.",
-          "c": "Not quite. The ball has stopped against the strings. But it arrived moving one way and leaves moving the other. Is its velocity staying the same?",
-          "d": "Not quite. The sled is still for an instant only. Think about its velocity a moment before and a moment after."
+          "c": "Not quite. The sled is still for an instant only. Think about its velocity a moment before and a moment after.",
+          "d": "Yes. Its velocity was zero a moment ago and will be zero a moment from now. Nothing is changing, so there is no acceleration. In the other three, a force is still pushing the object back the way it came."
         }
       }
     },
@@ -228,17 +228,17 @@
         },
         "prompt": "What is the puck's acceleration at 3 s?",
         "options": {
-          "a": "0 m/s²",
-          "b": "−2 m/s²",
-          "c": "+3 m/s²",
+          "a": "+3 m/s²",
+          "b": "0 m/s²",
+          "c": "−2 m/s²",
           "d": "−1 m/s²"
         },
-        "key": "b",
+        "key": "c",
         "hint": "Write the distance covered in each second, with its sign. Then look at how those numbers change.",
         "replies": {
-          "a": "Not quite. The puck does stop for an instant at 3 s. But look at the second before and the second after. Is its velocity the same in both?",
-          "b": "Yes. From 2 to 3 s the puck moves +1 m, and from 3 to 4 s it moves −1 m. So its average velocity changes from +1 to −1 m/s, one second later. Every other pair of seconds gives the same change, even at the turn.",
-          "c": "Not quite. This is 9 m ÷ 3 s, which is an average velocity for the whole climb. You need a change in velocity, so there is a second round of subtraction to do.",
+          "a": "Not quite. This is 9 m ÷ 3 s, which is an average velocity for the whole climb. You need a change in velocity, so there is a second round of subtraction to do.",
+          "b": "Not quite. The puck does stop for an instant at 3 s. But look at the second before and the second after. Is its velocity the same in both?",
+          "c": "Yes. From 2 to 3 s the puck moves +1 m, and from 3 to 4 s it moves −1 m. So its average velocity changes from +1 to −1 m/s, one second later. Every other pair of seconds gives the same change, even at the turn.",
           "d": "Not quite. That is the average velocity from 3 to 4 s. Now compare it with the velocity in the second before."
         }
       }
@@ -257,18 +257,18 @@
         "id": "lesson.motion.skater_turns",
         "prompt": "A skater glides north at 5 m/s, turns smoothly, and then glides east at 5 m/s. Which way does their average acceleration point during the turn?",
         "options": {
-          "a": "East, the way the skater ends up going",
-          "b": "Northeast, between the old and new directions",
-          "c": "Southeast, because north is lost and east is gained",
-          "d": "It has no direction, because the speed didn't change"
+          "a": "Northeast, between the old and new directions",
+          "b": "It has no direction, because the speed didn't change",
+          "c": "East, the way the skater ends up going",
+          "d": "Southeast, because north is lost and east is gained"
         },
-        "key": "c",
+        "key": "d",
         "hint": "Treat north and east separately. How much of each did the skater have before, and how much after?",
         "replies": {
-          "a": "Not quite. East is where the motion ends up, and some of the change is eastward. But the skater also had some northward velocity at the start. What happened to it?",
-          "b": "Not quite. That is the average of the two velocities. Acceleration is about the difference between them. Was northward velocity gained or lost?",
-          "c": "Yes. The skater has to lose 5 m/s of north, which is a change toward the south, and gain 5 m/s of east. Together those point southeast. Acceleration follows the change, not the motion.",
-          "d": "Not quite. The speed is the same before and after, and that is worth noticing. But velocity includes direction, and the direction changed."
+          "a": "Not quite. That is the average of the two velocities. Acceleration is about the difference between them. Was northward velocity gained or lost?",
+          "b": "Not quite. The speed is the same before and after, and that is worth noticing. But velocity includes direction, and the direction changed.",
+          "c": "Not quite. East is where the motion ends up, and some of the change is eastward. But the skater also had some northward velocity at the start. What happened to it?",
+          "d": "Yes. The skater has to lose 5 m/s of north, which is a change toward the south, and gain 5 m/s of east. Together those point southeast. Acceleration follows the change, not the motion."
         }
       }
     }
@@ -316,17 +316,17 @@
         "prompt": "What is the train doing over this minute?",
         "options": {
           "a": "It speeds up all the way, but by less and less each second",
-          "b": "It speeds up at first, and then slows down after 20 s",
-          "c": "It slows down all the way, and has nearly stopped by 60 s",
-          "d": "It moves at a nearly steady speed for the whole minute"
+          "b": "It moves at a nearly steady speed for the whole minute",
+          "c": "It speeds up at first, and then slows down after 20 s",
+          "d": "It slows down all the way, and has nearly stopped by 60 s"
         },
         "key": "a",
         "hint": "What are the units of the numbers? Ask what each one does to the velocity during one second.",
         "replies": {
           "a": "Yes. Every reading is positive, the same direction as the motion, so each second still adds some velocity. Only the amount added is shrinking. The train is fastest at 60 s, when its acceleration is smallest.",
-          "b": "Not quite. The numbers do fall after the first reading. But they are accelerations. What sign would one need for the train to lose speed?",
-          "c": "Not quite. This reads the table as if it showed speeds. What does a reading of 0.05 m/s² add to the velocity each second?",
-          "d": "Not quite. The speed does become nearly steady toward the end. But what do the earlier, larger readings do to it?"
+          "b": "Not quite. The speed does become nearly steady toward the end. But what do the earlier, larger readings do to it?",
+          "c": "Not quite. The numbers do fall after the first reading. But they are accelerations. What sign would one need for the train to lose speed?",
+          "d": "Not quite. This reads the table as if it showed speeds. What does a reading of 0.05 m/s² add to the velocity each second?"
         }
       }
     },
@@ -340,17 +340,17 @@
         "prompt": "A salmon leaps out of a river in a long arc and lands farther upstream. Ignore air resistance. What are its velocity and acceleration at the top of the arc?",
         "options": {
           "a": "Both are zero for an instant",
-          "b": "Velocity is zero, and acceleration is downward",
+          "b": "Velocity is forward, and acceleration is downward",
           "c": "Velocity is forward, and acceleration is forward",
-          "d": "Velocity is forward, and acceleration is downward"
+          "d": "Velocity is zero, and acceleration is downward"
         },
-        "key": "d",
+        "key": "b",
         "hint": "Split the motion in two: along the river, and up and down. Which part is zero at the top, and which part does gravity change?",
         "replies": {
           "a": "Not quite. This would be half right for a leap straight up. But this fish lands farther along. Which part of its motion never stopped?",
-          "b": "Not quite. This treats the top of an arc like the top of a straight leap. Picture the fish halfway along its path. Does it stop in midair?",
+          "b": "Yes. Only the up-and-down part of its velocity is zero at the top. Gravity changes that part and leaves the forward part alone. So the velocity points forward while the acceleration points straight down.",
           "c": "Not quite. This has the acceleration follow the motion. Acceleration follows the change in velocity. Which force acts on the fish in the air, and what does it change?",
-          "d": "Yes. Only the up-and-down part of its velocity is zero at the top. Gravity changes that part and leaves the forward part alone. So the velocity points forward while the acceleration points straight down."
+          "d": "Not quite. This treats the top of an arc like the top of a straight leap. Picture the fish halfway along its path. Does it stop in midair?"
         }
       }
     }

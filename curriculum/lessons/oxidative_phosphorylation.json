@@ -90,16 +90,16 @@
         "id": "lesson.oxidative_phosphorylation.follow_the_electrons",
         "prompt": "A mitochondrion passes 1,000 electrons from NADH down its chain and makes ATP. How many of those electrons pass through ATP synthase, and where do they end up?",
         "options": {
-          "a": "None of them, and they end up in water",
-          "b": "All of them, and they end up in ATP",
+          "a": "All of them, and they end up in ATP",
+          "b": "None of them, and they end up in water",
           "c": "All of them, and they end up in water",
           "d": "None of them, and they end up in ATP"
         },
-        "key": "a",
+        "key": "b",
         "hint": "Which machine handles electrons, and which one handles protons?",
         "replies": {
-          "a": "Yes. The electrons stay in the chain until oxygen takes them. The oxygen then picks up H⁺ and becomes water. Only protons pass through ATP synthase.",
-          "b": "Not quite. ATP synthase adds a phosphate to ADP. Does that step need electrons? What takes them at the end of the chain?",
+          "a": "Not quite. ATP synthase adds a phosphate to ADP. Does that step need electrons? What takes them at the end of the chain?",
+          "b": "Yes. The electrons stay in the chain until oxygen takes them. The oxygen then picks up H⁺ and becomes water. Only protons pass through ATP synthase.",
           "c": "Not quite. What is it that flows through ATP synthase?",
           "d": "Not quite. ATP synthase adds a phosphate to ADP. Does that step need electrons? What is waiting at the end of the chain?"
         }
@@ -220,18 +220,18 @@
         "scenario": "Mitochondria from two animals use only NADH, and they use oxygen at the same speed. Their pumps work equally well, and both gradients are steady. Each minute, sample A makes 250 ATP and sample B makes 150.",
         "prompt": "How do protons return in B, compared with A?",
         "options": {
-          "a": "As many return each minute in B, but more of them leak",
-          "b": "Fewer return each minute in B, because it makes less ATP",
+          "a": "Fewer return each minute in B, because it makes less ATP",
+          "b": "More return each minute in B, because a leak adds to the total",
           "c": "As many return each minute in B, and as many of them leak",
-          "d": "More return each minute in B, because a leak adds to the total"
+          "d": "As many return each minute in B, but more of them leak"
         },
-        "key": "a",
+        "key": "d",
         "hint": "Which measurement shows all the protons that return?",
         "replies": {
-          "a": "Yes. Equal oxygen use means equal pumping, and so equal return. B makes less ATP, so more of its protons must leak back.",
-          "b": "Not quite. ATP shows only one of the two ways back. Which measurement shows the total?",
+          "a": "Not quite. ATP shows only one of the two ways back. Which measurement shows the total?",
+          "b": "Not quite. Then more would have to be pumped. What would that do to oxygen use?",
           "c": "Not quite. Then as many would be left for ATP synthase. Would the two samples make different amounts of ATP?",
-          "d": "Not quite. Then more would have to be pumped. What would that do to oxygen use?"
+          "d": "Yes. Equal oxygen use means equal pumping, and so equal return. B makes less ATP, so more of its protons must leak back."
         }
       }
     }
@@ -254,18 +254,18 @@
         "scenario": "In a mutant, complex I passes electrons from NADH to the next carrier as usual but pumps no protons. Everything else works normally, and no protons leak. Complex I normally pumps 4 of the 10 protons for each NADH.",
         "prompt": "What happens for each NADH used?",
         "options": {
-          "a": "Less oxygen is used, and less ATP is made",
+          "a": "The same oxygen is used, and 2.5 ATP are made",
           "b": "The same oxygen is used, and 1.5 ATP are made",
-          "c": "The same oxygen is used, and 2.5 ATP are made",
-          "d": "No oxygen is used, and no ATP is made"
+          "c": "No oxygen is used, and no ATP is made",
+          "d": "Less oxygen is used, and less ATP is made"
         },
         "key": "b",
         "hint": "Treat electrons and protons as two separate counts.",
         "replies": {
-          "a": "Not quite. Count the electrons that reach oxygen. Did any get lost on the way?",
+          "a": "Not quite. 2.5 ATP takes 10 protons. How many are pumped here?",
           "b": "Yes. Each NADH still sends two electrons to oxygen. But only 6 protons are pumped, and 6 ÷ 4 = 1.5, compared with 2.5 normally.",
-          "c": "Not quite. 2.5 ATP takes 10 protons. How many are pumped here?",
-          "d": "Not quite. That would happen if the electrons were stuck. Does this mutant stop them from moving on?"
+          "c": "Not quite. That would happen if the electrons were stuck. Does this mutant stop them from moving on?",
+          "d": "Not quite. Count the electrons that reach oxygen. Did any get lost on the way?"
         }
       }
     },
@@ -280,17 +280,17 @@
         "scenario": "A cell uses only NADH and makes 100 ATP each second in its mitochondria, which takes 400 protons. Another 100 protons leak back each second. Then the membrane changes, and 300 leak back. The cell still makes 100 ATP each second. The pumps are unchanged, and the gradient is steady both times.",
         "prompt": "How does its oxygen use change?",
         "options": {
-          "a": "It stays the same, because the ATP made is the same",
+          "a": "It triples, because three times as many protons leak",
           "b": "It falls by 40%, because fewer protons are left for ATP",
-          "c": "It triples, because three times as many protons leak",
+          "c": "It stays the same, because the ATP made is the same",
           "d": "It rises by 40%, because 700 protons must be pumped, not 500"
         },
         "key": "d",
         "hint": "Add up both ways back to find the total pumped, before and after.",
         "replies": {
-          "a": "Not quite. ATP is only one of the two ways protons return. What has to happen to replace the ones that leak?",
+          "a": "Not quite. The leak did triple. But it is only part of the total. What is the total before and after?",
           "b": "Not quite. The cell still makes 100 ATP each second. So how many protons must be pumped in total now?",
-          "c": "Not quite. The leak did triple. But it is only part of the total. What is the total before and after?",
+          "c": "Not quite. ATP is only one of the two ways protons return. What has to happen to replace the ones that leak?",
           "d": "Yes. Before, 400 + 100 = 500. After, 400 + 300 = 700. Each NADH still pumps 10, so the cell needs 40% more NADH and oxygen for the same ATP."
         }
       }

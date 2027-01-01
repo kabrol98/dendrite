@@ -86,18 +86,18 @@
         "id": "lesson.reproductive_system.without_ovaries",
         "prompt": "The ovaries of some rats have been removed, and the lining of each rat’s uterus has become thin. Which daily injection would make the lining thicken?",
         "options": {
-          "a": "GnRH",
+          "a": "Estrogen",
           "b": "FSH",
-          "c": "LH",
-          "d": "Estrogen"
+          "c": "GnRH",
+          "d": "LH"
         },
-        "key": "d",
+        "key": "a",
         "hint": "One link of the chain is gone. Which injection acts after that link?",
         "replies": {
-          "a": "Not quite. GnRH is the start of the chain, and the pituitary would answer it. But follow the message on from there. Who should pass it along next?",
+          "a": "Yes. The lining responds to estrogen itself, wherever it comes from. The other three all need an ovary to pass the message on.",
           "b": "Not quite. FSH would reach the blood. But which organ does it act on, and is that organ still there?",
-          "c": "Not quite. LH does lead to more hormone that the lining responds to, as long as something makes that hormone. What is missing in these rats?",
-          "d": "Yes. The lining responds to estrogen itself, wherever it comes from. The other three all need an ovary to pass the message on."
+          "c": "Not quite. GnRH is the start of the chain, and the pituitary would answer it. But follow the message on from there. Who should pass it along next?",
+          "d": "Not quite. LH does lead to more hormone that the lining responds to, as long as something makes that hormone. What is missing in these rats?"
         }
       }
     },
@@ -124,16 +124,16 @@
         "prompt": "A person who isn’t taking any hormones gives a blood sample every two days for a whole cycle. Estrogen rises and falls. Progesterone stays very low from start to finish. What most likely didn’t happen in this cycle?",
         "options": {
           "a": "Growth of a follicle, because follicles make progesterone",
-          "b": "Ovulation, because the corpus luteum forms only after it",
-          "c": "Release of FSH, because FSH carries progesterone to the uterus",
+          "b": "Release of FSH, because FSH carries progesterone to the uterus",
+          "c": "Ovulation, because the corpus luteum forms only after it",
           "d": "Thickening of the lining, because the lining makes progesterone"
         },
-        "key": "b",
+        "key": "c",
         "hint": "Which structure would have made the progesterone, and what has to happen before it can exist?",
         "replies": {
           "a": "Not quite. Look at the estrogen. It rose, so what must have been growing in the ovary?",
-          "b": "Yes. Estrogen shows that follicles grew. But with no ovulation there is no corpus luteum, and so no large rise in progesterone.",
-          "c": "Not quite. FSH is a separate hormone, made in the pituitary. And follicles did grow here. Which part of the ovary makes a lot of progesterone?",
+          "b": "Not quite. FSH is a separate hormone, made in the pituitary. And follicles did grow here. Which part of the ovary makes a lot of progesterone?",
+          "c": "Yes. Estrogen shows that follicles grew. But with no ovulation there is no corpus luteum, and so no large rise in progesterone.",
           "d": "Not quite. The lining responds to hormones from the ovary. Which part of the ovary is the main source of this one?"
         }
       }
@@ -186,17 +186,17 @@
         },
         "prompt": "What do these results say about the lining?",
         "options": {
-          "a": "It is shed when the corpus luteum is gone, whatever the blood contains",
-          "b": "It is shed about 28 days after the last period, whatever the blood contains",
-          "c": "It stayed in place while progesterone was high, whatever its source",
+          "a": "It is shed about 28 days after the last period, whatever the blood contains",
+          "b": "It stayed in place while progesterone was high, whatever its source",
+          "c": "It is shed when the corpus luteum is gone, whatever the blood contains",
           "d": "It stays as long as the pituitary is active, whatever the ovary does"
         },
-        "key": "c",
+        "key": "b",
         "hint": "Find what was the same in both groups on day 28, and what was different.",
         "replies": {
-          "a": "Not quite. The corpus luteum was gone by day 28 in both groups. Did both groups shed the lining?",
-          "b": "Not quite. Day 28 came for both groups. What was happening to the lining in the second one?",
-          "c": "Yes. Both groups lost the corpus luteum and reached the same day. Only progesterone differed, and only the group where it fell shed the lining. The corpus luteum matters because it is the usual source.",
+          "a": "Not quite. Day 28 came for both groups. What was happening to the lining in the second one?",
+          "b": "Yes. Both groups lost the corpus luteum and reached the same day. Only progesterone differed, and only the group where it fell shed the lining. The corpus luteum matters because it is the usual source.",
+          "c": "Not quite. The corpus luteum was gone by day 28 in both groups. Did both groups shed the lining?",
           "d": "Not quite. The table doesn’t show what the pituitary was doing. Use what was measured. Which row and column separate the two groups?"
         }
       }
@@ -236,18 +236,18 @@
         },
         "prompt": "In which of them is the ovary getting a strong signal but not answering it?",
         "options": {
-          "a": "Person 1, because the pituitary is calling but estrogen stays low",
-          "b": "Person 2, because low FSH shows that the ovary has used it up",
+          "a": "Person 2, because low FSH shows that the ovary has used it up",
+          "b": "Neither, because low estrogen always means that the signal is missing",
           "c": "Both, because estrogen is the ovary’s answer and it is low in both",
-          "d": "Neither, because low estrogen always means that the signal is missing"
+          "d": "Person 1, because the pituitary is calling but estrogen stays low"
         },
-        "key": "a",
+        "key": "d",
         "hint": "FSH is the signal and estrogen is the answer. Read both for each person.",
         "replies": {
-          "a": "Yes. Low estrogen has taken the brake off, and FSH is high, as it should be. So the signal is being sent, and the ovary isn’t responding. In person 2 the signal itself is missing.",
-          "b": "Not quite. An organ doesn’t use up a hormone in that way. Who releases FSH, and is it releasing much in person 2?",
+          "a": "Not quite. An organ doesn’t use up a hormone in that way. Who releases FSH, and is it releasing much in person 2?",
+          "b": "Not quite. Low estrogen is what you would see if the signal were missing, and also if the ovary couldn’t respond. Which row tells these apart?",
           "c": "Not quite. The answer is missing in both, that’s right. But was the question asked in both? Check the other row.",
-          "d": "Not quite. Low estrogen is what you would see if the signal were missing, and also if the ovary couldn’t respond. Which row tells these apart?"
+          "d": "Yes. Low estrogen has taken the brake off, and FSH is high, as it should be. So the signal is being sent, and the ovary isn’t responding. In person 2 the signal itself is missing."
         }
       }
     }
@@ -270,18 +270,18 @@
         "scenario": "From the first day of a cycle, a volunteer takes two drugs. One stops the pituitary from detecting GnRH, so it releases almost no FSH or LH. The other is a skin patch that puts a steady, normal amount of estrogen into the blood.",
         "prompt": "After two weeks, what is most likely?",
         "options": {
-          "a": "The lining has thickened, and there has been no ovulation",
+          "a": "The lining is still thin, and ovulation has come as usual",
           "b": "The lining has thickened, and ovulation has come as usual",
           "c": "The lining is still thin, and there has been no ovulation",
-          "d": "The lining is still thin, and ovulation has come as usual"
+          "d": "The lining has thickened, and there has been no ovulation"
         },
-        "key": "a",
+        "key": "d",
         "hint": "Handle the uterus and the ovary separately. What does each one respond to?",
         "replies": {
-          "a": "Yes. The patch stands in for the ovary’s estrogen, so the lining responds. Ovulation needs the pituitary’s LH, and nothing in the patch replaces that.",
+          "a": "Not quite. Take the links one at a time. What does the lining need, and what does the ovary need? Which of the two does this person have?",
           "b": "Not quite. Take the lining and the ovary separately. Which hormone triggers ovulation, and where would it come from here?",
           "c": "Not quite. Take the lining and the ovary separately. Which hormone makes the lining grow, and by what routes could it get into the blood here?",
-          "d": "Not quite. Take the links one at a time. What does the lining need, and what does the ovary need? Which of the two does this person have?"
+          "d": "Yes. The patch stands in for the ovary’s estrogen, so the lining responds. Ovulation needs the pituitary’s LH, and nothing in the patch replaces that."
         }
       }
     },
@@ -296,18 +296,18 @@
         "scenario": "Researchers move a small piece of the lining of a monkey’s uterus to a place under the skin of her belly. Blood vessels grow into it, but no nerves do. Her ovaries and uterus work normally, and her cycle is like a human one.",
         "prompt": "What does the moved piece do during her next cycle?",
         "options": {
-          "a": "It stays thin, because the ovaries send their signal only to the uterus",
-          "b": "It thickens and then stays thick, because the corpus luteum is too far away",
-          "c": "It thickens whenever FSH rises, because it now answers the pituitary directly",
-          "d": "It thickens and breaks down in step with the uterus, as both get the same blood"
+          "a": "It thickens and then stays thick, because the corpus luteum is too far away",
+          "b": "It thickens whenever FSH rises, because it now answers the pituitary directly",
+          "c": "It thickens and breaks down in step with the uterus, as both get the same blood",
+          "d": "It stays thin, because the ovaries send their signal only to the uterus"
         },
-        "key": "d",
+        "key": "c",
         "hint": "How does the ovary’s message travel to the lining of the uterus?",
         "replies": {
-          "a": "Not quite. The ovaries don’t aim their hormones at one organ. What carries those hormones, and does it reach this piece?",
-          "b": "Not quite. Distance doesn’t matter to something carried in the blood. What happens to progesterone when the corpus luteum breaks down?",
-          "c": "Not quite. Moving the tissue doesn’t change which hormones it responds to. Which organ do FSH and LH act on?",
-          "d": "Yes. Estrogen and progesterone travel in the blood, so they reach the moved piece too. It thickens as they rise, and it breaks down when progesterone falls."
+          "a": "Not quite. Distance doesn’t matter to something carried in the blood. What happens to progesterone when the corpus luteum breaks down?",
+          "b": "Not quite. Moving the tissue doesn’t change which hormones it responds to. Which organ do FSH and LH act on?",
+          "c": "Yes. Estrogen and progesterone travel in the blood, so they reach the moved piece too. It thickens as they rise, and it breaks down when progesterone falls.",
+          "d": "Not quite. The ovaries don’t aim their hormones at one organ. What carries those hormones, and does it reach this piece?"
         }
       }
     }

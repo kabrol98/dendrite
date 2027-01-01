@@ -97,18 +97,18 @@
         "id": "lesson.forces.forces_on_the_cord",
         "prompt": "A lamp hangs at rest from a ceiling by a cord. The cord is so light that you can ignore its own weight. Which forces act on the cord?",
         "options": {
-          "a": "The ceiling's pull up and Earth's pull on the lamp",
-          "b": "The ceiling's pull up and the lamp's pull down",
-          "c": "The lamp's pull down, and no force from the ceiling",
-          "d": "The ceiling's pull, the lamp's pull and the lamp's weight"
+          "a": "The ceiling's pull up and the lamp's pull down",
+          "b": "The lamp's pull down, and no force from the ceiling",
+          "c": "The ceiling's pull, the lamp's pull and the lamp's weight",
+          "d": "The ceiling's pull up and Earth's pull on the lamp"
         },
-        "key": "b",
+        "key": "a",
         "hint": "Draw a circle around the cord alone. What touches it?",
         "replies": {
-          "a": "Not quite. The ceiling does pull on the cord. But read the second force again: Earth pulls on what? Which object that touches the cord pulls it down?",
-          "b": "Yes. The cord touches two things, and each one pulls on it. Its own weight is small enough to ignore. Earth's pull on the lamp acts on the lamp, and the lamp then pulls the cord. The sizes match here, but they are different forces on different objects.",
-          "c": "Not quite. If that were the only force, the cord would drop. What else is it attached to?",
-          "d": "Not quite. Take each force in turn and ask which object it acts on. Does every one of these act on the cord?"
+          "a": "Yes. The cord touches two things, and each one pulls on it. Its own weight is small enough to ignore. Earth's pull on the lamp acts on the lamp, and the lamp then pulls the cord. The sizes match here, but they are different forces on different objects.",
+          "b": "Not quite. If that were the only force, the cord would drop. What else is it attached to?",
+          "c": "Not quite. Take each force in turn and ask which object it acts on. Does every one of these act on the cord?",
+          "d": "Not quite. The ceiling does pull on the cord. But read the second force again: Earth pulls on what? Which object that touches the cord pulls it down?"
         }
       }
     },
@@ -132,18 +132,18 @@
         "id": "lesson.forces.gliding_submarine",
         "prompt": "A 2.0 kg toy submarine glides forward underwater. The water drags it backward with 10 N, and its propeller pushes it forward. Its acceleration is 3.0 m/s² backward. How hard does the propeller push? The up and down forces cancel.",
         "options": {
-          "a": "6.0 N",
+          "a": "4.0 N",
           "b": "10 N",
           "c": "16 N",
-          "d": "4.0 N"
+          "d": "6.0 N"
         },
-        "key": "d",
+        "key": "a",
         "hint": "Find the net force first, with its direction. Then ask which two forces add up to it.",
         "replies": {
-          "a": "Not quite. This is the size of the net force, 2.0 × 3.0. But the net force is what two pushes leave over. Which two?",
+          "a": "Yes. Net force: 2.0 × 3.0 = 6.0 N backward. The drag is 10 N backward, so the propeller must take away 4.0 N of it. The submarine still moves forward, but it is slowing down. The net force tells you how the motion changes, not which way it goes.",
           "b": "Not quite. This push would balance the drag exactly. What would the acceleration be then?",
           "c": "Not quite. Test it: with 16 N forward and 10 N backward, which way would the net force point?",
-          "d": "Yes. Net force: 2.0 × 3.0 = 6.0 N backward. The drag is 10 N backward, so the propeller must take away 4.0 N of it. The submarine still moves forward, but it is slowing down. The net force tells you how the motion changes, not which way it goes."
+          "d": "Not quite. This is the size of the net force, 2.0 × 3.0. But the net force is what two pushes leave over. Which two?"
         }
       }
     },
@@ -161,18 +161,18 @@
         "id": "lesson.forces.pigeon_on_a_railing",
         "prompt": "A pigeon sits still on a railing. The railing pushes up on the pigeon. What is the third-law partner of that push?",
         "options": {
-          "a": "The pigeon's push down on the railing",
-          "b": "Earth's gravity pulling down on the pigeon",
-          "c": "The pigeon's gravity pulling up on Earth",
-          "d": "The ground's push up on the railing's posts"
+          "a": "The pigeon's gravity pulling up on Earth",
+          "b": "The ground's push up on the railing's posts",
+          "c": "The pigeon's push down on the railing",
+          "d": "Earth's gravity pulling down on the pigeon"
         },
-        "key": "a",
+        "key": "c",
         "hint": "Say the force as “X pushes Y.” Then swap X and Y.",
         "replies": {
-          "a": "Yes. Swap the names: “railing pushes pigeon” becomes “pigeon pushes railing.” Earth's pull on the pigeon happens to be the same size here, but it is a different kind of force, and it acts on the same bird.",
-          "b": "Not quite. These two forces are equal, and they are the reason the bird stays still. But count the objects. Which object do both of them act on?",
-          "c": "Not quite. This is the partner of a different force, Earth's pull on the pigeon. Start from the railing's push and swap those two names.",
-          "d": "Not quite. This force helps hold up the railing. But neither of its objects is the pigeon. Which two objects are in the push you started with?"
+          "a": "Not quite. This is the partner of a different force, Earth's pull on the pigeon. Start from the railing's push and swap those two names.",
+          "b": "Not quite. This force helps hold up the railing. But neither of its objects is the pigeon. Which two objects are in the push you started with?",
+          "c": "Yes. Swap the names: “railing pushes pigeon” becomes “pigeon pushes railing.” Earth's pull on the pigeon happens to be the same size here, but it is a different kind of force, and it acts on the same bird.",
+          "d": "Not quite. These two forces are equal, and they are the reason the bird stays still. But count the objects. Which object do both of them act on?"
         }
       }
     },
@@ -212,18 +212,18 @@
         },
         "prompt": "As the drone starts to climb, how hard does it push down on the air, and what is the net force on it? Ignore air drag.",
         "options": {
-          "a": "20 N, and the net force is 6 N upward",
-          "b": "26 N, and the net force is zero",
+          "a": "46 N, and the net force is 26 N upward",
+          "b": "20 N, and the net force is 6 N upward",
           "c": "26 N, and the net force is 6 N upward",
-          "d": "46 N, and the net force is 26 N upward"
+          "d": "26 N, and the net force is zero"
         },
         "key": "c",
         "hint": "Two separate questions. For the first, swap the names. For the second, list only the forces on the drone.",
         "replies": {
-          "a": "Not quite. This has the drone pushing on the air with only its weight. What is the partner of the drone's push, and how large is that?",
-          "b": "Not quite. This lets a third-law pair cancel. But the drone's push acts on the air, not on the drone. Which two forces act on the drone?",
+          "a": "Not quite. This adds the weight to the air's push. But the weight acts on the drone, not on the air. What does the third law say about drone and air?",
+          "b": "Not quite. This has the drone pushing on the air with only its weight. What is the partner of the drone's push, and how large is that?",
           "c": "Yes. The drone's push and the air's push are partners, so both are 26 N. On the drone, the air pushes up with 26 N and Earth pulls down with 20 N, which leaves 6 N. That is what speeds the drone upward.",
-          "d": "Not quite. This adds the weight to the air's push. But the weight acts on the drone, not on the air. What does the third law say about drone and air?"
+          "d": "Not quite. This lets a third-law pair cancel. But the drone's push acts on the air, not on the drone. Which two forces act on the drone?"
         }
       }
     },
@@ -244,18 +244,18 @@
         "id": "lesson.forces.dog_and_leash",
         "prompt": "A dog on a level lawn pulls its owner, whose shoes slide over the grass. Both speed up in the dog's direction. The leash is level and very light. What makes this happen?",
         "options": {
-          "a": "The dog pulls the owner harder than the owner pulls the dog",
-          "b": "The pulls are equal, but the dog's pull acts first",
-          "c": "The pulls are equal, and friction from the ground is larger on the owner",
-          "d": "The pulls are equal, and friction from the ground is larger on the dog"
+          "a": "The pulls are equal, and friction from the ground is larger on the dog",
+          "b": "The pulls are equal, and friction from the ground is larger on the owner",
+          "c": "The pulls are equal, but the dog's pull acts first",
+          "d": "The dog pulls the owner harder than the owner pulls the dog"
         },
-        "key": "d",
+        "key": "a",
         "hint": "Take the dog first. Which two level forces act on it, and which must be larger? Then do the same for the owner.",
         "replies": {
-          "a": "Not quite. It looks that way. But a light leash pulls equally on both ends. So look for other level forces. What else pushes on the dog, and on the owner?",
-          "b": "Not quite. Both pulls appear and change together, so neither one gets a head start. What else, besides the leash, pushes on each of them?",
-          "c": "Not quite. Take the dog alone. For it to speed up forward, what must be true of the level forces on it?",
-          "d": "Yes. Friction pushes the dog forward by more than the leash holds it back. On the sliding owner, friction points backward, and it is smaller than the leash's pull. So the net force on each points the dog's way."
+          "a": "Yes. Friction pushes the dog forward by more than the leash holds it back. On the sliding owner, friction points backward, and it is smaller than the leash's pull. So the net force on each points the dog's way.",
+          "b": "Not quite. Take the dog alone. For it to speed up forward, what must be true of the level forces on it?",
+          "c": "Not quite. Both pulls appear and change together, so neither one gets a head start. What else, besides the leash, pushes on each of them?",
+          "d": "Not quite. It looks that way. But a light leash pulls equally on both ends. So look for other level forces. What else pushes on the dog, and on the owner?"
         }
       }
     }
@@ -279,17 +279,17 @@
         "prompt": "What does the scale read while the second magnet is held there?",
         "options": {
           "a": "2.5 N",
-          "b": "1.5 N",
+          "b": "5.0 N",
           "c": "2.0 N",
-          "d": "5.0 N"
+          "d": "1.5 N"
         },
-        "key": "b",
+        "key": "d",
         "hint": "Which force does the upper magnet exert on the lower one? Swap the names to find it.",
         "replies": {
           "a": "Not quite. This adds the 0.5 N to the scale. Which way does the upper magnet pull the lower one?",
-          "b": "Yes. The lower magnet pulls the upper one down with 0.5 N, so the upper one pulls the lower one up with 0.5 N. The scale then has to hold up only 2.0 − 0.5 = 1.5 N. The hand carries the rest.",
+          "b": "Not quite. This puts both magnets' weights on the scale. What holds up the second one?",
           "c": "Not quite. The magnets don't touch. But does a pull need contact? What does the third law say about the 0.5 N?",
-          "d": "Not quite. This puts both magnets' weights on the scale. What holds up the second one?"
+          "d": "Yes. The lower magnet pulls the upper one down with 0.5 N, so the upper one pulls the lower one up with 0.5 N. The scale then has to hold up only 2.0 − 0.5 = 1.5 N. The hand carries the rest."
         }
       }
     },
@@ -302,18 +302,18 @@
         "id": "lesson.forces.parcel_in_a_van",
         "prompt": "A parcel lies on the flat floor of a van and touches nothing else. The van speeds up forward, and the parcel speeds up with it without sliding. Ignore the air. Which force speeds the parcel up?",
         "options": {
-          "a": "The engine's push on the parcel, pointing forward",
-          "b": "The parcel's own push, from its tendency to keep moving",
+          "a": "The parcel's own push, from its tendency to keep moving",
+          "b": "No force, because the parcel isn't moving in the van",
           "c": "Friction from the van floor, pointing forward",
-          "d": "No force, because the parcel isn't moving in the van"
+          "d": "The engine's push on the parcel, pointing forward"
         },
         "key": "c",
         "hint": "Which way does the parcel accelerate, as seen from the road? What touches it that could push it that way?",
         "replies": {
-          "a": "Not quite. The engine is the reason the van speeds up. But does it touch the parcel? List what does.",
-          "b": "Not quite. An object's tendency to keep its velocity isn't a force, and it wouldn't change the velocity. Every force needs another object. Which one touches the parcel?",
+          "a": "Not quite. An object's tendency to keep its velocity isn't a force, and it wouldn't change the velocity. Every force needs another object. Which one touches the parcel?",
+          "b": "Not quite. The parcel stays put as seen from inside. But seen from the road, its velocity is changing. What does that need?",
           "c": "Yes. The floor is the only thing touching the parcel, and friction is the only push it can give along the floor. Without it, the van would slide out from under the parcel. Friction opposes sliding, and here that means carrying the parcel along.",
-          "d": "Not quite. The parcel stays put as seen from inside. But seen from the road, its velocity is changing. What does that need?"
+          "d": "Not quite. The engine is the reason the van speeds up. But does it touch the parcel? List what does."
         }
       }
     }

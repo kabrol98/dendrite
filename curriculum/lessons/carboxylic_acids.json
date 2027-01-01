@@ -145,18 +145,18 @@
         "scenario": "In a sample of propanoic acid, the OH oxygen is ¹⁸O and the C=O oxygen is ordinary. A base takes the proton from every molecule. No oxygen atoms are gained or lost.",
         "prompt": "Acid is then added, and a proton comes back. Where is the heavy oxygen now?",
         "options": {
-          "a": "In the OH group of every molecule",
-          "b": "In the C=O group of every molecule",
-          "c": "In C=O in half the molecules, OH in the rest",
-          "d": "In water, because the base removed the OH"
+          "a": "In C=O in half the molecules, OH in the rest",
+          "b": "In the OH group of every molecule",
+          "c": "In water, because the base removed the OH",
+          "d": "In the C=O group of every molecule"
         },
-        "key": "c",
+        "key": "a",
         "hint": "Look at the ion in the middle. Can the returning proton tell its two oxygens apart?",
         "replies": {
-          "a": "Not quite. It started there. But picture the ion, once the proton is gone. Is anything left to mark the oxygen that lost it?",
-          "b": "Not quite. That would need the proton to choose the ordinary oxygen each time. What would make it prefer one?",
-          "c": "Yes. In the ion, the two oxygens are equal, so the proton lands on either one. The heavy oxygen hasn’t moved. The bonds around it have.",
-          "d": "Not quite. A base takes H⁺ and nothing more. Both oxygens stay on the carbon."
+          "a": "Yes. In the ion, the two oxygens are equal, so the proton lands on either one. The heavy oxygen hasn’t moved. The bonds around it have.",
+          "b": "Not quite. It started there. But picture the ion, once the proton is gone. Is anything left to mark the oxygen that lost it?",
+          "c": "Not quite. A base takes H⁺ and nothing more. Both oxygens stay on the carbon.",
+          "d": "Not quite. That would need the proton to choose the ordinary oxygen each time. What would make it prefer one?"
         }
       }
     },
@@ -179,17 +179,17 @@
         "prompt": "One mole of NaOH is added to one mole of this compound, cold. What is the main product?",
         "options": {
           "a": "⁻O₂C–CH₂–CH₂–CO₂CH₃, with the ester unchanged",
-          "b": "HO₂C–CH₂–CH₂–CO₂⁻, with CH₃OH set free",
-          "c": "⁻O₂C–CH₂–CH₂–CO₂⁻, with CH₃OH set free",
-          "d": "HO–CO–CH₂–CH₂–CO–OH, with CH₃O⁻ set free"
+          "b": "⁻O₂C–CH₂–CH₂–CO₂⁻, with CH₃OH set free",
+          "c": "HO–CO–CH₂–CH₂–CO–OH, with CH₃O⁻ set free",
+          "d": "HO₂C–CH₂–CH₂–CO₂⁻, with CH₃OH set free"
         },
         "key": "a",
         "hint": "There is only one hydroxide for each molecule. What are its two possible targets, and which one is quicker to react?",
         "replies": {
           "a": "Yes. The one hydroxide is used up on the proton, long before it could attack the ester. To break the ester as well, you would need more NaOH and usually some heat.",
-          "b": "Not quite. Hydroxide can attack an ester, and that is how soap is made. But what else in this molecule would it meet, and which reaction is faster?",
-          "c": "Not quite. That changes both ends. Count how much hydroxide each end would use up, and compare it with how much was added.",
-          "d": "Not quite. Here hydroxide attacks a carbon while a free CO₂H group sits in the same molecule. Could those two exist side by side for long?"
+          "b": "Not quite. That changes both ends. Count how much hydroxide each end would use up, and compare it with how much was added.",
+          "c": "Not quite. Here hydroxide attacks a carbon while a free CO₂H group sits in the same molecule. Could those two exist side by side for long?",
+          "d": "Not quite. Hydroxide can attack an ester, and that is how soap is made. But what else in this molecule would it meet, and which reaction is faster?"
         }
       }
     },
@@ -230,17 +230,17 @@
         "prompt": "What is the white solid?",
         "options": {
           "a": "An amide, held together by a new C–N bond",
-          "b": "A salt, made of a carboxylate and an ammonium ion",
+          "b": "An ester, formed by two molecules of the acid",
           "c": "A mixture of the acid and the amine, unchanged",
-          "d": "An ester, formed by two molecules of the acid"
+          "d": "A salt, made of a carboxylate and an ammonium ion"
         },
-        "key": "b",
+        "key": "d",
         "hint": "Use the second result first. What must be in the water for a current to flow?",
         "replies": {
           "a": "Not quite. An amide has no charge, so it wouldn’t carry a current. Its C–N bond also wouldn’t come apart in cold acid within seconds.",
-          "b": "Yes. The amine took the proton, so both partners are now ions: C₆H₅CO₂⁻ and CH₃CH₂CH₂NH₃⁺. Ions carry current. HCl gives the proton back to the carboxylate, and the acid returns.",
+          "b": "Not quite. Two acid molecules that lose water give an anhydride. Neither that nor an ester has a charge. Would the solution carry a current?",
           "c": "Not quite. Something did change: the mixture grew warm, and a new solid formed. Which atom can move from one molecule to the other most easily?",
-          "d": "Not quite. Two acid molecules that lose water give an anhydride. Neither that nor an ester has a charge. Would the solution carry a current?"
+          "d": "Yes. The amine took the proton, so both partners are now ions: C₆H₅CO₂⁻ and CH₃CH₂CH₂NH₃⁺. Ions carry current. HCl gives the proton back to the carboxylate, and the acid returns."
         }
       }
     },
@@ -269,17 +269,17 @@
         "prompt": "Ethanethiol attacks as an alcohol does, but through sulfur. What are the products?",
         "options": {
           "a": "CH₃CH₂–CO–OCH₂CH₃ and H₂S",
-          "b": "CH₃CH₂–C(OH)₂–SCH₂CH₃ and nothing else",
-          "c": "CH₃CH₂–CO–CH₂CH₂–SH and H₂O",
-          "d": "CH₃CH₂–CO–SCH₂CH₃ and H₂O"
+          "b": "CH₃CH₂–CO–SCH₂CH₃ and H₂O",
+          "c": "CH₃CH₂–C(OH)₂–SCH₂CH₃ and nothing else",
+          "d": "CH₃CH₂–CO–CH₂CH₂–SH and H₂O"
         },
-        "key": "d",
+        "key": "b",
         "hint": "Mark the atom that attacks the C=O carbon. Then ask which group on that carbon H⁺ helps to leave.",
         "replies": {
           "a": "Not quite. To make this, sulfur would have to let go of its ethyl group. Does attacking with a lone pair break that bond?",
-          "b": "Not quite. This can form on the way, once sulfur has lost its H⁺. What happens next in the worked example?",
-          "c": "Not quite. This joins the C=O carbon straight to carbon. Which atom of ethanethiol has electrons to give?",
-          "d": "Yes. Sulfur attacks and keeps its ethyl group, and one of the acid’s OH groups leaves as water. The product has sulfur where an ester has oxygen, so it is called a thioester."
+          "b": "Yes. Sulfur attacks and keeps its ethyl group, and one of the acid’s OH groups leaves as water. The product has sulfur where an ester has oxygen, so it is called a thioester.",
+          "c": "Not quite. This can form on the way, once sulfur has lost its H⁺. What happens next in the worked example?",
+          "d": "Not quite. This joins the C=O carbon straight to carbon. Which atom of ethanethiol has electrons to give?"
         }
       }
     },
@@ -299,17 +299,17 @@
         "scenario": "Both oxygens of a carboxylic acid are ¹⁸O. One half is treated with base and then CH₃I. The other half is warmed in ordinary methanol with a little H₂SO₄. Both halves become the methyl ester.",
         "prompt": "How many ¹⁸O atoms are in each molecule of ester, by each route?",
         "options": {
-          "a": "Two by the first route, and one by the second",
-          "b": "One by the first route, and two by the second",
-          "c": "One by either route",
+          "a": "One by the first route, and two by the second",
+          "b": "One by either route",
+          "c": "Two by the first route, and one by the second",
           "d": "Two by either route"
         },
-        "key": "a",
+        "key": "c",
         "hint": "In each route, ask which molecule supplies the oxygen that sits between C=O and CH₃.",
         "replies": {
-          "a": "Yes. In the first route, the ion attacks CH₃I with its own oxygen and keeps both. In the second, ordinary methanol brings its oxygen, and one heavy oxygen leaves as water. Both esters have the same formula but different histories.",
-          "b": "Not quite. In the first route, does anything leave the C=O carbon? Then ask the same about the second route.",
-          "c": "Not quite. In one of the routes, nothing ever leaves the C=O carbon. Which one is it?",
+          "a": "Not quite. In the first route, does anything leave the C=O carbon? Then ask the same about the second route.",
+          "b": "Not quite. In one of the routes, nothing ever leaves the C=O carbon. Which one is it?",
+          "c": "Yes. In the first route, the ion attacks CH₃I with its own oxygen and keeps both. In the second, ordinary methanol brings its oxygen, and one heavy oxygen leaves as water. Both esters have the same formula but different histories.",
           "d": "Not quite. In one of the routes, water is made. Which partner does the worked example say that its oxygen comes from?"
         }
       }
@@ -334,17 +334,17 @@
         "prompt": "Where does the carbon in the gas come from?",
         "options": {
           "a": "From lactic acid, which loses its CO₂H group as it gives up H⁺",
-          "b": "From lactic acid, when water breaks it into smaller acids",
-          "c": "From bicarbonate, which takes H⁺ and then falls apart",
-          "d": "From both, because each of them has a carbon with oxygens"
+          "b": "From both, because each of them has a carbon with oxygens",
+          "c": "From lactic acid, when water breaks it into smaller acids",
+          "d": "From bicarbonate, which takes H⁺ and then falls apart"
         },
-        "key": "c",
+        "key": "d",
         "hint": "Decide which of the two is the acid and which is the base. What does each one turn into when the proton moves?",
         "replies": {
           "a": "Not quite. It does give up H⁺. Draw what is left of it then. Which bond would still have to break to set CO₂ free?",
-          "b": "Not quite. The acid was already in water, and it didn’t foam. The gas came only with the powder. What passes between them?",
-          "c": "Yes. Lactic acid gives H⁺ to bicarbonate. That makes carbonic acid, H₂CO₃, which breaks down into CO₂ and water. Lactic acid keeps all its carbons and becomes a carboxylate.",
-          "d": "Not quite. Having the right atoms isn’t enough. Follow the proton: which one loses it and stays whole, and which one gains it?"
+          "b": "Not quite. Having the right atoms isn’t enough. Follow the proton: which one loses it and stays whole, and which one gains it?",
+          "c": "Not quite. The acid was already in water, and it didn’t foam. The gas came only with the powder. What passes between them?",
+          "d": "Yes. Lactic acid gives H⁺ to bicarbonate. That makes carbonic acid, H₂CO₃, which breaks down into CO₂ and water. Lactic acid keeps all its carbons and becomes a carboxylate."
         }
       }
     },
@@ -357,17 +357,17 @@
         "scenario": "LiAlD₄ delivers D⁻, a hydride made with deuterium. Plenty of it is added to dry propanoic acid, CH₃CH₂CO₂H. Bubbles of HD gas appear at once. Much later, water is added, and the product is CH₃CH₂CD₂OH.",
         "prompt": "What does the gas show about the first thing that happened?",
         "options": {
-          "a": "D⁻ attacked the C=O carbon and pushed out an H",
-          "b": "D⁻ took the proton from the CO₂H group",
-          "c": "D⁻ took a hydrogen from the CH₃ group",
+          "a": "D⁻ took the proton from the CO₂H group",
+          "b": "D⁻ took a hydrogen from the CH₃ group",
+          "c": "D⁻ attacked the C=O carbon and pushed out an H",
           "d": "D⁻ pushed the OH out as HO⁻"
         },
-        "key": "b",
+        "key": "a",
         "hint": "HD has one atom from each partner. Which hydrogen in the acid would be easiest to take as H⁺?",
         "replies": {
-          "a": "Not quite. The C=O carbon has no hydrogen of its own to lose. Where in the molecule is there a hydrogen that leaves easily as H⁺?",
-          "b": "Yes. D⁻ is a base as well as a nucleophile, and D⁻ plus H⁺ makes HD. Only after that does more hydride attack the C=O carbon of the ion. This is partly why reducing an acid is slow.",
-          "c": "Not quite. The gas needs an H from the acid, so you are looking for the right thing. But hydrogens on a plain carbon chain are very hard to take as H⁺.",
+          "a": "Yes. D⁻ is a base as well as a nucleophile, and D⁻ plus H⁺ makes HD. Only after that does more hydride attack the C=O carbon of the ion. This is partly why reducing an acid is slow.",
+          "b": "Not quite. The gas needs an H from the acid, so you are looking for the right thing. But hydrogens on a plain carbon chain are very hard to take as H⁺.",
+          "c": "Not quite. The C=O carbon has no hydrogen of its own to lose. Where in the molecule is there a hydrogen that leaves easily as H⁺?",
           "d": "Not quite. That would make HO⁻, not a gas. Look at where the H in HD came from."
         }
       }

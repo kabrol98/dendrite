@@ -90,18 +90,18 @@
         "id": "lesson.electrochemistry.thinning_strip",
         "prompt": "You see a cell at work but can't see what it is connected to. One metal strip is getting thinner, because its atoms go into the solution as positive ions. Nothing else reacts there. What can you say about that strip?",
         "options": {
-          "a": "It is the anode, whether the cell drives itself or is driven",
-          "b": "It is the cathode, because positive ions come from it",
-          "c": "It is the anode, but only if the cell drives itself",
-          "d": "You can't tell, because its plus or minus sign isn't known"
+          "a": "It is the anode, but only if the cell drives itself",
+          "b": "You can't tell, because its plus or minus sign isn't known",
+          "c": "It is the anode, whether the cell drives itself or is driven",
+          "d": "It is the cathode, because positive ions come from it"
         },
-        "key": "a",
+        "key": "c",
         "hint": "Write down what one metal atom does as it leaves. Where do its electrons go?",
         "replies": {
-          "a": "Yes. Each atom leaves as a positive ion and its electrons stay in the metal, so this is oxidation. That makes the strip the anode in any kind of cell. You would need to know more to give its sign.",
-          "b": "Not quite. The ions are positive, that's true. But look at the atom before it left. Did it gain electrons to become a positive ion, or lose them?",
-          "c": "Not quite. This adds a condition. Go back to what makes an electrode an anode. Does that mention what drives the cell?",
-          "d": "Not quite. The sign would be a clue only if you knew the kind of cell. What can you see directly that decides it?"
+          "a": "Not quite. This adds a condition. Go back to what makes an electrode an anode. Does that mention what drives the cell?",
+          "b": "Not quite. The sign would be a clue only if you knew the kind of cell. What can you see directly that decides it?",
+          "c": "Yes. Each atom leaves as a positive ion and its electrons stay in the metal, so this is oxidation. That makes the strip the anode in any kind of cell. You would need to know more to give its sign.",
+          "d": "Not quite. The ions are positive, that's true. But look at the atom before it left. Did it gain electrons to become a positive ion, or lose them?"
         }
       }
     },
@@ -126,18 +126,18 @@
         "id": "lesson.electrochemistry.unknown_metal",
         "prompt": "At standard conditions, a cell that runs by itself joins Ni²⁺/Ni, with E° = −0.26 V, to an unknown metal in a solution of its ions. The nickel strip gains mass, and the cell's voltage is 0.50 V. What is the unknown metal's E°?",
         "options": {
-          "a": "+0.24 V",
-          "b": "+0.76 V",
+          "a": "−0.76 V",
+          "b": "+0.24 V",
           "c": "−0.24 V",
-          "d": "−0.76 V"
+          "d": "+0.76 V"
         },
-        "key": "d",
+        "key": "a",
         "hint": "What job does a strip have if it gains mass? Put nickel's E° in that place in the formula.",
         "replies": {
-          "a": "Not quite. With this value, the unknown metal's ions would take the electrons. Which strip gained mass?",
-          "b": "Not quite. Test it: would a half-cell at +0.76 V give electrons to nickel ions, or take them?",
+          "a": "Yes. Nickel gains mass, so it is the cathode: −0.26 − E° = 0.50, and E° = −0.76 V. Nickel's own E° is negative, and it is still the cathode, because the other one is lower.",
+          "b": "Not quite. With this value, the unknown metal's ions would take the electrons. Which strip gained mass?",
           "c": "Not quite. Test it: how far apart are −0.24 and −0.26 on a number line, and how far apart should the two values be?",
-          "d": "Yes. Nickel gains mass, so it is the cathode: −0.26 − E° = 0.50, and E° = −0.76 V. Nickel's own E° is negative, and it is still the cathode, because the other one is lower."
+          "d": "Not quite. Test it: would a half-cell at +0.76 V give electrons to nickel ions, or take them?"
         }
       }
     },
@@ -158,17 +158,17 @@
         "prompt": "In a cell that is driven by an outside supply, what is the sign of the anode, and why?",
         "options": {
           "a": "Negative, because oxidation leaves its electrons there",
-          "b": "Positive, because the supply draws electrons out of it",
-          "c": "Positive, because positive ions collect on its surface",
-          "d": "Negative, because the supply pushes electrons into it"
+          "b": "Negative, because the supply pushes electrons into it",
+          "c": "Positive, because the supply draws electrons out of it",
+          "d": "Positive, because positive ions collect on its surface"
         },
-        "key": "b",
+        "key": "c",
         "hint": "Oxidation means giving up electrons. Which electrode does the pump take electrons from?",
         "replies": {
           "a": "Not quite. That is how it goes in a cell that runs by itself. Here there is a pump. What does it do with the electrons?",
-          "b": "Yes. Oxidation happens where electrons are taken away, and the supply takes them from the electrode joined to its positive terminal. So the anode is positive here. In a galvanic cell it was negative. The job stayed the same.",
-          "c": "Not quite. Think about which ions could lose electrons, and what the sign on an electrode says about its electrons. Who sets that sign here?",
-          "d": "Not quite. The supply does that to one of the two electrodes. Which job needs electrons delivered: oxidation or reduction?"
+          "b": "Not quite. The supply does that to one of the two electrodes. Which job needs electrons delivered: oxidation or reduction?",
+          "c": "Yes. Oxidation happens where electrons are taken away, and the supply takes them from the electrode joined to its positive terminal. So the anode is positive here. In a galvanic cell it was negative. The job stayed the same.",
+          "d": "Not quite. Think about which ions could lose electrons, and what the sign on an electrode says about its electrons. Who sets that sign here?"
         }
       }
     },
@@ -219,18 +219,18 @@
         },
         "prompt": "Which two strips are at the negative end of their cell?",
         "options": {
-          "a": "P and S",
+          "a": "P and R",
           "b": "Q and R",
-          "c": "P and R",
-          "d": "Q and S"
+          "c": "Q and S",
+          "d": "P and S"
         },
-        "key": "c",
+        "key": "a",
         "hint": "For each cell, find the anode first. Then ask who drives the cell.",
         "replies": {
-          "a": "Not quite. Both of these lose metal, so both are anodes. But does an anode have the same sign in both of these cells?",
+          "a": "Yes. P is the anode of a cell that runs by itself, so oxidation feeds electrons into it. R is the cathode of a driven cell, so the supply pushes electrons into it. They have different jobs and the same sign.",
           "b": "Not quite. Both of these gain metal, so both are cathodes. But does a cathode have the same sign in both of these cells?",
-          "c": "Yes. P is the anode of a cell that runs by itself, so oxidation feeds electrons into it. R is the cathode of a driven cell, so the supply pushes electrons into it. They have different jobs and the same sign.",
-          "d": "Not quite. One of these gains metal and the other loses it. For each one, ask which way electrons move through the wire: toward the strip or away from it? And what makes them move?"
+          "c": "Not quite. One of these gains metal and the other loses it. For each one, ask which way electrons move through the wire: toward the strip or away from it? And what makes them move?",
+          "d": "Not quite. Both of these lose metal, so both are anodes. But does an anode have the same sign in both of these cells?"
         }
       }
     }
@@ -252,17 +252,17 @@
         "id": "lesson.electrochemistry.sugar_sensor",
         "prompt": "A small sensor makes its own current from sugar. At electrode 1, glucose loses electrons. At electrode 2, oxygen gains electrons. No battery is attached. Which way do electrons go through the wire, and which electrode is negative?",
         "options": {
-          "a": "From electrode 2 to electrode 1, and electrode 1 is negative",
-          "b": "From electrode 1 to electrode 2, and electrode 2 is negative",
-          "c": "From electrode 2 to electrode 1, and electrode 2 is negative",
+          "a": "From electrode 1 to electrode 2, and electrode 2 is negative",
+          "b": "From electrode 2 to electrode 1, and electrode 2 is negative",
+          "c": "From electrode 2 to electrode 1, and electrode 1 is negative",
           "d": "From electrode 1 to electrode 2, and electrode 1 is negative"
         },
         "key": "d",
         "hint": "Where are electrons set free, and where are they used up? Does anything outside drive this cell?",
         "replies": {
-          "a": "Not quite. Electrons are set free at one electrode and used up at the other. At which one are they set free, and where do they go from there?",
-          "b": "Not quite. Think about what electrons do to the electrode where they are set free. In a cell that runs by itself, which end do they leave from?",
-          "c": "Not quite. This would fit if oxygen gave up the electrons. Read again what happens at each electrode.",
+          "a": "Not quite. Think about what electrons do to the electrode where they are set free. In a cell that runs by itself, which end do they leave from?",
+          "b": "Not quite. This would fit if oxygen gave up the electrons. Read again what happens at each electrode.",
+          "c": "Not quite. Electrons are set free at one electrode and used up at the other. At which one are they set free, and where do they go from there?",
           "d": "Yes. Glucose is oxidized at electrode 1, so that is the anode. The sensor runs by itself, so its anode is negative, and electrons flow from there through the wire to the oxygen. No metal dissolves, but the same rules hold."
         }
       }
@@ -278,18 +278,18 @@
         "scenario": "Someone wants to coat a silver ring with copper. The ring and a copper bar hang in a solution of Cu²⁺ ions. By mistake, the ring is joined to the supply's positive terminal and the bar to its negative terminal. The supply is strong enough to drive the cell, and only the two metals and their ions react.",
         "prompt": "What happens at first, when the supply is switched on?",
         "options": {
-          "a": "Copper settles on the ring, only more slowly than planned",
-          "b": "The ring loses silver, and copper settles on the copper bar",
-          "c": "Copper settles on the ring, and the copper bar loses metal",
-          "d": "Nothing, because current can't flow when leads are swapped"
+          "a": "The ring loses silver, and copper settles on the copper bar",
+          "b": "Copper settles on the ring, and the copper bar loses metal",
+          "c": "Nothing, because current can't flow when leads are swapped",
+          "d": "Copper settles on the ring, only more slowly than planned"
         },
-        "key": "b",
+        "key": "a",
         "hint": "Start at the ring. Does the supply bring electrons to it or take them away?",
         "replies": {
-          "a": "Not quite. The planned result needs copper ions to gain electrons at the ring. Which way does the supply move electrons at the ring now?",
-          "b": "Yes. The supply draws electrons out of the ring, so the ring is the anode, and silver atoms leave it as ions. At the bar, electrons are pushed in, and the copper ions around it take them. To coat the ring, it has to be the cathode, at the negative terminal.",
-          "c": "Not quite. That was the plan. But the leads are swapped. What does the positive terminal do with the electrons of whatever is joined to it?",
-          "d": "Not quite. The supply can push electrons either way around. Which electrode gives them up now?"
+          "a": "Yes. The supply draws electrons out of the ring, so the ring is the anode, and silver atoms leave it as ions. At the bar, electrons are pushed in, and the copper ions around it take them. To coat the ring, it has to be the cathode, at the negative terminal.",
+          "b": "Not quite. That was the plan. But the leads are swapped. What does the positive terminal do with the electrons of whatever is joined to it?",
+          "c": "Not quite. The supply can push electrons either way around. Which electrode gives them up now?",
+          "d": "Not quite. The planned result needs copper ions to gain electrons at the ring. Which way does the supply move electrons at the ring now?"
         }
       }
     }

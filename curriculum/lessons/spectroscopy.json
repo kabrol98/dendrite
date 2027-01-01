@@ -219,18 +219,18 @@
         },
         "prompt": "Which structure fits, and which fact shows it?",
         "options": {
-          "a": "Ester 1, because its CH is next to two CH₃ groups",
+          "a": "Ester 2, because its lone CH₃ is bonded directly to oxygen",
           "b": "Ester 1, because its CH carbon is bonded directly to oxygen",
-          "c": "Ester 2, because its CH₃ has no hydrogens next to it",
-          "d": "Ester 2, because its lone CH₃ is bonded directly to oxygen"
+          "c": "Ester 1, because its CH is next to two CH₃ groups",
+          "d": "Ester 2, because its CH₃ has no hydrogens next to it"
         },
         "key": "b",
         "hint": "First check whether area and splitting can separate the two. If they can't, which signal is farthest to the left?",
         "replies": {
-          "a": "Not quite. That is true of ester 1. But look for the same feature in ester 2. Would it help you tell them apart?",
+          "a": "Not quite. If that CH₃ were on oxygen, where would its signal be? Compare that with the table.",
           "b": "Yes. Both esters give the same areas and the same splitting. Only the positions differ. The single H is at δ 5.0, so its carbon is bonded to oxygen. The lone CH₃ at δ 2.0 fits a place beside C=O.",
-          "c": "Not quite. That fits the singlet, but is it true only of ester 2? Look for a fact that is different in the two structures.",
-          "d": "Not quite. If that CH₃ were on oxygen, where would its signal be? Compare that with the table."
+          "c": "Not quite. That is true of ester 1. But look for the same feature in ester 2. Would it help you tell them apart?",
+          "d": "Not quite. That fits the singlet, but is it true only of ester 2? Look for a fact that is different in the two structures."
         }
       }
     }
@@ -254,18 +254,18 @@
         "scenario": "A spectrum has a singlet from 3 hydrogens and two triplets at different positions, each from 2 hydrogens. No other signals appear.",
         "prompt": "What gives the two triplets?",
         "options": {
-          "a": "Two CH₃ groups, each with no hydrogens next to it",
-          "b": "A CH₃ group and a CH₂ group that are next to each other",
-          "c": "Two CH₂ groups that are next to each other",
-          "d": "Two CH₂ groups with an oxygen atom between them"
+          "a": "Two CH₂ groups that are next to each other",
+          "b": "Two CH₃ groups, each with no hydrogens next to it",
+          "c": "Two CH₂ groups with an oxygen atom between them",
+          "d": "A CH₃ group and a CH₂ group that are next to each other"
         },
-        "key": "c",
+        "key": "a",
         "hint": "How many hydrogens does each triplet come from? How many neighbors does each need?",
         "replies": {
-          "a": "Not quite. Three peaks aren't three hydrogens. What does the area say about each group, and what do three peaks say about its neighbors?",
-          "b": "Not quite. A CH₃ beside a CH₂ is a triplet. But what would the CH₂ look like with three neighbors? And do the areas match?",
-          "c": "Yes. Each comes from 2 hydrogens and needs 2 neighbors, so each CH₂ is the other's neighbor. They have different positions because their other sides differ, as in CH₃O–CO–CH₂CH₂Br.",
-          "d": "Not quite. If the next atom along is oxygen, which hydrogens would be there to split the signal?"
+          "a": "Yes. Each comes from 2 hydrogens and needs 2 neighbors, so each CH₂ is the other's neighbor. They have different positions because their other sides differ, as in CH₃O–CO–CH₂CH₂Br.",
+          "b": "Not quite. Three peaks aren't three hydrogens. What does the area say about each group, and what do three peaks say about its neighbors?",
+          "c": "Not quite. If the next atom along is oxygen, which hydrogens would be there to split the signal?",
+          "d": "Not quite. A CH₃ beside a CH₂ is a triplet. But what would the CH₂ look like with three neighbors? And do the areas match?"
         }
       }
     },
@@ -279,18 +279,18 @@
         "id": "lesson.spectroscopy.largest_triplet",
         "prompt": "Which compound has a triplet that comes from the most hydrogens?",
         "options": {
-          "a": "Acetone, CH₃–CO–CH₃",
-          "b": "Diethyl ether, CH₃CH₂–O–CH₂CH₃",
+          "a": "1,3-Dichloropropane, ClCH₂CH₂CH₂Cl",
+          "b": "Acetone, CH₃–CO–CH₃",
           "c": "2-Chloropropane, (CH₃)₂CHCl",
-          "d": "1,3-Dichloropropane, ClCH₂CH₂CH₂Cl"
+          "d": "Diethyl ether, CH₃CH₂–O–CH₂CH₃"
         },
-        "key": "b",
+        "key": "d",
         "hint": "For each compound, find the hydrogens with exactly two neighbors on the next carbon. Then count how many of them match.",
         "replies": {
-          "a": "Not quite. Its six hydrogens do share one signal. How many neighbors do they have on the next carbon?",
-          "b": "Yes. Each CH₃ sits beside a CH₂, so its signal has three peaks. The molecule is symmetric, so both CH₃ groups share that signal, which makes six hydrogens. Two groups can share a signal from opposite ends.",
+          "a": "Not quite. The two end CH₂ groups match, and they do give a triplet. Is there another compound here with more hydrogens in its triplet?",
+          "b": "Not quite. Its six hydrogens do share one signal. How many neighbors do they have on the next carbon?",
           "c": "Not quite. Six matching CH₃ hydrogens is right. But what is on the carbon next to them, and how many peaks does that give?",
-          "d": "Not quite. The two end CH₂ groups match, and they do give a triplet. Is there another compound here with more hydrogens in its triplet?"
+          "d": "Yes. Each CH₃ sits beside a CH₂, so its signal has three peaks. The molecule is symmetric, so both CH₃ groups share that signal, which makes six hydrogens. Two groups can share a signal from opposite ends."
         }
       }
     }

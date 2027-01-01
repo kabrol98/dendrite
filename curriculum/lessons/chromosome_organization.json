@@ -121,17 +121,17 @@
         "id": "lesson.chromosome_organization.any_dna_will_do",
         "prompt": "Human histones are mixed with DNA from a bacterium, which has no such histones of its own. Nucleosomes form. Why does this work?",
         "options": {
-          "a": "Bacterial DNA contains the same genes as human DNA",
+          "a": "Histones read the bases and find a matching sequence",
           "b": "Bacterial DNA has the same charged backbone as human DNA",
-          "c": "Histones read the bases and find a matching sequence",
+          "c": "Bacterial DNA contains the same genes as human DNA",
           "d": "Histones form covalent bonds with any DNA they meet"
         },
         "key": "b",
         "hint": "What part of the DNA do histones mostly hold on to? Does that part depend on where the DNA came from?",
         "replies": {
-          "a": "Not quite. The sequences of the two are very different. What do all DNA molecules share, whatever their genes are?",
+          "a": "Not quite. If histones needed a matching sequence, could they package a whole genome? Look for something that is the same all along the DNA.",
           "b": "Yes. The histones mostly hold the negative phosphates, and these are the same in all DNA. So histones can package nearly any sequence, though they do sit more easily on some than on others.",
-          "c": "Not quite. If histones needed a matching sequence, could they package a whole genome? Look for something that is the same all along the DNA.",
+          "c": "Not quite. The sequences of the two are very different. What do all DNA molecules share, whatever their genes are?",
           "d": "Not quite. The winding can be undone without cutting anything, so the grip isn't covalent. Which part of the DNA is it on?"
         }
       }
@@ -160,18 +160,18 @@
         "scenario": "A gene is intact but silent in one cell type, and a nucleosome sits on its promoter. Researchers move the nucleosome away, and there is still no RNA. Then they also add a transcription factor that these cells lack, and RNA appears.",
         "prompt": "Which further test would show whether moving the nucleosome was needed at all?",
         "options": {
-          "a": "Move the nucleosome in silent cells, without adding the factor",
-          "b": "Read the gene's sequence after both treatments",
-          "c": "Add the factor to silent cells, without moving the nucleosome",
-          "d": "Take the factor away again after both treatments"
+          "a": "Take the factor away again after both treatments",
+          "b": "Add the factor to silent cells, without moving the nucleosome",
+          "c": "Read the gene's sequence after both treatments",
+          "d": "Move the nucleosome in silent cells, without adding the factor"
         },
-        "key": "c",
+        "key": "b",
         "hint": "To find out whether a step is needed, what would you compare?",
         "replies": {
-          "a": "Not quite. What happened the first time the nucleosome was moved by itself?",
-          "b": "Not quite. A sequence shows whether the gene has changed. Would it show whether RNA is made?",
-          "c": "Yes. If the factor alone gives RNA, moving the nucleosome wasn't needed, perhaps because the factor can open the promoter itself. If it gives none, the gene needs both. The two treatments together can't tell you that.",
-          "d": "Not quite. That shows whether the factor has to stay. What would it tell you about the nucleosome?"
+          "a": "Not quite. That shows whether the factor has to stay. What would it tell you about the nucleosome?",
+          "b": "Yes. If the factor alone gives RNA, moving the nucleosome wasn't needed, perhaps because the factor can open the promoter itself. If it gives none, the gene needs both. The two treatments together can't tell you that.",
+          "c": "Not quite. A sequence shows whether the gene has changed. Would it show whether RNA is made?",
+          "d": "Not quite. What happened the first time the nucleosome was moved by itself?"
         }
       }
     },
@@ -221,18 +221,18 @@
         },
         "prompt": "What do the results show about this gene?",
         "options": {
-          "a": "Transcription opens the promoter, so the two start together",
-          "b": "The promoter opens first, but only if RNA is being made",
-          "c": "The hormone makes RNA without any change in the promoter",
-          "d": "The promoter opens first, and it opens even without transcription"
+          "a": "The hormone makes RNA without any change in the promoter",
+          "b": "Transcription opens the promoter, so the two start together",
+          "c": "The promoter opens first, and it opens even without transcription",
+          "d": "The promoter opens first, but only if RNA is being made"
         },
-        "key": "d",
+        "key": "c",
         "hint": "Compare the two middle columns with the last one. Does opening need RNA to be made?",
         "replies": {
-          "a": "Not quite. Look at the row for 20 minutes. Is there RNA yet? And how open is the promoter?",
-          "b": "Not quite. Look at the last column. What happened to the promoter when no RNA could be made?",
-          "c": "Not quite. RNA does appear. But read down the second column. Does the promoter stay as it was?",
-          "d": "Yes. At 20 minutes the promoter is already open and no RNA is detected yet. With polymerase blocked it opens just as much. So opening doesn't depend on transcription here, and it gives the other proteins a way in."
+          "a": "Not quite. RNA does appear. But read down the second column. Does the promoter stay as it was?",
+          "b": "Not quite. Look at the row for 20 minutes. Is there RNA yet? And how open is the promoter?",
+          "c": "Yes. At 20 minutes the promoter is already open and no RNA is detected yet. With polymerase blocked it opens just as much. So opening doesn't depend on transcription here, and it gives the other proteins a way in.",
+          "d": "Not quite. Look at the last column. What happened to the promoter when no RNA could be made?"
         }
       }
     },
@@ -251,18 +251,18 @@
         "id": "lesson.chromosome_organization.two_packed_regions",
         "prompt": "Region 1 is tightly packed in liver, muscle and nerve cells. Region 2 is tightly packed in liver and nerve cells but open in muscle cells. What is the best guess?",
         "options": {
-          "a": "Region 1 is repeated DNA, and region 2 holds genes used in muscle",
-          "b": "Region 1 holds genes used in all cells, and region 2 is repeated DNA",
-          "c": "Region 1 was lost in liver cells, and region 2 was lost in muscle cells",
-          "d": "Region 1 and region 2 both hold genes that no cell uses"
+          "a": "Region 1 was lost in liver cells, and region 2 was lost in muscle cells",
+          "b": "Region 1 and region 2 both hold genes that no cell uses",
+          "c": "Region 1 is repeated DNA, and region 2 holds genes used in muscle",
+          "d": "Region 1 holds genes used in all cells, and region 2 is repeated DNA"
         },
-        "key": "a",
+        "key": "c",
         "hint": "One region changes from cell type to cell type and the other doesn't. What would each kind of DNA do?",
         "replies": {
-          "a": "Yes. A region that is packed everywhere is likely to be structural, such as the repeats near a centromere. One that opens only in muscle most likely holds genes that muscle cells use.",
-          "b": "Not quite. Genes that every cell uses have to be reached in every cell. Would they be tightly packed in all three?",
-          "c": "Not quite. Packed DNA is still there. Does either region disappear in any of the cells?",
-          "d": "Not quite. That could fit a region that is always packed. What does it mean that the other one is open in muscle?"
+          "a": "Not quite. Packed DNA is still there. Does either region disappear in any of the cells?",
+          "b": "Not quite. That could fit a region that is always packed. What does it mean that the other one is open in muscle?",
+          "c": "Yes. A region that is packed everywhere is likely to be structural, such as the repeats near a centromere. One that opens only in muscle most likely holds genes that muscle cells use.",
+          "d": "Not quite. Genes that every cell uses have to be reached in every cell. Would they be tightly packed in all three?"
         }
       }
     }
@@ -284,18 +284,18 @@
         "scenario": "In a test tube, chromatin is placed in very salty water, and its DNA comes loose from the histones. When the salt is slowly removed, nucleosomes form again on the same whole DNA.",
         "prompt": "Why does strong salt have this effect?",
         "options": {
-          "a": "Its ions crowd around the charges and weaken the attraction",
-          "b": "Its ions cut the DNA between one nucleosome and the next",
-          "c": "Its ions break the peptide bonds that join the histones' amino acids",
-          "d": "Its ions take the negative phosphates out of the backbone"
+          "a": "Its ions cut the DNA between one nucleosome and the next",
+          "b": "Its ions break the peptide bonds that join the histones' amino acids",
+          "c": "Its ions take the negative phosphates out of the backbone",
+          "d": "Its ions crowd around the charges and weaken the attraction"
         },
-        "key": "a",
+        "key": "d",
         "hint": "Nucleosomes form again once the salt is gone. So what can't have happened to the DNA and the histones?",
         "replies": {
-          "a": "Yes. Positive ions gather around the phosphates, and negative ions around the histones. Each side then feels less of the other's charge. Take the salt away and the attraction returns, so the DNA winds up again.",
-          "b": "Not quite. If the DNA were cut, would it come back as the same long piece when the salt is removed?",
-          "c": "Not quite. If the histones fell apart into pieces, could they form nucleosomes again? What does salt do without breaking covalent bonds?",
-          "d": "Not quite. The phosphates are covalently bonded into the backbone. If they were gone, would the strand still be whole?"
+          "a": "Not quite. If the DNA were cut, would it come back as the same long piece when the salt is removed?",
+          "b": "Not quite. If the histones fell apart into pieces, could they form nucleosomes again? What does salt do without breaking covalent bonds?",
+          "c": "Not quite. The phosphates are covalently bonded into the backbone. If they were gone, would the strand still be whole?",
+          "d": "Yes. Positive ions gather around the phosphates, and negative ions around the histones. Each side then feels less of the other's charge. Take the salt away and the attraction returns, so the DNA winds up again."
         }
       }
     },
@@ -329,17 +329,17 @@
         },
         "prompt": "What best explains the difference between the two regions in untreated cells?",
         "options": {
-          "a": "Region B was damaged more heavily than region A",
-          "b": "Region B is packed more tightly, so repair enzymes reach it less easily",
-          "c": "Region B contains genes that code for slower repair enzymes",
+          "a": "Region B is packed more tightly, so repair enzymes reach it less easily",
+          "b": "Region B contains genes that code for slower repair enzymes",
+          "c": "Region B was damaged more heavily than region A",
           "d": "Region B has no repair, because packed DNA can't be reached at all"
         },
-        "key": "b",
+        "key": "a",
         "hint": "Look at what the drug changes, and at which region it helps.",
         "replies": {
-          "a": "Not quite. The scenario gives the same amount of damage in both. What else could make repair slower in one place?",
-          "b": "Yes. The drug loosens the packing, and the gap nearly disappears. So packing was what slowed repair in B. Packing gets in the way of any protein that needs to reach the DNA, and not only of transcription.",
-          "c": "Not quite. The same enzymes of the cell work on both regions. What is different about the place where they have to work?",
+          "a": "Yes. The drug loosens the packing, and the gap nearly disappears. So packing was what slowed repair in B. Packing gets in the way of any protein that needs to reach the DNA, and not only of transcription.",
+          "b": "Not quite. The same enzymes of the cell work on both regions. What is different about the place where they have to work?",
+          "c": "Not quite. The scenario gives the same amount of damage in both. What else could make repair slower in one place?",
           "d": "Not quite. Look at region B in untreated cells again. Is all of the damage still there after 12 hours?"
         }
       }

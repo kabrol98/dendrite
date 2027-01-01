@@ -89,18 +89,18 @@
         "id": "lesson.health_inequality.hip_operation_wait",
         "prompt": "Which finding is, by itself, a gap in health care?",
         "options": {
-          "a": "Farm workers injure their backs more often than bank workers",
+          "a": "Children in crowded homes catch more chest infections than others",
           "b": "With equal need, one group waits twice as long for a hip operation",
-          "c": "People in one district die five years younger than in another",
-          "d": "Children in crowded homes catch more chest infections than others"
+          "c": "Farm workers injure their backs more often than bank workers",
+          "d": "People in one district die five years younger than in another"
         },
         "key": "b",
         "hint": "For each finding, ask whether it describes how well people are or how they are looked after.",
         "replies": {
-          "a": "Not quite. An injury is a change in health, and the work may well be the cause. Does the finding say anything about how the injuries are treated?",
+          "a": "Not quite. Crowding lets infections spread. Does this happen before these children see a doctor, or after?",
           "b": "Yes. This describes how people are looked after, and their need is the same. It may go on to cause a gap in health, as months of pain and little movement do harm.",
-          "c": "Not quite. Poor care might be part of the reason. But what is being measured here, the care or the length of life?",
-          "d": "Not quite. Crowding lets infections spread. Does this happen before these children see a doctor, or after?"
+          "c": "Not quite. An injury is a change in health, and the work may well be the cause. Does the finding say anything about how the injuries are treated?",
+          "d": "Not quite. Poor care might be part of the reason. But what is being measured here, the care or the length of life?"
         }
       }
     },
@@ -146,17 +146,17 @@
         "prompt": "Where does the gap in deaths open?",
         "options": {
           "a": "At falling ill, as more people in M get the infection",
-          "b": "At both steps, as M does worse on each of them",
-          "c": "At neither, as both groups have the same number of cases",
-          "d": "After falling ill, as a larger share of M’s patients die"
+          "b": "After falling ill, as a larger share of M’s patients die",
+          "c": "At both steps, as M does worse on each of them",
+          "d": "At neither, as both groups have the same number of cases"
         },
-        "key": "d",
+        "key": "b",
         "hint": "Do step 1 first: compare how many fall ill. Then work out what share of them die in each group.",
         "replies": {
           "a": "Not quite. That was so in the worked example. Look at the first row here. Are the two numbers different?",
-          "b": "Not quite. M does worse on one row. Check the other one.",
-          "c": "Not quite. Equal cases tell you about one step. Have you checked the other?",
-          "d": "Yes. The same number fall ill, but 16 of 80 is 20% and 8 of 80 is 10%. So the thing to look into is what happens once people are ill: how soon they are seen, how they are treated, and whether they have other illnesses as well."
+          "b": "Yes. The same number fall ill, but 16 of 80 is 20% and 8 of 80 is 10%. So the thing to look into is what happens once people are ill: how soon they are seen, how they are treated, and whether they have other illnesses as well.",
+          "c": "Not quite. M does worse on one row. Check the other one.",
+          "d": "Not quite. Equal cases tell you about one step. Have you checked the other?"
         }
       }
     },
@@ -195,18 +195,18 @@
         },
         "prompt": "Which step would do most to close the gap in deaths?",
         "options": {
-          "a": "Repairing the damp walls in the old flats",
+          "a": "Training staff to treat both groups equally well",
           "b": "Making medicines cheaper for tenants of old flats",
-          "c": "Adding doctors to the clinic that treats both groups",
-          "d": "Training staff to treat both groups equally well"
+          "c": "Repairing the damp walls in the old flats",
+          "d": "Adding doctors to the clinic that treats both groups"
         },
-        "key": "a",
+        "key": "c",
         "hint": "Work out the share of infected people who die in each group. At which step do the groups differ?",
         "replies": {
-          "a": "Yes. In both groups 5% of infected people die, so the gap opens before anyone needs a doctor. With the damp gone, most of the extra infections should go too, and with them most of the extra deaths.",
+          "a": "Not quite. That would matter if one group were treated worse. What does the scenario tell you directly about treatment in this town?",
           "b": "Not quite. Cost often keeps people from care. But what does the scenario say that care costs in this town?",
-          "c": "Not quite. That might lower deaths in both groups. Would it change how many people in the old flats fall ill?",
-          "d": "Not quite. That would matter if one group were treated worse. What does the scenario tell you directly about treatment in this town?"
+          "c": "Yes. In both groups 5% of infected people die, so the gap opens before anyone needs a doctor. With the damp gone, most of the extra infections should go too, and with them most of the extra deaths.",
+          "d": "Not quite. That might lower deaths in both groups. Would it change how many people in the old flats fall ill?"
         }
       }
     },
@@ -227,17 +227,17 @@
         "prompt": "What is the best reply to the report?",
         "options": {
           "a": "It is right, since each group loses the same number of people",
-          "b": "It misses one gap: R’s strokes are more often fatal than S’s",
-          "c": "It misses two gaps: R has more strokes, and S’s are more often fatal",
-          "d": "It misses one gap: S has more strokes than R does"
+          "b": "It misses two gaps: R has more strokes, and S’s are more often fatal",
+          "c": "It misses one gap: S has more strokes than R does",
+          "d": "It misses one gap: R’s strokes are more often fatal than S’s"
         },
-        "key": "c",
+        "key": "b",
         "hint": "For each group, work out two things: how many people had a stroke, and what share of them died.",
         "replies": {
           "a": "Not quite. The totals are equal. But did the two groups get to 30 in the same way?",
-          "b": "Not quite. Work out 30 of 300 and 30 of 150, and check which way round they go. Then look at the other step as well.",
-          "c": "Yes. R has twice as many strokes. In S, 20% of them are fatal, against 10% in R. Each group could be losing fewer people: R by preventing strokes, and S by finding out why so many aren’t survived.",
-          "d": "Not quite. Read again how many strokes each group had. Then work out what share of them were fatal in each."
+          "b": "Yes. R has twice as many strokes. In S, 20% of them are fatal, against 10% in R. Each group could be losing fewer people: R by preventing strokes, and S by finding out why so many aren’t survived.",
+          "c": "Not quite. Read again how many strokes each group had. Then work out what share of them were fatal in each.",
+          "d": "Not quite. Work out 30 of 300 and 30 of 150, and check which way round they go. Then look at the other step as well."
         }
       }
     }
@@ -261,17 +261,17 @@
         "prompt": "What happens to the gap in deaths between T and U?",
         "options": {
           "a": "It closes, as both groups now have the same chance of surviving",
-          "b": "It stays at 24, as the number of people falling ill hasn’t changed",
-          "c": "It shrinks from 24 to 12, as 12 people in T now die",
-          "d": "It shrinks from 24 to 6, as T still has more people falling ill"
+          "b": "It shrinks from 24 to 12, as 12 people in T now die",
+          "c": "It shrinks from 24 to 6, as T still has more people falling ill",
+          "d": "It stays at 24, as the number of people falling ill hasn’t changed"
         },
-        "key": "d",
+        "key": "c",
         "hint": "Work out the deaths in T before and after, and the deaths in U. Then subtract.",
         "replies": {
           "a": "Not quite. Once ill, yes. But do the same number of people fall ill in each group?",
-          "b": "Not quite. Step 1 hasn’t changed. But step 2 has. What is 4% of 300?",
-          "c": "Not quite. 12 is the number of deaths in T now. To find the gap, what must you take away?",
-          "d": "Yes. Before: 30 in T and 6 in U, a gap of 24. After: 12 and 6, a gap of 6. Better care closed most of the gap. The rest opens at step 1, where twice as many people in T fall ill."
+          "b": "Not quite. 12 is the number of deaths in T now. To find the gap, what must you take away?",
+          "c": "Yes. Before: 30 in T and 6 in U, a gap of 24. After: 12 and 6, a gap of 6. Better care closed most of the gap. The rest opens at step 1, where twice as many people in T fall ill.",
+          "d": "Not quite. Step 1 hasn’t changed. But step 2 has. What is 4% of 300?"
         }
       }
     },
@@ -285,18 +285,18 @@
         "scenario": "A hotel records every burn at work. In a year, 30 of 100 cooks and 2 of 100 office staff are burned. Every one of them is treated the same day, free, by the same doctor, and similar burns heal equally well in both groups.",
         "prompt": "What do these facts show?",
         "options": {
-          "a": "A gap in health, with no sign of a gap in care",
-          "b": "A gap in care, with no sign of a gap in health",
-          "c": "A gap in both, as more of the cooks are treated for burns",
-          "d": "A gap in neither, as all of them can see the doctor free"
+          "a": "A gap in neither, as all of them can see the doctor free",
+          "b": "A gap in both, as more of the cooks are treated for burns",
+          "c": "A gap in care, with no sign of a gap in health",
+          "d": "A gap in health, with no sign of a gap in care"
         },
-        "key": "a",
+        "key": "d",
         "hint": "Take the two kinds of gap one at a time. Which facts are about injuries, and which are about the doctor?",
         "replies": {
-          "a": "Yes. Cooks are burned far more often, which is a gap in health. Cost, speed and results are the same for both. So the place to act is the kitchen, not the doctor’s office.",
-          "b": "Not quite. Look at the facts about the doctor: cost, waiting and healing. Does either group come off worse?",
-          "c": "Not quite. More cooks are treated. Is that because treatment is easier for them to get, or because more of them need it?",
-          "d": "Not quite. Free care for all speaks to one kind of gap. What about the number of people who get burned?"
+          "a": "Not quite. Free care for all speaks to one kind of gap. What about the number of people who get burned?",
+          "b": "Not quite. More cooks are treated. Is that because treatment is easier for them to get, or because more of them need it?",
+          "c": "Not quite. Look at the facts about the doctor: cost, waiting and healing. Does either group come off worse?",
+          "d": "Yes. Cooks are burned far more often, which is a gap in health. Cost, speed and results are the same for both. So the place to act is the kitchen, not the doctor’s office."
         }
       }
     }

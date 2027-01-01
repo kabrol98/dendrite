@@ -124,17 +124,17 @@
         "scenario": "The same atoms, with levels at −9, −5 and −2 eV, form a cool gas. Every electron is at −9 eV. Light with photons of 5 eV shines through.",
         "prompt": "What happens to most of these photons?",
         "options": {
-          "a": "They lift electrons to −5 eV, and each electron keeps the extra 1 eV",
-          "b": "They lift electrons to −5 eV, and the extra 1 eV leaves as a weaker photon",
-          "c": "They wait in the atoms until a second photon completes a jump to −2 eV",
+          "a": "They wait in the atoms until a second photon completes a jump to −2 eV",
+          "b": "They lift electrons to −5 eV, and each electron keeps the extra 1 eV",
+          "c": "They lift electrons to −5 eV, and the extra 1 eV leaves as a weaker photon",
           "d": "They pass through the gas, because no jump from −9 eV takes 5 eV"
         },
         "key": "d",
         "hint": "List the jumps that start at −9 eV. Is there a place for an electron that gains 5 eV?",
         "replies": {
-          "a": "Not quite. An electron at −5 eV has exactly −5 eV. Where could the extra 1 eV be kept?",
-          "b": "Not quite. The jump itself would take 4 eV. Can an electron take in only a part of a photon?",
-          "c": "Not quite. There is no level at −4 eV, where the electron would have to wait. What does that mean for the first photon?",
+          "a": "Not quite. There is no level at −4 eV, where the electron would have to wait. What does that mean for the first photon?",
+          "b": "Not quite. An electron at −5 eV has exactly −5 eV. Where could the extra 1 eV be kept?",
+          "c": "Not quite. The jump itself would take 4 eV. Can an electron take in only a part of a photon?",
           "d": "Yes. From −9 eV, the jumps are 4 and 7 eV, and escape takes 9. A 5 eV photon fits none of them. Having more energy than a jump needs isn't good enough. It must match."
         }
       }
@@ -281,16 +281,16 @@
         "options": {
           "a": "Red light has no photons, because it is a wave with a long wavelength",
           "b": "The red lamp gives too few photons, so a much brighter one would work",
-          "c": "Red photons come too slowly, so the ruler would need a longer exposure",
-          "d": "Each red photon has too little energy, and the electrons can't save them up"
+          "c": "Each red photon has too little energy, and the electrons can't save them up",
+          "d": "Red photons come too slowly, so the ruler would need a longer exposure"
         },
-        "key": "d",
+        "key": "c",
         "hint": "Compare one violet photon with one red photon. Then ask what a stronger lamp would change.",
         "replies": {
           "a": "Not quite. All light comes in photons, whatever its color. How does a red one compare with a violet one?",
           "b": "Not quite. The red lamp is already the brighter one. What does brightness change: the number of photons or the energy of each?",
-          "c": "Not quite. All light travels at the same speed in air, near enough. And what would an electron do with one weak photon while it waits for the next?",
-          "d": "Yes. The dye's electrons need a certain jump before they can drop and glow green. One violet photon covers it. One red photon doesn't, and a thousand of them don't help, because each acts alone."
+          "c": "Yes. The dye's electrons need a certain jump before they can drop and glow green. One violet photon covers it. One red photon doesn't, and a thousand of them don't help, because each acts alone.",
+          "d": "Not quite. All light travels at the same speed in air, near enough. And what would an electron do with one weak photon while it waits for the next?"
         }
       }
     }

@@ -152,18 +152,18 @@
         "scenario": "1-Butanol, CH₃CH₂CH₂CH₂–OH, is treated with NaH. Then iodomethane, CH₃I, is added.",
         "prompt": "The oxygen of this alcohol is ¹⁸O, a heavier form that reacts in the same way. Where is the ¹⁸O at the end?",
         "options": {
-          "a": "In the ether, between the two carbon groups",
+          "a": "In both ether and water, in equal amounts",
           "b": "In water, because the base takes the whole OH",
-          "c": "In methanol, because oxygen moves to the CH₃",
-          "d": "In both ether and water, in equal amounts"
+          "c": "In the ether, between the two carbon groups",
+          "d": "In methanol, because oxygen moves to the CH₃"
         },
-        "key": "a",
+        "key": "c",
         "hint": "Follow the oxygen one step at a time. Which of its bonds does NaH break, and which is left alone?",
         "replies": {
-          "a": "Yes. NaH takes only the H from oxygen. The C–O bond is never touched, so the same oxygen attacks CH₃I and ends up in CH₃CH₂CH₂CH₂–¹⁸O–CH₃. Iodide is what leaves.",
+          "a": "Not quite. That would need the C–O bond to break in half of the molecules. Look at what NaH takes, and ask whether anything here pushes the oxygen off its carbon.",
           "b": "Not quite. A base takes H⁺, not OH. After that, the oxygen has a negative charge. What is it still attached to?",
-          "c": "Not quite. The oxygen does bond to the CH₃ group. But does anything make it let go of the butyl group first?",
-          "d": "Not quite. That would need the C–O bond to break in half of the molecules. Look at what NaH takes, and ask whether anything here pushes the oxygen off its carbon."
+          "c": "Yes. NaH takes only the H from oxygen. The C–O bond is never touched, so the same oxygen attacks CH₃I and ends up in CH₃CH₂CH₂CH₂–¹⁸O–CH₃. Iodide is what leaves.",
+          "d": "Not quite. The oxygen does bond to the CH₃ group. But does anything make it let go of the butyl group first?"
         }
       }
     },
@@ -183,18 +183,18 @@
         "scenario": "2-Methyl-2-propanol, (CH₃)₃C–OH, quickly becomes (CH₃)₃C–Br in cold, concentrated HBr. In a second flask, all of the HBr is neutralized with NaOH before the alcohol goes in. Plenty of Br⁻ is still there.",
         "prompt": "What happens to the alcohol in the second flask?",
         "options": {
-          "a": "It forms the bromide, because Br⁻ is still there to attack",
-          "b": "It forms the bromide faster, because base frees the oxygen",
-          "c": "It loses its OH as HO⁻, and then Br⁻ takes the empty place",
-          "d": "It mostly stays as it is, because its OH has no good way to leave"
+          "a": "It forms the bromide faster, because base frees the oxygen",
+          "b": "It mostly stays as it is, because its OH has no good way to leave",
+          "c": "It forms the bromide, because Br⁻ is still there to attack",
+          "d": "It loses its OH as HO⁻, and then Br⁻ takes the empty place"
         },
-        "key": "d",
+        "key": "b",
         "hint": "Br⁻ isn’t the only thing the reaction needs. What did the acid do for the alcohol in the first flask?",
         "replies": {
-          "a": "Not quite. Br⁻ has to join the carbon, so it matters. But the carbon already has four bonds. What must happen to one of them first?",
-          "b": "Not quite. Base takes a hydrogen from oxygen, if it does anything. Would that make it easier or harder for the oxygen to leave carbon with two more electrons?",
-          "c": "Not quite. This is the step to check. How willing is HO⁻ to leave by itself, compared with water?",
-          "d": "Yes. Without acid, the oxygen could leave only as HO⁻, a poor leaving group. Having plenty of Br⁻ doesn’t help. When an OH has to go, look first for whatever makes it a better leaving group."
+          "a": "Not quite. Base takes a hydrogen from oxygen, if it does anything. Would that make it easier or harder for the oxygen to leave carbon with two more electrons?",
+          "b": "Yes. Without acid, the oxygen could leave only as HO⁻, a poor leaving group. Having plenty of Br⁻ doesn’t help. When an OH has to go, look first for whatever makes it a better leaving group.",
+          "c": "Not quite. Br⁻ has to join the carbon, so it matters. But the carbon already has four bonds. What must happen to one of them first?",
+          "d": "Not quite. This is the step to check. How willing is HO⁻ to leave by itself, compared with water?"
         }
       }
     },
@@ -223,18 +223,18 @@
         "scenario": "The oxygen of 1-butanol is ¹⁸O. The alcohol is turned into its tosylate. Then ethoxide, CH₃CH₂–O⁻, is added. All of its oxygen is ordinary.",
         "prompt": "The product is the ether CH₃CH₂CH₂CH₂–O–CH₂CH₃. Where is the ¹⁸O now?",
         "options": {
-          "a": "In the ether, because the butyl group keeps its oxygen",
+          "a": "In the ether in half of it, since both bring oxygen",
           "b": "In the ion that left, attached to the tosyl group",
-          "c": "In ethanol, because ethoxide picks the oxygen up",
-          "d": "In the ether in half of it, since both bring oxygen"
+          "c": "In the ether, because the butyl group keeps its oxygen",
+          "d": "In ethanol, because ethoxide picks the oxygen up"
         },
         "key": "b",
         "hint": "Follow two oxygens: the one from the alcohol and the one in ethoxide. In the last step, which one attacks, and which one leaves?",
         "replies": {
-          "a": "Not quite. That was true when the butyl oxygen was the attacker. Which oxygen does the attacking here?",
+          "a": "Not quite. Both starting molecules do have an oxygen, but they have different jobs. Every ether molecule forms in the same way, so choose one oxygen for all of them.",
           "b": "Yes. Ethoxide attacks the butyl carbon, and the old C–O bond breaks. The heavy oxygen leaves in TsO⁻. The ether looks like one made with NaH and iodoethane, but its oxygen has come from the other alcohol.",
-          "c": "Not quite. Ethoxide brings an oxygen of its own and bonds to carbon. Look at what the butyl carbon has to let go of.",
-          "d": "Not quite. Both starting molecules do have an oxygen, but they have different jobs. Every ether molecule forms in the same way, so choose one oxygen for all of them."
+          "c": "Not quite. That was true when the butyl oxygen was the attacker. Which oxygen does the attacking here?",
+          "d": "Not quite. Ethoxide brings an oxygen of its own and bonds to carbon. Look at what the butyl carbon has to let go of."
         }
       }
     },
@@ -273,18 +273,18 @@
         },
         "prompt": "Each alcohol gets the same mild oxidant. Judging by the results, which bond must break, besides O–H, for the oxidation to work?",
         "options": {
-          "a": "The C–O bond that holds the OH",
-          "b": "A C–C bond beside the OH",
-          "c": "A C–H bond on the OH’s carbon",
-          "d": "A C–H bond on a CH₃ group"
+          "a": "A C–C bond beside the OH",
+          "b": "The C–O bond that holds the OH",
+          "c": "A C–H bond on a CH₃ group",
+          "d": "A C–H bond on the OH’s carbon"
         },
-        "key": "c",
+        "key": "d",
         "hint": "List the four bonds of the carbon that holds the OH, for each alcohol. What do the first two have that the third doesn’t?",
         "replies": {
-          "a": "Not quite. All three alcohols have that bond, and one of them doesn’t react. And C=O needs the oxygen to stay. Look for something the third alcohol lacks.",
-          "b": "Not quite. The third alcohol has more of those than the others, and it is the one that doesn’t react. Look for a bond that it lacks.",
-          "c": "Yes. The first has two such hydrogens, the second has one, and the third has none. Without a C–H bond to give up, that carbon has no room for a second bond to oxygen.",
-          "d": "Not quite. The third alcohol has nine hydrogens of that kind and still doesn’t react. Look closer to the oxygen."
+          "a": "Not quite. The third alcohol has more of those than the others, and it is the one that doesn’t react. Look for a bond that it lacks.",
+          "b": "Not quite. All three alcohols have that bond, and one of them doesn’t react. And C=O needs the oxygen to stay. Look for something the third alcohol lacks.",
+          "c": "Not quite. The third alcohol has nine hydrogens of that kind and still doesn’t react. Look closer to the oxygen.",
+          "d": "Yes. The first has two such hydrogens, the second has one, and the third has none. Without a C–H bond to give up, that carbon has no room for a second bond to oxygen."
         }
       }
     },
@@ -305,18 +305,18 @@
         "id": "lesson.alcohols.ketone_or_alkene",
         "prompt": "Which alcohol can be oxidized to a C=O compound but has no way to lose water to a neighboring carbon and form C=C?",
         "options": {
-          "a": "(CH₃)₂CH–CH₂–OH",
+          "a": "(CH₃)₂C(OH)–CH₂–CH₃",
           "b": "C₆H₅–CH₂–OH",
           "c": "CH₃–CH(OH)–CH₂–CH₃",
-          "d": "(CH₃)₂C(OH)–CH₂–CH₃"
+          "d": "(CH₃)₂CH–CH₂–OH"
         },
         "key": "b",
         "hint": "Check two places in each molecule: the carbon that holds the OH, and the carbons right beside it. Where are the hydrogens?",
         "replies": {
-          "a": "Not quite. This one can be oxidized. But look at the CH beside the CH₂–OH. Does it have a hydrogen to give?",
+          "a": "Not quite. This is the reverse case. It has plenty of hydrogens next door, but what about the carbon that holds the OH?",
           "b": "Yes. The CH₂ has hydrogens, so oxidation gives an aldehyde. Its only carbon neighbor is a ring carbon with no hydrogen, so there is nothing next door to lose.",
           "c": "Not quite. It can be oxidized, to a ketone. But count the hydrogens on the carbons on both sides of the OH carbon.",
-          "d": "Not quite. This is the reverse case. It has plenty of hydrogens next door, but what about the carbon that holds the OH?"
+          "d": "Not quite. This one can be oxidized. But look at the CH beside the CH₂–OH. Does it have a hydrogen to give?"
         }
       }
     }
@@ -365,18 +365,18 @@
         "scenario": "Cells handle a chain with the part –CH(OH)–CH₂–CO–S– in two ways. While building fat, an enzyme turns it into –CH=CH–CO–S–. While burning fat, another enzyme turns it into –CO–CH₂–CO–S–.",
         "prompt": "Which comparison of the two reactions is right?",
         "options": {
-          "a": "Building breaks C–O. Burning breaks C–H on the OH’s carbon",
-          "b": "Building breaks C–H on the OH’s carbon. Burning breaks C–O",
-          "c": "Both break C–O, and both make water from the OH",
-          "d": "Both keep the oxygen, and both take a hydrogen from CH₂"
+          "a": "Both keep the oxygen, and both take a hydrogen from CH₂",
+          "b": "Both break C–O, and both make water from the OH",
+          "c": "Building breaks C–H on the OH’s carbon. Burning breaks C–O",
+          "d": "Building breaks C–O. Burning breaks C–H on the OH’s carbon"
         },
-        "key": "a",
+        "key": "d",
         "hint": "For each product, look for the oxygen that was in the OH group. Is it still there?",
         "replies": {
-          "a": "Yes. Building loses the OH and a hydrogen from the carbon next door, so C=C forms. Burning keeps the oxygen and takes a hydrogen from its own carbon, so C=O forms. One alcohol, two different sets of broken bonds.",
-          "b": "Not quite. In each product, look for the oxygen that was in the OH group. If it is still on its carbon, did C–O break?",
-          "c": "Not quite. That fits only one of them. Count the oxygens in the product of burning.",
-          "d": "Not quite. Count the oxygens in the product of building. Then ask where the C=O in the other product came from."
+          "a": "Not quite. Count the oxygens in the product of building. Then ask where the C=O in the other product came from.",
+          "b": "Not quite. That fits only one of them. Count the oxygens in the product of burning.",
+          "c": "Not quite. In each product, look for the oxygen that was in the OH group. If it is still on its carbon, did C–O break?",
+          "d": "Yes. Building loses the OH and a hydrogen from the carbon next door, so C=C forms. Burning keeps the oxygen and takes a hydrogen from its own carbon, so C=O forms. One alcohol, two different sets of broken bonds."
         }
       }
     }

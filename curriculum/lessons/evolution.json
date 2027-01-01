@@ -119,16 +119,16 @@
         "scenario": "In a freshwater pond, 2% of the water fleas can live in salt, an inherited trait. One morning, a flood of sea water turns the pond salty. By evening, 95% of the living fleas have the trait. No young hatch that day, and no fleas move in or out.",
         "prompt": "What made the share of tolerant fleas rise so much?",
         "options": {
-          "a": "Most of the fleas changed during the day so that they could live in salt",
-          "b": "The tolerant fleas passed their alleles on to the other fleas",
+          "a": "The tolerant fleas passed their alleles on to the other fleas",
+          "b": "Most of the fleas changed during the day so that they could live in salt",
           "c": "The salt killed far more of the other fleas, and no flea had to change",
           "d": "The tolerant fleas had many young while the water was salty"
         },
         "key": "c",
         "hint": "A group’s share can rise in more than one way. Which ways does the scenario rule out?",
         "replies": {
-          "a": "Not quite. For that, most of the living fleas would have to be ones that couldn’t live in salt at dawn. What happens to such a flea in salty water?",
-          "b": "Not quite. Parents pass alleles to their young. Can one grown flea give them to another? And what does the scenario say about young?",
+          "a": "Not quite. Parents pass alleles to their young. Can one grown flea give them to another? And what does the scenario say about young?",
+          "b": "Not quite. For that, most of the living fleas would have to be ones that couldn’t live in salt at dawn. What happens to such a flea in salty water?",
           "c": "Yes. A share can rise because the rest of the group shrinks. Fleas without the trait were 98% of the pond at dawn, but only 5% of the living fleas by evening. The salt didn’t create the trait. It removed most of the fleas without it.",
           "d": "Not quite. That does matter over a longer time. Check what the scenario says about young on this day."
         }
@@ -173,16 +173,16 @@
         },
         "prompt": "What do these results show about the salt tolerance?",
         "options": {
-          "a": "It ran in family 2 before any of them met salt",
-          "b": "It was caused by salt, because the first halves were in it",
+          "a": "It was caused by salt, because the first halves were in it",
+          "b": "It ran in family 2 before any of them met salt",
           "c": "It was learned by family 2 and then taught to the young",
           "d": "It can’t be inherited, because most families don’t have it"
         },
-        "key": "a",
+        "key": "b",
         "hint": "Look at the last column. Had the parents of those young ever been in salt?",
         "replies": {
-          "a": "Yes. The second half of family 2 never touched salt, yet their young do as well as the first half did. So the family already had the trait and passed it on.",
-          "b": "Not quite. All three first halves were put in salt. If salt caused the trait, which families should have it?",
+          "a": "Not quite. All three first halves were put in salt. If salt caused the trait, which families should have it?",
+          "b": "Yes. The second half of family 2 never touched salt, yet their young do as well as the first half did. So the family already had the trait and passed it on.",
           "c": "Not quite. The parents in the second half never met salt, so they had nothing to learn from. What else can parents give their young?",
           "d": "Not quite. A trait can be inherited and still be rare. Compare parents’ relatives and young within one family."
         }
@@ -243,17 +243,17 @@
         "prompt": "What should happen to salt tolerance over many generations in fresh water?",
         "options": {
           "a": "It stays as common, because a trait that has evolved is kept",
-          "b": "It gets rarer, because fleas without it have more young",
-          "c": "It gets rarer, because the fleas stop using it and lose it",
-          "d": "It gets more common, because evolution adds useful traits"
+          "b": "It gets rarer, because the fleas stop using it and lose it",
+          "c": "It gets more common, because evolution adds useful traits",
+          "d": "It gets rarer, because fleas without it have more young"
         },
-        "key": "b",
+        "key": "d",
         "hint": "Compare how many young each kind has in fresh water.",
         "replies": {
           "a": "Not quite. A trait isn’t locked in. It has to be passed on in every generation. Who has more young now?",
-          "b": "Yes. Tolerance still works, but salt is no longer there, and its cost is. Fleas without it leave more young, so their share grows. The same trait went up in salt and goes down in fresh water.",
-          "c": "Not quite. A flea that doesn’t use a trait still has its alleles and passes them on. Which fleas leave more young now?",
-          "d": "Not quite. Useful depends on where you live. Does tolerance help in fresh water, or does it cost something?"
+          "b": "Not quite. A flea that doesn’t use a trait still has its alleles and passes them on. Which fleas leave more young now?",
+          "c": "Not quite. Useful depends on where you live. Does tolerance help in fresh water, or does it cost something?",
+          "d": "Yes. Tolerance still works, but salt is no longer there, and its cost is. Fleas without it leave more young, so their share grows. The same trait went up in salt and goes down in fresh water."
         }
       }
     },
@@ -307,18 +307,18 @@
         },
         "prompt": "Which trait most likely changed because of the hunting fish?",
         "options": {
-          "a": "Both, because both are different from what they were before",
-          "b": "Red tails, because the lakes now differ from each other",
+          "a": "Long spines, because they rose by a similar amount everywhere",
+          "b": "Both, because both are different from what they were before",
           "c": "Neither, because minnows can’t change once they have hatched",
-          "d": "Long spines, because they rose by a similar amount everywhere"
+          "d": "Red tails, because the lakes now differ from each other"
         },
-        "key": "d",
+        "key": "a",
         "hint": "For each trait, did the four lakes move in the same direction?",
         "replies": {
-          "a": "Not quite. Any small population changes a little by luck. Compare the direction of change from lake to lake.",
-          "b": "Not quite. If the same hunter favored one tail color, what would you expect in all four lakes?",
+          "a": "Yes. Four separate lakes moved the same way, which luck alone would rarely do. Red tails went up in two lakes and down in two, as you would expect from drift.",
+          "b": "Not quite. Any small population changes a little by luck. Compare the direction of change from lake to lake.",
           "c": "Not quite. One minnow can’t change the alleles it was born with. But twenty generations have passed. What can change in a population over that time?",
-          "d": "Yes. Four separate lakes moved the same way, which luck alone would rarely do. Red tails went up in two lakes and down in two, as you would expect from drift."
+          "d": "Not quite. If the same hunter favored one tail color, what would you expect in all four lakes?"
         }
       }
     }
@@ -342,16 +342,16 @@
         "prompt": "What can natural selection do for these plants in this outbreak?",
         "options": {
           "a": "Make some plants resistant before the fungus reaches them",
-          "b": "Nothing, because there are no inherited differences to act on",
-          "c": "Save the largest plants, and pass their size on to the rest",
+          "b": "Save the largest plants, and pass their size on to the rest",
+          "c": "Nothing, because there are no inherited differences to act on",
           "d": "Spread resistance slowly, since 5,000 plants is a lot"
         },
-        "key": "b",
+        "key": "c",
         "hint": "What does selection need in order to work? Check whether these plants have it.",
         "replies": {
           "a": "Not quite. Selection doesn’t make anything new. It acts on differences between plants. Are there any that matter here?",
-          "b": "Yes. Selection needs some plants to do better than others for inherited reasons. Here all are equally likely to die. That is why fields of identical plants can be risky.",
-          "c": "Not quite. Size may vary with light and water. But plants can’t pass it to other plants, and the scenario says that none of them is protected.",
+          "b": "Not quite. Size may vary with light and water. But plants can’t pass it to other plants, and the scenario says that none of them is protected.",
+          "c": "Yes. Selection needs some plants to do better than others for inherited reasons. Here all are equally likely to die. That is why fields of identical plants can be risky.",
           "d": "Not quite. A large number helps if the plants differ. How different are plants that all came from the same one?"
         }
       }
@@ -369,18 +369,18 @@
         "scenario": "For 40 years, a nursery cuts off every flower that rises above a low rail, before it can make seed. Each year it sows the seed that is left. Then seed from year 1 and seed from year 40 are grown side by side for two generations, with no cutting. The year-40 plants still have shorter stalks.",
         "prompt": "What best explains the shorter stalks?",
         "options": {
-          "a": "Plants with alleles for short stalks kept their flowers and left more seed",
-          "b": "Plants that were cut learned to stay short and taught this to their young",
-          "c": "Plants under the rail got less light, and the shade kept each of them short",
-          "d": "Plants were weakened by the cutting, and the damage was passed on in seed"
+          "a": "Plants that were cut learned to stay short and taught this to their young",
+          "b": "Plants under the rail got less light, and the shade kept each of them short",
+          "c": "Plants were weakened by the cutting, and the damage was passed on in seed",
+          "d": "Plants with alleles for short stalks kept their flowers and left more seed"
         },
-        "key": "a",
+        "key": "d",
         "hint": "What does growing both kinds side by side rule out? Then ask which plants could make seed.",
         "replies": {
-          "a": "Yes. Flowers below the rail weren’t cut, so those plants made most of the seed. The difference lasts without any cutting, which points to inherited alleles.",
-          "b": "Not quite. A plant can’t teach its young. And how would a cut stem change what is in the seed?",
-          "c": "Not quite. Shade can change how a plant grows. But if shade alone did this, why would the difference last when both groups grow side by side?",
-          "d": "Not quite. Injuries like that generally aren’t inherited. Which plants got to make seed, and which didn’t?"
+          "a": "Not quite. A plant can’t teach its young. And how would a cut stem change what is in the seed?",
+          "b": "Not quite. Shade can change how a plant grows. But if shade alone did this, why would the difference last when both groups grow side by side?",
+          "c": "Not quite. Injuries like that generally aren’t inherited. Which plants got to make seed, and which didn’t?",
+          "d": "Yes. Flowers below the rail weren’t cut, so those plants made most of the seed. The difference lasts without any cutting, which points to inherited alleles."
         }
       }
     }

@@ -117,17 +117,17 @@
         "scenario": "Wool is made of protein. Splitting a protein’s bonds with water has a negative ΔG in the wash. Yet a wool sweater can go through a hundred washes without falling apart into amino acids.",
         "prompt": "What best explains this?",
         "options": {
-          "a": "The reaction is unfavorable when it happens in a washing machine",
-          "b": "The reaction is favorable, but almost no molecules get over the hump",
-          "c": "The reaction has already reached equilibrium inside the wool fibers",
+          "a": "The reaction has already reached equilibrium inside the wool fibers",
+          "b": "The reaction is unfavorable when it happens in a washing machine",
+          "c": "The reaction is favorable, but almost no molecules get over the hump",
           "d": "The reaction gives off too little energy to break the next protein bond"
         },
-        "key": "b",
+        "key": "c",
         "hint": "The direction is given. Which part of the energy picture decides the speed?",
         "replies": {
-          "a": "Not quite. The scenario says that ΔG is negative in the wash. What else does a reaction need, besides a downhill direction?",
-          "b": "Yes. The products are lower in free energy, so the direction is right. But without an enzyme the activation energy is high, and at washing temperature hardly any bonds get past it.",
-          "c": "Not quite. At equilibrium ΔG would be zero, and here it is negative. What else could hold the reaction up?",
+          "a": "Not quite. At equilibrium ΔG would be zero, and here it is negative. What else could hold the reaction up?",
+          "b": "Not quite. The scenario says that ΔG is negative in the wash. What else does a reaction need, besides a downhill direction?",
+          "c": "Yes. The products are lower in free energy, so the direction is right. But without an enzyme the activation energy is high, and at washing temperature hardly any bonds get past it.",
           "d": "Not quite. The energy given off isn’t what starts the next split. Where do molecules get the energy to reach the transition state?"
         }
       }
@@ -181,17 +181,17 @@
         "prompt": "Which description fits this reaction once the enzyme is there?",
         "options": {
           "a": "Molecules climb 15, and the reaction is uphill by 20",
-          "b": "Molecules climb 75, and the reaction is uphill by 20",
-          "c": "Molecules climb 35, and the reaction is uphill by 20",
-          "d": "Molecules climb 35, and the reaction is downhill by 20"
+          "b": "Molecules climb 35, and the reaction is downhill by 20",
+          "c": "Molecules climb 75, and the reaction is uphill by 20",
+          "d": "Molecules climb 35, and the reaction is uphill by 20"
         },
-        "key": "c",
+        "key": "d",
         "hint": "Draw the two ledges first. Which one do the reactants stand on?",
         "replies": {
           "a": "Not quite. 15 is the climb from the products up to the top. Where does the forward reaction start?",
-          "b": "Not quite. 75 is how high the top is, not how far the molecules must climb. Where do they start from?",
-          "c": "Yes. The activation energy is the climb, 75 − 40 = 35. Without the enzyme it was 75. ΔG is 60 − 40 = +20 both times. The enzyme made the hump lower, but this reaction still leads uphill.",
-          "d": "Not quite. Check the order of the subtraction for ΔG. Are the products higher or lower than the reactants?"
+          "b": "Not quite. Check the order of the subtraction for ΔG. Are the products higher or lower than the reactants?",
+          "c": "Not quite. 75 is how high the top is, not how far the molecules must climb. Where do they start from?",
+          "d": "Yes. The activation energy is the climb, 75 − 40 = 35. Without the enzyme it was 75. ΔG is 60 − 40 = +20 both times. The enzyme made the hump lower, but this reaction still leads uphill."
         }
       }
     },
@@ -212,17 +212,17 @@
         "scenario": "An enzyme is sold as a tool for joining A and B into AB. Under a lab’s conditions, joining them has a ΔG of +18 kJ/mol. A student puts the enzyme into a solution that holds plenty of AB and only a trace of A and B.",
         "prompt": "What will mostly happen?",
         "options": {
-          "a": "The enzyme will split AB, because that direction is downhill",
+          "a": "Nothing at all, because the enzyme only works on A and B",
           "b": "The enzyme will join more A and B, because that is its job",
-          "c": "Nothing at all, because the enzyme only works on A and B",
+          "c": "The enzyme will split AB, because that direction is downhill",
           "d": "Nothing at all, because a positive ΔG stops both directions"
         },
-        "key": "a",
+        "key": "c",
         "hint": "Write ΔG for joining. Then write ΔG for the reverse reaction.",
         "replies": {
-          "a": "Yes. Joining is +18, so splitting is −18. The enzyme lowers the same hump for both, and the net change goes downhill. Its name only tells you which reaction it was sold for.",
+          "a": "Not quite. AB has to fit the same enzyme, since it forms there. If AB can be made in the active site, what else can happen to it there?",
           "b": "Not quite. An enzyme has no preferred direction. It makes the hump lower. Which way is downhill here?",
-          "c": "Not quite. AB has to fit the same enzyme, since it forms there. If AB can be made in the active site, what else can happen to it there?",
+          "c": "Yes. Joining is +18, so splitting is −18. The enzyme lowers the same hump for both, and the net change goes downhill. Its name only tells you which reaction it was sold for.",
           "d": "Not quite. A positive ΔG is for one direction, joining. What is ΔG for the opposite reaction?"
         }
       }
@@ -278,18 +278,18 @@
         },
         "prompt": "ATP is used up in both tube 3 and tube 4. Why is XY made only in tube 4?",
         "options": {
-          "a": "In tube 3, splitting ATP releases less free energy than in tube 4",
-          "b": "In tube 3, the ATP is split too slowly to warm up the X and Y",
-          "c": "In tube 4, enzyme 2 makes the joining of X and Y downhill by itself",
-          "d": "In tube 4, the phosphate passes to X, which links the two reactions"
+          "a": "In tube 3, the ATP is split too slowly to warm up the X and Y",
+          "b": "In tube 4, the phosphate passes to X, which links the two reactions",
+          "c": "In tube 3, splitting ATP releases less free energy than in tube 4",
+          "d": "In tube 4, enzyme 2 makes the joining of X and Y downhill by itself"
         },
-        "key": "d",
+        "key": "b",
         "hint": "Compare tubes 3 and 4. What does each enzyme do with the ATP?",
         "replies": {
-          "a": "Not quite. The free energy released by splitting ATP is the same in the same conditions. What differs is where it goes.",
-          "b": "Not quite. Warming isn’t how ATP does this work. Look at what enzyme 2 does to X.",
-          "c": "Not quite. Tube 1 has enzyme 2 and no ATP, and nothing is made there. So the enzyme isn’t enough. What does ATP add?",
-          "d": "Yes. X with a phosphate is an unstable intermediate that can react with Y. In tube 3 the phosphate goes to water, so nothing connects the two reactions and the energy is lost as heat."
+          "a": "Not quite. Warming isn’t how ATP does this work. Look at what enzyme 2 does to X.",
+          "b": "Yes. X with a phosphate is an unstable intermediate that can react with Y. In tube 3 the phosphate goes to water, so nothing connects the two reactions and the energy is lost as heat.",
+          "c": "Not quite. The free energy released by splitting ATP is the same in the same conditions. What differs is where it goes.",
+          "d": "Not quite. Tube 1 has enzyme 2 and no ATP, and nothing is made there. So the enzyme isn’t enough. What does ATP add?"
         }
       }
     }
@@ -331,18 +331,18 @@
         },
         "prompt": "Which reaction makes more product in the first minute, and which could do more work for each mole that reacts?",
         "options": {
-          "a": "N makes more at first, and N could do more work",
-          "b": "M makes more at first, and N could do more work",
-          "c": "N makes more at first, and M could do more work",
-          "d": "M makes more at first, and M could do more work"
+          "a": "N makes more at first, and M could do more work",
+          "b": "N makes more at first, and N could do more work",
+          "c": "M makes more at first, and M could do more work",
+          "d": "M makes more at first, and N could do more work"
         },
-        "key": "b",
+        "key": "d",
         "hint": "Use one column for speed and the other for work.",
         "replies": {
-          "a": "Not quite. The speed doesn’t come from ΔG. Which column does it come from?",
-          "b": "Yes. M has the lower climb, so more of its molecules get over each second. N releases much more free energy per mole, but without an enzyme hardly any of it reacts.",
-          "c": "Not quite. Which column is about the climb, and which one is about the drop?",
-          "d": "Not quite. Compare how much free energy each one releases per mole."
+          "a": "Not quite. Which column is about the climb, and which one is about the drop?",
+          "b": "Not quite. The speed doesn’t come from ΔG. Which column does it come from?",
+          "c": "Not quite. Compare how much free energy each one releases per mole.",
+          "d": "Yes. M has the lower climb, so more of its molecules get over each second. N releases much more free energy per mole, but without an enzyme hardly any of it reacts."
         }
       }
     },
@@ -357,16 +357,16 @@
         "scenario": "A pump moves an ion out of a cell, which is uphill. Normally ATP passes a phosphate to the pump, and the pump changes shape. In a mutant, water takes the phosphate from ATP before it can reach the pump. ATP is still split as quickly.",
         "prompt": "What happens in the mutant?",
         "options": {
-          "a": "The ion is pumped at the normal rate, as ATP is split just as fast",
-          "b": "The ion is pumped faster, as the phosphate no longer slows the pump",
+          "a": "The ion is pumped faster, as the phosphate no longer slows the pump",
+          "b": "The ion is pumped at the normal rate, as ATP is split just as fast",
           "c": "The ion isn’t pumped, and the free energy from ATP turns into heat",
           "d": "The ion isn’t pumped, and the free energy stays stored in the ADP"
         },
         "key": "c",
         "hint": "What connects ATP to the pump, and is that connection still there?",
         "replies": {
-          "a": "Not quite. Splitting ATP isn’t enough by itself. What does the phosphate normally do to the pump?",
-          "b": "Not quite. The phosphate isn’t a brake. It is what makes this pump change shape. What happens when it never arrives?",
+          "a": "Not quite. The phosphate isn’t a brake. It is what makes this pump change shape. What happens when it never arrives?",
+          "b": "Not quite. Splitting ATP isn’t enough by itself. What does the phosphate normally do to the pump?",
           "c": "Yes. The phosphate never joins the pump, so nothing links splitting ATP to moving the ion. The ATP is spent, and its free energy warms the surroundings.",
           "d": "Not quite. ADP and phosphate have less free energy than ATP had. Where did the difference go?"
         }

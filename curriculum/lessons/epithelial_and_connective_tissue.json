@@ -126,18 +126,18 @@
         },
         "prompt": "Which samples are most likely connective tissue?",
         "options": {
-          "a": "2 only",
-          "b": "1 and 2",
-          "c": "2 and 3",
-          "d": "1 and 3"
+          "a": "1 and 3",
+          "b": "2 only",
+          "c": "1 and 2",
+          "d": "2 and 3"
         },
-        "key": "c",
+        "key": "d",
         "hint": "Ignore the last column at first. What lies between the cells in each sample?",
         "replies": {
-          "a": "Not quite. Sample 2 does fit. But check whether being solid is really part of the definition. What lies between the cells in the other samples?",
-          "b": "Not quite. These are the two firmer samples. How much room is there between one cell and the next in each?",
-          "c": "Yes. In both, the cells are spread through a lot of matrix. In sample 2 it is hard, and in sample 3 it is liquid, as in blood and lymph. Firmness tells you about the matrix, not about the kind of tissue.",
-          "d": "Not quite. Compare samples 1 and 2. In which of them do the cells touch their neighbors?"
+          "a": "Not quite. Compare samples 1 and 2. In which of them do the cells touch their neighbors?",
+          "b": "Not quite. Sample 2 does fit. But check whether being solid is really part of the definition. What lies between the cells in the other samples?",
+          "c": "Not quite. These are the two firmer samples. How much room is there between one cell and the next in each?",
+          "d": "Yes. In both, the cells are spread through a lot of matrix. In sample 2 it is hard, and in sample 3 it is liquid, as in blood and lymph. Firmness tells you about the matrix, not about the kind of tissue."
         }
       }
     },
@@ -160,16 +160,16 @@
         "options": {
           "a": "The tendon resisting a pull",
           "b": "The gut lining taking up sugar",
-          "c": "The gut lining releasing mucus",
-          "d": "The tendon making new collagen"
+          "c": "The tendon making new collagen",
+          "d": "The gut lining releasing mucus"
         },
         "key": "a",
         "hint": "For each job, ask whether living cells have to do it at that moment.",
         "replies": {
           "a": "Yes. The collagen fibers are outside the cells, and the treatment left them intact. So the tendon is still strong for now. Nothing will repair it later, but that takes time to matter.",
           "b": "Not quite. Taking up sugar needs carriers and ion gradients that working cells keep going. Which of these tissues works through something that isn't a cell?",
-          "c": "Not quite. Mucus is made and released by cells. What did the treatment do to those?",
-          "d": "Not quite. What makes new collagen, and what did the treatment do to it?"
+          "c": "Not quite. What makes new collagen, and what did the treatment do to it?",
+          "d": "Not quite. Mucus is made and released by cells. What did the treatment do to those?"
         }
       }
     },
@@ -195,17 +195,17 @@
         "id": "lesson.epithelial_and_connective_tissue.lining_of_a_duct",
         "prompt": "A lizard's gland has a duct lined with one layer of tall cells. Each is full of mitochondria, and the free side has many tiny folds. What does this lining most likely do?",
         "options": {
-          "a": "Lets gases drift across as fast as possible",
-          "b": "Shields the duct from scraping and harsh fluids",
-          "c": "Stretches the duct wide when fluid builds up",
+          "a": "Shields the duct from scraping and harsh fluids",
+          "b": "Stretches the duct wide when fluid builds up",
+          "c": "Lets gases drift across as fast as possible",
           "d": "Pumps chosen substances into or out of the fluid"
         },
         "key": "d",
         "hint": "What would a cell need many mitochondria for? What does a folded surface add?",
         "replies": {
-          "a": "Not quite. A single layer does suit crossing. But compare the height of these cells with the flat cells from the example. Is this a short path?",
-          "b": "Not quite. Protection is a common job for an epithelium. How many layers did the protective kind have?",
-          "c": "Not quite. Nothing in the description is about stretching. Use the mitochondria: what do they supply, and what could the cell spend it on?",
+          "a": "Not quite. Protection is a common job for an epithelium. How many layers did the protective kind have?",
+          "b": "Not quite. Nothing in the description is about stretching. Use the mitochondria: what do they supply, and what could the cell spend it on?",
+          "c": "Not quite. A single layer does suit crossing. But compare the height of these cells with the flat cells from the example. Is this a short path?",
           "d": "Yes. Tall cells hold a lot of machinery, mitochondria supply ATP for pumping, and the folds add membrane where transport happens. Each clue points to cells that change the fluid as it passes."
         }
       }
@@ -250,18 +250,18 @@
         },
         "prompt": "What best explains the pattern?",
         "options": {
-          "a": "Dead cells rise because they are lighter than living ones",
-          "b": "The top layers die because air gets into their blood vessels",
-          "c": "Less and less of the nutrients reach cells farther from the gel",
-          "d": "The cells at the bottom take oxygen from the air above them"
+          "a": "The cells at the bottom take oxygen from the air above them",
+          "b": "Less and less of the nutrients reach cells farther from the gel",
+          "c": "The top layers die because air gets into their blood vessels",
+          "d": "Dead cells rise because they are lighter than living ones"
         },
-        "key": "c",
+        "key": "b",
         "hint": "Where does the supply start, and what happens to it along the way?",
         "replies": {
-          "a": "Not quite. New cells at the bottom do push older ones up. But does weight explain why the cells die? Think about what has to reach them.",
-          "b": "Not quite. This needs blood vessels in the top layers. How far do blood vessels usually go?",
-          "c": "Yes. The gel plays the part of the connective tissue. Nutrients diffuse up from it, and each layer uses some. In normal skin, the top layers also die as part of their development, and those dead cells are useful armor.",
-          "d": "Not quite. The bottom cells are the farthest from the air, and the scenario says where the food comes from. Follow it from there."
+          "a": "Not quite. The bottom cells are the farthest from the air, and the scenario says where the food comes from. Follow it from there.",
+          "b": "Yes. The gel plays the part of the connective tissue. Nutrients diffuse up from it, and each layer uses some. In normal skin, the top layers also die as part of their development, and those dead cells are useful armor.",
+          "c": "Not quite. This needs blood vessels in the top layers. How far do blood vessels usually go?",
+          "d": "Not quite. New cells at the bottom do push older ones up. But does weight explain why the cells die? Think about what has to reach them."
         }
       }
     }
@@ -282,18 +282,18 @@
         "id": "lesson.epithelial_and_connective_tissue.graft_without_cells",
         "prompt": "A tendon graft has had all its cells removed, and its fibers are intact. It holds normal loads at first. Suppose that no cells ever move into it. What is most likely over the years of use?",
         "options": {
-          "a": "It gets stronger, because there are no cells to weaken it",
+          "a": "It stays the same for good, because fibers don't need cells",
           "b": "It slowly weakens, because worn fibers aren't replaced",
           "c": "It fails on the first day, because dead tissue can't hold loads",
-          "d": "It stays the same for good, because fibers don't need cells"
+          "d": "It gets stronger, because there are no cells to weaken it"
         },
         "key": "b",
         "hint": "The fibers suffer small damage with use. In a living tendon, what deals with that?",
         "replies": {
-          "a": "Not quite. Cells take up some space, but they aren't a weak point. What do they do for the fibers?",
+          "a": "Not quite. Fibers don't need cells to hold a load today. But what happens as use damages them, little by little?",
           "b": "Yes. The strength is in the fibers, so it starts out strong. But fibroblasts make the fibers, and without them every small tear stays. The matrix does the work, and the cells keep the matrix going.",
           "c": "Not quite. The question says that it holds loads at first. Which part of a tendon carries the load, and is that part alive?",
-          "d": "Not quite. Fibers don't need cells to hold a load today. But what happens as use damages them, little by little?"
+          "d": "Not quite. Cells take up some space, but they aren't a weak point. What do they do for the fibers?"
         }
       }
     },
@@ -308,16 +308,16 @@
         "options": {
           "a": "Connective tissue, because that is what surrounds it",
           "b": "Connective tissue, because it lies under the skin's surface",
-          "c": "Neither, because an epithelium has to lie on a surface",
-          "d": "Epithelium, because its packed cells face a hollow space"
+          "c": "Epithelium, because its packed cells face a hollow space",
+          "d": "Neither, because an epithelium has to lie on a surface"
         },
-        "key": "d",
+        "key": "c",
         "hint": "Don't go by where it is. How do its cells sit, and do they have a free side?",
         "replies": {
           "a": "Not quite. Its surroundings are connective tissue. But a tissue is named for its own build. How much matrix is there between the cells of the wall?",
           "b": "Not quite. Depth isn't part of the definition. Compare the wall with the two designs: packed cells, or cells spread out?",
-          "c": "Not quite. An epithelium does need a free side. Could a hollow center count as one?",
-          "d": "Yes. The cells are packed, and their free side faces the center of the tube. This is a gland with a duct, and most glands are epithelial. An epithelium can be far from the body's outer surface."
+          "c": "Yes. The cells are packed, and their free side faces the center of the tube. This is a gland with a duct, and most glands are epithelial. An epithelium can be far from the body's outer surface.",
+          "d": "Not quite. An epithelium does need a free side. Could a hollow center count as one?"
         }
       }
     }

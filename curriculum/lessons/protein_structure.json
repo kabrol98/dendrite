@@ -136,18 +136,18 @@
         "scenario": "A clear solution of whey protein is warmed gently until it turns cloudy. Its proteins have unfolded and clumped. A test that counts the free amino ends of chains is done before and after. Clumping doesn't hide any ends from the test.",
         "prompt": "How does the number of free amino ends after warming compare with the number before?",
         "options": {
-          "a": "It is higher, because the chains have broken up",
-          "b": "It is lower, because clumping joins chains end to end",
-          "c": "It is the same, because every chain is still whole",
-          "d": "It is zero, because no protein is left"
+          "a": "It is zero, because no protein is left",
+          "b": "It is the same, because every chain is still whole",
+          "c": "It is lower, because clumping joins chains end to end",
+          "d": "It is higher, because the chains have broken up"
         },
-        "key": "c",
+        "key": "b",
         "hint": "What would have to break, or form, for the number of ends to change?",
         "replies": {
-          "a": "Not quite. More ends would mean more pieces. Which bonds would have to break to cut a chain, and is gentle warming enough for that?",
-          "b": "Not quite. Clumped chains do stick together. But joining them end to end would take new peptide bonds. Is that what sticking means here?",
-          "c": "Yes. Cloudiness shows that the protein unfolded and clumped. It doesn't show that any chain was cut. One free amino end per chain before, and one per chain after.",
-          "d": "Not quite. The protein has lost its shape, and perhaps its job. Are its amino acids still joined in a chain?"
+          "a": "Not quite. The protein has lost its shape, and perhaps its job. Are its amino acids still joined in a chain?",
+          "b": "Yes. Cloudiness shows that the protein unfolded and clumped. It doesn't show that any chain was cut. One free amino end per chain before, and one per chain after.",
+          "c": "Not quite. Clumped chains do stick together. But joining them end to end would take new peptide bonds. Is that what sticking means here?",
+          "d": "Not quite. More ends would mean more pieces. Which bonds would have to break to cut a chain, and is gentle warming enough for that?"
         }
       }
     },
@@ -202,18 +202,18 @@
         "scenario": "Two proteins are single chains of 40 kDa each. At the pH of the gel, one is negative and the other is positive. Both are treated with SDS and run on the same gel.",
         "prompt": "Where do the two proteins go?",
         "options": {
-          "a": "Toward the positive electrode, side by side",
+          "a": "Nowhere, because SDS cancels their charges",
           "b": "Toward the positive electrode, with one far ahead",
           "c": "Toward opposite electrodes, at the same speed",
-          "d": "Nowhere, because SDS cancels their charges"
+          "d": "Toward the positive electrode, side by side"
         },
-        "key": "a",
+        "key": "d",
         "hint": "After SDS has coated them, what difference between the two proteins is left?",
         "replies": {
-          "a": "Yes. Two 40 kDa chains bind about the same amount of SDS. Its negative charge swamps their own charges, so they travel together. Without SDS, these two would have moved in opposite directions.",
+          "a": "Not quite. SDS doesn't bring the charge to zero. It is negative itself, and a lot of it binds. What is the total now?",
           "b": "Not quite. To be far ahead, one chain would have to slip through the gel more easily. What decides that?",
           "c": "Not quite. This goes by the proteins' own charges. What does a thick coat of negative detergent do to a small positive charge?",
-          "d": "Not quite. SDS doesn't bring the charge to zero. It is negative itself, and a lot of it binds. What is the total now?"
+          "d": "Yes. Two 40 kDa chains bind about the same amount of SDS. Its negative charge swamps their own charges, so they travel together. Without SDS, these two would have moved in opposite directions."
         }
       }
     },
@@ -297,18 +297,18 @@
         },
         "prompt": "How is this protein built?",
         "options": {
-          "a": "One chain of 150 kDa, which the treatments cut up",
-          "b": "Two chains, one of 100 kDa and one of 50 kDa",
+          "a": "Three chains of 50 kDa, all joined by S–S bonds",
+          "b": "One chain of 150 kDa, which the treatments cut up",
           "c": "Three chains of 50 kDa, two of them joined by S–S bonds",
-          "d": "Three chains of 50 kDa, all joined by S–S bonds"
+          "d": "Two chains, one of 100 kDa and one of 50 kDa"
         },
         "key": "c",
         "hint": "Look at what the reducing agent did to the 100 kDa band. Then make the masses add up to 150.",
         "replies": {
-          "a": "Not quite. Neither SDS nor a reducing agent breaks peptide bonds. So each band must be made of whole chains.",
-          "b": "Not quite. That fits the second row. But in the last row there is no 100 kDa band any more. What was it made of?",
+          "a": "Not quite. Then SDS alone would leave all three together. Which band would you expect in the second row?",
+          "b": "Not quite. Neither SDS nor a reducing agent breaks peptide bonds. So each band must be made of whole chains.",
           "c": "Yes. The 100 kDa band became 50, so it was two chains held by S–S. The third chain came off with SDS alone, so only weak attractions held it. 50 + 50 + 50 = 150.",
-          "d": "Not quite. Then SDS alone would leave all three together. Which band would you expect in the second row?"
+          "d": "Not quite. That fits the second row. But in the last row there is no 100 kDa band any more. What was it made of?"
         }
       }
     }
@@ -332,17 +332,17 @@
         "scenario": "A protein is one chain of 270 amino acids, with an S–S bond between residues 40 and 200. An enzyme that cuts peptide bonds cuts it in exactly one place. With SDS alone, the cut protein still gives one band at full mass. With SDS and a reducing agent, it gives two smaller bands.",
         "prompt": "Where did the enzyme cut?",
         "options": {
-          "a": "Before residue 40",
-          "b": "Between residues 40 and 200",
-          "c": "After residue 200",
+          "a": "After residue 200",
+          "b": "Before residue 40",
+          "c": "Between residues 40 and 200",
           "d": "At the S–S bond itself"
         },
-        "key": "b",
+        "key": "c",
         "hint": "Sketch the chain with its S–S bond. Try a cut in each place, and ask whether anything still joins the two pieces.",
         "replies": {
-          "a": "Not quite. Try it on your sketch. A cut there frees the first part of the chain. Does the S–S bond hold on to it?",
-          "b": "Yes. A cut inside the loop makes two pieces, but the S–S bond still joins them, so they run as one. The reducing agent breaks that last link and both pieces show.",
-          "c": "Not quite. Try it on your sketch. A cut there frees the last part of the chain. Does the S–S bond hold on to it?",
+          "a": "Not quite. Try it on your sketch. A cut there frees the last part of the chain. Does the S–S bond hold on to it?",
+          "b": "Not quite. Try it on your sketch. A cut there frees the first part of the chain. Does the S–S bond hold on to it?",
+          "c": "Yes. A cut inside the loop makes two pieces, but the S–S bond still joins them, so they run as one. The reducing agent breaks that last link and both pieces show.",
           "d": "Not quite. This enzyme cuts peptide bonds. And breaking the S–S bond alone would leave a single chain. How many bands would that give with a reducing agent?"
         }
       }
@@ -360,18 +360,18 @@
         "scenario": "An enzyme is a single chain with several S–S bonds inside it. After mild treatment with a reducing agent, which is then washed away, it hardly works. Treated and untreated samples are run on a gel with SDS and a reducing agent. Each gives one band, at the same mass.",
         "prompt": "What most likely happened to the treated enzyme?",
         "options": {
-          "a": "Its chain was cut, so a piece of the active site was lost",
-          "b": "Its S–S bonds were broken, so its folded shape changed",
-          "c": "Its two chains came apart, so neither could work alone",
-          "d": "It lost its own charges, so the substrate couldn't bind"
+          "a": "Its two chains came apart, so neither could work alone",
+          "b": "Its chain was cut, so a piece of the active site was lost",
+          "c": "It lost its own charges, so the substrate couldn't bind",
+          "d": "Its S–S bonds were broken, so its folded shape changed"
         },
-        "key": "b",
+        "key": "d",
         "hint": "Which bonds does a reducing agent break? Then ask what the single band at the same mass rules out.",
         "replies": {
-          "a": "Not quite. Losing part of the active site could stop it. But compare the two lanes of the gel. Would a cut chain still run at the same mass?",
-          "b": "Yes. The chain is whole, since its band hasn't moved. Without S–S bonds to pin it, the chain no longer keeps the shape that the active site needs.",
-          "c": "Not quite. That could stop some enzymes. Reread the first sentence about this one. How many chains does it have?",
-          "d": "Not quite. A reducing agent acts on S–S bonds, and the enzyme's charged side chains aren't made of those. What else would change when S–S bonds go?"
+          "a": "Not quite. That could stop some enzymes. Reread the first sentence about this one. How many chains does it have?",
+          "b": "Not quite. Losing part of the active site could stop it. But compare the two lanes of the gel. Would a cut chain still run at the same mass?",
+          "c": "Not quite. A reducing agent acts on S–S bonds, and the enzyme's charged side chains aren't made of those. What else would change when S–S bonds go?",
+          "d": "Yes. The chain is whole, since its band hasn't moved. Without S–S bonds to pin it, the chain no longer keeps the shape that the active site needs."
         }
       }
     }

@@ -91,18 +91,18 @@
         "scenario": "Two ripples on a pond each rise and dip 2 cm. At one spot, their crests always arrive together. Right now both crests are there, and the water is 4 cm above the flat level.",
         "prompt": "Where is the water at that spot half a cycle later?",
         "options": {
-          "a": "4 cm above the flat level",
-          "b": "2 cm below the flat level",
+          "a": "Exactly at the flat level",
+          "b": "4 cm above the flat level",
           "c": "4 cm below the flat level",
-          "d": "Exactly at the flat level"
+          "d": "2 cm below the flat level"
         },
         "key": "c",
         "hint": "Follow each wave on its own for half a cycle. Then add the two heights.",
         "replies": {
-          "a": "Not quite. In step doesn't mean frozen. Both waves keep moving, so what has each crest turned into half a cycle later?",
-          "b": "Not quite. Follow each wave by itself. Where is the first one half a cycle later, and where is the second?",
+          "a": "Not quite. The water passes the flat level a quarter of a cycle after a crest. Go on for another quarter. Where is each wave then?",
+          "b": "Not quite. In step doesn't mean frozen. Both waves keep moving, so what has each crest turned into half a cycle later?",
           "c": "Yes. Half a cycle after a crest comes a trough, for both waves. −2 and −2 make −4 cm. So waves that arrive in step give a big swing in both directions, and that swing is what a bright spot is.",
-          "d": "Not quite. The water passes the flat level a quarter of a cycle after a crest. Go on for another quarter. Where is each wave then?"
+          "d": "Not quite. Follow each wave by itself. Where is the first one half a cycle later, and where is the second?"
         }
       }
     },
@@ -148,17 +148,17 @@
         "prompt": "Which of these spots are bright?",
         "options": {
           "a": "Spot 1 only",
-          "b": "Spot 2 only",
-          "c": "Spots 1 and 3",
-          "d": "Spots 2 and 3"
+          "b": "Spots 2 and 3",
+          "c": "Spot 2 only",
+          "d": "Spots 1 and 3"
         },
         "key": "a",
         "hint": "Subtract first. Then ask whether what is left is a whole number of wavelengths.",
         "replies": {
           "a": "Yes. The paths to spot 1 differ by 3 whole wavelengths, so crests land on crests. The others differ by 0.5 and 2.5, so crests land on troughs. Spot 2 is nearest to the slits, and it is dark anyway.",
-          "b": "Not quite. Spot 2 has the shortest paths, but short isn't the same as in step. How late does the second wave arrive there?",
-          "c": "Not quite. Take spot 3 by itself. When a crest arrives there from slit 1, what arrives from slit 2, which is 2.5 cycles late?",
-          "d": "Not quite. Take spot 2 by itself. One wave arrives half a cycle late. What does each crest meet?"
+          "b": "Not quite. Take spot 2 by itself. One wave arrives half a cycle late. What does each crest meet?",
+          "c": "Not quite. Spot 2 has the shortest paths, but short isn't the same as in step. How late does the second wave arrive there?",
+          "d": "Not quite. Take spot 3 by itself. When a crest arrives there from slit 1, what arrives from slit 2, which is 2.5 cycles late?"
         }
       }
     },
@@ -269,18 +269,18 @@
         "scenario": "Light from two slits makes a dark line on a screen. You look at a spot on that dark line while someone covers one of the slits.",
         "prompt": "What happens at that spot?",
         "options": {
-          "a": "It stays dark, because light from the slits can't reach it",
-          "b": "It stays dark, because there is now less light than before",
-          "c": "It gets brighter, because nothing is left to cancel the open slit",
-          "d": "It gets as bright as the center line was with both slits open"
+          "a": "It stays dark, because there is now less light than before",
+          "b": "It gets as bright as the center line was with both slits open",
+          "c": "It stays dark, because light from the slits can't reach it",
+          "d": "It gets brighter, because nothing is left to cancel the open slit"
         },
-        "key": "c",
+        "key": "d",
         "hint": "List the waves that reach the spot before and after. Then add them.",
         "replies": {
-          "a": "Not quite. Two waves did reach it. Why did they leave it dark? What is left of that reason once one slit is covered?",
-          "b": "Not quite. There is less light on the screen as a whole. But at this spot, what was the second wave doing to the first?",
-          "c": "Yes. One wave is left, with no partner to cancel it. So less light on the whole screen means more light at this spot. That makes sense only if light is a wave that can add to zero.",
-          "d": "Not quite. How many waves reach this spot now, and how many made the center line?"
+          "a": "Not quite. There is less light on the screen as a whole. But at this spot, what was the second wave doing to the first?",
+          "b": "Not quite. How many waves reach this spot now, and how many made the center line?",
+          "c": "Not quite. Two waves did reach it. Why did they leave it dark? What is left of that reason once one slit is covered?",
+          "d": "Yes. One wave is left, with no partner to cancel it. So less light on the whole screen means more light at this spot. That makes sense only if light is a wave that can add to zero."
         }
       }
     }
@@ -304,18 +304,18 @@
         "scenario": "Two loudspeakers play the same steady note, but one is wired backward. Whenever one pushes the air out, the other pulls it in.",
         "prompt": "At which spot do the two sounds arrive in step?",
         "options": {
-          "a": "One that is equally far from both loudspeakers",
-          "b": "One that is half a wavelength farther from one of them",
-          "c": "One that is a whole wavelength farther from one of them",
-          "d": "One that is two wavelengths farther from one of them"
+          "a": "One that is half a wavelength farther from one of them",
+          "b": "One that is equally far from both loudspeakers",
+          "c": "One that is two wavelengths farther from one of them",
+          "d": "One that is a whole wavelength farther from one of them"
         },
-        "key": "b",
+        "key": "a",
         "hint": "The rule about whole wavelengths assumes something about how the waves start. Is it true here?",
         "replies": {
-          "a": "Not quite. Equal paths keep the two waves just as they were when they left. How did they leave?",
-          "b": "Yes. They leave half a cycle out of step. The extra half wavelength makes one wave half a cycle later still, and a crest meets a crest again. The usual rule is for waves that start in step, so check the start as well as the path.",
-          "c": "Not quite. This would be right for waves that leave in step. What does a delay of one full cycle do to two waves that leave as opposites?",
-          "d": "Not quite. Two full cycles bring a wave back to where it was. Were the two waves matched to begin with?"
+          "a": "Yes. They leave half a cycle out of step. The extra half wavelength makes one wave half a cycle later still, and a crest meets a crest again. The usual rule is for waves that start in step, so check the start as well as the path.",
+          "b": "Not quite. Equal paths keep the two waves just as they were when they left. How did they leave?",
+          "c": "Not quite. Two full cycles bring a wave back to where it was. Were the two waves matched to begin with?",
+          "d": "Not quite. This would be right for waves that leave in step. What does a delay of one full cycle do to two waves that leave as opposites?"
         }
       }
     },
@@ -329,18 +329,18 @@
         "scenario": "White light passes through two narrow slits. The center of the screen is white. The first bright band beside it is spread into colors.",
         "prompt": "Which color is at the edge of the band nearest the center, and why?",
         "options": {
-          "a": "Violet, because it needs the smallest path difference",
-          "b": "Red, because it needs the smallest path difference",
+          "a": "Red, because it travels the shortest total distance",
+          "b": "Violet, because it needs the smallest path difference",
           "c": "Violet, because it travels the shortest total distance",
-          "d": "Red, because it travels the shortest total distance"
+          "d": "Red, because it needs the smallest path difference"
         },
-        "key": "a",
+        "key": "b",
         "hint": "What must the path difference be at the first bright line? Where on the screen is it small?",
         "replies": {
-          "a": "Yes. The first bright line comes where the difference equals one wavelength. Violet has the shortest wavelength, so you reach that point first as you move out. Red's line comes last. At the center, the difference is zero for every color, so it stays white.",
-          "b": "Not quite. What must the path difference be at a first bright line? Compare it for red and for violet.",
+          "a": "Not quite. What sets the place of a bright line: the whole trip, or the difference between two trips?",
+          "b": "Yes. The first bright line comes where the difference equals one wavelength. Violet has the shortest wavelength, so you reach that point first as you move out. Red's line comes last. At the center, the difference is zero for every color, so it stays white.",
           "c": "Not quite. Two colors that land on the same spot travel the same distance. So can total distance tell them apart?",
-          "d": "Not quite. What sets the place of a bright line: the whole trip, or the difference between two trips?"
+          "d": "Not quite. What must the path difference be at a first bright line? Compare it for red and for violet."
         }
       }
     }

@@ -177,17 +177,17 @@
         "id": "lesson.enzyme_control.near_the_top",
         "prompt": "A reaction is running very close to Vmax. Which change would make the most product per minute?",
         "options": {
-          "a": "Doubling the amount of substrate",
+          "a": "Doubling substrate and halving enzyme",
           "b": "Letting it run for twice as long",
-          "c": "Doubling substrate and halving enzyme",
+          "c": "Doubling the amount of substrate",
           "d": "Doubling the amount of enzyme"
         },
         "key": "d",
         "hint": "Near the top rate, what is waiting, and what is it waiting for?",
         "replies": {
-          "a": "Not quite. Extra substrate helps only when there are empty sites for it to enter. Here almost every site is already busy. What is in short supply?",
+          "a": "Not quite. This halves the number of active sites, and those sites were the limit. The extra substrate would only make the wait longer.",
           "b": "Not quite. A longer run makes more product in total, but not more each minute. Vmax is a rate, so look for a change in how fast product appears.",
-          "c": "Not quite. This halves the number of active sites, and those sites were the limit. The extra substrate would only make the wait longer.",
+          "c": "Not quite. Extra substrate helps only when there are empty sites for it to enter. Here almost every site is already busy. What is in short supply?",
           "d": "Yes. The busy active sites are the limit, and twice the enzyme means twice as many sites. So Vmax depends on how much enzyme there is, and not on how much substrate you add."
         }
       }
@@ -245,18 +245,18 @@
         "id": "lesson.enzyme_control.half_speed_with_inhibitor",
         "prompt": "With a fixed amount of a competitive inhibitor, an enzyme's apparent Km rises from 2 mM to 6 mM. How fast does the inhibited enzyme run at 6 mM substrate?",
         "options": {
-          "a": "At the full Vmax, because 6 mM of substrate has won",
-          "b": "At half of the Vmax it had without the inhibitor",
+          "a": "At one third of the Vmax it had without the inhibitor",
+          "b": "At the full Vmax, because 6 mM of substrate has won",
           "c": "At half of a new Vmax, which is lower than before",
-          "d": "At one third of the Vmax it had without the inhibitor"
+          "d": "At half of the Vmax it had without the inhibitor"
         },
-        "key": "b",
+        "key": "d",
         "hint": "Two questions: what does Km tell you about the rate, and does this kind of inhibitor change the top rate?",
         "replies": {
-          "a": "Not quite. The rate does get close to Vmax in the end, but that takes far more substrate than this. Go back to what Km means: how fast does an enzyme run when substrate equals its Km?",
-          "b": "Yes. By definition, an enzyme runs at half of Vmax when substrate equals its Km. A competitive inhibitor doesn't change Vmax, so this is half of the original value. Before the inhibitor, 2 mM was enough to get there.",
+          "a": "Not quite. 2 is one third of 6, but those are concentrations, not rates. Use what Km means instead of the ratio of the two Km values.",
+          "b": "Not quite. The rate does get close to Vmax in the end, but that takes far more substrate than this. Go back to what Km means: how fast does an enzyme run when substrate equals its Km?",
           "c": "Not quite. Think about the top rate first. What happens to competition as substrate becomes very abundant?",
-          "d": "Not quite. 2 is one third of 6, but those are concentrations, not rates. Use what Km means instead of the ratio of the two Km values."
+          "d": "Yes. By definition, an enzyme runs at half of Vmax when substrate equals its Km. A competitive inhibitor doesn't change Vmax, so this is half of the original value. Before the inhibitor, 2 mM was enough to get there."
         }
       }
     },
@@ -308,16 +308,16 @@
         "prompt": "What does X do to this enzyme?",
         "options": {
           "a": "Vmax falls by half, and Km stays at 2 mM",
-          "b": "Vmax falls by half, and Km falls to 1 mM",
-          "c": "Vmax falls by half, and Km rises to 198 mM",
+          "b": "Vmax falls by half, and Km rises to 198 mM",
+          "c": "Vmax falls by half, and Km falls to 1 mM",
           "d": "Vmax stays the same, and Km rises to 6 mM"
         },
         "key": "a",
         "hint": "Where does each column seem to level off? Then use what Km means, once for each column.",
         "replies": {
           "a": "Yes. The top rate falls from about 80 to about 40. Half of 40 is 20, and with X the enzyme reaches 20 at 2 mM, the same Km as before. The enzyme that X leaves alone works as usual, so it needs the same substrate to reach half speed. That is the pattern of a noncompetitive inhibitor.",
-          "b": "Not quite. Vmax does fall by half, but Km doesn't have to follow it. With X, the top rate is about 40. At which concentration does the rate reach half of that?",
-          "c": "Not quite. You may have looked for 40 in the last column, since 40 was half of the old Vmax. But with X the top rate is only about 40. Look for half of that.",
+          "b": "Not quite. You may have looked for 40 in the last column, since 40 was half of the old Vmax. But with X the top rate is only about 40. Look for half of that.",
+          "c": "Not quite. Vmax does fall by half, but Km doesn't have to follow it. With X, the top rate is about 40. At which concentration does the rate reach half of that?",
           "d": "Not quite. Look at the last row, where both rates have nearly stopped rising. What is the top rate in each column?"
         }
       }
@@ -343,17 +343,17 @@
         "prompt": "P then builds up until it is far above both apparent Km values, while Z stays the same. In which cell does the enzyme stay well below its normal top rate?",
         "options": {
           "a": "In both cells, because Z is still there",
-          "b": "In cell 1 only, because Z holds the active site",
-          "c": "In cell 2 only, because P can't push Z away",
-          "d": "In neither cell, because P now outnumbers Z"
+          "b": "In neither cell, because P now outnumbers Z",
+          "c": "In cell 1 only, because Z holds the active site",
+          "d": "In cell 2 only, because P can't push Z away"
         },
-        "key": "c",
+        "key": "d",
         "hint": "In each cell, ask whether P and Z are after the same place on the enzyme.",
         "replies": {
           "a": "Not quite. Having Z there isn't always enough. In one of the cells, Z has to win a place that P also wants. What happens there when P is everywhere?",
-          "b": "Not quite. Z does sit in the active site in cell 1, but it keeps letting go, and P is waiting. Think about which molecule usually gets in next.",
-          "c": "Yes. In cell 2, Z lowers Vmax itself, so even a flood of P can't bring the rate back. In cell 1, P and Z want the same place, and a large excess of P wins it nearly every time.",
-          "d": "Not quite. Outnumbering helps only when two molecules compete for one place. Check whether that is true in both cells."
+          "b": "Not quite. Outnumbering helps only when two molecules compete for one place. Check whether that is true in both cells.",
+          "c": "Not quite. Z does sit in the active site in cell 1, but it keeps letting go, and P is waiting. Think about which molecule usually gets in next.",
+          "d": "Yes. In cell 2, Z lowers Vmax itself, so even a flood of P can't bring the rate back. In cell 1, P and Z want the same place, and a large excess of P wins it nearly every time."
         }
       }
     }
@@ -402,18 +402,18 @@
         "scenario": "A cell has two enzymes that use the same sugar. They have the same Vmax. Enzyme F has a Km of 0.1 mM. Enzyme G has a Km of 10 mM.",
         "prompt": "Sugar in the cell rises from 5 mM to 10 mM. Which enzyme's rate rises by more?",
         "options": {
-          "a": "Enzyme F, because a low Km makes an enzyme respond faster",
-          "b": "Enzyme G, because many of its active sites are still empty",
-          "c": "Both by the same amount, because they have the same Vmax",
-          "d": "Neither, because a rate depends on the amount of enzyme only"
+          "a": "Enzyme G, because many of its active sites are still empty",
+          "b": "Enzyme F, because a low Km makes an enzyme respond faster",
+          "c": "Neither, because a rate depends on the amount of enzyme only",
+          "d": "Both by the same amount, because they have the same Vmax"
         },
-        "key": "b",
+        "key": "a",
         "hint": "Compare 5 mM with each enzyme's Km. Which enzyme is already close to its top rate?",
         "replies": {
-          "a": "Not quite. F's low Km means it was nearly full long before 5 mM. How much room does it have left to speed up?",
-          "b": "Yes. 5 mM is below G's Km, so G still has sites to fill. Its rate goes from one third to one half of Vmax. F is already at about 98% of Vmax, so it can hardly speed up.",
-          "c": "Not quite. The same Vmax means the same ceiling. Where each enzyme sits below that ceiling depends on its Km.",
-          "d": "Not quite. The rate also depends on how many active sites are filled, and that can change when sugar rises. Is either enzyme far from full?"
+          "a": "Yes. 5 mM is below G's Km, so G still has sites to fill. Its rate goes from one third to one half of Vmax. F is already at about 98% of Vmax, so it can hardly speed up.",
+          "b": "Not quite. F's low Km means it was nearly full long before 5 mM. How much room does it have left to speed up?",
+          "c": "Not quite. The rate also depends on how many active sites are filled, and that can change when sugar rises. Is either enzyme far from full?",
+          "d": "Not quite. The same Vmax means the same ceiling. Where each enzyme sits below that ceiling depends on its Km."
         }
       }
     }

@@ -102,17 +102,17 @@
         "prompt": "One virus particle with a coat of 180 protein pieces enters a cell. Later, 100 new particles come out. Where did the protein in their coats come from?",
         "options": {
           "a": "The first coat, which was shared out among the new particles",
-          "b": "The cell's amino acids, joined by the cell's ribosomes",
-          "c": "The first particle, which grew larger until it split up",
-          "d": "The viral genome, which folded up to form new coats"
+          "b": "The first particle, which grew larger until it split up",
+          "c": "The viral genome, which folded up to form new coats",
+          "d": "The cell's amino acids, joined by the cell's ribosomes"
         },
-        "key": "b",
+        "key": "d",
         "hint": "100 coats need 18,000 pieces. What does a cell have that can make that many?",
         "replies": {
           "a": "Not quite. Count the pieces. The first coat has 180. How many would 100 new coats need?",
-          "b": "Yes. The virus brought the instructions, and the cell supplied the building blocks, the energy and the ribosomes. Almost nothing in the new coats was part of the first virus.",
-          "c": "Not quite. Growing and splitting is how a bacterium multiplies. What happened to this particle's coat when it got in?",
-          "d": "Not quite. The genome is needed, but it is DNA or RNA. What does a cell do with the instructions in it?"
+          "b": "Not quite. Growing and splitting is how a bacterium multiplies. What happened to this particle's coat when it got in?",
+          "c": "Not quite. The genome is needed, but it is DNA or RNA. What does a cell do with the instructions in it?",
+          "d": "Yes. The virus brought the instructions, and the cell supplied the building blocks, the energy and the ribosomes. Almost nothing in the new coats was part of the first virus."
         }
       }
     },
@@ -165,18 +165,18 @@
         },
         "prompt": "What is most likely inside the cells at 10 minutes?",
         "options": {
-          "a": "Nothing from the virus, because the infection has failed",
-          "b": "Particles that have split and are too small to infect",
-          "c": "Viral genomes and proteins that aren't yet put together",
-          "d": "Complete particles that are still stuck to the cell wall"
+          "a": "Viral genomes and proteins that aren't yet put together",
+          "b": "Nothing from the virus, because the infection has failed",
+          "c": "Complete particles that are still stuck to the cell wall",
+          "d": "Particles that have split and are too small to infect"
         },
-        "key": "c",
+        "key": "a",
         "hint": "The count is of complete particles. What could be there that this test wouldn't count?",
         "replies": {
-          "a": "Not quite. If it had failed, what should the count be at 25 minutes? Something led to those later particles.",
-          "b": "Not quite. This pictures a virus that divides. What does a virus do with its coat before it multiplies?",
-          "c": "Yes. At 10 minutes the parts are being made, but there are no complete particles to find. They appear once the parts come together. A count of zero in the middle of an infection doesn't mean that it is over.",
-          "d": "Not quite. The cells are broken open, and complete particles are counted wherever they are. Would stuck ones read as zero?"
+          "a": "Yes. At 10 minutes the parts are being made, but there are no complete particles to find. They appear once the parts come together. A count of zero in the middle of an infection doesn't mean that it is over.",
+          "b": "Not quite. If it had failed, what should the count be at 25 minutes? Something led to those later particles.",
+          "c": "Not quite. The cells are broken open, and complete particles are counted wherever they are. Would stuck ones read as zero?",
+          "d": "Not quite. This pictures a virus that divides. What does a virus do with its coat before it multiplies?"
         }
       }
     },
@@ -232,17 +232,17 @@
         "id": "lesson.viruses.six_divisions",
         "prompt": "One bacterium has a phage's DNA in its chromosome. The phage's DNA stays dormant while the cell and its descendants go through 6 rounds of division. How many copies of the phage's genome are there, and how many phage particles?",
         "options": {
-          "a": "64 genomes and no particles",
-          "b": "64 genomes and 64 particles",
-          "c": "1 genome and no particles",
+          "a": "64 genomes and 64 particles",
+          "b": "1 genome and no particles",
+          "c": "64 genomes and no particles",
           "d": "6 genomes and no particles"
         },
-        "key": "a",
+        "key": "c",
         "hint": "Who is copying the DNA here? And is anything being put together from parts?",
         "replies": {
-          "a": "Yes. Six doublings give 2⁶ = 64 bacteria, each with one copy of the phage's DNA. No coats are made, so there are no particles. A virus can multiply as pure information.",
-          "b": "Not quite. What does a particle need besides a genome, and is it being made?",
-          "c": "Not quite. When the bacterium copies its chromosome, can it leave out the part that came from the phage?",
+          "a": "Not quite. What does a particle need besides a genome, and is it being made?",
+          "b": "Not quite. When the bacterium copies its chromosome, can it leave out the part that came from the phage?",
+          "c": "Yes. Six doublings give 2⁶ = 64 bacteria, each with one copy of the phage's DNA. No coats are made, so there are no particles. A virus can multiply as pure information.",
           "d": "Not quite. Count the bacteria: 1, 2, 4. Does one round add one, or double them all?"
         }
       }
@@ -266,17 +266,17 @@
         "prompt": "A drug stops infected cells from making one protein that the coat can't do without. It doesn't affect the copying of viral genomes or anything else. The cells are broken open late in the infection, before any burst. What should be inside?",
         "options": {
           "a": "No viral genomes, and no complete particles",
-          "b": "Many viral genomes, and no complete particles",
+          "b": "Many viral genomes, and many complete particles",
           "c": "One viral genome, and one complete particle",
-          "d": "Many viral genomes, and many complete particles"
+          "d": "Many viral genomes, and no complete particles"
         },
-        "key": "b",
+        "key": "d",
         "hint": "List the parts that a particle needs. Which one is missing, and which can still pile up?",
         "replies": {
           "a": "Not quite. Does copying a genome depend on having the coat protein, according to the question?",
-          "b": "Yes. Genomes and coats are made separately, so the genomes pile up. But without that protein the coat can't be finished, so no complete particles form. The cell is full of viral parts, and the infection still goes nowhere.",
+          "b": "Not quite. What would a complete particle be made of, with one coat protein missing?",
           "c": "Not quite. This assumes that the first virus stayed whole and waited. What happened to it on the way in?",
-          "d": "Not quite. What would a complete particle be made of, with one coat protein missing?"
+          "d": "Yes. Genomes and coats are made separately, so the genomes pile up. But without that protein the coat can't be finished, so no complete particles form. The cell is full of viral parts, and the infection still goes nowhere."
         }
       }
     },
@@ -320,18 +320,18 @@
         },
         "prompt": "Which sample holds the phage, and what shows it?",
         "options": {
-          "a": "Sample 1, because its count doubles at a steady pace",
+          "a": "Sample 2, because it ends with a count that is higher",
           "b": "Sample 1, because its count never falls between readings",
-          "c": "Sample 2, because it ends with a count that is higher",
-          "d": "Sample 2, because its count falls and then jumps"
+          "c": "Sample 2, because its count falls and then jumps",
+          "d": "Sample 1, because its count doubles at a steady pace"
         },
-        "key": "d",
+        "key": "c",
         "hint": "What would happen to the number of free phages just after they meet their host cells?",
         "replies": {
-          "a": "Not quite. A steady doubling is easy to explain if each one splits in two. Which of the two kinds does that?",
+          "a": "Not quite. A high final count could come from fast division too. What would free phages do when they first meet their host cells?",
           "b": "Not quite. Would free phages stay in the liquid once there are cells to infect?",
-          "c": "Not quite. A high final count could come from fast division too. What would free phages do when they first meet their host cells?",
-          "d": "Yes. Free phages vanish from the liquid as they attach and send in their genomes. Then the cells burst, and tens of thousands appear together. Sample 1 doubles every 20 minutes, as dividing bacteria do."
+          "c": "Yes. Free phages vanish from the liquid as they attach and send in their genomes. Then the cells burst, and tens of thousands appear together. Sample 1 doubles every 20 minutes, as dividing bacteria do.",
+          "d": "Not quite. A steady doubling is easy to explain if each one splits in two. Which of the two kinds does that?"
         }
       }
     }

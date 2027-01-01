@@ -99,16 +99,16 @@
         "options": {
           "a": "3 reasons against, 1 reason for",
           "b": "12 reasons against, 4 reasons for",
-          "c": "9 reasons against, 1 reason for",
-          "d": "8 reasons against, 1 reason for"
+          "c": "8 reasons against, 1 reason for",
+          "d": "9 reasons against, 1 reason for"
         },
-        "key": "c",
+        "key": "d",
         "hint": "Count different reasons, so a reason that several people know counts once. Do the two sides separately.",
         "replies": {
           "a": "Not quite. That is what each student knew before the talk. What do the other three add?",
           "b": "Not quite. You added up everything that was said, repeats included. But hearing the same reason four times doesn't make it four reasons. Which ones are shared?",
-          "c": "Yes. The reasons that only one student knows come to 4 × 2 = 8. The shared one makes 9. The reason for it is the same for everyone, so it stays at 1. Each student went from 3 against 1 to 9 against 1.",
-          "d": "Not quite. Which kinds of reasons did you count against the plan? Go through what one student knew at the start."
+          "c": "Not quite. Which kinds of reasons did you count against the plan? Go through what one student knew at the start.",
+          "d": "Yes. The reasons that only one student knows come to 4 × 2 = 8. The shared one makes 9. The reason for it is the same for everyone, so it stays at 1. Each student went from 3 against 1 to 9 against 1."
         }
       }
     },
@@ -156,16 +156,16 @@
         },
         "prompt": "What do the three rows show about the average rating?",
         "options": {
-          "a": "It moves further when people with a shared lean talk",
-          "b": "It moves further whenever a group of people talks",
+          "a": "It moves further whenever a group of people talks",
+          "b": "It moves further when people with a shared lean talk",
           "c": "It moves further when people get time to think alone",
           "d": "It moves back toward 5 when people talk things over"
         },
-        "key": "a",
+        "key": "b",
         "hint": "Compare the first two rows, then the second and the third. What differs in each pair?",
         "replies": {
-          "a": "Yes. The like-minded group that talked moved by 1.7. The other two averages moved by only 0.1. That fits the idea that one-sided talk does the work. An average can hide members who moved in opposite directions, so it isn't the whole story.",
-          "b": "Not quite. That fits the second row. But the people in the third row talked for just as long. What happened to their average, and how did they differ at the start?",
+          "a": "Not quite. That fits the second row. But the people in the third row talked for just as long. What happened to their average, and how did they differ at the start?",
+          "b": "Yes. The like-minded group that talked moved by 1.7. The other two averages moved by only 0.1. That fits the idea that one-sided talk does the work. An average can hide members who moved in opposite directions, so it isn't the whole story.",
           "c": "Not quite. The first row tests this. Those people had half an hour to think and no talk. How far did their average move?",
           "d": "Not quite. Many people expect that. Look at the second row, where the average began above 5. Which way did it go?"
         }
@@ -186,17 +186,17 @@
         "id": "lesson.group_decisions.five_partners",
         "prompt": "Five close friends run a theater. Asked separately, exactly three doubt the next play will sell. At the meeting the plan passes without a word of dissent. Which false impression is each doubter most likely to take away?",
         "options": {
-          "a": "That most of the others doubt the play too",
-          "b": "That the meeting dealt with everyone's doubts",
-          "c": "That the others kept quiet to be polite",
+          "a": "That the meeting dealt with everyone's doubts",
+          "b": "That the others kept quiet to be polite",
+          "c": "That most of the others doubt the play too",
           "d": "That they were the only one with doubts"
         },
         "key": "d",
         "hint": "Stand where one of the doubters stands. What did they see and hear from the other four?",
         "replies": {
-          "a": "Not quite. Two of the other four have doubts, so that would be false. But what in the meeting would give a doubter this idea?",
-          "b": "Not quite. No doubts came up, so nothing was said to deal with them. What did each doubter notice about the others?",
-          "c": "Not quite. It is possible to keep quiet for that reason. But did any of them hear the others say why they were silent?",
+          "a": "Not quite. No doubts came up, so nothing was said to deal with them. What did each doubter notice about the others?",
+          "b": "Not quite. It is possible to keep quiet for that reason. But did any of them hear the others say why they were silent?",
+          "c": "Not quite. Two of the other four have doubts, so that would be false. But what in the meeting would give a doubter this idea?",
           "d": "Yes. Each doubter sees four people raise no objection and takes that for agreement. So the group looks more united than it is. That makes the next person even less likely to speak up."
         }
       }
@@ -220,16 +220,16 @@
         "options": {
           "a": "The result changes in club A and stays the same in club B",
           "b": "The result stays the same in club A and changes in club B",
-          "c": "The result changes in both, because nobody is watching now",
-          "d": "The result stays the same in both, because all have agreed"
+          "c": "The result stays the same in both, because all have agreed",
+          "d": "The result changes in both, because nobody is watching now"
         },
         "key": "b",
         "hint": "A secret ballot shows what people think. In which club is that different from what they showed?",
         "replies": {
           "a": "Not quite. For each club, compare the reason people raised their hands with the reason they'd vote in private.",
           "b": "Yes. In club A the raised hands were honest, so secrecy has nothing to reveal. In club B, hidden opponents can now vote no, though the sale might still pass. A private vote helps against groupthink and does little about polarization.",
-          "c": "Not quite. Secrecy lets people say what they really think. But that only changes a vote if it differs from what they showed before. Is that so in both clubs?",
-          "d": "Not quite. All the hands did go up. But a raised hand isn't always an opinion. Read what each club's members think."
+          "c": "Not quite. All the hands did go up. But a raised hand isn't always an opinion. Read what each club's members think.",
+          "d": "Not quite. Secrecy lets people say what they really think. But that only changes a vote if it differs from what they showed before. Is that so in both clubs?"
         }
       }
     }
@@ -251,16 +251,16 @@
         "id": "lesson.group_decisions.one_sided_evening",
         "prompt": "A gardening club mildly favors removing an old tree. Members speak openly, and nobody hides a doubt. They know mostly reasons to remove it. The chair worries that the evening's talk will push them further without good cause. Which step would do the most to prevent that?",
         "options": {
-          "a": "Hold the final vote by secret ballot, so that people can be honest",
-          "b": "Give members an extra hour to go on sharing their own reasons",
+          "a": "Give members an extra hour to go on sharing their own reasons",
+          "b": "Hold the final vote by secret ballot, so that people can be honest",
           "c": "Ask the chair to leave, so that nobody feels any pressure",
           "d": "Have each member look up and present a reason to keep the tree"
         },
         "key": "d",
         "hint": "First decide what is pushing this group. Is it silence, or is it what they hear?",
         "replies": {
-          "a": "Not quite. That helps when people hide what they think. Here they speak openly, so a secret vote would show the same opinions. What makes those opinions shift?",
-          "b": "Not quite. More time sounds careful. But which reasons would fill that hour, if members mostly know one side?",
+          "a": "Not quite. More time sounds careful. But which reasons would fill that hour, if members mostly know one side?",
+          "b": "Not quite. That helps when people hide what they think. Here they speak openly, so a secret vote would show the same opinions. What makes those opinions shift?",
           "c": "Not quite. That could help if people were afraid to disagree with the chair. But the members already speak openly. What else could push their view further?",
           "d": "Yes. The push comes from hearing mostly one side. Adding reasons for the other side makes the pile less lopsided. The cure fits the cause: silence needs a safe way to speak, and one-sided talk needs the other side."
         }
@@ -276,17 +276,17 @@
         "id": "lesson.group_decisions.any_objections",
         "prompt": "A close-knit team of researchers is about to choose a field site. The leader asks, “Does anyone disagree?” Nobody speaks. The leader wants to know whether the silence means that they agree. What should the leader do next?",
         "options": {
-          "a": "Ask each of them to write down any doubts, without signing",
+          "a": "Go around the table and have each of them say yes or no aloud",
           "b": "Ask the same question once more, and wait longer for an answer",
-          "c": "Go around the table and have each of them say yes or no aloud",
+          "c": "Ask each of them to write down any doubts, without signing",
           "d": "Point out that nobody has objected, and ask if that is right"
         },
-        "key": "a",
+        "key": "c",
         "hint": "If someone did have a doubt, what would stop them from saying so? Which step takes that away?",
         "replies": {
-          "a": "Yes. An unsigned note lets a doubt come out without anyone having to break the peace. It can also show a doubter that others have doubts as well. Silence alone can't tell you whether people agree.",
+          "a": "Not quite. This does make everyone answer. But they answer in front of the friends whom they don't want to upset. What would a doubter say?",
           "b": "Not quite. More time helps people who need to think. But someone who is keeping the peace would still have to object in front of everyone. What would make it safe?",
-          "c": "Not quite. This does make everyone answer. But they answer in front of the friends whom they don't want to upset. What would a doubter say?",
+          "c": "Yes. An unsigned note lets a doubt come out without anyone having to break the peace. It can also show a doubter that others have doubts as well. Silence alone can't tell you whether people agree.",
           "d": "Not quite. That tells a doubter that everyone else agrees. Would it make them more likely to speak, or less?"
         }
       }

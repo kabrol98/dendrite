@@ -137,16 +137,16 @@
         "options": {
           "a": "It is copied as usual, but in the opposite direction",
           "b": "It is copied, but only half as fast as usual",
-          "c": "It isn't copied, because the primers pair with each other",
-          "d": "It isn't copied, because both primers are lengthened away from it"
+          "c": "It isn't copied, because both primers are lengthened away from it",
+          "d": "It isn't copied, because the primers pair with each other"
         },
-        "key": "d",
+        "key": "c",
         "hint": "Draw the two arrows on the DNA. From each arrowhead, continue the line in the direction it points.",
         "replies": {
           "a": "Not quite. Every new strand grows from 5' to 3'. From these primers, would a growing strand ever enter the stretch between them?",
           "b": "Not quite. Even slow copying would have to pass through this stretch. Follow each growing end along its template. Where does it go?",
-          "c": "Not quite. The mistake is in the direction. Nothing here says that the primers match each other. Where does the polymerase go from each 3' end?",
-          "d": "Yes. Polymerase adds only at the 3' ends, and both of them lead outward. New strands form on either side, but they don't include the other primer's site, so nothing doubles."
+          "c": "Yes. Polymerase adds only at the 3' ends, and both of them lead outward. New strands form on either side, but they don't include the other primer's site, so nothing doubles.",
+          "d": "Not quite. The mistake is in the direction. Nothing here says that the primers match each other. Where does the polymerase go from each 3' end?"
         }
       }
     },
@@ -222,17 +222,17 @@
         },
         "prompt": "About how much of the target was left after a week, compared with the fresh sample?",
         "options": {
-          "a": "One quarter",
+          "a": "One sixteenth",
           "b": "One fifth",
-          "c": "One sixteenth",
+          "c": "One quarter",
           "d": "One twenty-fifth"
         },
-        "key": "c",
+        "key": "a",
         "hint": "How many extra cycles did the one-week sample need? Halve once for each of them.",
         "replies": {
-          "a": "Not quite. One quarter would mean two extra cycles. How many are there between the fresh sample and the one after a week?",
+          "a": "Yes. It needed 25 − 21 = 4 extra cycles. Halve four times: 1/2, 1/4, 1/8, 1/16. A small difference in cycles stands for a large difference in DNA.",
           "b": "Not quite. Five cycles isn't the difference here, and each cycle counts as a halving. Subtract again, and then halve step by step.",
-          "c": "Yes. It needed 25 − 21 = 4 extra cycles. Halve four times: 1/2, 1/4, 1/8, 1/16. A small difference in cycles stands for a large difference in DNA.",
+          "c": "Not quite. One quarter would mean two extra cycles. How many are there between the fresh sample and the one after a week?",
           "d": "Not quite. 25 is the cycle number itself. What matters is the difference from the fresh sample."
         }
       }
@@ -283,18 +283,18 @@
         },
         "prompt": "What can be said about samples 2 and 3?",
         "options": {
-          "a": "Sample 2 has one variant copy, and sample 3 has none",
+          "a": "Sample 2 can't be read, and sample 3 has neither version",
           "b": "Sample 2 has only the variant, and sample 3 can't be read",
-          "c": "Sample 2 has only the variant, and sample 3 has only the normal version",
-          "d": "Sample 2 can't be read, and sample 3 has neither version"
+          "c": "Sample 2 has one variant copy, and sample 3 has none",
+          "d": "Sample 2 has only the variant, and sample 3 has only the normal version"
         },
         "key": "b",
         "hint": "First look at the control tube of each sample. What does it tell you about the PCR itself?",
         "replies": {
-          "a": "Not quite. With one variant copy, there would be a normal copy too. What would tube N show then? For sample 3, look at the control.",
+          "a": "Not quite. Sample 2 has a band in its control tube, so the PCR worked there. What about the control tube for sample 3?",
           "b": "Yes. In sample 2 the control worked and only tube V gave a band, so both copies are the variant. In sample 3 even the control failed, so its missing bands say nothing about the gene.",
-          "c": "Not quite. If sample 3 had the normal version and the PCR worked, which tube would show a band?",
-          "d": "Not quite. Sample 2 has a band in its control tube, so the PCR worked there. What about the control tube for sample 3?"
+          "c": "Not quite. With one variant copy, there would be a normal copy too. What would tube N show then? For sample 3, look at the control.",
+          "d": "Not quite. If sample 3 had the normal version and the PCR worked, which tube would show a band?"
         }
       }
     },
@@ -311,16 +311,16 @@
         "options": {
           "a": "Both in the plasmid, one on each side of the gene",
           "b": "Both in the gene, one near each end",
-          "c": "One in the plasmid beside the gene, and one in the gene",
-          "d": "Both in the plasmid, far away from the gene"
+          "c": "Both in the plasmid, far away from the gene",
+          "d": "One in the plasmid beside the gene, and one in the gene"
         },
-        "key": "c",
+        "key": "d",
         "hint": "Draw the plasmid twice, with the gene turned around in the second drawing. Which arrows change direction?",
         "replies": {
           "a": "Not quite. Turn the gene around in your drawing. Do these two primers still face each other, and at the same distance?",
           "b": "Not quite. If the gene turns around, both of these primers turn with it. Do they stop facing each other?",
-          "c": "Yes. The plasmid primer always points toward the gene. The gene's primer turns with the gene, so the two face each other in one direction only. In the other, both pair with the same strand, and no band forms.",
-          "d": "Not quite. Both of these sites are outside the gene. Do their distance and direction change when the gene is turned around?"
+          "c": "Not quite. Both of these sites are outside the gene. Do their distance and direction change when the gene is turned around?",
+          "d": "Yes. The plasmid primer always points toward the gene. The gene's primer turns with the gene, so the two face each other in one direction only. In the other, both pair with the same strand, and no band forms."
         }
       }
     }

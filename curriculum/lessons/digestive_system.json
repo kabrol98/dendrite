@@ -104,18 +104,18 @@
         "id": "lesson.digestive_system.chicory_root",
         "prompt": "Chicory root is rich in inulin, a long chain made mostly of fructose, a sugar that the gut can absorb. Human enzymes can’t cut inulin. What happens to most of it in the small intestine?",
         "options": {
-          "a": "It is absorbed whole, and the liver cuts it into fructose",
+          "a": "It enters the blood slowly, because long chains take time to cross",
           "b": "It is absorbed as fructose, because fructose can cross the lining",
           "c": "It moves on along the gut, because nothing there cuts it up",
-          "d": "It enters the blood slowly, because long chains take time to cross"
+          "d": "It is absorbed whole, and the liver cuts it into fructose"
         },
         "key": "c",
         "hint": "Two stages come before the blood: cutting, then crossing. Does inulin get through the first?",
         "replies": {
-          "a": "Not quite. The liver does handle many absorbed nutrients. But to reach the liver, inulin would first have to cross the lining. Is a long chain able to do that?",
+          "a": "Not quite. Time isn’t the obstacle. Human enzymes don’t shorten the chain, so what would be different after a few more hours?",
           "b": "Not quite. Single fructose units can cross. But in inulin they are joined in a chain. What would have to happen first?",
           "c": "Yes. It is made of a sugar that we could use, but it stays too big to cross. Being made of something useful isn’t enough. Bacteria farther along can use it, and it counts as fiber.",
-          "d": "Not quite. Time isn’t the obstacle. Human enzymes don’t shorten the chain, so what would be different after a few more hours?"
+          "d": "Not quite. The liver does handle many absorbed nutrients. But to reach the liver, inulin would first have to cross the lining. Is a long chain able to do that?"
         }
       }
     },
@@ -141,16 +141,16 @@
         "id": "lesson.digestive_system.missing_last_cutter",
         "prompt": "Suppose a person’s amylase works normally, but the enzymes on the lining that split short pieces of starch are missing. After a meal of rice, what builds up in the small intestine?",
         "options": {
-          "a": "Maltose and other short pieces, which can’t be split further",
-          "b": "Whole starch, because no part of the cutting can take place",
+          "a": "Whole starch, because no part of the cutting can take place",
+          "b": "Maltose and other short pieces, which can’t be split further",
           "c": "Glucose, because it can’t cross without those enzymes",
           "d": "Nothing, because amylase can cut starch all the way to glucose"
         },
-        "key": "a",
+        "key": "b",
         "hint": "Put the two cutters in order. Which one still works, and what does it produce?",
         "replies": {
-          "a": "Yes. Amylase has done its part, so the long chains are gone. The short pieces wait for a cutter that isn’t there, and they can’t cross as they are.",
-          "b": "Not quite. One cutter is missing, but not the first. What does amylase still do to the long chains?",
+          "a": "Not quite. One cutter is missing, but not the first. What does amylase still do to the long chains?",
+          "b": "Yes. Amylase has done its part, so the long chains are gone. The short pieces wait for a cutter that isn’t there, and they can’t cross as they are.",
           "c": "Not quite. Glucose does have to cross, and nothing is wrong with that stage. But how much glucose is being made in the gut here?",
           "d": "Not quite. Look at the example again. What does amylase leave behind, and what deals with it?"
         }
@@ -196,18 +196,18 @@
         },
         "prompt": "What do the results show?",
         "options": {
-          "a": "Person 1 cuts poorly, and person 2 can’t cut starch at all",
+          "a": "Person 1 cuts poorly, and person 2 has trouble with crossing",
           "b": "Both of them cut poorly, because starch barely raised either one’s glucose",
           "c": "Person 1 absorbs glucose poorly, and person 2 cuts starch poorly",
-          "d": "Person 1 cuts poorly, and person 2 has trouble with crossing"
+          "d": "Person 1 cuts poorly, and person 2 can’t cut starch at all"
         },
-        "key": "d",
+        "key": "a",
         "hint": "Which of the drinks needs cutting? Compare each person with the typical result for the other one first.",
         "replies": {
-          "a": "Not quite. Neither number after starch is zero, and they are nearly equal. To tell these two people apart, use the column where they differ.",
+          "a": "Yes. Glucose needs no cutting. It got into person 1’s blood as usual, so only the cutting is at fault. In person 2 even ready-made glucose barely gets in. Person 2’s cutting may be fine or not. This test can’t show it.",
           "b": "Not quite. Starch did fail in both. But starch has to be cut and then cross, so that column can’t say which stage failed. What does the other drink skip?",
           "c": "Not quite. Check person 1 after the glucose drink. Did the glucose get in?",
-          "d": "Yes. Glucose needs no cutting. It got into person 1’s blood as usual, so only the cutting is at fault. In person 2 even ready-made glucose barely gets in. Person 2’s cutting may be fine or not. This test can’t show it."
+          "d": "Not quite. Neither number after starch is zero, and they are nearly equal. To tell these two people apart, use the column where they differ."
         }
       }
     },
@@ -226,18 +226,18 @@
         "scenario": "A rat eats a mixture of two oils. In oil 1, every fat molecule carries three fatty acids with a red label. In oil 2, every fat molecule carries three with a blue label. Later, many fat molecules in the rat’s lymph carry both red and blue fatty acids.",
         "prompt": "What does this show?",
         "options": {
-          "a": "The fat molecules crossed the lining whole and then mixed in the lymph",
-          "b": "The fat molecules were taken apart, and new ones were built from the pieces",
-          "c": "The fat molecules were made by the rat and didn’t come from the oils",
-          "d": "The fat molecules lost their labels in the gut and gained them in the lymph"
+          "a": "The fat molecules were taken apart, and new ones were built from the pieces",
+          "b": "The fat molecules lost their labels in the gut and gained them in the lymph",
+          "c": "The fat molecules crossed the lining whole and then mixed in the lymph",
+          "d": "The fat molecules were made by the rat and didn’t come from the oils"
         },
-        "key": "b",
+        "key": "a",
         "hint": "Look at one molecule in the food and one in the lymph. How could the first turn into the second?",
         "replies": {
-          "a": "Not quite. Whole molecules could mix with each other. But would any single molecule then carry both colors?",
-          "b": "Yes. No molecule in the food had both colors. So fatty acids must have been cut off and then joined again in new combinations.",
-          "c": "Not quite. A rat can make fat. But where would it get red and blue labels?",
-          "d": "Not quite. The labels are part of the fatty acids. What would have to happen to the molecules for one to end up with two colors?"
+          "a": "Yes. No molecule in the food had both colors. So fatty acids must have been cut off and then joined again in new combinations.",
+          "b": "Not quite. The labels are part of the fatty acids. What would have to happen to the molecules for one to end up with two colors?",
+          "c": "Not quite. Whole molecules could mix with each other. But would any single molecule then carry both colors?",
+          "d": "Not quite. A rat can make fat. But where would it get red and blue labels?"
         }
       }
     }
@@ -260,17 +260,17 @@
         "prompt": "Where could this protein block the toxin?",
         "options": {
           "a": "In the blood, because a protein that survives digestion is absorbed",
-          "b": "In the blood and the gut, because swallowing it puts it in the body",
-          "c": "In the gut, because it stays whole there and can’t cross the lining",
-          "d": "Nowhere, because a protein has to be cut up before it can do its job"
+          "b": "In the gut, because it stays whole there and can’t cross the lining",
+          "c": "Nowhere, because a protein has to be cut up before it can do its job",
+          "d": "In the blood and the gut, because swallowing it puts it in the body"
         },
-        "key": "c",
+        "key": "b",
         "hint": "It can’t be cut and it can’t cross. So where does it spend its time?",
         "replies": {
           "a": "Not quite. Surviving digestion means that it isn’t cut. Does that help it to cross, or does it prevent that?",
-          "b": "Not quite. Swallowing puts it into the tube. What else has to happen before it is in the body?",
-          "c": "Yes. It reaches the toxin only where it can go, and that is the space inside the gut. To act in the blood, it would have to be injected.",
-          "d": "Not quite. Food proteins have to be cut to be absorbed. But this one works by binding, as many whole proteins do. Where is it still whole?"
+          "b": "Yes. It reaches the toxin only where it can go, and that is the space inside the gut. To act in the blood, it would have to be injected.",
+          "c": "Not quite. Food proteins have to be cut to be absorbed. But this one works by binding, as many whole proteins do. Where is it still whole?",
+          "d": "Not quite. Swallowing puts it into the tube. What else has to happen before it is in the body?"
         }
       }
     },
@@ -285,18 +285,18 @@
         "scenario": "A person’s intestine has to rest for some weeks, so a liquid goes straight into a vein. It must supply nutrients in the form in which they normally reach the blood after a meal.",
         "prompt": "Which pair belongs in the liquid?",
         "options": {
-          "a": "Starch and protein",
-          "b": "Glucose and protein",
-          "c": "Starch and amino acids",
-          "d": "Glucose and amino acids"
+          "a": "Starch and amino acids",
+          "b": "Glucose and amino acids",
+          "c": "Glucose and protein",
+          "d": "Starch and protein"
         },
-        "key": "d",
+        "key": "b",
         "hint": "The liquid skips the cutting stage. What would normally come out of it?",
         "replies": {
-          "a": "Not quite. That is what a meal contains. But the liquid skips the gut. Which stage happens there and not in the blood?",
-          "b": "Not quite. This pair treats the two nutrients differently. In what form does each one normally cross the gut’s lining?",
-          "c": "Not quite. Follow each nutrient from the plate to the blood. What has to happen to it before it can cross the lining?",
-          "d": "Yes. These are the small units that are left after cutting. Since the liquid goes around the gut, the cutting has to be done beforehand."
+          "a": "Not quite. Follow each nutrient from the plate to the blood. What has to happen to it before it can cross the lining?",
+          "b": "Yes. These are the small units that are left after cutting. Since the liquid goes around the gut, the cutting has to be done beforehand.",
+          "c": "Not quite. This pair treats the two nutrients differently. In what form does each one normally cross the gut’s lining?",
+          "d": "Not quite. That is what a meal contains. But the liquid skips the gut. Which stage happens there and not in the blood?"
         }
       }
     }

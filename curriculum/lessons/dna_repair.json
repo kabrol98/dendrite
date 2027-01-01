@@ -92,18 +92,18 @@
         "id": "lesson.dna_repair.nothing_to_notice",
         "prompt": "Four places in a cell's DNA all started as an ordinary A–T pair. Which one could repair enzymes no longer recognize as a fault?",
         "options": {
-          "a": "One where A now sits across from C",
-          "b": "One where the pair is now an ordinary G–C",
-          "c": "One where the T is now bonded to the next T",
-          "d": "One where the A now has a bulky chemical attached"
+          "a": "One where the pair is now an ordinary G–C",
+          "b": "One where the T is now bonded to the next T",
+          "c": "One where the A now has a bulky chemical attached",
+          "d": "One where A now sits across from C"
         },
-        "key": "b",
+        "key": "a",
         "hint": "For each place, ask whether anything about the DNA as it is now has the wrong shape or fit.",
         "replies": {
-          "a": "Not quite. A and C don't pair properly. What would that do to the fit between the strands?",
-          "b": "Yes. G and C pair perfectly, so the helix has its normal shape here. Only someone who knew the old sequence could tell that it has changed. This is a mutation, and the other three are faults that can still be repaired.",
-          "c": "Not quite. Two bases joined to each other can't lie normally in the helix. What would that do to its shape?",
-          "d": "Not quite. The pairing may still be right. But is the base itself normal?"
+          "a": "Yes. G and C pair perfectly, so the helix has its normal shape here. Only someone who knew the old sequence could tell that it has changed. This is a mutation, and the other three are faults that can still be repaired.",
+          "b": "Not quite. Two bases joined to each other can't lie normally in the helix. What would that do to its shape?",
+          "c": "Not quite. The pairing may still be right. But is the base itself normal?",
+          "d": "Not quite. A and C don't pair properly. What would that do to the fit between the strands?"
         }
       }
     },
@@ -125,18 +125,18 @@
         "scenario": "UV light damages a few bases on one DNA strand in a cell that no longer copies its DNA. A drug blocks all repair for two days. Then the drug is washed out.",
         "prompt": "What can the repair enzymes do about the damage now?",
         "options": {
-          "a": "Little, because damage this old can't be recognized",
-          "b": "Little, because the damage is a mutation by now",
+          "a": "Remove it, because they keep a record of the old sequence",
+          "b": "Little, because damage this old can't be recognized",
           "c": "Remove it, because the other strand is still intact",
-          "d": "Remove it, because they keep a record of the old sequence"
+          "d": "Little, because the damage is a mutation by now"
         },
         "key": "c",
         "hint": "What changes in the DNA during those two days?",
         "replies": {
-          "a": "Not quite. Repair enzymes bind to a wrong shape or fit. Does that go away with time?",
-          "b": "Not quite. Time alone doesn't make a mutation. Has the sequence itself changed, with proper pairs on both strands?",
+          "a": "Not quite. They have no such record. What do they recognize, and what do they use as a pattern?",
+          "b": "Not quite. Repair enzymes bind to a wrong shape or fit. Does that go away with time?",
           "c": "Yes. The hours don't matter. The damaged bases still have the wrong shape, so they can be found, and the other strand is still there as the pattern.",
-          "d": "Not quite. They have no such record. What do they recognize, and what do they use as a pattern?"
+          "d": "Not quite. Time alone doesn't make a mutation. Has the sequence itself changed, with proper pairs on both strands?"
         }
       }
     },
@@ -214,18 +214,18 @@
         },
         "prompt": "What do the results suggest?",
         "options": {
-          "a": "Waiting helps because repair removes damage before the DNA is copied",
-          "b": "Waiting helps because UV damage fades even without repair",
-          "c": "Waiting helps because cells with mutations die during the day",
-          "d": "Waiting doesn't help, because the damage is done at once"
+          "a": "Waiting doesn't help, because the damage is done at once",
+          "b": "Waiting helps because repair removes damage before the DNA is copied",
+          "c": "Waiting helps because UV damage fades even without repair",
+          "d": "Waiting helps because cells with mutations die during the day"
         },
-        "key": "a",
+        "key": "b",
         "hint": "Compare the two strains. What does the second one lack, and what does waiting do for it?",
         "replies": {
-          "a": "Yes. With excision repair, a day of waiting cuts mutations from 120 to 10. Without it, waiting changes almost nothing. So the wait itself isn't what helps. It gives repair time to work before copying.",
-          "b": "Not quite. Check the second row. If the damage faded without repair, what would a day do for the strain without excision repair?",
-          "c": "Not quite. Losing mutants would lower the count. But what does the scenario say about which cells survive?",
-          "d": "Not quite. That fits one of the two rows. What happens in the other one?"
+          "a": "Not quite. That fits one of the two rows. What happens in the other one?",
+          "b": "Yes. With excision repair, a day of waiting cuts mutations from 120 to 10. Without it, waiting changes almost nothing. So the wait itself isn't what helps. It gives repair time to work before copying.",
+          "c": "Not quite. Check the second row. If the damage faded without repair, what would a day do for the strain without excision repair?",
+          "d": "Not quite. Losing mutants would lower the count. But what does the scenario say about which cells survive?"
         }
       }
     }
@@ -248,17 +248,17 @@
         "scenario": "Normal cells stop for some hours after UV damage before they start copying their DNA. Some cells lack the protein that makes them stop. Their repair enzymes work normally. Both kinds of cell get the same dose.",
         "prompt": "Compared with normal cells, what is most likely in the cells without the protein?",
         "options": {
-          "a": "More mutations, because UV light makes more damage in them",
-          "b": "More mutations, because more damage is left when copying starts",
-          "c": "Fewer mutations, because copying replaces the damaged DNA",
+          "a": "Fewer mutations, because copying replaces the damaged DNA",
+          "b": "More mutations, because UV light makes more damage in them",
+          "c": "More mutations, because more damage is left when copying starts",
           "d": "The same number, because the repair enzymes work at the same speed"
         },
-        "key": "b",
+        "key": "c",
         "hint": "Follow the two kinds of cell from the light to the start of copying. What is the same, and what isn't?",
         "replies": {
-          "a": "Not quite. Both kinds of cell got the same dose, and the protein acts only afterward. At which later moment do they differ?",
-          "b": "Yes. Repair is just as fast, but it has less time. More faults meet the polymerase, and each one is a chance for a mutation. This is part of why losing such a protein raises the risk of cancer.",
-          "c": "Not quite. Copying does make new strands. But each one is built on an old strand. What happens where the old strand is damaged?",
+          "a": "Not quite. Copying does make new strands. But each one is built on an old strand. What happens where the old strand is damaged?",
+          "b": "Not quite. Both kinds of cell got the same dose, and the protein acts only afterward. At which later moment do they differ?",
+          "c": "Yes. Repair is just as fast, but it has less time. More faults meet the polymerase, and each one is a chance for a mutation. This is part of why losing such a protein raises the risk of cancer.",
           "d": "Not quite. The speed is the same. Is the time the same too?"
         }
       }
@@ -274,17 +274,17 @@
         "prompt": "How much damage is left when copying starts, compared with untreated cells?",
         "options": {
           "a": "About twice as much",
-          "b": "About half as much",
-          "c": "About the same amount",
-          "d": "About four times as much"
+          "b": "About the same amount",
+          "c": "About four times as much",
+          "d": "About half as much"
         },
-        "key": "c",
+        "key": "b",
         "hint": "For each group, count how many times the damage is halved before copying starts.",
         "replies": {
           "a": "Not quite. Slower repair alone would leave more. But the drug does a second thing. How many halvings fit into 16 hours at the new speed?",
-          "b": "Not quite. The longer wait alone would leave less. But repair is also slower. How many halvings fit into 16 hours at the new speed?",
-          "c": "Yes. Untreated: 8 hours ÷ 2 hours = 4 halvings. Treated: 16 ÷ 4 = 4 halvings as well. Both are left with one sixteenth. Speed and time matter only together.",
-          "d": "Not quite. Work out the number of halvings for each group before comparing. Is it different?"
+          "b": "Yes. Untreated: 8 hours ÷ 2 hours = 4 halvings. Treated: 16 ÷ 4 = 4 halvings as well. Both are left with one sixteenth. Speed and time matter only together.",
+          "c": "Not quite. Work out the number of halvings for each group before comparing. Is it different?",
+          "d": "Not quite. The longer wait alone would leave less. But repair is also slower. How many halvings fit into 16 hours at the new speed?"
         }
       }
     }

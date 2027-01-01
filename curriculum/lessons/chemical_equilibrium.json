@@ -96,18 +96,18 @@
         "id": "lesson.chemical_equilibrium.start_from_either_side",
         "prompt": "For A ⇌ B, K = 3. Flask 1 starts with 0.80 M A only. Flask 2 starts with 0.80 M B only. Both are at the same temperature. How do they compare once each reaches equilibrium?",
         "options": {
-          "a": "Flask 1 has more A, because it started with A",
-          "b": "Flask 2 has more of both, because B has to react backward",
-          "c": "Both have the same [A] and the same [B]",
-          "d": "Each has equal amounts of A and B, 0.40 M of each"
+          "a": "Flask 2 has more of both, because B has to react backward",
+          "b": "Both have the same [A] and the same [B]",
+          "c": "Each has equal amounts of A and B, 0.40 M of each",
+          "d": "Flask 1 has more A, because it started with A"
         },
-        "key": "c",
+        "key": "b",
         "hint": "In each flask, [A] and [B] must add up to 0.80 M. What else must be true of them at equilibrium?",
         "replies": {
-          "a": "Not quite. The start decides which way the reaction goes first. Does it decide where the reaction settles?",
-          "b": "Not quite. Each B that reacts becomes one A, so neither flask can gain extra molecules. What is the total in each?",
-          "c": "Yes. Both flasks hold 0.80 M in all, and both must reach [B]/[A] = 3. Only 0.20 M A and 0.60 M B fits. Flask 1 gets there by going forward, and flask 2 by going back.",
-          "d": "Not quite. It is the two rates that are equal at equilibrium. What does K = 3 say about the two amounts?"
+          "a": "Not quite. Each B that reacts becomes one A, so neither flask can gain extra molecules. What is the total in each?",
+          "b": "Yes. Both flasks hold 0.80 M in all, and both must reach [B]/[A] = 3. Only 0.20 M A and 0.60 M B fits. Flask 1 gets there by going forward, and flask 2 by going back.",
+          "c": "Not quite. It is the two rates that are equal at equilibrium. What does K = 3 say about the two amounts?",
+          "d": "Not quite. The start decides which way the reaction goes first. Does it decide where the reaction settles?"
         }
       }
     },
@@ -136,16 +136,16 @@
         "prompt": "How much C is there now?",
         "options": {
           "a": "0.10 M, because K hasn’t changed",
-          "b": "Less than 0.10 M, because less A and B are left",
-          "c": "More than 0.10 M, because the reaction is pushed forward",
+          "b": "More than 0.10 M, because the reaction is pushed forward",
+          "c": "Less than 0.10 M, because less A and B are left",
           "d": "None, because there is no C left to keep K at 10"
         },
-        "key": "b",
+        "key": "c",
         "hint": "Suppose that 0.10 M C formed. How much A and B would be left?",
         "replies": {
           "a": "Not quite. To make 0.10 M C, all of the A and B would be used up. Could the mixture be at equilibrium with no A or B left?",
-          "b": "Yes. C must form until Q is 10 again, but there is only 0.10 M of A and of B to make it from. The mixture settles at about 0.04 M C. K is the same, and the amounts aren’t.",
-          "c": "Not quite. It does go forward. But how much A and B does it have to make C from?",
+          "b": "Not quite. It does go forward. But how much A and B does it have to make C from?",
+          "c": "Yes. C must form until Q is 10 again, but there is only 0.10 M of A and of B to make it from. The mixture settles at about 0.04 M C. K is the same, and the amounts aren’t.",
           "d": "Not quite. With no C, Q is 0, and that isn’t equilibrium. Which way does the reaction go from there?"
         }
       }
@@ -168,17 +168,17 @@
         "prompt": "A one-step reaction, A ⇌ B, is at equilibrium. Warming it makes k₁ 4 times as large and k₂ 2 times as large. What happens?",
         "options": {
           "a": "K doubles, and the mixture shifts toward B",
-          "b": "K doubles, but the amounts stay as they were",
-          "c": "K stays the same, because both directions got faster",
-          "d": "K becomes 8 times as large, with a shift toward B"
+          "b": "K stays the same, because both directions got faster",
+          "c": "K becomes 8 times as large, with a shift toward B",
+          "d": "K doubles, but the amounts stay as they were"
         },
         "key": "a",
         "hint": "Write K in terms of k₁ and k₂, and then put in the two factors.",
         "replies": {
           "a": "Yes. K = k₁/k₂, and 4 ÷ 2 = 2. Just after warming, A turns into B faster than B turns back. So B builds up until [B]/[A] has doubled.",
-          "b": "Not quite. K is the ratio [B]/[A] at equilibrium. Can that ratio change while the amounts stay put?",
-          "c": "Not quite. Both did get faster, but by the same factor? Compare the two.",
-          "d": "Not quite. This multiplies the two factors together. Go back to how k₁ and k₂ are combined in K."
+          "b": "Not quite. Both did get faster, but by the same factor? Compare the two.",
+          "c": "Not quite. This multiplies the two factors together. Go back to how k₁ and k₂ are combined in K.",
+          "d": "Not quite. K is the ratio [B]/[A] at equilibrium. Can that ratio change while the amounts stay put?"
         }
       }
     },
@@ -237,17 +237,17 @@
         },
         "prompt": "At which temperature was flask 4 kept?",
         "options": {
-          "a": "25 °C, because its [C] is the same as in flask 1",
-          "b": "25 °C, because its [B] is the same as in flask 2",
-          "c": "Either one, because the starting amounts aren’t known",
+          "a": "Either one, because the starting amounts aren’t known",
+          "b": "25 °C, because its [C] is the same as in flask 1",
+          "c": "25 °C, because its [B] is the same as in flask 2",
           "d": "40 °C, because its ratio is the same as in flask 3"
         },
         "key": "d",
         "hint": "Work out [C] ÷ ([A] × [B]) for flasks 1, 2 and 3 first. What do flasks 1 and 2 share?",
         "replies": {
-          "a": "Not quite. One matching amount doesn’t show a matching temperature. Flasks 1 and 2 have different [C], yet they were kept at one temperature.",
-          "b": "Not quite. [B] differs between flasks 1 and 2 as well, at the same temperature. What is the same in those two?",
-          "c": "Not quite. You don’t need the starting amounts. What does every settled flask at one temperature have in common?",
+          "a": "Not quite. You don’t need the starting amounts. What does every settled flask at one temperature have in common?",
+          "b": "Not quite. One matching amount doesn’t show a matching temperature. Flasks 1 and 2 have different [C], yet they were kept at one temperature.",
+          "c": "Not quite. [B] differs between flasks 1 and 2 as well, at the same temperature. What is the same in those two?",
           "d": "Yes. K is 5 in flasks 1 and 2, and 2 in flask 3. For flask 4, 0.10 ÷ (0.50 × 0.10) = 2. So it was at 40 °C, although none of its amounts match flask 3."
         }
       }
@@ -270,18 +270,18 @@
         "scenario": "A protein P binds a small molecule L: P + L ⇌ PL. At equilibrium, a chemist adds a substance that binds L but not P. The temperature doesn’t change. Once the amounts are steady again, free [L] is one-fourth of what it was.",
         "prompt": "How has the ratio [PL]/[P] changed once everything has settled?",
         "options": {
-          "a": "It is the same, because K is the same",
-          "b": "It is one-fourth as large",
+          "a": "It is one-fourth as large",
+          "b": "It is 4 times as large",
           "c": "It is half as large",
-          "d": "It is 4 times as large"
+          "d": "It is the same, because K is the same"
         },
-        "key": "b",
+        "key": "a",
         "hint": "Write K for this reaction. Then move [L] to the other side, so that [PL]/[P] stands alone.",
         "replies": {
-          "a": "Not quite. K does stay the same. But is [PL]/[P] the whole of K, or only a part of it?",
-          "b": "Yes. K = [PL]/([P][L]), so [PL]/[P] = K × [L]. K is fixed, and [L] is one-fourth of what it was, so the ratio is too. The protein has let go of some L.",
+          "a": "Yes. K = [PL]/([P][L]), so [PL]/[P] = K × [L]. K is fixed, and [L] is one-fourth of what it was, so the ratio is too. The protein has let go of some L.",
+          "b": "Not quite. That would need more L bound, with less L around. Which way does the reaction go when L is taken away?",
           "c": "Not quite. In K, [L] isn’t squared or under a root. What happens to K × [L] when [L] is divided by 4?",
-          "d": "Not quite. That would need more L bound, with less L around. Which way does the reaction go when L is taken away?"
+          "d": "Not quite. K does stay the same. But is [PL]/[P] the whole of K, or only a part of it?"
         }
       }
     },

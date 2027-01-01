@@ -111,18 +111,18 @@
         "scenario": "Gene A's promoter is replaced with a stronger one from gene B. The swapped DNA ends just before gene A's transcription start site. Transcription still begins at the same base.",
         "prompt": "How will the RNA made from gene A change?",
         "options": {
-          "a": "There will be more of it, with a new stretch at its front",
-          "b": "There will be more of it, with the same sequence",
-          "c": "There will be the same amount, with a new sequence",
-          "d": "There will be the same amount, and it will last longer"
+          "a": "There will be more of it, with the same sequence",
+          "b": "There will be more of it, with a new stretch at its front",
+          "c": "There will be the same amount, and it will last longer",
+          "d": "There will be the same amount, with a new sequence"
         },
-        "key": "b",
+        "key": "a",
         "hint": "Two things to check: how often copying starts, and where it starts.",
         "replies": {
-          "a": "Not quite. For a new stretch to appear, copying would have to begin somewhere else. What does the scenario say about the start site?",
-          "b": "Yes. Polymerase starts more often, and at the same place, so there are more copies of the same RNA. The new promoter itself is never copied.",
-          "c": "Not quite. A new sequence would need a change in the DNA that gets copied. Which part of the DNA was replaced?",
-          "d": "Not quite. How long an RNA lasts depends on the RNA. Has the RNA itself changed? And what does a stronger promoter do?"
+          "a": "Yes. Polymerase starts more often, and at the same place, so there are more copies of the same RNA. The new promoter itself is never copied.",
+          "b": "Not quite. For a new stretch to appear, copying would have to begin somewhere else. What does the scenario say about the start site?",
+          "c": "Not quite. How long an RNA lasts depends on the RNA. Has the RNA itself changed? And what does a stronger promoter do?",
+          "d": "Not quite. A new sequence would need a change in the DNA that gets copied. Which part of the DNA was replaced?"
         }
       }
     },
@@ -144,18 +144,18 @@
         "scenario": "In a human gene without introns, 45 base pairs are inserted between the transcription start site and the start codon. The insert has no ATG in it. Nothing else changes, and ribosomes still begin at the gene's usual start codon.",
         "prompt": "What happens to the mRNA and the protein?",
         "options": {
-          "a": "The mRNA is 45 bases longer, and the protein is unchanged",
-          "b": "The mRNA is 45 bases longer, and the protein is 15 amino acids longer",
-          "c": "The mRNA is unchanged, and the protein is unchanged",
-          "d": "The mRNA is unchanged, and the protein is 15 amino acids longer"
+          "a": "The mRNA is 45 bases longer, and the protein is 15 amino acids longer",
+          "b": "The mRNA is unchanged, and the protein is unchanged",
+          "c": "The mRNA is unchanged, and the protein is 15 amino acids longer",
+          "d": "The mRNA is 45 bases longer, and the protein is unchanged"
         },
-        "key": "a",
+        "key": "d",
         "hint": "Place the insert on a line with the transcription start site and the start codon. Ask about the mRNA first, then about the protein.",
         "replies": {
-          "a": "Yes. The insert lies after the transcription start site, so it is copied. It lies before the start codon, so the ribosome doesn't translate it. The reading frame is set by the AUG, which comes later.",
-          "b": "Not quite. 45 bases would be 15 codons if they were read. Where does the ribosome start reading?",
-          "c": "Not quite. Where does RNA polymerase start copying? Where does the ribosome start translating? Compare each place with the insert.",
-          "d": "Not quite. An amino acid can come only from bases that are in the mRNA. So could the protein change while the mRNA doesn't?"
+          "a": "Not quite. 45 bases would be 15 codons if they were read. Where does the ribosome start reading?",
+          "b": "Not quite. Where does RNA polymerase start copying? Where does the ribosome start translating? Compare each place with the insert.",
+          "c": "Not quite. An amino acid can come only from bases that are in the mRNA. So could the protein change while the mRNA doesn't?",
+          "d": "Yes. The insert lies after the transcription start site, so it is copied. It lies before the start codon, so the ribosome doesn't translate it. The reading frame is set by the AUG, which comes later."
         }
       }
     },
@@ -244,18 +244,18 @@
         },
         "prompt": "Deletion 3 removes 60 base pairs, as the others do. Where was this piece most likely?",
         "options": {
-          "a": "In the promoter",
-          "b": "In the 5' or 3' UTR",
-          "c": "In the middle of an intron",
-          "d": "In the coding part of an exon"
+          "a": "In the 5' or 3' UTR",
+          "b": "In the promoter",
+          "c": "In the coding part of an exon",
+          "d": "In the middle of an intron"
         },
-        "key": "c",
+        "key": "d",
         "hint": "The piece was transcribed but left no gap in the mature mRNA. What happens to an RNA between those two stages?",
         "replies": {
-          "a": "Not quite. Deletion 1 may be a piece of the promoter. What happened to the RNA there, and is it the same for deletion 3?",
-          "b": "Not quite. That would leave the protein alone, which fits. But are the UTRs still in the mature mRNA?",
-          "c": "Yes. The first RNA is 60 bases shorter, so the piece was transcribed. The mature mRNA is normal, so the piece was going to be cut out anyway. That is an intron. Deleting one of its ends could have spoiled the splicing.",
-          "d": "Not quite. Losing 60 bases there would take 20 amino acids with it. Is the protein shorter?"
+          "a": "Not quite. That would leave the protein alone, which fits. But are the UTRs still in the mature mRNA?",
+          "b": "Not quite. Deletion 1 may be a piece of the promoter. What happened to the RNA there, and is it the same for deletion 3?",
+          "c": "Not quite. Losing 60 bases there would take 20 amino acids with it. Is the protein shorter?",
+          "d": "Yes. The first RNA is 60 bases shorter, so the piece was transcribed. The mature mRNA is normal, so the piece was going to be cut out anyway. That is an intron. Deleting one of its ends could have spoiled the splicing."
         }
       }
     }
@@ -305,17 +305,17 @@
         "prompt": "Which piece did they most likely pick?",
         "options": {
           "a": "A piece of the promoter",
-          "b": "A piece just before the start codon",
+          "b": "A piece just after the start codon",
           "c": "A piece from the middle of an intron",
-          "d": "A piece just after the start codon"
+          "d": "A piece just before the start codon"
         },
-        "key": "b",
+        "key": "d",
         "hint": "Which parts of the gene are still there after splicing? Where does the ribosome begin?",
         "replies": {
           "a": "Not quite. Is the promoter's sequence found in any RNA from this gene?",
-          "b": "Yes. A piece just before the start codon is in the 5' UTR. It stays in the mature mRNA, so the DNA can pair with it, but the ribosome starts after it. Not every exon base is part of the message.",
+          "b": "Not quite. What does the ribosome do with the bases after the start codon? Count the codons that this deletion would remove there.",
           "c": "Not quite. What happens to introns before the mRNA is mature? Could this piece still pair with it?",
-          "d": "Not quite. What does the ribosome do with the bases after the start codon? Count the codons that this deletion would remove there."
+          "d": "Yes. A piece just before the start codon is in the 5' UTR. It stays in the mature mRNA, so the DNA can pair with it, but the ribosome starts after it. Not every exon base is part of the message."
         }
       }
     }

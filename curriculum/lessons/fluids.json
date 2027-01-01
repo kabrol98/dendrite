@@ -192,18 +192,18 @@
         "id": "lesson.fluids.wide_again",
         "prompt": "A level pipe goes from wide to narrow and back to its first width. Water flows through it with no friction. How does the pressure in the last part compare with the pressure in the first part?",
         "options": {
-          "a": "It is lower, because the narrow part used some pressure up",
-          "b": "It is higher, because the narrow part squeezed the water",
+          "a": "It is higher, because the narrow part squeezed the water",
+          "b": "It is the same, because the water slows to its first speed",
           "c": "It is lower, because the water is still moving fast there",
-          "d": "It is the same, because the water slows to its first speed"
+          "d": "It is lower, because the narrow part used some pressure up"
         },
-        "key": "d",
+        "key": "b",
         "hint": "Compare the speeds in the first and last parts. Then use the sum that stays the same.",
         "replies": {
-          "a": "Not quite. In the narrow part, pressure was traded for speed, not lost. What happens to that speed when the pipe widens again?",
-          "b": "Not quite. Squeezing isn't how this works: pressure is lowest in the narrow part. Compare the water's speed in the last part with its speed in the first.",
+          "a": "Not quite. Squeezing isn't how this works: pressure is lowest in the narrow part. Compare the water's speed in the last part with its speed in the first.",
+          "b": "Yes. Same width and same flow mean the same speed, and without friction the same speed means the same pressure. The trade runs backward as the water slows.",
           "c": "Not quite. Faster water would mean lower pressure. But check the speed: the last part is as wide as the first, and the same flow passes through both.",
-          "d": "Yes. Same width and same flow mean the same speed, and without friction the same speed means the same pressure. The trade runs backward as the water slows."
+          "d": "Not quite. In the narrow part, pressure was traded for speed, not lost. What happens to that speed when the pipe widens again?"
         }
       }
     },
@@ -270,18 +270,18 @@
         "id": "lesson.fluids.relaxed_artery",
         "prompt": "A small artery relaxes and becomes wider along its whole length. The pressure difference across it stays the same. A classmate says, “Wider means slower, so less blood gets through.” What is wrong with this?",
         "options": {
-          "a": "It forgets friction, which keeps the flow the same at any width",
-          "b": "It assumes that the flow is fixed, but here the flow can change",
-          "c": "It has the rule backward, because fluid is faster where a pipe is wide",
-          "d": "It leaves out that the pressure difference falls when a vessel widens"
+          "a": "It leaves out that the pressure difference falls when a vessel widens",
+          "b": "It has the rule backward, because fluid is faster where a pipe is wide",
+          "c": "It forgets friction, which keeps the flow the same at any width",
+          "d": "It assumes that the flow is fixed, but here the flow can change"
         },
-        "key": "b",
+        "key": "d",
         "hint": "What does the classmate's rule hold fixed? What does this question hold fixed?",
         "replies": {
-          "a": "Not quite. Friction is the right thing to think about. But a wider tube changes it a lot. Does a wider tube have more resistance or less?",
-          "b": "Yes. “Wider means slower” holds when the flow is fixed, as along one pipe. Here the pressure difference is fixed. The wider artery has less resistance, so more blood gets through. In smooth flow, it even moves faster.",
-          "c": "Not quite. Along one pipe, fluid really is slower in the wider part. The rule is fine. Ask whether it fits this question: what is fixed here?",
-          "d": "Not quite. The question says that the pressure difference stays the same. With the same push and a wider tube, would more blood get through or less?"
+          "a": "Not quite. The question says that the pressure difference stays the same. With the same push and a wider tube, would more blood get through or less?",
+          "b": "Not quite. Along one pipe, fluid really is slower in the wider part. The rule is fine. Ask whether it fits this question: what is fixed here?",
+          "c": "Not quite. Friction is the right thing to think about. But a wider tube changes it a lot. Does a wider tube have more resistance or less?",
+          "d": "Yes. “Wider means slower” holds when the flow is fixed, as along one pipe. Here the pressure difference is fixed. The wider artery has less resistance, so more blood gets through. In smooth flow, it even moves faster."
         }
       }
     }
@@ -331,18 +331,18 @@
         "scenario": "A level pipe is wide, then narrow, then as wide as before. Honey, which is very viscous, is pumped through it at a steady rate.",
         "prompt": "How does the pressure in the last part compare with the pressure in the first part?",
         "options": {
-          "a": "It is the same, because the honey is back at its first speed",
+          "a": "It is lower, because pressure was spent working against friction",
           "b": "It is lower, because the honey ends up faster than it began",
           "c": "It is higher, because the narrow part squeezes the thick honey",
-          "d": "It is lower, because pressure was spent working against friction"
+          "d": "It is the same, because the honey is back at its first speed"
         },
-        "key": "d",
+        "key": "a",
         "hint": "What is different about honey? Does that change the speeds, the pressures, or both?",
         "replies": {
-          "a": "Not quite. The speed does return. But that settles the pressure only when there is no friction, and honey has plenty.",
+          "a": "Yes. The speed returns, as it would with any liquid. But the honey rubs against the walls and itself all the way along, and it takes pressure to keep it moving. That pressure doesn't come back.",
           "b": "Not quite. Lower is right, but check the reason. The first and last parts are equally wide and carry the same flow, so what are the speeds?",
           "c": "Not quite. A narrow part doesn't store up pressure for later. Ask what pushes the honey along, and what works against it.",
-          "d": "Yes. The speed returns, as it would with any liquid. But the honey rubs against the walls and itself all the way along, and it takes pressure to keep it moving. That pressure doesn't come back."
+          "d": "Not quite. The speed does return. But that settles the pressure only when there is no friction, and honey has plenty."
         }
       }
     }

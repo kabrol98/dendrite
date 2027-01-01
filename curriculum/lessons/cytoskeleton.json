@@ -114,18 +114,18 @@
         "scenario": "Researchers put purified microtubules in a dish of salt solution. They add vesicles with the motor kinesin attached. The vesicles stick to the microtubules but stay where they land.",
         "prompt": "What should the researchers add to make the vesicles travel along the microtubules?",
         "options": {
-          "a": "Free tubulin, so that the microtubules keep growing",
-          "b": "Actin filaments, so that the kinesin can pull on them",
-          "c": "ATP, so that the kinesin can change shape and step",
-          "d": "Myosin, so that there is a motor to move the vesicles"
+          "a": "ATP, so that the kinesin can change shape and step",
+          "b": "Myosin, so that there is a motor to move the vesicles",
+          "c": "Actin filaments, so that the kinesin can pull on them",
+          "d": "Free tubulin, so that the microtubules keep growing"
         },
-        "key": "c",
+        "key": "a",
         "hint": "List what this kind of movement needs. Which parts are already in the dish?",
         "replies": {
-          "a": "Not quite. Growth would make the tracks longer. But these vesicles are already sitting on a track. What do their motors lack?",
-          "b": "Not quite. Actin is a track for a different motor, myosin. Kinesin already has its own kind of track here.",
-          "c": "Yes. The track and the motor are there, and the motor is even holding on. Without ATP it can grip but not step. A motor with no fuel acts like a clamp.",
-          "d": "Not quite. A motor is needed, and one is already attached to the vesicles. What else does a motor need before it can step?"
+          "a": "Yes. The track and the motor are there, and the motor is even holding on. Without ATP it can grip but not step. A motor with no fuel acts like a clamp.",
+          "b": "Not quite. A motor is needed, and one is already attached to the vesicles. What else does a motor need before it can step?",
+          "c": "Not quite. Actin is a track for a different motor, myosin. Kinesin already has its own kind of track here.",
+          "d": "Not quite. Growth would make the tracks longer. But these vesicles are already sitting on a track. What do their motors lack?"
         }
       }
     },
@@ -145,18 +145,18 @@
         "scenario": "In a cell, every plus end is at the edge. Granules are carried out by kinesin and back by dynein, again and again, and are spread through the cell.",
         "prompt": "A drug now stops dynein only. Where will most of the granules be after an hour?",
         "options": {
-          "a": "Near the nucleus, because that is where the tracks begin",
-          "b": "Near the cell's edge, because only outward trips still run",
-          "c": "Spread evenly, because the granules now just drift",
-          "d": "Exactly where they were, because the motors work as a pair"
+          "a": "Near the cell's edge, because only outward trips still run",
+          "b": "Spread evenly, because the granules now just drift",
+          "c": "Exactly where they were, because the motors work as a pair",
+          "d": "Near the nucleus, because that is where the tracks begin"
         },
-        "key": "b",
+        "key": "a",
         "hint": "Which trip can still happen, and which can't?",
         "replies": {
-          "a": "Not quite. The tracks do start there. But which motor brings cargo back to that end?",
-          "b": "Yes. Kinesin keeps carrying granules toward the plus ends, and nothing brings them back. So they pile up at the edge. Blocking one direction doesn't freeze the cargo, it strands it.",
-          "c": "Not quite. Drifting has no direction, and one of the two motors isn't blocked. What will that motor do?",
-          "d": "Not quite. The two motors do take turns with the same cargo. But each walks by itself. Does stopping one stop the other?"
+          "a": "Yes. Kinesin keeps carrying granules toward the plus ends, and nothing brings them back. So they pile up at the edge. Blocking one direction doesn't freeze the cargo, it strands it.",
+          "b": "Not quite. Drifting has no direction, and one of the two motors isn't blocked. What will that motor do?",
+          "c": "Not quite. The two motors do take turns with the same cargo. But each walks by itself. Does stopping one stop the other?",
+          "d": "Not quite. The tracks do start there. But which motor brings cargo back to that end?"
         }
       }
     },
@@ -184,17 +184,17 @@
         "prompt": "A gold bead is fixed to a loose actin filament. A blue bead holds several myosins by their tails, and it is clamped in place. The myosin heads touch the filament, and ATP is added. What moves?",
         "options": {
           "a": "Neither bead, because actin has to shorten first",
-          "b": "The blue bead, because its motors take the steps",
+          "b": "The gold bead, because the actin slides and carries it",
           "c": "Both beads, because the actin joins them together",
-          "d": "The gold bead, because the actin slides and carries it"
+          "d": "The blue bead, because its motors take the steps"
         },
-        "key": "d",
+        "key": "b",
         "hint": "The heads will try to step. Which is free to move, the motors or the track?",
         "replies": {
           "a": "Not quite. Look back at muscle. Do its filaments get shorter when it does?",
-          "b": "Not quite. The motors do step, so this is tempting. But what is holding their tails?",
+          "b": "Yes. The heads grip the actin and step, but their tails can't move. So the track slides past them, with the gold bead on it. Muscle works like this too: the motors are bundled, and the actin slides.",
           "c": "Not quite. The heads let go and grip again at each step. And could the two beads travel together if one of them is clamped?",
-          "d": "Yes. The heads grip the actin and step, but their tails can't move. So the track slides past them, with the gold bead on it. Muscle works like this too: the motors are bundled, and the actin slides."
+          "d": "Not quite. The motors do step, so this is tempting. But what is holding their tails?"
         }
       }
     },
@@ -244,17 +244,17 @@
         "prompt": "What should the flagella in sample 2 do, and why?",
         "options": {
           "a": "Nothing, because dynein can't step without the links",
-          "b": "Beat as usual, because dynein is the part that bends them",
-          "c": "Slide apart without beating, because nothing limits the sliding",
-          "d": "Get shorter, because without the links the microtubules can't stay long"
+          "b": "Get shorter, because without the links the microtubules can't stay long",
+          "c": "Beat as usual, because dynein is the part that bends them",
+          "d": "Slide apart without beating, because nothing limits the sliding"
         },
-        "key": "c",
+        "key": "d",
         "hint": "Take the two jobs one at a time. What makes the pairs slide? What turns that into a curve?",
         "replies": {
           "a": "Not quite. Dynein grips the next pair and uses ATP. Does either of those depend on the links? Look at what is intact in sample 2.",
-          "b": "Not quite. Dynein does supply the force. But think of the two paper strips. What did the pinch do, and can anything in sample 2 do that job?",
-          "c": "Yes. Dynein still steps, so the pairs still move past each other. With no links and no base, nothing turns that movement into a bend. It takes both a motor and something that holds on.",
-          "d": "Not quite. The links join pairs to each other. Do they have anything to do with length? Think about what dynein will do to pairs that aren't joined."
+          "b": "Not quite. The links join pairs to each other. Do they have anything to do with length? Think about what dynein will do to pairs that aren't joined.",
+          "c": "Not quite. Dynein does supply the force. But think of the two paper strips. What did the pinch do, and can anything in sample 2 do that job?",
+          "d": "Yes. Dynein still steps, so the pairs still move past each other. With no links and no base, nothing turns that movement into a bend. It takes both a motor and something that holds on."
         }
       }
     }
@@ -275,18 +275,18 @@
         "id": "lesson.cytoskeleton.in_from_the_tip",
         "prompt": "A virus particle enters a nerve cell at the far tip of its axon. Plus ends point toward that tip. The particle reaches the cell body, near the nucleus, much faster than drifting allows. Which motor is most likely carrying it?",
         "options": {
-          "a": "Dynein, because the cell body lies toward the minus ends",
-          "b": "Kinesin, because the virus entered near the plus ends",
-          "c": "Kinesin, because long trips along an axon always use it",
-          "d": "Myosin, because a virus particle has no motor of its own"
+          "a": "Kinesin, because long trips along an axon always use it",
+          "b": "Dynein, because the cell body lies toward the minus ends",
+          "c": "Myosin, because a virus particle has no motor of its own",
+          "d": "Kinesin, because the virus entered near the plus ends"
         },
-        "key": "a",
+        "key": "b",
         "hint": "First find which end of the microtubules the particle is heading for.",
         "replies": {
-          "a": "Yes. Plus ends point to the tip, so the way to the cell body is toward the minus ends. That is dynein's direction. Cargo made in the cell body goes the other way, on kinesin.",
-          "b": "Not quite. It does start near the plus ends. But a motor is chosen by where the cargo is heading, not where it starts. Which end is it heading for?",
-          "c": "Not quite. Kinesin does make long trips in axons. In which direction does it walk?",
-          "d": "Not quite. The particle does need to borrow a motor. But which kind of track does myosin use, and which kind is described here?"
+          "a": "Not quite. Kinesin does make long trips in axons. In which direction does it walk?",
+          "b": "Yes. Plus ends point to the tip, so the way to the cell body is toward the minus ends. That is dynein's direction. Cargo made in the cell body goes the other way, on kinesin.",
+          "c": "Not quite. The particle does need to borrow a motor. But which kind of track does myosin use, and which kind is described here?",
+          "d": "Not quite. It does start near the plus ends. But a motor is chosen by where the cargo is heading, not where it starts. Which end is it heading for?"
         }
       }
     },
@@ -300,17 +300,17 @@
         "prompt": "Engineers build a protein fiber from parts that point both ways in equal numbers, so a motor can grip it facing either way. They want every vesicle to reach the same end. What is the main problem?",
         "options": {
           "a": "The fiber can't shorten, so it can't pull the vesicles in",
-          "b": "The motors will use up the fiber as they split ATP",
-          "c": "The vesicles will be too heavy for the motors to carry",
-          "d": "Some motors will walk one way, and others the opposite way"
+          "b": "The vesicles will be too heavy for the motors to carry",
+          "c": "Some motors will walk one way, and others the opposite way",
+          "d": "The motors will use up the fiber as they split ATP"
         },
-        "key": "d",
+        "key": "c",
         "hint": "On a microtubule, what makes a motor always step the same way?",
         "replies": {
           "a": "Not quite. Tracks don't need to shorten. What is it about a real track that gives the motor a direction?",
-          "b": "Not quite. ATP is the fuel, and the track isn't consumed. What tells a motor which way to face?",
-          "c": "Not quite. Nothing here says so, and motors carry large cargo in cells. Look at what is unusual about this fiber.",
-          "d": "Yes. In a microtubule, all the parts point the same way, so a motor fits only one way round. Here a motor can land facing either end, and it carries its vesicle that way. A one-way track needs parts that agree."
+          "b": "Not quite. Nothing here says so, and motors carry large cargo in cells. Look at what is unusual about this fiber.",
+          "c": "Yes. In a microtubule, all the parts point the same way, so a motor fits only one way round. Here a motor can land facing either end, and it carries its vesicle that way. A one-way track needs parts that agree.",
+          "d": "Not quite. ATP is the fuel, and the track isn't consumed. What tells a motor which way to face?"
         }
       }
     }

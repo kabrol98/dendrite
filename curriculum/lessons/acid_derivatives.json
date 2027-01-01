@@ -165,18 +165,18 @@
         "id": "lesson.acid_derivatives.four_bonds_then_three",
         "prompt": "For a moment, one carbon holds four groups: CH₃CH₂, O⁻, Cl and OCH₃. HCl is a far stronger acid than CH₃OH. What is the stable product?",
         "options": {
-          "a": "CH₃CH₂–CO–Cl, and CH₃O⁻ leaves",
-          "b": "CH₃CH₂–CH(OCH₃)–Cl, and HO⁻ leaves",
-          "c": "CH₃CH₂–CO–OCH₃, and Cl⁻ leaves",
-          "d": "CH₃O–CO–Cl, and CH₃CH₂⁻ leaves"
+          "a": "CH₃CH₂–CH(OCH₃)–Cl, and HO⁻ leaves",
+          "b": "CH₃O–CO–Cl, and CH₃CH₂⁻ leaves",
+          "c": "CH₃CH₂–CO–Cl, and CH₃O⁻ leaves",
+          "d": "CH₃CH₂–CO–OCH₃, and Cl⁻ leaves"
         },
-        "key": "c",
+        "key": "d",
         "hint": "C=O will form again, so one of the other three groups has to go. Which would be the most stable by itself, with a negative charge?",
         "replies": {
-          "a": "Not quite. That path is possible. But compare the two ions, CH₃O⁻ and Cl⁻. Which of them is the weaker base?",
-          "b": "Not quite. This carbon has gained a hydrogen that nobody supplied. The O⁻ stays on the carbon and forms C=O again.",
-          "c": "Yes. Cl⁻ is a very weak base, so it is stable by itself and leaves easily. The acid chloride has become an ester.",
-          "d": "Not quite. A carbon group would have to leave with two electrons and a negative charge. Carbon holds a charge like that very badly."
+          "a": "Not quite. This carbon has gained a hydrogen that nobody supplied. The O⁻ stays on the carbon and forms C=O again.",
+          "b": "Not quite. A carbon group would have to leave with two electrons and a negative charge. Carbon holds a charge like that very badly.",
+          "c": "Not quite. That path is possible. But compare the two ions, CH₃O⁻ and Cl⁻. Which of them is the weaker base?",
+          "d": "Yes. Cl⁻ is a very weak base, so it is stable by itself and leaves easily. The acid chloride has become an ester."
         }
       }
     },
@@ -204,18 +204,18 @@
         "scenario": "Succinic anhydride is a five-membered ring, –C(=O)–CH₂–CH₂–C(=O)–O–, with the last O joined to the first C. One mole of it is warmed with one mole of methanol.",
         "prompt": "What forms, once any O⁻ has picked up a proton?",
         "options": {
-          "a": "CH₃O–CO–CH₂–CH₂–CO–OCH₃ and water",
-          "b": "HO–CO–CH₂–CH₂–CO–OCH₃ and nothing else",
-          "c": "HO–CO–CH₂–CH₂–CO–OH and dimethyl ether",
-          "d": "H–CO–CH₂–CH₂–CO–OCH₃ and water"
+          "a": "H–CO–CH₂–CH₂–CO–OCH₃ and water",
+          "b": "HO–CO–CH₂–CH₂–CO–OH and dimethyl ether",
+          "c": "CH₃O–CO–CH₂–CH₂–CO–OCH₃ and water",
+          "d": "HO–CO–CH₂–CH₂–CO–OCH₃ and nothing else"
         },
-        "key": "b",
+        "key": "d",
         "hint": "Mark what leaves, as before. Then trace the chain of atoms from that group back to the carbon that was attacked.",
         "replies": {
-          "a": "Not quite. There is only one CH₃OH for each ring, so only one end can become an ester here. What does the other end become?",
-          "b": "Yes. The leaving group does leave the carbon that was attacked, but the ring’s CH₂ groups still tie it to the rest. So one molecule holds both halves: an ester at one end and an acid at the other.",
-          "c": "Not quite. That would need water to do the attacking. Here the oxygen of CH₃OH is what arrives.",
-          "d": "Not quite. An aldehyde would need a hydride to arrive, and there is none. What is the leaving group here, and what does it become with an added proton?"
+          "a": "Not quite. An aldehyde would need a hydride to arrive, and there is none. What is the leaving group here, and what does it become with an added proton?",
+          "b": "Not quite. That would need water to do the attacking. Here the oxygen of CH₃OH is what arrives.",
+          "c": "Not quite. There is only one CH₃OH for each ring, so only one end can become an ester here. What does the other end become?",
+          "d": "Yes. The leaving group does leave the carbon that was attacked, but the ring’s CH₂ groups still tie it to the rest. So one molecule holds both halves: an ester at one end and an acid at the other."
         }
       }
     },
@@ -264,18 +264,18 @@
         },
         "prompt": "CH₃S⁻ attacks the C=O carbon of ethyl acetate, CH₃–CO–OCH₂CH₃. When C=O forms again on that carbon, which product is favored?",
         "options": {
-          "a": "CH₃–CO–SCH₃, because sulfur attacked the carbon",
-          "b": "CH₃–CO–SCH₃, because CH₃CH₂O⁻ leaves more easily",
-          "c": "CH₃–CO–CH₃, because sulfur leaves its CH₃ behind",
-          "d": "CH₃–CO–OCH₂CH₃, because CH₃S⁻ leaves more easily"
+          "a": "CH₃–CO–OCH₂CH₃, because CH₃S⁻ leaves more easily",
+          "b": "CH₃–CO–SCH₃, because sulfur attacked the carbon",
+          "c": "CH₃–CO–SCH₃, because CH₃CH₂O⁻ leaves more easily",
+          "d": "CH₃–CO–CH₃, because sulfur leaves its CH₃ behind"
         },
-        "key": "d",
+        "key": "a",
         "hint": "Draw the carbon just after the attack. It holds both groups. Use the table to decide which one goes.",
         "replies": {
-          "a": "Not quite. It does attack. But an attack can be undone. Once both groups are on the carbon, which is more likely to go?",
-          "b": "Not quite. You are asking the right question. Check the table again: which acid is stronger, and what does that say about its ion?",
-          "c": "Not quite. Here sulfur brings electrons to the carbon and keeps its own CH₃. Compare the two groups that could leave.",
-          "d": "Yes. CH₃SH is the stronger acid, so CH₃S⁻ is the weaker base. After it attacks, it is usually the one to leave again, and the ester forms again. In the other direction, CH₃CH₂O⁻ would turn the sulfur compound into the ester."
+          "a": "Yes. CH₃SH is the stronger acid, so CH₃S⁻ is the weaker base. After it attacks, it is usually the one to leave again, and the ester forms again. In the other direction, CH₃CH₂O⁻ would turn the sulfur compound into the ester.",
+          "b": "Not quite. It does attack. But an attack can be undone. Once both groups are on the carbon, which is more likely to go?",
+          "c": "Not quite. You are asking the right question. Check the table again: which acid is stronger, and what does that say about its ion?",
+          "d": "Not quite. Here sulfur brings electrons to the carbon and keeps its own CH₃. Compare the two groups that could leave."
         }
       }
     },
@@ -297,16 +297,16 @@
         "options": {
           "a": "CH₃CH₂–CO₂⁻ and CH₃NH₂",
           "b": "CH₃CH₂–CO₂H and CH₃NH₃⁺",
-          "c": "CH₃CH₂–CO₂⁻ and CH₃NH₃⁺",
-          "d": "CH₃CH₂–CO–Cl and CH₃NH₂"
+          "c": "CH₃CH₂–CO–Cl and CH₃NH₂",
+          "d": "CH₃CH₂–CO₂⁻ and CH₃NH₃⁺"
         },
         "key": "b",
         "hint": "First split the amide with water. Then ask what each piece looks like in a flask that is full of H⁺.",
         "replies": {
           "a": "Not quite. Those are the right two pieces. But this is what they would look like in strong base. What does strong acid do to each?",
           "b": "Yes. Water takes nitrogen’s place on the carbon, which gives an acid and an amine. In strong acid, the CO₂H group keeps its proton, and the amine gains one. Having become CH₃NH₃⁺, it can’t attack again.",
-          "c": "Not quite. Take the pieces one at a time. In a flask already full of H⁺, which groups would hold a proton, and which would give one up?",
-          "d": "Not quite. Cl⁻ is a very weak base. Even if it did attack, it would be the first to leave. What else in the flask can attack the carbon?"
+          "c": "Not quite. Cl⁻ is a very weak base. Even if it did attack, it would be the first to leave. What else in the flask can attack the carbon?",
+          "d": "Not quite. Take the pieces one at a time. In a flask already full of H⁺, which groups would hold a proton, and which would give one up?"
         }
       }
     },
@@ -326,17 +326,17 @@
         "scenario": "An enzyme cuts the amide R–CO–NH–R′ in two swaps. First its own OH group attacks, and then water does. In a second run, a quarter of the water is replaced by methanol, CH₃OH, and the enzyme still works.",
         "prompt": "The mixture now contains a new product as well as R–CO₂H. What is it most likely to be?",
         "options": {
-          "a": "R–CO–OCH₃, made by attack on the acyl enzyme",
-          "b": "R–CO–CH₃, made by attack on the acyl enzyme",
-          "c": "CH₃O–NH–R′, made by attack on the first piece",
+          "a": "CH₃O–NH–R′, made by attack on the first piece",
+          "b": "R–CO–OCH₃, made by attack on the acyl enzyme",
+          "c": "R–CO–CH₃, made by attack on the acyl enzyme",
           "d": "R–CH₂–OCH₃, made by attack on the protein"
         },
-        "key": "a",
+        "key": "b",
         "hint": "Which of the two swaps uses a small molecule from the liquid around the enzyme?",
         "replies": {
-          "a": "Yes. Methanol can do what water does: its oxygen attacks the acyl enzyme, and the enzyme’s oxygen leaves. Water gives an acid, and methanol gives an ester. The swap is the same.",
-          "b": "Not quite. Look at how methanol would have to attack to make this. Which of its atoms has electrons to give, its carbon or its oxygen?",
-          "c": "Not quite. Nitrogen in that piece has electrons of its own, so it isn’t a target. Look for a carbon that is short of electrons.",
+          "a": "Not quite. Nitrogen in that piece has electrons of its own, so it isn’t a target. Look for a carbon that is short of electrons.",
+          "b": "Yes. Methanol can do what water does: its oxygen attacks the acyl enzyme, and the enzyme’s oxygen leaves. Water gives an acid, and methanol gives an ester. The swap is the same.",
+          "c": "Not quite. Look at how methanol would have to attack to make this. Which of its atoms has electrons to give, its carbon or its oxygen?",
           "d": "Not quite. This has lost the C=O group. In these swaps, C=O always forms again at the end."
         }
       }
@@ -361,18 +361,18 @@
         "scenario": "Ethyl chloroformate has two groups that could leave, both on one C=O carbon: Cl–CO–OCH₂CH₃. It is kept cold.",
         "prompt": "What does one swap with methylamine, CH₃NH₂, give, before anything else can react?",
         "options": {
-          "a": "CH₃NH–CO–Cl and CH₃CH₂OH",
+          "a": "CH₃CH₂–NHCH₃, CO₂ and HCl",
           "b": "CH₃CH₂–CO–NHCH₃ and HOCl",
           "c": "CH₃NH–CO–OCH₂CH₃ and HCl",
-          "d": "CH₃CH₂–NHCH₃, CO₂ and HCl"
+          "d": "CH₃NH–CO–Cl and CH₃CH₂OH"
         },
         "key": "c",
         "hint": "Draw the carbon just after the nitrogen arrives. Which of the two groups that were there is the weaker base?",
         "replies": {
-          "a": "Not quite. One group did leave and the other stayed. Compare Cl⁻ with CH₃CH₂O⁻. Which is more stable by itself?",
+          "a": "Not quite. Here nitrogen attacks the CH₂ carbon. Like other acid chlorides, this molecule is attacked at its C=O carbon. Start there.",
           "b": "Not quite. Trace the ethyl group back to the starting material. Which atom was it bonded to, and did anything break that bond?",
           "c": "Yes. Both Cl and OCH₂CH₃ sit on the same carbon, but Cl⁻ is by far the weaker base, so it goes. The OCH₂CH₃ stays, and the product is half amide, half ester.",
-          "d": "Not quite. Here nitrogen attacks the CH₂ carbon. Like other acid chlorides, this molecule is attacked at its C=O carbon. Start there."
+          "d": "Not quite. One group did leave and the other stayed. Compare Cl⁻ with CH₃CH₂O⁻. Which is more stable by itself?"
         }
       }
     },
@@ -388,18 +388,18 @@
         "scenario": "Warm aqueous NaOH splits methyl acetate, CH₃–CO–OCH₃, into acetate and methanol. Acetone, CH₃–CO–CH₃, isn’t split into acetate and methane.",
         "prompt": "Hydroxide attacks the C=O carbon of both compounds. Why doesn’t this split acetone?",
         "options": {
-          "a": "Its C=O carbon is rich in electrons, so HO⁻ bounces off",
-          "b": "HO⁻ leaves again, because CH₃⁻ is far too strong a base",
+          "a": "HO⁻ leaves again, because CH₃⁻ is far too strong a base",
+          "b": "Its intermediate has only three groups, so it is stable",
           "c": "Its CH₃ group leaves, but it comes straight back",
-          "d": "Its intermediate has only three groups, so it is stable"
+          "d": "Its C=O carbon is rich in electrons, so HO⁻ bounces off"
         },
-        "key": "b",
+        "key": "a",
         "hint": "Draw both intermediates. In each, list what could leave, and the acid that each one would come from.",
         "replies": {
-          "a": "Not quite. The question says that hydroxide does attack, as it does with other ketones. The difference comes after that.",
-          "b": "Yes. CH₄ is an extremely weak acid, so CH₃⁻ is an extremely strong base and doesn’t leave. The only group that can go is the HO⁻ that came in. In the ester, CH₃O⁻ can leave instead.",
+          "a": "Yes. CH₄ is an extremely weak acid, so CH₃⁻ is an extremely strong base and doesn’t leave. The only group that can go is the HO⁻ that came in. In the ester, CH₃O⁻ can leave instead.",
+          "b": "Not quite. Count them: two CH₃ groups, O⁻ and OH. That is four, as in the ester. What matters is how willing each is to leave.",
           "c": "Not quite. For that, CH₃ would have to leave with a negative charge. Its acid is methane, with a pKa of about 60. How does that compare with the acids in the table?",
-          "d": "Not quite. Count them: two CH₃ groups, O⁻ and OH. That is four, as in the ester. What matters is how willing each is to leave."
+          "d": "Not quite. The question says that hydroxide does attack, as it does with other ketones. The difference comes after that."
         }
       }
     }

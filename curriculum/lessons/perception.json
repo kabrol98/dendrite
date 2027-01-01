@@ -89,18 +89,18 @@
         "id": "lesson.perception.leaking_balloon",
         "prompt": "A balloon tied to a fence beside you slowly loses its air, so its image on your retina shrinks. The fence and its distance don't change. What do you most likely see?",
         "options": {
-          "a": "A balloon that keeps its size, because of size constancy",
-          "b": "A balloon that gets smaller, because it seems no farther away",
-          "c": "A balloon that moves away, because its image gets smaller",
-          "d": "A balloon that grows, because the brain makes up for the image"
+          "a": "A balloon that grows, because the brain makes up for the image",
+          "b": "A balloon that moves away, because its image gets smaller",
+          "c": "A balloon that keeps its size, because of size constancy",
+          "d": "A balloon that gets smaller, because it seems no farther away"
         },
-        "key": "b",
+        "key": "d",
         "hint": "Two things could make the image smaller. Which of them does the fence rule out?",
         "replies": {
-          "a": "Not quite. Size constancy comes from taking distance into account. Does the distance explain the smaller image here?",
-          "b": "Yes. A smaller image can mean something farther away or something smaller. Here the balloon is clearly still beside you, so it looks smaller. The brain uses both facts, not a fixed rule that things never change.",
-          "c": "Not quite. A shrinking image alone could mean that. What does the fence tell you about the distance?",
-          "d": "Not quite. The brain makes up for distance. Is there any extra distance to make up for?"
+          "a": "Not quite. The brain makes up for distance. Is there any extra distance to make up for?",
+          "b": "Not quite. A shrinking image alone could mean that. What does the fence tell you about the distance?",
+          "c": "Not quite. Size constancy comes from taking distance into account. Does the distance explain the smaller image here?",
+          "d": "Yes. A smaller image can mean something farther away or something smaller. Here the balloon is clearly still beside you, so it looks smaller. The brain uses both facts, not a fixed rule that things never change."
         }
       }
     },
@@ -126,17 +126,17 @@
         "id": "lesson.perception.two_balls",
         "prompt": "Ball A has an image 2 units wide and seems to be 6 m away. Ball B has an image 4 units wide and seems to be 3 m away. By the rule, how do they look?",
         "options": {
-          "a": "B looks twice as wide as A, because its image is twice as wide",
-          "b": "A looks twice as wide as B, because it seems twice as far away",
-          "c": "B looks four times as wide as A, since it is closer and larger",
+          "a": "A looks twice as wide as B, because it seems twice as far away",
+          "b": "B looks four times as wide as A, since it is closer and larger",
+          "c": "B looks twice as wide as A, because its image is twice as wide",
           "d": "They look equally wide, as the two differences cancel out"
         },
         "key": "d",
         "hint": "For each ball, multiply the width of the image by the distance that it seems to be.",
         "replies": {
-          "a": "Not quite. You used the images alone. How far away does each ball seem to be?",
-          "b": "Not quite. You used the distances alone. How wide is each image?",
-          "c": "Not quite. Seeming closer makes the same image look smaller, not larger. Multiply the two numbers for each ball.",
+          "a": "Not quite. You used the distances alone. How wide is each image?",
+          "b": "Not quite. Seeming closer makes the same image look smaller, not larger. Multiply the two numbers for each ball.",
+          "c": "Not quite. You used the images alone. How far away does each ball seem to be?",
           "d": "Yes. A gives 2 × 6 = 12 and B gives 4 × 3 = 12. Half the image at twice the distance fits a ball of the same size."
         }
       }
@@ -181,18 +181,18 @@
         },
         "prompt": "What do the results suggest?",
         "options": {
-          "a": "In the whole photos, people judged by image size alone",
-          "b": "Painting the photos white made the lanterns' images smaller",
-          "c": "With signs of distance gone, people judged by image size",
-          "d": "In the white copies, people still allowed for distance"
+          "a": "Painting the photos white made the lanterns' images smaller",
+          "b": "With signs of distance gone, people judged by image size",
+          "c": "In the white copies, people still allowed for distance",
+          "d": "In the whole photos, people judged by image size alone"
         },
-        "key": "c",
+        "key": "b",
         "hint": "Twice as far away means an image half as wide. Compare that with how the answers change in each column.",
         "replies": {
-          "a": "Not quite. The lantern at 40 m has an image a quarter as wide as the one at 10 m. Were the answers for the whole photos that different?",
-          "b": "Not quite. Only the area around each lantern was painted. What did that take away?",
-          "c": "Yes. In the whole photos, answers were close to the real width. On white, they halved when the image halved. This fits the idea that size constancy needs information about distance.",
-          "d": "Not quite. If they had allowed for distance, how would the three widths compare? Check the last column."
+          "a": "Not quite. Only the area around each lantern was painted. What did that take away?",
+          "b": "Yes. In the whole photos, answers were close to the real width. On white, they halved when the image halved. This fits the idea that size constancy needs information about distance.",
+          "c": "Not quite. If they had allowed for distance, how would the three widths compare? Check the last column.",
+          "d": "Not quite. The lantern at 40 m has an image a quarter as wide as the one at 10 m. Were the answers for the whole photos that different?"
         }
       }
     },
@@ -211,18 +211,18 @@
         "id": "lesson.perception.stars_on_a_backdrop",
         "prompt": "A stage backdrop shows a long street whose edges come together in the distance. Two paper stars will hang flat on it, one at the near end of the street and one at the far end. How can they be made to look equally big?",
         "options": {
-          "a": "Make the far star smaller, because it will seem farther away",
-          "b": "Make the far star larger, because far things look small",
-          "c": "Make the two the same size, because the cloth is flat",
-          "d": "Make the two the same size, because people know it is painted"
+          "a": "Make the far star larger, because far things look small",
+          "b": "Make the two the same size, because the cloth is flat",
+          "c": "Make the two the same size, because people know it is painted",
+          "d": "Make the far star smaller, because it will seem farther away"
         },
-        "key": "a",
+        "key": "d",
         "hint": "First suppose that the stars are equal. Which one would look bigger? Then change it.",
         "replies": {
-          "a": "Yes. With equal stars, the far one would look bigger: an equal image that seems farther away fits something larger. A smaller star makes up for that.",
-          "b": "Not quite. Far things make small images. But both stars hang on the same flat cloth. Which one would seem larger if their images were equal?",
-          "c": "Not quite. On a plain cloth that would work. What do the painted edges of the street add?",
-          "d": "Not quite. Knowing about it usually doesn't stop the effect. What do the painted lines suggest about distance?"
+          "a": "Not quite. Far things make small images. But both stars hang on the same flat cloth. Which one would seem larger if their images were equal?",
+          "b": "Not quite. On a plain cloth that would work. What do the painted edges of the street add?",
+          "c": "Not quite. Knowing about it usually doesn't stop the effect. What do the painted lines suggest about distance?",
+          "d": "Yes. With equal stars, the far one would look bigger: an equal image that seems farther away fits something larger. A smaller star makes up for that."
         }
       }
     }
@@ -242,18 +242,18 @@
         "id": "lesson.perception.glasses_square",
         "prompt": "Special glasses show a bright square. Its image in your eye is always the same size, and it seems to lie on whatever you look at. You look at a book in your hand, and then at a far wall. How does the square look?",
         "options": {
-          "a": "Smaller on the wall than on the book",
-          "b": "Larger on the wall than on the book",
-          "c": "The same size on the wall and on the book",
-          "d": "It can't be seen on the wall, because the wall is too far away"
+          "a": "The same size on the wall and on the book",
+          "b": "It can't be seen on the wall, because the wall is too far away",
+          "c": "Larger on the wall than on the book",
+          "d": "Smaller on the wall than on the book"
         },
-        "key": "b",
+        "key": "c",
         "hint": "Image size stays fixed. What changes when you look from the book to the wall?",
         "replies": {
-          "a": "Not quite. A real square would make a smaller image from farther away. Can this image shrink?",
-          "b": "Yes. The image stays the same, and the wall seems farther away than the book. An equal image at a greater distance looks larger.",
-          "c": "Not quite. The image is the same size in both cases. What else goes into how big something looks?",
-          "d": "Not quite. The glasses make the image, and it is always the same size. Does the distance of the wall affect whether it is there?"
+          "a": "Not quite. The image is the same size in both cases. What else goes into how big something looks?",
+          "b": "Not quite. The glasses make the image, and it is always the same size. Does the distance of the wall affect whether it is there?",
+          "c": "Yes. The image stays the same, and the wall seems farther away than the book. An equal image at a greater distance looks larger.",
+          "d": "Not quite. A real square would make a smaller image from farther away. Can this image shrink?"
         }
       }
     },
@@ -266,18 +266,18 @@
         "id": "lesson.perception.fog_on_the_road",
         "prompt": "In fog, things often seem farther away than they are. A cow is standing 30 m ahead on a foggy road. By the rule, how will it look, compared with the same cow at 30 m on a clear day?",
         "options": {
-          "a": "Smaller, because fog makes its image on the retina smaller",
-          "b": "Smaller, because things farther away look smaller than near ones",
-          "c": "The same size, because the cow is the same distance away",
-          "d": "Larger, because its image is the same but it seems farther away"
+          "a": "Smaller, because things farther away look smaller than near ones",
+          "b": "The same size, because the cow is the same distance away",
+          "c": "Larger, because its image is the same but it seems farther away",
+          "d": "Smaller, because fog makes its image on the retina smaller"
         },
-        "key": "d",
+        "key": "c",
         "hint": "Does fog change the image, the apparent distance, or both?",
         "replies": {
-          "a": "Not quite. The size of the image depends on the cow and its real distance. Has either one changed?",
-          "b": "Not quite. The cow only seems farther away. Its image hasn't shrunk. What does the rule say about the same image at a greater apparent distance?",
-          "c": "Not quite. Its real distance is the same. Does the rule use real distance or apparent distance?",
-          "d": "Yes. The cow's size and real distance set the image, so that is unchanged. Only the apparent distance grew, and the apparent size grows with it."
+          "a": "Not quite. The cow only seems farther away. Its image hasn't shrunk. What does the rule say about the same image at a greater apparent distance?",
+          "b": "Not quite. Its real distance is the same. Does the rule use real distance or apparent distance?",
+          "c": "Yes. The cow's size and real distance set the image, so that is unchanged. Only the apparent distance grew, and the apparent size grows with it.",
+          "d": "Not quite. The size of the image depends on the cow and its real distance. Has either one changed?"
         }
       }
     }

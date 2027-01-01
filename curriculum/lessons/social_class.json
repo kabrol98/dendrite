@@ -102,18 +102,18 @@
         "id": "lesson.social_class.thirty_owners",
         "prompt": "A town is proud that 30 of its business owners grew up poor. Which extra information would best show whether family background matters there?",
         "options": {
-          "a": "How hard each of the 30 had to work to get started",
-          "b": "How many owners in the next town also grew up poor",
+          "a": "How many owners in the next town also grew up poor",
+          "b": "What share of people from poor and from rich homes became owners",
           "c": "How much money the 30 earn now, compared with their parents",
-          "d": "What share of people from poor and from rich homes became owners"
+          "d": "How hard each of the 30 had to work to get started"
         },
-        "key": "d",
+        "key": "b",
         "hint": "The 30 are a count. What would you need in order to turn it into a fair comparison?",
         "replies": {
-          "a": "Not quite. This would make the stories richer. But would it say anything about people who aren’t among the 30?",
-          "b": "Not quite. That gives you a second count. Would you know how many people each count was drawn from, or how people from rich homes did?",
+          "a": "Not quite. That gives you a second count. Would you know how many people each count was drawn from, or how people from rich homes did?",
+          "b": "Yes. Two rates can be compared. If 1 in 100 from poor homes and 20 in 100 from rich homes became owners, background matters a lot, and the 30 stories would all still be true.",
           "c": "Not quite. That shows how far these people have come. Does it show what usually happens to people who start where they did?",
-          "d": "Yes. Two rates can be compared. If 1 in 100 from poor homes and 20 in 100 from rich homes became owners, background matters a lot, and the 30 stories would all still be true."
+          "d": "Not quite. This would make the stories richer. But would it say anything about people who aren’t among the 30?"
         }
       }
     },
@@ -189,18 +189,18 @@
         },
         "prompt": "What do the figures say about the two claims?",
         "options": {
-          "a": "They support the first and go against the second",
+          "a": "They go against both, as few reach the top fifth",
           "b": "They support the second and go against the first",
           "c": "They support both, as the poorest gained most often",
-          "d": "They go against both, as few reach the top fifth"
+          "d": "They support the first and go against the second"
         },
-        "key": "a",
+        "key": "d",
         "hint": "Each claim belongs to a different column. Match them up before you judge.",
         "replies": {
-          "a": "Yes. In both rows, more than half of the children out-earned their parents. But 41 against 7 reached the top fifth, when equal chances would give about 20 and 20. Real gains can go together with very unequal chances.",
+          "a": "Not quite. Few do in the first row. But is that column a test of both claims? Decide which figures each one depends on.",
           "b": "Not quite. Look at the middle column for the first claim. Are 88 and 61 out of 100 more than half, or less?",
           "c": "Not quite. It is true that 88 is more than 61. Which column does each claim depend on, and what would each claim lead you to expect there?",
-          "d": "Not quite. Few do in the first row. But is that column a test of both claims? Decide which figures each one depends on."
+          "d": "Yes. In both rows, more than half of the children out-earned their parents. But 41 against 7 reached the top fifth, when equal chances would give about 20 and 20. Real gains can go together with very unequal chances."
         }
       }
     },
@@ -220,17 +220,17 @@
         "scenario": "Graduates with equal grades are sorted at random into three kinds of interview. Usual: 32% of those from rich homes get offers, and 12% from poor homes. Names hidden and contacts kept out: 31% and 13%. The same, but all are told beforehand what interviewers expect: 30% and 27%.",
         "prompt": "What does this suggest gave graduates from rich homes most of their advantage?",
         "options": {
-          "a": "Contacts inside the firm, who put in a good word for them",
-          "b": "Knowing beforehand how such interviews are expected to go",
-          "c": "Greater ability, which the interviewers were able to notice",
+          "a": "Greater ability, which the interviewers were able to notice",
+          "b": "Contacts inside the firm, who put in a good word for them",
+          "c": "Knowing beforehand how such interviews are expected to go",
           "d": "More money, which let them wait longer for the right offer"
         },
-        "key": "b",
+        "key": "c",
         "hint": "Subtract the two rates for each kind of interview. Then compare how much the gap changes.",
         "replies": {
-          "a": "Not quite. That was a good thing to suspect. How far did the gap shrink when names were hidden and contacts kept out?",
-          "b": "Yes. Hiding names and keeping contacts out cuts the gap from 20 points to 18. Telling everyone what is expected cuts it to 3. That kind of know-how is cultural capital. It can look like talent if nobody notices where it was learned.",
-          "c": "Not quite. If it were ability, would telling applicants what to expect have closed most of the gap? Look at what the graduates had in common, too.",
+          "a": "Not quite. If it were ability, would telling applicants what to expect have closed most of the gap? Look at what the graduates had in common, too.",
+          "b": "Not quite. That was a good thing to suspect. How far did the gap shrink when names were hidden and contacts kept out?",
+          "c": "Yes. Hiding names and keeping contacts out cuts the gap from 20 points to 18. Telling everyone what is expected cuts it to 3. That kind of know-how is cultural capital. It can look like talent if nobody notices where it was learned.",
           "d": "Not quite. Money can matter in just that way. But did either change in the interviews have anything to do with money?"
         }
       }
@@ -273,18 +273,18 @@
         },
         "prompt": "What do the figures show?",
         "options": {
-          "a": "Only work is linked to owning a shop, in both groups",
-          "b": "Only background is linked to owning a shop, at any hours",
+          "a": "Both are linked to it, each with the other held fixed",
+          "b": "Only work is linked to owning a shop, in both groups",
           "c": "Neither is linked to it, since most bakers aren’t owners by 40",
-          "d": "Both are linked to it, each with the other held fixed"
+          "d": "Only background is linked to owning a shop, at any hours"
         },
-        "key": "d",
+        "key": "a",
         "hint": "Compare the two rows within one column. Then compare the two columns within one row.",
         "replies": {
-          "a": "Not quite. If only work mattered, which cells of the table should match? Check whether they do.",
-          "b": "Not quite. Compare the two rows within one column. Is 12% the same as 3%?",
+          "a": "Yes. Within each kind of home, owners are more common among those who worked long hours. Within each level of hours, they are more common among those from rich homes. The table can’t say why. But it goes against “only work”, and one true story can’t change that.",
+          "b": "Not quite. If only work mattered, which cells of the table should match? Check whether they do.",
           "c": "Not quite. Most aren’t. But are the four groups equally likely to be?",
-          "d": "Yes. Within each kind of home, owners are more common among those who worked long hours. Within each level of hours, they are more common among those from rich homes. The table can’t say why. But it goes against “only work”, and one true story can’t change that."
+          "d": "Not quite. Compare the two rows within one column. Is 12% the same as 3%?"
         }
       }
     },
@@ -298,18 +298,18 @@
         "scenario": "A free youth orchestra takes mostly children from rich homes. Judges hear numbered players behind a screen and see no names. Instruments and lessons are lent free to every child. Staff find that most poorer families had never met anyone who played in it, and hadn’t known that they could apply.",
         "prompt": "Which change is most likely to narrow the gap?",
         "options": {
-          "a": "Lowering the cost of taking part for poorer families",
-          "b": "Hiding the names of children from the people who judge them",
-          "c": "Having players visit every school and explain how to apply",
-          "d": "Asking for a higher standard of playing from every child"
+          "a": "Having players visit every school and explain how to apply",
+          "b": "Lowering the cost of taking part for poorer families",
+          "c": "Asking for a higher standard of playing from every child",
+          "d": "Hiding the names of children from the people who judge them"
         },
-        "key": "c",
+        "key": "a",
         "hint": "Go through the resources one at a time. Which have already been dealt with, and which one is missing?",
         "replies": {
-          "a": "Not quite. Cost is often the barrier. What does the scenario say about the price, the instruments and the lessons?",
-          "b": "Not quite. That would stop favors. But what do the judges know about each player at the moment? And who gets as far as playing for them?",
-          "c": "Yes. Money and the judging have been dealt with. What the poorer families lack is a connection to someone who could tell them about it, which is social capital. Visits give every child that link.",
-          "d": "Not quite. A higher bar would be the same for all. Would it bring in any child who never heard that they could apply?"
+          "a": "Yes. Money and the judging have been dealt with. What the poorer families lack is a connection to someone who could tell them about it, which is social capital. Visits give every child that link.",
+          "b": "Not quite. Cost is often the barrier. What does the scenario say about the price, the instruments and the lessons?",
+          "c": "Not quite. A higher bar would be the same for all. Would it bring in any child who never heard that they could apply?",
+          "d": "Not quite. That would stop favors. But what do the judges know about each player at the moment? And who gets as far as playing for them?"
         }
       }
     }

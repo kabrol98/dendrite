@@ -155,17 +155,17 @@
         "scenario": "In a large population of mice that mates at random, 36% have a white belly patch. The patch is a dominant trait. A student says, “√0.36 = 0.6, so the allele for the patch has a frequency of 0.6.”",
         "prompt": "What is wrong with this?",
         "options": {
-          "a": "Two kinds of mice have the patch, so 36% isn’t one allele squared",
+          "a": "The 36% is already the allele’s frequency, so no root is needed",
           "b": "The 36% must be halved first, because each mouse has two alleles",
-          "c": "The 36% is already the allele’s frequency, so no root is needed",
+          "c": "Two kinds of mice have the patch, so 36% isn’t one allele squared",
           "d": "The square root gives the frequency of the other allele, for no patch"
         },
-        "key": "a",
+        "key": "c",
         "hint": "List the genotypes of the mice with a patch. Then list those of the plain mice.",
         "replies": {
-          "a": "Yes. The 36% is p² + 2pq. The plain mice are the single genotype: 64%, so q = 0.8 and p = 0.2. The allele is much rarer than the student thought.",
+          "a": "Not quite. Then share of mice and share of copies would be the same thing. Can a mouse with one copy have the patch?",
           "b": "Not quite. You are right that each mouse has two alleles. But halving works only if every mouse with a patch has exactly one copy. Do they?",
-          "c": "Not quite. Then share of mice and share of copies would be the same thing. Can a mouse with one copy have the patch?",
+          "c": "Yes. The 36% is p² + 2pq. The plain mice are the single genotype: 64%, so q = 0.8 and p = 0.2. The allele is much rarer than the student thought.",
           "d": "Not quite. A square root works only for a group in which every mouse has two copies of the same allele. Are the mice with the patch such a group?"
         }
       }
@@ -212,17 +212,17 @@
         "prompt": "By this measure, did the population evolve at this gene?",
         "options": {
           "a": "Yes, because allele a was lost when aa crabs became rarer",
-          "b": "Yes, because allele A spread when Aa crabs became common",
-          "c": "No, because both alleles are as common as they were before",
-          "d": "No, because one generation is never long enough to evolve"
+          "b": "No, because both alleles are as common as they were before",
+          "c": "No, because one generation is never long enough to evolve",
+          "d": "Yes, because allele A spread when Aa crabs became common"
         },
-        "key": "c",
+        "key": "b",
         "hint": "Turn each column into copies of A out of 200.",
         "replies": {
           "a": "Not quite. Fewer crabs are aa. But copies of a can be inside Aa crabs as well. Count them in both columns.",
-          "b": "Not quite. An Aa crab holds one copy of each allele, and there are fewer AA crabs now. Count all the copies of A in both columns.",
-          "c": "Yes. A has 130 + 20 = 150 copies out of 200 at first, and 112 + 38 = 150 later. So p is 0.75 both times. The alleles were only paired up differently.",
-          "d": "Not quite. Strong selection or a disaster can change allele frequencies in a single generation. So you need to check the numbers."
+          "b": "Yes. A has 130 + 20 = 150 copies out of 200 at first, and 112 + 38 = 150 later. So p is 0.75 both times. The alleles were only paired up differently.",
+          "c": "Not quite. Strong selection or a disaster can change allele frequencies in a single generation. So you need to check the numbers.",
+          "d": "Not quite. An Aa crab holds one copy of each allele, and there are fewer AA crabs now. Count all the copies of A in both columns."
         }
       }
     },
@@ -242,18 +242,18 @@
         "scenario": "In a very large clam population, 4% of the copies of a gene are a dominant allele for striped shells. Stripes neither help nor harm. Clams mate at random, none move in or out, and mutation is too rare to matter.",
         "prompt": "What should the frequency of the allele be after 50 generations?",
         "options": {
-          "a": "Close to 100%, because the dominant allele hides the other one",
-          "b": "About 75%, because dominant traits settle at three to one",
-          "c": "About 50%, because the two alleles even out with time",
-          "d": "About 4%, because nothing here favors either allele"
+          "a": "About 75%, because dominant traits settle at three to one",
+          "b": "About 50%, because the two alleles even out with time",
+          "c": "About 4%, because nothing here favors either allele",
+          "d": "Close to 100%, because the dominant allele hides the other one"
         },
-        "key": "d",
+        "key": "c",
         "hint": "Go through the things that could change an allele’s frequency. Is any of them at work here?",
         "replies": {
-          "a": "Not quite. A hidden allele is still there, and it is still passed on. Does hiding an allele stop it from being copied?",
-          "b": "Not quite. Three to one comes from a cross between two heterozygotes. In this population, are most clams heterozygotes?",
-          "c": "Not quite. Nothing here pushes the alleles toward equal numbers. A striped clam with one of each passes on both equally, which keeps things as they are.",
-          "d": "Yes. Each allele is passed on in proportion to how common it is. With no selection, migration, mutation or chance effects to speak of, there is no reason for the share to change."
+          "a": "Not quite. Three to one comes from a cross between two heterozygotes. In this population, are most clams heterozygotes?",
+          "b": "Not quite. Nothing here pushes the alleles toward equal numbers. A striped clam with one of each passes on both equally, which keeps things as they are.",
+          "c": "Yes. Each allele is passed on in proportion to how common it is. With no selection, migration, mutation or chance effects to speak of, there is no reason for the share to change.",
+          "d": "Not quite. A hidden allele is still there, and it is still passed on. Does hiding an allele stop it from being copied?"
         }
       }
     }
@@ -301,17 +301,17 @@
         "scenario": "Newly hatched moths are checked before any spraying, in two different years. The moths mate at random in a large population. In the first year, 1% show a recessive trait that lets them survive a spray. Ten years later, 4% do.",
         "prompt": "How did the frequency of the allele change?",
         "options": {
-          "a": "It doubled, because the trait’s share is the allele’s share squared",
+          "a": "It became sixteen times as common, because four squared is sixteen",
           "b": "It became four times as common, just as the trait did",
-          "c": "It became sixteen times as common, because four squared is sixteen",
+          "c": "It doubled, because the trait’s share is the allele’s share squared",
           "d": "It stayed the same, because only the moths’ genotypes changed"
         },
-        "key": "a",
+        "key": "c",
         "hint": "Work out q in each year before you compare.",
         "replies": {
-          "a": "Yes. It went from √0.01 = 0.1 to √0.04 = 0.2. A moth needs two copies, so when the allele becomes twice as common, the trait becomes 2 × 2 = 4 times as common.",
+          "a": "Not quite. There is a square here, but which way does it go? Find the allele’s frequency in each year and compare.",
           "b": "Not quite. That compares the shares of moths that show the trait. How do you get from the share of tt moths to the frequency of t?",
-          "c": "Not quite. There is a square here, but which way does it go? Find the allele’s frequency in each year and compare.",
+          "c": "Yes. It went from √0.01 = 0.1 to √0.04 = 0.2. A moth needs two copies, so when the allele becomes twice as common, the trait becomes 2 × 2 = 4 times as common.",
           "d": "Not quite. Random mating alone would leave it unchanged. But here the recessive share grew even though the moths mated at random in both years. Work out q for each year."
         }
       }

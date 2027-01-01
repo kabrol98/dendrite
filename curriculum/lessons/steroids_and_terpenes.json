@@ -113,17 +113,17 @@
         "prompt": "A compound in pine resin has a skeleton of 20 carbons, made from five-carbon units. What kind of terpenoid is it?",
         "options": {
           "a": "A monoterpenoid",
-          "b": "A diterpenoid",
-          "c": "A triterpenoid",
-          "d": "A tetraterpenoid"
+          "b": "A tetraterpenoid",
+          "c": "A diterpenoid",
+          "d": "A triterpenoid"
         },
-        "key": "b",
+        "key": "c",
         "hint": "Start from the size that “mono” stands for. How many times does it go into 20?",
         "replies": {
           "a": "Not quite. That name is for 10 carbons. This skeleton is twice as large. Which prefix means twice?",
-          "b": "Yes. “Di” is twice “mono”, and 2 × 10 = 20. It is made from four five-carbon units, so the prefix is always half the number of units.",
-          "c": "Not quite. “Tri” would be three times the size of a monoterpenoid. How many carbons would that be?",
-          "d": "Not quite. It does have four five-carbon units. But the prefix doesn't count units of five. What size does “mono” stand for?"
+          "b": "Not quite. It does have four five-carbon units. But the prefix doesn't count units of five. What size does “mono” stand for?",
+          "c": "Yes. “Di” is twice “mono”, and 2 × 10 = 20. It is made from four five-carbon units, so the prefix is always half the number of units.",
+          "d": "Not quite. “Tri” would be three times the size of a monoterpenoid. How many carbons would that be?"
         }
       }
     },
@@ -150,17 +150,17 @@
         "prompt": "The orange pigment in carrots is a tetraterpenoid. How many five-carbon units does it contain, and how is its long chain put together?",
         "options": {
           "a": "4 units, added one at a time",
-          "b": "8 units, added one at a time",
-          "c": "8 units, as two chains of 20 carbons",
-          "d": "4 units, as two chains of 10 carbons"
+          "b": "4 units, as two chains of 10 carbons",
+          "c": "8 units, added one at a time",
+          "d": "8 units, as two chains of 20 carbons"
         },
-        "key": "c",
+        "key": "d",
         "hint": "Turn the name into a number of carbons and divide by five. Then recall how a terpenoid of that size is made.",
         "replies": {
           "a": "Not quite. “Tetra” does mean four, but four of what? Work out the number of carbons first.",
-          "b": "Not quite. Work out the number of carbons in the chain. Then look back at how the cell makes a terpenoid of that size.",
-          "c": "Yes. “Tetra” is 4 × 10 = 40 carbons, which is 8 units. Terpenoids of this size are made by joining two equal halves.",
-          "d": "Not quite. Two chains of 10 would make only 20 carbons. What does “tetra” multiply?"
+          "b": "Not quite. Two chains of 10 would make only 20 carbons. What does “tetra” multiply?",
+          "c": "Not quite. Work out the number of carbons in the chain. Then look back at how the cell makes a terpenoid of that size.",
+          "d": "Yes. “Tetra” is 4 × 10 = 40 carbons, which is 8 units. Terpenoids of this size are made by joining two equal halves."
         }
       }
     },
@@ -181,17 +181,17 @@
         "prompt": "Cholesterol has 27 carbons. A classmate says, “27 isn't a multiple of five, so cholesterol can't come from five-carbon units.” What is the mistake?",
         "options": {
           "a": "Five-carbon units are only used in plants, not in animals",
-          "b": "The count should include the oxygen atom in cholesterol",
+          "b": "The skeleton had 30 carbons, and some were removed later",
           "c": "Cholesterol is made from nine units with three carbons each",
-          "d": "The skeleton had 30 carbons, and some were removed later"
+          "d": "The count should include the oxygen atom in cholesterol"
         },
-        "key": "d",
+        "key": "b",
         "hint": "How many carbons are in lanosterol, and what happens between lanosterol and cholesterol?",
         "replies": {
           "a": "Not quite. Animals use them too. Squalene is made from them in animals. What happens to the skeleton after the rings form?",
-          "b": "Not quite. Only carbons count, and one oxygen wouldn't bring 27 up to 30. What could make the number smaller than it was?",
+          "b": "Yes. It was built from six units of five, and then three carbons were cut off. The rule of fives tells you how a skeleton was built. Later changes can hide it.",
           "c": "Not quite. 3 × 9 is 27, but there is no such unit here. How many carbons did its skeleton have when the rings were first made?",
-          "d": "Yes. It was built from six units of five, and then three carbons were cut off. The rule of fives tells you how a skeleton was built. Later changes can hide it."
+          "d": "Not quite. Only carbons count, and one oxygen wouldn't bring 27 up to 30. What could make the number smaller than it was?"
         }
       }
     },
@@ -273,17 +273,17 @@
         "prompt": "What does this tell you about where the compound could come from?",
         "options": {
           "a": "It can't be a terpenoid, because it contains oxygen",
-          "b": "It can't be a terpenoid, because 25 isn't a multiple of ten",
+          "b": "It must be a steroid that has lost five of its carbons",
           "c": "It could be a terpenoid, made from five five-carbon units",
-          "d": "It must be a steroid that has lost five of its carbons"
+          "d": "It can't be a terpenoid, because 25 isn't a multiple of ten"
         },
         "key": "c",
         "hint": "Which fact about the compound does the rule for terpenoids use?",
         "replies": {
           "a": "Not quite. Many terpenoids contain oxygen, and it doesn't change the count of carbons. What is the count?",
-          "b": "Not quite. The names are based on ten, but the building units aren't. How large is one unit?",
+          "b": "Not quite. Losing carbons does happen to steroids. But what would you expect to see in its rings?",
           "c": "Yes. 25 is a multiple of five, so the count fits. It isn't proof, because other molecules can have 25 carbons too. Oxygen and the single ring don't matter for this rule.",
-          "d": "Not quite. Losing carbons does happen to steroids. But what would you expect to see in its rings?"
+          "d": "Not quite. The names are based on ten, but the building units aren't. How large is one unit?"
         }
       }
     },
@@ -298,18 +298,18 @@
         "scenario": "Some bacteria fold squalene into a lipid with five fused rings, all of six carbons. It keeps all the carbons of squalene. It sits in their membranes and makes them stiffer.",
         "prompt": "How should this lipid be classified?",
         "options": {
-          "a": "As a triterpenoid, but not as a steroid",
+          "a": "As a steroid, because it stiffens the membrane",
           "b": "As a steroid, because it is made from squalene",
-          "c": "As a steroid, because it stiffens the membrane",
-          "d": "As neither one, because it has too many rings"
+          "c": "As neither one, because it has too many rings",
+          "d": "As a triterpenoid, but not as a steroid"
         },
-        "key": "a",
+        "key": "d",
         "hint": "Test the two names separately. What does each one depend on?",
         "replies": {
-          "a": "Yes. It has the 30 carbons of squalene, from six units of five. But it has no five-carbon ring at the end, so it lacks the steroid core. The same starting chain can be folded in different ways.",
+          "a": "Not quite. Cholesterol affects membranes as well. But is a molecule a steroid because of its job or because of its structure?",
           "b": "Not quite. Steroids are made from squalene too. But does everything made from squalene have to be one? Check the rings.",
-          "c": "Not quite. Cholesterol affects membranes as well. But is a molecule a steroid because of its job or because of its structure?",
-          "d": "Not quite. Each name has its own test. One depends on the set of rings. What does the other depend on?"
+          "c": "Not quite. Each name has its own test. One depends on the set of rings. What does the other depend on?",
+          "d": "Yes. It has the 30 carbons of squalene, from six units of five. But it has no five-carbon ring at the end, so it lacks the steroid core. The same starting chain can be folded in different ways."
         }
       }
     }

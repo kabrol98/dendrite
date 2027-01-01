@@ -105,17 +105,17 @@
         "id": "lesson.separations.plain_water_and_ether",
         "prompt": "A chemist shakes a mixture with ether and plain water, then separates the two layers. Which mixture would this split?",
         "options": {
-          "a": "Octane and decane",
-          "b": "Table salt and glucose",
-          "c": "Octane and glucose",
+          "a": "Table salt and glucose",
+          "b": "Octane and glucose",
+          "c": "Octane and decane",
           "d": "Octane and 1-chlorooctane"
         },
-        "key": "c",
+        "key": "b",
         "hint": "For each compound, decide between ether and water. Then look for a pair that disagree.",
         "replies": {
-          "a": "Not quite. These boil at different temperatures. But which layer would each one choose?",
-          "b": "Not quite. They are very different substances. But which layer would each one choose?",
-          "c": "Yes. Octane is nonpolar and goes into the ether. Glucose has many OH groups and stays in the water. The two differ in just the property that this method uses.",
+          "a": "Not quite. They are very different substances. But which layer would each one choose?",
+          "b": "Yes. Octane is nonpolar and goes into the ether. Glucose has many OH groups and stays in the water. The two differ in just the property that this method uses.",
+          "c": "Not quite. These boil at different temperatures. But which layer would each one choose?",
           "d": "Not quite. One of these has a polar bond. Is that enough to take such a long molecule into water?"
         }
       }
@@ -143,17 +143,17 @@
         "scenario": "Ether holds two different carboxylic acids and two different hydrocarbons. It is shaken once with plenty of dilute NaOH, and the two layers are drained into separate flasks.",
         "prompt": "How far has this separated the four compounds?",
         "options": {
-          "a": "Into two pairs, with the acids in water and the hydrocarbons in ether",
-          "b": "Into two pairs, with the hydrocarbons in water and the acids in ether",
-          "c": "Into four, because all of them are different compounds",
+          "a": "Into four, because all of them are different compounds",
+          "b": "Into two pairs, with the acids in water and the hydrocarbons in ether",
+          "c": "Into two pairs, with the hydrocarbons in water and the acids in ether",
           "d": "Not at all, because all four compounds prefer ether to water"
         },
-        "key": "a",
+        "key": "b",
         "hint": "For each compound, ask whether base gives it a charge. Then ask which flask it ends up in.",
         "replies": {
-          "a": "Yes. Base charges both acids, so their salts move into the water together. Neither hydrocarbon changes, so they stay together too. To split a pair, you need a second method and another difference.",
-          "b": "Not quite. Which of the two kinds can lose a proton to base? Where does a charged compound go?",
-          "c": "Not quite. They do differ from each other. But how many kinds of behavior does this wash sort by?",
+          "a": "Not quite. They do differ from each other. But how many kinds of behavior does this wash sort by?",
+          "b": "Yes. Base charges both acids, so their salts move into the water together. Neither hydrocarbon changes, so they stay together too. To split a pair, you need a second method and another difference.",
+          "c": "Not quite. Which of the two kinds can lose a proton to base? Where does a charged compound go?",
           "d": "Not quite. That was true before the wash. Which of them does base change?"
         }
       }
@@ -198,18 +198,18 @@
         },
         "prompt": "Which plan gives all three pure?",
         "options": {
-          "a": "Distill the mixture several times with the same still",
-          "b": "Run the mixture through the same column several times",
-          "c": "Shake with dilute acid, then with dilute base, in ether",
-          "d": "Distill to separate L, then run the rest down the column"
+          "a": "Distill to separate L, then run the rest down the column",
+          "b": "Shake with dilute acid, then with dilute base, in ether",
+          "c": "Distill the mixture several times with the same still",
+          "d": "Run the mixture through the same column several times"
         },
-        "key": "d",
+        "key": "a",
         "hint": "Take J and K, then J and L, then K and L. Which column of the table tells each pair apart?",
         "replies": {
-          "a": "Not quite. That works for one of them. But look at J and K. What does distilling again change about their boiling points?",
-          "b": "Not quite. That works for one of them. But look at J and L. Is the gap between them wide enough for this column?",
-          "c": "Not quite. What does the scenario say about how these three react?",
-          "d": "Yes. J and K come over together and L stays behind, because it boils much higher. The column then splits J from K, because K sticks more. Each method does what the other can’t."
+          "a": "Yes. J and K come over together and L stays behind, because it boils much higher. The column then splits J from K, because K sticks more. Each method does what the other can’t.",
+          "b": "Not quite. What does the scenario say about how these three react?",
+          "c": "Not quite. That works for one of them. But look at J and K. What does distilling again change about their boiling points?",
+          "d": "Not quite. That works for one of them. But look at J and L. Is the gap between them wide enough for this column?"
         }
       }
     },
@@ -229,18 +229,18 @@
         "scenario": "A tube holds two kinds of DNA. Both are straight pieces 800 base pairs long, but their sequences differ. On a gel they make one band.",
         "prompt": "What would let the same kind of gel tell them apart?",
         "options": {
-          "a": "Running the gel for twice as long",
+          "a": "Swapping the positive and negative ends",
           "b": "First adding an enzyme that cuts only one of them",
-          "c": "Loading twice as much of the DNA",
-          "d": "Swapping the positive and negative ends"
+          "c": "Running the gel for twice as long",
+          "d": "Loading twice as much of the DNA"
         },
         "key": "b",
         "hint": "What does this gel sort by? How could you make the two kinds differ in that?",
         "replies": {
-          "a": "Not quite. Both would go farther. But would one get ahead of the other?",
+          "a": "Not quite. Both kinds of DNA are negative. What would each of them do?",
           "b": "Yes. The gel sorts by length, and the two lengths match. Cutting one of them makes shorter pieces, which run ahead of the 800 base pair band. That creates the difference the gel needs.",
-          "c": "Not quite. The band would be stronger. Would it become two bands?",
-          "d": "Not quite. Both kinds of DNA are negative. What would each of them do?"
+          "c": "Not quite. Both would go farther. But would one get ahead of the other?",
+          "d": "Not quite. The band would be stronger. Would it become two bands?"
         }
       }
     }
@@ -262,18 +262,18 @@
         "scenario": "A chemist sends a sample through a column and sees a single sharp peak. “So the sample is one pure compound,” the chemist says.",
         "prompt": "Which extra test would best challenge that claim?",
         "options": {
-          "a": "Sending a second sample down the same column, to see if it repeats",
-          "b": "Sending a sample down a column with a different kind of packing",
+          "a": "Weighing the sample before and after it goes down the same column",
+          "b": "Sending a second sample down the same column, to see if it repeats",
           "c": "Sending a larger sample down the same column, for a taller peak",
-          "d": "Weighing the sample before and after it goes down the same column"
+          "d": "Sending a sample down a column with a different kind of packing"
         },
-        "key": "b",
+        "key": "d",
         "hint": "What property does this column sort by? Could two compounds match in it?",
         "replies": {
-          "a": "Not quite. A repeat shows that the result is reliable. But if two compounds left together the first time, what will they do the second time?",
-          "b": "Yes. One peak shows only that nothing in the sample differs enough in how it sticks to this packing. Two compounds that leave almost together here may stick differently to another material. Two peaks there would disprove the claim.",
+          "a": "Not quite. That would show whether any was lost. Would the mass tell you how many compounds there were?",
+          "b": "Not quite. A repeat shows that the result is reliable. But if two compounds left together the first time, what will they do the second time?",
           "c": "Not quite. A taller peak means more material. Does it tell you how many compounds are in the peak?",
-          "d": "Not quite. That would show whether any was lost. Would the mass tell you how many compounds there were?"
+          "d": "Yes. One peak shows only that nothing in the sample differs enough in how it sticks to this packing. Two compounds that leave almost together here may stick differently to another material. Two peaks there would disprove the claim."
         }
       }
     },
