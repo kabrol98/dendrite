@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.ester_resolution",
+  "section": "CP",
+  "title": "Resolving a racemic ester with an enzyme",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_org_5_8",
+      "title": "Organic Chemistry: 5.8 Racemic Mixtures and the Resolution of Enantiomers",
+      "url": "https://openstax.org/books/organic-chemistry/pages/5-8-racemic-mixtures-and-the-resolution-of-enantiomers"
+    },
+    {
+      "id": "os_org_5_12",
+      "title": "Organic Chemistry: 5.12 Chirality in Nature and Chiral Environments",
+      "url": "https://openstax.org/books/organic-chemistry/pages/5-12-chirality-in-nature-and-chiral-environments"
+    },
+    {
+      "id": "os_org_5_3",
+      "title": "Organic Chemistry: 5.3 Optical Activity",
+      "url": "https://openstax.org/books/organic-chemistry/pages/5-3-optical-activity"
+    },
+    {
+      "id": "os_org_21_6",
+      "title": "Organic Chemistry: 21.6 Chemistry of Esters",
+      "url": "https://openstax.org/books/organic-chemistry/pages/21-6-chemistry-of-esters"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A synthesis gave the acetate ester of a secondary alcohol as a racemic mixture. The alcohol has the structure G–CH(OH)–CH₃, where G is a hydrocarbon chain longer than methyl, and its only chirality center is the carbon that bears the OH group. Only the R alcohol was wanted. Instead of looking for a synthesis that makes one enantiomer, the chemists tested whether an enzyme that hydrolyzes esters could tell the two apart."
+    },
+    {
+      "kind": "text",
+      "text": "The racemic ester was stirred at 30 °C in a buffer at pH 7 with a small amount of the enzyme. Samples were taken at intervals and the reaction in each was stopped at once. A column with a chiral packing then measured how much of each enantiomer of the ester was left. In Figure 1, each amount is given as a percentage of all the ester present at the start. Without the enzyme, neither enantiomer was measurably hydrolyzed in 8 hours."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Ester remaining during hydrolysis by the enzyme",
+      "style": "line",
+      "x": {
+        "label": "Time",
+        "unit": "h",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Ester remaining",
+        "unit": "% of starting ester",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "R ester",
+          "points": [
+            {
+              "x": 0,
+              "y": 50
+            },
+            {
+              "x": 1,
+              "y": 25
+            },
+            {
+              "x": 2,
+              "y": 12
+            },
+            {
+              "x": 4,
+              "y": 3
+            },
+            {
+              "x": 6,
+              "y": 1
+            },
+            {
+              "x": 8,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "name": "S ester",
+          "points": [
+            {
+              "x": 0,
+              "y": 50
+            },
+            {
+              "x": 1,
+              "y": 49.5
+            },
+            {
+              "x": 2,
+              "y": 49
+            },
+            {
+              "x": 4,
+              "y": 48
+            },
+            {
+              "x": 6,
+              "y": 47
+            },
+            {
+              "x": 8,
+              "y": 46
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In a larger run, the reaction was stopped after 4 hours. The alcohol and the remaining ester were separated on an ordinary silica column. The alcohol rotated plane-polarized light to the left. Under the conditions used, the pure R alcohol has a specific rotation of −20°, and the pure S alcohol +20°."
+    },
+    {
+      "kind": "text",
+      "text": "The chemists also asked which bond breaks. When the reaction was run in water enriched in oxygen-18, the heavy oxygen was found in the acetate released and not in the alcohol. Every molecule of R ester that reacted gave the R alcohol."
+    },
+    {
+      "kind": "text",
+      "text": "They plan to reuse the enzyme by fixing it to solid beads, which can be filtered off. Trials are also planned with other esters of the same alcohol, since the acid part may affect how well the enzyme tells the enantiomers apart."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.ester_resolution.q1",
+      "topic": "stereochemistry",
+      "subtopic": "Resolving enantiomers",
+      "needs_passage": true,
+      "prompt": "About what percentage of the ester remaining after 4 hours was the S enantiomer?",
+      "options": {
+        "a": "48%",
+        "b": "50%",
+        "c": "94%",
+        "d": "97%"
+      },
+      "key": "c",
+      "hint": "Figure 1 gives each enantiomer as a percentage of all the ester at the start. What is the total left at 4 hours?",
+      "explanation": "At 4 hours, 48 units of S ester and 3 units of R ester remain, out of 100 at the start. The S share of what remains is 48 ÷ 51, or about 94%. The 48% on the graph is a share of the starting ester, half of which has been used up.",
+      "sources": [
+        "os_org_5_8"
+      ]
+    },
+    {
+      "id": "cp.p.ester_resolution.q2",
+      "topic": "stereochemistry",
+      "subtopic": "Enantiomers in a chiral environment",
+      "needs_passage": true,
+      "prompt": "Why could the enzyme hydrolyze one enantiomer so much faster than the other?",
+      "options": {
+        "a": "The R ester has a weaker bond between its acyl carbon and oxygen, so it is easier to hydrolyze",
+        "b": "The enzyme turns the S ester into the R ester before it hydrolyzes either of them",
+        "c": "The S ester dissolves less readily in the buffer, so less of it can reach the enzyme",
+        "d": "The active site is chiral, so the two enantiomers fit it differently and face different energy barriers"
+      },
+      "key": "d",
+      "hint": "In which kinds of surroundings do enantiomers behave alike, and in which don't they?",
+      "explanation": "Enantiomers have the same bond strengths and the same solubility in an achiral liquid such as water. They differ only when they interact with something chiral. An enzyme is built from L amino acids, so its site is chiral, and each enantiomer forms a different complex with it. If S ester were being turned into R ester, the S line in Figure 1 would fall quickly too.",
+      "sources": [
+        "os_org_5_12"
+      ]
+    },
+    {
+      "id": "cp.p.ester_resolution.q3",
+      "topic": "stereochemistry",
+      "subtopic": "Enantiomeric excess",
+      "needs_passage": true,
+      "prompt": "Another batch of the alcohol, free of other compounds, has a specific rotation of −16° under the same conditions. What percentage of it is the R alcohol?",
+      "options": {
+        "a": "20%",
+        "b": "80%",
+        "c": "90%",
+        "d": "95%"
+      },
+      "key": "c",
+      "hint": "What rotation would a 50:50 mixture give? Which part of the sample accounts for the −16°?",
+      "explanation": "The rotation is 16/20, or 80%, of the value for pure R, so the excess of R over S is 80%. The other 20% is racemic and adds no rotation, and half of it is R. The total is 80% + 10% = 90% R. Check: 0.90(−20°) + 0.10(+20°) = −16°. Stopping at 80% mistakes the excess of R for its whole share.",
+      "sources": [
+        "os_org_5_3"
+      ]
+    },
+    {
+      "id": "cp.p.ester_resolution.q4",
+      "topic": "stereochemistry",
+      "subtopic": "Products from achiral reagents",
+      "needs_passage": true,
+      "prompt": "Suppose the racemic ester had been hydrolyzed halfway with warm aqueous NaOH and no enzyme. What would the alcohol formed be?",
+      "options": {
+        "a": "Racemic, because hydroxide attacks both enantiomers at the same rate",
+        "b": "Mostly S, because the R ester would be left behind unreacted",
+        "c": "Mostly R, because the R ester is naturally the more reactive one",
+        "d": "Mostly S, because hydroxide inverts the R chirality center"
+      },
+      "key": "a",
+      "hint": "Is hydroxide chiral? What does that mean for the barrier each enantiomer faces?",
+      "explanation": "Hydroxide is achiral, so its reactions with the two enantiomers have equal energy barriers and equal rates. Equal amounts of R and S alcohol form at every stage. The R ester reacts faster only in the chiral site of the enzyme. Hydroxide attacks the carbonyl carbon, so the chirality center isn't inverted.",
+      "sources": [
+        "os_org_21_6",
+        "os_org_5_8"
+      ]
+    },
+    {
+      "id": "cp.p.ester_resolution.q5",
+      "topic": "acid_derivatives",
+      "subtopic": "Which bond breaks in ester hydrolysis",
+      "needs_passage": true,
+      "prompt": "What do the oxygen-18 result and the configuration of the product show about the hydrolysis?",
+      "options": {
+        "a": "Both C–O bonds to the ester oxygen break, and the alcohol takes its oxygen from water",
+        "b": "The bond between the chirality center and oxygen breaks, and a flat carbocation forms",
+        "c": "The bond between the chirality center and oxygen breaks, and water attacks from the front",
+        "d": "The bond between the acyl carbon and oxygen breaks, so the chirality center keeps all its bonds"
+      },
+      "key": "d",
+      "hint": "Where does the oxygen from water end up? Which C–O bond must then have been left alone?",
+      "explanation": "The heavy oxygen from water ends up in the acetate, so the new bond forms at the acyl carbon and the alcohol keeps its original oxygen. The bond between that oxygen and the chirality center never breaks, so R ester must give R alcohol. A carbocation at the chirality center would have put heavy oxygen in the alcohol and given a mixture of R and S.",
+      "sources": [
+        "os_org_21_6"
+      ]
+    }
+  ]
+}
