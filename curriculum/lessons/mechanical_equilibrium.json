@@ -143,7 +143,7 @@
       "kind": "concept",
       "title": "Balanced doesn't mean equal",
       "teach": [
-        "An object's own weight turns it too. For torque, treat the whole weight as if it acted at one point, the center of gravity. If the object is uniform, that is its middle.",
+        "An object's own weight turns it too. For torque, treat the whole weight as if it acted at one point, the center of gravity. For a straight, uniform rod, that is its middle.",
         "When something balances on a support, the torques on the two sides match. The weights on the two sides don't have to, because their distances can differ."
       ],
       "claims": [
@@ -151,21 +151,21 @@
         "lesson.mechanical_equilibrium.claim.torque"
       ],
       "question": {
-        "id": "lesson.mechanical_equilibrium.sawn_paddle",
-        "prompt": "A wooden canoe paddle has a wide blade and a long, thin handle. It balances level on a finger at a point close to the blade. Someone saws it in two at exactly that point. Which piece weighs more?",
+        "id": "lesson.mechanical_equilibrium.clay_on_a_paddle",
+        "prompt": "A wooden canoe paddle has a wide blade and a long, thin handle. It balances level on a finger at a point close to the blade. Two equal lumps of clay are then stuck on, one at each end. What happens?",
         "options": {
-          "a": "The handle piece, because it is much longer",
-          "b": "The blade piece, because its weight acts closer to the finger",
-          "c": "Neither piece, because the paddle balanced at that point",
-          "d": "The blade piece, because its weight acts farther from the finger"
+          "a": "It stays level, because the two lumps weigh the same",
+          "b": "The handle end goes down, because its lump is farther from the finger",
+          "c": "The blade end goes down, because that is the heavier end",
+          "d": "The blade end goes down, because its lump is closer to the finger"
         },
         "key": "b",
-        "hint": "What has to be equal for the paddle to balance? Where does the weight of each piece act?",
+        "hint": "The paddle alone was balanced, so look only at what the lumps add. What is each lump's distance from the finger?",
         "replies": {
-          "a": "Not quite. It is longer. But on that side, the weight acts far from the finger. If it were also heavier, which way would the paddle have tipped?",
-          "b": "Yes. The torques matched while it balanced. The blade piece's weight acts at a shorter distance, so it must be larger to give the same torque. Balancing shows that torques are equal, not weights.",
-          "c": "Not quite. Something was equal on the two sides. Was it the weight, or the turning effect of the weight?",
-          "d": "Not quite. Picture where the middle of each piece is. Which one is farther from the finger? Then ask what that means for its weight."
+          "a": "Not quite. The lumps add equal weights. But what has to match for the paddle to stay level?",
+          "b": "Yes. The paddle's own torques still cancel, so only the lumps matter. Their weights are equal, but the one on the long handle acts farther from the finger, so its torque is larger. Equal weights balance only at equal distances.",
+          "c": "Not quite. The paddle balanced before the clay was added. So what do the two lumps change?",
+          "d": "Not quite. Does a weight close to the finger have a larger turning effect than the same weight far away, or a smaller one?"
         }
       }
     },
@@ -229,7 +229,7 @@
           "a": "Not quite. The forces do cancel here, which is one of the two tests. Now work out the torques about the 0.40 m mark. The two ends are at different distances from it.",
           "b": "Not quite. You may have checked the torques about the 0.40 m mark, and they do match. But that is one of two tests. Add up the forces.",
           "c": "Not quite. The forces cancel. For the torques, check which end is farther from the 0.40 m mark, and whether that end has the larger pull or the smaller one.",
-          "d": "Yes. Forces: 6 + 4 = 10 N down and 10 N up. Torques about the 0.40 m mark: 6 × 0.40 = 2.4 N·m one way and 4 × 0.60 = 2.4 N·m the other way. It passes both tests. Trial 2 passes only the torque test, so that rod moves up without turning."
+          "d": "Yes. Forces: 6 + 4 = 10 N down and 10 N up. Torques about the 0.40 m mark: 6 × 0.40 = 2.4 N·m one way and 4 × 0.60 = 2.4 N·m the other way. It passes both tests. Trial 2 has the same two torques, but 2 N is left over upward, so that rod can't stay at rest."
         }
       }
     },
@@ -237,7 +237,7 @@
       "kind": "concept",
       "title": "Pick the point that helps you",
       "teach": [
-        "If an object is at rest, it isn't turning about any point. So the torques balance about every point, even one where nothing is hinged. You can choose the point.",
+        "If an object stays at rest, it doesn't start to turn about any point. So the torques balance about every point, even one where nothing is hinged. You can choose the point.",
         "A force that acts right at your chosen point has no distance from it, so its torque is zero. That force drops out. So put your point where a force acts that you don't know and don't need."
       ],
       "claims": [
@@ -268,7 +268,7 @@
     "Torque = force × lever arm. A small force far out can beat a large force close in.",
     "The lever arm is the shortest distance from the pivot to the line of the force. It often isn't the length of the object.",
     "An object's weight acts at its center of gravity. Balancing means equal torques, not equal weights.",
-    "At rest, the forces add to zero and the torques add to zero. Check both.",
+    "To stay at rest, an object needs forces that add to zero and torques that add to zero. Check both.",
     "You can take torques about any point. Choose one that removes a force you don't need."
   ],
   "transfer": [

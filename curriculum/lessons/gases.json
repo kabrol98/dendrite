@@ -45,14 +45,14 @@
     },
     {
       "id": "lesson.gases.claim.squeeze",
-      "text": "At a fixed temperature, a smaller volume means more frequent hits on the walls, and so a higher pressure.",
+      "text": "At a fixed temperature and amount of gas, a smaller volume means more frequent hits on the walls, and so a higher pressure.",
       "sources": [
         "os_chem_9_5"
       ]
     },
     {
       "id": "lesson.gases.claim.expand",
-      "text": "When a gas is heated at a fixed pressure, its volume grows. Its molecules hit harder, but each bit of wall is hit less often.",
+      "text": "When a fixed amount of gas is heated at a fixed pressure, its volume grows. Its molecules hit harder, but each bit of wall is hit less often.",
       "sources": [
         "os_chem_9_5"
       ]
@@ -81,7 +81,7 @@
       ],
       "question": {
         "id": "lesson.gases.why_squeezing_works",
-        "prompt": "A gas is slowly squeezed into half the space. Heat leaks out as it goes, so its temperature stays the same. The pressure rises. What are the molecules doing differently?",
+        "prompt": "A sealed sample of gas is slowly squeezed into half the space. Heat leaks out as it goes, so its temperature stays the same. The pressure rises. What are the molecules doing differently?",
         "options": {
           "a": "They move faster, so each hit on the wall is harder",
           "b": "They hit each bit of wall more often, but no harder",
@@ -92,7 +92,7 @@
         "hint": "Take the two things one at a time. Has the speed of the molecules changed? Has the space they cross changed?",
         "replies": {
           "a": "Not quite. Faster molecules would do that. But what does the question say about the temperature, and what does that tell you about their speed?",
-          "b": "Yes. The temperature is the same, so the average speed is the same and so is the force of a typical hit. There is half the space, so each bit of wall gets hit about twice as often.",
+          "b": "Yes. The temperature is the same, so the average speed is the same and so is the push of a typical hit. There is half the space, so each bit of wall gets hit about twice as often.",
           "c": "Not quite. In a gas like this, molecules hardly push on each other at all. Look at what happens at the wall.",
           "d": "Not quite. This counts two changes. Check each one against the question. What sets how hard the molecules hit, and what sets how often?"
         }
@@ -102,8 +102,8 @@
       "kind": "concept",
       "title": "Heat it, and see what gives",
       "teach": [
-        "Now heat the gas. Its molecules hit harder. What comes next depends on the container.",
-        "If the walls can't move, the volume is fixed and the pressure goes up. But suppose one wall is a piston that slides freely, with steady outside air pressing on it. As soon as the gas presses harder, the piston moves out. It stops when the two sides press equally again."
+        "Now heat a sealed gas. Its molecules hit harder. What comes next depends on the container.",
+        "If the walls can't move, the volume is fixed and the pressure goes up. But suppose one wall is a very light piston that slides freely, with steady outside air pressing on it. As soon as the gas presses harder, the piston moves out. It stops when the two sides press equally again."
       ],
       "claims": [
         "lesson.gases.claim.expand",
@@ -112,7 +112,7 @@
       ],
       "question": {
         "id": "lesson.gases.heated_under_a_piston",
-        "prompt": "A gas is heated slowly under a level piston that slides freely. The air outside presses on it steadily. Compare the gas before and after, once the piston has stopped again.",
+        "prompt": "A sealed gas is heated slowly under a very light piston that slides freely. The air outside presses on it steadily. Compare the gas before and after, once the piston has stopped again.",
         "options": {
           "a": "The pressure is higher, because the molecules hit harder",
           "b": "The pressure is lower, because the gas has more space",
@@ -213,9 +213,9 @@
         "key": "a",
         "hint": "Go through the four quantities for C: pressure, volume, temperature, amount. Which one is left to change?",
         "replies": {
-          "a": "Yes. At 400 K, the same pressure in the same volume takes only 300/400 of the molecules. So three quarters are left. In A nothing could give, so the pressure rose. In B the piston moved.",
+          "a": "Yes. At 400 K, the same pressure in the same volume takes only 300/400 of the molecules. So three quarters are left. A and B kept all of their gas: in A the pressure rose, and in B the volume did.",
           "b": "Not quite. This uses the rise in temperature, which is a third. Test it: with two thirds of the molecules at 400 K, would the pressure still be 1.2 atm?",
-          "c": "Not quite. That would keep the pressure steady, as it did in one of the others. Compare the two volumes for C.",
+          "c": "Not quite. That would give the gas more space. Compare the two volumes for C.",
           "d": "Not quite. All three cylinders are at 400 K now. What does that say about the molecules?"
         }
       }
@@ -236,7 +236,7 @@
       ],
       "question": {
         "id": "lesson.gases.jar_from_the_oven",
-        "prompt": "An open glass jar of dry air is warmed in an oven. A thin metal lid is then screwed on tightly. As the jar cools, the lid bends inward. Why?",
+        "prompt": "An open glass jar of dry air is warmed in an oven. A thin metal lid is then screwed on tightly. The air pressure outside stays the same. As the jar cools, the lid starts to bend inward. Why?",
         "options": {
           "a": "The cooling air inside pulls the lid toward it",
           "b": "The air outside presses harder on the lid than before",
@@ -249,7 +249,7 @@
           "a": "Not quite. Molecules of a gas bounce off a lid. Can bouncing off something pull it closer? Look at both sides of the lid.",
           "b": "Not quite. The outside air does the bending. But nothing about it has changed. What has changed on the other side of the lid?",
           "c": "Not quite. Some air did leave while the jar was open and warm. But what about after the lid went on?",
-          "d": "Yes. The amount of air and the space are fixed, so cooling lowers the pressure: slower molecules hit more gently and come around less often. The steady push from outside then wins. Nothing pulls the lid."
+          "d": "Yes. Until the lid moves, the amount of air and the space are fixed. So cooling lowers the pressure: slower molecules hit more gently and come around less often. The steady push from outside then wins. Nothing pulls the lid."
         }
       }
     },

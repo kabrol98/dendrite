@@ -62,7 +62,7 @@
     },
     {
       "id": "lesson.motion.claim.slopes",
-      "text": "Velocity is the change in position divided by time, and acceleration is the change in velocity divided by time.",
+      "text": "Average velocity is the change in position divided by time, and average acceleration is the change in velocity divided by time.",
       "sources": [
         "os_phys_2_8"
       ]
@@ -87,7 +87,7 @@
       "kind": "concept",
       "title": "Acceleration is change per second",
       "teach": [
-        "Velocity says how fast something moves and which way. Acceleration says how quickly that velocity is changing. To find it, divide the change in velocity by the time the change took.",
+        "Velocity says how fast something moves and which way. Acceleration says how quickly that velocity is changing. To find the average, divide the change in velocity by the time the change took.",
         "So a large velocity tells you nothing about acceleration on its own. Something very fast may not be changing at all. Something slow may be changing in an instant."
       ],
       "claims": [
@@ -95,7 +95,7 @@
       ],
       "question": {
         "id": "lesson.motion.quickest_change",
-        "prompt": "Which of these has the largest acceleration?",
+        "prompt": "Each of these moves in a straight line. Which one has the largest average acceleration?",
         "options": {
           "a": "An airliner that holds a steady 250 m/s",
           "b": "A train that goes from 40 to 60 m/s in 40 s",
@@ -144,7 +144,7 @@
         "replies": {
           "a": "Not quite. This adds 16 m/s to the eastward motion. Which way does the acceleration point, and what sign does that give it?",
           "b": "Not quite. The drone does pass through zero on the way. But the acceleration doesn't switch off there. How much of the 4.0 s is left?",
-          "c": "Not quite. Something has the wrong sign here. East is positive. So when your sum gives a negative number, what does that say?",
+          "c": "Not quite. Work out the change over the 4.0 s first, with its sign. Then add it to +6.0 m/s, and read the sign of the sum.",
           "d": "Yes. The change is −4.0 × 4.0 = −16 m/s, and 6.0 − 16 = −10 m/s. The drone slowed, stopped for an instant after 1.5 s, and then sped up toward the west. The acceleration was the same all along."
         }
       }
@@ -153,12 +153,13 @@
       "kind": "concept",
       "title": "Stopped for an instant",
       "teach": [
-        "Something that turns back must pass through zero velocity. Just before, it moves one way. Just after, it moves the other way. So its velocity is changing even at the instant when it reads zero.",
-        "Compare a pebble thrown straight up. At the top its velocity is zero, but gravity still adds the same downward velocity every second. If the acceleration were zero too, the pebble would stay up there."
+        "Something that turns back along a line must pass through zero velocity. Just before, it moves one way. Just after, it moves the other way. So a velocity of zero doesn't mean that the velocity has stopped changing.",
+        "Compare a pebble thrown straight up. At the top its velocity is zero, but gravity still adds the same downward velocity every second. If the acceleration were zero too, the pebble would stay up there. In a slanted throw, gravity changes only the up-and-down part of the velocity."
       ],
       "claims": [
         "lesson.motion.claim.turning_point",
-        "lesson.motion.claim.definition"
+        "lesson.motion.claim.definition",
+        "lesson.motion.claim.arc"
       ],
       "question": {
         "id": "lesson.motion.really_not_accelerating",
@@ -172,7 +173,7 @@
         "key": "a",
         "hint": "For each one, picture the velocity a moment earlier and a moment later.",
         "replies": {
-          "a": "Yes. Its velocity was zero a moment ago and will be zero a moment from now. Nothing is changing, so there is no acceleration. Zero velocity means zero acceleration only if the velocity stays zero.",
+          "a": "Yes. Its velocity was zero a moment ago and will be zero a moment from now. Nothing is changing, so there is no acceleration. In the other three, a force is still pushing the object back the way it came.",
           "b": "Not quite. The gymnast has stopped going down. But what are they doing a moment later? Compare the velocity just before with the velocity just after.",
           "c": "Not quite. The ball has stopped against the strings. But it arrived moving one way and leaves moving the other. Is its velocity staying the same?",
           "d": "Not quite. The sled is still for an instant only. Think about its velocity a moment before and a moment after."
@@ -183,7 +184,7 @@
       "kind": "data",
       "title": "Two rounds of subtraction",
       "teach": [
-        "You can find acceleration from positions alone. Subtract once: how far did it go in each second? That gives the average velocity for that second. Subtract again: how much did the velocity change from one second to the next? That is the acceleration.",
+        "Say you read a position once a second, and the acceleration is steady. Subtract once: how far did it go in each second? That gives the average velocity for that second. Subtract again: how much did the velocity change from one second to the next? That is the acceleration.",
         "Say a crate is at 0, 2 and 6 m, one second apart. It covers 2 m and then 4 m, so its velocity goes from 2 to 4 m/s. Its acceleration is 2 m/s²."
       ],
       "claims": [
@@ -236,7 +237,7 @@
         "hint": "Write the distance covered in each second, with its sign. Then look at how those numbers change.",
         "replies": {
           "a": "Not quite. The puck does stop for an instant at 3 s. But look at the second before and the second after. Is its velocity the same in both?",
-          "b": "Yes. From 2 to 3 s the puck moves +1 m, and from 3 to 4 s it moves −1 m. So its velocity changes from +1 to −1 m/s in one second. Every other pair of rows gives the same change, even at the turn.",
+          "b": "Yes. From 2 to 3 s the puck moves +1 m, and from 3 to 4 s it moves −1 m. So its average velocity changes from +1 to −1 m/s, one second later. Every other pair of seconds gives the same change, even at the turn.",
           "c": "Not quite. This is 9 m ÷ 3 s, which is an average velocity for the whole climb. You need a change in velocity, so there is a second round of subtraction to do.",
           "d": "Not quite. You found how far the puck moved in the second after 3 s. That is a velocity. Now compare it with the velocity in the second before."
         }
@@ -273,10 +274,10 @@
     }
   ],
   "summary": [
-    "Acceleration is the change in velocity divided by the time it takes. Speed alone tells you nothing about it.",
+    "Average acceleration is the change in velocity divided by the time it takes. Speed alone tells you nothing about it.",
     "Plus and minus give directions. Same signs: speeding up. Opposite signs: slowing down, and then turning back if it goes on long enough.",
-    "At a turning point the velocity is zero for an instant, but it is still changing.",
-    "From positions, subtract once for velocity and again for acceleration.",
+    "Where something turns back along a line, its velocity is zero for an instant, but something is still changing it.",
+    "From positions one second apart, subtract once for velocity and again for acceleration.",
     "A turn at constant speed is an acceleration, because the direction changes."
   ],
   "transfer": [

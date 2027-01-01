@@ -69,7 +69,7 @@
       "kind": "concept",
       "title": "Work moves energy, in or out",
       "teach": [
-        "In physics, work isn't effort. A force does work on an object when the object moves along the line of the force. The amount is force × distance, and it says how much energy the force passed to the object.",
+        "In physics, work isn't effort. It is energy that a force passes to an object as the object moves. Only the part of the force along the motion counts. If a steady force points straight along the line of motion, work = force × distance.",
         "If the force points the way the object moves, it puts energy in, and the work is positive. If the force points against the motion, it takes energy out, and the work is negative."
       ],
       "claims": [
@@ -152,7 +152,7 @@
           "a": "Not quite. The 40 J is right for this stage. But check the robot's own work in every stage. It is pull × distance, and the distances differ.",
           "b": "Not quite. The robot does 100 J of work here. Is that the most of the three? And where does friction come in?",
           "c": "Yes. The robot does 30 × 5.0 = 150 J, more than the 100 J and 10 J of the other stages. Friction does −150 J. The net work is zero, so the crate moves at a steady speed, and the robot's 150 J ends up as heat.",
-          "d": "Not quite. This takes the robot's work, 30 × 5.0 = 150 J, as the whole gain. But kinetic energy follows the net work. What does friction do over the same distance?"
+          "d": "Not quite. Kinetic energy follows the net work, not the work of one force. Which other force acts on the crate, and what does it do?"
         }
       }
     },
@@ -164,7 +164,7 @@
         "So never turn net work straight into a speed unless the object started from rest. Add it to the kinetic energy that was there already, and find the speed last."
       ],
       "worked_example": [
-        "A 4.0 kg box slides at 5.0 m/s. Over the next 3.0 m, friction of 14 N acts on it, and nothing pushes it. How fast is it then?",
+        "A 4.0 kg box slides along a level floor at 5.0 m/s. Over the next 3.0 m, friction of 14 N acts on it, and nothing pushes it. How fast is it then?",
         "At the start: ½ × 4.0 × 5.0² = 50 J.",
         "Net work: −14 × 3.0 = −42 J.",
         "At the end: 50 − 42 = 8 J.",
@@ -175,8 +175,8 @@
         "lesson.work.claim.net"
       ],
       "question": {
-        "id": "lesson.work.trolley_already_rolling",
-        "prompt": "An 8.0 kg trolley is rolling at 2.0 m/s. Someone pushes it forward with 32 N for 4.0 m while 20 N of friction acts on it. How fast is it going at the end?",
+        "id": "lesson.work.sled_already_moving",
+        "prompt": "An 8.0 kg sled slides over level ground at 2.0 m/s. Someone pushes it forward with 32 N for 4.0 m while 20 N of friction acts on it. How fast is it going at the end?",
         "options": {
           "a": "3.5 m/s",
           "b": "5.5 m/s",
@@ -186,7 +186,7 @@
         "key": "d",
         "hint": "You need three energies: what it starts with, what goes in, and what comes out.",
         "replies": {
-          "a": "Not quite. This turns the net work of 48 J straight into a speed. That would work from rest. What did the trolley have before the push?",
+          "a": "Not quite. This turns the net work of 48 J straight into a speed. That would work from rest. What did the sled have before the push?",
           "b": "Not quite. This finds the speed that 48 J would give from rest and adds 2.0 m/s. Energies add up, but speeds don't. Add the energies first.",
           "c": "Not quite. This counts the push and the energy at the start, but leaves something out. What else did work over those 4.0 m?",
           "d": "Yes. Net work: (32 − 20) × 4.0 = 48 J. At the start it had ½ × 8.0 × 2.0² = 16 J, so it ends with 64 J. Then v² = 2 × 64 ÷ 8.0 = 16, and v = 4.0 m/s."
@@ -198,7 +198,7 @@
       "title": "The same work, a smaller gain in speed",
       "teach": [
         "Kinetic energy grows with the square of speed. So equal steps in speed don't take equal amounts of work. The faster something already goes, the more work each extra meter per second takes.",
-        "The reason is distance. A faster object covers more ground while its speed goes up by the same amount, so the force acts over a longer distance."
+        "The reason is distance. Take the same net force each time. The same gain in speed then takes the same time. But a faster object covers more ground in that time, so the force does more work."
       ],
       "claims": [
         "lesson.work.claim.squared",
@@ -206,7 +206,7 @@
       ],
       "question": {
         "id": "lesson.work.second_step_up",
-        "prompt": "A scooter goes from rest to 3 m/s, which takes net work W. How much more net work takes it from 3 m/s to 6 m/s?",
+        "prompt": "A scooter goes from rest to 3 m/s, which takes net work W. Then it goes from 3 m/s to 6 m/s. How much net work does this second stage take?",
         "options": {
           "a": "W",
           "b": "2W",
@@ -274,7 +274,7 @@
         "key": "b",
         "hint": "What does steady friction take away in each meter: a fixed amount of speed, or a fixed amount of energy?",
         "replies": {
-          "a": "Not quite. This cuts the speed far too much. What fraction of the stone's energy is gone after half the distance?",
+          "a": "Not quite. This divides the speed by four. What fraction of the kinetic energy would that leave? Compare it with the fraction of the slide that is left.",
           "b": "Yes. Steady friction takes out the same energy in every meter, so half the kinetic energy is left at 10 m. Half the energy means v² is halved: v = 2.0 ÷ √2, about 1.4 m/s. Most of the speed is lost near the end.",
           "c": "Not quite. Something is half gone at the halfway mark. Friction does the same work in every meter, so is that the speed or the energy?",
           "d": "Not quite. Friction has been acting since the start, so some energy has gone. How much work has friction done by the 10 m mark, compared with the whole slide?"

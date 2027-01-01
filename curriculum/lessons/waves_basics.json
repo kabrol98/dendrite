@@ -5,9 +5,12 @@
   "category": "4A",
   "topic": "waves_basics",
   "title": "Who sets the speed of a wave?",
-  "minutes": 8,
-  "goal": "Say what sets a wave's speed, its frequency and its wavelength, and tell the wave's motion from the motion of the rope, water or air.",
+  "minutes": 9,
+  "goal": "Say what sets a wave's speed, its frequency and its wavelength, and tell the wave's motion from the motion of the rope or air.",
   "mix_up": "Thinking that shaking harder or faster makes a wave travel faster, and mixing up the wave's speed with the speed of the stuff it passes through.",
+  "conventions": [
+    "The waves here are small waves on a rope or string, and sound in open air. Their speed hardly depends on how often the source swings. For ripples on water it can."
+  ],
   "sources": [
     {
       "id": "os_phys_16_9",
@@ -118,15 +121,15 @@
       "kind": "worked_example",
       "title": "Wavelength takes what is left",
       "teach": [
-        "The source sets the frequency: one swing of your hand makes one wave. The material sets the speed. The wavelength then follows from the two: it is how far one wave gets before the next one starts. Speed = frequency × wavelength.",
+        "The source sets the frequency: one swing of your hand makes one wave. The material sets the speed. Warm air, for example, carries sound faster than cold air. The wavelength then follows from the two: it is how far one wave gets before the next one starts. Speed = frequency × wavelength.",
         "So neither of them sets the wavelength directly. It takes whatever the other two leave."
       ],
       "worked_example": [
-        "A paddle dips into a tank 4.0 times a second. Ripples cross the tank at 0.60 m/s. What is their wavelength?",
-        "In one second, the first ripple gets 0.60 m away.",
-        "In that second, 4.0 ripples start.",
-        "So each ripple takes up 0.60 ÷ 4.0 = 0.15 m.",
-        "The paddle set the 4.0 and the water set the 0.60. The 0.15 m followed."
+        "A drill hums steadily at 200 Hz, which is 200 waves a second. Sound travels through the air around it at 340 m/s. What is the wavelength?",
+        "In one second, the first wave gets 340 m away.",
+        "In that second, 200 waves start.",
+        "So each wave takes up 340 ÷ 200 = 1.7 m.",
+        "The drill set the 200 and the air set the 340. The 1.7 m followed."
       ],
       "claims": [
         "lesson.waves_basics.claim.equation",
@@ -157,7 +160,7 @@
       "title": "Find out what was changed",
       "teach": [
         "Now work backward. If someone gives you a frequency and a wavelength, multiply them to get the speed. Then ask who changed what.",
-        "If the speed is the same as before, only the source was changed: how often it moves, or how far. If the speed is different, something happened to the material."
+        "On one and the same rope, the speed tells you who made the change. Same speed: only the source changed, in how often or how far it moves. New speed: something happened to the rope. A tighter rope carries waves faster, because each bit pulls harder on the next."
       ],
       "claims": [
         "lesson.waves_basics.claim.equation",
@@ -165,7 +168,7 @@
       ],
       "question": {
         "id": "lesson.waves_basics.who_touched_the_rope",
-        "scenario": "Someone shakes the end of a long rope, and a camera records the waves. There are four trials, in this order.",
+        "scenario": "Someone shakes the end of the same long rope each time, and a camera records the waves. There are four trials, in this order.",
         "table": {
           "columns": [
             "Trial",
@@ -202,10 +205,10 @@
         },
         "prompt": "Between two of these trials, someone pulled the rope tighter. Which trial was the first one with the tighter rope?",
         "options": {
-          "a": "Trial 2, because the waves are closer together",
-          "b": "Trial 3, because the waves are taller than before",
-          "c": "Trial 4, because the waves travel faster than before",
-          "d": "None of them, because the speed is the same in all four"
+          "a": "Trial 2, when the waves got closer together",
+          "b": "Trial 3, when the waves got taller",
+          "c": "Trial 4, when the waves got longer again",
+          "d": "None of them, because the speed stayed the same"
         },
         "key": "c",
         "hint": "Work out one more column: the speed of the waves in each trial.",
@@ -221,7 +224,7 @@
       "kind": "concept",
       "title": "When the length is fixed",
       "teach": [
-        "Sometimes the source doesn't choose the frequency. Pluck a string whose two ends are held still, and waves run back and forth along it and add up. Only waves that fit can last, because the ends can't move. The longest one that fits is twice as long as the string.",
+        "Sometimes the source doesn't choose the frequency. Pluck a string whose two ends are held still, and waves run back and forth along it and add up to a standing wave. Only waves that fit can last, because the ends can't move. The longest one that fits is twice as long as the string.",
         "So here the length sets the wavelength, and the material still sets the speed. This time the frequency takes what is left: speed ÷ wavelength."
       ],
       "claims": [
@@ -231,7 +234,7 @@
       ],
       "question": {
         "id": "lesson.waves_basics.harp_string_tightened",
-        "prompt": "Waves travel along a harp string at a certain speed. Someone tightens the string, and waves now travel along it 1.2 times as fast. Its length between the fixed ends is the same. What happens to its lowest note?",
+        "prompt": "A harp string is tightened, and waves now travel along it 1.2 times as fast. Its length between the fixed ends is the same. What happens to the standing wave of its lowest note, on the string?",
         "options": {
           "a": "The wavelength is the same, and the frequency is 1.2 times as high",
           "b": "The wavelength is 1.2 times as long, and the frequency is the same",
@@ -289,10 +292,10 @@
       ],
       "question": {
         "id": "lesson.waves_basics.drum_across_a_valley",
-        "prompt": "A drum is played on one side of a valley, and people listen on the other side. Which change would make each beat reach them sooner?",
+        "prompt": "A drum is played on one side of a valley, and people listen on the other side. The air is still. Which change would make each beat reach them sooner?",
         "options": {
           "a": "Hitting the drum harder, so that the sound is louder",
-          "b": "Playing in air through which sound travels faster",
+          "b": "Playing when the air is warmer, with the same drum",
           "c": "Using a smaller drum, so that the sound is higher",
           "d": "Hitting the drum more often, so that beats come faster"
         },
@@ -300,7 +303,7 @@
         "hint": "The distance is fixed. So what would have to change for a sound to arrive sooner, and who sets that?",
         "replies": {
           "a": "Not quite. A louder sound has a larger amplitude. Does that change how fast it crosses the valley?",
-          "b": "Yes. Sound crosses warm air faster than cold air, for example. Only the material between drum and listener decides the travel time. A louder or higher sound crosses at practically the same speed.",
+          "b": "Yes. Sound crosses warm air faster than cold air. The drum has no say in that: once the sound is on its way, only the air decides how fast it goes. A louder or higher sound crosses at practically the same speed.",
           "c": "Not quite. A higher sound has a higher frequency. That is set by the drum. What sets the speed on the way?",
           "d": "Not quite. The beats then follow each other more closely. But how long does any one of them take to cross?"
         }

@@ -5,7 +5,7 @@
   "category": "4A",
   "topic": "forces",
   "title": "Which object does the force push on?",
-  "minutes": 9,
+  "minutes": 10,
   "goal": "Pick one object, list the forces on it, and use them to predict how it moves. Tell balanced forces from a third-law pair.",
   "mix_up": "Treating any two equal and opposite forces as a third-law pair, and thinking that a pair cancels so nothing should move.",
   "sources": [
@@ -28,11 +28,6 @@
       "id": "os_phys_5_1",
       "title": "College Physics 2e, 5.1 Friction",
       "url": "https://openstax.org/books/college-physics-2e/pages/5-1-friction"
-    },
-    {
-      "id": "os_phys_11_7",
-      "title": "College Physics 2e, 11.7 Archimedes’ Principle",
-      "url": "https://openstax.org/books/college-physics-2e/pages/11-7-archimedes-principle"
     }
   ],
   "claims": [
@@ -85,13 +80,6 @@
       "sources": [
         "os_phys_5_1"
       ]
-    },
-    {
-      "id": "lesson.forces.claim.buoyancy",
-      "text": "A liquid pushes up on an object that is in it.",
-      "sources": [
-        "os_phys_11_7"
-      ]
     }
   ],
   "steps": [
@@ -118,9 +106,9 @@
         "hint": "Draw a circle around the cord alone. What touches it?",
         "replies": {
           "a": "Not quite. The ceiling does pull on the cord. But read the second force again: Earth pulls on what? Which object that touches the cord pulls it down?",
-          "b": "Yes. The cord touches two things, and each one pulls on it. Earth pulls on the lamp, not on the cord. The lamp then pulls the cord. The sizes match here, but they are different forces on different objects.",
+          "b": "Yes. The cord touches two things, and each one pulls on it. Its own weight is small enough to ignore. Earth's pull on the lamp acts on the lamp, and the lamp then pulls the cord. The sizes match here, but they are different forces on different objects.",
           "c": "Not quite. If that were the only force, the cord would drop. What else is it attached to?",
-          "d": "Not quite. Two of these are right. Check the third. Which object does the lamp's weight act on?"
+          "d": "Not quite. Take each force in turn and ask which object it acts on. Does every one of these act on the cord?"
         }
       }
     },
@@ -129,7 +117,7 @@
       "title": "Add them up, then divide",
       "teach": [
         "Once you have the forces on one object, add them with their signs. What is left over is the net force. Acceleration = net force ÷ mass, in the direction of the net force.",
-        "The net force sets the acceleration, not the direction of travel. So something can move down while the net force on it points up. It is slowing down."
+        "The net force sets the acceleration, not the direction of travel. An object can move one way while the net force on it points the other way. Then it slows down."
       ],
       "worked_example": [
         "A rope pulls up on a 5.0 kg bucket with 60 N. What is its acceleration? (g = 10 m/s²)",
@@ -141,21 +129,21 @@
         "lesson.forces.claim.second_law"
       ],
       "question": {
-        "id": "lesson.forces.bucket_going_down",
-        "prompt": "The same 5.0 kg bucket is now being lowered. It moves downward and slows at 2.0 m/s². How hard does the rope pull on it? (g = 10 m/s²)",
+        "id": "lesson.forces.gliding_submarine",
+        "prompt": "A 2.0 kg toy submarine glides forward underwater. The water drags it backward with 10 N, and its propeller pushes it forward. Its acceleration is 3.0 m/s² backward. How hard does the propeller push? The up and down forces cancel.",
         "options": {
-          "a": "40 N",
-          "b": "50 N",
-          "c": "10 N",
-          "d": "60 N"
+          "a": "6.0 N",
+          "b": "10 N",
+          "c": "16 N",
+          "d": "4.0 N"
         },
         "key": "d",
-        "hint": "First decide which way the acceleration points. It isn't the way the bucket is moving.",
+        "hint": "Find the net force first, with its direction. Then ask which two forces add up to it.",
         "replies": {
-          "a": "Not quite. This is the pull if the net force points down. Does a bucket that is slowing on its way down have a downward acceleration?",
-          "b": "Not quite. This pull would balance the weight, and the bucket would go down at a steady speed. But its speed is changing.",
-          "c": "Not quite. This is the size of the net force, 5.0 × 2.0. The rope has to provide that and something more. What else acts on the bucket?",
-          "d": "Yes. Slowing on the way down means the acceleration points up. So the net force is 5.0 × 2.0 = 10 N up, and the rope pulls 50 + 10 = 60 N. That is the same pull as when the bucket sped up on the way up. The direction of travel didn't matter."
+          "a": "Not quite. This is the size of the net force, 2.0 × 3.0. But the net force is what two pushes leave over. Which two?",
+          "b": "Not quite. This push would balance the drag exactly. What would the acceleration be then?",
+          "c": "Not quite. Test it: with 16 N forward and 10 N backward, which way would the net force point?",
+          "d": "Yes. Net force: 2.0 × 3.0 = 6.0 N backward. The drag is 10 N backward, so the propeller must take away 4.0 N of it. The submarine still moves forward, but it is slowing down. The net force tells you how the motion changes, not which way it goes."
         }
       }
     },
@@ -192,51 +180,50 @@
       "kind": "data",
       "title": "Equal by law, or equal by luck?",
       "teach": [
-        "A third-law pair is always equal, whatever is happening. Two forces on the same object are equal only if they happen to balance, and then its velocity doesn't change.",
-        "So when something starts to move, the balance breaks and the pair doesn't. Someone who jumps shows the difference."
+        "A third-law pair is always equal and opposite, whatever is happening. Two forces on the same object balance only if they happen to be equal and opposite. And its velocity stays the same only if all the forces on it add to zero.",
+        "So when something starts to move, the balance breaks and the pair doesn't. A drone that starts to climb shows the difference."
       ],
       "claims": [
         "lesson.forces.claim.third_law",
-        "lesson.forces.claim.second_law",
-        "lesson.forces.claim.support"
+        "lesson.forces.claim.second_law"
       ],
       "question": {
-        "id": "lesson.forces.jump_from_a_plate",
-        "scenario": "Someone stands on a plate that measures how hard it pushes up on them, and then jumps. Their weight is 600 N.",
+        "id": "lesson.forces.drone_takes_off",
+        "scenario": "A small drone weighs 20 N. Its spinning blades push air down, and the air pushes the drone up.",
         "table": {
           "columns": [
             "Moment",
-            "Plate's push up on the person"
+            "Air's push up on the drone"
           ],
           "rows": [
             [
-              "Standing still",
-              "600 N"
+              "Hovering",
+              "20 N"
             ],
             [
-              "Pushing off",
-              "900 N"
+              "Starting to climb",
+              "26 N"
             ],
             [
-              "In the air",
+              "Motors off",
               "0 N"
             ]
           ]
         },
-        "prompt": "As the person pushes off, how hard do their feet push down on the plate, and what is the net force on the person?",
+        "prompt": "As the drone starts to climb, how hard does it push down on the air, and what is the net force on it? Ignore air drag.",
         "options": {
-          "a": "600 N, and the net force is 300 N upward",
-          "b": "900 N, and the net force is zero",
-          "c": "900 N, and the net force is 300 N upward",
-          "d": "1500 N, and the net force is 900 N upward"
+          "a": "20 N, and the net force is 6 N upward",
+          "b": "26 N, and the net force is zero",
+          "c": "26 N, and the net force is 6 N upward",
+          "d": "46 N, and the net force is 26 N upward"
         },
         "key": "c",
-        "hint": "Two separate questions. For the first, swap the names. For the second, list only the forces on the person.",
+        "hint": "Two separate questions. For the first, swap the names. For the second, list only the forces on the drone.",
         "replies": {
-          "a": "Not quite. This has the feet pushing down with only the person's weight. What is the partner of the feet's push, and how large is that?",
-          "b": "Not quite. This lets a third-law pair cancel. But the feet's push acts on the plate, not on the person. Which two forces act on the person?",
-          "c": "Yes. The feet's push and the plate's push are partners, so both are 900 N. On the person, the plate pushes up with 900 N and Earth pulls down with 600 N, which leaves 300 N. That is what speeds the person upward.",
-          "d": "Not quite. This adds the weight to the plate's push. But the weight acts on the person, not on the plate. What does the third law say about feet and plate?"
+          "a": "Not quite. This has the drone pushing on the air with only its weight. What is the partner of the drone's push, and how large is that?",
+          "b": "Not quite. This lets a third-law pair cancel. But the drone's push acts on the air, not on the drone. Which two forces act on the drone?",
+          "c": "Yes. The drone's push and the air's push are partners, so both are 26 N. On the drone, the air pushes up with 26 N and Earth pulls down with 20 N, which leaves 6 N. That is what speeds the drone upward.",
+          "d": "Not quite. This adds the weight to the air's push. But the weight acts on the drone, not on the air. What does the third law say about drone and air?"
         }
       }
     },
@@ -245,29 +232,30 @@
       "title": "Why pairs don't freeze everything",
       "teach": [
         "If every push has an equal push back, how does anything get moving? Because the two pushes act on different objects, they can't cancel each other.",
-        "When you start to walk, your foot pushes the ground backward, and the ground pushes you forward. Only the ground's push acts on you, so you speed up. To explain any motion, go back to one object and the forces on it."
+        "When you start to walk, your foot pushes the ground backward, and the ground pushes you forward. That push is friction. Of these two, only the ground's push acts on you, so you speed up. To explain any motion, go back to one object and the forces on it."
       ],
       "claims": [
         "lesson.forces.claim.no_cancel",
         "lesson.forces.claim.ground",
-        "lesson.forces.claim.two_objects"
+        "lesson.forces.claim.two_objects",
+        "lesson.forces.claim.friction"
       ],
       "question": {
         "id": "lesson.forces.dog_and_leash",
-        "prompt": "A dog on a level lawn starts to pull its owner along. Both speed up in the dog's direction. The leash is level and very light. What makes this happen?",
+        "prompt": "A dog on a level lawn pulls its owner, whose shoes slide over the grass. Both speed up in the dog's direction. The leash is level and very light. What makes this happen?",
         "options": {
           "a": "The dog pulls the owner harder than the owner pulls the dog",
           "b": "The pulls are equal, but the dog's pull acts first",
-          "c": "The pulls are equal, and the ground pushes the owner harder",
-          "d": "The pulls are equal, and the ground pushes the dog harder"
+          "c": "The pulls are equal, and friction from the ground is larger on the owner",
+          "d": "The pulls are equal, and friction from the ground is larger on the dog"
         },
         "key": "d",
         "hint": "Take the dog first. Which two level forces act on it, and which must be larger? Then do the same for the owner.",
         "replies": {
           "a": "Not quite. It looks that way. But a light leash pulls equally on both ends. So look for other level forces. What else pushes on the dog, and on the owner?",
           "b": "Not quite. Both pulls appear and change together, so neither one gets a head start. What else, besides the leash, pushes on each of them?",
-          "c": "Not quite. You are right that the leash pulls both equally. Now take the dog alone. For it to speed up forward, how must the ground's push compare with the leash's pull?",
-          "d": "Yes. The ground pushes the dog forward by more than the leash holds it back. It pushes the owner back by less than the leash pulls them forward. So the net force on each points the dog's way."
+          "c": "Not quite. Take the dog alone. For it to speed up forward, what must be true of the level forces on it?",
+          "d": "Yes. Friction pushes the dog forward by more than the leash holds it back. On the sliding owner, friction points backward, and it is smaller than the leash's pull. So the net force on each points the dog's way."
         }
       }
     }
@@ -283,26 +271,25 @@
     {
       "claims": [
         "lesson.forces.claim.third_law",
-        "lesson.forces.claim.buoyancy",
         "lesson.forces.claim.support"
       ],
       "question": {
-        "id": "lesson.forces.stone_in_a_beaker",
-        "scenario": "A beaker of water on a scale weighs 5.0 N. A stone that weighs 0.8 N is lowered on a string until it is underwater. It hangs still without touching the glass, and no water spills. The water pushes up on it with 0.3 N.",
-        "prompt": "What does the scale read while the stone hangs in the water?",
+        "id": "lesson.forces.magnet_over_a_scale",
+        "scenario": "A magnet lies on a plastic kitchen scale, which reads 2.0 N. A second magnet, which weighs 3.0 N, is held still by hand above it without touching it. The lower magnet pulls the upper one down with 0.5 N. The magnets don't affect the scale's parts.",
+        "prompt": "What does the scale read while the second magnet is held there?",
         "options": {
-          "a": "4.7 N",
-          "b": "5.3 N",
-          "c": "5.0 N",
-          "d": "5.8 N"
+          "a": "2.5 N",
+          "b": "1.5 N",
+          "c": "2.0 N",
+          "d": "5.0 N"
         },
         "key": "b",
-        "hint": "Which force does the water exert on the stone? Swap the names, and ask what that does to the beaker.",
+        "hint": "Which force does the upper magnet exert on the lower one? Swap the names to find it.",
         "replies": {
-          "a": "Not quite. The water does push the stone up. But that force is on the stone. What does the stone do to the water in return?",
-          "b": "Yes. The water pushes the stone up with 0.3 N, so the stone pushes the water down with 0.3 N. The scale has to hold up the beaker and water and also balance that push. The string carries the rest of the stone's weight.",
-          "c": "Not quite. The string does hold the stone. But it doesn't hold all of it, because the water is pushing too. What does the third law say about that push?",
-          "d": "Not quite. This puts the stone's whole weight on the scale. Part of it is still held by the string. Which force does the stone exert on the water?"
+          "a": "Not quite. This adds the 0.5 N to the scale. Which way does the upper magnet pull the lower one?",
+          "b": "Yes. The lower magnet pulls the upper one down with 0.5 N, so the upper one pulls the lower one up with 0.5 N. The scale then has to hold up only 2.0 − 0.5 = 1.5 N. The hand carries the rest.",
+          "c": "Not quite. The magnets don't touch. But does a pull need contact? What does the third law say about the 0.5 N?",
+          "d": "Not quite. This puts both magnets' weights on the scale. What holds up the second one?"
         }
       }
     },

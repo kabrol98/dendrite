@@ -5,9 +5,12 @@
   "category": "4C",
   "topic": "magnetism",
   "title": "A force that only steers",
-  "minutes": 8,
+  "minutes": 9,
   "goal": "Say when a magnetic field pushes on a charge, which way, and what that does to its speed and path.",
   "mix_up": "Treating a magnetic field like an electric one, as if it pulled charges along its lines or could speed them up.",
+  "conventions": [
+    "In the formulas here, q is the size of the charge. Its sign only decides which way the push points."
+  ],
   "sources": [
     {
       "id": "os_phys_22_4",
@@ -33,7 +36,7 @@
   "claims": [
     {
       "id": "lesson.magnetism.claim.size",
-      "text": "The magnetic force on a charge is F = qvB sin θ. Here θ is measured from the field to the velocity. A charge at rest feels none.",
+      "text": "The size of the magnetic force on a charge is F = qvB sin θ. Here θ is measured from the field to the velocity. A charge at rest feels none.",
       "sources": [
         "os_phys_22_4"
       ]
@@ -54,7 +57,7 @@
     },
     {
       "id": "lesson.magnetism.claim.circle",
-      "text": "A charge that moves at right angles to a uniform field goes in a circle of radius r = mv/(qB).",
+      "text": "A charge that moves at right angles to a uniform magnetic field, with no other force on it, goes in a circle of radius r = mv/(qB).",
       "sources": [
         "os_phys_22_5"
       ]
@@ -81,27 +84,28 @@
       "title": "It has to cross the lines",
       "teach": [
         "An electric field pushes on any charge. A magnetic field is pickier. It pushes only on a charge that moves, and only if the charge moves across the field lines instead of along them.",
-        "So what matters isn't the full speed, but the part of the velocity that points across the lines. Measure the angle θ from the field lines to the velocity, and that part is v sin θ. The force is q × B × that part."
+        "So what matters isn't the full speed, but the part of the velocity that points across the lines. Measure the angle θ from the field lines to the velocity, and that part is v sin θ. The force is q × B × that part. The velocity along the lines is left alone."
       ],
       "claims": [
-        "lesson.magnetism.claim.size"
+        "lesson.magnetism.claim.size",
+        "lesson.magnetism.claim.spiral"
       ],
       "question": {
         "id": "lesson.magnetism.four_protons",
-        "prompt": "Four protons are in the same uniform magnetic field. Which one feels the largest magnetic force? (sin 30° = 0.50)",
+        "prompt": "Four protons are in the same uniform magnetic field. Which one feels the largest magnetic force? (sin 10° = 0.17, sin 30° = 0.50)",
         "options": {
-          "a": "One moving at 9 km/s along the field lines",
+          "a": "One moving at 9 km/s at 10° to the field lines",
           "b": "One moving at 5 km/s at 30° to the field lines",
           "c": "One moving at 3 km/s straight across the field lines",
-          "d": "One held at rest where the field lines are"
+          "d": "One moving at 2 km/s straight across the field lines"
         },
         "key": "c",
         "hint": "For each proton, find the part of its velocity that points across the lines.",
         "replies": {
           "a": "Not quite. This is the fastest of the four. But how much of its velocity points across the lines?",
           "b": "Not quite. This one is fast and does cross the lines. But only a part of its velocity counts. How large is that part?",
-          "c": "Yes. All of its 3 km/s is across the lines. The proton at 30° has only 5 × 0.50 = 2.5 km/s across them. The one that moves along the lines has none, and neither has the one at rest.",
-          "d": "Not quite. A charge at rest would feel an electric field. What does a magnetic field need?"
+          "c": "Yes. All of its 3 km/s is across the lines. At 30° the part is 5 × 0.50 = 2.5 km/s, and at 10° it is only 9 × 0.17 = 1.5 km/s. The fastest proton feels the smallest force.",
+          "d": "Not quite. All of its velocity counts, because it goes straight across. Does any other proton have a larger part across the lines?"
         }
       }
     },
@@ -110,7 +114,7 @@
       "title": "Sideways to everything",
       "teach": [
         "The force points neither along the velocity nor along the field. It is at right angles to both. Use your right hand: thumb along the velocity, fingers along the field. Your palm then faces the way a positive charge is pushed.",
-        "For a negative charge, turn the answer around. If you know any two of the three directions, your hand gives you the third."
+        "For a negative charge, turn the answer around. If the charge moves at right angles to the field, any two of the three directions give you the third."
       ],
       "worked_example": [
         "A positive ion moves toward the right edge of the page. The field points toward the top of the page. Which way is the ion pushed?",
@@ -122,21 +126,21 @@
         "lesson.magnetism.claim.direction"
       ],
       "question": {
-        "id": "lesson.magnetism.find_the_field",
-        "prompt": "A positive ion moves toward the top of the page, at right angles to a uniform magnetic field. It is pushed toward the right edge of the page. Which way does the field point?",
+        "id": "lesson.magnetism.find_the_motion",
+        "prompt": "In a lab, a uniform magnetic field points straight down to the floor. A positive ion crosses it at right angles and is pushed to the west. Which way is the ion moving?",
         "options": {
-          "a": "Toward the right edge, the way the ion is pushed",
-          "b": "Out of the page, toward the reader",
-          "c": "Into the page, away from the reader",
-          "d": "Toward the top, the way the ion is moving"
+          "a": "Down, along the field",
+          "b": "North",
+          "c": "South",
+          "d": "West, the way it is pushed"
         },
         "key": "b",
-        "hint": "Put your thumb along the motion and turn your palm toward the push. Where are your fingers?",
+        "hint": "Point your fingers along the field and turn your palm toward the push. Where is your thumb? On a map, west is to the left.",
         "replies": {
-          "a": "Not quite. That is how an electric field works. Can a magnetic force point along the magnetic field?",
-          "b": "Yes. Thumb toward the top, palm facing right: your fingers then point out of the page. The field must be at right angles to both the motion and the push, so only “in” and “out” were possible.",
-          "c": "Not quite. Check it with your right hand. Point your fingers into the page and your thumb toward the top. Which way does your palm face?",
-          "d": "Not quite. A charge that moves along the field feels no magnetic force. Is this ion being pushed?"
+          "a": "Not quite. This has the ion follow the field. Would a charge that moves along the field be pushed at all?",
+          "b": "Yes. Fingers down, palm facing west: your thumb then points north. The motion must be at right angles to both the field and the push, so only north and south were possible.",
+          "c": "Not quite. Check it with your right hand. Point your thumb south and your fingers down. Which way does your palm face?",
+          "d": "Not quite. That is how a charge let go in an electric field would move. Can a magnetic force point along the motion?"
         }
       }
     },
@@ -184,38 +188,33 @@
       ],
       "question": {
         "id": "lesson.magnetism.four_runs",
-        "scenario": "One charged particle is sent through a chamber four times. In each run, the chamber has a single uniform field, either electric or magnetic. No other force acts.",
+        "scenario": "One charged particle is sent through a chamber four times, and its speed is tracked all the way. In each run, the chamber has a single uniform field, either electric or magnetic. No other force acts.",
         "table": {
           "columns": [
             "Run",
-            "Speed going in",
-            "Speed coming out",
+            "Speed in the field",
             "Path"
           ],
           "rows": [
             [
               "1",
-              "3 km/s",
-              "3 km/s",
+              "Steady at 3 km/s",
               "Curved"
             ],
             [
               "2",
-              "3 km/s",
-              "5 km/s",
+              "Rises from 3 to 5 km/s",
               "Straight"
             ],
             [
               "3",
-              "3 km/s",
-              "4 km/s",
+              "Rises from 3 to 4 km/s",
               "Curved"
             ],
             [
               "4",
-              "Let go from rest",
-              "Still at rest",
-              "None"
+              "Steady at 6 km/s",
+              "Curved"
             ]
           ]
         },
@@ -229,10 +228,10 @@
         "key": "c",
         "hint": "Which column shows something that a magnetic field can never change?",
         "replies": {
-          "a": "Not quite. You are right about this one. Look for other runs that show something a magnetic field can't do.",
-          "b": "Not quite. Both of these paths bend. Is that enough to tell the fields apart? Look at the other two columns.",
-          "c": "Yes. In both, the speed changed, and a magnetic force can't do that. In run 1 the path bent at a steady speed, so that field was magnetic. In run 4 a charge at rest felt nothing, which also fits only a magnetic field.",
-          "d": "Not quite. Check each run on its own. What would an electric field do to a charge that is let go from rest?"
+          "a": "Not quite. Look again at the other runs. Does any of them show something a magnetic field can't do?",
+          "b": "Not quite. Both of these paths bend. Is that enough to tell the fields apart? Look at the speeds.",
+          "c": "Yes. In both, the speed changed, and a magnetic force can't do that. In runs 1 and 4 the path bent while the speed stayed steady all the way. A uniform electric field can't do that, so those fields were magnetic.",
+          "d": "Not quite. Check each run on its own. In run 4 the particle is fast. But does its speed change?"
         }
       }
     }
@@ -241,7 +240,7 @@
     "A magnetic field pushes only on a charge that moves across its lines.",
     "The push is at right angles to both the motion and the field. Use the right hand for a positive charge, and reverse it for a negative one.",
     "The push does no work. It changes the direction, never the speed.",
-    "A faster ion makes a wider circle, r = mv ÷ (qB), and takes the same time to go around.",
+    "An ion that moves at right angles to the field goes in a circle, r = mv ÷ (qB). A faster one makes a wider circle in the same time.",
     "If the speed of a charge changed, look for something other than the magnetic field."
   ],
   "transfer": [
@@ -251,20 +250,20 @@
       ],
       "question": {
         "id": "lesson.magnetism.salt_water_in_a_pipe",
-        "prompt": "Salt water flows through a plastic pipe toward the left edge of the page. A magnet makes a field that points into the page. What happens to the Na⁺ and Cl⁻ ions as they are carried along?",
+        "prompt": "Salt water flows through a plastic pipe toward the left edge of the page. A magnet makes a field that points toward the bottom of the page. What happens to the Na⁺ and Cl⁻ ions as they are carried along?",
         "options": {
-          "a": "Both are pushed toward the top wall, because both move to the left",
+          "a": "Both are pushed toward the front wall, because both move to the left",
           "b": "Neither is pushed, because salt water has no net charge",
-          "c": "Na⁺ is pushed toward the top wall, and Cl⁻ toward the bottom wall",
-          "d": "Na⁺ is pushed toward the bottom wall, and Cl⁻ toward the top wall"
+          "c": "Na⁺ is pushed toward the back wall, and Cl⁻ toward the front wall",
+          "d": "Na⁺ is pushed toward the front wall, and Cl⁻ toward the back wall"
         },
         "key": "d",
-        "hint": "Work out the push on a positive ion first. Then ask what changes for a negative one.",
+        "hint": "The front wall is the one nearest you. Work out the push on a positive ion first. Then ask what changes for a negative one.",
         "replies": {
           "a": "Not quite. They do move the same way. But does the same motion mean the same push for a positive and a negative charge?",
           "b": "Not quite. The water as a whole is neutral. But the force acts on each ion separately, and each one is charged and moving.",
-          "c": "Not quite. Check the direction for a positive ion with your right hand: thumb to the left, fingers into the page. Which way does the palm face?",
-          "d": "Yes. Thumb to the left, fingers into the page: the palm faces the bottom, so that is the way for Na⁺. Cl⁻ goes the other way. Opposite walls gather opposite charge, which sets up a voltage across the pipe."
+          "c": "Not quite. Check the direction for a positive ion with your right hand: thumb to the left, fingers toward the bottom. Which way does the palm face?",
+          "d": "Yes. Thumb to the left, fingers toward the bottom: the palm faces you, so Na⁺ goes to the front wall. Cl⁻ goes the other way. Opposite walls gather opposite charge, which sets up a voltage across the pipe."
         }
       }
     },

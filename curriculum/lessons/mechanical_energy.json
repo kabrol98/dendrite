@@ -82,7 +82,7 @@
       "question": {
         "id": "lesson.mechanical_energy.bead_on_a_wire",
         "scenario": "A bead slides along a bent wire without friction. Right now it has 5 J of potential energy and 3 J of kinetic energy.",
-        "prompt": "The wire has four low or high spots. The bead's potential energy would be −2 J at the first, 6 J at the second, 7 J at the third and 9 J at the fourth. Which spot can the bead not reach?",
+        "prompt": "Ahead of it are four marks, where its potential energy would be −2 J, 6 J, 7 J and 9 J, in that order. After the first mark, the wire only rises. Which mark can the bead not reach?",
         "options": {
           "a": "The first, because its energy can't be below zero",
           "b": "The second, because it is higher than where the bead is now",
@@ -90,12 +90,12 @@
           "d": "The fourth, because its kinetic energy would be below zero"
         },
         "key": "d",
-        "hint": "Find the bead's total first. What would be left for kinetic energy at each spot?",
+        "hint": "Find the bead's total first. What would be left for kinetic energy at each mark?",
         "replies": {
           "a": "Not quite. Potential energy is measured from a level that someone chose, so it can be below zero. Which form of energy can't be?",
-          "b": "Not quite. Higher spots aren't out of reach, as long as there is kinetic energy to trade. How much does this climb need, and how much is there?",
+          "b": "Not quite. Higher places aren't out of reach, as long as there is kinetic energy to trade. How much does this climb need, and how much is there?",
           "c": "Not quite. The bead doesn't have only its potential energy to spend. Add up everything it has.",
-          "d": "Yes. The total is 5 + 3 = 8 J, and it stays 8 J. At the fourth spot, kinetic energy would have to be 8 − 9 = −1 J, which is impossible. At the first spot it would be 8 − (−2) = 10 J."
+          "d": "Yes. The total is 5 + 3 = 8 J, and it stays 8 J. At the fourth mark, kinetic energy would have to be 8 − 9 = −1 J, which is impossible. At the first it would be 8 − (−2) = 10 J."
         }
       }
     },
@@ -145,7 +145,8 @@
       ],
       "claims": [
         "lesson.mechanical_energy.claim.other_forces",
-        "lesson.mechanical_energy.claim.friction"
+        "lesson.mechanical_energy.claim.friction",
+        "lesson.mechanical_energy.claim.total"
       ],
       "question": {
         "id": "lesson.mechanical_energy.mine_cart",
@@ -196,7 +197,7 @@
         "replies": {
           "a": "Not quite. Potential energy does fall. But where did it go? Look at the other column over the same stretch.",
           "b": "Not quite. The cart slows because it is climbing. Is the lost kinetic energy gone, or is it in the other column?",
-          "c": "Yes. The total goes from 500 J at R to 430 J at S, so 70 J became heat. The cart still gains speed, because it drops by more than friction takes. From S to T the total rises again, so something pushed or pulled the cart.",
+          "c": "Yes. The total goes from 500 J at R to 430 J at S, so 70 J of mechanical energy is gone. The cart still gains speed: it loses 250 J of potential energy and gains 180 J of kinetic energy. The table doesn't say what took the rest. Friction is the usual suspect.",
           "d": "Not quite. Kinetic energy does fall here. Add the potential energy at both ends before you decide which way the total went."
         }
       }
@@ -206,7 +207,7 @@
       "title": "How much, and how fast",
       "teach": [
         "Energy tells you how much was delivered. Power tells you how fast: power = energy ÷ time. One watt is one joule each second.",
-        "So power alone doesn't tell you the size of a job, and the size of a job doesn't tell you the power. A weak motor can lift a heavy load, if it has long enough."
+        "For a steady lift, the energy delivered is weight × height. Power alone doesn't tell you the size of a job, and the size of a job doesn't tell you the power. With the right gears, a weak motor can lift a heavy load. It just takes longer."
       ],
       "claims": [
         "lesson.mechanical_energy.claim.power",
@@ -235,7 +236,7 @@
   "summary": [
     "Mechanical energy = kinetic + potential. If only gravity does work, the total stays the same.",
     "Use the total to find v², and take the square root last. Speeds don't add, and half the speed is a quarter of the kinetic energy.",
-    "If the total drops, friction took energy out. That can happen even while the object speeds up.",
+    "If the total drops, something took energy out, often friction. That can happen even while the object speeds up.",
     "Energy is how much. Power is how much per second."
   ],
   "transfer": [
@@ -271,7 +272,7 @@
       ],
       "question": {
         "id": "lesson.mechanical_energy.same_motor_heavier_load",
-        "prompt": "A hoist raises a load to a roof at a steady speed. The next load weighs twice as much and goes to the same roof, also at a steady speed. The hoist delivers the same useful power both times. How does the second lift compare with the first?",
+        "prompt": "A hoist raises a load from the ground to a roof at a steady speed. The next load weighs twice as much and makes the same trip, also at a steady speed. The hoist delivers the same useful power both times. How does the second lift compare with the first?",
         "options": {
           "a": "It gives the load the same energy, in the same time",
           "b": "It gives the load the same energy, in twice the time",

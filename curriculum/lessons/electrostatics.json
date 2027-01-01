@@ -88,21 +88,21 @@
         "lesson.electrostatics.claim.potential"
       ],
       "question": {
-        "id": "lesson.electrostatics.swap_in_a_negative",
-        "prompt": "A small charge of +3.0 µC at a certain point feels a force of 6.0 N to the east. It is taken away, and a small charge of −1.0 µC is put at the same point. What force does that one feel?",
+        "id": "lesson.electrostatics.field_from_a_negative",
+        "prompt": "A small charge of −2.0 µC at a certain point feels a force of 8.0 N to the north. What is the electric field at that point?",
         "options": {
-          "a": "2.0 N to the east",
-          "b": "6.0 N to the west",
-          "c": "2.0 N to the west",
-          "d": "0 N, because the field went away with the first charge"
+          "a": "4.0 N/µC to the north",
+          "b": "8.0 N/µC to the north",
+          "c": "4.0 N/µC to the south",
+          "d": "16 N/µC to the south"
         },
         "key": "c",
-        "hint": "What does the first charge tell you about the place? Express it as newtons for each µC.",
+        "hint": "How much force is there for each µC? And would a positive charge be pushed the same way as this one?",
         "replies": {
-          "a": "Not quite. This treats the new charge as if it were positive. What does the minus sign do to a force?",
-          "b": "Not quite. This gives the new charge the same size of force as the first one. But it is a smaller charge. How much force does the field give to each µC?",
-          "c": "Yes. The point has a field that gives 6.0 ÷ 3.0 = 2.0 N to each µC, eastward for positive charge. The field is the same for the new charge, which has 1 µC and a minus sign. So it feels 2.0 N to the west.",
-          "d": "Not quite. The first charge only showed that the field was there. Did it make that field, or did other charges?"
+          "a": "Not quite. This gives the field the direction of this charge's force. What does the minus sign do?",
+          "b": "Not quite. This is the force on the whole charge. How much is that for each µC? Then check the direction too.",
+          "c": "Yes. Force = q × field, so the field is 8.0 ÷ (−2.0) = −4.0 N/µC, counting north as positive. That is 4.0 N/µC to the south. The field always points the way a positive charge would be pushed.",
+          "d": "Not quite. This multiplies the force by the charge. The field is the force that each µC feels. How do you get that from 8.0 N on 2.0 µC?"
         }
       }
     },
@@ -117,7 +117,7 @@
         "Two charges each move from a place at 50 V to a place at −10 V. What happens to their potential energy?",
         "The change in potential is −10 − 50 = −60 V for both. It belongs to the places.",
         "A charge of +3.0 µC: 3.0 × (−60) = −180 µJ. It loses energy.",
-        "A charge of −2.0 µC: −2.0 × (−60) = +120 µJ. It gains energy, so something had to push it there."
+        "A charge of −2.0 µC: −2.0 × (−60) = +120 µJ. It gains energy. That comes out of its kinetic energy, or from something that pushes it."
       ],
       "claims": [
         "lesson.electrostatics.claim.energy",
@@ -136,7 +136,7 @@
         "hint": "How much potential energy did it lose? Divide by the charge, sign included, to get the change in potential.",
         "replies": {
           "a": "Yes. It gained 60 µJ of kinetic energy, so it lost 60 µJ of potential energy. That takes a change of −60 ÷ −2.0 = +30 V, from 30 V up to 60 V. A negative charge picks up speed by going to higher potential.",
-          "b": "Not quite. The size of the change, 30 V, fits. But which way does a negative charge go when it is let go: toward lower potential or higher?",
+          "b": "Not quite. Which way does a negative charge go when it is let go: toward lower potential or higher?",
           "c": "Not quite. This adds the 60 to the 30. But the 60 is an energy in µJ, not volts. How many volts does it take to give this charge that much?",
           "d": "Not quite. The potential would be the same only if its energy hadn't changed. Where did the 60 µJ come from?"
         }
@@ -147,7 +147,7 @@
       "title": "High isn't the same as steep",
       "teach": [
         "The field is linked to the potential, but not to how high it is. What counts is how fast the potential drops from one place to the next. The field points downhill, toward lower potential, and it is strongest where the hill is steepest.",
-        "On a high, flat plateau the field is zero. To find the field's size, divide the drop in volts by the distance."
+        "On a high, flat plateau the field is zero. To find the average field along a line, divide the drop in volts by the distance."
       ],
       "claims": [
         "lesson.electrostatics.claim.slope"
@@ -183,7 +183,7 @@
             ]
           ]
         },
-        "prompt": "Between which two marks is the field along the line strongest?",
+        "prompt": "Between which two marks is the average field along the line strongest?",
         "options": {
           "a": "Between 0 and 1 cm, where the potential is highest",
           "b": "Between 1 and 2 cm, where the potential starts to drop",
@@ -225,7 +225,7 @@
         "replies": {
           "a": "Not quite. This uses 1/r² for both. Go back to the two rules. Does each of these quantities follow that one?",
           "b": "Not quite. This uses 1/r for both. Go back to the two rules. Does each of these quantities follow that one?",
-          "c": "Yes. Twice the distance leaves half of the potential and a quarter of the field. So the potential reaches much farther out than the force would suggest.",
+          "c": "Yes. Twice the distance leaves half of the potential, 300 V, and a quarter of the field, 1,500 V/m. Neither one ends at some distance. The potential just fades more slowly.",
           "d": "Not quite. Check which rule you used for which quantity. One is the height of the hill and one is its steepness. Which fades faster?"
         }
       }
