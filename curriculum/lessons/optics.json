@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.optics",
+  "category": "4D",
+  "topic": "optics",
+  "title": "Can you catch the image on paper?",
+  "minutes": 10,
+  "goal": "Predict where a lens or a curved mirror forms an image, and whether the image is real or virtual.",
+  "mix_up": "Treating “real” and “virtual” as sign rules to memorize. They say whether the light really meets at the image or only seems to come from there.",
+  "conventions": [
+    "Lenses are thin and in air, and only a single lens or mirror is used at a time. Distances are measured from the lens or mirror.",
+    "A positive image distance means a real image, and a negative one means a virtual image. This works for lenses and mirrors."
+  ],
+  "sources": [
+    {
+      "id": "os_phys_25_6",
+      "title": "College Physics 2e, 25.6 Image Formation by Lenses",
+      "url": "https://openstax.org/books/college-physics-2e/pages/25-6-image-formation-by-lenses"
+    },
+    {
+      "id": "os_phys_25_7",
+      "title": "College Physics 2e, 25.7 Image Formation by Mirrors",
+      "url": "https://openstax.org/books/college-physics-2e/pages/25-7-image-formation-by-mirrors"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.optics.claim.real",
+      "text": "At a real image, the rays that left one point of the object meet again, so the image can be caught on a screen. It is there with or without a screen.",
+      "sources": [
+        "os_phys_25_6"
+      ]
+    },
+    {
+      "id": "lesson.optics.claim.focal",
+      "text": "Rays that enter a converging lens parallel to its axis cross at the focal point. Rays from a source at the focal point leave parallel.",
+      "sources": [
+        "os_phys_25_6"
+      ]
+    },
+    {
+      "id": "lesson.optics.claim.closer",
+      "text": "As an object moves in toward the focal distance, its real image moves farther away.",
+      "sources": [
+        "os_phys_25_7"
+      ]
+    },
+    {
+      "id": "lesson.optics.claim.equation",
+      "text": "1/object distance + 1/image distance = 1/focal length. A real image has a positive image distance, and a virtual image has a negative one.",
+      "sources": [
+        "os_phys_25_6"
+      ]
+    },
+    {
+      "id": "lesson.optics.claim.virtual",
+      "text": "Inside the focal distance of a converging lens, the rays still spread after the lens and only seem to come from an image on the object's side. An eye can focus them.",
+      "sources": [
+        "os_phys_25_6"
+      ]
+    },
+    {
+      "id": "lesson.optics.claim.flat_mirror",
+      "text": "A flat mirror's image is as far behind the mirror as the object is in front, and the reflected rays behave as if they came from there.",
+      "sources": [
+        "os_phys_25_7"
+      ]
+    },
+    {
+      "id": "lesson.optics.claim.concave",
+      "text": "For an object beyond its focal distance, a concave mirror forms a real image on the same side as the object. The lens equation works for mirrors too.",
+      "sources": [
+        "os_phys_25_7"
+      ]
+    },
+    {
+      "id": "lesson.optics.claim.spreaders",
+      "text": "A diverging lens or a convex mirror spreads light out and forms only virtual images of an object.",
+      "sources": [
+        "os_phys_25_7",
+        "os_phys_25_6"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "An image is where the light meets again",
+      "teach": [
+        "Each point on an object sends light out in all directions. Some of it enters a lens as a widening cone. A converging lens bends the cone so that it narrows again and comes to a point.",
+        "That point is the image of the point you started with. Put a sheet of paper there and you see a sharp picture. But the light doesn't stop at the image. Without the paper, the rays cross and go on."
+      ],
+      "claims": [
+        "lesson.optics.claim.real"
+      ],
+      "question": {
+        "id": "lesson.optics.paper_too_far",
+        "scenario": "Light from a distant streetlamp passes through a lens and comes to a point 20 cm behind it. You hold a sheet of paper 22 cm behind the lens.",
+        "prompt": "What does the paper show?",
+        "options": {
+          "a": "A sharp point, because the image is there with or without paper",
+          "b": "A round patch, because the rays haven't come together yet",
+          "c": "A round patch, because the rays crossed and are spreading again",
+          "d": "Nothing, because the light stopped at the image 20 cm away"
+        },
+        "key": "c",
+        "hint": "Draw the edges of the cone of light from the lens to 20 cm, and then 2 cm farther.",
+        "replies": {
+          "a": "Not quite. The image does exist without paper. But it is at 20 cm. What are the rays doing 2 cm beyond that?",
+          "b": "Not quite. A patch is right. But have these rays already passed the place where they meet, or are they still on their way?",
+          "c": "Yes. The cone closed to a point at 20 cm and then opened again. A blurred picture is just this: every point of the object drawn as a small patch, and the patches overlapping.",
+          "d": "Not quite. Nothing stands at 20 cm to stop the light. What do rays do after they cross?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Closer object, more distant image",
+      "teach": [
+        "A lens has a limited power to bend light. Rays from something far away arrive almost parallel, and the lens brings them together at its focal distance, f.",
+        "Rays from something closer arrive spreading apart. The lens has to use some of its bending to stop the spread, so the rays meet farther away. When the object is exactly at f, all the bending is used up. The rays leave parallel and never meet."
+      ],
+      "claims": [
+        "lesson.optics.claim.focal",
+        "lesson.optics.claim.closer"
+      ],
+      "question": {
+        "id": "lesson.optics.stencil_on_the_wall",
+        "scenario": "A lamp shines through a star-shaped stencil. A lens makes a sharp star on a wall. Its focal length is 10 cm. The stencil is 11 cm from the lens.",
+        "prompt": "The wall is now much farther away. How should the stencil be moved to make its image sharp again?",
+        "options": {
+          "a": "A little farther from the lens",
+          "b": "A little closer to the lens, but still beyond 10 cm",
+          "c": "To exactly 10 cm from the lens",
+          "d": "To a place closer to the lens than 10 cm"
+        },
+        "key": "b",
+        "hint": "The rays must now meet farther away. Should they reach the lens spreading more, or less?",
+        "replies": {
+          "a": "Not quite. From farther away, the rays reach the lens spreading less. Would they meet sooner or later than before?",
+          "b": "Yes. From a little closer, the rays spread more when they reach the lens, so they take longer to meet. Near the focal distance, a tiny move of the object shifts the image a lot.",
+          "c": "Not quite. From exactly there, how do the rays leave the lens? Do they ever meet on a wall?",
+          "d": "Not quite. You are right to go closer. But what happens to the rays once the object is inside the focal distance?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Let the sign tell you",
+      "teach": [
+        "The same idea as an equation: 1/f = 1/object distance + 1/image distance. Think of 1/f as the bending the lens has and 1/object distance as the spread it must undo. What is left over brings the rays together.",
+        "If the spread is bigger than the bending, the result is negative. The rays still spread after the lens, just less than before. Trace them back and they seem to come from a point on the object's side. That is a virtual image."
+      ],
+      "worked_example": [
+        "A converging lens has a focal length of 12 cm. A candle stands 36 cm away. Where is its image?",
+        "36 cm is more than 12 cm, so expect the rays to meet: a positive answer.",
+        "1/image distance = 1/12 − 1/36 = 3/36 − 1/36 = 2/36.",
+        "Turn it over: 36 ÷ 2 = +18 cm. The image is real, on the far side of the lens."
+      ],
+      "claims": [
+        "lesson.optics.claim.equation",
+        "lesson.optics.claim.virtual"
+      ],
+      "question": {
+        "id": "lesson.optics.stamp_under_a_lens",
+        "scenario": "A stamp lies 8 cm from a converging lens. The focal length is 12 cm.",
+        "prompt": "Where is the image of the stamp?",
+        "options": {
+          "a": "4.8 cm from the lens, on the side away from the stamp",
+          "b": "24 cm from the lens, on the side away from the stamp",
+          "c": "24 cm from the lens, on the same side as the stamp",
+          "d": "4 cm from the lens, on the same side as the stamp"
+        },
+        "key": "c",
+        "hint": "Before you calculate, compare 8 cm with the focal length. Will the rays meet after the lens?",
+        "replies": {
+          "a": "Not quite. This adds 1/12 and 1/8. The equation has both distances on one side, so to find the image you must take one fraction from the other.",
+          "b": "Not quite. You have the right size. But 1/12 − 1/8 is negative. What does a negative image distance say about the side?",
+          "c": "Yes. 1/image distance = 1/12 − 1/8 = −1/24, so it is −24 cm. The stamp is inside the focal distance, so the rays never meet. You see the stamp's image by looking through the lens.",
+          "d": "Not quite. The side is right. But 4 is 12 − 8. You need to subtract the fractions 1/12 and 1/8 and then turn the result over."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Virtual images can still be seen",
+      "teach": [
+        "No light comes together at a virtual image, so paper held there stays blank. Yet you can look at one. The light reaching you spreads exactly as it would if an object stood at that place, and your eye can't tell the difference. Its own lens brings the rays together on the retina.",
+        "A flat mirror does this every day. It doesn't bend light together at all. Its image is as far behind the glass as the object is in front."
+      ],
+      "claims": [
+        "lesson.optics.claim.virtual",
+        "lesson.optics.claim.flat_mirror",
+        "lesson.optics.claim.real"
+      ],
+      "question": {
+        "id": "lesson.optics.mirror_portrait",
+        "scenario": "You stand 1.5 m from a flat mirror, hold a camera beside your face and photograph your reflection.",
+        "prompt": "For what distance should the camera be focused to get a sharp picture of you?",
+        "options": {
+          "a": "1.5 m, because that is where the mirror is",
+          "b": "3.0 m, because the light spreads as if from there",
+          "c": "0 m, because you and the camera are in the same place",
+          "d": "No distance works, because the image is virtual"
+        },
+        "key": "b",
+        "hint": "A camera focuses by how much the incoming light spreads. Where does the light from your reflection seem to start?",
+        "replies": {
+          "a": "Not quite. That would make dust on the glass sharp. Does the light from your face start at the glass?",
+          "b": "Yes. Your image is 1.5 m behind the mirror, which is 1.5 + 1.5 = 3.0 m from you. The light really has traveled 3.0 m, and its spread matches. The camera's lens then makes a real image of the virtual one.",
+          "c": "Not quite. You are next to the camera, but the light it receives took a longer route. Which way did it go?",
+          "d": "Not quite. Paper couldn't catch the image. But a camera has a lens, as your eye does. What can a lens do with rays that are spreading?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Mirrors fold the light back",
+      "teach": [
+        "A concave mirror, shaped like the inside of a bowl, brings light together as a converging lens does. The same equation works. But the light turns around, so a real image is in front of the mirror, on the object's side. A virtual image is behind it, where no light goes.",
+        "A diverging lens and a convex mirror spread light even more. Rays from an object never meet after them, so they form virtual images only."
+      ],
+      "claims": [
+        "lesson.optics.claim.concave",
+        "lesson.optics.claim.spreaders",
+        "lesson.optics.claim.equation",
+        "lesson.optics.claim.focal"
+      ],
+      "question": {
+        "id": "lesson.optics.four_setups",
+        "scenario": "Each lens or mirror below has focal points 15 cm from its center.",
+        "table": {
+          "columns": [
+            "Setup",
+            "Lens or mirror",
+            "Object distance"
+          ],
+          "rows": [
+            [
+              "1",
+              "Converging lens",
+              "10 cm"
+            ],
+            [
+              "2",
+              "Diverging lens",
+              "40 cm"
+            ],
+            [
+              "3",
+              "Convex mirror",
+              "25 cm"
+            ],
+            [
+              "4",
+              "Concave mirror",
+              "25 cm"
+            ]
+          ]
+        },
+        "prompt": "Which setup puts a sharp image on a sheet of paper?",
+        "options": {
+          "a": "Setup 1",
+          "b": "Setup 2",
+          "c": "Setup 3",
+          "d": "Setup 4"
+        },
+        "key": "d",
+        "hint": "Start with a yes-or-no question: can the rays meet after this lens or mirror?",
+        "replies": {
+          "a": "Not quite. A converging lens can do it, but not from every distance. Is the object beyond the focal distance or inside it?",
+          "b": "Not quite. Its object is far enough away for a lens that brings light together. Does this kind?",
+          "c": "Not quite. Look at the shape. After this mirror, do rays from one point come closer together or spread out more?",
+          "d": "Yes. A concave mirror brings light together, and 25 cm is beyond 15 cm. 1/15 − 1/25 = 2/75, so the image is 37.5 cm in front of the mirror. In the other three, the rays keep spreading."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Real image: rays from each point actually cross. Paper can catch it.",
+    "Virtual image: rays only seem to come from it. An eye or a camera can see it, but paper can't catch it.",
+    "With a converging lens, moving the object in toward f sends the real image farther away. Inside f, the image is virtual.",
+    "A concave mirror follows the same rules, but its real image is in front of it.",
+    "Diverging lenses and convex mirrors give only virtual images of an object."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.optics.claim.equation",
+        "lesson.optics.claim.real"
+      ],
+      "question": {
+        "id": "lesson.optics.second_sharp_picture",
+        "scenario": "A flame and a sheet of paper are 80 cm apart and stay where they are. A lens with a focal length of 15 cm stands 20 cm from the flame and 60 cm from the paper, and the paper shows a sharp image.",
+        "prompt": "Where else could you put the lens and get a sharp image on the same paper?",
+        "options": {
+          "a": "15 cm from the flame, at the focal distance",
+          "b": "40 cm from the flame, halfway to the paper",
+          "c": "60 cm from the flame, 20 cm from the paper",
+          "d": "Nowhere else, because a lens has one image distance"
+        },
+        "key": "c",
+        "hint": "Look at the equation. What happens to it if the two distances trade places?",
+        "replies": {
+          "a": "Not quite. With the flame at the focal distance, how do the rays leave the lens? Do they meet on the paper?",
+          "b": "Not quite. Halfway seems fair to both. Check it: what is 1/40 + 1/40, and does it equal 1/15?",
+          "c": "Yes. 1/20 + 1/60 = 1/15, and 1/60 + 1/20 is the same sum. So the distances can trade places. This time the image is smaller, because the lens is closer to the paper.",
+          "d": "Not quite. For one object distance, there is one image distance. But moving the lens changes both at once. Could another pair also add up to 1/15?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.optics.claim.concave",
+        "lesson.optics.claim.virtual",
+        "lesson.optics.claim.equation"
+      ],
+      "question": {
+        "id": "lesson.optics.insect_in_a_bowl_mirror",
+        "scenario": "An insect flies along the axis toward a concave mirror. The mirror's focal length is 30 cm. The insect starts 50 cm away and ends 10 cm away.",
+        "prompt": "As the insect crosses the 30 cm mark, what happens to its image?",
+        "options": {
+          "a": "It changes from real, in front of the mirror, to virtual, behind it",
+          "b": "It changes from virtual, behind the mirror, to real, in front of it",
+          "c": "It stays real and comes closer to the mirror as the insect does",
+          "d": "It stays virtual and comes closer to the mirror as the insect does"
+        },
+        "key": "a",
+        "hint": "Compare the insect's distance with the focal length, before and after. Can the reflected rays meet?",
+        "replies": {
+          "a": "Yes. From beyond 30 cm, the rays meet in front of the mirror, and that place moves far away as the insect nears 30 cm. Inside 30 cm the mirror can't undo the spread, so the rays only seem to come from behind it.",
+          "b": "Not quite. You have the two kinds of image. Now check the order: when the insect is farther than the focal distance, do the rays meet?",
+          "c": "Not quite. Before the mark, this mirror does bring the rays together. But does the meeting place come closer or move away as the insect gets near 30 cm? And what is left to meet inside it?",
+          "d": "Not quite. A flat mirror would do this. What can a concave mirror do to light from an insect that is 50 cm away?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "4d.image_distance_sign",
+    "4d.thin_lens_calc",
+    "4d.mirror_focal_length",
+    "4d.convex_mirror_image",
+    "4d.farsightedness_lens",
+    "4d.total_internal_reflection"
+  ]
+}

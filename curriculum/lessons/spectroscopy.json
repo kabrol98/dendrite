@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.spectroscopy",
+  "category": "4D",
+  "topic": "spectroscopy",
+  "title": "Whose hydrogens is a triplet counting?",
+  "minutes": 8,
+  "goal": "Read the area, the splitting and the position of a proton NMR signal, and use all three to choose between possible structures.",
+  "mix_up": "Thinking that a signal split into three peaks comes from three hydrogens. The peaks count the neighbors. The area counts the signal's own hydrogens.",
+  "conventions": [
+    "This covers simple spectra, where all the neighbors of a hydrogen split its signal equally. Hydrogens on oxygen often break the pattern, so they are left out.",
+    "A “signal” is everything that one kind of hydrogen produces. Splitting divides one signal into several peaks."
+  ],
+  "sources": [
+    {
+      "id": "os_org_13_2",
+      "title": "Organic Chemistry, 13.2 The Nature of NMR Absorptions",
+      "url": "https://openstax.org/books/organic-chemistry/pages/13-2-the-nature-of-nmr-absorptions"
+    },
+    {
+      "id": "os_org_13_5",
+      "title": "Organic Chemistry, 13.5 Integration of 1H NMR Absorptions: Proton Counting",
+      "url": "https://openstax.org/books/organic-chemistry/pages/13-5-integration-of-1h-nmr-absorptions-proton-counting"
+    },
+    {
+      "id": "os_org_13_6",
+      "title": "Organic Chemistry, 13.6 Spin–Spin Splitting in 1H NMR Spectra",
+      "url": "https://openstax.org/books/organic-chemistry/pages/13-6-spin-spin-splitting-in-1h-nmr-spectra"
+    },
+    {
+      "id": "os_org_13_4",
+      "title": "Organic Chemistry, 13.4 Chemical Shifts in 1H NMR Spectroscopy",
+      "url": "https://openstax.org/books/organic-chemistry/pages/13-4-chemical-shifts-in-1h-nmr-spectroscopy"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.spectroscopy.claim.equivalent",
+      "text": "Hydrogens in the same surroundings give one signal together. Each different kind of hydrogen gives its own.",
+      "sources": [
+        "os_org_13_2"
+      ]
+    },
+    {
+      "id": "lesson.spectroscopy.claim.area",
+      "text": "The area of a signal is proportional to the number of hydrogens that cause it, so areas give the relative numbers of each kind.",
+      "sources": [
+        "os_org_13_5"
+      ]
+    },
+    {
+      "id": "lesson.spectroscopy.claim.splitting",
+      "text": "A signal is split because the spins of neighboring hydrogens add to or take away from the field. With n equivalent neighbors, it has n + 1 peaks.",
+      "sources": [
+        "os_org_13_6"
+      ]
+    },
+    {
+      "id": "lesson.spectroscopy.claim.reach",
+      "text": "Hydrogens on carbons that are not next to each other don't usually split each other, and equivalent hydrogens don't split each other.",
+      "sources": [
+        "os_org_13_6"
+      ]
+    },
+    {
+      "id": "lesson.spectroscopy.claim.position",
+      "text": "Electrons shield a hydrogen from part of the magnet's field. Hydrogens on a carbon bonded to an electronegative atom are less shielded and appear at a higher δ.",
+      "sources": [
+        "os_org_13_2",
+        "os_org_13_4"
+      ]
+    },
+    {
+      "id": "lesson.spectroscopy.claim.ranges",
+      "text": "Hydrogens on a carbon next to a carbonyl group usually appear at about δ 2 to 3, and hydrogens on a carbon bonded to oxygen usually at about δ 3.3 or higher.",
+      "sources": [
+        "os_org_13_4",
+        "os_org_13_6"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "One signal for each kind of hydrogen",
+      "teach": [
+        "In NMR, hydrogen nuclei sit in a strong magnetic field and absorb radio waves. Each nucleus also has electrons around it, and they weaken the field that it feels a little.",
+        "Two hydrogens with exactly the same surroundings feel the same field, so they absorb at the same place and share one signal. So before you look at a spectrum, look for symmetry: how many different kinds of hydrogen does the molecule have?"
+      ],
+      "claims": [
+        "lesson.spectroscopy.claim.equivalent"
+      ],
+      "question": {
+        "id": "lesson.spectroscopy.signals_in_three_pentanone",
+        "prompt": "How many signals does 3-pentanone, CH₃CH₂–CO–CH₂CH₃, give in its proton NMR spectrum?",
+        "options": {
+          "a": "2",
+          "b": "3",
+          "c": "4",
+          "d": "10"
+        },
+        "key": "a",
+        "hint": "Could you flip the molecule end over end without noticing? Which hydrogens change places?",
+        "replies": {
+          "a": "Yes. The two halves are mirror images. All six CH₃ hydrogens have the same surroundings, and so do all four CH₂ hydrogens. That makes two kinds.",
+          "b": "Not quite. Three kinds of carbon is right. But does every one of those carbons carry hydrogens?",
+          "c": "Not quite. This counts each CH₃ and CH₂ separately. Compare the left half with the right half. Is there any difference in their surroundings?",
+          "d": "Not quite. This counts every hydrogen. Hydrogens with the same surroundings absorb together. Which ones match?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "The area counts the signal's own hydrogens",
+      "teach": [
+        "Every hydrogen absorbs about equally strongly. So a signal from six hydrogens has twice the area of a signal from three.",
+        "The instrument can't tell you the number itself, only the ratio. To turn a ratio into hydrogens, you need the total from the formula."
+      ],
+      "worked_example": [
+        "A compound has 10 hydrogens. Its two signals have areas of 24 and 36. How many hydrogens are behind each?",
+        "Ratio: 24 to 36 is 2 to 3, which makes 5 parts.",
+        "Ten hydrogens in 5 parts is 2 hydrogens per part.",
+        "So the signals come from 2 × 2 = 4 and 3 × 2 = 6 hydrogens. Check: 4 + 6 = 10."
+      ],
+      "claims": [
+        "lesson.spectroscopy.claim.area",
+        "lesson.spectroscopy.claim.equivalent"
+      ],
+      "question": {
+        "id": "lesson.spectroscopy.areas_forty_five_and_fifteen",
+        "scenario": "A compound has 8 hydrogens in each molecule. Its spectrum has two signals, with areas of 45 and 15.",
+        "prompt": "How many hydrogens produce the larger signal?",
+        "options": {
+          "a": "3",
+          "b": "4",
+          "c": "6",
+          "d": "45"
+        },
+        "key": "c",
+        "hint": "Turn the areas into the smallest whole-number ratio. How many hydrogens must the parts add up to?",
+        "replies": {
+          "a": "Not quite. The ratio is 3 to 1. But 3 + 1 makes only four hydrogens, and the molecule has more. What should you do to both parts?",
+          "b": "Not quite. This splits the hydrogens equally between the signals. Do the two areas look equal?",
+          "c": "Yes. 45 to 15 is 3 to 1, which makes 4 parts. Eight hydrogens in 4 parts is 2 per part, so the signals come from 6 and 2. CH₃OCH₂OCH₃ fits: two matching CH₃ groups and one CH₂.",
+          "d": "Not quite. An area is in units that the instrument chooses. Only the ratio of the two areas means something. What is it?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "The peaks count the neighbors",
+      "teach": [
+        "A hydrogen nucleus is a tiny magnet, and it can point with the big magnet or against it. So it slightly raises or lowers the field for hydrogens on the next carbon.",
+        "Suppose a hydrogen has two such neighbors. In some molecules both point with the field, in some both point against it, and in the rest they cancel. That makes three slightly different fields, so the signal shows three peaks. In general, n equal neighbors give n + 1 peaks. Hydrogens that match each other don't split each other."
+      ],
+      "claims": [
+        "lesson.spectroscopy.claim.splitting",
+        "lesson.spectroscopy.claim.reach"
+      ],
+      "question": {
+        "id": "lesson.spectroscopy.quartet_of_area_one",
+        "scenario": "In the spectrum of a compound, one signal has four peaks. Its area shows that it comes from a single hydrogen.",
+        "prompt": "What do these two facts say about the hydrogens behind this signal?",
+        "options": {
+          "a": "There are four of them, next to one hydrogen",
+          "b": "There are three of them, next to one hydrogen",
+          "c": "There is one of them, next to four equal hydrogens",
+          "d": "There is one of them, next to three equal hydrogens"
+        },
+        "key": "d",
+        "hint": "Use one fact for the signal's own hydrogens and the other for the neighbors. Which is which?",
+        "replies": {
+          "a": "Not quite. Four peaks don't mean four hydrogens. Which measurement counts the signal's own hydrogens?",
+          "b": "Not quite. You found the right two numbers. Now check which one belongs to the signal itself and which to its neighbors.",
+          "c": "Not quite. One is right. For the neighbors, remember that even a hydrogen with no neighbors gives one peak. So what does n + 1 = 4 mean?",
+          "d": "Yes. The area says one hydrogen, and four peaks mean n + 1 = 4, so n = 3. A CH next to a CH₃ does this, as in CH₃CHCl₂. The neighbors can be all up, two up, one up or none up, which makes four fields."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "The position tells what is nearby",
+      "teach": [
+        "Oxygen holds electrons tightly. A hydrogen on a carbon bonded to oxygen is left with a thinner cloud of electrons, so it feels more of the magnet's field. Its signal moves to a higher δ, which is to the left on the chart.",
+        "As a rough guide, hydrogens on such a carbon are at about δ 3.3 or higher. Hydrogens on a carbon next to C=O, but not on oxygen, are at about δ 2 to 3. When area and splitting fit two structures equally well, position decides."
+      ],
+      "claims": [
+        "lesson.spectroscopy.claim.position",
+        "lesson.spectroscopy.claim.ranges",
+        "lesson.spectroscopy.claim.splitting"
+      ],
+      "question": {
+        "id": "lesson.spectroscopy.two_esters",
+        "scenario": "A compound is one of two esters. Ester 1 is CH₃–CO–O–CH(CH₃)₂. Ester 2 is (CH₃)₂CH–CO–O–CH₃.",
+        "table": {
+          "columns": [
+            "Position",
+            "Hydrogens",
+            "Peaks"
+          ],
+          "rows": [
+            [
+              "δ 1.2",
+              "6",
+              "2"
+            ],
+            [
+              "δ 2.0",
+              "3",
+              "1"
+            ],
+            [
+              "δ 5.0",
+              "1",
+              "7"
+            ]
+          ]
+        },
+        "prompt": "Which structure fits, and which fact shows it?",
+        "options": {
+          "a": "Ester 1, because its CH is next to two CH₃ groups",
+          "b": "Ester 1, because its CH is on the carbon bonded to oxygen",
+          "c": "Ester 2, because its CH₃ has no hydrogens next to it",
+          "d": "Ester 2, because its CH₃ is on the carbon bonded to oxygen"
+        },
+        "key": "b",
+        "hint": "First check whether area and splitting can separate the two. If they can't, which signal is farthest to the left?",
+        "replies": {
+          "a": "Not quite. That is true of ester 1. But look for the same feature in ester 2. Would it help you tell them apart?",
+          "b": "Yes. Both esters give the same areas and the same splitting. Only the positions differ. The single H is at δ 5.0, so its carbon is bonded to oxygen. The lone CH₃ at δ 2.0 fits a place beside C=O.",
+          "c": "Not quite. That fits the singlet, but is it true only of ester 2? Look for a fact that is different in the two structures.",
+          "d": "Not quite. If that CH₃ were on oxygen, where would its signal be? Compare that with the table."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Count kinds of hydrogen first. Each kind gives one signal.",
+    "Area: how many hydrogens the signal itself comes from, as a ratio.",
+    "Peaks: one more than the number of equal hydrogens next door.",
+    "Position: electron-pulling atoms nearby move a signal to a higher δ.",
+    "Ask the three questions separately, then look for a structure that fits all the answers."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.spectroscopy.claim.splitting",
+        "lesson.spectroscopy.claim.area",
+        "lesson.spectroscopy.claim.reach"
+      ],
+      "question": {
+        "id": "lesson.spectroscopy.two_triplets_of_area_two",
+        "scenario": "A spectrum has a singlet from 3 hydrogens and two triplets at different positions, each from 2 hydrogens. No other signals appear.",
+        "prompt": "What gives the two triplets?",
+        "options": {
+          "a": "Two CH₃ groups, each with no hydrogens next to it",
+          "b": "A CH₃ group and a CH₂ group that are next to each other",
+          "c": "Two CH₂ groups that are next to each other",
+          "d": "Two CH₂ groups with an oxygen atom between them"
+        },
+        "key": "c",
+        "hint": "How many hydrogens does each triplet come from? How many neighbors does each need?",
+        "replies": {
+          "a": "Not quite. Three peaks aren't three hydrogens. What does the area say about each group, and what do three peaks say about its neighbors?",
+          "b": "Not quite. A CH₃ beside a CH₂ is a triplet. But what would the CH₂ look like with three neighbors? And do the areas match?",
+          "c": "Yes. Each comes from 2 hydrogens and needs 2 neighbors, so each CH₂ is the other's neighbor. They have different positions because their other sides differ, as in CH₃O–CO–CH₂CH₂Br.",
+          "d": "Not quite. Two hydrogens each is right. But which hydrogens would split them, if the next atom along is oxygen?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.spectroscopy.claim.equivalent",
+        "lesson.spectroscopy.claim.splitting",
+        "lesson.spectroscopy.claim.reach"
+      ],
+      "question": {
+        "id": "lesson.spectroscopy.largest_triplet",
+        "prompt": "Which compound has a triplet that comes from the most hydrogens?",
+        "options": {
+          "a": "Acetone, CH₃–CO–CH₃",
+          "b": "Diethyl ether, CH₃CH₂–O–CH₂CH₃",
+          "c": "2-Chloropropane, (CH₃)₂CHCl",
+          "d": "1,3-Dichloropropane, ClCH₂CH₂CH₂Cl"
+        },
+        "key": "b",
+        "hint": "For each compound, find the hydrogens with exactly two neighbors on the next carbon. Then count how many of them match.",
+        "replies": {
+          "a": "Not quite. Its six hydrogens do share one signal. How many neighbors do they have on the next carbon?",
+          "b": "Yes. Each CH₃ sits beside a CH₂, so its signal has three peaks. The molecule is symmetric, so both CH₃ groups share that signal, which makes six hydrogens. Two groups can share a signal from opposite ends.",
+          "c": "Not quite. Six matching CH₃ hydrogens is right. But what is on the carbon next to them, and how many peaks does that give?",
+          "d": "Not quite. The two end CH₂ groups match, and they do give a triplet. Is there another compound here with more hydrogens in its triplet?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "4d.nmr_splitting",
+    "4d.nmr_integration",
+    "4d.nmr_deshielding",
+    "4d.carbonyl_ir_band",
+    "4d.alcohol_ir_band",
+    "4d.conjugation_uv"
+  ]
+}
