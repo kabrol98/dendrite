@@ -146,4 +146,56 @@ import Testing
         models.openWork.opened(.guidedLesson("lesson.enzymes"))
         #expect(step(models) == open, "two days after")
     }
+
+    private func beginGap(_ models: ScreenModels) throws {
+        models.practice.start("enzymes", .freestyle)
+        for isRight in [true, false, false, false, false] {
+            let content = try #require(models.practice.question).content
+            models.practice.answer(isRight ? content.keyID : content.options.first { $0.id != content.keyID }!.id)
+            models.practice.next()
+        }
+        #expect(models.practice.finish())
+        models.practice.closeReport()
+        clock.advance(minutes: 5)
+        #expect(models.gaps.start(try #require(models.gaps.material("enzymes")), .lesson))
+    }
+
+    /// The questions come after the lesson, and only the lesson was opened.
+    @Test func workOnAGapGoesOnAfterItsLesson() async throws {
+        let models = try await launch(), lesson = try #require(models.guided.lesson(on: "enzymes"))
+        try beginGap(models)
+        models.openWork.opened(.guidedLesson(lesson.id))
+        #expect(!models.openWork.recent.contains(.gap(topicID: "enzymes")), "the lesson goes first")
+        models.gaps.lessonFinished(on: "enzymes")
+        #expect(step(models) == .open(.gap(topicID: "enzymes")))
+    }
+
+    @Test func aStudySessionGoesBeforeAGapThatWaitsForIt() async throws {
+        let models = try await launch()
+        try beginGap(models)
+        models.gaps.lessonFinished(on: "enzymes")
+        models.practice.start("protein_structure", .five)
+        models.openWork.opened(.practice)
+        models.openWork.opened(.gap)
+        #expect(step(models) == .resumeSession(topicID: "protein_structure"))
+        #expect(models.practice.finish())
+        #expect(step(models) == .open(.gap(topicID: "enzymes")))
+    }
+
+    /// An edited backup can hold anything, and a clock can be set back.
+    @Test func aStrangeRecordDoesNoHarm() async throws {
+        var models = try await launch()
+        try beginLesson(models, "enzymes")
+        let entry = #"{"key":"guided.lesson.enzymes","day":"DAY"}"#, today = clock.now.localDay
+        func save(_ days: [LocalDay]) throws {
+            let list = "[" + days.map { entry.replacing("DAY", with: $0.description) }.joined(separator: ",") + "]"
+            try models.practice.study.store.saveSetting(OpenWorkModel.key, Data(list.utf8))
+        }
+        try save([today, today])
+        models = try await launch()
+        #expect(step(models) == .open(.guidedLesson("lesson.enzymes")))
+        try save([today.adding(days: 3)])
+        models = try await launch()
+        #expect(models.openWork.all.count == 1 && models.openWork.recent.isEmpty)
+    }
 }

@@ -91,15 +91,30 @@ final class OpenWorkModel {
         if let gap = gaps.open { open.append(.gap(topicID: gap.topicID)) }
         open += guided.open.map { .guidedLesson($0.id) }
         open += lessons.filter { $0.progress.hasStarted && !$0.isAtEnd }.map { .lesson($0.lesson) }
-        let places = Dictionary(uniqueKeysWithValues: opened.enumerated().map { ($0.element.key, $0.offset) })
-        return open.enumerated().sorted { a, b in (places[a.element.key] ?? .max, a.offset) < (places[b.element.key] ?? .max, b.offset) }.map(\.element)
+        // An edited backup can hold a key twice.
+        let places = Dictionary(opened.enumerated().map { ($0.element.key, $0.offset) }, uniquingKeysWith: min)
+        func place(_ work: OpenWork) -> Int { screens(of: work).compactMap { places[$0] }.min() ?? .max }
+        return open.enumerated().sorted { a, b in (place(a.element), a.offset) < (place(b.element), b.offset) }.map(\.element)
+    }
+
+    /// Work on a gap through its lesson goes on with new questions once the lesson is done, also if only the lesson was opened.
+    private func screens(of work: OpenWork) -> [String] {
+        guard case .gap(let topicID) = work, let place = gaps.open?.place, place.way == .lesson, place.step != .lesson, let lesson = guided.lesson(on: topicID) else { return [work.key] }
+        return [work.key, OpenWork.guidedLesson(lesson.id).key]
+    }
+
+    /// It can't go on before the open study session is finished.
+    private func isBlocked(_ work: OpenWork) -> Bool {
+        guard case .gap = work, gaps.blocking != nil, let gap = gaps.open else { return false }
+        return gap.place.step == .questions || gap.isGivingAway
     }
 
     /// What she last opened today or yesterday, the latest first. Only this goes ahead of everything else on Today.
     var recent: [OpenWork] {
         let today = study.now().localDay
-        let keys = Set(opened.filter { LocalDay($0.day).map { today.days(since: $0) <= 1 } == true }.map(\.key))
-        return all.filter { keys.contains($0.key) }
+        // A day to come is from before the iPad's clock was set back.
+        let keys = Set(opened.filter { LocalDay($0.day).map { (0...1).contains(today.days(since: $0)) } == true }.map(\.key))
+        return all.filter { !isBlocked($0) && !keys.isDisjoint(with: screens(of: $0)) }
     }
 
     /// For "Jump back in": the rest. No study session can start before the open one is finished, so that one comes first and is never
