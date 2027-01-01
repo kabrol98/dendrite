@@ -5,7 +5,7 @@
   "category": "7C",
   "topic": "associative_learning",
   "title": "Reward, punishment or relief?",
-  "minutes": 9,
+  "minutes": 10,
   "goal": "Sort any story about learning into the right type by asking the same few questions in the same order.",
   "mix_up": "Calling negative reinforcement a punishment. “Negative” means that something is taken away, not that it is bad.",
   "sources": [
@@ -18,11 +18,6 @@
       "id": "os_psy_6_3",
       "title": "Psychology 2e, 6.3 Operant Conditioning",
       "url": "https://openstax.org/books/psychology-2e/pages/6-3-operant-conditioning"
-    },
-    {
-      "id": "os_psy_16_2",
-      "title": "Psychology 2e, 16.2 Types of Treatment",
-      "url": "https://openstax.org/books/psychology-2e/pages/16-2-types-of-treatment"
     },
     {
       "id": "wp_operant",
@@ -38,7 +33,7 @@
   "claims": [
     {
       "id": "lesson.associative_learning.claim.classical",
-      "text": "In classical conditioning, a neutral stimulus that is paired with one that triggers a reflex comes to trigger a similar response.",
+      "text": "In classical conditioning, a neutral stimulus that is paired with one that triggers a reflex comes to trigger a learned response.",
       "sources": [
         "os_psy_6_2"
       ]
@@ -94,13 +89,6 @@
       "sources": [
         "os_psy_6_2"
       ]
-    },
-    {
-      "id": "lesson.associative_learning.claim.exposure",
-      "text": "Exposure therapy treats a fear by presenting the feared thing until the person gets used to it.",
-      "sources": [
-        "os_psy_16_2"
-      ]
     }
   ],
   "steps": [
@@ -127,7 +115,7 @@
         "key": "b",
         "hint": "In each one, ask whether the person's behavior makes the next event happen.",
         "replies": {
-          "a": "Not quite. The smell came before the illness and now signals it. Feeling sick is a reaction. He isn't doing it to get a result.",
+          "a": "Not quite. The smell came before the illness and now signals it. Feeling sick is a reaction to the signal. Nothing that follows it makes him feel sick more often.",
           "b": "Yes. She does something, a snack follows, and she does it more. The snack depends on what she says, so this is operant conditioning. In the other three, a signal sets off a reaction.",
           "c": "Not quite. The bang comes whether he tenses or not. The beep has become a signal, and tensing is his reaction to it.",
           "d": "Not quite. The sight of the pool has come to signal cold water. Shivering is a reaction, and it doesn't change what happens next."
@@ -138,35 +126,34 @@
       "kind": "worked_example",
       "title": "Two questions, in order",
       "teach": [
-        "Once you know it is operant, ask two questions in this order. First: does the behavior go up or down? Up is reinforcement, down is punishment. Second: was something added or taken away? Added is positive, taken away is negative.",
-        "“Positive” and “negative” work like plus and minus here. They don't mean good and bad."
+        "Once you know it is operant, ask two questions in this order. First: does the behavior go up or down? Up is reinforcement, down is punishment. Second: was something added or taken away? Added is positive, taken away is negative."
       ],
       "worked_example": [
-        "A gym takes $5 off a member's account each time they miss a class they booked. Members start to miss fewer classes.",
-        "Name the behavior: missing a booked class.",
+        "Each time a cat jumps onto the kitchen counter, a sensor blows a puff of air at it. The cat jumps up less and less.",
+        "Name the behavior: jumping onto the counter.",
         "Up or down? Down, so this is punishment.",
-        "Added or taken away? Money is taken away, so it is negative.",
-        "Together: negative punishment."
+        "Added or taken away? A puff of air is added, so it is positive. The cat doesn't like it, but “positive” only means added.",
+        "Together: positive punishment."
       ],
       "claims": [
         "lesson.associative_learning.claim.words"
       ],
       "question": {
-        "id": "lesson.associative_learning.cat_on_the_counter",
-        "prompt": "Each time a cat jumps onto the kitchen counter, a sensor blows a puff of air at it. The cat jumps up less and less. What is this?",
+        "id": "lesson.associative_learning.points_for_drinks",
+        "prompt": "Members of a gym save up points, which they can spend on drinks. Each time they book a class and don't come, ten of their points are taken away. They miss fewer and fewer of the classes they book. What is this?",
         "options": {
           "a": "Positive reinforcement",
           "b": "Negative reinforcement",
-          "c": "Positive punishment",
-          "d": "Negative punishment"
+          "c": "Negative punishment",
+          "d": "Positive punishment"
         },
         "key": "c",
-        "hint": "Answer one question at a time: up or down, then added or taken away.",
+        "hint": "Name the behavior first. Then answer one question at a time: up or down, then added or taken away.",
         "replies": {
-          "a": "Not quite. Positive is right, because a puff of air is added. Now look at the jumping. Does it go up or down?",
-          "b": "Not quite. Both halves need another look. Does jumping go up or down? And was the puff of air added or taken away?",
-          "c": "Yes. Jumping goes down, so it is punishment. A puff of air is added, so it is positive. It is unpleasant for the cat, but “positive” only means added.",
-          "d": "Not quite. Punishment is right, because jumping goes down. The puff is unpleasant, but that isn't what “negative” means. Was something added or taken away?"
+          "a": "Not quite. Both halves need another look. Does missing classes go up or down? And did members gain something or lose something?",
+          "b": "Not quite. Negative is right, because something is taken away. Now look at the behavior, which is missing a booked class. Does it go up or down?",
+          "c": "Yes. Missing booked classes goes down, so it is punishment. Points they already had are taken away, so it is negative. Losing something good weakens the behavior that led to it.",
+          "d": "Not quite. Punishment is right, because missing classes goes down. Losing points is unpleasant, but that isn't what “positive” is about. Was something added or taken away?"
         }
       }
     },
@@ -174,7 +161,7 @@
       "kind": "concept",
       "title": "Negative reinforcement is relief",
       "teach": [
-        "Negative reinforcement is the one most people get wrong, because it sounds like a punishment. Think of it as relief. Something unpleasant stops, and whatever you did just before gets stronger.",
+        "Negative reinforcement is easy to get wrong, because it sounds like a punishment. Think of it as relief. Something unpleasant stops or never starts, and that makes the action before it more likely.",
         "If the action ends something that has already started, it is called escape. If it keeps the unpleasant thing from starting at all, it is called avoidance. Both make the action more likely."
       ],
       "claims": [
@@ -195,8 +182,8 @@
         "replies": {
           "a": "Not quite. That might explain why he opens it less. But the question is about putting it off, and that goes up. What happens right after he puts it off?",
           "b": "Not quite. Taking away is part of it. But putting it off goes up, so it can't be punishment. What was taken away that he wanted to be rid of?",
-          "c": "Not quite. Reinforcement is right, because putting it off goes up. But he dislikes scrubbing, so he gains nothing pleasant. What goes away instead?",
-          "d": "Yes. Putting it off goes up, so it is reinforced. What followed was the end of something unpleasant, his worry, so it is negative. This is escape, and it works even though the delay hurts him later."
+          "c": "Not quite. Reinforcement is right, because putting it off goes up. But he dislikes scrubbing, so time for it is no reward. What goes away instead?",
+          "d": "Yes. Putting it off goes up, so it is reinforced. What followed was the end of something unpleasant, his worry, so it is negative. Closing the essay is escape, because the worry had already started. Never opening it would be avoidance."
         }
       }
     },
@@ -204,7 +191,7 @@
       "kind": "data",
       "title": "Let the behavior decide",
       "teach": [
-        "You can't tell whether something reinforces just by how it looks. A test has two parts. Make the consequence depend on the behavior, and see whether the behavior grows. Then break that link, and see whether it fades."
+        "You can't tell whether something reinforces just by how it looks. A test has two parts. Make the consequence depend on the behavior, and see whether the behavior grows. Then break that link, and see whether it fades. That fading is called extinction."
       ],
       "claims": [
         "lesson.associative_learning.claim.negative_reinforcement",
@@ -212,8 +199,8 @@
         "lesson.associative_learning.claim.operant"
       ],
       "question": {
-        "id": "lesson.associative_learning.noisy_cage",
-        "scenario": "Rats live in a cage with a lever. Researchers count how often they press it in three stages.",
+        "id": "lesson.associative_learning.bright_cage",
+        "scenario": "Rats dislike bright light. In a cage with a lever, researchers count how often the rats press it in three stages.",
         "table": {
           "columns": [
             "Stage",
@@ -223,35 +210,35 @@
           "rows": [
             [
               "1",
-              "Quiet. The lever does nothing",
+              "Dim light. The lever does nothing",
               "3"
             ],
             [
               "2",
-              "Loud noise. Each press stops it for 20 seconds",
+              "Bright light. Each press dims it for 3 seconds",
               "14"
             ],
             [
               "3",
-              "Loud noise. The lever does nothing",
+              "Bright light. The lever does nothing",
               "4"
             ]
           ]
         },
         "prompt": "Which conclusion fits all three stages?",
         "options": {
-          "a": "Stopping the noise reinforced pressing",
-          "b": "The noise itself made the rats press",
-          "c": "The noise punished pressing in stage 3",
-          "d": "Pressing became a reflex to the noise"
+          "a": "Dimming the light reinforced pressing",
+          "b": "The bright light itself made the rats press",
+          "c": "The light punished pressing in stage 3",
+          "d": "Pressing became a reflex to the light"
         },
         "key": "a",
-        "hint": "Stages 2 and 3 have the same noise. What is the one difference between them?",
+        "hint": "The light is bright in stages 2 and 3. What is different about the lever?",
         "replies": {
-          "a": "Yes. Pressing rose only when it stopped the noise, and fell when it no longer did. Something unpleasant was removed and the behavior grew, so this is negative reinforcement. Stage 3 shows extinction.",
-          "b": "Not quite. That would explain stage 2. But the noise is just as loud in stage 3, and there the rats hardly press. What changed between those two stages?",
-          "c": "Not quite. In stage 3 the noise plays whatever the rats do, so it isn't a consequence of pressing. What did pressing lose when stage 3 began?",
-          "d": "Not quite. A reflex to the noise would still be there in stage 3, because the noise is. Pressing depends on what it achieves."
+          "a": "Yes. Pressing rose only when it dimmed the light, and fell when it no longer did. Something unpleasant was removed and the behavior grew, so this is negative reinforcement. Stage 3 shows extinction.",
+          "b": "Not quite. That would explain stage 2. But in stage 3 the light is bright the whole time, and the rats hardly press. What changed between those two stages?",
+          "c": "Not quite. In stage 3 the light stays on whatever the rats do, so it isn't a consequence of pressing. What did pressing lose when stage 3 began?",
+          "d": "Not quite. A reflex to the light would still be there in stage 3, because the light is. Pressing depends on what it achieves."
         }
       }
     },
@@ -260,9 +247,9 @@
       "title": "When both happen in one story",
       "teach": [
         "Real stories often hold both kinds. One explanation of lasting fears goes like this. First, a place or sound is paired with something bad and comes to trigger fear. That part is classical. Then the person does something to get away, and the fear drops. That relief makes getting away more likely. That part is operant.",
-        "There is a catch. A learned fear fades when the signal keeps coming and nothing bad follows. Someone who always gets away never gives it that chance."
+        "There is a catch. A learned fear can fade when the signal keeps coming and nothing bad follows. Someone who always gets away never gives it that chance."
       ],
-      "diagram_wanted": "A two-stage flow. Stage 1: “stuck in the elevator” paired with “elevator doors”, leading to fear of the doors. Stage 2: fear, then taking the stairs, then relief, with an arrow from relief back to taking the stairs.",
+      "diagram_wanted": "A two-stage flow. Stage 1: “a bad fall” paired with “the ladder”, leading to fear of the ladder. Stage 2: fear, then walking away from the ladder, then relief, with an arrow from relief back to walking away, labeled “more likely next time”.",
       "claims": [
         "lesson.associative_learning.claim.two_process",
         "lesson.associative_learning.claim.classical_extinction",
@@ -270,27 +257,27 @@
         "lesson.associative_learning.claim.operant"
       ],
       "question": {
-        "id": "lesson.associative_learning.stairs_every_time",
-        "prompt": "Leo was once trapped in an elevator for hours. Now his heart races when he sees elevator doors. He turns to the stairs, feels calm again, and soon takes the stairs every time. Which part is operant conditioning?",
+        "id": "lesson.associative_learning.hill_road",
+        "prompt": "Leo was once stuck in a dark road tunnel for hours. Now his heart races when he sees a tunnel entrance. He turns onto the hill road, feels calm again, and soon takes the hill road every time. Which part is operant conditioning?",
         "options": {
-          "a": "Being trapped, because it is the event that started his fear",
-          "b": "His racing heart, because it follows the sight of the doors",
-          "c": "The elevator doors, because they now come before his fear",
-          "d": "Taking the stairs, because relief makes him do it more"
+          "a": "Being stuck, because it is the event that started his fear",
+          "b": "His racing heart, because it follows the sight of the tunnel",
+          "c": "The tunnel entrance, because it now comes before his fear",
+          "d": "Taking the hill road, because relief makes him do it more"
         },
         "key": "d",
-        "hint": "Find the one part that is an action Leo takes. What follows it?",
+        "hint": "Which part links one event to another? Which part changes because of what comes after it?",
         "replies": {
-          "a": "Not quite. That event is what the doors were paired with, which belongs to the classical part. Look for something Leo does that has a consequence.",
+          "a": "Not quite. That event is what the tunnel was paired with, which belongs to the classical part. Look for something Leo does that has a consequence.",
           "b": "Not quite. A racing heart is a reaction to a signal, so it is the classical part. What does he choose to do next, and what does it get him?",
-          "c": "Not quite. The doors have become a signal, which is the classical part. Operant conditioning needs an action and a consequence.",
-          "d": "Yes. Taking the stairs is an action, its consequence is that the fear drops, and he does it more. That is negative reinforcement. The fear of the doors was learned earlier, by pairing."
+          "c": "Not quite. The tunnel entrance has become a signal, which is the classical part. Operant conditioning needs an action and a consequence.",
+          "d": "Yes. Taking the hill road is an action, its consequence is that the fear drops, and he does it more. That is negative reinforcement. The fear of the tunnel was learned earlier, by pairing."
         }
       }
     }
   ],
   "summary": [
-    "First ask: reaction or action? A reaction to a signal is classical. An action with a consequence is operant.",
+    "First ask whether what happens next depends on what the person does. If it does, it is operant. If a signal just sets off a reaction, it is classical.",
     "For an operant story, name the behavior. Up means reinforcement, down means punishment.",
     "Then ask: added or taken away? Added is positive, taken away is negative.",
     "Negative reinforcement is relief. The behavior goes up because something unpleasant stops or never starts.",
@@ -303,47 +290,46 @@
         "lesson.associative_learning.claim.negative_reinforcement"
       ],
       "question": {
-        "id": "lesson.associative_learning.candy_at_the_checkout",
-        "scenario": "A child screams for candy at the checkout. The parent buys it, and the screaming stops. Over the next weeks, the child screams at the checkout more often, and the parent buys candy more quickly.",
-        "prompt": "How is each person's behavior being changed?",
+        "id": "lesson.associative_learning.parrot_on_the_phone",
+        "scenario": "A parrot shrieks while its owner is on the phone. The owner hands it a grape, and the shrieking stops. Over the next weeks, the parrot shrieks during more of the calls, and the owner answers more of the shrieks with a grape.",
+        "prompt": "How is the behavior of each one being changed?",
         "options": {
-          "a": "The child's by negative reinforcement, the parent's by positive reinforcement",
-          "b": "The child's by positive reinforcement, the parent's by negative reinforcement",
-          "c": "The child's by positive reinforcement, the parent's by positive punishment",
+          "a": "The parrot's by negative reinforcement, the owner's by positive reinforcement",
+          "b": "The parrot's by positive reinforcement, the owner's by negative reinforcement",
+          "c": "The parrot's by positive reinforcement, the owner's by positive punishment",
           "d": "Both by positive reinforcement, because both of them do it more often"
         },
         "key": "b",
-        "hint": "Take one person at a time. What do they do, and what is added or taken away right after?",
+        "hint": "Take the parrot and the owner one at a time. What does each do, and what is added or taken away right after?",
         "replies": {
-          "a": "Not quite. You have the two swapped. What does the child get by screaming? And what does the parent get rid of by buying candy?",
-          "b": "Yes. Screaming adds candy, and the child screams more. Buying candy ends the screaming, and the parent buys more. Each one is reinforcing the other, which is why this is hard to stop.",
-          "c": "Not quite. The child's half is right. The screaming is unpleasant for the parent, but look at what the parent does. Buying candy goes up, so can it be punished?",
-          "d": "Not quite. Both are reinforced, because both behaviors go up. But “positive” needs something added. What changes for the parent when the candy is bought?"
+          "a": "Not quite. You have the two swapped. What does the parrot get by shrieking? And what does the owner get rid of by handing over a grape?",
+          "b": "Yes. Shrieking brings a grape, and the parrot shrieks more. Handing over a grape ends the shrieking, and the owner does it more. Each one is reinforcing the other, which is why this is hard to stop.",
+          "c": "Not quite. The parrot's half is right. The shrieking is unpleasant for the owner, but look at what the owner does. Handing over grapes goes up, so can it be punished?",
+          "d": "Not quite. Both are reinforced, because both behaviors go up. But “positive” needs something added. What changes for the owner when the grape is handed over?"
         }
       }
     },
     {
       "claims": [
         "lesson.associative_learning.claim.classical_extinction",
-        "lesson.associative_learning.claim.two_process",
-        "lesson.associative_learning.claim.exposure"
+        "lesson.associative_learning.claim.two_process"
       ],
       "question": {
-        "id": "lesson.associative_learning.leaving_the_beach",
-        "scenario": "A girl was knocked over by a wave last summer. This year she panics as soon as she gets near the sea. Each time, her parents take her home at once, and she calms down. After ten visits she panics as much as ever.",
-        "prompt": "Why hasn't her fear faded?",
+        "id": "lesson.associative_learning.back_to_the_car",
+        "scenario": "A girl was knocked over by a wave last summer. This year she panics as soon as she gets near the sea, even when it is calm. Each time, she runs back to the car and feels better, and she now turns back sooner on each visit. After ten visits the sea frightens her as much as ever.",
+        "prompt": "What best explains why her fear hasn't faded?",
         "options": {
-          "a": "Leaving is a punishment, so she fears the beach even more",
+          "a": "Leaving is a punishment, so she fears the sea even more",
           "b": "A fear that was learned from a single event can never fade",
-          "c": "Leaving brings relief, so she never learns the beach is safe",
-          "d": "The beach is still paired with a wave each time she visits"
+          "c": "Leaving brings relief, so she never stays to see that nothing happens",
+          "d": "The sea is still paired with a wave each time she visits"
         },
         "key": "c",
         "hint": "What would have to happen for the fear to fade? What does she do just before that could happen?",
         "replies": {
-          "a": "Not quite. Leaving is something she does more readily, because it makes her feel better. That isn't how punishment works. What does leaving stop her from finding out?",
+          "a": "Not quite. She leaves sooner each time, so leaving is going up. That isn't how punishment works. What does leaving stop her from finding out?",
           "b": "Not quite. Learned fears can fade. They need the signal to come again and again without the bad event. Does she stay long enough for that?",
-          "c": "Yes. Leaving is reinforced because the fear drops. But it also cuts short what would weaken the fear: being near the sea with nothing bad happening. Exposure therapy uses that idea, with support.",
+          "c": "Yes. Leaving is reinforced because the fear drops, so she does it sooner. But it also cuts short what could weaken the fear: being near the calm sea with nothing bad happening.",
           "d": "Not quite. She was knocked over once, a year ago, and it hasn't happened again. So the pairing isn't being repeated. What does she do before the fear can drop by itself?"
         }
       }
