@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.mendelian_genetics",
+  "category": "1C",
+  "topic": "mendelian_genetics",
+  "title": "When should you expect three to one?",
+  "minutes": 10,
+  "goal": "Work out which alleles each parent can pass on, and use that to predict the offspring of any one-gene cross.",
+  "mix_up": "Expecting 3:1 from every cross with a dominant trait, instead of asking which alleles these two parents can pass on.",
+  "conventions": [
+    "Each trait here depends on one gene that isn’t on a sex chromosome. In a pair like B and b, the capital letter is the dominant allele.",
+    "Counts of offspring are averages. A small family or litter can differ a lot by chance."
+  ],
+  "sources": [
+    {
+      "id": "os_bio_12_1",
+      "title": "Biology 2e, 12.1 Mendel’s Experiments and the Laws of Probability",
+      "url": "https://openstax.org/books/biology-2e/pages/12-1-mendels-experiments-and-the-laws-of-probability"
+    },
+    {
+      "id": "os_bio_12_2",
+      "title": "Biology 2e, 12.2 Characteristics and Traits",
+      "url": "https://openstax.org/books/biology-2e/pages/12-2-characteristics-and-traits"
+    },
+    {
+      "id": "os_bio_12_3",
+      "title": "Biology 2e, 12.3 Laws of Inheritance",
+      "url": "https://openstax.org/books/biology-2e/pages/12-3-laws-of-inheritance"
+    },
+    {
+      "id": "os_ap_28_7",
+      "title": "Anatomy and Physiology 2e, 28.7 Patterns of Inheritance",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-7-patterns-of-inheritance"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.mendelian_genetics.claim.two_alleles",
+      "text": "Alleles are versions of one gene. A body cell has two, one from each parent, and each egg or sperm carries one of them.",
+      "sources": [
+        "os_ap_28_7",
+        "os_bio_12_2"
+      ]
+    },
+    {
+      "id": "lesson.mendelian_genetics.claim.equal_halves",
+      "text": "A parent with two different alleles passes each one to half of the eggs or sperm, on average.",
+      "sources": [
+        "os_bio_12_3"
+      ]
+    },
+    {
+      "id": "lesson.mendelian_genetics.claim.hidden",
+      "text": "A recessive allele doesn’t show beside a dominant one, but it is passed on just the same.",
+      "sources": [
+        "os_bio_12_3"
+      ]
+    },
+    {
+      "id": "lesson.mendelian_genetics.claim.three_to_one",
+      "text": "Two heterozygous parents give genotypes in the ratio 1:2:1, which looks like 3:1 when one allele is fully dominant.",
+      "sources": [
+        "os_ap_28_7"
+      ]
+    },
+    {
+      "id": "lesson.mendelian_genetics.claim.one_to_one",
+      "text": "A heterozygote crossed with a homozygous recessive partner gives two kinds of offspring in equal numbers.",
+      "sources": [
+        "os_bio_12_2"
+      ]
+    },
+    {
+      "id": "lesson.mendelian_genetics.claim.no_recessive",
+      "text": "If one parent has two dominant alleles, all of the offspring show the dominant trait.",
+      "sources": [
+        "os_bio_12_2"
+      ]
+    },
+    {
+      "id": "lesson.mendelian_genetics.claim.dominant_meaning",
+      "text": "“Dominant” describes which trait shows in a heterozygote.",
+      "sources": [
+        "os_bio_12_3",
+        "os_ap_28_7"
+      ]
+    },
+    {
+      "id": "lesson.mendelian_genetics.claim.dominant_half",
+      "text": "When one parent is heterozygous for a dominant condition and the other doesn’t have it, each child has a 50% chance of it.",
+      "sources": [
+        "os_ap_28_7"
+      ]
+    },
+    {
+      "id": "lesson.mendelian_genetics.claim.in_between",
+      "text": "In incomplete dominance the heterozygote looks in between. The alleles are still passed on separately, so two heterozygotes give 1:2:1.",
+      "sources": [
+        "os_bio_12_2",
+        "os_bio_12_1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Parents pass on alleles, not looks",
+      "teach": [
+        "An allele is one version of a gene. An animal has two alleles of each gene, one from each parent. Each egg or sperm gets only one of the two, and each has an equal chance.",
+        "A dominant allele hides a recessive one. So an animal that shows the dominant trait could have two dominant alleles, BB, or one of each, Bb. Its looks can’t tell you which, but its relatives often can. The hidden allele is passed on as often as the one that shows."
+      ],
+      "claims": [
+        "lesson.mendelian_genetics.claim.two_alleles",
+        "lesson.mendelian_genetics.claim.equal_halves",
+        "lesson.mendelian_genetics.claim.hidden"
+      ],
+      "question": {
+        "id": "lesson.mendelian_genetics.curly_father",
+        "scenario": "In one strain of hamsters, curly whiskers (B) are dominant and straight whiskers (b) are recessive. A curly male had a straight-whiskered mother.",
+        "prompt": "Which alleles do his sperm carry?",
+        "options": {
+          "a": "About three quarters carry B, and one quarter carry b",
+          "b": "All carry B, because curly is the trait he shows",
+          "c": "About half carry B, and about half carry b",
+          "d": "All carry b, because he got that allele from his mother"
+        },
+        "key": "c",
+        "hint": "Work out his two alleles first. What could his mother give him?",
+        "replies": {
+          "a": "Not quite. Those fractions can appear among the offspring of a cross. Here we are looking at the sperm of one animal. How many alleles does he choose from?",
+          "b": "Not quite. He does show B. But he got one allele from each parent. What was the only kind his mother could give him?",
+          "c": "Yes. His mother had only b to give, and he is curly, so he must be Bb. Each sperm gets one of the two, with equal chances. What shows on his face makes no difference to that.",
+          "d": "Not quite. He did get b from her. But he has another allele too, the one that makes his whiskers curly. Where does that one go?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Combine one allele from each parent",
+      "teach": [
+        "Once you know what each parent can pass on, list the combinations. Every combination of one allele from each side is equally likely.",
+        "The famous 3:1 comes out only when both parents have one of each. Change one parent and the ratio changes."
+      ],
+      "worked_example": [
+        "Two curly hamsters, both Bb, have many young. What share should be straight?",
+        "Each parent gives B half of the time and b half of the time.",
+        "Straight needs b from both: ½ × ½ = ¼.",
+        "The other ¾ have at least one B, so they are curly. That is 3:1.",
+        "The four equally likely pairings are BB, Bb, bB and bb. That is 1:2:1 by genotype."
+      ],
+      "claims": [
+        "lesson.mendelian_genetics.claim.equal_halves",
+        "lesson.mendelian_genetics.claim.three_to_one",
+        "lesson.mendelian_genetics.claim.one_to_one",
+        "lesson.mendelian_genetics.claim.no_recessive"
+      ],
+      "question": {
+        "id": "lesson.mendelian_genetics.bb_partner",
+        "prompt": "A Bb hamster has many litters with a straight-whiskered partner, 60 young in all. About how many should be straight?",
+        "options": {
+          "a": "0",
+          "b": "15",
+          "c": "30",
+          "d": "45"
+        },
+        "key": "c",
+        "hint": "Write down the two alleles of each parent. How often does each one pass on b?",
+        "replies": {
+          "a": "Not quite. That would fit a BB parent. This one is Bb. What does a young hamster look like if it gets b from both sides?",
+          "b": "Not quite. This is a quarter, which comes from two Bb parents. Here one parent is straight. How often does that parent pass on b?",
+          "c": "Yes. The straight partner is bb and always gives b. The other parent gives b half of the time, so half of the young are bb. The ratio is 1:1, because only one parent adds any chance.",
+          "d": "Not quite. This is three quarters, as if straight were the common result of a 3:1 cross. Work out how often each parent gives b, then multiply."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Read the parents from their young",
+      "teach": [
+        "You can also work backward. If even one of the young shows the recessive trait, it got a recessive allele from each parent. So both parents have at least one.",
+        "If a large number of young never show it, at least one parent probably has no recessive allele. One such parent is enough, because it puts a dominant allele in every one of its young."
+      ],
+      "claims": [
+        "lesson.mendelian_genetics.claim.hidden",
+        "lesson.mendelian_genetics.claim.no_recessive",
+        "lesson.mendelian_genetics.claim.three_to_one"
+      ],
+      "question": {
+        "id": "lesson.mendelian_genetics.three_golden_squashes",
+        "scenario": "Each squash plant makes both pollen and eggs, so any two can be crossed. Plants 1, 2 and 3 all have golden fruit. Golden is dominant over gray. Two crosses are recorded, and plants 2 and 3 are crossed next.",
+        "table": {
+          "columns": [
+            "Cross",
+            "Golden young",
+            "Gray young"
+          ],
+          "rows": [
+            [
+              "Plant 1 × plant 2",
+              "58",
+              "20"
+            ],
+            [
+              "Plant 1 × plant 3",
+              "81",
+              "0"
+            ]
+          ]
+        },
+        "prompt": "What share of the young from plants 2 and 3 should be gray?",
+        "options": {
+          "a": "About half, because only one of these two plants carries gray",
+          "b": "About an eighth, halfway between the two crosses in the table",
+          "c": "About a quarter, because both of these plants are golden",
+          "d": "Almost none, because plant 3 puts a golden allele in all its young"
+        },
+        "key": "d",
+        "hint": "Use the first row for plants 1 and 2. Then use what you know of plant 1 to read the second row.",
+        "replies": {
+          "a": "Not quite. A gray plant needs a gray allele from each side. What does plant 3 give to each of its young?",
+          "b": "Not quite. Ratios of different crosses can’t be averaged. Each cross has its own set of combinations. Work out the alleles of plants 2 and 3.",
+          "c": "Not quite. Two golden parents give a quarter only if both carry the gray allele. Use the second row to check plant 3.",
+          "d": "Yes. Plants 1 and 2 must both carry gray, since they had gray young. Plant 1 had none with plant 3, out of 81, so plant 3 almost certainly has two golden alleles. That decides the new cross too."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Dominant doesn’t mean common",
+      "teach": [
+        "“Dominant” says only what shows when both alleles are in the same individual. It doesn’t mean stronger, better or more common. How often a trait turns up in a population depends on how many of its members have the allele.",
+        "So 3:1 isn’t a fact about dominant traits. It is a fact about one kind of cross, in which both parents have one of each."
+      ],
+      "claims": [
+        "lesson.mendelian_genetics.claim.dominant_meaning",
+        "lesson.mendelian_genetics.claim.three_to_one"
+      ],
+      "question": {
+        "id": "lesson.mendelian_genetics.rare_dominant",
+        "prompt": "A harmless dominant allele gives people a small extra tooth. Only 1 person in 2,000 has the trait. A student says, “Dominant traits show in three people out of four, so that can’t be right.” What did the student miss?",
+        "options": {
+          "a": "A dominant trait becomes common only after many generations",
+          "b": "Three out of four applies to children of two heterozygous parents",
+          "c": "A trait seen in so few people has to be recessive, not dominant",
+          "d": "Three out of four applies to recessive traits, not to dominant ones"
+        },
+        "key": "b",
+        "hint": "Which two parents give a 3:1 ratio? Is that what most couples in this population are like?",
+        "replies": {
+          "a": "Not quite. Time alone doesn’t make an allele spread because it is dominant. Ask where the “three out of four” comes from.",
+          "b": "Yes. Most people here have no copy of the allele at all, so most couples can’t produce that ratio. Being dominant only means that one copy is enough for the trait to show.",
+          "c": "Not quite. Rare traits can be dominant or recessive. What does “dominant” describe: how many people have an allele, or what it does in a person who has it?",
+          "d": "Not quite. In the cross that gives 3:1, the recessive trait is the one-quarter share. So the fraction is matched to the right trait. What kind of parents does it need?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "In between isn’t blended",
+      "teach": [
+        "Sometimes neither allele hides the other, and an individual with one of each looks in between. This is called incomplete dominance. It looks as if the alleles have mixed, like paint.",
+        "They haven’t. Each egg or sperm still gets one whole allele or the other. So the combinations are the same as before. Only the looks change: each of the three genotypes now has its own."
+      ],
+      "claims": [
+        "lesson.mendelian_genetics.claim.in_between",
+        "lesson.mendelian_genetics.claim.equal_halves"
+      ],
+      "question": {
+        "id": "lesson.mendelian_genetics.gaps_between_pods",
+        "scenario": "A bean plant with two S alleles has short gaps between its pods. One with two L alleles has long gaps. One with S and L has medium gaps. A grower has only plants with medium gaps.",
+        "prompt": "The grower lets these plants pollinate each other. About what share of the young should have short gaps?",
+        "options": {
+          "a": "None, because the two alleles have blended in medium plants",
+          "b": "Half, because each parent passes on S half of the time",
+          "c": "All, because S is passed on by every one of these plants",
+          "d": "A quarter, because that is how often two S alleles meet"
+        },
+        "key": "d",
+        "hint": "Write down the two alleles of a medium plant. What does a plant with short gaps need?",
+        "replies": {
+          "a": "Not quite. Medium gaps do look like a blend. But does each parent pass on a blend, or one whole allele?",
+          "b": "Not quite. That is how often one parent gives S. How many S alleles does a plant with short gaps need?",
+          "c": "Not quite. Each plant can pass on S. But what else can it pass on?",
+          "d": "Yes. Each parent is SL and gives S half of the time, and ½ × ½ = ¼. Half of the young would be medium again and a quarter long. The alleles never mixed."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Looks show the dominant allele. Parents and offspring can reveal a hidden one.",
+    "List what each parent can pass on, then combine one allele from each.",
+    "One of each × one of each gives 3:1. One of each × recessive gives 1:1. If a parent has two dominant alleles, no offspring show the recessive trait.",
+    "Dominant describes what shows in one individual, not how common a trait is.",
+    "With incomplete dominance the alleles still separate, so 1:2:1 shows in the looks as well."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.mendelian_genetics.claim.equal_halves",
+        "lesson.mendelian_genetics.claim.no_recessive",
+        "lesson.mendelian_genetics.claim.hidden"
+      ],
+      "question": {
+        "id": "lesson.mendelian_genetics.hidden_in_half",
+        "scenario": "In a line of goats, long ears (E) are dominant over short ears (e). A male has one allele of each kind. A female has two long-ear alleles. Over the years they have 24 kids.",
+        "prompt": "About how many kids should have short ears, and about how many should carry the short-ear allele?",
+        "options": {
+          "a": "None with short ears, and about 12 carry the allele",
+          "b": "About 12 with short ears, and about 12 carry the allele",
+          "c": "None with short ears, and none carry the allele",
+          "d": "About 6 with short ears, and about 18 carry the allele"
+        },
+        "key": "a",
+        "hint": "Take two steps. What does the male pass on, and can one copy of it show?",
+        "replies": {
+          "a": "Yes. The female gives E to every kid, so none can be ee. The male gives e to half of them, so about 12 are Ee. They look like the others, but the trait could show up in their own young.",
+          "b": "Not quite. A kid needs two short-ear alleles to have short ears. Where could the second one come from?",
+          "c": "Not quite. The male has a short-ear allele, and it has to go somewhere. How often does he pass it on?",
+          "d": "Not quite. That is what two Ee parents would give. Look at the female. Can any kid get a short-ear allele from her?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.mendelian_genetics.claim.dominant_half",
+        "lesson.mendelian_genetics.claim.hidden",
+        "lesson.mendelian_genetics.claim.dominant_meaning"
+      ],
+      "question": {
+        "id": "lesson.mendelian_genetics.white_streak",
+        "scenario": "A dominant allele gives some people a white streak in their hair. Ana has the streak. Her father doesn’t have it. Her partner doesn’t have it either.",
+        "prompt": "If everyone with the allele shows the streak, what is the chance that their first child has it?",
+        "options": {
+          "a": "3/4",
+          "b": "1/2",
+          "c": "1/4",
+          "d": "1"
+        },
+        "key": "b",
+        "hint": "Work out Ana’s two alleles from her father, and her partner’s two from his hair.",
+        "replies": {
+          "a": "Not quite. This needs two parents with one of each. Her partner doesn’t have the streak. What does that tell you about his alleles?",
+          "b": "Yes. Ana’s father has no streak, so he gave her a normal allele, and she has one of each. Her partner has two normal alleles. So everything depends on which allele Ana passes on.",
+          "c": "Not quite. This is the chance of a recessive trait when both parents carry it. Here one copy is enough to show. Who has a copy?",
+          "d": "Not quite. That would be right if both of Ana’s alleles were for the streak. What did she get from her father?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "1c.genotype_vs_phenotype",
+    "1c.blended_heterozygote",
+    "1c.both_alleles_shown",
+    "1c.penetrance_vs_expressivity"
+  ]
+}

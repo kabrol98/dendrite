@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.skin",
+  "category": "3B",
+  "topic": "skin",
+  "title": "How deep does it go?",
+  "minutes": 8,
+  "goal": "Use the depth of something in the skin to predict whether it bleeds, how long it lasts and how it gets rid of heat.",
+  "mix_up": "Treating the skin as one living sheet. Its surface is dead and has no blood supply. Blood vessels and sweat glands lie in the layer below.",
+  "conventions": [
+    "Depths and times in the examples are rough. They differ a lot from one part of the body to another."
+  ],
+  "sources": [
+    {
+      "id": "os_ap_5_1",
+      "title": "Anatomy and Physiology 2e, 5.1 Layers of the Skin",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin"
+    },
+    {
+      "id": "os_ap_5_3",
+      "title": "Anatomy and Physiology 2e, 5.3 Functions of the Integumentary System",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-3-functions-of-the-integumentary-system"
+    },
+    {
+      "id": "os_ap_24_6",
+      "title": "Anatomy and Physiology 2e, 24.6 Energy and Heat Balance",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-6-energy-and-heat-balance"
+    },
+    {
+      "id": "os_ap_5_2",
+      "title": "Anatomy and Physiology 2e, 5.2 Accessory Structures of the Skin",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-2-accessory-structures-of-the-skin"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.skin.claim.layers",
+      "text": "The epidermis is made of closely packed cells. The dermis below it is connective tissue that holds blood vessels, sweat glands and hair follicles.",
+      "sources": [
+        "os_ap_5_1"
+      ]
+    },
+    {
+      "id": "lesson.skin.claim.renewal",
+      "text": "Cells divide in the deepest layer of the epidermis, and older cells are pushed toward the surface.",
+      "sources": [
+        "os_ap_5_1"
+      ]
+    },
+    {
+      "id": "lesson.skin.claim.dead_top",
+      "text": "Cells in the top layer are dead and are shed all the time. That layer is replaced in about four weeks.",
+      "sources": [
+        "os_ap_5_1"
+      ]
+    },
+    {
+      "id": "lesson.skin.claim.no_blood",
+      "text": "The epidermis has no blood vessels of its own.",
+      "sources": [
+        "os_ap_5_1"
+      ]
+    },
+    {
+      "id": "lesson.skin.claim.heat",
+      "text": "When the body is hot, arterioles in the dermis widen, so blood brings more heat to the skin, and sweat glands release sweat.",
+      "sources": [
+        "os_ap_5_3"
+      ]
+    },
+    {
+      "id": "lesson.skin.claim.flow",
+      "text": "Heat flows from warmer to cooler. Evaporating sweat also takes heat from the skin.",
+      "sources": [
+        "os_ap_24_6"
+      ]
+    },
+    {
+      "id": "lesson.skin.claim.nail",
+      "text": "A nail is made of packed dead cells. It grows from dividing cells at its root.",
+      "sources": [
+        "os_ap_5_2"
+      ]
+    },
+    {
+      "id": "lesson.skin.claim.glands",
+      "text": "The sweat glands that cool the body are coiled glands in the dermis.",
+      "sources": [
+        "os_ap_5_2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Two layers, one blood supply",
+      "teach": [
+        "Skin has two main layers. On the outside is the epidermis, a stack of tightly packed cells. Below it is the thicker dermis, a mesh of fibers that holds the blood vessels, hair roots and sweat glands.",
+        "The epidermis has no blood vessels. Oxygen and food reach its cells by diffusing up from the dermis, so only the deeper cells are well fed."
+      ],
+      "claims": [
+        "lesson.skin.claim.layers",
+        "lesson.skin.claim.no_blood"
+      ],
+      "question": {
+        "id": "lesson.skin.growing_in_a_dish",
+        "prompt": "A lab grows a sheet of epidermis on a thin membrane. Liquid food touches only the underside. The sheet keeps getting thicker. Which living cells run short of food first?",
+        "options": {
+          "a": "The ones at the bottom, which are crushed by the rest",
+          "b": "The ones at the top, farthest from the liquid",
+          "c": "All of them equally, because food spreads through the sheet",
+          "d": "None of them, because epidermis makes its own food"
+        },
+        "key": "b",
+        "hint": "There are no blood vessels in the sheet. Which way does the food have to travel?",
+        "replies": {
+          "a": "Not quite. The bottom cells carry the others. But where are they compared with the food?",
+          "b": "Yes. Food has to diffuse through every layer below them. In your skin it works the same way, with the blood vessels of the dermis in place of the dish.",
+          "c": "Not quite. Food does spread, but it has to travel, and cells use it on the way. Which cells does it reach last?",
+          "d": "Not quite. Skin cells can’t make their own food from light as a leaf does. Where does their food come from in the dish?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "A slow conveyor belt",
+      "teach": [
+        "Cells at the very bottom of the epidermis keep dividing. Each new cell pushes the older ones up. As they move away from the blood supply, they fill with a tough protein, keratin, and die. The flat dead cells form the top layer, and they flake off.",
+        "So a stain in those rising cells travels up with them and is lost. The dermis isn’t on this conveyor belt."
+      ],
+      "worked_example": [
+        "A dye stains the dead top layer of your hand. When will the last of it be gone?",
+        "Where is the dye? In the top layer, so it is on the conveyor belt.",
+        "That layer is replaced in about 4 weeks.",
+        "So the stain fades over that time, without any washing. New cells from below arrive clean."
+      ],
+      "claims": [
+        "lesson.skin.claim.renewal",
+        "lesson.skin.claim.dead_top",
+        "lesson.skin.claim.layers"
+      ],
+      "question": {
+        "id": "lesson.skin.mark_at_the_base",
+        "prompt": "A harmless label is put into the dividing cells at the base of the epidermis, for a single day. A small skin sample is taken every few days after that. What do the samples show?",
+        "options": {
+          "a": "The label stays at the base, because those cells never move",
+          "b": "The label shows at the surface on the first day, and then sinks",
+          "c": "Labeled cells sink into the dermis and stay there for years",
+          "d": "Labeled cells show up higher and higher, and then are shed"
+        },
+        "key": "d",
+        "hint": "Where are the labeled cells on day 1, and what pushes on them after that?",
+        "replies": {
+          "a": "Not quite. Some dividing cells do stay. But what happens to the new cells they make that day?",
+          "b": "Not quite. Where were the labeled cells on the first day? Follow the conveyor belt from there.",
+          "c": "Not quite. Cells made at the base do move. But which way are they pushed?",
+          "d": "Yes. Cells made on that day are pushed up by the ones made after them. They reach the surface as dead cells and flake off."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Work out the depth",
+      "teach": [
+        "You can now judge depth without a microscope. Ask two things. Did it bleed? Then it reached the dermis. Does a stain made once last for months? Then it lies below the conveyor belt."
+      ],
+      "claims": [
+        "lesson.skin.claim.layers",
+        "lesson.skin.claim.no_blood",
+        "lesson.skin.claim.dead_top",
+        "lesson.skin.claim.renewal"
+      ],
+      "question": {
+        "id": "lesson.skin.three_needles",
+        "scenario": "To tell young pigs apart, a researcher puts a harmless ink into the skin of three of them. There, the epidermis is 0.08 mm thick. Each needle is set to a different depth.",
+        "table": {
+          "columns": [
+            "Pig",
+            "When the needle went in",
+            "Ink after 3 months"
+          ],
+          "rows": [
+            [
+              "1",
+              "No blood",
+              "Gone"
+            ],
+            [
+              "2",
+              "A little blood",
+              "Still clear"
+            ],
+            [
+              "3",
+              "A little blood",
+              "Still clear"
+            ]
+          ]
+        },
+        "prompt": "Later it turns out that one of these needles went in only 0.03 mm. Which pig was it, and why did the ink behave as it did?",
+        "options": {
+          "a": "Pig 3, because a shallow needle tears the vessels at the surface",
+          "b": "Pig 1, because blood in the dermis carried the ink away",
+          "c": "Pig 2, because shallow ink stays close to the surface and looks clear",
+          "d": "Pig 1, because the cells holding the ink moved up and were shed"
+        },
+        "key": "d",
+        "hint": "Use the blood column to find the layer. Then use what happens to cells in that layer.",
+        "replies": {
+          "a": "Not quite. Are there blood vessels at the surface? Go back to which layer holds them.",
+          "b": "Not quite. Where do the blood vessels lie? How deep would this needle have had to go to reach them?",
+          "c": "Not quite. Shallow ink may look sharp at first. But where do the cells of the epidermis go within a few weeks?",
+          "d": "Yes. At 0.03 mm, the needle stayed in the epidermis, where the ink rides up with the cells. That also fits with no blood. In pigs 2 and 3 the ink lies in the dermis, which isn’t shed."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Cooling starts below",
+      "teach": [
+        "Both ways of losing extra heat depend on the dermis. Its arterioles widen, so warm blood flows close to the surface, and heat passes from the skin to the air. Its sweat glands send water to the surface, and as the water evaporates it takes heat with it.",
+        "Keep one rule in mind. On its own, heat flows only from a warmer place to a cooler one."
+      ],
+      "claims": [
+        "lesson.skin.claim.heat",
+        "lesson.skin.claim.flow",
+        "lesson.skin.claim.layers"
+      ],
+      "question": {
+        "id": "lesson.skin.hotter_than_skin",
+        "prompt": "A person rests in the shade on a dry, windy day. The air is 43 °C, and their skin is at 36 °C. Which process can still carry heat out of the body?",
+        "options": {
+          "a": "Evaporation of sweat from the surface of the skin",
+          "b": "Passing heat straight from the warm skin to the air",
+          "c": "None, because the air is hotter than the skin",
+          "d": "Widening the arterioles, with no sweating at all"
+        },
+        "key": "a",
+        "hint": "Take the two ways one at a time. Which of them needs the air to be cooler than the skin?",
+        "replies": {
+          "a": "Yes. Turning water into vapor takes heat from the skin, even when the air is hotter. Passing heat to the air works in reverse here: the air warms the skin.",
+          "b": "Not quite. Which is warmer here, the skin or the air? So which way does heat flow between them?",
+          "c": "Not quite. That rules out one of the two ways. Does the other one depend on the air being cooler?",
+          "d": "Not quite. This brings blood near the surface. But with no sweat, what would happen to the blood’s temperature beside hotter air?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "The epidermis has no blood vessels. It is fed from the dermis below.",
+    "Epidermal cells are made at the base, pushed up, filled with keratin and shed.",
+    "Blood vessels and sweat glands lie in the dermis, and so does ink that lasts.",
+    "Warm skin passes heat to the air only if the air is cooler. Evaporation can carry heat away even when it isn’t."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.skin.claim.glands",
+        "lesson.skin.claim.heat",
+        "lesson.skin.claim.layers"
+      ],
+      "question": {
+        "id": "lesson.skin.new_epidermis_only",
+        "scenario": "A deep burn has destroyed a patch of both layers of someone’s skin. Surgeons cover it with a thin sheet of epidermis grown in a lab from the person’s own cells. The sheet takes hold and goes on renewing itself.",
+        "prompt": "Which job is the patch least able to do a year later?",
+        "options": {
+          "a": "Shedding dead cells from its surface",
+          "b": "Covering the wound with a layer of keratin",
+          "c": "Sweating when the person gets hot",
+          "d": "Making new cells to replace old ones"
+        },
+        "key": "c",
+        "hint": "Sort the four jobs by layer. Which layer was never replaced?",
+        "replies": {
+          "a": "Not quite. The sheet goes on renewing itself. Which layer does shedding belong to?",
+          "b": "Not quite. Cells of the epidermis make keratin. Was the epidermis replaced?",
+          "c": "Yes. Sweat glands lie in the dermis, which was destroyed here. The new sheet is only epidermis, so the patch has its covering back but not its glands.",
+          "d": "Not quite. New cells are made at the base of the epidermis. Was that part of the sheet?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.skin.claim.nail",
+        "lesson.skin.claim.renewal"
+      ],
+      "question": {
+        "id": "lesson.skin.groove_in_a_nail",
+        "scenario": "A nail is a plate of dead cells, pushed out from living cells at its root. A hit on the root can leave a groove that moves with the nail. This nail grows 3 mm a month, and its groove is now 7.5 mm from the root.",
+        "prompt": "When was the root hit, and will the groove fill in where it is?",
+        "options": {
+          "a": "About 4.5 months ago, and it won’t fill in",
+          "b": "About 2.5 months ago, and it won’t fill in",
+          "c": "About 2.5 months ago, and it will fill in slowly",
+          "d": "About 4.5 months ago, and it will fill in slowly"
+        },
+        "key": "b",
+        "hint": "The groove has moved 7.5 mm since it was made. Then ask whether the nail plate is living or dead.",
+        "replies": {
+          "a": "Not quite. Write the units beside each number: millimeters, and millimeters per month. How do you combine them to get months?",
+          "b": "Yes. 7.5 ÷ 3 = 2.5 months. The groove is in dead cells, so it can’t be repaired. It moves along until it is cut off, like a stain in the top layer of skin.",
+          "c": "Not quite. Think about how the nail plate is made. Which cells could add new material where the groove is now?",
+          "d": "Not quite. Follow one piece of nail from the root outward. How long does each millimeter take, and is that piece alive?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "3b.skin_layers",
+    "3b.skin_waterproof_protein",
+    "3b.skin_pigment_cell"
+  ]
+}

@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.bacterial_growth",
+  "category": "2B",
+  "topic": "bacterial_growth",
+  "title": "Is the culture speeding up?",
+  "minutes": 9,
+  "goal": "Read cell counts from a bacterial culture and say how fast the cells are dividing, and why a count rises or stays flat.",
+  "mix_up": "Thinking that a steeper rise means that each cell divides faster, and that a flat count means that nothing is happening.",
+  "conventions": [
+    "“Doubling time” here is how long the whole population takes to double. Take it that all the growing cells in one culture divide at about the same pace.",
+    "Real cultures grow less evenly than these."
+  ],
+  "sources": [
+    {
+      "id": "os_bio_10_5",
+      "title": "Biology 2e, 10.5 Prokaryotic Cell Division",
+      "url": "https://openstax.org/books/biology-2e/pages/10-5-prokaryotic-cell-division"
+    },
+    {
+      "id": "lt_growth",
+      "title": "Microbiology, 9.1: How Microbes Grow (LibreTexts)",
+      "url": "https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(OpenStax)/09%3A_Microbial_Growth/9.01%3A_How_Microbes_Grow"
+    },
+    {
+      "id": "wp_growth",
+      "title": "Bacterial growth (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Bacterial_growth"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.bacterial_growth.claim.fission",
+      "text": "A bacterium divides by binary fission into two cells.",
+      "sources": [
+        "os_bio_10_5"
+      ]
+    },
+    {
+      "id": "lesson.bacterial_growth.claim.doubling",
+      "text": "The doubling time is how long a population takes to double. During steady growth it stays constant, so the number of new cells per minute grows with the population.",
+      "sources": [
+        "lt_growth",
+        "wp_growth"
+      ]
+    },
+    {
+      "id": "lesson.bacterial_growth.claim.powers",
+      "text": "After n doublings, a population is 2ⁿ times as large, if no cells die.",
+      "sources": [
+        "lt_growth",
+        "wp_growth"
+      ]
+    },
+    {
+      "id": "lesson.bacterial_growth.claim.lag",
+      "text": "In the lag phase, the count stays flat while cells grow and make the proteins they need in the new broth.",
+      "sources": [
+        "lt_growth",
+        "wp_growth"
+      ]
+    },
+    {
+      "id": "lesson.bacterial_growth.claim.stationary",
+      "text": "In the stationary phase, nutrients run down and waste builds up. The number of living cells stays level because about as many die as are formed.",
+      "sources": [
+        "lt_growth",
+        "wp_growth"
+      ]
+    },
+    {
+      "id": "lesson.bacterial_growth.claim.drugs",
+      "text": "Drugs that block the making of the cell wall work best in the log phase, and less well in the stationary phase, when cells make little wall.",
+      "sources": [
+        "lt_growth",
+        "wp_growth"
+      ]
+    },
+    {
+      "id": "lesson.bacterial_growth.claim.continuous",
+      "text": "If fresh broth flows in and culture flows out at the same rate, bacteria can be kept in the log phase.",
+      "sources": [
+        "lt_growth",
+        "wp_growth"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "data",
+      "title": "More cells, same pace",
+      "teach": [
+        "A bacterium grows, copies its DNA and splits in two. In good conditions, this takes about the same time again and again. But each round starts with twice as many cells as the last one, so each round adds twice as many.",
+        "So on a plain graph, the line bends upward more and more steeply. To see what one cell is doing, ask how long the whole count takes to double."
+      ],
+      "claims": [
+        "lesson.bacterial_growth.claim.fission",
+        "lesson.bacterial_growth.claim.doubling"
+      ],
+      "question": {
+        "id": "lesson.bacterial_growth.steeper_line",
+        "scenario": "A culture is counted every 30 minutes. No cells die.",
+        "table": {
+          "columns": [
+            "Time",
+            "Cells",
+            "Added since the last count"
+          ],
+          "rows": [
+            [
+              "0 min",
+              "1,000",
+              "–"
+            ],
+            [
+              "30 min",
+              "2,000",
+              "1,000"
+            ],
+            [
+              "60 min",
+              "4,000",
+              "2,000"
+            ],
+            [
+              "90 min",
+              "8,000",
+              "4,000"
+            ]
+          ]
+        },
+        "prompt": "What changed between the first half hour and the last?",
+        "options": {
+          "a": "Fewer cells died, and the pace of division rose",
+          "b": "There were more cells, each dividing at the same pace",
+          "c": "Each cell split into more than two at a time",
+          "d": "Each cell divided about four times as fast"
+        },
+        "key": "b",
+        "hint": "Compare the time it takes to double at the start with the time at the end.",
+        "replies": {
+          "a": "Not quite. The scenario says that no cells die. Look at how long each doubling takes.",
+          "b": "Yes. The count doubles every 30 minutes, from start to finish. The last half hour adds more because 4,000 cells are dividing instead of 1,000. A steeper line can come from a larger crowd working at the same speed.",
+          "c": "Not quite. Fission gives two cells each time. Could that alone make 4,000 new cells, if enough cells were present?",
+          "d": "Not quite. The last half hour did add four times as many cells. But how many cells were there to divide at the start of it?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Count the doublings",
+      "teach": [
+        "You rarely get counts at exactly the right moments. But from any two counts you can find the number of doublings between them. Divide the later count by the earlier one, and ask how many times you must multiply 2 by itself to get that.",
+        "Then share out the time. Keep two numbers apart: how many times larger the culture is, and how many doublings that took."
+      ],
+      "worked_example": [
+        "A culture goes from 200,000 to 3,200,000 cells in 100 minutes of steady growth. What is its doubling time?",
+        "How many times larger is it? 3,200,000 ÷ 200,000 = 16.",
+        "How many doublings is that? 2 × 2 × 2 × 2 = 16, so 4 doublings.",
+        "100 minutes ÷ 4 = 25 minutes for each.",
+        "Dividing 100 by 16 would be wrong, because 16 is how much larger the culture is, not how many doublings it took."
+      ],
+      "claims": [
+        "lesson.bacterial_growth.claim.powers",
+        "lesson.bacterial_growth.claim.doubling"
+      ],
+      "question": {
+        "id": "lesson.bacterial_growth.doubling_time_from_counts",
+        "prompt": "Another culture goes from 50,000 to 400,000 cells in 135 minutes of steady growth. No cells die. What is its doubling time?",
+        "options": {
+          "a": "About 17 minutes",
+          "b": "About 34 minutes",
+          "c": "About 45 minutes",
+          "d": "About 68 minutes"
+        },
+        "key": "c",
+        "hint": "How many times larger is it? How many doublings does that take?",
+        "replies": {
+          "a": "Not quite. 135 ÷ 8 is about 17. The culture did become 8 times larger, but did that take 8 doublings?",
+          "b": "Not quite. This shares the time among 4 doublings. Did you count the starting number as one of them?",
+          "c": "Yes. 400,000 ÷ 50,000 = 8, and 8 = 2 × 2 × 2, so there were 3 doublings. 135 ÷ 3 = 45 minutes. Check it forward: 50, 100, 200, then 400 thousand.",
+          "d": "Not quite. This shares the time between 2 doublings, which would make the culture only 4 times larger. How much larger did it get?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "A smaller start is only a later start",
+      "teach": [
+        "Two cultures can have the same doubling time and still hold very different numbers. The one that starts with fewer cells follows the same curve, just later. It is behind by the number of doublings it needs to reach the other's starting count.",
+        "New cultures also have a lag phase. The count stays flat while cells adjust to the new broth and build the proteins they need there. They are busy, but they aren't dividing yet."
+      ],
+      "claims": [
+        "lesson.bacterial_growth.claim.powers",
+        "lesson.bacterial_growth.claim.lag",
+        "lesson.bacterial_growth.claim.doubling"
+      ],
+      "question": {
+        "id": "lesson.bacterial_growth.catching_up",
+        "prompt": "Two flasks of the same bacteria get the same broth. Flask 1 starts with 8,000 cells and flask 2 with 1,000. Both have a lag of 1 hour and then double every 30 minutes. How much later does flask 2 reach one million cells?",
+        "options": {
+          "a": "30 minutes later",
+          "b": "90 minutes later",
+          "c": "150 minutes later",
+          "d": "240 minutes later"
+        },
+        "key": "b",
+        "hint": "How many doublings take flask 2 to where flask 1 began? What does the lag do to the difference?",
+        "replies": {
+          "a": "Not quite. One doubling would take flask 2 from 1,000 to 2,000. Is that where flask 1 started?",
+          "b": "Yes. From 1,000 to 8,000 is 3 doublings, and 3 × 30 = 90 minutes. Both flasks wait out the same lag, so it cancels. Starting with 8 times fewer cells costs only 3 doublings, whatever count you are waiting for.",
+          "c": "Not quite. This adds the 1 hour of lag to the difference. But both flasks have that lag. Does it put one of them further behind?",
+          "d": "Not quite. This treats 8 times fewer cells as 8 doublings. Write out the counts: 1,000, 2,000, and so on, until you reach 8,000."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "What a flat line can hide",
+      "teach": [
+        "While a culture doubles steadily, it is in the log phase. But no flask can feed it forever. Nutrients run down and waste builds up, so division slows and more cells die. When as many die as are formed, the count of living cells stays level. This is the stationary phase.",
+        "So a count can be flat for two quite different reasons. In the lag phase, almost no cells are being added. In the stationary phase, cells are added and lost in equal numbers. The living count alone can't tell you which one you have."
+      ],
+      "claims": [
+        "lesson.bacterial_growth.claim.stationary",
+        "lesson.bacterial_growth.claim.lag"
+      ],
+      "question": {
+        "id": "lesson.bacterial_growth.dead_cells_counted_too",
+        "scenario": "A flask is sampled twice. Dead cells stay whole, so they can still be counted under a microscope.",
+        "table": {
+          "columns": [
+            "Time",
+            "Living cells",
+            "Living and dead cells together"
+          ],
+          "rows": [
+            [
+              "10 hours",
+              "4.0 billion",
+              "5.0 billion"
+            ],
+            [
+              "12 hours",
+              "4.0 billion",
+              "5.6 billion"
+            ]
+          ]
+        },
+        "prompt": "What happened between 10 and 12 hours?",
+        "options": {
+          "a": "0.6 billion cells formed, and no cells died",
+          "b": "0.6 billion cells formed, and as many died",
+          "c": "No cells divided, and 0.6 billion cells died",
+          "d": "No cells divided, and no cells died"
+        },
+        "key": "b",
+        "hint": "Use the last column. How did the total change, and what must that mean if the living count didn't?",
+        "replies": {
+          "a": "Not quite. If cells formed and none died, what would the living count have done? Compare it at the two times.",
+          "b": "Yes. The total rose by 0.6 billion, so that many new cells formed. The living count stayed at 4.0 billion, so just as many cells must have died. The flat line hides both.",
+          "c": "Not quite. If cells only died, what would happen to the living count? Compare it at the two times.",
+          "d": "Not quite. That would leave both columns the same. Did the total change?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "In steady growth, the doubling time stays the same. The line gets steeper because more cells are dividing.",
+    "To find the doubling time, count the doublings between two counts and divide the time by them.",
+    "Starting with fewer cells delays a culture by a few doublings. It doesn't slow it.",
+    "A flat count can mean few divisions, as in the lag phase, or divisions matched by losses."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.bacterial_growth.claim.continuous",
+        "lesson.bacterial_growth.claim.stationary",
+        "lesson.bacterial_growth.claim.doubling"
+      ],
+      "question": {
+        "id": "lesson.bacterial_growth.the_dripping_tank",
+        "scenario": "Fresh, sterile broth drips into a tank of bacteria day and night. The mixed contents run out at the same rate, so the volume stays the same. For a week, the tank holds a steady 2 billion living cells per mL.",
+        "prompt": "What are the bacteria in the tank doing?",
+        "options": {
+          "a": "Dying as fast as they divide, because their food has run out",
+          "b": "Resting, because a flat count means that division has stopped",
+          "c": "Dividing faster each day, because fresh broth keeps coming",
+          "d": "Dividing just fast enough to replace the cells that are lost"
+        },
+        "key": "d",
+        "hint": "If the cells stopped dividing, what would the outflow do to the count?",
+        "replies": {
+          "a": "Not quite. That happens in a closed flask. What is different about the food here, and where do the missing cells go?",
+          "b": "Not quite. Suppose that they did rest. The outflow would still carry cells away. What would happen to the count over the week?",
+          "c": "Not quite. Fresh broth does keep them dividing. If they sped up each day while the outflow stayed the same, what would the count do?",
+          "d": "Yes. Cells are washed out all the time, and a few may die. So a steady count means that new ones form at the same rate. Fresh broth keeps them growing. The count is flat, but this isn't the stationary phase of a closed flask."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.bacterial_growth.claim.drugs",
+        "lesson.bacterial_growth.claim.stationary"
+      ],
+      "question": {
+        "id": "lesson.bacterial_growth.drug_on_two_flasks",
+        "scenario": "A drug kills bacteria only while they are building new cell wall. Two flasks hold the same strain. Flask 1 has few cells and is in the log phase. Flask 2 has 1,000 times as many and is in the stationary phase, where division has slowed.",
+        "prompt": "The drug is brought to the same concentration in both. Where does it kill the larger share of the cells in the next hour?",
+        "options": {
+          "a": "In flask 1, because more of its cells are building wall",
+          "b": "In flask 2, because more cells means more targets",
+          "c": "In both the same, because the strain and concentration are the same",
+          "d": "In flask 2, because those cells are already weak"
+        },
+        "key": "a",
+        "hint": "In which flask is a larger share of the cells growing and splitting?",
+        "replies": {
+          "a": "Yes. Cells in the log phase grow and split all the time, and each needs new wall. In flask 2, division has slowed, so most cells make little wall and escape. What the cells are doing matters more than how many there are.",
+          "b": "Not quite. More cells could mean more deaths in total. But the question asks for the share. What must a cell be doing for the drug to kill it?",
+          "c": "Not quite. Those do match. What differs is the phase of growth. Does that change what the drug needs in order to work?",
+          "d": "Not quite. They may be short of food. But this drug acts only on wall that is being built. How much of that is going on there?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "2b.bacterial_division",
+    "2b.growth_curve_phases",
+    "2b.resistance_by_selection",
+    "2b.oxygen_needs",
+    "2b.survival_structure"
+  ]
+}

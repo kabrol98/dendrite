@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.gases",
+  "category": "4B",
+  "topic": "gases",
+  "title": "Before you predict, ask what is held fixed",
+  "minutes": 8,
+  "goal": "Predict what a gas does when it is heated, squeezed or let out, by asking what can change and what the molecules do.",
+  "mix_up": "Using a rule such as “hotter means more pressure” without checking what is held fixed: the volume, the pressure, the temperature or the amount of gas.",
+  "conventions": [
+    "The gases here are ideal: their molecules take up no space of their own and don't attract each other."
+  ],
+  "sources": [
+    {
+      "id": "os_chem_9_5",
+      "title": "Chemistry 2e, 9.5 The Kinetic-Molecular Theory",
+      "url": "https://openstax.org/books/chemistry-2e/pages/9-5-the-kinetic-molecular-theory"
+    },
+    {
+      "id": "os_chem_9_6",
+      "title": "Chemistry 2e, 9.6 Non-Ideal Gas Behavior",
+      "url": "https://openstax.org/books/chemistry-2e/pages/9-6-non-ideal-gas-behavior"
+    },
+    {
+      "id": "os_chem_9_2",
+      "title": "Chemistry 2e, 9.2 Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law",
+      "url": "https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.gases.claim.hits",
+      "text": "Gas pressure comes from molecules hitting the walls. It depends on how often they hit each bit of wall and how hard.",
+      "sources": [
+        "os_chem_9_5"
+      ]
+    },
+    {
+      "id": "lesson.gases.claim.temperature",
+      "text": "The average kinetic energy of gas molecules is proportional to the kelvin temperature. At a higher temperature they are faster on average.",
+      "sources": [
+        "os_chem_9_5"
+      ]
+    },
+    {
+      "id": "lesson.gases.claim.squeeze",
+      "text": "At a fixed temperature and amount of gas, a smaller volume means more frequent hits on the walls, and so a higher pressure.",
+      "sources": [
+        "os_chem_9_5"
+      ]
+    },
+    {
+      "id": "lesson.gases.claim.expand",
+      "text": "When a fixed amount of gas is heated at a fixed pressure, its volume grows. Its molecules hit harder, but each bit of wall is hit less often.",
+      "sources": [
+        "os_chem_9_5"
+      ]
+    },
+    {
+      "id": "lesson.gases.claim.ideal_law",
+      "text": "For an ideal gas, PV = nRT, with the temperature in kelvins.",
+      "sources": [
+        "os_chem_9_6",
+        "os_chem_9_2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Pressure is hits on a wall",
+      "teach": [
+        "A gas is mostly empty space with molecules flying through it. Each time one bounces off a wall, it gives the wall a tiny push. All those pushes together are the pressure.",
+        "So only two things matter: how often the molecules hit each bit of wall, and how hard. How hard depends on their speed, and for a given gas the average speed depends only on temperature."
+      ],
+      "claims": [
+        "lesson.gases.claim.hits",
+        "lesson.gases.claim.temperature",
+        "lesson.gases.claim.squeeze"
+      ],
+      "question": {
+        "id": "lesson.gases.why_squeezing_works",
+        "prompt": "A sealed sample of gas is slowly squeezed into half the space. Heat leaks out as it goes, so its temperature stays the same. The pressure rises. What are the molecules doing differently?",
+        "options": {
+          "a": "They hit each bit of wall more often, but no harder",
+          "b": "They hit each bit of wall both harder and more often",
+          "c": "They move faster, so each hit on the wall is harder",
+          "d": "They push each other apart, which presses on the wall"
+        },
+        "key": "a",
+        "hint": "Take the two things one at a time. Has the speed of the molecules changed? Has the space they cross changed?",
+        "replies": {
+          "a": "Yes. The temperature is the same, so the average speed is the same and so is the push of a typical hit. There is half the space, so each bit of wall gets hit about twice as often.",
+          "b": "Not quite. This counts two changes. Check each one against the question. What sets how hard the molecules hit, and what sets how often?",
+          "c": "Not quite. Faster molecules would do that. But what does the question say about the temperature, and what does that tell you about their speed?",
+          "d": "Not quite. In a gas like this, molecules hardly push on each other at all. Look at what happens at the wall."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Heat it, and see what gives",
+      "teach": [
+        "Now heat a sealed gas. Its molecules hit harder. What comes next depends on the container.",
+        "If the walls can't move, the volume is fixed and the pressure goes up. But suppose one wall is a very light piston that slides freely, with steady outside air pressing on it. As soon as the gas presses harder, the piston moves out. It stops when the two sides press equally again."
+      ],
+      "claims": [
+        "lesson.gases.claim.expand",
+        "lesson.gases.claim.hits",
+        "lesson.gases.claim.temperature"
+      ],
+      "question": {
+        "id": "lesson.gases.heated_under_a_piston",
+        "prompt": "A sealed gas is heated slowly under a very light piston that slides freely. The air outside presses on it steadily. Compare the gas before and after, once the piston has stopped again.",
+        "options": {
+          "a": "The pressure is higher, because the molecules hit harder",
+          "b": "The pressure is lower, because the gas has more space",
+          "c": "The pressure is the same, because the molecules hit as hard as before",
+          "d": "The pressure is the same, because harder hits come less often"
+        },
+        "key": "d",
+        "hint": "What makes the piston stop? Then ask what has happened to how hard and how often the molecules hit.",
+        "replies": {
+          "a": "Not quite. They do hit harder. But what did the piston do about that, and when did it stop moving?",
+          "b": "Not quite. More space does mean fewer hits. But something else changed too. What has to be true for the piston to stand still?",
+          "c": "Not quite. Check the reason against the question. The gas was heated. What does that do to the speed of its molecules?",
+          "d": "Yes. The piston stops only when the gas presses as hard as the outside does, the same as at the start. The hits are harder, but in the larger space each bit of wall gets fewer of them."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "One equation, changed step by step",
+      "teach": [
+        "PV = nRT holds all of this: pressure, volume, amount of gas (n) and temperature in kelvins. R never changes. So you can start from the old value and multiply by one factor for each thing that changed.",
+        "For each factor, ask if the change should make your answer larger or smaller. That tells you which number goes on top."
+      ],
+      "worked_example": [
+        "A soft, sealed bag holds 0.60 L of air at 1.0 atm and 300 K. It is carried up a mountain, where it is 0.75 atm and 270 K. What is its volume there?",
+        "Lower pressure lets it swell, so this factor is above 1: 1.0 ÷ 0.75.",
+        "Colder air takes up less space, so this factor is below 1: 270 ÷ 300.",
+        "Volume: 0.60 × (1.0 ÷ 0.75) × (270 ÷ 300) = 0.72 L.",
+        "The bag is sealed, so the amount of air gives no factor."
+      ],
+      "claims": [
+        "lesson.gases.claim.ideal_law"
+      ],
+      "question": {
+        "id": "lesson.gases.tank_partly_emptied",
+        "prompt": "A rigid tank holds gas at 1000 kPa and 300 K. One third of the gas is let out. The tank is then closed and warmed to 360 K. What does its gauge read now? (It counts from zero pressure.)",
+        "options": {
+          "a": "400 kPa",
+          "b": "670 kPa",
+          "c": "800 kPa",
+          "d": "1200 kPa"
+        },
+        "key": "c",
+        "hint": "Two things changed. Find a factor for each, and check whether it should be above or below 1.",
+        "replies": {
+          "a": "Not quite. This keeps one third of the gas. Read again what was let out. How much is still inside?",
+          "b": "Not quite. This accounts for the gas that was let out. What else changed after that?",
+          "c": "Yes. Two thirds of the gas is left, which lowers the pressure: 1000 × ⅔. The warming raises it: × 360/300. Together that is 1000 × ⅔ × 1.2 = 800 kPa. The volume gives no factor, because the tank is rigid.",
+          "d": "Not quite. This accounts for the warming. But is all of the gas still there?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "When nothing seems to happen",
+      "teach": [
+        "A reading that stays the same is a clue too. If a gas gets hotter, its molecules do hit harder. So if the pressure hasn't risen, something must have made the hits less frequent.",
+        "There are only two ways to do that: give the molecules more space, or have fewer molecules."
+      ],
+      "claims": [
+        "lesson.gases.claim.ideal_law",
+        "lesson.gases.claim.hits"
+      ],
+      "question": {
+        "id": "lesson.gases.three_cylinders",
+        "scenario": "Three cylinders each start with the same gas at 300 K. All three are heated to 400 K. Their pressure and volume are measured before and after.",
+        "table": {
+          "columns": [
+            "Cylinder",
+            "Pressure",
+            "Volume"
+          ],
+          "rows": [
+            [
+              "A",
+              "1.2 atm, then 1.6 atm",
+              "3.0 L, then 3.0 L"
+            ],
+            [
+              "B",
+              "1.2 atm, then 1.2 atm",
+              "3.0 L, then 4.0 L"
+            ],
+            [
+              "C",
+              "1.2 atm, then 1.2 atm",
+              "3.0 L, then 3.0 L"
+            ]
+          ]
+        },
+        "prompt": "What must have happened in cylinder C?",
+        "options": {
+          "a": "A quarter of its gas escaped",
+          "b": "Its piston slid outward",
+          "c": "Its molecules didn't speed up",
+          "d": "A third of its gas escaped"
+        },
+        "key": "a",
+        "hint": "Go through the four quantities for C: pressure, volume, temperature, amount. Which one is left to change?",
+        "replies": {
+          "a": "Yes. At 400 K, the same pressure in the same volume takes only 300/400 of the molecules. So three quarters are left. A and B kept all of their gas: in A the pressure rose, and in B the volume did.",
+          "b": "Not quite. That would give the gas more space. Compare the two volumes for C.",
+          "c": "Not quite. All three cylinders are at 400 K now. What does that say about the molecules?",
+          "d": "Not quite. This uses the rise in temperature, which is a third. Test it: with two thirds of the molecules at 400 K, would the pressure still be 1.2 atm?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Pressure is how often molecules hit each bit of wall, and how hard.",
+    "Temperature sets how hard. Space and the number of molecules set how often, together with speed.",
+    "Before using any gas rule, list what is fixed: volume, pressure, temperature, amount.",
+    "With PV = nRT, multiply the old value by one factor for each change. Use kelvins.",
+    "If a gas gets hotter and its pressure doesn't rise, it got more space or lost molecules."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.gases.claim.hits",
+        "lesson.gases.claim.temperature"
+      ],
+      "question": {
+        "id": "lesson.gases.jar_from_the_oven",
+        "prompt": "An open glass jar of dry air is warmed in an oven. A thin metal lid is then screwed on tightly. The air around the jar stays at the same temperature and pressure. As the jar cools, the lid starts to bend inward. Why?",
+        "options": {
+          "a": "The cooling air inside pulls the lid toward it",
+          "b": "The air outside presses harder on the lid than before",
+          "c": "There are fewer molecules in the jar than when it was closed",
+          "d": "The molecules inside now hit the lid less hard and less often"
+        },
+        "key": "d",
+        "hint": "Two sets of molecules hit the lid, one on each side. For which set has something changed since the lid went on?",
+        "replies": {
+          "a": "Not quite. Molecules of a gas bounce off a lid. Can bouncing off something pull it closer? Look at both sides of the lid.",
+          "b": "Not quite. The outside air does the bending. But nothing about it has changed. What has changed on the other side of the lid?",
+          "c": "Not quite. Some air did leave while the jar was open and warm. But what about after the lid went on?",
+          "d": "Yes. Until the lid moves, the amount of air and the space are fixed. So cooling lowers the pressure: slower molecules hit more gently and come around less often. The steady push from outside then wins. Nothing pulls the lid."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.gases.claim.hits",
+        "lesson.gases.claim.temperature",
+        "lesson.gases.claim.ideal_law"
+      ],
+      "question": {
+        "id": "lesson.gases.cold_room_to_warm_room",
+        "prompt": "A sealed cylinder of gas is carried from a cold room to a warm room. Its piston is pushed in until the gas takes up half the space, and is held there. Once the gas is as warm as the room, how does its pressure compare with the start?",
+        "options": {
+          "a": "It is less than double, because warm gas pushes back less",
+          "b": "It is the same as before, because one change undoes the other",
+          "c": "It is exactly double, because the volume is halved",
+          "d": "It is more than double, because the gas is also warmer"
+        },
+        "key": "d",
+        "hint": "What would half the volume do on its own? Then, what does the higher temperature add?",
+        "replies": {
+          "a": "Not quite. Think about one molecule in the warmer gas. Does it hit the walls harder or more gently than before?",
+          "b": "Not quite. Work out which way each change moves the pressure. Do they work against each other?",
+          "c": "Not quite. That rule is for a gas whose temperature stays the same. Is that the case here?",
+          "d": "Yes. Half the space alone would double the pressure. The molecules are faster as well, so they hit harder and even more often. “Half the volume, twice the pressure” works only at a fixed temperature."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "4b.ideal_gas_law",
+    "4b.average_kinetic_energy",
+    "4b.boyle_scaling",
+    "4b.charles_celsius_trap",
+    "4b.cp_greater_than_cv",
+    "4b.ideal_behavior_conditions"
+  ]
+}

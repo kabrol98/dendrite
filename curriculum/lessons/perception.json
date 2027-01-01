@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.perception",
+  "category": "6A",
+  "topic": "perception",
+  "title": "Why far things don't look tiny",
+  "minutes": 8,
+  "goal": "Use image size together with apparent distance to predict how big something looks.",
+  "mix_up": "Thinking that how big something looks depends only on the size of its image in the eye. Apparent distance matters too.",
+  "conventions": [
+    "The rule is a simplification. Real judgments usually go in the direction it predicts, but the change is often smaller. The results in this lesson are made up."
+  ],
+  "sources": [
+    {
+      "id": "wp_sc",
+      "title": "Subjective constancy (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Subjective_constancy"
+    },
+    {
+      "id": "lt_se",
+      "title": "Critical Reasoning, 4.3 There's More to Seeing than Meets the Eye (LibreTexts)",
+      "url": "https://human.libretexts.org/Bookshelves/Philosophy/Logic_and_Reasoning/Critical_Reasoning%3A_A_User's_Manual_(Southworth_and_Swoyer)/04%3A_Perception-_Expectation_and_Inference/4.03%3A_Theres_More_to_Seeing_than_Meets_the_Eye"
+    },
+    {
+      "id": "wp_em",
+      "title": "Emmert's law (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Emmert%27s_law"
+    },
+    {
+      "id": "lt_ac",
+      "title": "Introduction to Psychology, 6.6 Accuracy and Inaccuracy in Perception (LibreTexts)",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Psychology/Introductory_Psychology/Introduction_to_Psychology_(Jorden_A._Cummings_and_Lee_Sanders)/06:_Sensing_and_Perceiving/6.06:_Accuracy_and_Inaccuracy_in_Perception"
+    },
+    {
+      "id": "os_psy_5_3",
+      "title": "Psychology 2e, 5.3 Vision",
+      "url": "https://openstax.org/books/psychology-2e/pages/5-3-vision"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.perception.claim.image_shrinks",
+      "text": "As an object gets farther away, its image on the retina gets smaller.",
+      "sources": [
+        "wp_sc",
+        "lt_se"
+      ]
+    },
+    {
+      "id": "lesson.perception.claim.constancy",
+      "text": "Objects mostly seem to keep their size when the distance changes, even though the image in the eye changes. This is size constancy.",
+      "sources": [
+        "wp_sc",
+        "lt_se"
+      ]
+    },
+    {
+      "id": "lesson.perception.claim.rule",
+      "text": "If two images on the retina are the same size, the one that seems farther away looks larger.",
+      "sources": [
+        "wp_em",
+        "lt_ac"
+      ]
+    },
+    {
+      "id": "lesson.perception.claim.cues",
+      "text": "The brain judges distance from cues. One is that parallel lines seem to come together as they get farther away. If the cues are misleading or missing, apparent size can change though the image doesn't.",
+      "sources": [
+        "os_psy_5_3",
+        "lt_ac",
+        "wp_em"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "The image shrinks, the chair doesn't",
+      "teach": [
+        "Push a chair across a room. By the time it is twice as far away, its image on your retina is half as tall. The retina is the layer at the back of the eye that detects light. Yet the chair doesn't seem to be shrinking.",
+        "This is called size constancy. Your brain doesn't use the size of the image by itself. It also uses how far away the chair seems to be. A small image of something far away can come from a full-sized chair."
+      ],
+      "claims": [
+        "lesson.perception.claim.image_shrinks",
+        "lesson.perception.claim.constancy"
+      ],
+      "question": {
+        "id": "lesson.perception.leaking_balloon",
+        "prompt": "A balloon tied to a fence beside you slowly loses its air, so its image on your retina shrinks. The fence and its distance don't change. What do you most likely see?",
+        "options": {
+          "a": "A balloon that grows, because the brain makes up for the image",
+          "b": "A balloon that moves away, because its image gets smaller",
+          "c": "A balloon that keeps its size, because of size constancy",
+          "d": "A balloon that gets smaller, because it seems no farther away"
+        },
+        "key": "d",
+        "hint": "Two things could make the image smaller. Which of them does the fence rule out?",
+        "replies": {
+          "a": "Not quite. The brain makes up for distance. Is there any extra distance to make up for?",
+          "b": "Not quite. A shrinking image alone could mean that. What does the fence tell you about the distance?",
+          "c": "Not quite. Size constancy comes from taking distance into account. Does the distance explain the smaller image here?",
+          "d": "Yes. A smaller image can mean something farther away or something smaller. Here the balloon is clearly still beside you, so it looks smaller. The brain uses both facts, not a fixed rule that things never change."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Image size times distance",
+      "teach": [
+        "There is a rough rule for the size something should look. Multiply the size of its image by how far away it seems. The result isn't exact in real vision, but it gives the right direction.",
+        "What counts is how far away the thing seems, not how far away it really is. Usually the two agree."
+      ],
+      "worked_example": [
+        "Two lamps make images of the same size in your eye: 3 units tall. Lamp 1 seems to be 2 m away and Lamp 2 seems to be 4 m away.",
+        "Lamp 1: 3 × 2 = 6.",
+        "Lamp 2: 3 × 4 = 12.",
+        "By the rule, Lamp 2 should look about twice as tall, although the images are the same.",
+        "This makes sense. To make an equal image from farther away, a lamp has to be bigger."
+      ],
+      "claims": [
+        "lesson.perception.claim.rule",
+        "lesson.perception.claim.image_shrinks"
+      ],
+      "question": {
+        "id": "lesson.perception.two_balls",
+        "prompt": "Ball A has an image 2 units wide and seems to be 6 m away. Ball B has an image 4 units wide and seems to be 3 m away. By the rule, how do they look?",
+        "options": {
+          "a": "A looks twice as wide as B, because it seems twice as far away",
+          "b": "B looks four times as wide as A, since it is closer and larger",
+          "c": "B looks twice as wide as A, because its image is twice as wide",
+          "d": "They look equally wide, as the two differences cancel out"
+        },
+        "key": "d",
+        "hint": "For each ball, multiply the width of the image by the distance that it seems to be.",
+        "replies": {
+          "a": "Not quite. You used the distances alone. How wide is each image?",
+          "b": "Not quite. Seeming closer makes the same image look smaller, not larger. Multiply the two numbers for each ball.",
+          "c": "Not quite. You used the images alone. How far away does each ball seem to be?",
+          "d": "Yes. A gives 2 × 6 = 12 and B gives 4 × 3 = 12. Half the image at twice the distance fits a ball of the same size."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Take the clues away",
+      "teach": [
+        "If the brain uses distance to judge size, then removing the clues to distance should change what people see. The street around a lantern gives such clues. Take the street away, and only the lantern's image is left."
+      ],
+      "claims": [
+        "lesson.perception.claim.constancy",
+        "lesson.perception.claim.rule",
+        "lesson.perception.claim.cues"
+      ],
+      "question": {
+        "id": "lesson.perception.lanterns_cut_out",
+        "scenario": "Three identical paper lanterns, each 30 cm wide, hang along a street. Each is photographed from the same spot with the same camera and zoom. One group judges their real widths from the whole photos. Another group sees copies in which everything except the lantern is painted white.",
+        "table": {
+          "columns": [
+            "Lantern",
+            "Judged width, whole photo",
+            "Judged width, white copy"
+          ],
+          "rows": [
+            [
+              "10 m away",
+              "30 cm",
+              "30 cm"
+            ],
+            [
+              "20 m away",
+              "29 cm",
+              "15 cm"
+            ],
+            [
+              "40 m away",
+              "27 cm",
+              "8 cm"
+            ]
+          ]
+        },
+        "prompt": "What do the results suggest?",
+        "options": {
+          "a": "Painting the photos white made the lanterns' images smaller",
+          "b": "With signs of distance gone, people judged by image size",
+          "c": "In the white copies, people still allowed for distance",
+          "d": "In the whole photos, people judged by image size alone"
+        },
+        "key": "b",
+        "hint": "Twice as far away means an image half as wide. Compare that with how the answers change in each column.",
+        "replies": {
+          "a": "Not quite. Only the area around each lantern was painted. What did that take away?",
+          "b": "Yes. In the whole photos, answers were close to the real width. On white, they halved when the image halved. This fits the idea that size constancy needs information about distance.",
+          "c": "Not quite. If they had allowed for distance, how would the three widths compare? Check the last column.",
+          "d": "Not quite. The lantern at 40 m has an image a quarter as wide as the one at 10 m. Were the answers for the whole photos that different?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "When the clues mislead",
+      "teach": [
+        "The brain judges distance from cues in the scene. One cue is linear perspective: parallel lines, such as the edges of a road, seem to come together as they get farther away.",
+        "A flat picture can use such cues too. Then part of it seems farther away, though it isn't. The same rule goes on working with the wrong distance. So the size that you see is wrong, even if you know about the trick."
+      ],
+      "claims": [
+        "lesson.perception.claim.cues",
+        "lesson.perception.claim.rule"
+      ],
+      "question": {
+        "id": "lesson.perception.stars_on_a_backdrop",
+        "prompt": "A stage backdrop shows a long street whose edges come together in the distance. Two paper stars will hang flat on it, one at the near end of the street and one at the far end. How can they be made to look equally big?",
+        "options": {
+          "a": "Make the far star larger, because far things look small",
+          "b": "Make the two the same size, because the cloth is flat",
+          "c": "Make the two the same size, because people know it is painted",
+          "d": "Make the far star smaller, because it will seem farther away"
+        },
+        "key": "d",
+        "hint": "First suppose that the stars are equal. Which one would look bigger? Then change it.",
+        "replies": {
+          "a": "Not quite. Far things make small images. But both stars hang on the same flat cloth. Which one would seem larger if their images were equal?",
+          "b": "Not quite. On a plain cloth that would work. What do the painted edges of the street add?",
+          "c": "Not quite. Knowing about it usually doesn't stop the effect. What do the painted lines suggest about distance?",
+          "d": "Yes. With equal stars, the far one would look bigger: an equal image that seems farther away fits something larger. A smaller star makes up for that."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Something farther away makes a smaller image in the eye, yet it mostly seems to keep its size. That is size constancy.",
+    "Rough rule: apparent size goes with image size times apparent distance.",
+    "With equal images, the one that seems farther away looks larger.",
+    "If the cues to distance are missing or misleading, apparent size can be wrong."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.perception.claim.rule"
+      ],
+      "question": {
+        "id": "lesson.perception.glasses_square",
+        "prompt": "Special glasses show a bright square. Its image in your eye is always the same size, and it seems to lie on whatever you look at. You look at a book in your hand, and then at a far wall. How does the square look?",
+        "options": {
+          "a": "The same size on the wall and on the book",
+          "b": "It can't be seen on the wall, because the wall is too far away",
+          "c": "Larger on the wall than on the book",
+          "d": "Smaller on the wall than on the book"
+        },
+        "key": "c",
+        "hint": "Image size stays fixed. What changes when you look from the book to the wall?",
+        "replies": {
+          "a": "Not quite. The image is the same size in both cases. What else goes into how big something looks?",
+          "b": "Not quite. The glasses make the image, and it is always the same size. Does the distance of the wall affect whether it is there?",
+          "c": "Yes. The image stays the same, and the wall seems farther away than the book. An equal image at a greater distance looks larger.",
+          "d": "Not quite. A real square would make a smaller image from farther away. Can this image shrink?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.perception.claim.rule",
+        "lesson.perception.claim.cues"
+      ],
+      "question": {
+        "id": "lesson.perception.fog_on_the_road",
+        "prompt": "In fog, things often seem farther away than they are. A cow is standing 30 m ahead on a foggy road. By the rule, how will it look, compared with the same cow at 30 m on a clear day?",
+        "options": {
+          "a": "Smaller, because things farther away look smaller than near ones",
+          "b": "The same size, because the cow is the same distance away",
+          "c": "Larger, because its image is the same but it seems farther away",
+          "d": "Smaller, because fog makes its image on the retina smaller"
+        },
+        "key": "c",
+        "hint": "Does fog change the image, the apparent distance, or both?",
+        "replies": {
+          "a": "Not quite. The cow only seems farther away. Its image hasn't shrunk. What does the rule say about the same image at a greater apparent distance?",
+          "b": "Not quite. Its real distance is the same. Does the rule use real distance or apparent distance?",
+          "c": "Yes. The cow's size and real distance set the image, so that is unchanged. Only the apparent distance grew, and the apparent size grows with it.",
+          "d": "Not quite. The size of the image depends on the cow and its real distance. Has either one changed?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "6a.size_constancy",
+    "6a.bottom_up_vs_top_down",
+    "6a.one_eye_depth_cues"
+  ]
+}

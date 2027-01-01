@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.language",
+  "category": "6B",
+  "topic": "language",
+  "title": "Smooth speech can still miss the meaning",
+  "minutes": 8,
+  "goal": "Check producing and understanding language separately, and use the pattern to tell two kinds of aphasia apart.",
+  "mix_up": "Thinking that someone who speaks smoothly must understand, and that someone who struggles to speak does not.",
+  "conventions": [
+    "One of our sources says that people with Wernicke’s aphasia produce sensible language. Others say that their speech flows but often lacks meaning. This lesson follows those."
+  ],
+  "sources": [
+    {
+      "id": "os_ap_16_2",
+      "title": "Anatomy and Physiology 2e, 16.2 The Mental Status Exam",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-2-the-mental-status-exam"
+    },
+    {
+      "id": "os_psy_3_4",
+      "title": "Psychology 2e, 3.4 The Brain and Spinal Cord",
+      "url": "https://openstax.org/books/psychology-2e/pages/3-4-the-brain-and-spinal-cord"
+    },
+    {
+      "id": "os_ap_13_2",
+      "title": "Anatomy and Physiology 2e, 13.2 The Central Nervous System",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+    },
+    {
+      "id": "wp_receptive",
+      "title": "Receptive aphasia (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Receptive_aphasia"
+    },
+    {
+      "id": "wp_expressive",
+      "title": "Expressive aphasia (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Expressive_aphasia"
+    },
+    {
+      "id": "lt_signs",
+      "title": "Cognitive Psychology and Cognitive Neuroscience, 10.5: Other Symbolic Systems (LibreTexts)",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Psychology/Cognitive_Psychology/Cognitive_Psychology_and_Cognitive_Neuroscience_(Wikibooks)/10:_Neuroscience_of_Text_Comprehension/10.05:_Other_Symbolic_Systems"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.language.claim.aphasia",
+      "text": "Aphasia is a loss of language caused by brain damage. It differs from dysarthria, in which the speech muscles can’t be moved properly.",
+      "sources": [
+        "os_ap_16_2",
+        "wp_expressive"
+      ]
+    },
+    {
+      "id": "lesson.language.claim.broca",
+      "text": "After damage to Broca’s area in the frontal lobe, speech is halting, and writing is usually affected too. Everyday understanding is largely spared.",
+      "sources": [
+        "os_ap_16_2",
+        "os_psy_3_4",
+        "wp_expressive"
+      ]
+    },
+    {
+      "id": "lesson.language.claim.wernicke",
+      "text": "After damage to Wernicke’s area in the temporal lobe, speech flows but often lacks meaning. Understanding is poor, and the person may not notice the errors.",
+      "sources": [
+        "os_ap_16_2",
+        "wp_receptive"
+      ]
+    },
+    {
+      "id": "lesson.language.claim.left",
+      "text": "In most people these areas are in the left half of the brain.",
+      "sources": [
+        "os_ap_13_2"
+      ]
+    },
+    {
+      "id": "lesson.language.claim.written",
+      "text": "Wernicke’s aphasia affects written language as well as spoken language.",
+      "sources": [
+        "os_ap_16_2",
+        "wp_receptive"
+      ]
+    },
+    {
+      "id": "lesson.language.claim.signed",
+      "text": "Signers can have aphasia too. Damage to Wernicke’s area can leave their signing smooth but without meaning.",
+      "sources": [
+        "os_ap_16_2",
+        "lt_signs",
+        "wp_expressive"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Is it the language or the muscles?",
+      "teach": [
+        "To speak, you find words, put them in order, and then move your mouth to say them. Brain damage can affect either part. Aphasia is a problem with language itself: finding, ordering or understanding words. If only the muscles are hard to control, speech sounds slurred, but the language behind it is whole. That is called dysarthria.",
+        "So poor speech doesn't tell you, by itself, that someone has lost language."
+      ],
+      "claims": [
+        "lesson.language.claim.aphasia"
+      ],
+      "question": {
+        "id": "lesson.language.slurred_speech",
+        "prompt": "After a stroke, a man’s speech is slurred and hard to follow. Which finding is the best sign that his language is intact?",
+        "options": {
+          "a": "He can hum a tune that he knows well",
+          "b": "He types long, clear messages to his family",
+          "c": "He raises his voice when asked to speak up",
+          "d": "He sounds clearer in the morning than at night"
+        },
+        "key": "b",
+        "hint": "Which finding needs him to find words and put them in order, without using his mouth?",
+        "replies": {
+          "a": "Not quite. Humming uses the voice, but a tune isn't made of words. Which finding needs words?",
+          "b": "Yes. Typing needs the same words and grammar as speaking, but not the mouth. So his language looks intact, and the trouble is more likely to lie in controlling the speech muscles.",
+          "c": "Not quite. That shows that he follows a short request, which is a good sign. But is there a finding that shows much more of his language?",
+          "d": "Not quite. That says something about tired muscles, perhaps. But does it show that he can find and order words?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "When words are hard to get out",
+      "teach": [
+        "In most people, the main language areas are on the left side of the brain. Broca's area is toward the front, near the cortex that controls the mouth. It helps turn a message into ordered words.",
+        "After damage there, speech is slow and halting, often a few key words with the small ones missing. Writing usually suffers too. But the person still understands most everyday speech, and they usually know that the words aren't coming out right. So there is a great deal that they know and can't say."
+      ],
+      "claims": [
+        "lesson.language.claim.broca",
+        "lesson.language.claim.left"
+      ],
+      "question": {
+        "id": "lesson.language.asking_about_pain",
+        "prompt": "Inés has damage to Broca’s area. A nurse wants to know what hurts. Which approach is most likely to work?",
+        "options": {
+          "a": "Asking her to write a few sentences about the pain",
+          "b": "Asking her to describe the pain from start to finish",
+          "c": "Asking, “Does your head hurt?” and waiting for a nod",
+          "d": "Asking no questions, because she can’t understand them"
+        },
+        "key": "c",
+        "hint": "What can she still do well? Choose the approach that depends on that and not on what is hard for her.",
+        "replies": {
+          "a": "Not quite. Writing avoids the mouth, but it still needs words to be found and ordered. Is that easier for her than speaking?",
+          "b": "Not quite. That asks for a lot of the very thing that is hard for her. What could she do with no words at all?",
+          "c": "Yes. She can understand a plain question, and a nod needs no words. The nurse can then go on, one short question at a time.",
+          "d": "Not quite. It can look that way when someone says little. But saying little isn't the same as understanding little. What is usually spared?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "When words flow but miss",
+      "teach": [
+        "Wernicke's area is farther back, next to the cortex for hearing. It helps link words to their meanings. After damage there, the words still come quickly, with a normal rhythm. But many are wrong or made up, and the person has trouble understanding others. They may not notice, because checking your own words needs understanding too.",
+        "So do two separate checks: how does the speech flow, and does the person understand?"
+      ],
+      "worked_example": [
+        "A woman is asked, “What did you have for lunch?”",
+        "She says at once, “We had the blue one over, and it was all very tabled.”",
+        "Flow: quick and easy. So producing speech isn't the main problem.",
+        "Understanding: asked to close her eyes, with no gesture, she smiles and goes on talking.",
+        "Smooth speech with little meaning and poor understanding fits damage to Wernicke's area."
+      ],
+      "claims": [
+        "lesson.language.claim.wernicke"
+      ],
+      "question": {
+        "id": "lesson.language.check_understanding",
+        "prompt": "Mr. Lee speaks quickly and easily, but his answers don’t fit the questions. Which check would best show whether he understands words?",
+        "options": {
+          "a": "Asking him to talk for longer about his day",
+          "b": "Asking him to count aloud from one to ten",
+          "c": "Asking him, with hands still, to touch his ear",
+          "d": "Waving to him, to see whether he waves back"
+        },
+        "key": "c",
+        "hint": "Which check separates understanding something new from saying or copying something familiar?",
+        "replies": {
+          "a": "Not quite. That gives you more of what you already have: how his speech flows. What would show what goes in, and not what comes out?",
+          "b": "Not quite. Counting is a well-practiced string, so it can come out easily once started. Which task needs the meaning of particular words?",
+          "c": "Yes. There is no gesture to copy, so he can do it only if the words mean something to him. It also needs no speech, so it keeps understanding apart from speaking.",
+          "d": "Not quite. That tests whether he responds to a gesture. Where are the words?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Read the two checks side by side",
+      "teach": [
+        "The two checks can come out in any combination, which is why you need both. Broca's and Wernicke's areas are only part of a wider network, and real patients don't always fit a neat type. But the two checks are still the right place to start."
+      ],
+      "claims": [
+        "lesson.language.claim.wernicke",
+        "lesson.language.claim.broca"
+      ],
+      "question": {
+        "id": "lesson.language.smooth_so_understands",
+        "table": {
+          "columns": [
+            "Person",
+            "How speech flows",
+            "Does it make sense?",
+            "Spoken instructions followed"
+          ],
+          "rows": [
+            [
+              "1",
+              "Smooth",
+              "Yes",
+              "20 of 20"
+            ],
+            [
+              "2",
+              "Halting, few words",
+              "Yes",
+              "19 of 20"
+            ],
+            [
+              "3",
+              "Smooth",
+              "Rarely",
+              "4 of 20"
+            ]
+          ]
+        },
+        "prompt": "A visitor hears all three people talk and says, “Person 3 talks more smoothly than person 2, so person 3 must understand more.” Is the visitor right?",
+        "options": {
+          "a": "Yes, because person 2 finds it hard to understand",
+          "b": "No, because person 3 follows far fewer instructions",
+          "c": "No, because smooth speech shows poor understanding",
+          "d": "Yes, because person 3 speaks as smoothly as person 1"
+        },
+        "key": "b",
+        "hint": "Which column did the visitor go by? Does the last column rank these two people the same way?",
+        "replies": {
+          "a": "Not quite. Look at the last column for person 2. Is that someone who finds it hard to understand?",
+          "b": "Yes. Person 3 sounds fluent but follows only 4 of 20 instructions. Person 2 sounds worse but follows 19. How someone sounds is a poor guide to how much they understand.",
+          "c": "Not quite. Person 1 speaks smoothly too. What does the last column show for person 1?",
+          "d": "Not quite. Persons 1 and 3 do match in the first column. Do they match in the others?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Aphasia affects language. Dysarthria affects control of the speech muscles.",
+    "Check two things separately: how speech flows, and whether the person understands.",
+    "Damage to Broca’s area: halting speech, with everyday understanding mostly spared.",
+    "Damage to Wernicke’s area: smooth speech that often lacks meaning, with poor understanding.",
+    "Smooth doesn’t mean that someone understands, and halting doesn’t mean that they don’t."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.language.claim.signed",
+        "lesson.language.claim.wernicke"
+      ],
+      "question": {
+        "id": "lesson.language.signer_after_stroke",
+        "scenario": "A woman who was born deaf has used sign language all her life. A stroke damages Wernicke’s area on the left side of her brain. Her hands and arms move normally.",
+        "prompt": "What will her signing most likely be like?",
+        "options": {
+          "a": "Smooth and quick, but hard to make sense of",
+          "b": "Impossible, because her hands can’t move",
+          "c": "Unchanged, because signing doesn’t use sound",
+          "d": "Slow and halting, but with a clear meaning"
+        },
+        "key": "a",
+        "hint": "Is sign language a language? Then ask what this area does for any language.",
+        "replies": {
+          "a": "Yes. Signing is a full language, and in signers it relies on much the same areas. Movement and flow can be spared while the meaning is lost, just as in speech.",
+          "b": "Not quite. The scenario says that her hands move normally. So what would a loss of word meaning do to signing?",
+          "c": "Not quite. Wernicke's area does lie next to the cortex for hearing. But does it deal only with sounds, or with the meaning of words?",
+          "d": "Not quite. That pattern does occur in signers. But it goes with damage to a different area. Which one is damaged here?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.language.claim.written",
+        "lesson.language.claim.aphasia"
+      ],
+      "question": {
+        "id": "lesson.language.notes_instead",
+        "scenario": "A man has damage to Wernicke’s area and doesn’t seem to understand what his family says. His hearing test is normal. His family decides to write everything down for him, so that he won’t need to listen.",
+        "prompt": "Is their plan likely to solve the problem?",
+        "options": {
+          "a": "No, because people with this damage usually lose their sight too",
+          "b": "No, because the trouble is with words, however they arrive",
+          "c": "Yes, because Wernicke’s area only deals with the sound of speech",
+          "d": "Yes, because reading goes through the eyes and not the ears"
+        },
+        "key": "b",
+        "hint": "What has been damaged: the way in for sound, or the link from words to meanings?",
+        "replies": {
+          "a": "Not quite. Nothing in the story says that his sight has changed. He can see the note. What might he not be able to do with it?",
+          "b": "Yes. Written words need the same link to meaning. Reading is usually affected too, though how badly varies. Gestures, pictures and a calm pace may help more.",
+          "c": "Not quite. Hearing speech and understanding it are different jobs. Which of them did the hearing test check? Which one does reading need too?",
+          "d": "Not quite. Reading does use the eyes. But what has to happen after a word is seen, before it means anything?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "6b.conduction_aphasia",
+    "6b.smallest_meaning_unit",
+    "6b.chomsky_vs_skinner"
+  ]
+}

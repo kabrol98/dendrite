@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.lipids",
+  "category": "5D",
+  "topic": "lipids",
+  "title": "Not every lipid is made like a fat",
+  "minutes": 8,
+  "goal": "Look at a lipid’s structure and predict whether strong base can split it, and into which pieces.",
+  "mix_up": "Assuming that every lipid is built from fatty acids joined by ester bonds. “Lipid” names a group by what it dissolves in, not by how it is built.",
+  "sources": [
+    {
+      "id": "os_org_27_why",
+      "title": "Organic Chemistry, 27 Why This Chapter?",
+      "url": "https://openstax.org/books/organic-chemistry/pages/27-why-this-chapter"
+    },
+    {
+      "id": "os_org_21_6",
+      "title": "Organic Chemistry, 21.6 Chemistry of Esters",
+      "url": "https://openstax.org/books/organic-chemistry/pages/21-6-chemistry-of-esters"
+    },
+    {
+      "id": "os_org_27_1",
+      "title": "Organic Chemistry, 27.1 Waxes, Fats, and Oils",
+      "url": "https://openstax.org/books/organic-chemistry/pages/27-1-waxes-fats-and-oils"
+    },
+    {
+      "id": "os_org_27_3",
+      "title": "Organic Chemistry, 27.3 Phospholipids",
+      "url": "https://openstax.org/books/organic-chemistry/pages/27-3-phospholipids"
+    },
+    {
+      "id": "os_bio_3_3",
+      "title": "Biology 2e, 3.3 Lipids",
+      "url": "https://openstax.org/books/biology-2e/pages/3-3-lipids"
+    },
+    {
+      "id": "os_org_27_6",
+      "title": "Organic Chemistry, 27.6 Steroids",
+      "url": "https://openstax.org/books/organic-chemistry/pages/27-6-steroids"
+    },
+    {
+      "id": "os_org_27_2",
+      "title": "Organic Chemistry, 27.2 Soap",
+      "url": "https://openstax.org/books/organic-chemistry/pages/27-2-soap"
+    },
+    {
+      "id": "os_bio_22_2",
+      "title": "Biology 2e, 22.2 Structure of Prokaryotes: Bacteria and Archaea",
+      "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea"
+    },
+    {
+      "id": "os_org_18_3",
+      "title": "Organic Chemistry, 18.3 Reactions of Ethers: Acidic Cleavage",
+      "url": "https://openstax.org/books/organic-chemistry/pages/18-3-reactions-of-ethers-acidic-cleavage"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.lipids.claim.solubility",
+      "text": "Lipids are grouped by a physical property. They dissolve little in water and can be extracted from living things with nonpolar solvents.",
+      "sources": [
+        "os_org_27_why"
+      ]
+    },
+    {
+      "id": "lesson.lipids.claim.two_types",
+      "text": "Fats and waxes have ester bonds and can be hydrolyzed. Steroids such as free cholesterol have no ester bond and can’t be.",
+      "sources": [
+        "os_org_27_why"
+      ]
+    },
+    {
+      "id": "lesson.lipids.claim.ester_base",
+      "text": "Aqueous base splits an ester into a carboxylate ion and an alcohol.",
+      "sources": [
+        "os_org_21_6"
+      ]
+    },
+    {
+      "id": "lesson.lipids.claim.fat",
+      "text": "A triacylglycerol is an ester of glycerol with three fatty acids.",
+      "sources": [
+        "os_org_27_1"
+      ]
+    },
+    {
+      "id": "lesson.lipids.claim.phospholipid",
+      "text": "A glycerophospholipid is glycerol joined by ester bonds to two fatty acids and a phosphate. The phosphate is also joined to an amino alcohol such as choline.",
+      "sources": [
+        "os_org_27_3"
+      ]
+    },
+    {
+      "id": "lesson.lipids.claim.wax",
+      "text": "A wax is made of esters of long-chain acids with long-chain alcohols.",
+      "sources": [
+        "os_org_27_1"
+      ]
+    },
+    {
+      "id": "lesson.lipids.claim.steroid",
+      "text": "A steroid has four joined carbon rings. Cholesterol also has an OH group.",
+      "sources": [
+        "os_bio_3_3",
+        "os_org_27_6"
+      ]
+    },
+    {
+      "id": "lesson.lipids.claim.soap",
+      "text": "The ion of a fatty acid has a charged end that is attracted to water.",
+      "sources": [
+        "os_org_27_2"
+      ]
+    },
+    {
+      "id": "lesson.lipids.claim.archaea",
+      "text": "In the phospholipids of archaea, the chains are joined to glycerol by ether bonds, not ester bonds.",
+      "sources": [
+        "os_bio_22_2"
+      ]
+    },
+    {
+      "id": "lesson.lipids.claim.ether",
+      "text": "Bases have no effect on most ethers.",
+      "sources": [
+        "os_org_18_3"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "A group defined by what it dissolves in",
+      "teach": [
+        "Proteins are all chains of amino acids. Lipids have no shared building plan like that. A natural molecule is called a lipid if it hardly dissolves in water but does dissolve in oily, nonpolar solvents.",
+        "That happens when most of the molecule is carbon and hydrogen. There are many ways to build such a molecule. Long chains work, and so do joined rings."
+      ],
+      "claims": [
+        "lesson.lipids.claim.solubility",
+        "lesson.lipids.claim.two_types"
+      ],
+      "question": {
+        "id": "lesson.lipids.what_solubility_tells_you",
+        "scenario": "A new compound is found in the skin of a melon. It doesn’t dissolve in water. It dissolves well in hexane, a nonpolar liquid.",
+        "prompt": "What do these results show about the compound?",
+        "options": {
+          "a": "It has fatty acids, held together by ester bonds",
+          "b": "It has glycerol, because all lipids are built on it",
+          "c": "It has rings, because chains would dissolve in water",
+          "d": "It is mostly nonpolar, but its plan is still unknown"
+        },
+        "key": "d",
+        "hint": "Separate two things: what the tests measured, and what you might guess from lipids you already know.",
+        "replies": {
+          "a": "Not quite. Some lipids are like that. But did either test look for a fatty acid or an ester bond?",
+          "b": "Not quite. Fats and many membrane lipids have glycerol, but others don’t. What did the tests measure?",
+          "c": "Not quite. Long carbon chains avoid water too. Neither test can tell a ring from a chain.",
+          "d": "Yes. Both results are about solubility, and that is enough to call it a lipid. To find out how it is built, you would have to take it apart or look at its structure."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Lipids with ester bonds come apart",
+      "teach": [
+        "Many lipids do contain ester bonds, –CO–O–. Strong base splits each one. The C=O side becomes a carboxylate ion, and the other side becomes an alcohol.",
+        "So to predict the pieces, find every ester bond and cut there."
+      ],
+      "worked_example": [
+        "Cut a typical membrane phospholipid at every –CO–O– bond.",
+        "Two fatty acids are joined to glycerol this way. Cutting there gives two fatty acid ions.",
+        "Phosphate joins glycerol to choline. These links have no C=O, and base attacks them much less easily.",
+        "Pieces: two fatty acid ions, and glycerol still joined to phosphate and choline."
+      ],
+      "diagram_wanted": "Block diagram of a phospholipid: a glycerol block joined to two long tails and to a phosphate block, which is joined to a choline block. Dashed cut lines only where the two tails join glycerol.",
+      "claims": [
+        "lesson.lipids.claim.ester_base",
+        "lesson.lipids.claim.phospholipid",
+        "lesson.lipids.claim.fat",
+        "lesson.lipids.claim.wax"
+      ],
+      "question": {
+        "id": "lesson.lipids.cut_a_wax",
+        "scenario": "One molecule of a plant wax is a 16-carbon acid joined by an ester bond to a 30-carbon alcohol. The wax is boiled in strong NaOH until nothing more changes.",
+        "prompt": "What is in the flask at the end?",
+        "options": {
+          "a": "The wax unchanged, because it has no glycerol",
+          "b": "Two ions of long-chain acids, and glycerol",
+          "c": "One ion of a long-chain acid, and a long-chain alcohol",
+          "d": "One ion of a long-chain acid, and glycerol"
+        },
+        "key": "c",
+        "hint": "Write the wax as one chain, –CO–O–, and another chain. Cut it once and name each side.",
+        "replies": {
+          "a": "Not quite. Base attacks ester bonds, whatever alcohol is on the other side. Does this wax have one?",
+          "b": "Not quite. That would need glycerol to be part of the wax. What does the scenario say that the acid is joined to?",
+          "c": "Yes. There is one ester bond, so there are two pieces. The C=O side becomes an ion, and the other side is an alcohol with a long chain. Glycerol isn’t needed for an ester bond, only an OH group.",
+          "d": "Not quite. Glycerol would have to be part of the wax from the start. Read again what the wax is made of."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Lipids with nothing to cut",
+      "teach": [
+        "A triacylglycerol, the usual storage fat, is glycerol joined by ester bonds to three fatty acids. Cholesterol is a steroid: four carbon rings joined side by side, a short tail and one OH group. The rings are held together by C–C bonds, and base doesn’t split those. With no ester bond, there is nothing to cut.",
+        "This gives chemists a way to separate lipids. Base turns fats into ions, and ions prefer water. Cholesterol stays as it was, and prefers oil."
+      ],
+      "claims": [
+        "lesson.lipids.claim.two_types",
+        "lesson.lipids.claim.steroid",
+        "lesson.lipids.claim.soap",
+        "lesson.lipids.claim.ester_base",
+        "lesson.lipids.claim.fat"
+      ],
+      "question": {
+        "id": "lesson.lipids.two_layers",
+        "scenario": "A mixture of a triacylglycerol and cholesterol is boiled in NaOH until all the fat has reacted. Then it is cooled and shaken gently with hexane. Two layers form, one of water and one of hexane. Assume that no foam or cloudy mixture forms.",
+        "prompt": "Where do the three substances from the boiled mixture end up?",
+        "options": {
+          "a": "Fatty acid ions and glycerol in the water, cholesterol in hexane",
+          "b": "Fatty acid ions in the water, glycerol and cholesterol in hexane",
+          "c": "Glycerol in the water, fatty acid ions and cholesterol in hexane",
+          "d": "All three in the water, because NaOH splits every lipid"
+        },
+        "key": "a",
+        "hint": "For each one, ask how much of it is polar or charged, and how much is plain carbon and hydrogen.",
+        "replies": {
+          "a": "Yes. Base cut the fat into two kinds of pieces that suit water. Cholesterol has no ester bond, so it came through unchanged, and one OH group isn’t enough to pull its rings into water.",
+          "b": "Not quite. Check each substance for charge, for OH groups, and for how much of it is only carbon and hydrogen. Glycerol has three carbons and three OH groups.",
+          "c": "Not quite. Check each substance for charge, for OH groups, and for how much of it is only carbon and hydrogen. What has the base done to the fatty acids?",
+          "d": "Not quite. NaOH splits ester bonds. Does cholesterol have one?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "What stays oily?",
+      "teach": [
+        "The same idea works on a natural oil, which is a mixture. Boil it in plenty of base until the reaction is finished. The fats turn into glycerol and fatty acid ions, which go into the water.",
+        "Whatever is still oily either had no ester bond to cut, or left an oily piece behind when it was cut. Weighing it tells you how much there was."
+      ],
+      "claims": [
+        "lesson.lipids.claim.two_types",
+        "lesson.lipids.claim.steroid",
+        "lesson.lipids.claim.ester_base",
+        "lesson.lipids.claim.soap"
+      ],
+      "question": {
+        "id": "lesson.lipids.weigh_the_leftover",
+        "scenario": "Two plant oils are boiled in extra NaOH until nothing more reacts. The oily material left is then collected with hexane and weighed. Neither oil contains any wax.",
+        "table": {
+          "columns": [
+            "Oil",
+            "Mass at the start",
+            "Oily material left"
+          ],
+          "rows": [
+            [
+              "1",
+              "10.0 g",
+              "0.1 g"
+            ],
+            [
+              "2",
+              "10.0 g",
+              "4.0 g"
+            ]
+          ]
+        },
+        "prompt": "What best explains the difference between the two oils?",
+        "options": {
+          "a": "Oil 2’s fats set free more glycerol, which stays oily",
+          "b": "Oil 2’s fats have longer chains, which base can’t split",
+          "c": "Oil 2 has more phospholipids, which base leaves whole",
+          "d": "Oil 2 has fewer fats and more lipids such as steroids"
+        },
+        "key": "d",
+        "hint": "Everything that became an ion or glycerol is in the water. What kind of lipid can’t do that?",
+        "replies": {
+          "a": "Not quite. Glycerol has three OH groups and only three carbons. Which layer would it go into?",
+          "b": "Not quite. Base attacks the ester bond, and a longer chain still has one. The scenario also says that the reaction was finished.",
+          "c": "Not quite. Most membrane phospholipids have ester bonds to fatty acids. What would base do to them?",
+          "d": "Yes. In oil 2, 40% stayed oily, and in oil 1 only 1% did. A larger share of steroids explains that. Some of them may have been joined to fatty acids at first. The leftover shows how much there is, but not exactly which compounds."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "“Lipid” means mostly nonpolar and poorly soluble in water. It doesn’t name one structure.",
+    "Fats, waxes and most phospholipids have –CO–O– bonds. Base cuts each one into an acid ion and an alcohol.",
+    "Steroid rings have no ester bond, so base leaves them whole. It can still cut an ester attached to them.",
+    "To predict the pieces, find the ester bonds first. Don’t start from the name."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.lipids.claim.steroid",
+        "lesson.lipids.claim.ester_base",
+        "lesson.lipids.claim.two_types"
+      ],
+      "question": {
+        "id": "lesson.lipids.cholesterol_with_a_tail",
+        "scenario": "The body stores some of its cholesterol as cholesteryl esters. In these, the OH of cholesterol is joined by an ester bond to a fatty acid.",
+        "prompt": "What does strong, hot NaOH do to this molecule?",
+        "options": {
+          "a": "Nothing, because steroids have no ester bonds",
+          "b": "It gives free cholesterol and a fatty acid ion",
+          "c": "It gives glycerol, cholesterol and a fatty acid ion",
+          "d": "It opens the four rings and gives a fatty acid ion"
+        },
+        "key": "b",
+        "hint": "Don’t go by the name. Trace the join between the two parts. What kind of bond is it?",
+        "replies": {
+          "a": "Not quite. That is true of cholesterol by itself. But this molecule has been made by joining it to something. What joins them?",
+          "b": "Yes. Cholesterol’s OH has been used to make an ester, so there is one place to cut. Cutting there gives the two parts back. The rings are still held by C–C bonds and stay whole.",
+          "c": "Not quite. Look for glycerol in the description. What is the fatty acid joined to?",
+          "d": "Not quite. The fatty acid part is right. But the rings are held by C–C bonds. Does base split those?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.lipids.claim.archaea",
+        "lesson.lipids.claim.ether",
+        "lesson.lipids.claim.phospholipid",
+        "lesson.lipids.claim.ester_base"
+      ],
+      "question": {
+        "id": "lesson.lipids.two_membrane_lipids",
+        "scenario": "Membrane lipids X and Y each have glycerol, a phosphate group and two long chains. In X, each chain is joined to glycerol as –O–CO–. In Y, each is joined as –O–CH₂–. Both are heated in dilute NaOH.",
+        "prompt": "What is the main difference?",
+        "options": {
+          "a": "Neither loses its chains, because both are membrane lipids",
+          "b": "Only Y loses its two long chains",
+          "c": "Only X loses its two long chains",
+          "d": "Both lose their chains, but Y loses them faster"
+        },
+        "key": "c",
+        "hint": "Look at the atoms at the join between glycerol and each chain. Which of the two joins has a C=O for hydroxide to attack?",
+        "replies": {
+          "a": "Not quite. A shared job doesn’t mean a shared structure. Compare the joins, atom by atom.",
+          "b": "Not quite. Compare –O–CH₂– with the join that was cut in the worked example. What is missing here?",
+          "c": "Yes. Hydroxide attacks the C=O carbon of an ester bond, and the chains come off as fatty acid ions. An ether bond has no C=O, and base hardly affects it. Two lipids can do the same job in a membrane and still be built differently.",
+          "d": "Not quite. This treats both joins as if base could split them. Is that true of C–O–C?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "5d.base_ester_hydrolysis_name",
+    "5d.long_alcohol_ester",
+    "5d.prostaglandin_precursor",
+    "5d.vision_vitamin"
+  ]
+}

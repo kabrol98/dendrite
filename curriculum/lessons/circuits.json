@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.circuits",
+  "category": "4C",
+  "topic": "circuits",
+  "title": "Change one part, and the whole circuit answers",
+  "minutes": 9,
+  "goal": "Predict what happens to every current and voltage in a simple circuit when one part is added, removed or changed.",
+  "mix_up": "Thinking that a battery always gives the same current, and that each part uses some of it up. The battery holds its voltage. The current depends on the whole circuit.",
+  "conventions": [
+    "Batteries have no internal resistance here. Each resistance stays fixed unless a change is specified."
+  ],
+  "sources": [
+    {
+      "id": "os_phys_21_1",
+      "title": "College Physics 2e, 21.1 Resistors in Series and Parallel",
+      "url": "https://openstax.org/books/college-physics-2e/pages/21-1-resistors-in-series-and-parallel"
+    },
+    {
+      "id": "os_phys_20_2",
+      "title": "College Physics 2e, 20.2 Ohm’s Law: Resistance and Simple Circuits",
+      "url": "https://openstax.org/books/college-physics-2e/pages/20-2-ohms-law-resistance-and-simple-circuits"
+    },
+    {
+      "id": "os_phys_21_3",
+      "title": "College Physics 2e, 21.3 Kirchhoff’s Rules",
+      "url": "https://openstax.org/books/college-physics-2e/pages/21-3-kirchhoffs-rules"
+    },
+    {
+      "id": "os_phys_20_4",
+      "title": "College Physics 2e, 20.4 Electric Power and Energy",
+      "url": "https://openstax.org/books/college-physics-2e/pages/20-4-electric-power-and-energy"
+    },
+    {
+      "id": "os_phys_20_3",
+      "title": "College Physics 2e, 20.3 Resistance and Resistivity",
+      "url": "https://openstax.org/books/college-physics-2e/pages/20-3-resistance-and-resistivity"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.circuits.claim.same_current",
+      "text": "In a single loop, the same current flows through the battery and every part, because charge isn't lost or stored on the way.",
+      "sources": [
+        "os_phys_21_1"
+      ]
+    },
+    {
+      "id": "lesson.circuits.claim.ohm",
+      "text": "Current = voltage ÷ resistance. The voltage across a part equals the current through it times its resistance.",
+      "sources": [
+        "os_phys_20_2",
+        "os_phys_21_1"
+      ]
+    },
+    {
+      "id": "lesson.circuits.claim.series",
+      "text": "Resistances in series add. The parts share the battery's voltage, and the larger resistance gets the larger share.",
+      "sources": [
+        "os_phys_21_1"
+      ]
+    },
+    {
+      "id": "lesson.circuits.claim.parallel",
+      "text": "Adding a path in parallel lowers the total resistance, below that of the smallest branch. More current flows from the source.",
+      "sources": [
+        "os_phys_21_1"
+      ]
+    },
+    {
+      "id": "lesson.circuits.claim.junction",
+      "text": "The current into a junction equals the current out of it.",
+      "sources": [
+        "os_phys_21_3"
+      ]
+    },
+    {
+      "id": "lesson.circuits.claim.power",
+      "text": "Power = current × voltage. At a fixed voltage, a lower resistance takes more power.",
+      "sources": [
+        "os_phys_20_4"
+      ]
+    },
+    {
+      "id": "lesson.circuits.claim.length",
+      "text": "The resistance of a uniform wire is proportional to its length.",
+      "sources": [
+        "os_phys_20_3"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Nothing uses the current up",
+      "teach": [
+        "Current is charge flowing past a point each second. In a single loop, charge has nowhere to leak out or pile up. So the same current flows at every point of the loop, and through the battery too.",
+        "What a lamp takes from the charge is energy, not charge. Each part resists the flow. Twice the length of the same wire resists twice as much. All the resistances together decide how large the one shared current is."
+      ],
+      "claims": [
+        "lesson.circuits.claim.same_current",
+        "lesson.circuits.claim.series",
+        "lesson.circuits.claim.length"
+      ],
+      "question": {
+        "id": "lesson.circuits.move_the_meter",
+        "prompt": "A battery, a 5 Ω resistor and a 10 Ω resistor form a single loop, in that order. A good current meter between the battery and the 5 Ω resistor reads 0.30 A. What would it read between the two resistors, and what if the resistors traded places?",
+        "options": {
+          "a": "0.30 A between them, and still 0.30 A after the trade",
+          "b": "Less than 0.30 A between them, and the same value after the trade",
+          "c": "Less than 0.30 A between them, and a new value after the trade",
+          "d": "0.30 A between them, and a new value after the trade"
+        },
+        "key": "a",
+        "hint": "Two questions. Does any charge go missing on the way? Does the trade change the total resistance?",
+        "replies": {
+          "a": "Yes. All the charge that enters a resistor leaves it again, so the reading is the same everywhere in the loop. The trade doesn't change the total of 15 Ω, and it is the total that sets the current. No part comes “first.”",
+          "b": "Not quite. This has the first resistor use up some of the current. Can less charge leave a resistor each second than enters it?",
+          "c": "Not quite. This would mean that the first resistor keeps some charge. Where would that charge go, second after second?",
+          "d": "Not quite. This has the order of the resistors matter. What sets the size of the current in a loop? Does trading places change it?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "The voltage gets shared out",
+      "teach": [
+        "The battery holds a steady voltage, and the parts of a loop share it. Each part's share is the current times its own resistance. The same current flows through all of them, so the largest resistance gets the largest share.",
+        "Work in this order. In series, add the resistances. Divide the battery's voltage by that total to get the current. Then find each share. If anything in the loop changes, start again from the top."
+      ],
+      "worked_example": [
+        "A 12 V battery drives a 2.0 Ω and a 4.0 Ω resistor in a single loop. What is the voltage across each?",
+        "Total resistance: 2.0 + 4.0 = 6.0 Ω.",
+        "Current: 12 ÷ 6.0 = 2.0 A, through both.",
+        "Shares: 2.0 × 2.0 = 4.0 V and 2.0 × 4.0 = 8.0 V.",
+        "Check: 4.0 + 8.0 = 12 V, the battery's voltage."
+      ],
+      "claims": [
+        "lesson.circuits.claim.ohm",
+        "lesson.circuits.claim.series"
+      ],
+      "question": {
+        "id": "lesson.circuits.turn_up_the_dial",
+        "prompt": "A 9.0 V battery, a fixed 3.0 Ω resistor and a resistor with a dial form a single loop. The dial is turned from 3.0 Ω to 6.0 Ω. What happens to the voltage across the fixed resistor?",
+        "options": {
+          "a": "It stays at 4.5 V, because that resistor didn't change",
+          "b": "It rises from 4.5 V to 9.0 V, because the dial blocks the current",
+          "c": "It rises from 4.5 V to 6.0 V, because the total resistance rises",
+          "d": "It falls from 4.5 V to 3.0 V, because the current falls"
+        },
+        "key": "d",
+        "hint": "Find the current before and after. Then find the fixed resistor's share each time.",
+        "replies": {
+          "a": "Not quite. The resistor is the same. But its voltage is current × resistance. What did the dial do to the current?",
+          "b": "Not quite. If the current were blocked completely, what would 0 A × 3.0 Ω give? Work out the current for the new total.",
+          "c": "Not quite. This gives the fixed resistor a larger share when the other one grows. Work out the new current first. Then multiply it by 3.0 Ω.",
+          "d": "Yes. The total goes from 6.0 to 9.0 Ω, so the current falls from 1.5 to 1.0 A. The fixed resistor then gets 1.0 × 3.0 = 3.0 V. Changing one part changes the share of every other part."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "A second path makes it easier",
+      "teach": [
+        "Parallel paths join the same two points, so they get the same voltage. If those points are the ends of the battery, each path gets the full voltage. Each draws its own current, and the currents add.",
+        "So an extra path means more current for the same voltage. That is what lower resistance means. Two equal paths carry twice the current of one, so together they have half the resistance. Even a poor path is one more path, like an extra checkout in a shop."
+      ],
+      "claims": [
+        "lesson.circuits.claim.parallel",
+        "lesson.circuits.claim.ohm"
+      ],
+      "question": {
+        "id": "lesson.circuits.impossible_reading",
+        "prompt": "Someone connects a 10 Ω resistor in parallel with a second resistor and measures their total resistance. The meter shows 12 Ω. What does this tell you?",
+        "options": {
+          "a": "The second one is 2 Ω, because the two add up to 12 Ω",
+          "b": "Something is wrong, because a second path can't raise the total",
+          "c": "The second one is 60 Ω, because a large one adds a little",
+          "d": "The second one is 14 Ω, because 12 Ω is the average"
+        },
+        "key": "b",
+        "hint": "Is it easier or harder for charge to get across when there is a second path? What does that do to the total?",
+        "replies": {
+          "a": "Not quite. Resistances add when the current has to go through one after the other. Here it has two separate paths. What does a second path do?",
+          "b": "Yes. However poor the second path is, it lets a little more current through at the same voltage. So the total has to be below 10 Ω, whatever the second one is. A reading of 12 Ω means a wrong connection or a faulty meter.",
+          "c": "Not quite. A 60 Ω path does carry only a little current. But does that little bit make the total current larger or smaller than with 10 Ω alone?",
+          "d": "Not quite. Parallel resistances don't average. Think of the current at a fixed voltage: does a second path add some or take some away?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Follow a change all the way around",
+      "teach": [
+        "Many circuits mix both kinds. One part may be in series with a pair that is in parallel. Then a change in the pair changes the total, the total changes the current, and the current changes the share of every part.",
+        "The heat or light from a part goes with its power, which is its current × its voltage. For a part of steady resistance, both rise and fall together."
+      ],
+      "claims": [
+        "lesson.circuits.claim.series",
+        "lesson.circuits.claim.parallel",
+        "lesson.circuits.claim.power",
+        "lesson.circuits.claim.junction"
+      ],
+      "question": {
+        "id": "lesson.circuits.second_heated_glove",
+        "scenario": "A 12 V battery feeds a pair of heated gloves through a thin cable. The cable has a resistance of 2.0 Ω and is in series with the gloves. The gloves are in parallel with each other, and each has a steady 4.0 Ω. At first only the left glove is switched on.",
+        "prompt": "What happens to the left glove when the right one is switched on?",
+        "options": {
+          "a": "It gives less heat, because the cable now takes a larger share of the voltage",
+          "b": "It gives half the heat, because one battery current is now split in two",
+          "c": "It gives the same heat, because parallel parts each get the full 12 V",
+          "d": "It gives more heat, because the battery now delivers more current"
+        },
+        "key": "a",
+        "hint": "Find the total resistance before and after, and then the battery's current. How much voltage does the cable take each time?",
+        "replies": {
+          "a": "Yes. The total falls from 2 + 4 = 6 Ω to 2 + 2 = 4 Ω, so the battery's current rises from 2.0 to 3.0 A. The cable's share rises from 4.0 to 6.0 V. The left glove drops from 8.0 to 6.0 V, and its current from 2.0 to 1.5 A.",
+          "b": "Not quite. This keeps the battery's current the same. What does a second path do to the total resistance, and then to that current?",
+          "c": "Not quite. The gloves do get the same voltage as each other. But the cable is in the loop too. What is left after the cable's share?",
+          "d": "Not quite. The battery does deliver more. But that current is shared by two gloves. Work out the current through the left one, before and after."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Current isn't used up. In a single loop it is the same everywhere.",
+    "The battery holds its voltage. Its current depends on the total resistance of the whole circuit.",
+    "In series, resistances add and the parts share the voltage.",
+    "Parallel branches have the same voltage across them, and every extra branch lowers their total resistance.",
+    "After any change, start again: total resistance, current, then each part's share."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.circuits.claim.power",
+        "lesson.circuits.claim.length",
+        "lesson.circuits.claim.ohm"
+      ],
+      "question": {
+        "id": "lesson.circuits.cooler_heated_socks",
+        "prompt": "One long wire runs through a heated sock, and a battery holds a steady voltage across it. The sock gives off 6 W, which is too hot. With the same battery, and wire of the same metal and thickness, how long should it be to give 3 W?",
+        "options": {
+          "a": "Four times as long, because voltage and current must both halve",
+          "b": "Half as long, because half the wire gives off half the heat",
+          "c": "Twice as long, because that halves the current at the same voltage",
+          "d": "The same length, because the battery sets the power"
+        },
+        "key": "c",
+        "hint": "Work backward: power, current, resistance, length. What does the battery keep the same?",
+        "replies": {
+          "a": "Not quite. Check each change against what the battery does. Then work out how far the power would fall.",
+          "b": "Not quite. Less wire sounds like less heat. But what does a shorter wire do to the resistance, and then to the current?",
+          "c": "Yes. At a fixed voltage, half the power needs half the current, and that takes twice the resistance. Resistance goes with length, so the wire must be twice as long. At a fixed voltage, more resistance means less power.",
+          "d": "Not quite. The battery sets the voltage. Power is voltage × current. What sets the current?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.circuits.claim.series",
+        "lesson.circuits.claim.ohm",
+        "lesson.circuits.claim.parallel"
+      ],
+      "question": {
+        "id": "lesson.circuits.wet_soil_alarm",
+        "scenario": "A battery, a buzzer and a 400 Ω resistor form a single loop. The buzzer acts like a steady 200 Ω. Wires from the two ends of the resistor lead to two pins in a flowerpot. Dry soil carries no current between the pins. Wet soil acts like a 400 Ω resistor between them.",
+        "prompt": "What happens to the voltage across the buzzer when the soil gets wet?",
+        "options": {
+          "a": "It falls to zero, because the soil breaks the loop",
+          "b": "It falls, because some current now goes through the soil",
+          "c": "It stays the same, because the buzzer itself didn't change",
+          "d": "It rises, because the loop's total resistance falls"
+        },
+        "key": "d",
+        "hint": "The wet soil is a second path beside the resistor. What does that do to the loop's total, and then to the current?",
+        "replies": {
+          "a": "Not quite. A broken loop has a gap that charge can't cross. Does wet soil make a gap, or one more way across?",
+          "b": "Not quite. Some current does go through the soil. But does it skip the buzzer, or does it still have to pass through it?",
+          "c": "Not quite. The buzzer is the same. But its voltage is current × resistance. Did the current in the loop change?",
+          "d": "Yes. The soil and the resistor in parallel make 200 Ω instead of 400 Ω, so the total falls from 600 to 400 Ω. The current rises, and all of it goes through the buzzer. Its share grows from a third of the battery's voltage to a half."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "4c.ohms_law_calc",
+    "4c.series_vs_parallel",
+    "4c.kirchhoff_conservation",
+    "4c.conventional_current",
+    "4c.terminal_voltage",
+    "4c.conductivity_name"
+  ]
+}

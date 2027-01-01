@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.biology_of_behavior",
+  "category": "7A",
+  "topic": "biology_of_behavior",
+  "title": "Heritability is about differences",
+  "minutes": 8,
+  "goal": "Say what a heritability figure tells you about a group, and predict when it will change.",
+  "mix_up": "Reading heritability as the share of one person’s trait that comes from genes, or as how hard the trait is to change.",
+  "conventions": [
+    "We use the simplest model, in which genetic and environmental variance just add up. Real traits can also involve genes and surroundings that interact or go together."
+  ],
+  "sources": [
+    {
+      "id": "os_psy_11_6",
+      "title": "Psychology 2e, 11.6 Biological Approaches",
+      "url": "https://openstax.org/books/psychology-2e/pages/11-6-biological-approaches"
+    },
+    {
+      "id": "os_bio_19_2",
+      "title": "Biology 2e, 19.2 Population Genetics",
+      "url": "https://openstax.org/books/biology-2e/pages/19-2-population-genetics"
+    },
+    {
+      "id": "lt_heritability",
+      "title": "Modern Genetics, 5.2: Heritability (LibreTexts)",
+      "url": "https://bio.libretexts.org/Workbench/Modern_Genetics/05:_Genotype_and_Phenotype_II_-_Complex_Traits/5.02:_Heritability"
+    },
+    {
+      "id": "lt_coop",
+      "title": "Population and Quantitative Genetics, 7: Phenotypic Variation and the Resemblance Between Relatives (LibreTexts)",
+      "url": "https://bio.libretexts.org/Bookshelves/Genetics/Population_and_Quantitative_Genetics_(Coop)/07:_Phenotypic_Variation_and_the_Resemblance_Between_Relatives"
+    },
+    {
+      "id": "wp_heritability",
+      "title": "Heritability (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Heritability"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.biology_of_behavior.claim.share",
+      "text": "Heritability is the share of the variation in a trait, within a population, that goes with genetic differences.",
+      "sources": [
+        "os_bio_19_2",
+        "os_psy_11_6"
+      ]
+    },
+    {
+      "id": "lesson.biology_of_behavior.claim.not_individual",
+      "text": "Heritability doesn’t say how much of one person’s trait comes from genes.",
+      "sources": [
+        "lt_coop",
+        "wp_heritability"
+      ]
+    },
+    {
+      "id": "lesson.biology_of_behavior.claim.sum",
+      "text": "In a simple model, the total variance is the genetic variance plus the environmental variance, and heritability is the genetic part divided by the total.",
+      "sources": [
+        "lt_heritability",
+        "wp_heritability"
+      ]
+    },
+    {
+      "id": "lesson.biology_of_behavior.claim.environment",
+      "text": "Heritability can change when the environment changes. If environments become more alike, heritability can rise.",
+      "sources": [
+        "lt_coop",
+        "wp_heritability"
+      ]
+    },
+    {
+      "id": "lesson.biology_of_behavior.claim.identical",
+      "text": "In a group of genetically identical animals the genetic variance is zero, so any differences come from the environment.",
+      "sources": [
+        "lt_heritability",
+        "wp_heritability"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "It describes a group, not a person",
+      "teach": [
+        "People differ in how easily they startle, how much they sleep and how talkative they are. Heritability asks about those differences. Across a whole group, how much of the variation goes with differences in people's genes? The answer runs from 0 to 1.",
+        "Nothing in that question is about one person. In any one person, genes and surroundings work together from the start. You can't split the result into parts, just as you can't say how much of a loaf comes from the flour and how much from the oven."
+      ],
+      "claims": [
+        "lesson.biology_of_behavior.claim.share",
+        "lesson.biology_of_behavior.claim.not_individual"
+      ],
+      "question": {
+        "id": "lesson.biology_of_behavior.jons_startle",
+        "prompt": "In one town, the heritability of startle strength is 0.4. Jon’s score is 10 points above the town’s average. What does 0.4 tell you about Jon’s extra 10 points?",
+        "options": {
+          "a": "His children will score about 4 points above average",
+          "b": "4 of the points come from genes, and 6 from surroundings",
+          "c": "It can’t divide up one person’s points at all",
+          "d": "Most of the points come from his surroundings"
+        },
+        "key": "c",
+        "hint": "Whose differences was the figure of 0.4 worked out from?",
+        "replies": {
+          "a": "Not quite. Children don't inherit points, and their score depends on the other parent and their own surroundings too. Go back to what the figure describes.",
+          "b": "Not quite. Multiplying feels natural. But 0.4 was worked out from the differences across a whole town. Does it have to hold for each person?",
+          "c": "Yes. The figure describes variation across the town. Jon's own 10 points could owe more or less to his genes, and 0.4 can't tell you which.",
+          "d": "Not quite. For the differences across the town, the larger share isn't genetic. But does a share for the whole town have to be Jon's share too?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "The environment is in the sum",
+      "teach": [
+        "Variance is a number for how spread out a trait is. In the simplest model, the total variance is a genetic part plus an environmental part. Heritability is the genetic part divided by the total.",
+        "The environmental part is in the bottom of that fraction. So the heritability can change even if nobody's genes do."
+      ],
+      "worked_example": [
+        "In a group, a memory score has a genetic variance of 30 and an environmental variance of 20.",
+        "Total variance: 30 + 20 = 50.",
+        "Heritability: 30 ÷ 50 = 0.60.",
+        "So 60% of the variation in this group goes with genetic differences."
+      ],
+      "claims": [
+        "lesson.biology_of_behavior.claim.sum",
+        "lesson.biology_of_behavior.claim.environment"
+      ],
+      "question": {
+        "id": "lesson.biology_of_behavior.more_alike_homes",
+        "prompt": "In the same group, homes later become more alike, and the environmental variance drops from 20 to 10. The genetic variance stays at 30. What is the heritability now?",
+        "options": {
+          "a": "0.25",
+          "b": "0.33",
+          "c": "0.60",
+          "d": "0.75"
+        },
+        "key": "d",
+        "hint": "Work out the new total first. Which number goes on top?",
+        "replies": {
+          "a": "Not quite. That is the environment's share of the variance. Which part does heritability put on top?",
+          "b": "Not quite. You seem to have divided 10 by 30. Heritability divides one part by the whole. What is the whole now?",
+          "c": "Not quite. That was the figure before. The genes haven't changed, but has the total?",
+          "d": "Yes. 30 ÷ (30 + 10) = 0.75. Nobody's genes changed. The surroundings now cause fewer differences, so genes account for a larger share of the ones that remain."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "When the genes match",
+      "teach": [
+        "Heritability needs genetic differences to work with. If everyone in a group has the same version of every gene that matters for a trait, then genes can't explain why some have more of it than others.",
+        "That isn't the same as saying that genes don't matter. They may be essential to the trait. They just aren't what makes these individuals differ."
+      ],
+      "claims": [
+        "lesson.biology_of_behavior.claim.identical",
+        "lesson.biology_of_behavior.claim.share"
+      ],
+      "question": {
+        "id": "lesson.biology_of_behavior.cloned_mice",
+        "prompt": "A lab raises a group of mice that are genetically identical. They differ in how long they explore a new box. What is the heritability of exploring in this group?",
+        "options": {
+          "a": "1, because the mice have all of their genes in common",
+          "b": "1, because exploring is built into every mouse",
+          "c": "0, because genes aren’t a source of the differences here",
+          "d": "0, because genes have no effect on exploring"
+        },
+        "key": "c",
+        "hint": "Heritability is a share of the differences. What could be causing the differences between these mice?",
+        "replies": {
+          "a": "Not quite. They do share their genes. But if two mice have the same genes, can genes explain why one explores longer?",
+          "b": "Not quite. Genes may well be needed for it. But what is heritability a share of: the trait, or the differences in it?",
+          "c": "Yes. The genetic variance is zero, so the surroundings or chance must explain every difference. Without the right genes, though, there might be no exploring at all.",
+          "d": "Not quite. This mixes up building a trait with explaining differences in it. Could genes be needed for exploring and still not explain why these mice differ?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "The spread and the average",
+      "teach": [
+        "Variance measures how far people are spread out around the average. It says nothing about where the average itself is. Everyone in a group could score low or everyone could score high, and the spread could be the same.",
+        "Heritability is worked out from the spread. So when you want to know what a change in surroundings did, look at the average as well."
+      ],
+      "claims": [
+        "lesson.biology_of_behavior.claim.share",
+        "lesson.biology_of_behavior.claim.environment"
+      ],
+      "question": {
+        "id": "lesson.biology_of_behavior.word_scores",
+        "scenario": "A town gives every child the same large supply of books. Different children of the same age are tested before and after. Nothing else in the town changes.",
+        "table": {
+          "columns": [
+            "Measure",
+            "Before",
+            "Two years later"
+          ],
+          "rows": [
+            [
+              "Average vocabulary score",
+              "40",
+              "55"
+            ],
+            [
+              "Heritability of the score",
+              "0.7",
+              "0.7"
+            ]
+          ]
+        },
+        "prompt": "What do these results show?",
+        "options": {
+          "a": "Vocabulary became easier to inherit after the books arrived",
+          "b": "The genes for vocabulary changed between the two years",
+          "c": "Heritability can stay high while the average score rises",
+          "d": "The books had no effect, since the heritability is the same"
+        },
+        "key": "c",
+        "hint": "Which row changed, and which didn’t? Does each row describe the spread or the average?",
+        "replies": {
+          "a": "Not quite. Is heritability about how easily one child inherits something, or about the variation in a group? Then look for the row that changed.",
+          "b": "Not quite. Nothing here measures the genes themselves. Which two things does the table report?",
+          "c": "Yes. The average rose from 40 to 55, although the heritability was high at the start. A high figure doesn't put a limit on what better surroundings can do.",
+          "d": "Not quite. The heritability didn't move. But does that mean the average has to stay the same too?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Heritability is the share of the differences in a group that goes with genetic differences.",
+    "It says nothing about how much of one person’s trait comes from genes.",
+    "It is the genetic variance divided by the total, so a change in surroundings can change it.",
+    "If everyone has the same genes for a trait but scores still vary, its heritability is 0, even if those genes are essential.",
+    "A high figure doesn’t mean that a trait can’t change."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.biology_of_behavior.claim.not_individual",
+        "lesson.biology_of_behavior.claim.environment"
+      ],
+      "question": {
+        "id": "lesson.biology_of_behavior.two_fish_farms",
+        "scenario": "Two farms each receive thousands of young fish, picked at random from one hatchery. Farm A’s water is warmer. Within each farm, the heritability of body length is 0.8. Farm A’s fish grow longer on average.",
+        "prompt": "A manager says, “Length is 80% heritable, so most of the gap between the farms must be genetic.” What is wrong with this?",
+        "options": {
+          "a": "The 0.8 explains the gap, but only if the water is the same",
+          "b": "The 0.8 is about differences within a farm, not between farms",
+          "c": "The 0.8 is too high, because length is never that heritable",
+          "d": "The 0.8 means that 80% of each fish’s length is genetic"
+        },
+        "key": "b",
+        "hint": "Which fish were compared to get the 0.8? Which fish are being compared now?",
+        "replies": {
+          "a": "Not quite. The water isn't the same. But look at the first part of this answer. Was the 0.8 ever a figure about the gap?",
+          "b": "Yes. The 0.8 describes the variation among fish in the same farm. Both farms got a random mix from one hatchery, so their genes are alike on average. Warmer water could explain the whole gap.",
+          "c": "Not quite. It may be high, but nothing in the story says that it is wrong. Accept the figure, and ask what it was worked out from.",
+          "d": "Not quite. That is a mistake about single fish. What about the gap between two groups?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.biology_of_behavior.claim.environment",
+        "lesson.biology_of_behavior.claim.sum"
+      ],
+      "question": {
+        "id": "lesson.biology_of_behavior.two_regions",
+        "scenario": "Reading skill is studied in two regions. In region 1, all schools are about equally good, and the heritability is 0.8. In region 2, some schools are excellent and others have hardly any books, and the heritability is 0.4.",
+        "prompt": "Genetic variation is about the same in both regions. What best explains the two figures?",
+        "options": {
+          "a": "In region 2, schooling adds differences, so the genetic share is smaller",
+          "b": "One study must be wrong, because a trait has only one heritability",
+          "c": "In region 1, equal schooling has made the children’s genes more alike",
+          "d": "In region 2, children rely less on their genes when they learn to read"
+        },
+        "key": "a",
+        "hint": "Picture the fraction. Which part of it is different in region 2?",
+        "replies": {
+          "a": "Yes. Unequal schooling makes the environmental variance larger, and so the total. The same genetic variance is then a smaller share of it.",
+          "b": "Not quite. Both can be right. Heritability belongs to a particular group in particular surroundings. What is different about the surroundings?",
+          "c": "Not quite. Schooling doesn't change the children's genes, and the question says that genetic variation is similar. What does equal schooling make more alike?",
+          "d": "Not quite. That turns a figure about the group into a claim about how each child learns. What differs between the regions that could add to the spread of scores?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "7a.heritability_meaning",
+    "7a.identical_vs_fraternal_logic",
+    "7a.range_of_reaction",
+    "7a.epigenetics"
+  ]
+}

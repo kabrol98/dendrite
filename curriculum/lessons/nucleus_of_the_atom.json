@@ -1,0 +1,324 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.nucleus_of_the_atom",
+  "category": "4E",
+  "topic": "nucleus_of_the_atom",
+  "title": "Does an unstable nucleus wear out?",
+  "minutes": 9,
+  "goal": "Use half-life to work out what is left of a sample, what it has turned into, and how long it has been decaying.",
+  "mix_up": "Thinking that the same number of nuclei decay in every half-life, as if a sample burned down like a candle and were gone after two.",
+  "conventions": [
+    "Each kind of nucleus here decays in one step to a stable one. Many real nuclei go through a chain of several steps."
+  ],
+  "sources": [
+    {
+      "id": "os_phys_31_5",
+      "title": "College Physics 2e, 31.5 Half-Life and Activity",
+      "url": "https://openstax.org/books/college-physics-2e/pages/31-5-half-life-and-activity"
+    },
+    {
+      "id": "os_chem_21_3",
+      "title": "Chemistry 2e, 21.3 Radioactive Decay",
+      "url": "https://openstax.org/books/chemistry-2e/pages/21-3-radioactive-decay"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.nucleus_of_the_atom.claim.chance",
+      "text": "Each nucleus of a given kind has a 50% chance of decaying during any one half-life, however long it has already lasted.",
+      "sources": [
+        "os_phys_31_5"
+      ]
+    },
+    {
+      "id": "lesson.nucleus_of_the_atom.claim.halving",
+      "text": "In a large sample, half of the remaining nuclei decay in each half-life.",
+      "sources": [
+        "os_phys_31_5"
+      ]
+    },
+    {
+      "id": "lesson.nucleus_of_the_atom.claim.statistical",
+      "text": "Decay is a matter of chance, so the halving rule is reliable only when there are many nuclei.",
+      "sources": [
+        "os_phys_31_5"
+      ]
+    },
+    {
+      "id": "lesson.nucleus_of_the_atom.claim.product",
+      "text": "In the decays used here, a nucleus becomes a different nucleus, called the daughter, which may be stable.",
+      "sources": [
+        "os_chem_21_3"
+      ]
+    },
+    {
+      "id": "lesson.nucleus_of_the_atom.claim.beta_mass",
+      "text": "Beta-minus decay gives off an electron and doesn't change the mass number.",
+      "sources": [
+        "os_chem_21_3"
+      ]
+    },
+    {
+      "id": "lesson.nucleus_of_the_atom.claim.activity",
+      "text": "The activity of a sample is its number of decays per second. It is proportional to the number of radioactive nuclei left, so it halves in each half-life too.",
+      "sources": [
+        "os_phys_31_5",
+        "os_chem_21_3"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "A nucleus has no age",
+      "teach": [
+        "Some nuclei are unstable. Sooner or later, each one changes into another kind and gives off radiation. But nothing inside it builds up or wears down while it waits. Its chance of decaying in the next minute is the same every minute.",
+        "So we can't say when one nucleus will decay. We can only give the odds. The half-life is the time in which the chance is exactly one half."
+      ],
+      "claims": [
+        "lesson.nucleus_of_the_atom.claim.chance"
+      ],
+      "question": {
+        "id": "lesson.nucleus_of_the_atom.the_lucky_nucleus",
+        "scenario": "A kind of nucleus has a half-life of 1 day. You watch a single one. After 3 days, it still hasn't decayed.",
+        "prompt": "What is the chance that it will still be there at the end of the fourth day?",
+        "options": {
+          "a": "1 in 16",
+          "b": "1 in 4",
+          "c": "1 in 2",
+          "d": "Zero"
+        },
+        "key": "c",
+        "hint": "Does this nucleus differ in any way from one that was made this morning?",
+        "replies": {
+          "a": "Not quite. This is the chance that a brand-new nucleus lasts four days. But this one has already come through three of them. Which part is still undecided?",
+          "b": "Not quite. The three days that have passed don't count against it. What are the odds for one day, for any nucleus of this kind?",
+          "c": "Yes. Three days of luck leave no mark on it. It faces the same odds as a new one: one half for each day. In the same way, a coin that has come up heads three times is no more likely to land tails.",
+          "d": "Not quite. Nothing says it must go by a certain time. What are the odds that any nucleus of this kind gets through one day?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Half of what is left",
+      "teach": [
+        "Now take a huge number of them. If each has a one-half chance of decaying in a half-life, then very nearly half of them will. Those that remain are as good as new, so the same thing happens again, but to a smaller group.",
+        "A candle loses the same length every hour. A radioactive sample doesn't. It loses the same fraction, so the number that decays gets smaller each time."
+      ],
+      "claims": [
+        "lesson.nucleus_of_the_atom.claim.halving",
+        "lesson.nucleus_of_the_atom.claim.chance"
+      ],
+      "question": {
+        "id": "lesson.nucleus_of_the_atom.third_half_life",
+        "scenario": "A sample starts with 800 million unstable nuclei.",
+        "prompt": "How many of them decay during the third half-life?",
+        "options": {
+          "a": "100 million",
+          "b": "200 million",
+          "c": "400 million",
+          "d": "800 million"
+        },
+        "key": "a",
+        "hint": "Make a list of how many are left after each half-life. Then look at the change across the third one.",
+        "replies": {
+          "a": "Yes. The number left goes 800, 400, 200, 100 million. So 100 million decay in the third half-life. Four times as many, 400 million, decayed in the first.",
+          "b": "Not quite. This is how many are still there when the third half-life begins. What happens to them during it?",
+          "c": "Not quite. This is how many decay in the first half-life. Is the group still that big when the third one starts?",
+          "d": "Not quite. This is the whole starting group. How many are left to decay by the time the third half-life begins?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Decayed doesn't mean gone",
+      "teach": [
+        "A nucleus that decays doesn't vanish. Here, it becomes a daughter nucleus of another element. In beta-minus decay, a neutron turns into a proton and the nucleus throws out an electron, which weighs next to nothing. The mass number stays the same.",
+        "So “half is left” means half of the original kind. The other half of the nuclei are still in the jar, as something else."
+      ],
+      "claims": [
+        "lesson.nucleus_of_the_atom.claim.product",
+        "lesson.nucleus_of_the_atom.claim.beta_mass",
+        "lesson.nucleus_of_the_atom.claim.halving"
+      ],
+      "question": {
+        "id": "lesson.nucleus_of_the_atom.sealed_jar",
+        "scenario": "A sealed jar holds 80 g of pure X. X has a half-life of 5 days, and it becomes stable Y by beta-minus decay.",
+        "prompt": "What is in the jar after 10 days?",
+        "options": {
+          "a": "About 20 g of X and no Y, with a total of 20 g",
+          "b": "About 40 g of X and 40 g of Y, with a total of 80 g",
+          "c": "About 40 g of X and no Y, with a total of 40 g",
+          "d": "About 20 g of X and 60 g of Y, with a total of 80 g"
+        },
+        "key": "d",
+        "hint": "Work out how much X is left. Then ask where the rest of the nuclei went.",
+        "replies": {
+          "a": "Not quite. The jar is sealed. What does each X nucleus turn into, and where does that go?",
+          "b": "Not quite. How many half-lives have passed in 10 days? Halve the X once for each of them.",
+          "c": "Not quite. How many half-lives fit into 10 days? List how much X is left after each one.",
+          "d": "Yes. Two half-lives leave a quarter of X, 20 g. Each X that decayed left a Y nucleus of almost exactly the same mass, so there is about 60 g of Y."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Telling the time from a ratio",
+      "teach": [
+        "If a sample began as pure parent, every daughter in it was once a parent. Add the two, and you have the number of parents at the start. Then count how many times you must halve that number to reach the parents that are left.",
+        "This is the idea behind dating old rocks."
+      ],
+      "worked_example": [
+        "A sample began as pure P. Today it has 15 atoms of D for each atom of P. The half-life is 2 hours. How old is it?",
+        "For each P left, there were 15 + 1 = 16 at the start.",
+        "Halve: 16, 8, 4, 2, 1. That is 4 half-lives.",
+        "4 × 2 hours = 8 hours.",
+        "Check: 1/16 is left, and 15/16 has become D. That is 15 to 1."
+      ],
+      "claims": [
+        "lesson.nucleus_of_the_atom.claim.product",
+        "lesson.nucleus_of_the_atom.claim.halving"
+      ],
+      "question": {
+        "id": "lesson.nucleus_of_the_atom.seven_to_one",
+        "scenario": "A crystal formed with atoms of P and none of D. P becomes stable D with a half-life of 6 million years. Nothing has entered or left. Today there are 7 atoms of D for each atom of P.",
+        "prompt": "How old is the crystal?",
+        "options": {
+          "a": "18 million years",
+          "b": "21 million years",
+          "c": "42 million years",
+          "d": "48 million years"
+        },
+        "key": "a",
+        "hint": "Take one atom of P that is left, together with its 7 atoms of D. How many atoms of P were these at the start?",
+        "replies": {
+          "a": "Yes. For each P left there are 7 D, so it began with 8 P. Halving goes 8, 4, 2, 1: three half-lives, or 3 × 6 = 18 million years. As a check, 1/8 is left and 7/8 has become D.",
+          "b": "Not quite. This is three and a half half-lives, from halving 7. But 7 counts only the atoms that have decayed. How many were there at the start?",
+          "c": "Not quite. This is 7 × 6, as if one P decayed in every half-life. In the first half-life, what fraction of them went?",
+          "d": "Not quite. You found 8, the number of P at the start. Now don't multiply by it. How many times must you halve 8 to get to 1?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "What a detector sees",
+      "teach": [
+        "A detector doesn't count nuclei. It picks up a fixed share of the decays. The number of decays each second is the sample's activity. Every nucleus has the same chance each second, so half as many nuclei give half the activity. So the detector's count falls in the same steps as the sample.",
+        "A detector also picks up a little natural radiation from its surroundings. That part doesn't come from the sample, so it doesn't halve. Take it away before you look for the half-life."
+      ],
+      "claims": [
+        "lesson.nucleus_of_the_atom.claim.activity",
+        "lesson.nucleus_of_the_atom.claim.halving"
+      ],
+      "question": {
+        "id": "lesson.nucleus_of_the_atom.reading_at_forty",
+        "scenario": "A detector is set up beside a sample. With the sample taken away, it reads a steady 20 counts per second.",
+        "table": {
+          "columns": [
+            "Time",
+            "Reading with the sample"
+          ],
+          "rows": [
+            [
+              "0 min",
+              "420 per second"
+            ],
+            [
+              "10 min",
+              "220 per second"
+            ],
+            [
+              "20 min",
+              "120 per second"
+            ],
+            [
+              "30 min",
+              "70 per second"
+            ]
+          ]
+        },
+        "prompt": "What will the detector read at 40 minutes?",
+        "options": {
+          "a": "25 per second",
+          "b": "35 per second",
+          "c": "45 per second",
+          "d": "60 per second"
+        },
+        "key": "c",
+        "hint": "Make a new column that shows only the sample's part. How does it change every 10 minutes?",
+        "replies": {
+          "a": "Not quite. This is the sample's own part. What else will the detector be counting at 40 minutes?",
+          "b": "Not quite. This halves the whole reading of 70. But part of that 70 comes from the room. Does that part halve?",
+          "c": "Yes. Without the 20 from the room, the sample gives 400, 200, 100 and 50, so its half-life is 10 minutes. Next comes 25, and the room adds 20 again: 45.",
+          "d": "Not quite. The readings do fall by less each time. But find the rule: take the room's share out of each reading and compare the results."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Each nucleus has the same odds of decaying, however long it has lasted.",
+    "So a large sample loses the same fraction in each half-life, not the same number.",
+    "Decayed nuclei become daughters. Parents left plus daughters made equals parents at the start.",
+    "To find the age, count the halvings.",
+    "Activity halves along with the number of nuclei. Take away the detector's background first."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.nucleus_of_the_atom.claim.halving"
+      ],
+      "question": {
+        "id": "lesson.nucleus_of_the_atom.two_isotopes_together",
+        "scenario": "A mixture starts with equal numbers of two unstable nuclei. E has a half-life of 3 hours, and F has a half-life of 6 hours. The mixture is measured after 12 hours.",
+        "prompt": "How many F nuclei are left then for each E nucleus?",
+        "options": {
+          "a": "2",
+          "b": "3",
+          "c": "4",
+          "d": "8"
+        },
+        "key": "c",
+        "hint": "Treat the two separately. How many half-lives does each one go through in 12 hours?",
+        "replies": {
+          "a": "Not quite. F's half-life is twice as long. But a fraction isn't proportional to the half-life. What fraction of each is left?",
+          "b": "Not quite. Count the half-lives again for each: 12 ÷ 3 and 12 ÷ 6. Then turn each count into a fraction that is left.",
+          "c": "Yes. E goes through 4 half-lives and keeps 1/16. F goes through 2 and keeps 1/4. So F is ahead by 16 ÷ 4 = 4. The gap keeps widening: after 24 hours it is 16 to 1.",
+          "d": "Not quite. Check how you got from half-lives to fractions. What is left of F after two of its half-lives?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.nucleus_of_the_atom.claim.statistical",
+        "lesson.nucleus_of_the_atom.claim.chance"
+      ],
+      "question": {
+        "id": "lesson.nucleus_of_the_atom.four_nuclei",
+        "scenario": "A sample has decayed for a long time. Only 4 unstable nuclei remain.",
+        "prompt": "How many of them will be left one half-life later?",
+        "options": {
+          "a": "Most likely 4, because so few nuclei hardly ever decay",
+          "b": "Most likely 2, but it could be any number from 0 to 4",
+          "c": "Exactly 2, because half always decay in one half-life",
+          "d": "Most likely 0, because the last ones are the oldest"
+        },
+        "key": "b",
+        "hint": "Think of each nucleus alone first. Then ask what makes the halving rule work so well for a large sample.",
+        "replies": {
+          "a": "Not quite. A small sample gives few decays. But what is the chance for each single nucleus? Does it depend on how many others there are?",
+          "b": "Yes. Each one has its own one-half chance, like four tossed coins. Two heads is the most common result, but not a sure one. With billions of nuclei, luck averages out, and the rule becomes very exact.",
+          "c": "Not quite. Half is what you would expect on average. But each nucleus takes its own chance. Could three of them happen to decay?",
+          "d": "Not quite. Does having lasted a long time change a nucleus's odds?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "4e.half_life_fraction",
+    "4e.beta_minus_change",
+    "4e.alpha_decay_product",
+    "4e.proton_to_neutron_decays",
+    "4e.gamma_decay_change"
+  ]
+}

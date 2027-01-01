@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.magnetism",
+  "category": "4C",
+  "topic": "magnetism",
+  "title": "A force that only steers",
+  "minutes": 9,
+  "goal": "Say when a magnetic field pushes on a charge, which way, and what that does to its speed and path.",
+  "mix_up": "Treating a magnetic field like an electric one, as if it pulled charges along its lines or could speed them up.",
+  "conventions": [
+    "In the formulas here, q is the size of the charge. Its sign only decides which way the push points."
+  ],
+  "sources": [
+    {
+      "id": "os_phys_22_4",
+      "title": "College Physics 2e, 22.4 Magnetic Field Strength: Force on a Moving Charge in a Magnetic Field",
+      "url": "https://openstax.org/books/college-physics-2e/pages/22-4-magnetic-field-strength-force-on-a-moving-charge-in-a-magnetic-field"
+    },
+    {
+      "id": "os_phys_22_5",
+      "title": "College Physics 2e, 22.5 Force on a Moving Charge in a Magnetic Field: Examples and Applications",
+      "url": "https://openstax.org/books/college-physics-2e/pages/22-5-force-on-a-moving-charge-in-a-magnetic-field-examples-and-applications"
+    },
+    {
+      "id": "os_phys_18_4",
+      "title": "College Physics 2e, 18.4 Electric Field: Concept of a Field Revisited",
+      "url": "https://openstax.org/books/college-physics-2e/pages/18-4-electric-field-concept-of-a-field-revisited"
+    },
+    {
+      "id": "os_phys_19_1",
+      "title": "College Physics 2e, 19.1 Electric Potential Energy: Potential Difference",
+      "url": "https://openstax.org/books/college-physics-2e/pages/19-1-electric-potential-energy-potential-difference"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.magnetism.claim.size",
+      "text": "The size of the magnetic force on a charge is F = qvB sin θ. Here θ is measured from the field to the velocity. A charge at rest feels none.",
+      "sources": [
+        "os_phys_22_4"
+      ]
+    },
+    {
+      "id": "lesson.magnetism.claim.direction",
+      "text": "The force is at right angles to both the velocity and the field. The right hand gives its direction for a positive charge, and a negative charge is pushed the opposite way.",
+      "sources": [
+        "os_phys_22_4"
+      ]
+    },
+    {
+      "id": "lesson.magnetism.claim.no_work",
+      "text": "The magnetic force is always at right angles to the velocity, so it does no work. It changes the direction of motion but not the speed.",
+      "sources": [
+        "os_phys_22_5"
+      ]
+    },
+    {
+      "id": "lesson.magnetism.claim.circle",
+      "text": "A charge that moves at right angles to a uniform magnetic field, with no other force on it, goes in a circle of radius r = mv/(qB).",
+      "sources": [
+        "os_phys_22_5"
+      ]
+    },
+    {
+      "id": "lesson.magnetism.claim.spiral",
+      "text": "The part of the velocity along the field isn't affected by it. Together with the circling, this makes a spiral.",
+      "sources": [
+        "os_phys_22_5"
+      ]
+    },
+    {
+      "id": "lesson.magnetism.claim.electric",
+      "text": "An electric field pushes on a charge whether or not it moves, along the line of the field, and it can change the charge's kinetic energy.",
+      "sources": [
+        "os_phys_18_4",
+        "os_phys_19_1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "It has to cross the lines",
+      "teach": [
+        "An electric field pushes on any charge. A magnetic field is pickier. It pushes only on a charge that moves, and only if the charge moves across the field lines instead of along them.",
+        "So what matters isn't the full speed, but the part of the velocity that points across the lines. Measure the angle θ from the field lines to the velocity, and that part is v sin θ. The force is q × B × that part. The velocity along the lines is left alone."
+      ],
+      "claims": [
+        "lesson.magnetism.claim.size",
+        "lesson.magnetism.claim.spiral"
+      ],
+      "question": {
+        "id": "lesson.magnetism.four_protons",
+        "prompt": "Four protons are in the same uniform magnetic field. Which one feels the largest magnetic force? (sin 10° = 0.17, sin 30° = 0.50)",
+        "options": {
+          "a": "One moving at 3 km/s straight across the field lines",
+          "b": "One moving at 9 km/s at 10° to the field lines",
+          "c": "One moving at 2 km/s straight across the field lines",
+          "d": "One moving at 5 km/s at 30° to the field lines"
+        },
+        "key": "a",
+        "hint": "For each proton, find the part of its velocity that points across the lines.",
+        "replies": {
+          "a": "Yes. All of its 3 km/s is across the lines. At 30° the part is 5 × 0.50 = 2.5 km/s, and at 10° it is only 9 × 0.17 = 1.5 km/s. The fastest proton feels the smallest force.",
+          "b": "Not quite. This is the fastest of the four. But how much of its velocity points across the lines?",
+          "c": "Not quite. All of its velocity counts, because it goes straight across. Does any other proton have a larger part across the lines?",
+          "d": "Not quite. This one is fast and does cross the lines. But only a part of its velocity counts. How large is that part?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Sideways to everything",
+      "teach": [
+        "The force points neither along the velocity nor along the field. It is at right angles to both. Use your right hand: thumb along the velocity, fingers along the field. Your palm then faces the way a positive charge is pushed.",
+        "For a negative charge, turn the answer around. If the charge moves at right angles to the field, any two of the three directions give you the third."
+      ],
+      "worked_example": [
+        "A positive ion moves toward the right edge of the page. The field points toward the top of the page. Which way is the ion pushed?",
+        "The push is at right angles to both, so it must be into or out of the page.",
+        "Right hand: thumb to the right, fingers toward the top. The palm faces you, out of the page.",
+        "So the ion is pushed out of the page. An electron on the same path would be pushed into it."
+      ],
+      "claims": [
+        "lesson.magnetism.claim.direction"
+      ],
+      "question": {
+        "id": "lesson.magnetism.find_the_motion",
+        "prompt": "In a lab, a uniform magnetic field points straight down to the floor. A positive ion crosses it at right angles and is pushed to the west. Which way is the ion moving?",
+        "options": {
+          "a": "South",
+          "b": "Down, along the field",
+          "c": "North",
+          "d": "West, the way it is pushed"
+        },
+        "key": "c",
+        "hint": "Point your fingers along the field and turn your palm toward the push. Where is your thumb? On a map, west is to the left.",
+        "replies": {
+          "a": "Not quite. Check it with your right hand. Point your thumb south and your fingers down. Which way does your palm face?",
+          "b": "Not quite. This has the ion follow the field. Would a charge that moves along the field be pushed at all?",
+          "c": "Yes. Fingers down, palm facing west: your thumb then points north. The motion must be at right angles to both the field and the push, so only north and south were possible.",
+          "d": "Not quite. That is how a charge let go in an electric field would move. Can a magnetic force point along the motion?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Turning without speeding up",
+      "teach": [
+        "A push that is always sideways to the motion can't speed a charge up or slow it down. It only bends the path. As the path bends, the push turns with it and stays sideways. In a uniform field, a charge that moves straight across the lines goes around in a circle.",
+        "A faster or heavier particle is harder to bend, so its circle is wider. A larger charge or a stronger field makes it tighter: r = mv ÷ (qB)."
+      ],
+      "claims": [
+        "lesson.magnetism.claim.no_work",
+        "lesson.magnetism.claim.circle"
+      ],
+      "question": {
+        "id": "lesson.magnetism.time_for_one_lap",
+        "prompt": "Two identical ions circle in the same uniform magnetic field, both moving at right angles to it. One is twice as fast as the other. How do their times for one full circle compare?",
+        "options": {
+          "a": "The fast one takes half as long, because of its speed",
+          "b": "The fast one takes four times as long, because both effects add up",
+          "c": "The fast one takes twice as long, because its circle is wider",
+          "d": "Both take the same time, because path and speed both double"
+        },
+        "key": "d",
+        "hint": "Time = distance ÷ speed. What happens to the distance around the circle when the speed doubles?",
+        "replies": {
+          "a": "Not quite. That would be right if both circles were the same size. What does twice the speed do to the radius?",
+          "b": "Not quite. A longer path makes a lap take longer. Does a higher speed do that too, or the opposite?",
+          "c": "Not quite. Its circle is wider, that's right. But it also covers distance faster. Put the two together.",
+          "d": "Yes. Twice the speed doubles the radius, and so the length of the lap. Twice the path at twice the speed takes the same time. So in a given field the time for a lap depends on the ion's mass and charge, not on its speed."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Which field was it?",
+      "teach": [
+        "Now compare the two kinds of field. An electric field pushes along its own line, whether or not the charge moves. So it can speed a charge up, slow it down, or bend its path. A magnetic field can only bend it.",
+        "So a curved path doesn't tell you which kind of field it was. Something else does."
+      ],
+      "claims": [
+        "lesson.magnetism.claim.electric",
+        "lesson.magnetism.claim.no_work",
+        "lesson.magnetism.claim.size"
+      ],
+      "question": {
+        "id": "lesson.magnetism.four_runs",
+        "scenario": "One charged particle is sent through a chamber four times, and its speed is tracked all the way. In each run, the chamber has a single uniform field, either electric or magnetic. No other force acts.",
+        "table": {
+          "columns": [
+            "Run",
+            "Speed in the field",
+            "Path"
+          ],
+          "rows": [
+            [
+              "1",
+              "Steady at 3 km/s",
+              "Curved"
+            ],
+            [
+              "2",
+              "Rises from 3 to 5 km/s",
+              "Straight"
+            ],
+            [
+              "3",
+              "Rises from 3 to 4 km/s",
+              "Curved"
+            ],
+            [
+              "4",
+              "Steady at 6 km/s",
+              "Curved"
+            ]
+          ]
+        },
+        "prompt": "In which runs was the field electric?",
+        "options": {
+          "a": "Run 2 only",
+          "b": "Runs 2, 3 and 4",
+          "c": "Runs 2 and 3",
+          "d": "Runs 1 and 3"
+        },
+        "key": "c",
+        "hint": "Which column shows something that a magnetic field can never change?",
+        "replies": {
+          "a": "Not quite. Look again at the other runs. Does any of them show something a magnetic field can't do?",
+          "b": "Not quite. Check each run on its own. In run 4 the particle is fast. But does its speed change?",
+          "c": "Yes. In both, the speed changed, and a magnetic force can't do that. In runs 1 and 4 the path bent while the speed stayed steady all the way. A uniform electric field can't do that, so those fields were magnetic.",
+          "d": "Not quite. Both of these paths bend. Is that enough to tell the fields apart? Look at the speeds."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "A magnetic field pushes only on a charge that moves across its lines.",
+    "The push is at right angles to both the motion and the field. Use the right hand for a positive charge, and reverse it for a negative one.",
+    "The push does no work. It changes the direction, never the speed.",
+    "An ion that moves at right angles to the field goes in a circle, r = mv ÷ (qB). A faster one makes a wider circle in the same time.",
+    "If the speed of a charge changed, look for something other than the magnetic field."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.magnetism.claim.direction"
+      ],
+      "question": {
+        "id": "lesson.magnetism.salt_water_in_a_pipe",
+        "prompt": "Salt water flows through a plastic pipe toward the left edge of the page. A magnet makes a field that points toward the bottom of the page. Which way does the field push the Na⁺ and Cl⁻ ions?",
+        "options": {
+          "a": "Both are pushed toward the front wall, because both move to the left",
+          "b": "Na⁺ is pushed toward the front wall, and Cl⁻ toward the back wall",
+          "c": "Na⁺ is pushed toward the back wall, and Cl⁻ toward the front wall",
+          "d": "Neither is pushed, because salt water has no net charge"
+        },
+        "key": "b",
+        "hint": "The front wall is the one nearest you. Work out the push on a positive ion first. Then ask what changes for a negative one.",
+        "replies": {
+          "a": "Not quite. They do move the same way. But does the same motion mean the same push for a positive and a negative charge?",
+          "b": "Yes. Thumb to the left, fingers toward the bottom: the palm faces you, so Na⁺ is pushed toward the front wall. Cl⁻ is pushed the other way. Some charge gathers at the walls, which sets up a voltage across the pipe.",
+          "c": "Not quite. Check the direction for a positive ion with your right hand: thumb to the left, fingers toward the bottom. Which way does the palm face?",
+          "d": "Not quite. The water as a whole is neutral. But the force acts on each ion separately, and each one is charged and moving."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.magnetism.claim.spiral",
+        "lesson.magnetism.claim.no_work"
+      ],
+      "question": {
+        "id": "lesson.magnetism.slanted_entry",
+        "prompt": "A proton enters a uniform magnetic field at a slant, at 45° to the field lines. No other force acts on it. What does its path look like?",
+        "options": {
+          "a": "A spiral along the field lines, going faster and faster",
+          "b": "A flat circle that stays in one place, at a steady speed",
+          "c": "A spiral along the field lines, at a steady speed",
+          "d": "A curve that bends until the proton moves straight along the lines"
+        },
+        "key": "c",
+        "hint": "Split the velocity into a part across the lines and a part along them. What does the field do to each?",
+        "replies": {
+          "a": "Not quite. To go faster, the proton has to gain energy. Can a push that is always sideways to the motion do work on it?",
+          "b": "Not quite. That is the path when all of the velocity points across the lines. What happens to the part that points along them?",
+          "c": "Yes. Split the velocity in two. The part across the lines is bent into a circle. The part along the lines feels no force, so the proton drifts on. Together they make a spiral, and the speed never changes.",
+          "d": "Not quite. The push is always sideways to the motion. Does it ever shrink the part of the velocity that points across the lines?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "4c.parallel_motion_force",
+    "4c.right_hand_rule_direction",
+    "4c.magnetic_force_no_work"
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.forces",
+  "category": "4A",
+  "topic": "forces",
+  "title": "Which object does the force push on?",
+  "minutes": 10,
+  "goal": "Pick one object, list the forces on it, and use them to predict how it moves. Tell balanced forces from a third-law pair.",
+  "mix_up": "Treating any two equal and opposite forces as a third-law pair, and thinking that a pair cancels so nothing should move.",
+  "sources": [
+    {
+      "id": "os_phys_4_4",
+      "title": "College Physics 2e, 4.4 Newton’s Third Law of Motion: Symmetry in Forces",
+      "url": "https://openstax.org/books/college-physics-2e/pages/4-4-newtons-third-law-of-motion-symmetry-in-forces"
+    },
+    {
+      "id": "os_phys_4_5",
+      "title": "College Physics 2e, 4.5 Normal, Tension, and Other Examples of Forces",
+      "url": "https://openstax.org/books/college-physics-2e/pages/4-5-normal-tension-and-other-examples-of-forces"
+    },
+    {
+      "id": "os_phys_4_3",
+      "title": "College Physics 2e, 4.3 Newton’s Second Law of Motion: Concept of a System",
+      "url": "https://openstax.org/books/college-physics-2e/pages/4-3-newtons-second-law-of-motion-concept-of-a-system"
+    },
+    {
+      "id": "os_phys_5_1",
+      "title": "College Physics 2e, 5.1 Friction",
+      "url": "https://openstax.org/books/college-physics-2e/pages/5-1-friction"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.forces.claim.two_objects",
+      "text": "Every force is exerted by one object on another. A light, stretched rope or cord pulls equally on whatever is at each end.",
+      "sources": [
+        "os_phys_4_4",
+        "os_phys_4_5"
+      ]
+    },
+    {
+      "id": "lesson.forces.claim.second_law",
+      "text": "An object's acceleration points the same way as the net external force on it, and equals that force divided by its mass.",
+      "sources": [
+        "os_phys_4_3"
+      ]
+    },
+    {
+      "id": "lesson.forces.claim.third_law",
+      "text": "If one object pushes or pulls a second, the second pushes or pulls the first equally hard in the opposite direction.",
+      "sources": [
+        "os_phys_4_4"
+      ]
+    },
+    {
+      "id": "lesson.forces.claim.no_cancel",
+      "text": "The two forces of a third-law pair don't cancel, because they act on different objects.",
+      "sources": [
+        "os_phys_4_4"
+      ]
+    },
+    {
+      "id": "lesson.forces.claim.ground",
+      "text": "When someone walks, they push backward on the floor, and the floor pushes them forward.",
+      "sources": [
+        "os_phys_4_4"
+      ]
+    },
+    {
+      "id": "lesson.forces.claim.support",
+      "text": "A surface pushes up on what it carries. That push equals the weight when the load is at rest and nothing else pulls or pushes it up or down.",
+      "sources": [
+        "os_phys_4_5"
+      ]
+    },
+    {
+      "id": "lesson.forces.claim.friction",
+      "text": "Friction acts along the surface and opposes sliding of one surface over the other. It can also be the force that gets something moving.",
+      "sources": [
+        "os_phys_5_1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "On what, and by what?",
+      "teach": [
+        "Every force has two objects in it: one that pushes or pulls, and one that gets pushed or pulled. Say both out loud. “Earth pulls the apple” is a force on the apple. “The apple” alone isn't enough.",
+        "To predict how something moves, pick that one object and list only the forces on it. Except for pulls that act at a distance, such as gravity, they come from things that touch it."
+      ],
+      "claims": [
+        "lesson.forces.claim.two_objects"
+      ],
+      "question": {
+        "id": "lesson.forces.forces_on_the_cord",
+        "prompt": "A lamp hangs at rest from a ceiling by a cord. The cord is so light that you can ignore its own weight. Which forces act on the cord?",
+        "options": {
+          "a": "The ceiling's pull up and the lamp's pull down",
+          "b": "The lamp's pull down, and no force from the ceiling",
+          "c": "The ceiling's pull, the lamp's pull and the lamp's weight",
+          "d": "The ceiling's pull up and Earth's pull on the lamp"
+        },
+        "key": "a",
+        "hint": "Draw a circle around the cord alone. What touches it?",
+        "replies": {
+          "a": "Yes. The cord touches two things, and each one pulls on it. Its own weight is small enough to ignore. Earth's pull on the lamp acts on the lamp, and the lamp then pulls the cord. The sizes match here, but they are different forces on different objects.",
+          "b": "Not quite. If that were the only force, the cord would drop. What else is it attached to?",
+          "c": "Not quite. Take each force in turn and ask which object it acts on. Does every one of these act on the cord?",
+          "d": "Not quite. The ceiling does pull on the cord. But read the second force again: Earth pulls on what? Which object that touches the cord pulls it down?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Add them up, then divide",
+      "teach": [
+        "Once you have the forces on one object, add them with their signs. What is left over is the net force. Acceleration = net force ÷ mass, in the direction of the net force.",
+        "The net force sets the acceleration, not the direction of travel. An object can move one way while the net force on it points the other way. Then it slows down."
+      ],
+      "worked_example": [
+        "A rope pulls up on a 5.0 kg bucket with 60 N. What is its acceleration? (g = 10 m/s²)",
+        "Forces on the bucket: the rope's pull, 60 N up, and Earth's pull, 5.0 × 10 = 50 N down.",
+        "Net force: 60 − 50 = 10 N up.",
+        "Acceleration: 10 ÷ 5.0 = 2.0 m/s² up."
+      ],
+      "claims": [
+        "lesson.forces.claim.second_law"
+      ],
+      "question": {
+        "id": "lesson.forces.gliding_submarine",
+        "prompt": "A 2.0 kg toy submarine glides forward underwater. The water drags it backward with 10 N, and its propeller pushes it forward. Its acceleration is 3.0 m/s² backward. How hard does the propeller push? The up and down forces cancel.",
+        "options": {
+          "a": "4.0 N",
+          "b": "10 N",
+          "c": "16 N",
+          "d": "6.0 N"
+        },
+        "key": "a",
+        "hint": "Find the net force first, with its direction. Then ask which two forces add up to it.",
+        "replies": {
+          "a": "Yes. Net force: 2.0 × 3.0 = 6.0 N backward. The drag is 10 N backward, so the propeller must take away 4.0 N of it. The submarine still moves forward, but it is slowing down. The net force tells you how the motion changes, not which way it goes.",
+          "b": "Not quite. This push would balance the drag exactly. What would the acceleration be then?",
+          "c": "Not quite. Test it: with 16 N forward and 10 N backward, which way would the net force point?",
+          "d": "Not quite. This is the size of the net force, 2.0 × 3.0. But the net force is what two pushes leave over. Which two?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Swap the names to find the partner",
+      "teach": [
+        "Objects always push or pull on each other. If A pushes B, then B pushes A, equally hard, the opposite way, at the same time. That is Newton's third law.",
+        "To find the partner of a force, swap the two names and keep the kind of force. The partner of “Earth's gravity pulls the apple” is “the apple's gravity pulls Earth.” The partner is never a second force on the same object."
+      ],
+      "claims": [
+        "lesson.forces.claim.third_law"
+      ],
+      "question": {
+        "id": "lesson.forces.pigeon_on_a_railing",
+        "prompt": "A pigeon sits still on a railing. The railing pushes up on the pigeon. What is the third-law partner of that push?",
+        "options": {
+          "a": "The pigeon's gravity pulling up on Earth",
+          "b": "The ground's push up on the railing's posts",
+          "c": "The pigeon's push down on the railing",
+          "d": "Earth's gravity pulling down on the pigeon"
+        },
+        "key": "c",
+        "hint": "Say the force as “X pushes Y.” Then swap X and Y.",
+        "replies": {
+          "a": "Not quite. This is the partner of a different force, Earth's pull on the pigeon. Start from the railing's push and swap those two names.",
+          "b": "Not quite. This force helps hold up the railing. But neither of its objects is the pigeon. Which two objects are in the push you started with?",
+          "c": "Yes. Swap the names: “railing pushes pigeon” becomes “pigeon pushes railing.” Earth's pull on the pigeon happens to be the same size here, but it is a different kind of force, and it acts on the same bird.",
+          "d": "Not quite. These two forces are equal, and they are the reason the bird stays still. But count the objects. Which object do both of them act on?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Equal by law, or equal by luck?",
+      "teach": [
+        "A third-law pair is always equal and opposite, whatever is happening. Two forces on the same object balance only if they happen to be equal and opposite. And its velocity stays the same only if all the forces on it add to zero.",
+        "So when something starts to move, the balance breaks and the pair doesn't. A drone that starts to climb shows the difference."
+      ],
+      "claims": [
+        "lesson.forces.claim.third_law",
+        "lesson.forces.claim.second_law"
+      ],
+      "question": {
+        "id": "lesson.forces.drone_takes_off",
+        "scenario": "A small drone weighs 20 N. Its spinning blades push air down, and the air pushes the drone up.",
+        "table": {
+          "columns": [
+            "Moment",
+            "Air's push up on the drone"
+          ],
+          "rows": [
+            [
+              "Hovering",
+              "20 N"
+            ],
+            [
+              "Starting to climb",
+              "26 N"
+            ],
+            [
+              "Motors off",
+              "0 N"
+            ]
+          ]
+        },
+        "prompt": "As the drone starts to climb, how hard does it push down on the air, and what is the net force on it? Ignore air drag.",
+        "options": {
+          "a": "46 N, and the net force is 26 N upward",
+          "b": "20 N, and the net force is 6 N upward",
+          "c": "26 N, and the net force is 6 N upward",
+          "d": "26 N, and the net force is zero"
+        },
+        "key": "c",
+        "hint": "Two separate questions. For the first, swap the names. For the second, list only the forces on the drone.",
+        "replies": {
+          "a": "Not quite. This adds the weight to the air's push. But the weight acts on the drone, not on the air. What does the third law say about drone and air?",
+          "b": "Not quite. This has the drone pushing on the air with only its weight. What is the partner of the drone's push, and how large is that?",
+          "c": "Yes. The drone's push and the air's push are partners, so both are 26 N. On the drone, the air pushes up with 26 N and Earth pulls down with 20 N, which leaves 6 N. That is what speeds the drone upward.",
+          "d": "Not quite. This lets a third-law pair cancel. But the drone's push acts on the air, not on the drone. Which two forces act on the drone?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Why pairs don't freeze everything",
+      "teach": [
+        "If every push has an equal push back, how does anything get moving? Because the two pushes act on different objects, they can't cancel each other.",
+        "When you start to walk, your foot pushes the ground backward, and the ground pushes you forward. That push is friction. Of these two, only the ground's push acts on you, so you speed up. To explain any motion, go back to one object and the forces on it."
+      ],
+      "claims": [
+        "lesson.forces.claim.no_cancel",
+        "lesson.forces.claim.ground",
+        "lesson.forces.claim.two_objects",
+        "lesson.forces.claim.friction"
+      ],
+      "question": {
+        "id": "lesson.forces.dog_and_leash",
+        "prompt": "A dog on a level lawn pulls its owner, whose shoes slide over the grass. Both speed up in the dog's direction. The leash is level and very light. What makes this happen?",
+        "options": {
+          "a": "The pulls are equal, and friction from the ground is larger on the dog",
+          "b": "The pulls are equal, and friction from the ground is larger on the owner",
+          "c": "The pulls are equal, but the dog's pull acts first",
+          "d": "The dog pulls the owner harder than the owner pulls the dog"
+        },
+        "key": "a",
+        "hint": "Take the dog first. Which two level forces act on it, and which must be larger? Then do the same for the owner.",
+        "replies": {
+          "a": "Yes. Friction pushes the dog forward by more than the leash holds it back. On the sliding owner, friction points backward, and it is smaller than the leash's pull. So the net force on each points the dog's way.",
+          "b": "Not quite. Take the dog alone. For it to speed up forward, what must be true of the level forces on it?",
+          "c": "Not quite. Both pulls appear and change together, so neither one gets a head start. What else, besides the leash, pushes on each of them?",
+          "d": "Not quite. It looks that way. But a light leash pulls equally on both ends. So look for other level forces. What else pushes on the dog, and on the owner?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Name both objects in every force. Then list only the forces on the one you care about.",
+    "Net force ÷ mass gives the acceleration. It can point against the motion.",
+    "To find a third-law partner, swap the two names and keep the kind of force.",
+    "A pair is always equal and acts on two objects. Balanced forces act on one object, and can stop being equal.",
+    "A pair can't cancel, because each object responds only to the forces on itself."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.forces.claim.third_law",
+        "lesson.forces.claim.support"
+      ],
+      "question": {
+        "id": "lesson.forces.magnet_over_a_scale",
+        "scenario": "A magnet lies on a plastic kitchen scale, which reads 2.0 N. A second magnet, which weighs 3.0 N, is held still by hand above it without touching it. The lower magnet pulls the upper one down with 0.5 N. The magnets don't affect the scale's parts.",
+        "prompt": "What does the scale read while the second magnet is held there?",
+        "options": {
+          "a": "2.5 N",
+          "b": "5.0 N",
+          "c": "2.0 N",
+          "d": "1.5 N"
+        },
+        "key": "d",
+        "hint": "Which force does the upper magnet exert on the lower one? Swap the names to find it.",
+        "replies": {
+          "a": "Not quite. This adds the 0.5 N to the scale. Which way does the upper magnet pull the lower one?",
+          "b": "Not quite. This puts both magnets' weights on the scale. What holds up the second one?",
+          "c": "Not quite. The magnets don't touch. But does a pull need contact? What does the third law say about the 0.5 N?",
+          "d": "Yes. The lower magnet pulls the upper one down with 0.5 N, so the upper one pulls the lower one up with 0.5 N. The scale then has to hold up only 2.0 − 0.5 = 1.5 N. The hand carries the rest."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.forces.claim.friction",
+        "lesson.forces.claim.second_law"
+      ],
+      "question": {
+        "id": "lesson.forces.parcel_in_a_van",
+        "prompt": "A parcel lies on the flat floor of a van and touches nothing else. The van speeds up forward, and the parcel speeds up with it without sliding. Ignore the air. Which force speeds the parcel up?",
+        "options": {
+          "a": "The parcel's own push, from its tendency to keep moving",
+          "b": "No force, because the parcel isn't moving in the van",
+          "c": "Friction from the van floor, pointing forward",
+          "d": "The engine's push on the parcel, pointing forward"
+        },
+        "key": "c",
+        "hint": "Which way does the parcel accelerate, as seen from the road? What touches it that could push it that way?",
+        "replies": {
+          "a": "Not quite. An object's tendency to keep its velocity isn't a force, and it wouldn't change the velocity. Every force needs another object. Which one touches the parcel?",
+          "b": "Not quite. The parcel stays put as seen from inside. But seen from the road, its velocity is changing. What does that need?",
+          "c": "Yes. The floor is the only thing touching the parcel, and friction is the only push it can give along the floor. Without it, the van would slide out from under the parcel. Friction opposes sliding, and here that means carrying the parcel along.",
+          "d": "Not quite. The engine is the reason the van speeds up. But does it touch the parcel? List what does."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "4a.action_reaction_pairs",
+    "4a.constant_velocity_net_force",
+    "4a.second_law_scaling",
+    "4a.static_vs_kinetic_friction",
+    "4a.incline_components",
+    "4a.center_of_mass_name"
+  ]
+}

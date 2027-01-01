@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.dna_repair",
+  "category": "1B",
+  "topic": "dna_repair",
+  "title": "Damage isn't a mutation yet",
+  "minutes": 8,
+  "goal": "Tell a repairable fault from a mutation, and predict how the time before copying changes the number of mutations.",
+  "mix_up": "Thinking that DNA damage and mutations are the same thing. Damage can still be repaired. Once a base pair has been swapped for another proper pair, nothing looks wrong.",
+  "conventions": [
+    "The steady halving of damage is a simplification that makes the numbers easy. Real repair is quicker for some faults than for others.",
+    "Some faults are cleared or passed over correctly even during copying, so not every one becomes a mutation."
+  ],
+  "sources": [
+    {
+      "id": "os_bio_14_6",
+      "title": "Biology 2e, 14.6 DNA Repair",
+      "url": "https://openstax.org/books/biology-2e/pages/14-6-dna-repair"
+    },
+    {
+      "id": "os_bio_10_3",
+      "title": "Biology 2e, 10.3 Control of the Cell Cycle",
+      "url": "https://openstax.org/books/biology-2e/pages/10-3-control-of-the-cell-cycle"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.dna_repair.claim.mismatch",
+      "text": "Repair enzymes recognize a mispaired nucleotide, cut out part of the strand that holds it, and make that part again.",
+      "sources": [
+        "os_bio_14_6"
+      ]
+    },
+    {
+      "id": "lesson.dna_repair.claim.excision",
+      "text": "Nucleotide excision repair removes damaged bases and refills the gap with correctly paired nucleotides.",
+      "sources": [
+        "os_bio_14_6"
+      ]
+    },
+    {
+      "id": "lesson.dna_repair.claim.proofreading",
+      "text": "Many DNA polymerases check each base as they add it, and remove it if it is wrong.",
+      "sources": [
+        "os_bio_14_6"
+      ]
+    },
+    {
+      "id": "lesson.dna_repair.claim.copying_fixes_it",
+      "text": "If a mismatch hasn't been corrected when the DNA is copied, the change can become permanent.",
+      "sources": [
+        "os_bio_14_6"
+      ]
+    },
+    {
+      "id": "lesson.dna_repair.claim.mutation",
+      "text": "A mutation changes the sequence of the DNA. It can come from a copying error or from damage.",
+      "sources": [
+        "os_bio_14_6"
+      ]
+    },
+    {
+      "id": "lesson.dna_repair.claim.uv",
+      "text": "UV light joins neighboring pyrimidines in DNA. This distorts the helix, and nucleotide excision repair removes it.",
+      "sources": [
+        "os_bio_14_6"
+      ]
+    },
+    {
+      "id": "lesson.dna_repair.claim.pause",
+      "text": "Cells check for DNA damage before they copy their DNA. A cell with damage can halt there while repair goes on.",
+      "sources": [
+        "os_bio_10_3"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Repair needs something that looks wrong",
+      "teach": [
+        "Repair enzymes have no record of the correct sequence. They bind to DNA that has the wrong shape or the wrong fit: two bases that don't pair, or a base with something stuck to it. Then they cut out a stretch of one strand and rebuild it, using the other strand as the pattern.",
+        "A mutation is different. It is a change in the sequence itself. When one base pair has been swapped for another, each strand has an ordinary base and the two pair properly. Nothing about it looks wrong."
+      ],
+      "claims": [
+        "lesson.dna_repair.claim.mismatch",
+        "lesson.dna_repair.claim.excision",
+        "lesson.dna_repair.claim.mutation"
+      ],
+      "question": {
+        "id": "lesson.dna_repair.nothing_to_notice",
+        "prompt": "Four places in a cell's DNA all started as an ordinary A–T pair. Which one could repair enzymes no longer recognize as a fault?",
+        "options": {
+          "a": "One where the pair is now an ordinary G–C",
+          "b": "One where the T is now bonded to the next T",
+          "c": "One where the A now has a bulky chemical attached",
+          "d": "One where A now sits across from C"
+        },
+        "key": "a",
+        "hint": "For each place, ask whether anything about the DNA as it is now has the wrong shape or fit.",
+        "replies": {
+          "a": "Yes. G and C pair perfectly, so the helix has its normal shape here. Only someone who knew the old sequence could tell that it has changed. This is a mutation, and the other three are faults that can still be repaired.",
+          "b": "Not quite. Two bases joined to each other can't lie normally in the helix. What would that do to its shape?",
+          "c": "Not quite. The pairing may still be right. But is the base itself normal?",
+          "d": "Not quite. A and C don't pair properly. What would that do to the fit between the strands?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Why copying matters",
+      "teach": [
+        "So how does a fault turn into a mutation? Usually by being copied. A wrong base then gets a partner that fits it, so the mismatch is gone and the change stays. A damaged base is hard to read, so polymerase may put a wrong base across from it, and the next copying can make that permanent.",
+        "So repair works best before the next copying. Polymerase usually checks each base as it adds it, and mismatch repair looks over the new DNA soon after. Excision repair can remove damaged bases at any time, but the sooner it does, the fewer are copied."
+      ],
+      "claims": [
+        "lesson.dna_repair.claim.proofreading",
+        "lesson.dna_repair.claim.mismatch",
+        "lesson.dna_repair.claim.excision",
+        "lesson.dna_repair.claim.copying_fixes_it"
+      ],
+      "question": {
+        "id": "lesson.dna_repair.two_days_without_repair",
+        "scenario": "UV light damages a few bases on one DNA strand in a cell that no longer copies its DNA. A drug blocks all repair for two days. Then the drug is washed out.",
+        "prompt": "What can the repair enzymes do about the damage now?",
+        "options": {
+          "a": "Remove it, because they keep a record of the old sequence",
+          "b": "Little, because damage this old can't be recognized",
+          "c": "Remove it, because the other strand is still intact",
+          "d": "Little, because the damage is a mutation by now"
+        },
+        "key": "c",
+        "hint": "What changes in the DNA during those two days?",
+        "replies": {
+          "a": "Not quite. They have no such record. What do they recognize, and what do they use as a pattern?",
+          "b": "Not quite. Repair enzymes bind to a wrong shape or fit. Does that go away with time?",
+          "c": "Yes. The hours don't matter. The damaged bases still have the wrong shape, so they can be found, and the other strand is still there as the pattern.",
+          "d": "Not quite. Time alone doesn't make a mutation. Has the sequence itself changed, with proper pairs on both strands?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Race the clock",
+      "teach": [
+        "Now the time before copying matters. Suppose repair removes half of the remaining damage in every fixed stretch of time. Then the damage falls quickly at first and more slowly later.",
+        "What counts is how much is left when copying begins. Each fault still there has a chance to become a mutation."
+      ],
+      "worked_example": [
+        "UV light leaves 800 faults in a cell's DNA. Repair removes half of what is left every 3 hours. Copying begins 9 hours after the light.",
+        "After 3 hours: 400 left. After 6 hours: 200. After 9 hours: 100.",
+        "So copying meets 100 faults. If it had begun after 3 hours, it would have met 400.",
+        "Same dose and same repair, but four times as many chances for a mutation."
+      ],
+      "claims": [
+        "lesson.dna_repair.claim.excision",
+        "lesson.dna_repair.claim.copying_fixes_it",
+        "lesson.dna_repair.claim.uv"
+      ],
+      "question": {
+        "id": "lesson.dna_repair.slower_repair_same_result",
+        "prompt": "A mutant cell starts with the same 800 faults, but its repair takes 6 hours to remove half. How long must it wait before copying to have 100 left, like the first cell?",
+        "options": {
+          "a": "9 hours",
+          "b": "12 hours",
+          "c": "18 hours",
+          "d": "24 hours"
+        },
+        "key": "c",
+        "hint": "How many times must 800 be halved to reach 100? How long does each halving take in the mutant?",
+        "replies": {
+          "a": "Not quite. This is how long the first cell took. How much would the mutant have left after 9 hours, if each halving takes 6?",
+          "b": "Not quite. Count the halvings again: 800, 400, 200. Has it reached 100 yet?",
+          "c": "Yes. 800 to 100 takes three halvings, and 3 × 6 = 18 hours. Slower repair isn't hopeless, but it needs a longer wait before copying.",
+          "d": "Not quite. Count the halvings from 800 down to 100. Did you include one too many?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Test it by making cells wait",
+      "teach": [
+        "You can check this idea in a dish. After UV light, keep some cells from copying their DNA for a day, and let others go ahead at once. Then count how many cells have gained a mutation in one particular gene.",
+        "If damage were already a mutation, the wait couldn't help."
+      ],
+      "claims": [
+        "lesson.dna_repair.claim.excision",
+        "lesson.dna_repair.claim.uv",
+        "lesson.dna_repair.claim.copying_fixes_it",
+        "lesson.dna_repair.claim.mutation"
+      ],
+      "question": {
+        "id": "lesson.dna_repair.a_day_of_waiting",
+        "scenario": "Cells of two strains get the same dose of UV light. One strain lacks nucleotide excision repair. No cells die during the wait, and mutants survive as well as other cells. The table shows new mutants per million surviving cells.",
+        "table": {
+          "columns": [
+            "Strain",
+            "Copying at once",
+            "Copying after 24 hours"
+          ],
+          "rows": [
+            [
+              "Normal",
+              "120",
+              "10"
+            ],
+            [
+              "No excision repair",
+              "400",
+              "390"
+            ]
+          ]
+        },
+        "prompt": "What do the results suggest?",
+        "options": {
+          "a": "Waiting doesn't help, because the damage is done at once",
+          "b": "Waiting helps because repair removes damage before the DNA is copied",
+          "c": "Waiting helps because UV damage fades even without repair",
+          "d": "Waiting helps because cells with mutations die during the day"
+        },
+        "key": "b",
+        "hint": "Compare the two strains. What does the second one lack, and what does waiting do for it?",
+        "replies": {
+          "a": "Not quite. That fits one of the two rows. What happens in the other one?",
+          "b": "Yes. With excision repair, a day of waiting cuts mutations from 120 to 10. Without it, waiting changes almost nothing. So the wait itself isn't what helps. It gives repair time to work before copying.",
+          "c": "Not quite. Check the second row. If the damage faded without repair, what would a day do for the strain without excision repair?",
+          "d": "Not quite. Losing mutants would lower the count. But what does the scenario say about which cells survive?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Damage and mismatches can be found because something about them doesn't fit.",
+    "A swapped base pair is a proper pair with the wrong sequence, so repair enzymes have nothing to notice.",
+    "A fault can turn into a mutation when its strand is copied. Repair works best before that.",
+    "What matters is how much damage is left when copying starts. That depends on how fast repair works and how long it has."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.dna_repair.claim.pause",
+        "lesson.dna_repair.claim.copying_fixes_it",
+        "lesson.dna_repair.claim.excision"
+      ],
+      "question": {
+        "id": "lesson.dna_repair.no_pause",
+        "scenario": "Normal cells stop for some hours after UV damage before they start copying their DNA. Some cells lack the protein that makes them stop. Their repair enzymes work normally. Both kinds of cell get the same dose.",
+        "prompt": "Compared with normal cells, what is most likely in the cells without the protein?",
+        "options": {
+          "a": "Fewer mutations, because copying replaces the damaged DNA",
+          "b": "More mutations, because UV light makes more damage in them",
+          "c": "More mutations, because more damage is left when copying starts",
+          "d": "The same number, because the repair enzymes work at the same speed"
+        },
+        "key": "c",
+        "hint": "Follow the two kinds of cell from the light to the start of copying. What is the same, and what isn't?",
+        "replies": {
+          "a": "Not quite. Copying does make new strands. But each one is built on an old strand. What happens where the old strand is damaged?",
+          "b": "Not quite. Both kinds of cell got the same dose, and the protein acts only afterward. At which later moment do they differ?",
+          "c": "Yes. Repair is just as fast, but it has less time. More faults meet the polymerase, and each one is a chance for a mutation. This is part of why losing such a protein raises the risk of cancer.",
+          "d": "Not quite. The speed is the same. Is the time the same too?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.dna_repair.claim.excision",
+        "lesson.dna_repair.claim.copying_fixes_it"
+      ],
+      "question": {
+        "id": "lesson.dna_repair.half_speed_twice_the_time",
+        "scenario": "In untreated cells, repair removes half of the remaining damage every 2 hours, and copying starts 8 hours after UV light. A drug slows repair, so each halving takes 4 hours. It also delays copying to 16 hours after the light. The starting damage is the same.",
+        "prompt": "How much damage is left when copying starts, compared with untreated cells?",
+        "options": {
+          "a": "About twice as much",
+          "b": "About the same amount",
+          "c": "About four times as much",
+          "d": "About half as much"
+        },
+        "key": "b",
+        "hint": "For each group, count how many times the damage is halved before copying starts.",
+        "replies": {
+          "a": "Not quite. Slower repair alone would leave more. But the drug does a second thing. How many halvings fit into 16 hours at the new speed?",
+          "b": "Yes. Untreated: 8 hours ÷ 2 hours = 4 halvings. Treated: 16 ÷ 4 = 4 halvings as well. Both are left with one sixteenth. Speed and time matter only together.",
+          "c": "Not quite. Work out the number of halvings for each group before comparing. Is it different?",
+          "d": "Not quite. The longer wait alone would leave less. But repair is also slower. How many halvings fit into 16 hours at the new speed?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "1b.instant_error_correction",
+    "1b.mismatch_vs_excision",
+    "1b.thymine_dimer_cause"
+  ]
+}

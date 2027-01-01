@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.social_institutions",
+  "category": "9A",
+  "topic": "social_institutions",
+  "title": "Why do they obey?",
+  "minutes": 9,
+  "goal": "Work out which of Weber’s three types of authority is at work by asking what would have to go for people to stop obeying.",
+  "mix_up": "Reading the type of authority from a title or a personality. It depends on why people accept the orders, not on what the leader is like.",
+  "conventions": [
+    "Rational-legal and legal-rational authority are two names for the same thing.",
+    "Weber’s types are pure cases. Real leaders often have a mixture."
+  ],
+  "sources": [
+    {
+      "id": "os_soc_17_1",
+      "title": "Introduction to Sociology 3e, 17.1 Power and Authority",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/17-1-power-and-authority"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.social_institutions.claim.authority",
+      "text": "Power is getting one’s way with others. Authority is power that people accept and agree to follow, because they see it as legitimate.",
+      "sources": [
+        "os_soc_17_1"
+      ]
+    },
+    {
+      "id": "lesson.social_institutions.claim.traditional",
+      "text": "Traditional authority is accepted because it has long been the custom.",
+      "sources": [
+        "os_soc_17_1"
+      ]
+    },
+    {
+      "id": "lesson.social_institutions.claim.charismatic",
+      "text": "Charismatic authority is accepted because followers are drawn to the leader’s personal qualities.",
+      "sources": [
+        "os_soc_17_1"
+      ]
+    },
+    {
+      "id": "lesson.social_institutions.claim.legal",
+      "text": "Rational-legal authority is accepted because of rules. It belongs to the office, not to the person who holds it.",
+      "sources": [
+        "os_soc_17_1"
+      ]
+    },
+    {
+      "id": "lesson.social_institutions.claim.everywhere",
+      "text": "Authority is found outside government too, for example at work, and one leader can have more than one type.",
+      "sources": [
+        "os_soc_17_1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Obeying because it seems right",
+      "teach": [
+        "Families, schools, religions, workplaces, hospitals and governments all need some people to follow others’ decisions. One way to get that is force: do it, or else. Getting your way with others, by whatever means, is power.",
+        "Max Weber saw that people can also obey because they believe that someone has the right to give the order. Power that is accepted as rightful is called authority. So authority depends on what the followers believe, not only on the leader."
+      ],
+      "claims": [
+        "lesson.social_institutions.claim.authority",
+        "lesson.social_institutions.claim.everywhere"
+      ],
+      "question": {
+        "id": "lesson.social_institutions.the_night_rule",
+        "prompt": "In a student house, an elected committee bans noise after 11 p.m. Which observation best shows that the committee has authority, and not just power?",
+        "options": {
+          "a": "Students go quiet when a committee member walks past",
+          "b": "Students who dislike the ban say it was the committee’s to make",
+          "c": "Students who make noise have to pay a large fine",
+          "d": "Students say that the committee is quick to punish"
+        },
+        "key": "b",
+        "hint": "Keep two things apart: what students think of the ban, and what they think about who may make it.",
+        "replies": {
+          "a": "Not quite. They do follow the rule. But might they only want to avoid trouble? What does it tell you about their view of the committee?",
+          "b": "Yes. They don’t agree with the rule, yet they accept the committee’s right to set it. That acceptance turns power into authority. Going quiet wouldn’t show it, because people can do that out of fear, courtesy or habit.",
+          "c": "Not quite. A fine can make people obey. Does it show that they think the committee has the right to set the rule?",
+          "d": "Not quite. This tells you that the committee has ways to force people. Is that the same as being accepted?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Three reasons, one test",
+      "teach": [
+        "Weber named three reasons for accepting authority. Traditional: it has been done this way for a very long time. Charismatic: people are drawn to this particular person. Rational-legal: written rules give this position the right to decide.",
+        "To find the reason, take something away in your mind. If obedience would end without it, you have found what the authority rests on. Be careful with impressive people. Being admired isn’t the same as being obeyed because of it."
+      ],
+      "worked_example": [
+        "In a mountain village, the oldest woman of one family decides when the sheep go up to the pastures. Everyone follows.",
+        "Take away her personality: villagers found the last three dull, and followed them too. Not charisma.",
+        "Take away written rules: there are none. Not rational-legal.",
+        "Take away the custom: if it weren’t always that family, nobody would ask her.",
+        "So her authority is traditional."
+      ],
+      "claims": [
+        "lesson.social_institutions.claim.traditional",
+        "lesson.social_institutions.claim.charismatic",
+        "lesson.social_institutions.claim.legal"
+      ],
+      "question": {
+        "id": "lesson.social_institutions.the_popular_safety_officer",
+        "scenario": "Mara is adored at a sailing club. Its written rules let the safety officer cancel a sail, and she holds that post. Later the post goes to someone whom members don’t admire. They accept the new officer’s cancellations just as readily.",
+        "prompt": "What did Mara’s authority to cancel most likely rest on?",
+        "options": {
+          "a": "The written rules, because it passed on with the post",
+          "b": "Long custom, because members were used to her decisions",
+          "c": "Fear, because she could stop anyone from sailing",
+          "d": "Her personal appeal, because the members adored her"
+        },
+        "key": "a",
+        "hint": "Two things were true of Mara. Which one did the next officer also have?",
+        "replies": {
+          "a": "Yes. The next officer had the post but not the admiration, and was obeyed just the same. So admiration wasn’t needed for members to accept a cancellation. This is rational-legal authority: it belongs to the office.",
+          "b": "Not quite. Habit can matter. But the next officer had no such history in the post. What did both officers have?",
+          "c": "Not quite. She could stop a sail. But nothing here shows that members gave in unwillingly. Think about why they would accept it from two such different people.",
+          "d": "Not quite. They did adore her. But if that were the reason, what should have happened under an officer they didn’t admire?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Watch what happens when something is lost",
+      "teach": [
+        "Sometimes you don’t have to imagine the test, because life runs it. A leader loses a post, a custom is dropped, or a much-loved founder is replaced. Look at whether people go on obeying, and whom.",
+        "The same kind of leader can turn up in any institution. A priest, a head teacher and a minister of state can each rest on any of the three reasons."
+      ],
+      "claims": [
+        "lesson.social_institutions.claim.traditional",
+        "lesson.social_institutions.claim.charismatic",
+        "lesson.social_institutions.claim.legal"
+      ],
+      "question": {
+        "id": "lesson.social_institutions.three_leaders",
+        "scenario": "Three leaders each lost one thing. Nothing else about them changed.",
+        "table": {
+          "columns": [
+            "Leader",
+            "What was lost",
+            "What followers did next"
+          ],
+          "rows": [
+            [
+              "Head of a school",
+              "Her post, after a vote",
+              "Followed the new head at once"
+            ],
+            [
+              "Preacher",
+              "His post and his title",
+              "Went on doing as he asked: “His vision moves us”"
+            ],
+            [
+              "Head of a clan",
+              "The yearly ceremony kept by his ancestors",
+              "Stopped bringing disputes to him"
+            ]
+          ]
+        },
+        "prompt": "Which reading of the table is best supported?",
+        "options": {
+          "a": "The preacher’s authority was personal to him",
+          "b": "The school head’s authority was personal to her",
+          "c": "The clan head’s authority came from written rules",
+          "d": "All three had authority that came from their post"
+        },
+        "key": "a",
+        "hint": "Take one row at a time. Did obedience end when that thing was lost, or did it survive?",
+        "replies": {
+          "a": "Yes. He lost everything official, and people still followed him, for a reason that is about him. That points to charismatic authority. The school head’s authority went with her office, and the clan head’s ended with a custom.",
+          "b": "Not quite. If that were so, what would her followers have done after she lost the post? Look at whom they followed next.",
+          "c": "Not quite. What did he lose, and is that something written down in rules, or something handed on through the years?",
+          "d": "Not quite. That fits one of the rows well. But does every row show obedience ending when a post is lost?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "The office sets the limits",
+      "teach": [
+        "If authority comes from rules, it reaches only as far as the rules do. A doctor can sign you off work, because a health system gives doctors that job. The same doctor has no say over whom you marry. Nothing about the doctor has changed between the two. The office covers one and not the other.",
+        "This helps to explain why people can respect a position fully and still refuse an order from the person in it."
+      ],
+      "claims": [
+        "lesson.social_institutions.claim.legal",
+        "lesson.social_institutions.claim.everywhere",
+        "lesson.social_institutions.claim.authority"
+      ],
+      "question": {
+        "id": "lesson.social_institutions.painting_the_house",
+        "prompt": "A hospital director sets the staff’s working hours, and everyone keeps to them. She then tells three nurses to paint her house on Saturday. They refuse. The next week they follow her hours as before. What best explains this?",
+        "options": {
+          "a": "She lost her personal hold over the nurses when they refused",
+          "b": "Her authority comes with the office, which covers hours but not houses",
+          "c": "She has power over the nurses, but they don’t accept it as rightful",
+          "d": "She is too new as director for the nurses to follow her by custom"
+        },
+        "key": "b",
+        "hint": "The nurses obeyed one order and not the other. What differs between the two orders?",
+        "replies": {
+          "a": "Not quite. If they had been following her out of admiration, a refusal might be a sign of that. But what did they do the following week?",
+          "b": "Yes. Setting hours is part of the director’s job under the rules. Her house isn’t. The nurses accept the office and its limits, so refusing one order and following the other fit together.",
+          "c": "Not quite. They turned down one order. Did they also treat the working hours as something forced on them?",
+          "d": "Not quite. Nothing says how long she has been there. And would custom explain why they obey in one case and not in the other?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Power is getting your way. Authority is power that followers accept as rightful.",
+    "Traditional authority rests on long custom, charismatic on one person’s appeal, and rational-legal on rules and an office.",
+    "To find the type, ask what would have to go for people to stop obeying.",
+    "Don’t judge by a title or by charm. An adored person may be obeyed only because of the post.",
+    "Authority that comes from rules stops where the rules stop."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.social_institutions.claim.traditional",
+        "lesson.social_institutions.claim.charismatic",
+        "lesson.social_institutions.claim.legal"
+      ],
+      "question": {
+        "id": "lesson.social_institutions.the_healers_grandson",
+        "scenario": "A healer drew crowds because people found her astonishing. Two generations later, her dull grandson leads the same gatherings. He keeps every old ritual exactly. “We have always gone to that family,” people say. He holds no official post.",
+        "prompt": "What would most weaken his authority?",
+        "options": {
+          "a": "People finding out that he is a boring speaker",
+          "b": "Giving up the old rituals that his family has always led",
+          "c": "A government office refusing to give him a license",
+          "d": "People hearing that someone in the next town is more exciting"
+        },
+        "key": "b",
+        "hint": "First decide why people follow him. His grandmother’s reason may not be his.",
+        "replies": {
+          "a": "Not quite. That would have hurt someone who was followed for personal appeal. But do people already know what he is like?",
+          "b": "Yes. People follow him out of custom, so breaking the custom removes the reason. His grandmother’s authority was charismatic, but his is traditional. The basis can change while the family stays the same.",
+          "c": "Not quite. That would matter if he were obeyed because of an official position. Does he have one now?",
+          "d": "Not quite. Excitement is what drew people to his grandmother. Is it what keeps them coming to him?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.social_institutions.claim.legal",
+        "lesson.social_institutions.claim.traditional",
+        "lesson.social_institutions.claim.charismatic",
+        "lesson.social_institutions.claim.everywhere"
+      ],
+      "question": {
+        "id": "lesson.social_institutions.the_great_elder",
+        "scenario": "A country’s leader is called the Great Elder, a title 600 years old. By written law, an assembly chooses the Elder and can remove one. Last year it removed a much-loved Elder from an ancient family. By evening, officials and public were following the new one, a stranger to most.",
+        "prompt": "What does the Elder’s authority mainly rest on today?",
+        "options": {
+          "a": "Custom, because the title has existed for 600 years",
+          "b": "Personal appeal, because the former Elder was much loved",
+          "c": "Force, because the former Elder didn’t choose to leave",
+          "d": "Law, because obedience moved as soon as the assembly voted"
+        },
+        "key": "d",
+        "hint": "The removed Elder still had some things after the vote, and lost one. Which one did obedience follow?",
+        "replies": {
+          "a": "Not quite. The title is old. But did the person from the ancient family go on being obeyed? See what made people switch.",
+          "b": "Not quite. That affection was real. Where did it leave the former Elder by the evening?",
+          "c": "Not quite. The Elder was removed, perhaps unwillingly. But does anything show that officials and public were forced to follow the new one?",
+          "d": "Yes. The old Elder kept the famous family and the affection, and was no longer obeyed. The new one had only the lawful office, and was. The title is ancient, but what people accept is the procedure."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "9a.weber_authority",
+    "9a.capitalism_vs_socialism",
+    "9a.hidden_curriculum"
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.acids_and_bases",
+  "category": "5A",
+  "topic": "acids_and_bases",
+  "title": "Strong isn't the same as concentrated",
+  "minutes": 8,
+  "goal": "Tell how strong an acid is apart from how much of it there is, and predict how its pH responds to water, base or more of its partner ion.",
+  "mix_up": "Reading acid strength from the pH. The pH shows how much H₃O⁺ is free. Strength is how readily an acid gives up its proton, and the amount matters too.",
+  "conventions": [
+    "Solutions are in water at 25 °C. “H₃O⁺” is what an H⁺ becomes in water, and some books just write H⁺.",
+    "HA stands for any acid with one proton to give, and A⁻ for what is left after it gives it."
+  ],
+  "sources": [
+    {
+      "id": "os_chem_14_3",
+      "title": "Chemistry 2e, 14.3 Relative Strengths of Acids and Bases",
+      "url": "https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases"
+    },
+    {
+      "id": "os_chem_14_2",
+      "title": "Chemistry 2e, 14.2 pH and pOH",
+      "url": "https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh"
+    },
+    {
+      "id": "os_chem_14_6",
+      "title": "Chemistry 2e, 14.6 Buffers",
+      "url": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"
+    },
+    {
+      "id": "os_chem_13_3",
+      "title": "Chemistry 2e, 13.3 Shifting Equilibria: Le Châtelier’s Principle",
+      "url": "https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle"
+    },
+    {
+      "id": "os_chem_14_4",
+      "title": "Chemistry 2e, 14.4 Hydrolysis of Salts",
+      "url": "https://openstax.org/books/chemistry-2e/pages/14-4-hydrolysis-of-salts"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.acids_and_bases.claim.strength",
+      "text": "An acid's strength is how readily it ionizes in water. A strong acid ionizes almost completely. A weak acid comes to an equilibrium, and the ionized share grows as it is diluted.",
+      "sources": [
+        "os_chem_14_3"
+      ]
+    },
+    {
+      "id": "lesson.acids_and_bases.claim.ph",
+      "text": "pH = −log[H₃O⁺], so each step of 1 in pH is a factor of 10 in H₃O⁺.",
+      "sources": [
+        "os_chem_14_2"
+      ]
+    },
+    {
+      "id": "lesson.acids_and_bases.claim.percent",
+      "text": "Percent ionization compares the H₃O⁺ that formed with the starting concentration of the acid. For a weak acid, it is larger in a more dilute solution.",
+      "sources": [
+        "os_chem_14_3"
+      ]
+    },
+    {
+      "id": "lesson.acids_and_bases.claim.equilibrium",
+      "text": "A weak acid in water is at equilibrium: HA + H₂O ⇌ H₃O⁺ + A⁻. When added base removes H₃O⁺, more HA ionizes and replaces much of it.",
+      "sources": [
+        "os_chem_14_6"
+      ]
+    },
+    {
+      "id": "lesson.acids_and_bases.claim.partner",
+      "text": "Adding a product to an equilibrium mixture shifts it back toward the reactants, so adding A⁻ to a weak acid lowers H₃O⁺.",
+      "sources": [
+        "os_chem_13_3"
+      ]
+    },
+    {
+      "id": "lesson.acids_and_bases.claim.strong_partner",
+      "text": "The negative ion left by a strong acid has almost no tendency to take a proton back in water.",
+      "sources": [
+        "os_chem_14_4"
+      ]
+    },
+    {
+      "id": "lesson.acids_and_bases.claim.bases",
+      "text": "The strength of a base works the same way. It is how readily the base forms OH⁻ in water. pH + pOH = 14 at 25 °C.",
+      "sources": [
+        "os_chem_14_3",
+        "os_chem_14_2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Two separate questions",
+      "teach": [
+        "Put an acid in water, and its molecules can hand a proton to a water molecule. That makes H₃O⁺. If they do it so readily that nearly all of them let go, the acid is strong. If most of them usually hold on, it is weak.",
+        "How much acid there is in each liter is a different matter. That is the concentration. So “strong” is about how readily protons are let go, and “concentrated” is about the amount per liter."
+      ],
+      "claims": [
+        "lesson.acids_and_bases.claim.strength"
+      ],
+      "question": {
+        "id": "lesson.acids_and_bases.packed_but_intact",
+        "scenario": "Each liter of a solution holds 5 mol of an acid. Out of every 100 acid molecules, 99 still have their proton.",
+        "prompt": "Which words describe this solution?",
+        "options": {
+          "a": "Weak and dilute",
+          "b": "Strong and concentrated",
+          "c": "Weak and concentrated",
+          "d": "Strong and dilute"
+        },
+        "key": "c",
+        "hint": "Answer the two questions one at a time. How much acid went in? What share of it let go of a proton?",
+        "replies": {
+          "a": "Not quite. Which number tells you how much acid there is in each liter? Is that a small amount?",
+          "b": "Not quite. “Strong” is about letting go, not about the amount. What did 99 of every 100 molecules do?",
+          "c": "Yes. 5 mol per liter is a lot, and only 1 in 100 molecules gave up its proton. So it is a concentrated solution of a weak acid. The label on a bottle can hide this: “5 M” says nothing about strength.",
+          "d": "Not quite. Take the numbers one at a time. Which one tells you about letting go, and which about the amount per liter?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "What the pH does and doesn't tell you",
+      "teach": [
+        "pH counts only the H₃O⁺ that is free: pH = −log[H₃O⁺]. At pH 4, there is 10⁻⁴ M. A little of a strong acid and a lot of a weak one can give the same pH.",
+        "For an acid alone in water with one proton to give, compare that number with the amount you started with. Their ratio is the share that ionized. In a weak acid, it grows with dilution."
+      ],
+      "worked_example": [
+        "A 0.020 M solution of an acid has a pH of 4.0. What share of the acid has ionized?",
+        "pH 4.0 means [H₃O⁺] = 10⁻⁴ M = 0.00010 M.",
+        "Each molecule that ionizes makes one H₃O⁺.",
+        "0.00010 ÷ 0.020 = 0.005, or 0.5%.",
+        "So 99.5% of the molecules are intact. The acid is weak."
+      ],
+      "claims": [
+        "lesson.acids_and_bases.claim.ph",
+        "lesson.acids_and_bases.claim.percent",
+        "lesson.acids_and_bases.claim.strength"
+      ],
+      "question": {
+        "id": "lesson.acids_and_bases.four_acids",
+        "table": {
+          "columns": [
+            "Acid",
+            "Concentration",
+            "pH"
+          ],
+          "rows": [
+            [
+              "P",
+              "0.50 M",
+              "2.0"
+            ],
+            [
+              "Q",
+              "0.20 M",
+              "3.0"
+            ],
+            [
+              "R",
+              "2.0 M",
+              "3.0"
+            ],
+            [
+              "S",
+              "0.0010 M",
+              "3.0"
+            ]
+          ]
+        },
+        "prompt": "Which of them could be a strong acid?",
+        "options": {
+          "a": "Acid S",
+          "b": "Acid P",
+          "c": "Acid Q",
+          "d": "Acid R"
+        },
+        "key": "a",
+        "hint": "Turn each pH into a concentration of H₃O⁺. Then compare it with the amount of acid in the same row.",
+        "replies": {
+          "a": "Yes. pH 3.0 means about 0.0010 M H₃O⁺, which matches all the acid there was. So nearly every molecule let go. P, Q and R reach only 2%, 0.5% and 0.05%. P gives more H₃O⁺ than S because it is 500 times as concentrated.",
+          "b": "Not quite. It has the lowest pH, so it has the most H₃O⁺. But 0.01 M came from how much acid?",
+          "c": "Not quite. 0.001 M of H₃O⁺ from 0.20 M of acid. What share is that?",
+          "d": "Not quite. This one has the most acid by far. Did most of it ionize?"
+        },
+        "scenario": "Each acid in the table is alone in water and has one proton to give."
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "A weak acid has a reserve",
+      "teach": [
+        "In a weak acid, traffic runs both ways: HA + H₂O ⇌ H₃O⁺ + A⁻. Molecules keep letting go, and H₃O⁺ and A⁻ keep finding each other and going back. At equilibrium the two rates match.",
+        "Add water, and H₃O⁺ and A⁻ are spread out. They meet less often, so less goes back, while HA keeps letting go. A larger share ends up ionized. The intact molecules act as a reserve."
+      ],
+      "claims": [
+        "lesson.acids_and_bases.claim.equilibrium",
+        "lesson.acids_and_bases.claim.percent",
+        "lesson.acids_and_bases.claim.ph"
+      ],
+      "question": {
+        "id": "lesson.acids_and_bases.water_into_weak_acid",
+        "scenario": "A weak acid, HA, in water has a pH of 3.0. It is diluted with water to ten times its volume, and about 2% of it was ionized before.",
+        "prompt": "What is the pH afterward?",
+        "options": {
+          "a": "4.0",
+          "b": "Between 3.0 and 4.0",
+          "c": "3.0",
+          "d": "Below 3.0"
+        },
+        "key": "b",
+        "hint": "Suppose first that nothing reacts and everything is just spread out. Then ask what the intact molecules do.",
+        "replies": {
+          "a": "Not quite. This is what spreading alone would do: ten times less H₃O⁺. What do the intact HA molecules add after that?",
+          "b": "Yes. Spreading alone would bring it to 4.0. More HA then ionizes and replaces part of the H₃O⁺, but not all. Each liter now has far less HA to let go, so it can't keep up as many ions as before. A strong acid has no reserve, and would go to 4.0.",
+          "c": "Not quite. More HA does ionize. But can it replace all of the H₃O⁺, when the solution holds ten times less acid per liter?",
+          "d": "Not quite. A larger share ionizes, but of a much thinner solution. Would there be more H₃O⁺ in each liter than before?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Add the partner, and it goes backward",
+      "teach": [
+        "The same two-way traffic can be pushed the other way. HA forms again when an H₃O⁺ meets an A⁻. Put in more A⁻ and those meetings become more common. OH⁻ does the opposite. It turns H₃O⁺ into water, so less goes back, and more HA lets go.",
+        "A salt can supply A⁻. Sodium acetate, for example, comes apart in water into Na⁺ and acetate, which is the A⁻ of acetic acid. Na⁺ doesn't react. But in a strong acid, almost nothing goes back to HA to begin with."
+      ],
+      "claims": [
+        "lesson.acids_and_bases.claim.partner",
+        "lesson.acids_and_bases.claim.equilibrium",
+        "lesson.acids_and_bases.claim.strong_partner"
+      ],
+      "question": {
+        "id": "lesson.acids_and_bases.lactate_and_chloride",
+        "scenario": "Beaker 1 holds 1 L of 0.10 M lactic acid, which is weak. Beaker 2 holds 1 L of 0.10 M HCl, which is strong. You dissolve 0.010 mol of sodium lactate in beaker 1 and 0.010 mol of sodium chloride in beaker 2. Lactate is the A⁻ of lactic acid.",
+        "prompt": "Where does the pH change noticeably, and which way?",
+        "options": {
+          "a": "In beaker 1 only, and the pH rises",
+          "b": "In both beakers, and the pH rises",
+          "c": "In beaker 2 only, and the pH rises",
+          "d": "In both beakers, and the pH falls"
+        },
+        "key": "a",
+        "hint": "In each beaker, ask whether the added negative ion will take a proton from H₃O⁺.",
+        "replies": {
+          "a": "Yes. Lactate takes protons from H₃O⁺ and becomes lactic acid, so the pH rises. HCl is strong: its chloride has almost no hold on a proton, so more chloride changes next to nothing.",
+          "b": "Not quite. In each beaker, ask whether the reaction that makes H₃O⁺ also runs backward.",
+          "c": "Not quite. HCl is a strong acid. How willing is its chloride to take a proton back? Ask the same about lactate.",
+          "d": "Not quite. For the pH to fall, more H₃O⁺ would have to form. Does either added ion release protons?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Strength is how readily an acid gives up its proton. Concentration is how much acid there is in each liter.",
+    "pH shows only the free H₃O⁺. For one acid alone in water, compare [H₃O⁺] with its starting concentration to judge strength.",
+    "A weak acid keeps a reserve of intact HA. It replaces part of the H₃O⁺ that is diluted or removed.",
+    "Adding A⁻ sends a weak acid back toward HA, and the pH rises.",
+    "Bases work the same way, with OH⁻ in place of H₃O⁺."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.acids_and_bases.claim.equilibrium",
+        "lesson.acids_and_bases.claim.strength",
+        "lesson.acids_and_bases.claim.ph"
+      ],
+      "question": {
+        "id": "lesson.acids_and_bases.same_ph_then_base",
+        "scenario": "Two beakers have a pH of 3.0. One holds 0.0010 M of a strong acid. The other holds 0.050 M of a weak acid. Enough solid NaOH is added to each to react with 0.0009 mol of acid per liter.",
+        "prompt": "What happens to the pH in the two beakers?",
+        "options": {
+          "a": "It rises by the same amount, because both started at pH 3.0",
+          "b": "It rises more in the strong acid, because it has no reserve",
+          "c": "It rises more in the weak acid, because weak acids resist less",
+          "d": "It doesn't rise in either, because the base is used up"
+        },
+        "key": "b",
+        "hint": "How much acid of any kind, free or intact, is in each beaker before the base goes in?",
+        "replies": {
+          "a": "Not quite. The pH says that the free H₃O⁺ matches. What else is in one of the beakers that could make more?",
+          "b": "Yes. In the strong acid, only 0.0001 M of H₃O⁺ is left, so the pH goes up to 4.0. The weak acid started with the same H₃O⁺, but also with about 0.049 M of intact HA. Some of it ionizes and replaces part of what was removed, so the pH stays well below 4.",
+          "c": "Not quite. “Weak” describes how little of it has ionized. What does that leave in the beaker?",
+          "d": "Not quite. The base is used up, but it takes H₃O⁺ with it. In which beaker can that loss be made good?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.acids_and_bases.claim.bases",
+        "lesson.acids_and_bases.claim.ph"
+      ],
+      "question": {
+        "id": "lesson.acids_and_bases.share_of_a_base",
+        "scenario": "Two bases are each dissolved at 0.10 M. Each unit of base can form one OH⁻. Base K gives a pH of 13.0 and base L a pH of 11.0. Here pH + pOH = 14, and pOH = −log[OH⁻].",
+        "prompt": "About what share of base L has formed OH⁻?",
+        "options": {
+          "a": "85%",
+          "b": "10%",
+          "c": "1%",
+          "d": "0.1%"
+        },
+        "key": "c",
+        "hint": "Base L's pH gives its pOH. What concentration of OH⁻ does that stand for?",
+        "replies": {
+          "a": "Not quite. This is 11 ÷ 13. But pH is a logarithm, so you can't compare strengths by dividing pH values. What is [OH⁻] in each solution?",
+          "b": "Not quite. The pH differs by 2 units. How large a factor is each unit?",
+          "c": "Yes. pOH = 14 − 11 = 3, so [OH⁻] = 0.0010 M. Out of 0.10 M, that is 1%. For base K, pOH is 1 and [OH⁻] is 0.10 M: all of it. K is a strong base, and L is a weak one.",
+          "d": "Not quite. This is the concentration of OH⁻, 0.001 M, read as a share. What was the starting amount of base?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "5a.bronsted_acid_and_base",
+    "5a.strong_acids_list",
+    "5a.buffer_makeup",
+    "5a.pka_ka_ratio",
+    "5a.conjugate_base_formula"
+  ]
+}

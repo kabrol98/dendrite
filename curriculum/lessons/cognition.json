@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.cognition",
+  "category": "6B",
+  "topic": "cognition",
+  "title": "Easy to recall, or a good match?",
+  "minutes": 9,
+  "goal": "Work out which mental shortcut someone used to judge how likely something is, and check the guess by counting.",
+  "mix_up": "Mixing up the availability and representativeness heuristics, and treating a good match as if it were proof.",
+  "sources": [
+    {
+      "id": "os_psy_7_3",
+      "title": "Psychology 2e, 7.3 Problem Solving",
+      "url": "https://openstax.org/books/psychology-2e/pages/7-3-problem-solving"
+    },
+    {
+      "id": "lt_base_rates",
+      "title": "Critical Reasoning: A User's Manual, 17.4: Base-Rates (LibreTexts)",
+      "url": "https://human.libretexts.org/Bookshelves/Philosophy/Logic_and_Reasoning/Critical_Reasoning:_A_User's_Manual_(Southworth_and_Swoyer)/17:_Heuristics_and_Biases/17.04:_Base-Rates"
+    },
+    {
+      "id": "wp_represent",
+      "title": "Representativeness heuristic (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Representativeness_heuristic"
+    },
+    {
+      "id": "wp_avail",
+      "title": "Availability heuristic (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Availability_heuristic"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.cognition.claim.shortcut",
+      "text": "A heuristic is a mental shortcut. It saves time but can lead to a wrong judgment.",
+      "sources": [
+        "os_psy_7_3"
+      ]
+    },
+    {
+      "id": "lesson.cognition.claim.availability",
+      "text": "In the availability heuristic, people judge by the examples that come to mind most easily.",
+      "sources": [
+        "os_psy_7_3",
+        "wp_avail"
+      ]
+    },
+    {
+      "id": "lesson.cognition.claim.represent",
+      "text": "In the representativeness heuristic, people judge by how similar something is to a typical example they already have in mind.",
+      "sources": [
+        "os_psy_7_3"
+      ]
+    },
+    {
+      "id": "lesson.cognition.claim.base_rate",
+      "text": "Judging by similarity alone often leaves out the base rate, which is how common each possibility is to begin with.",
+      "sources": [
+        "lt_base_rates",
+        "wp_represent"
+      ]
+    },
+    {
+      "id": "lesson.cognition.claim.combine",
+      "text": "A good judgment combines the description with the base rates. When one group is far larger, the base rate can outweigh a good match.",
+      "sources": [
+        "lt_base_rates",
+        "wp_represent"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "A shortcut answers an easier question",
+      "teach": [
+        "“How often does this happen?” is hard to answer without records. So people often use a heuristic, a mental shortcut that is quick but can be wrong.",
+        "The availability heuristic swaps the hard question for an easy one: “How easily can I think of examples?” Common things often do come to mind easily. But so do recent, vivid and personal ones, even when they are rare. So the guess can move although the facts haven't."
+      ],
+      "claims": [
+        "lesson.cognition.claim.shortcut",
+        "lesson.cognition.claim.availability"
+      ],
+      "question": {
+        "id": "lesson.cognition.diary_delay",
+        "prompt": "Priya guesses how often trains on her line run late, using the availability heuristic. What would raise her guess without changing how often the trains are late?",
+        "options": {
+          "a": "Reading the rail company’s full list of arrival times",
+          "b": "Rereading her old diary entry about a two-hour delay",
+          "c": "A broken signal that makes the trains late more often",
+          "d": "The company adding more trains, all of them on time"
+        },
+        "key": "b",
+        "hint": "Look for something that changes what comes to her mind, but not the trains.",
+        "replies": {
+          "a": "Not quite. Full records would help her count instead of relying on memory. They wouldn't push the guess up by themselves. What makes an example easy to think of?",
+          "b": "Yes. A vivid entry brings that long delay to mind easily, so her guess goes up. Yet it adds no late trains to the record.",
+          "c": "Not quite. Her guess might well go up. But in this case the trains really would be late more often. What could raise the guess while the facts stay the same?",
+          "d": "Not quite. That does change the trains: a smaller share of them would be late. Look for something that changes only what comes to mind."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "A match leaves something out",
+      "teach": [
+        "The representativeness heuristic swaps in a different easy question: “How well does this match my picture of a typical one?” If it looks like a typical X, people guess that it is an X.",
+        "That leaves out the base rate, which is how common each possibility is to begin with. Something can match a rare thing very well and still be a common thing, because there are so many more common things around."
+      ],
+      "claims": [
+        "lesson.cognition.claim.represent",
+        "lesson.cognition.claim.base_rate"
+      ],
+      "question": {
+        "id": "lesson.cognition.attic_noise",
+        "prompt": "Four people hear scratching in an attic and guess what it is. Who is using the representativeness heuristic?",
+        "options": {
+          "a": "“Mice. The town’s records show that they are the usual cause here.”",
+          "b": "“A raccoon. My neighbor had one last week, so I thought of it first.”",
+          "c": "“I’ll search the attic from one end to the other, then decide.”",
+          "d": "“A squirrel. That is just how I imagine a squirrel would sound.”"
+        },
+        "key": "d",
+        "hint": "For each person, ask what they compared the noise with, if anything.",
+        "replies": {
+          "a": "Not quite. Records tell you how common each animal is, so this is a base rate. Who pays no attention to how common the animal is?",
+          "b": "Not quite. This is a shortcut, but look at what it rests on. The neighbor's story came to mind first. Who is matching the noise to a typical case?",
+          "c": "Not quite. Searching everywhere, step by step, is close to an algorithm. Who makes a quick guess from a likeness?",
+          "d": "Yes. This person compares the noise with a picture of a typical squirrel and stops there. They haven't asked how many attics nearby have squirrels."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Count before you judge",
+      "teach": [
+        "To put the match and the base rate together, imagine a fixed number of cases and count. Count everything that fits the description, from every group. Then ask what share of those belongs to the group you guessed."
+      ],
+      "worked_example": [
+        "A depot holds 1,000 parcels: 50 of glass and 950 of books.",
+        "A red sticker is on 90% of the glass parcels and 20% of the book parcels.",
+        "You pick a parcel, and it has a red sticker. Is it glass?",
+        "Glass with a sticker: 90% of 50 = 45.",
+        "Books with a sticker: 20% of 950 = 190.",
+        "All the stickers: 45 + 190 = 235.",
+        "Glass: 45 out of 235, or about 19%. So it is more likely to be books, although the sticker is typical of glass."
+      ],
+      "claims": [
+        "lesson.cognition.claim.combine",
+        "lesson.cognition.claim.base_rate"
+      ],
+      "question": {
+        "id": "lesson.cognition.stained_tile",
+        "prompt": "Of 500 roof tiles, 50 are clay and 450 are slate. A white stain is on 80% of the clay ones and 20% of the slate ones. One tile picked at random has a stain. How likely is it to be clay?",
+        "options": {
+          "a": "10%",
+          "b": "31%",
+          "c": "44%",
+          "d": "80%"
+        },
+        "key": "b",
+        "hint": "First count the stained tiles in each group. Then ask what you should divide by.",
+        "replies": {
+          "a": "Not quite. That is the share of clay tiles before you saw the stain. The stain is evidence, so the figure should move. Count only the tiles with stains.",
+          "b": "Yes. 40 clay tiles and 90 slate ones have stains, and 40 out of 130 is about 31%. The stain raised the chance from 10% to 31%, but slate still makes up most of the stained ones.",
+          "c": "Not quite. You seem to have divided the stained clay tiles by the stained slate ones. The one you picked could be from either group, so what should the total be?",
+          "d": "Not quite. That is the share of clay tiles that have a stain. The question runs the other way: of the tiles with a stain, how many are clay?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "How much can a match tell you?",
+      "teach": [
+        "None of this makes a match worthless. A sign is evidence for a group if a larger share of that group has it. A sign that is equally common in both groups tells you nothing. How far a sign gets you depends on two things: how different those shares are, and how uneven the groups were to begin with."
+      ],
+      "claims": [
+        "lesson.cognition.claim.combine"
+      ],
+      "question": {
+        "id": "lesson.cognition.striped_snail",
+        "scenario": "Two kinds of snail look alike. Stripes appear on 90% of kind X and on 10% of kind Y, at both sites.",
+        "table": {
+          "columns": [
+            "Site",
+            "Kind X",
+            "Kind Y"
+          ],
+          "rows": [
+            [
+              "1",
+              "50 snails",
+              "50 snails"
+            ],
+            [
+              "2",
+              "10 snails",
+              "990 snails"
+            ]
+          ]
+        },
+        "prompt": "You pick one snail at random at each site, and each has stripes. At which site is kind X the better guess?",
+        "options": {
+          "a": "At site 1 only, because the two kinds start out equal",
+          "b": "At site 2 only, because more snails live there",
+          "c": "At neither site, because a match is never evidence",
+          "d": "At both sites, because stripes are typical of kind X"
+        },
+        "key": "a",
+        "hint": "At each site, count the striped snails of each kind.",
+        "replies": {
+          "a": "Yes. At site 1, 45 striped snails are X and 5 are Y, so the match settles it. At site 2, 9 are X and 99 are Y. The same stripes lead to opposite guesses, because the base rates differ.",
+          "b": "Not quite. Site 2 has more snails, but nearly all of them are kind Y. Even if only 10% of those have stripes, how many is that?",
+          "c": "Not quite. Would stripes tell you as much if both kinds had them equally often? Compare the two shares, and then count at each site.",
+          "d": "Not quite. Stripes are typical of X at both. But work out how many striped snails of kind Y there are at site 2."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Listen to the reason, not the answer",
+      "teach": [
+        "Two people can reach the same wrong answer by different shortcuts. So the answer won't tell you which shortcut it was. The reason will.",
+        "If the reason is an example that came to mind easily, such as a story or something that happened lately, it is availability. If the reason is a likeness, such as “it looks just like one,” it is representativeness."
+      ],
+      "claims": [
+        "lesson.cognition.claim.availability",
+        "lesson.cognition.claim.represent"
+      ],
+      "question": {
+        "id": "lesson.cognition.humming_fridge",
+        "scenario": "A fridge starts to hum. Repair records show that the usual cause is a loose tray. Ana says, “The motor is failing. My aunt's motor failed last month.” Ben says, “The motor is failing. That hum is exactly what I'd expect a dying motor to sound like.”",
+        "prompt": "Which shortcut is each person using?",
+        "options": {
+          "a": "Ana: representativeness. Ben: availability.",
+          "b": "Both: availability, because both guess the same cause.",
+          "c": "Both: representativeness, because both ignore the records.",
+          "d": "Ana: availability. Ben: representativeness."
+        },
+        "key": "d",
+        "hint": "Underline the reason each person gives. Is it a remembered event, or a likeness?",
+        "replies": {
+          "a": "Not quite. Read Ana's reason again. Is it about something that happened, or about how well the hum fits a picture?",
+          "b": "Not quite. They do guess the same cause. But the shortcut is in the reasoning, and their reasons are different. Who mentions a past event?",
+          "c": "Not quite. Both do leave out the repair records. But that can happen with either shortcut. What does each person use in their place?",
+          "d": "Yes. Ana's reason is an event that is fresh in her mind. Ben's reason is how well the hum fits his picture of a failing motor. Both would do better to ask how often humming means a failed motor."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "A heuristic swaps a hard question for an easier one.",
+    "Availability: how easily do examples come to mind? Recent and vivid ones come too easily.",
+    "Representativeness: how well does it match a typical case? This leaves out the base rate.",
+    "To check a match, count everything that fits the description, from every group.",
+    "A sign points to the group where it is more common. But a far larger group can still supply most of the matches."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.cognition.claim.combine",
+        "lesson.cognition.claim.base_rate"
+      ],
+      "question": {
+        "id": "lesson.cognition.urgent_email",
+        "scenario": "At one company, 1% of messages are fake. “Urgent” appears in 95% of fake messages and in 5% of real ones. An employee opens an urgent message and says, “This is almost certainly fake. Nearly all fakes look like this.”",
+        "prompt": "Which missing piece of information most weakens the claim?",
+        "options": {
+          "a": "What share of fake messages say “urgent”",
+          "b": "How recently a fake message arrived",
+          "c": "How many real messages say “urgent” too",
+          "d": "How easily fake messages come to mind"
+        },
+        "key": "c",
+        "hint": "Of all the messages that say “urgent,” which kinds are there?",
+        "replies": {
+          "a": "Not quite. The employee does say that: “nearly all fakes.” To check the guess, which set of messages would you start from?",
+          "b": "Not quite. A recent fake could sway a guess that rests on memory. Does this guess rest on memory, or on something else?",
+          "c": "Yes. Real messages are so much more common that even a small share of them adds up. In 10,000 messages, 95 fake ones and 495 real ones say “urgent.” Checking is still sensible, because a mistake would be costly.",
+          "d": "Not quite. That would matter if the reason were a memory. This reason is about what fakes are typically like. What is missing from it?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.cognition.claim.availability",
+        "lesson.cognition.claim.shortcut"
+      ],
+      "question": {
+        "id": "lesson.cognition.shoe_returns",
+        "scenario": "A store manager believes that most items returned last month were shoes. Shoe returns often end in loud arguments, and she remembers those well. Other items are returned quietly.",
+        "prompt": "Which step would do the most to correct her guess?",
+        "options": {
+          "a": "Going through every return in last month’s log",
+          "b": "Trying to remember more returns of other items",
+          "c": "Asking what a typical returned item looks like",
+          "d": "Asking the staff which returns they remember best"
+        },
+        "key": "a",
+        "hint": "Which returns might stand out too much in her memory? How could she get around that?",
+        "replies": {
+          "a": "Yes. In a log, a quiet return counts as much as a loud one. It replaces “What can I remember?” with the question she wanted answered: “How many were there?”",
+          "b": "Not quite. That might help a little. But how would she know that she had remembered enough of the quiet ones?",
+          "c": "Not quite. That swaps one shortcut for the other. A picture of a typical return doesn't say how many there were. What would?",
+          "d": "Not quite. Other staff may also remember the loud returns best. Would their answers show how often each item came back?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "6b.representativeness_example",
+    "6b.confirmation_bias",
+    "6b.functional_fixedness"
+  ]
+}

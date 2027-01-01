@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.meiosis_and_variation",
+  "category": "1C",
+  "topic": "meiosis_and_variation",
+  "title": "Sisters or partners?",
+  "minutes": 8,
+  "goal": "Follow the alleles of a cell through meiosis, and say when they part, which gametes form and where new combinations come from.",
+  "mix_up": "Mixing up homologous chromosomes, which can carry different alleles, with sister chromatids, which start out as identical copies.",
+  "conventions": [
+    "Until step 4 teaches crossing over, assume that none happens."
+  ],
+  "sources": [
+    {
+      "id": "os_bio_11_1",
+      "title": "Biology 2e, 11.1 The Process of Meiosis",
+      "url": "https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis"
+    },
+    {
+      "id": "os_bio_12_3",
+      "title": "Biology 2e, 12.3 Laws of Inheritance",
+      "url": "https://openstax.org/books/biology-2e/pages/12-3-laws-of-inheritance"
+    },
+    {
+      "id": "os_bio_27_1",
+      "title": "Biology 2e, 27.1 Features of the Animal Kingdom",
+      "url": "https://openstax.org/books/biology-2e/pages/27-1-features-of-the-animal-kingdom"
+    },
+    {
+      "id": "os_ap_27_2",
+      "title": "Anatomy and Physiology 2e, 27.2 Anatomy and Physiology of the Ovarian Reproductive System",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.meiosis_and_variation.claim.homologs",
+      "text": "Homologous chromosomes are a matched pair, one from each parent. They hold the same genes in the same places, but the alleles can differ.",
+      "sources": [
+        "os_bio_11_1"
+      ]
+    },
+    {
+      "id": "lesson.meiosis_and_variation.claim.sisters",
+      "text": "Sister chromatids are the two identical copies made when one chromosome is copied. They stay joined until they are pulled apart.",
+      "sources": [
+        "os_bio_11_1"
+      ]
+    },
+    {
+      "id": "lesson.meiosis_and_variation.claim.first_division",
+      "text": "In meiosis I the homologous chromosomes separate, while sister chromatids stay joined.",
+      "sources": [
+        "os_bio_11_1"
+      ]
+    },
+    {
+      "id": "lesson.meiosis_and_variation.claim.second_division",
+      "text": "In meiosis II the sister chromatids separate, which gives four haploid cells.",
+      "sources": [
+        "os_bio_11_1"
+      ]
+    },
+    {
+      "id": "lesson.meiosis_and_variation.claim.mitosis",
+      "text": "In mitosis homologous chromosomes don’t pair. Sister chromatids separate, and the new nuclei are identical to the first one.",
+      "sources": [
+        "os_bio_11_1"
+      ]
+    },
+    {
+      "id": "lesson.meiosis_and_variation.claim.random_lineup",
+      "text": "Each pair lines up in meiosis I without regard to the other pairs, so either partner can face either side.",
+      "sources": [
+        "os_bio_11_1"
+      ]
+    },
+    {
+      "id": "lesson.meiosis_and_variation.claim.crossover",
+      "text": "In crossing over, one chromatid of a chromosome swaps matching pieces with one chromatid of its homolog.",
+      "sources": [
+        "os_bio_11_1"
+      ]
+    },
+    {
+      "id": "lesson.meiosis_and_variation.claim.two_of_four",
+      "text": "One crossover changes two of the four chromatids and leaves the other two as they were.",
+      "sources": [
+        "os_bio_12_3"
+      ]
+    },
+    {
+      "id": "lesson.meiosis_and_variation.claim.haploid_males",
+      "text": "In wasps, ants and bees, a male grows from an unfertilized egg and has one set of chromosomes.",
+      "sources": [
+        "os_bio_27_1"
+      ]
+    },
+    {
+      "id": "lesson.meiosis_and_variation.claim.polar_body",
+      "text": "When an egg cell forms, the first division is unequal. The small cell it makes is called the first polar body.",
+      "sources": [
+        "os_ap_27_2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Two kinds of “two”",
+      "teach": [
+        "You got one copy of chromosome 7 from each parent. These two are homologous chromosomes, or homologs: the same genes in the same places. But one may carry allele A of a gene where the other carries allele a.",
+        "Before mitosis or meiosis begins, a cell copies each chromosome once. The two copies stay joined and are called sister chromatids. They start out with the same alleles. So homologs are partners from two parents, and sisters are copies."
+      ],
+      "diagram_wanted": "One pair of homologous chromosomes after copying, in two colors. Each is an X shape made of two sister chromatids. Mark the gene’s place on all four chromatids with an empty circle, with no letters.",
+      "claims": [
+        "lesson.meiosis_and_variation.claim.homologs",
+        "lesson.meiosis_and_variation.claim.sisters"
+      ],
+      "question": {
+        "id": "lesson.meiosis_and_variation.after_copying",
+        "prompt": "A cell has the alleles A and a. It copies its DNA, ready to divide. Where are its copies of allele A now?",
+        "options": {
+          "a": "On one sister chromatid of each homolog",
+          "b": "On all four of the chromatids in the pair",
+          "c": "On both sister chromatids of one chromosome",
+          "d": "On one sister chromatid of one chromosome"
+        },
+        "key": "c",
+        "hint": "Start with the single chromosome that carries A. What does copying do to it?",
+        "replies": {
+          "a": "Not quite. For this, a chromosome with A would need a sister that carries a. What is a sister chromatid copied from?",
+          "b": "Not quite. The cell got A from only one parent. What did the chromosome from the other parent carry, and what are its sisters like?",
+          "c": "Yes. Copying turns the chromosome with A into two sisters that both have A. Its homolog has become two sisters that both have a. So the cell now has A, A, a and a.",
+          "d": "Not quite. There was one copy of A at first. But then every chromosome was copied. What did the copy of this one carry?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "The first division parts the partners",
+      "teach": [
+        "Meiosis copies the DNA once and then divides twice. In meiosis I, the two homologs lie side by side, and threads from opposite ends of the cell pull them apart. The sisters are still joined, so they travel together.",
+        "In meiosis II, the sisters are finally pulled apart. Four cells result, each with a single set of chromosomes."
+      ],
+      "worked_example": [
+        "Follow a cell with alleles B and b.",
+        "After copying: one chromosome is B–B and its homolog is b–b.",
+        "Meiosis I pulls the homologs apart. One cell gets B–B. The other gets b–b.",
+        "Meiosis II pulls the sisters apart. The first cell gives B and B. The second gives b and b.",
+        "So B and b parted in meiosis I. The second division only separated copies."
+      ],
+      "claims": [
+        "lesson.meiosis_and_variation.claim.first_division",
+        "lesson.meiosis_and_variation.claim.second_division",
+        "lesson.meiosis_and_variation.claim.mitosis"
+      ],
+      "question": {
+        "id": "lesson.meiosis_and_variation.skin_cell_instead",
+        "prompt": "Now a skin cell with alleles B and b divides by mitosis. Homologs don’t pair up in mitosis, and the sisters are pulled apart. Which alleles do the two new cells have?",
+        "options": {
+          "a": "Each cell has two copies of B and two copies of b",
+          "b": "Each cell has both B and b, like the first cell",
+          "c": "Each cell has B or b at random, but never both",
+          "d": "One cell has only B, and the other has only b"
+        },
+        "key": "b",
+        "hint": "Draw B–B and b–b. This time, split each one down the middle.",
+        "replies": {
+          "a": "Not quite. That is what the cell held after copying its DNA and before dividing. What happens to the sisters when it divides?",
+          "b": "Yes. The B–B chromosome splits and sends one B each way. The b–b chromosome sends one b each way. Separating sisters gives both cells the same alleles.",
+          "c": "Not quite. A new cell in the skin needs both sets of chromosomes. Each chromosome splits into its two sisters. Where does each sister go?",
+          "d": "Not quite. That happens when homologs are pulled away from each other. Here each chromosome lines up by itself. What gets separated?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Each pair lines up on its own",
+      "teach": [
+        "Now take two genes on different chromosomes. In meiosis I, each pair of homologs lines up at the middle of the cell. Which partner faces which side is random, and one pair has no effect on the next.",
+        "So a cell with A, a, B and b can send A and B the same way, or A and b the same way. Each cell does only one of these. Over many cells, both happen about equally often."
+      ],
+      "claims": [
+        "lesson.meiosis_and_variation.claim.random_lineup",
+        "lesson.meiosis_and_variation.claim.first_division",
+        "lesson.meiosis_and_variation.claim.second_division"
+      ],
+      "question": {
+        "id": "lesson.meiosis_and_variation.four_sperm_sets",
+        "scenario": "A male mouse has alleles A, a, B and b. The two genes are on different chromosomes. A lab follows two of his cells through meiosis and reads the four sperm from each. No crossing over occurs in these two cells.",
+        "table": {
+          "columns": [
+            "Cell",
+            "Its four sperm"
+          ],
+          "rows": [
+            [
+              "1",
+              "AB, AB, ab, ab"
+            ],
+            [
+              "2",
+              "Ab, Ab, aB, aB"
+            ]
+          ]
+        },
+        "prompt": "Why did the two cells give different sperm?",
+        "options": {
+          "a": "In cell 2, one pair lined up the other way round in meiosis I",
+          "b": "In cell 2, the DNA was copied twice before meiosis began",
+          "c": "In cell 2, allele b had changed into allele B, and B into b",
+          "d": "In cell 2, one pair of sisters failed to separate in meiosis II"
+        },
+        "key": "a",
+        "hint": "In each cell, which alleles ended up on the same side after the first division?",
+        "replies": {
+          "a": "Yes. In cell 1, A and B faced the same side. In cell 2, A and b did. Each cell makes only two kinds of sperm, but the mouse makes all four, because his cells line up both ways.",
+          "b": "Not quite. An extra round of copying would leave too many alleles in each sperm. Count the alleles in each one.",
+          "c": "Not quite. A mutation like that in both alleles at once is very unlikely. Look for something that differs from cell to cell in every meiosis.",
+          "d": "Not quite. Then some sperm would have an extra allele and others would lack one. Every sperm here has one allele of each gene, so what else can vary?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Crossing over mixes one pair",
+      "teach": [
+        "If two genes are on the same chromosome, lining up can’t separate them. Crossing over can. Early in meiosis I, a chromatid from one homolog swaps matching pieces with a chromatid from the other.",
+        "Say one homolog carries A and B, and the other a and b. One crossover between the genes swaps parts of two of the four chromatids. So two of the four gametes get a new combination, Ab and aB. The other two keep AB and ab."
+      ],
+      "diagram_wanted": "A pair of homologs in two colors, lying side by side. One chromatid of the left one crosses one chromatid of the right one. The outer two chromatids aren’t touched. No letters and no result shown.",
+      "claims": [
+        "lesson.meiosis_and_variation.claim.crossover",
+        "lesson.meiosis_and_variation.claim.two_of_four"
+      ],
+      "question": {
+        "id": "lesson.meiosis_and_variation.three_cells_in_ten",
+        "scenario": "A male has AB on one homolog and ab on the other. In 30% of his cells that go through meiosis, exactly one crossover falls between the two genes. In the other 70%, none does.",
+        "prompt": "What share of all the gametes carry a new combination of these genes?",
+        "options": {
+          "a": "15%",
+          "b": "30%",
+          "c": "50%",
+          "d": "60%"
+        },
+        "key": "a",
+        "hint": "Imagine 100 cells, so 400 gametes. How many of the cells have a crossover, and how many new gametes does each of those give?",
+        "replies": {
+          "a": "Yes. Only 30% of the cells have a crossover there, and in those cells two of the four gametes are new. Half of 30% is 15%.",
+          "b": "Not quite. This treats every gamete from those cells as new. How many of the four chromatids does one crossover change?",
+          "c": "Not quite. Half is the share of new gametes within a cell that had a crossover. But most cells didn’t have one. Bring in the 30%.",
+          "d": "Not quite. A crossover does change two chromatids. But that is two out of four, so the share gets smaller, not larger."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Homologs are partners, one from each parent. Their alleles can differ. Sister chromatids are copies.",
+    "Meiosis I pulls homologs apart. Meiosis II pulls sisters apart. Mitosis only pulls sisters apart.",
+    "Each pair lines up on its own, so genes on different chromosomes combine in every way.",
+    "Crossing over swaps pieces between homologs. One crossover between two genes puts new combinations in two of the four gametes, if the homologs differ at both genes.",
+    "For any question, draw the homologs after copying, mark the alleles, and ask what is being pulled apart."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.meiosis_and_variation.claim.haploid_males",
+        "lesson.meiosis_and_variation.claim.homologs",
+        "lesson.meiosis_and_variation.claim.mitosis"
+      ],
+      "question": {
+        "id": "lesson.meiosis_and_variation.wasp_father",
+        "scenario": "A male wasp grows from an unfertilized egg, so each of his body cells has only one set of chromosomes. His sperm also have one set.",
+        "prompt": "Apart from new mutations, how do the sperm of one male compare with each other?",
+        "options": {
+          "a": "They are all alike, because the egg already mixed them",
+          "b": "They differ, because crossing over mixes his chromosomes",
+          "c": "They are all alike, because he has no homologs to mix",
+          "d": "They differ, because chromosomes line up at random"
+        },
+        "key": "c",
+        "hint": "What do both kinds of mixing need that this male doesn’t have?",
+        "replies": {
+          "a": "Not quite. His mother’s egg did get a mixed set when it formed. But that is one fixed set. Why can’t it be mixed again in him?",
+          "b": "Not quite. Crossing over can make new combinations only when two partners carry different alleles. How many copies of each chromosome does he have?",
+          "c": "Yes. With one copy of each chromosome, there are no partners to line up, separate or swap pieces. Each sperm simply gets a copy of everything he has.",
+          "d": "Not quite. Random lining up matters when each pair can face two ways. Does he have any pairs?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.meiosis_and_variation.claim.polar_body",
+        "lesson.meiosis_and_variation.claim.first_division",
+        "lesson.meiosis_and_variation.claim.second_division",
+        "lesson.meiosis_and_variation.claim.homologs"
+      ],
+      "question": {
+        "id": "lesson.meiosis_and_variation.polar_body_clue",
+        "scenario": "When an egg forms, the first division of meiosis makes one large cell and one tiny one, the first polar body. Only the large cell goes on to become the egg. In a mouse with alleles D and d, a tiny cell holds two copies of D and no d. No crossing over took place on this chromosome.",
+        "prompt": "Which allele will the egg carry?",
+        "options": {
+          "a": "D or d with equal chances, as in any other egg",
+          "b": "D, because the tiny cell shows what is in the egg",
+          "c": "Both D and d, because the egg gets one of each",
+          "d": "d, because the other homolog stayed in the large cell"
+        },
+        "key": "d",
+        "hint": "Two copies of D in one cell are sisters. So what was pulled apart in the first division, and what stayed behind?",
+        "replies": {
+          "a": "Not quite. That was true before the division. Now you know where both copies of D went. What is left for the large cell?",
+          "b": "Not quite. The two cells divide the contents between them. They aren’t copies of each other. What did the tiny cell take away?",
+          "c": "Not quite. An egg has one allele of each gene. Besides, both copies of D have gone to the tiny cell. What did the other homolog carry?",
+          "d": "Yes. Two copies of D are two sisters, so one whole homolog went to the tiny cell. The large cell kept the one with d and d. When those sisters part, the egg gets d either way."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "1c.mitosis_vs_meiosis",
+    "1c.meiosis_separations",
+    "1c.variation_from_meiosis",
+    "1c.crossing_over_stage",
+    "1c.chromosome_separation_failure"
+  ]
+}

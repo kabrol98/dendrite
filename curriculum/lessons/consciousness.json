@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.consciousness",
+  "category": "6B",
+  "topic": "consciousness",
+  "title": "Deep sleep or dreaming sleep?",
+  "minutes": 8,
+  "goal": "Use the time of night, the muscles and what the sleeper reports to tell deep sleep from REM sleep.",
+  "mix_up": "Thinking that REM sleep must be the deepest sleep, because it is when people have their most vivid dreams.",
+  "conventions": [
+    "“Dreams” here means vivid, story-like ones. Some dreaming happens outside REM sleep too."
+  ],
+  "sources": [
+    {
+      "id": "os_psy_4_3",
+      "title": "Psychology 2e, 4.3 Stages of Sleep",
+      "url": "https://openstax.org/books/psychology-2e/pages/4-3-stages-of-sleep"
+    },
+    {
+      "id": "os_psy_4_4",
+      "title": "Psychology 2e, 4.4 Sleep Problems and Disorders",
+      "url": "https://openstax.org/books/psychology-2e/pages/4-4-sleep-problems-and-disorders"
+    },
+    {
+      "id": "lt_phases",
+      "title": "Open Neuroscience Initiative, 12.2: Phases of sleep (LibreTexts)",
+      "url": "https://med.libretexts.org/Bookshelves/Neuroscience/Open_Neuroscience_Initiative_(Lim)/12:_Sleep_and_the_Circadian_Rhythm/12.02:_Phases_of_sleep"
+    },
+    {
+      "id": "wp_cycle",
+      "title": "Sleep cycle (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Sleep_cycle"
+    },
+    {
+      "id": "wp_rem",
+      "title": "Rapid eye movement sleep (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Rapid_eye_movement_sleep"
+    },
+    {
+      "id": "wp_walking",
+      "title": "Sleepwalking (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Sleepwalking"
+    },
+    {
+      "id": "wp_terror",
+      "title": "Night terror (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Night_terror"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.consciousness.claim.deep",
+      "text": "Deep sleep is stage 3 of non-REM sleep. It has slow, tall brain waves, and it is the hardest sleep to wake someone from.",
+      "sources": [
+        "os_psy_4_3"
+      ]
+    },
+    {
+      "id": "lesson.consciousness.claim.rem_brain",
+      "text": "In REM sleep the eyes dart, the brain waves look much like those of someone awake, and dreaming occurs.",
+      "sources": [
+        "os_psy_4_3"
+      ]
+    },
+    {
+      "id": "lesson.consciousness.claim.rem_muscles",
+      "text": "In normal REM sleep the voluntary muscles are paralyzed. Breathing and circulation go on.",
+      "sources": [
+        "wp_rem",
+        "os_psy_4_3"
+      ]
+    },
+    {
+      "id": "lesson.consciousness.claim.walking",
+      "text": "Sleepwalking usually happens in deep sleep, most often in the first third of the night.",
+      "sources": [
+        "os_psy_4_4",
+        "wp_walking"
+      ]
+    },
+    {
+      "id": "lesson.consciousness.claim.timing",
+      "text": "Sleep runs in cycles of roughly 90 minutes. Early cycles hold most of the deep sleep, and REM takes up more of each cycle as the night goes on.",
+      "sources": [
+        "lt_phases",
+        "wp_cycle"
+      ]
+    },
+    {
+      "id": "lesson.consciousness.claim.terrors",
+      "text": "Night terrors come from non-REM sleep, and the person usually remembers nothing. Nightmares usually come in REM sleep, and the person can describe the dream.",
+      "sources": [
+        "os_psy_4_4",
+        "wp_terror"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "“Deep” means hard to wake",
+      "teach": [
+        "It feels natural to call dreaming the deepest sleep. But “deep” is about how hard it is to wake someone. The deepest sleep is stage 3 of non-REM sleep. Brain cells fire in slow rhythm together, which shows up as tall, slow waves.",
+        "REM sleep looks quite different. The eyes dart about, and the brain waves look much like those of someone awake. This busy brain goes with vivid, story-like dreams."
+      ],
+      "claims": [
+        "lesson.consciousness.claim.deep",
+        "lesson.consciousness.claim.rem_brain"
+      ],
+      "question": {
+        "id": "lesson.consciousness.when_to_wake",
+        "prompt": "A researcher can wake each volunteer only once, and wants as many vivid dream reports as possible. When is the best moment?",
+        "options": {
+          "a": "When the eyes are darting and the brain waves look awake",
+          "b": "When the brain waves are at their tallest and slowest",
+          "c": "When the volunteer is hardest to rouse with a sound",
+          "d": "When the volunteer has just begun to drift off to sleep"
+        },
+        "key": "a",
+        "hint": "Which stage goes with vivid dreams? What would a recording of that stage look like?",
+        "replies": {
+          "a": "Yes. Darting eyes and busy, awake-looking brain waves are the signs of REM sleep. Waking someone then gives the best chance of a vivid dream to report.",
+          "b": "Not quite. Those waves do mark the deepest stage. But the deepest stage isn't the one best known for vivid dreams. What does the brain look like in the dreaming stage?",
+          "c": "Not quite. Being hard to rouse means that sleep is deep. Is deep sleep the same as dreaming sleep?",
+          "d": "Not quite. That is stage 1, a short step between waking and sleep. Which stage goes with long, vivid dreams?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "In REM, the muscles are switched off",
+      "teach": [
+        "In REM sleep the brain is busy, yet the body lies still. The nerve cells that drive the voluntary muscles are inhibited, so they rarely fire. Breathing goes on, and the eyes can still move. So a healthy sleeper can dream of running without moving their legs.",
+        "Deep sleep has no such block. The muscles are relaxed, but they can still work."
+      ],
+      "claims": [
+        "lesson.consciousness.claim.rem_muscles",
+        "lesson.consciousness.claim.walking",
+        "lesson.consciousness.claim.deep"
+      ],
+      "question": {
+        "id": "lesson.consciousness.asleep_in_kitchen",
+        "prompt": "A healthy teenager gets out of bed, walks to the kitchen and opens a drawer. Their eyes are open, but they don’t answer, and they recall nothing the next day. Which stage of sleep is most likely?",
+        "options": {
+          "a": "Deep sleep, because the muscles are blocked",
+          "b": "REM sleep, because the brain is almost awake",
+          "c": "Deep sleep, because the muscles can still work",
+          "d": "REM sleep, because they must be acting out a dream"
+        },
+        "key": "c",
+        "hint": "Start with what the body is doing. In which stage is that possible?",
+        "replies": {
+          "a": "Not quite. Could someone walk to the kitchen if their leg muscles were blocked? Check both parts of your choice.",
+          "b": "Not quite. The brain is indeed very active in REM sleep. But walking needs more than an active brain. What else does it need?",
+          "c": "Yes. Walking needs working leg muscles, and in REM sleep those are normally blocked. Most sleepwalking comes from deep sleep. Being hard to reach and remembering nothing fit that too.",
+          "d": "Not quite. It looks like a dream being acted out. But what normally happens to the leg muscles during REM sleep?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "The night isn’t the same all the way through",
+      "teach": [
+        "Sleep runs in cycles of very roughly 90 minutes. Each cycle usually passes through lighter sleep and deep sleep and ends in REM. But the mix changes. Early cycles hold most of the deep sleep. Later ones may have little or none, and their REM periods grow longer.",
+        "So how long you sleep isn't the only thing that matters. Which part of the night you sleep through matters too."
+      ],
+      "claims": [
+        "lesson.consciousness.claim.timing"
+      ],
+      "question": {
+        "id": "lesson.consciousness.woken_after_three",
+        "table": {
+          "columns": [
+            "Cycle",
+            "Deep sleep (min)",
+            "REM sleep (min)"
+          ],
+          "rows": [
+            [
+              "1",
+              "45",
+              "5"
+            ],
+            [
+              "2",
+              "35",
+              "15"
+            ],
+            [
+              "3",
+              "15",
+              "25"
+            ],
+            [
+              "4",
+              "5",
+              "35"
+            ],
+            [
+              "5",
+              "0",
+              "40"
+            ]
+          ]
+        },
+        "prompt": "A phone call wakes this sleeper after cycle 3. Compared with the whole night, how much deep sleep and REM sleep have they had?",
+        "options": {
+          "a": "About 95% of the deep sleep and 38% of the REM sleep",
+          "b": "About 95% of each, because the later cycles are short",
+          "c": "About 38% of the deep sleep and 95% of the REM sleep",
+          "d": "About 60% of each, because 3 of the 5 cycles are over"
+        },
+        "key": "a",
+        "hint": "Add up each column twice: once for the first three cycles, and once for all five.",
+        "replies": {
+          "a": "Yes. Deep sleep: 95 of 100 minutes. REM: 45 of 120 minutes, or about 38%. Three of the five cycles are over, but most of the REM sleep was still to come.",
+          "b": "Not quite. The later cycles still hold plenty of sleep, of one kind. Add up each column for cycles 4 and 5. How much of each was still to come?",
+          "c": "Not quite. Look at how each column changes from the first cycle to the last. Which kind of sleep is nearly used up by cycle 3?",
+          "d": "Not quite. That assumes the same minutes of each stage in every cycle. Compare the first row with the last. Do they match?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Put the clues together",
+      "teach": [
+        "You often have no recording of someone's brain waves. But three clues help. What time of night is it? Can the sleeper move, and are they hard to wake? Do they have a dream to tell? No single clue is proof, so see whether they agree."
+      ],
+      "worked_example": [
+        "Mara falls asleep at 11:00. A dog barks at 11:50, and it takes her a while to wake.",
+        "She is confused, and she has no dream to tell.",
+        "Time: 50 minutes in is within the first cycle, when there is a lot of deep sleep.",
+        "Waking: she was hard to rouse, which fits deep sleep.",
+        "Dream: having none to tell fits too, though it proves little. People forget dreams.",
+        "The clues agree: most likely deep sleep."
+      ],
+      "claims": [
+        "lesson.consciousness.claim.timing",
+        "lesson.consciousness.claim.deep",
+        "lesson.consciousness.claim.rem_brain"
+      ],
+      "question": {
+        "id": "lesson.consciousness.quarter_of_the_night",
+        "prompt": "Kai usually sleeps for eight hours. This week he falls asleep at his usual time, but his alarm rings two hours early. He loses a quarter of his night. Which kind of sleep usually loses more than a quarter of its time?",
+        "options": {
+          "a": "REM sleep, because its periods lengthen toward morning",
+          "b": "Stage 1, because it comes at the start of the night",
+          "c": "None of them, because every cycle has the same mix",
+          "d": "Deep sleep, because it is always the first to be cut"
+        },
+        "key": "a",
+        "hint": "Which end of the night has been cut off? What usually fills that part?",
+        "replies": {
+          "a": "Yes. The last two hours usually hold long REM periods and little deep sleep. So he loses a quarter of his night, but usually more than a quarter of his REM sleep.",
+          "b": "Not quite. Stage 1 does come first. But he still has the start of his night. Which part is missing?",
+          "c": "Not quite. That would follow if the night were the same all the way through. How does a late cycle compare with an early one?",
+          "d": "Not quite. Deep sleep may sound like the one most at risk. But by the time of his alarm, Kai has slept for six hours. When did most of his deep sleep happen?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "“Deep” means hard to wake. That is stage 3, not REM.",
+    "In REM sleep the brain is busy, the eyes dart, and the voluntary muscles are blocked.",
+    "In deep sleep the brain waves are slow, but the muscles can still work.",
+    "Early in the night, expect more deep sleep. Toward morning, expect more REM.",
+    "To tell them apart, check the time, the muscles and the dream report, and see whether they agree."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.consciousness.claim.terrors",
+        "lesson.consciousness.claim.timing"
+      ],
+      "question": {
+        "id": "lesson.consciousness.two_frights",
+        "scenario": "A child falls asleep at 8:00 every night. One night at 9:00 they sit up screaming, can’t be comforted, and settle without fully waking. They remember nothing of it. Another night, at 5:30 in the morning, the same child wakes up fully and tells a long story about being chased.",
+        "prompt": "Which stage did each event most likely come from?",
+        "options": {
+          "a": "The first from REM sleep, and the second from deep sleep",
+          "b": "Both from REM sleep, because both were frightening",
+          "c": "The first from deep sleep, and the second from REM sleep",
+          "d": "Both from deep sleep, because both woke the household"
+        },
+        "key": "c",
+        "hint": "Use the clues one at a time: when it happened, how easily the child woke, and what the child could tell.",
+        "replies": {
+          "a": "Not quite. Take the second event. How fully did the child wake, and what could they tell? Which stage fits that?",
+          "b": "Not quite. Fear can come from either stage, so it can't tell them apart. What about the time, and what the child could tell afterward?",
+          "c": "Yes. The first came early, the child was hard to reach, and nothing was remembered. That fits a night terror, from deep sleep. The second came near morning with a full story, which fits a nightmare, from REM sleep.",
+          "d": "Not quite. Who else woke up says nothing about the child's own sleep. Compare the two times and the two reports."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.consciousness.claim.walking",
+        "lesson.consciousness.claim.timing"
+      ],
+      "question": {
+        "id": "lesson.consciousness.camera_battery",
+        "scenario": "A healthy adult sometimes sleepwalks and wants to film it for a sleep clinic. The camera’s battery lasts three hours. They sleep from 11:00 to 7:00 and can set the camera to start at any time.",
+        "prompt": "Which setting gives the best chance of filming it, and why?",
+        "options": {
+          "a": "The last three hours, because REM periods are longest then",
+          "b": "The first three hours, because deep sleep is most common then",
+          "c": "The last three hours, because deep sleep builds up all night",
+          "d": "The first three hours, because REM periods are longest then"
+        },
+        "key": "b",
+        "hint": "Which stage does this behavior usually come from? When is there most of that stage?",
+        "replies": {
+          "a": "Not quite. REM periods are longest then. But would a healthy sleeper's legs work during REM sleep?",
+          "b": "Yes. Sleepwalking usually comes from deep sleep, and deep sleep is concentrated early in the night. Any one night may still show nothing.",
+          "c": "Not quite. Look back at the table of cycles. Does deep sleep grow or shrink as the night goes on?",
+          "d": "Not quite. Are REM periods long at the start of the night? And is REM the stage in which people usually walk?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "6b.deep_sleep_waves",
+    "6b.paralyzed_sleep_stage",
+    "6b.body_clock_location"
+  ]
+}

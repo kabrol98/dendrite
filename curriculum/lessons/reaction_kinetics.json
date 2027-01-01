@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.reaction_kinetics",
+  "category": "5E",
+  "topic": "reaction_kinetics",
+  "title": "The rate changed. Did k?",
+  "minutes": 8,
+  "goal": "Decide whether a change in a reaction’s rate comes from its concentrations or from its rate constant, k.",
+  "mix_up": "Treating “rate” and “rate constant” as the same thing. The rate falls as the reactants run out, while k stays where it is.",
+  "conventions": [
+    "Square brackets mean concentration in M. The reactions here go one way only, and their products don’t affect the rate."
+  ],
+  "sources": [
+    {
+      "id": "os_chem_12_3",
+      "title": "Chemistry 2e, 12.3 Rate Laws",
+      "url": "https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws"
+    },
+    {
+      "id": "os_chem_12_5",
+      "title": "Chemistry 2e, 12.5 Collision Theory",
+      "url": "https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory"
+    },
+    {
+      "id": "os_chem_12_7",
+      "title": "Chemistry 2e, 12.7 Catalysis",
+      "url": "https://openstax.org/books/chemistry-2e/pages/12-7-catalysis"
+    },
+    {
+      "id": "os_chem_12_4",
+      "title": "Chemistry 2e, 12.4 Integrated Rate Laws",
+      "url": "https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.reaction_kinetics.claim.law",
+      "text": "A rate law has the form rate = k[A]^m[B]^n. The exponents are found by experiment.",
+      "sources": [
+        "os_chem_12_3"
+      ]
+    },
+    {
+      "id": "lesson.reaction_kinetics.claim.k_fixed",
+      "text": "The rate constant k doesn’t depend on the concentrations of the reactants. It does depend on temperature.",
+      "sources": [
+        "os_chem_12_3"
+      ]
+    },
+    {
+      "id": "lesson.reaction_kinetics.claim.barrier",
+      "text": "Only collisions with at least the activation energy can give product. The factor e^(−Ea/RT) in k describes this.",
+      "sources": [
+        "os_chem_12_5"
+      ]
+    },
+    {
+      "id": "lesson.reaction_kinetics.claim.warm",
+      "text": "At a higher temperature, a larger fraction of molecules has enough energy to react, so k is larger.",
+      "sources": [
+        "os_chem_12_5"
+      ]
+    },
+    {
+      "id": "lesson.reaction_kinetics.claim.catalyst",
+      "text": "A catalyst gives the reaction another path with a lower activation energy.",
+      "sources": [
+        "os_chem_12_7"
+      ]
+    },
+    {
+      "id": "lesson.reaction_kinetics.claim.fraction",
+      "text": "In a first-order reaction, [A] falls as e^(−kt), so the fraction left after a given time depends only on k and the time.",
+      "sources": [
+        "os_chem_12_4"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Two things multiplied together",
+      "teach": [
+        "The rate of a reaction is how fast the concentration changes, in M per second or per minute. A rate law splits it into two parts. For a reaction that is first order in A, rate = k[A].",
+        "[A] says how much there is to react. The rate constant k says how readily it reacts at this temperature. As A is used up, [A] falls and so does the rate. The value of k doesn’t move."
+      ],
+      "diagram_wanted": "The expression “rate = k × [A]” with a label under each part: “how fast”, “how readily”, “how much”.",
+      "claims": [
+        "lesson.reaction_kinetics.claim.law",
+        "lesson.reaction_kinetics.claim.k_fixed"
+      ],
+      "question": {
+        "id": "lesson.reaction_kinetics.later_in_the_same_flask",
+        "prompt": "A reaction follows rate = k[A]. When [A] is 0.80 M, the rate is 0.020 M/min. Later, in the same flask at the same temperature, [A] is 0.20 M. What is the rate then?",
+        "options": {
+          "a": "0.0050 M/min",
+          "b": "0.010 M/min",
+          "c": "0.020 M/min",
+          "d": "0.080 M/min"
+        },
+        "key": "a",
+        "hint": "One of the two parts has changed, and the other hasn’t. By what factor did [A] change?",
+        "replies": {
+          "a": "Yes. [A] is one-fourth of what it was, so the rate is too. Both readings give the same k: 0.020 ÷ 0.80 and 0.0050 ÷ 0.20 are both 0.025 per minute.",
+          "b": "Not quite. That halves the rate. Compare 0.20 M with 0.80 M again.",
+          "c": "Not quite. It is k that stays the same in one flask at one temperature. What happens to k[A] when there is less A?",
+          "d": "Not quite. That makes the rate grow as A runs out. In k[A], what does a smaller [A] do?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Get k from one trial, and use it in another",
+      "teach": [
+        "If you know the rate law, one measured rate gives you k. That same k then works for any other concentrations at that temperature.",
+        "Here the reaction is first order in A and first order in B, so rate = k[A][B]."
+      ],
+      "worked_example": [
+        "Trial 1: 0.20 M A and 0.10 M B react at 0.0060 M/s.",
+        "k = 0.0060 ÷ (0.20 × 0.10) = 0.30 per M per second.",
+        "Trial 2, at the same temperature: 0.10 M A and 0.30 M B.",
+        "Rate = 0.30 × 0.10 × 0.30 = 0.0090 M/s.",
+        "The rate went up by half, and k was 0.30 both times."
+      ],
+      "claims": [
+        "lesson.reaction_kinetics.claim.law",
+        "lesson.reaction_kinetics.claim.k_fixed"
+      ],
+      "question": {
+        "id": "lesson.reaction_kinetics.water_added_at_once",
+        "scenario": "A reaction follows rate = k[A][B]. Two flasks at the same temperature each start with A at 0.20 M and B at 0.10 M. Right away, an equal volume of water at that temperature is mixed into flask 2.",
+        "prompt": "Just after the mixing, how does the rate in flask 2, in M/s, compare with the rate in flask 1?",
+        "options": {
+          "a": "It is the same, because k is the same",
+          "b": "It is half, because everything is half as concentrated",
+          "c": "It is one-fourth, because [A] and [B] both halve",
+          "d": "It is one-fourth, because k falls to one-fourth"
+        },
+        "key": "c",
+        "hint": "Write the new [A] and the new [B]. Then put both of them into the rate law.",
+        "replies": {
+          "a": "Not quite. You’re right about k. But the rate also depends on [A] and [B]. What did the water do to them?",
+          "b": "Not quite. Both concentrations are halved, and that’s the point. How many of them are in this rate law?",
+          "c": "Yes. Flask 2 now has 0.10 M A and 0.050 M B. Each concentration brings in a factor of one-half, and k is the same in both flasks.",
+          "d": "Not quite. What can change k? Did anything here change the temperature, or the path of the reaction?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "What is inside k",
+      "teach": [
+        "Molecules react only if they collide with enough energy to get over a barrier, the activation energy, Eₐ. The Arrhenius equation puts this into k: k = A × e^(−Eₐ/RT). Here A is a constant for the reaction, and not the reactant.",
+        "Warming raises T, so more collisions have enough energy, and k grows. A catalyst opens a path with a lower Eₐ, so k grows too. Adding reactant gives more collisions, but each one is as likely to succeed as before."
+      ],
+      "diagram_wanted": "The Arrhenius equation with arrows pointing to T (“warming”) and to Eₐ (“catalyst”).",
+      "claims": [
+        "lesson.reaction_kinetics.claim.barrier",
+        "lesson.reaction_kinetics.claim.warm",
+        "lesson.reaction_kinetics.claim.catalyst",
+        "lesson.reaction_kinetics.claim.k_fixed"
+      ],
+      "question": {
+        "id": "lesson.reaction_kinetics.equal_rates_unequal_flasks",
+        "prompt": "Two flasks hold the same reaction, with rate = k[A]. Flask 1 has a catalyst and 0.10 M A. Flask 2 has no catalyst and 0.40 M A. Both are at the same temperature, and right now both react at the same rate. Which has the larger k?",
+        "options": {
+          "a": "Flask 2, and its k is 4 times as large",
+          "b": "Flask 1, and its k is 16 times as large",
+          "c": "Neither, because the same rate means the same k",
+          "d": "Flask 1, and its k is 4 times as large"
+        },
+        "key": "d",
+        "hint": "k × [A] comes to the same number in both flasks. So if [A] is smaller in one, what must k be?",
+        "replies": {
+          "a": "Not quite. Flask 2 has 4 times as much A, and yet it’s no faster. What does that say about its k?",
+          "b": "Not quite. That would fit a rate law with [A] squared. Write k × [A] for each flask, and set the two equal.",
+          "c": "Not quite. The rate is k times [A]. Is [A] the same in the two flasks?",
+          "d": "Yes. Flask 1 keeps up with only one-fourth as much A, so its k must be 4 times as large. That is the catalyst at work."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Spot the moment k changed",
+      "teach": [
+        "In a first-order reaction, equal times use up equal fractions of A. If half is gone after 10 minutes, half of the rest goes in the next 10.",
+        "The fraction depends on k and on the time, but not on how much A there is. So the fraction lost per step tells you whether k has changed."
+      ],
+      "claims": [
+        "lesson.reaction_kinetics.claim.fraction",
+        "lesson.reaction_kinetics.claim.k_fixed",
+        "lesson.reaction_kinetics.claim.warm"
+      ],
+      "question": {
+        "id": "lesson.reaction_kinetics.one_thing_was_done",
+        "scenario": "The same first-order reaction starts in two flasks at one temperature. Just after the reading at 10 minutes, one thing is done to flask 2. Flask 1 is left alone.",
+        "table": {
+          "columns": [
+            "Time, min",
+            "Flask 1, [A] in M",
+            "Flask 2, [A] in M"
+          ],
+          "rows": [
+            [
+              "0",
+              "0.80",
+              "0.80"
+            ],
+            [
+              "10",
+              "0.40",
+              "0.40"
+            ],
+            [
+              "20",
+              "0.20",
+              "0.10"
+            ],
+            [
+              "30",
+              "0.10",
+              "0.025"
+            ]
+          ]
+        },
+        "prompt": "What was done to flask 2?",
+        "options": {
+          "a": "More A was added, which raised the rate",
+          "b": "Water was added, which cut [A] in half at once",
+          "c": "It was warmed, which made k larger",
+          "d": "Product was taken out, which raised the rate"
+        },
+        "key": "c",
+        "hint": "For flask 2, find the fraction of A left over each 10 minutes: from 10 to 20, and then from 20 to 30.",
+        "replies": {
+          "a": "Not quite. That would push [A] up at first, and the fraction lost in 10 minutes would be the same as before. What do the readings show?",
+          "b": "Not quite. That fits the reading at 20 minutes. Afterward, though, flask 2 would again lose half every 10 minutes. Does it?",
+          "c": "Yes. After the change, only one-fourth is left every 10 minutes, where it used to be one-half. That holds from 10 to 20 and from 20 to 30, so k has become larger and has stayed so.",
+          "d": "Not quite. The products of this reaction don’t affect its rate. What does?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "The rate is k times the concentrations, each raised to its order.",
+    "Using up, adding or diluting a reactant changes the rate, but not k.",
+    "Warming or a catalyst makes k larger, because more collisions can get over the barrier.",
+    "In a first-order reaction, the fraction lost in a given time depends on k, not on the amount."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.reaction_kinetics.claim.law",
+        "lesson.reaction_kinetics.claim.k_fixed"
+      ],
+      "question": {
+        "id": "lesson.reaction_kinetics.ester_at_two_ph_values",
+        "scenario": "An ester reacts with hydroxide in water: rate = k[ester][OH⁻]. The reaction is started at pH 11, and then again at pH 12. The ester concentration and the temperature are the same both times.",
+        "prompt": "How do the starting rate and k at pH 12 compare with those at pH 11?",
+        "options": {
+          "a": "Both are the same, because [ester] is the same",
+          "b": "The rate is the same, and k is 10 times as large",
+          "c": "Both are 10 times as large",
+          "d": "The rate is 10 times as large, and k is the same"
+        },
+        "key": "d",
+        "hint": "Find out how much [OH⁻] changes when the pH goes up by 1. Which part of the rate law is that?",
+        "replies": {
+          "a": "Not quite. [ester] is the same, but it isn’t the only concentration in the rate law. What happens to the other one?",
+          "b": "Not quite. Look at k[ester][OH⁻] at each pH. What does more OH⁻ do to it, and what can change k?",
+          "c": "Not quite. In this rate law, [OH⁻] is written separately from k. Take the two parts one at a time: what changed, and what can change k?",
+          "d": "Yes. One pH unit means 10 times as much OH⁻, so k[ester][OH⁻] is 10 times as large. The temperature and the path are the same, so k is too."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.reaction_kinetics.claim.law",
+        "lesson.reaction_kinetics.claim.k_fixed",
+        "lesson.reaction_kinetics.claim.warm"
+      ],
+      "question": {
+        "id": "lesson.reaction_kinetics.make_up_for_the_cold",
+        "prompt": "A reaction follows rate = k[A]². Cooling it makes k one-fourth as large. How large must [A] be, compared with before, to get the old rate back?",
+        "options": {
+          "a": "4 times as large",
+          "b": "No [A] is large enough, because k is smaller",
+          "c": "2 times as large",
+          "d": "16 times as large"
+        },
+        "key": "c",
+        "hint": "[A]² has to make up for the smaller k. By what factor must [A]² grow? Then find the factor for [A].",
+        "replies": {
+          "a": "Not quite. Check what 4 times as much A does to [A]². Is that more than you need?",
+          "b": "Not quite. k stays small, but the rate has another part. Can a larger [A] make up for it?",
+          "c": "Yes. [A]² must be 4 times as large to cancel the smaller k, so [A] must be 2 times as large. The rate is back, but k is still one-fourth of what it was.",
+          "d": "Not quite. That would be the change in [A]² if [A] grew 4 times. Work backward from the factor you need."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "5e.order_from_doubling",
+    "5e.first_order_half_life",
+    "5e.arrhenius_equation"
+  ]
+}

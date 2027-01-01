@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.digestive_system",
+  "category": "3B",
+  "topic": "digestive_system",
+  "title": "Swallowed isn’t the same as absorbed",
+  "minutes": 8,
+  "goal": "Follow a nutrient through three stages (cutting, crossing and carrying), and work out which stage has failed.",
+  "mix_up": "Mixing up digestion with absorption. Breaking food down happens in the gut’s own space. Nothing has entered your body until it crosses the gut’s lining.",
+  "conventions": [
+    "“Fat” here means the usual long-chain kind. Shorter fatty acids can go straight into the blood.",
+    "“The gut” here means the tube from mouth to anus. Small peptides can enter the lining’s cells too, where most are cut into amino acids. This lesson speaks only of amino acids."
+  ],
+  "sources": [
+    {
+      "id": "os_ap_23_1",
+      "title": "Anatomy and Physiology 2e, 23.1 Overview of the Digestive System",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-1-overview-of-the-digestive-system"
+    },
+    {
+      "id": "os_ap_23_7",
+      "title": "Anatomy and Physiology 2e, 23.7 Chemical Digestion and Absorption: A Closer Look",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-7-chemical-digestion-and-absorption-a-closer-look"
+    },
+    {
+      "id": "os_bio_34_3",
+      "title": "Biology 2e, 34.3 Digestive System Processes",
+      "url": "https://openstax.org/books/biology-2e/pages/34-3-digestive-system-processes"
+    },
+    {
+      "id": "os_ap_23_2",
+      "title": "Anatomy and Physiology 2e, 23.2 Digestive System Processes and Regulation",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-2-digestive-system-processes-and-regulation"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.digestive_system.claim.outside",
+      "text": "Food inside the digestive tube still counts as outside the body. Nutrients enter the body only when they are absorbed.",
+      "sources": [
+        "os_ap_23_1"
+      ]
+    },
+    {
+      "id": "lesson.digestive_system.claim.too_big",
+      "text": "Proteins, starches and fats have to be split into small units by enzymes before the gut’s lining can absorb them.",
+      "sources": [
+        "os_ap_23_7"
+      ]
+    },
+    {
+      "id": "lesson.digestive_system.claim.no_enzyme",
+      "text": "People make no enzymes for most fibrous polysaccharides, so these leave the small intestine undigested. Bacteria farther along can break some of them down.",
+      "sources": [
+        "os_ap_23_7"
+      ]
+    },
+    {
+      "id": "lesson.digestive_system.claim.starch",
+      "text": "Amylase cuts starch into short pieces such as maltose. Enzymes on the lining of the small intestine then split these into single sugars, which are absorbed.",
+      "sources": [
+        "os_ap_23_7"
+      ]
+    },
+    {
+      "id": "lesson.digestive_system.claim.site",
+      "text": "Most absorption happens in the small intestine.",
+      "sources": [
+        "os_ap_23_7"
+      ]
+    },
+    {
+      "id": "lesson.digestive_system.claim.protein",
+      "text": "Protein is cut into peptides and amino acids, which are small enough to enter the blood.",
+      "sources": [
+        "os_ap_23_7"
+      ]
+    },
+    {
+      "id": "lesson.digestive_system.claim.fat",
+      "text": "Lipase splits fat into fatty acids and monoglycerides. Inside the cells of the lining these are joined into fat again, packed with protein, and sent into lymph.",
+      "sources": [
+        "os_bio_34_3",
+        "os_ap_23_7",
+        "os_ap_23_2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "The gut is a tunnel through you",
+      "teach": [
+        "Your gut is a tube that is open at both ends. Food inside it is surrounded by you, but it isn’t in you yet, just as a train in a tunnel isn’t inside the rock.",
+        "To get in, a nutrient has to cross the cells that line the tube. Starch, proteins and fats are far too big for that. So digestive enzymes first cut them into small units. Cutting happens in the tube or right at its lining. Crossing comes after."
+      ],
+      "claims": [
+        "lesson.digestive_system.claim.outside",
+        "lesson.digestive_system.claim.too_big",
+        "lesson.digestive_system.claim.no_enzyme"
+      ],
+      "question": {
+        "id": "lesson.digestive_system.chicory_root",
+        "prompt": "Chicory root is rich in inulin, a long chain made mostly of fructose, a sugar that the gut can absorb. Human enzymes can’t cut inulin. What happens to most of it in the small intestine?",
+        "options": {
+          "a": "It enters the blood slowly, because long chains take time to cross",
+          "b": "It is absorbed as fructose, because fructose can cross the lining",
+          "c": "It moves on along the gut, because nothing there cuts it up",
+          "d": "It is absorbed whole, and the liver cuts it into fructose"
+        },
+        "key": "c",
+        "hint": "Two stages come before the blood: cutting, then crossing. Does inulin get through the first?",
+        "replies": {
+          "a": "Not quite. Time isn’t the obstacle. Human enzymes don’t shorten the chain, so what would be different after a few more hours?",
+          "b": "Not quite. Single fructose units can cross. But in inulin they are joined in a chain. What would have to happen first?",
+          "c": "Yes. It is made of a sugar that we could use, but it stays too big to cross. Being made of something useful isn’t enough. Bacteria farther along can use it, and it counts as fiber.",
+          "d": "Not quite. The liver does handle many absorbed nutrients. But to reach the liver, inulin would first have to cross the lining. Is a long chain able to do that?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Cut, cross, carry",
+      "teach": [
+        "Every big nutrient goes through the same three stages. It is cut into small units. They cross the lining, mostly in the small intestine. Then blood or lymph carries them away.",
+        "Cutting often takes more than one enzyme. If one is missing, the pieces from the step before it are left over."
+      ],
+      "worked_example": [
+        "Follow the starch in a bowl of rice.",
+        "Cut: amylase, from saliva and then from the pancreas, chops the long chains into short pieces. Many are maltose, which is two glucose units.",
+        "Cut again: enzymes fixed to the lining of the small intestine split these pieces into single glucose units.",
+        "Cross: glucose enters the cells of the lining.",
+        "Carry: it passes into the blood."
+      ],
+      "claims": [
+        "lesson.digestive_system.claim.starch",
+        "lesson.digestive_system.claim.site"
+      ],
+      "question": {
+        "id": "lesson.digestive_system.missing_last_cutter",
+        "prompt": "Suppose a person’s amylase works normally, but the enzymes on the lining that split short pieces of starch are missing. After a meal of rice, what builds up in the small intestine?",
+        "options": {
+          "a": "Whole starch, because no part of the cutting can take place",
+          "b": "Maltose and other short pieces, which can’t be split further",
+          "c": "Glucose, because it can’t cross without those enzymes",
+          "d": "Nothing, because amylase can cut starch all the way to glucose"
+        },
+        "key": "b",
+        "hint": "Put the two cutters in order. Which one still works, and what does it produce?",
+        "replies": {
+          "a": "Not quite. One cutter is missing, but not the first. What does amylase still do to the long chains?",
+          "b": "Yes. Amylase has done its part, so the long chains are gone. The short pieces wait for a cutter that isn’t there, and they can’t cross as they are.",
+          "c": "Not quite. Glucose does have to cross, and nothing is wrong with that stage. But how much glucose is being made in the gut here?",
+          "d": "Not quite. Look at the example again. What does amylase leave behind, and what deals with it?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Is it the cutting or the crossing?",
+      "teach": [
+        "If a meal doesn’t nourish someone, any of the three stages could be at fault. Suppose the carrying is fine. To tell the other two apart, give the nutrient whole, then already cut. If it reaches the blood normally only when it is already cut, crossing works, and the trouble is in the cutting."
+      ],
+      "claims": [
+        "lesson.digestive_system.claim.starch",
+        "lesson.digestive_system.claim.too_big",
+        "lesson.digestive_system.claim.site"
+      ],
+      "question": {
+        "id": "lesson.digestive_system.two_drinks_two_people",
+        "scenario": "Two people each drink a starch solution one day and a glucose solution another day, with the same mass of carbohydrate. The table shows the largest rise in blood glucose. Once glucose has crossed the gut’s lining, their bodies handle it normally.",
+        "table": {
+          "columns": [
+            "Person",
+            "After starch",
+            "After glucose"
+          ],
+          "rows": [
+            [
+              "Typical result",
+              "48 mg/dL",
+              "52 mg/dL"
+            ],
+            [
+              "Person 1",
+              "7 mg/dL",
+              "51 mg/dL"
+            ],
+            [
+              "Person 2",
+              "6 mg/dL",
+              "8 mg/dL"
+            ]
+          ]
+        },
+        "prompt": "What do the results show?",
+        "options": {
+          "a": "Person 1 cuts poorly, and person 2 has trouble with crossing",
+          "b": "Both of them cut poorly, because starch barely raised either one’s glucose",
+          "c": "Person 1 absorbs glucose poorly, and person 2 cuts starch poorly",
+          "d": "Person 1 cuts poorly, and person 2 can’t cut starch at all"
+        },
+        "key": "a",
+        "hint": "Which of the drinks needs cutting? Compare each person with the typical result for the other one first.",
+        "replies": {
+          "a": "Yes. Glucose needs no cutting. It got into person 1’s blood as usual, so only the cutting is at fault. In person 2 even ready-made glucose barely gets in. Person 2’s cutting may be fine or not. This test can’t show it.",
+          "b": "Not quite. Starch did fail in both. But starch has to be cut and then cross, so that column can’t say which stage failed. What does the other drink skip?",
+          "c": "Not quite. Check person 1 after the glucose drink. Did the glucose get in?",
+          "d": "Not quite. Neither number after starch is zero, and they are nearly equal. To tell these two people apart, use the column where they differ."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Fat is cut, then rebuilt",
+      "teach": [
+        "Fat follows the same rule, with a twist. Lipase cuts each fat molecule, and the pieces cross into the cells of the lining. There the cells join the pieces into fat molecules again.",
+        "The new fat is packed into particles coated with protein. They are too large to slip into blood capillaries, so they leave through lymph vessels instead."
+      ],
+      "claims": [
+        "lesson.digestive_system.claim.fat"
+      ],
+      "question": {
+        "id": "lesson.digestive_system.red_and_blue_fat",
+        "scenario": "A rat eats a mixture of two oils. In oil 1, every fat molecule carries three fatty acids with a red label. In oil 2, every fat molecule carries three with a blue label. Later, many fat molecules in the rat’s lymph carry both red and blue fatty acids.",
+        "prompt": "What does this show?",
+        "options": {
+          "a": "The fat molecules were taken apart, and new ones were built from the pieces",
+          "b": "The fat molecules lost their labels in the gut and gained them in the lymph",
+          "c": "The fat molecules crossed the lining whole and then mixed in the lymph",
+          "d": "The fat molecules were made by the rat and didn’t come from the oils"
+        },
+        "key": "a",
+        "hint": "Look at one molecule in the food and one in the lymph. How could the first turn into the second?",
+        "replies": {
+          "a": "Yes. No molecule in the food had both colors. So fatty acids must have been cut off and then joined again in new combinations.",
+          "b": "Not quite. The labels are part of the fatty acids. What would have to happen to the molecules for one to end up with two colors?",
+          "c": "Not quite. Whole molecules could mix with each other. But would any single molecule then carry both colors?",
+          "d": "Not quite. A rat can make fat. But where would it get red and blue labels?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "The inside of the gut is still outside the body. Nutrients enter by crossing its lining.",
+    "Big molecules must be cut first. What can’t be cut can’t cross, whatever it’s made of.",
+    "To find a fault, ask: was it cut, did it cross, and was it carried away?",
+    "Fat is cut to cross the lining, rebuilt inside its cells, and carried off in lymph."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.digestive_system.claim.outside",
+        "lesson.digestive_system.claim.too_big"
+      ],
+      "question": {
+        "id": "lesson.digestive_system.uncut_protein_drug",
+        "scenario": "A lab designs a large protein that binds and blocks a toxin. Digestive enzymes can’t cut it, and it is too big to cross the gut’s lining. People swallow it as a capsule.",
+        "prompt": "Where could this protein block the toxin?",
+        "options": {
+          "a": "In the blood, because a protein that survives digestion is absorbed",
+          "b": "In the gut, because it stays whole there and can’t cross the lining",
+          "c": "Nowhere, because a protein has to be cut up before it can do its job",
+          "d": "In the blood and the gut, because swallowing it puts it in the body"
+        },
+        "key": "b",
+        "hint": "It can’t be cut and it can’t cross. So where does it spend its time?",
+        "replies": {
+          "a": "Not quite. Surviving digestion means that it isn’t cut. Does that help it to cross, or does it prevent that?",
+          "b": "Yes. It reaches the toxin only where it can go, and that is the space inside the gut. To act in the blood, it would have to be injected.",
+          "c": "Not quite. Food proteins have to be cut to be absorbed. But this one works by binding, as many whole proteins do. Where is it still whole?",
+          "d": "Not quite. Swallowing puts it into the tube. What else has to happen before it is in the body?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.digestive_system.claim.too_big",
+        "lesson.digestive_system.claim.starch",
+        "lesson.digestive_system.claim.protein"
+      ],
+      "question": {
+        "id": "lesson.digestive_system.feeding_by_vein",
+        "scenario": "A person’s intestine has to rest for some weeks, so a liquid goes straight into a vein. It must supply nutrients in the form in which they normally reach the blood after a meal.",
+        "prompt": "Which pair belongs in the liquid?",
+        "options": {
+          "a": "Starch and amino acids",
+          "b": "Glucose and amino acids",
+          "c": "Glucose and protein",
+          "d": "Starch and protein"
+        },
+        "key": "b",
+        "hint": "The liquid skips the cutting stage. What would normally come out of it?",
+        "replies": {
+          "a": "Not quite. Follow each nutrient from the plate to the blood. What has to happen to it before it can cross the lining?",
+          "b": "Yes. These are the small units that are left after cutting. Since the liquid goes around the gut, the cutting has to be done beforehand.",
+          "c": "Not quite. This pair treats the two nutrients differently. In what form does each one normally cross the gut’s lining?",
+          "d": "Not quite. That is what a meal contains. But the liquid skips the gut. Which stage happens there and not in the blood?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "3b.villi_role",
+    "3b.pepsinogen_cells",
+    "3b.secretin_vs_cck"
+  ]
+}

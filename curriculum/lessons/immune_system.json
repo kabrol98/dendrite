@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.immune_system",
+  "category": "3B",
+  "topic": "immune_system",
+  "title": "Outside the cell or inside it?",
+  "minutes": 10,
+  "goal": "Work out where a germ or protein is, and predict whether antibodies, killer T cells or both can act on it.",
+  "mix_up": "Thinking that antibodies and T cells do the same job. Antibodies bind whole targets outside cells. T cells respond to pieces that a cell displays.",
+  "conventions": [
+    "“Killer T cell” here means a cytotoxic (CD8⁺) T cell.",
+    "Some immune cells can also put pieces of swallowed material on MHC class I. This lesson leaves that out."
+  ],
+  "sources": [
+    {
+      "id": "os_bio_42_2",
+      "title": "Biology 2e, 42.2 Adaptive Immune Response",
+      "url": "https://openstax.org/books/biology-2e/pages/42-2-adaptive-immune-response"
+    },
+    {
+      "id": "os_ap_21_5",
+      "title": "Anatomy and Physiology 2e, 21.5 The Immune Response against Pathogens",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-5-the-immune-response-against-pathogens"
+    },
+    {
+      "id": "os_ap_21_3",
+      "title": "Anatomy and Physiology 2e, 21.3 The Adaptive Immune Response: T lymphocytes and Their Functional Types",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-3-the-adaptive-immune-response-t-lymphocytes-and-their-functional-types"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.immune_system.claim.whole",
+      "text": "An antibody binds its target directly, whole and unprocessed. It can block a virus from attaching to cells.",
+      "sources": [
+        "os_bio_42_2",
+        "os_ap_21_5"
+      ]
+    },
+    {
+      "id": "lesson.immune_system.claim.no_entry",
+      "text": "Antibodies can’t cross a cell’s membrane, so they have no effect on a virus that is already inside.",
+      "sources": [
+        "os_ap_21_5"
+      ]
+    },
+    {
+      "id": "lesson.immune_system.claim.displayed",
+      "text": "Cells cut proteins into pieces and display them on MHC molecules. A T cell recognizes the piece and the MHC molecule together.",
+      "sources": [
+        "os_ap_21_3"
+      ]
+    },
+    {
+      "id": "lesson.immune_system.claim.class_one",
+      "text": "Pieces of proteins from inside a cell, such as viral ones, are shown on MHC class I. Nearly every tissue has it, and cytotoxic T cells respond to it.",
+      "sources": [
+        "os_ap_21_3"
+      ]
+    },
+    {
+      "id": "lesson.immune_system.claim.class_two",
+      "text": "Macrophages, dendritic cells and B cells show pieces of material from outside on MHC class II, and helper T cells respond.",
+      "sources": [
+        "os_ap_21_3"
+      ]
+    },
+    {
+      "id": "lesson.immune_system.claim.kills",
+      "text": "Cytotoxic T cells kill infected cells by making them undergo apoptosis, often before the virus finishes copying itself.",
+      "sources": [
+        "os_ap_21_3",
+        "os_ap_21_5"
+      ]
+    },
+    {
+      "id": "lesson.immune_system.claim.memory",
+      "text": "After a first response or a vaccine, antibodies and memory cells can stop a later infection early.",
+      "sources": [
+        "os_bio_42_2",
+        "os_ap_21_5"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Antibodies work in the open",
+      "teach": [
+        "An antibody is a protein that floats in blood and other body fluids. Its tips fit one shape, and it sticks to whatever carries that shape. Stuck to a virus, it can cover the parts that the virus uses to grab a cell.",
+        "But an antibody is a large protein, and a cell’s membrane keeps it out. So it can only meet things that are in the fluid or on the surface of a cell."
+      ],
+      "claims": [
+        "lesson.immune_system.claim.whole",
+        "lesson.immune_system.claim.no_entry"
+      ],
+      "question": {
+        "id": "lesson.immune_system.two_dishes",
+        "scenario": "Two dishes of cells get the same dose of a virus. Dish 1 gets it together with antibodies that cover the part it uses to attach. In dish 2, the virus enters the cells first. Then the leftover virus is washed away, and the same antibodies are added.",
+        "prompt": "Infected cells are counted before any new viruses come out. What is the likely result?",
+        "options": {
+          "a": "Many infected cells in both, because antibodies act only inside a whole animal",
+          "b": "Few infected cells in both, because the antibodies fit the virus in both dishes",
+          "c": "Few infected cells in dish 2 only, because the virus there has been washed away",
+          "d": "Few infected cells in dish 1 only, because the virus there is in the open"
+        },
+        "key": "d",
+        "hint": "For each dish, ask where the virus is when the antibodies arrive.",
+        "replies": {
+          "a": "Not quite. Antibodies can cover a virus in a dish too. What is in their way in dish 2?",
+          "b": "Not quite. They do fit it in both. But in dish 2, where is the virus by the time they arrive? Can they get to it?",
+          "c": "Not quite. Washing removes the virus that is still in the fluid. What about the virus that got in before the wash?",
+          "d": "Yes. In dish 1, antibodies can cover the virus before it attaches. In dish 2, the virus is already behind a membrane that the antibodies can’t cross."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Cells show samples of what they make",
+      "teach": [
+        "Then how does the body notice a virus inside a cell? The cell gives it away. Nearly every cell keeps cutting up samples of its own proteins and holding the pieces up on its surface, on a protein called MHC class I. An infected cell makes viral proteins, so viral pieces go up too.",
+        "A killer T cell checks each piece together with the MHC molecule that holds it. If the pair fits its receptor, it makes the cell destroy itself, often before new viruses are ready."
+      ],
+      "diagram_wanted": "A cell with a protein being cut into pieces inside. One piece travels to the surface and sits in an MHC class I molecule. Beside the cell, a T cell with its receptor facing that piece.",
+      "claims": [
+        "lesson.immune_system.claim.whole",
+        "lesson.immune_system.claim.displayed",
+        "lesson.immune_system.claim.class_one",
+        "lesson.immune_system.claim.kills"
+      ],
+      "question": {
+        "id": "lesson.immune_system.hidden_enzyme",
+        "prompt": "A virus has a coat protein on its outside. It also has a copying enzyme that is made and used only inside infected cells. Which of these proteins could lead a killer T cell to an infected cell?",
+        "options": {
+          "a": "Neither one, because T cells can’t enter a cell to find viral proteins",
+          "b": "The copying enzyme only, because the coat leaves with the new viruses",
+          "c": "The coat protein only, because it is on the outside of the virus",
+          "d": "Either one, because the infected cell can display pieces of both"
+        },
+        "key": "d",
+        "hint": "A killer T cell sees displayed pieces. Which proteins does the infected cell have pieces of?",
+        "replies": {
+          "a": "Not quite. It’s true that T cells stay outside. But they don’t have to go in. What does the cell put on its surface?",
+          "b": "Not quite. Some coat protein does leave. But where is it made, and what happens to samples of the proteins made there?",
+          "c": "Not quite. Being on the outside matters for an antibody, which needs to touch the whole virus. What does a killer T cell look at instead?",
+          "d": "Yes. The place of the protein in the virus doesn’t matter to a T cell. Anything that the cell makes can be cut up and shown. An antibody could reach only the coat."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Read the location from the result",
+      "teach": [
+        "You can turn this around. If you know which defense works, you can work out where the germ lives. Something that antibodies control must spend time in the open. Something that only killer T cells control is probably shut away inside cells."
+      ],
+      "claims": [
+        "lesson.immune_system.claim.no_entry",
+        "lesson.immune_system.claim.kills",
+        "lesson.immune_system.claim.class_one"
+      ],
+      "question": {
+        "id": "lesson.immune_system.two_germs",
+        "scenario": "Mice that make no antibodies or T cells of their own are infected with germ P or germ Q. A day later, some get antibodies to that germ, and others get killer T cells that recognize it. The table shows germs per gram of tissue after a week.",
+        "table": {
+          "columns": [
+            "Treatment",
+            "Germ P",
+            "Germ Q"
+          ],
+          "rows": [
+            [
+              "None",
+              "1,000,000",
+              "1,000,000"
+            ],
+            [
+              "Antibodies",
+              "900,000",
+              "200"
+            ],
+            [
+              "Killer T cells",
+              "500",
+              "950,000"
+            ]
+          ]
+        },
+        "prompt": "Which conclusion fits the results best?",
+        "options": {
+          "a": "Both live mostly inside cells, because each was controlled by one treatment",
+          "b": "Both live mostly in the fluid, because untreated mice had equal numbers of each",
+          "c": "P lives mostly inside cells, and Q lives mostly in the fluid outside them",
+          "d": "P lives mostly in the fluid outside cells, and Q lives mostly inside them"
+        },
+        "key": "c",
+        "hint": "Take one germ at a time. Which treatment reached it, and where does that treatment work?",
+        "replies": {
+          "a": "Not quite. Each was controlled by one, but not by the same one. Which treatment acts on infected cells, and which acts in the fluid?",
+          "b": "Not quite. Equal numbers show that both germs grow well without treatment. They don’t show where. Compare the other two rows.",
+          "c": "Yes. Killer T cells cut P about 2,000-fold and antibodies barely touched it, which suggests that it is inside cells that display its pieces. Q shows the reverse, so it probably spends its time in the open.",
+          "d": "Not quite. Check P against antibodies. Its number barely fell. Is that what you’d expect if it were in the open?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Two windows, two kinds of T cell",
+      "teach": [
+        "There is a second display protein, MHC class II. Only a few immune cells use it, such as macrophages and dendritic cells. It shows pieces of what they have swallowed from outside.",
+        "Helper T cells check class II, and they respond with signals that stir up other immune cells. So where a protein came from decides which window it appears in and which T cell sees it."
+      ],
+      "worked_example": [
+        "A macrophage swallows a dead bacterium. Which T cell is likely to respond?",
+        "Where did the protein come from? Outside. The macrophage took it in.",
+        "So its pieces go on MHC class II.",
+        "Class II is checked by helper T cells.",
+        "A helper T cell doesn’t kill the macrophage. It sends signals that help B cells and other defenders."
+      ],
+      "claims": [
+        "lesson.immune_system.claim.class_one",
+        "lesson.immune_system.claim.class_two",
+        "lesson.immune_system.claim.displayed",
+        "lesson.immune_system.claim.kills"
+      ],
+      "question": {
+        "id": "lesson.immune_system.glowing_muscle",
+        "prompt": "Some of a mouse’s muscle cells are given a gene for a jellyfish protein. They make it and keep it inside. An earlier vaccine gave the mouse antibodies, helper T cells and killer T cells that recognize this protein. What is most likely to happen to these muscle cells?",
+        "options": {
+          "a": "Helper T cells see the protein on class II and kill the muscle cells",
+          "b": "Killer T cells see pieces of the protein on class I and kill the cells",
+          "c": "Antibodies enter the muscle cells and mark the protein for removal",
+          "d": "Nothing, because the protein is harmless and doesn’t come from a germ"
+        },
+        "key": "b",
+        "hint": "Was the protein made in the cell or taken in from outside? Follow that to the window and then to the T cell.",
+        "replies": {
+          "a": "Not quite. Two things to check. Did the muscle cells swallow this protein or make it? And is killing what helper T cells do?",
+          "b": "Yes. The cells make the protein, so pieces of it go up on class I like those of any other protein they make. To the mouse it looks foreign, just as a viral protein would.",
+          "c": "Not quite. The mouse does have antibodies to it. But the protein stays inside the cells. Can an antibody get there?",
+          "d": "Not quite. A T cell can’t tell what a protein does, or whether it’s dangerous. It responds to the shape of a displayed piece. Is this shape one that the mouse normally makes?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Two moments in one infection",
+      "teach": [
+        "Many viruses are found both outside and inside cells. Between cells, they drift in the fluid. Inside a cell, they are copied, and the new ones are released to infect the neighbors.",
+        "So the two defenses work at different moments of the same infection. A first infection or a vaccine leaves both ready for next time: antibodies in the fluid, and memory cells that respond faster than before."
+      ],
+      "claims": [
+        "lesson.immune_system.claim.memory",
+        "lesson.immune_system.claim.whole",
+        "lesson.immune_system.claim.class_one",
+        "lesson.immune_system.claim.kills"
+      ],
+      "question": {
+        "id": "lesson.immune_system.first_cell",
+        "prompt": "A vaccinated person has both antibodies and memory killer T cells against a virus. The virus arrives. Which of the two can keep the very first cell from being infected?",
+        "options": {
+          "a": "The antibodies, because they can bind the virus before it gets in",
+          "b": "Neither, because a virus has to enter a cell before it is noticed",
+          "c": "The killer T cells, because they destroy viruses in the fluid",
+          "d": "Both equally, because both of them recognize this virus"
+        },
+        "key": "a",
+        "hint": "No cell is infected yet. Which defense already has something to recognize?",
+        "replies": {
+          "a": "Yes. Killer T cells have nothing to see until a cell is infected and displays viral pieces. They matter next, by destroying the cells that the antibodies failed to protect.",
+          "b": "Not quite. That is true of one of the two. The other needs only to touch the virus. Where are viruses before they enter a cell?",
+          "c": "Not quite. Killer T cells act on cells, not on loose viruses. What do they need to see before they do anything?",
+          "d": "Not quite. Both do, but not in the same form. One sees the whole virus, and the other sees displayed pieces. When do those pieces first appear?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Antibodies bind whole targets outside cells. They can’t get into a cell.",
+    "Nearly every cell shows pieces of the proteins it makes on MHC class I. Killer T cells check them and destroy infected cells.",
+    "A few immune cells show pieces of what they swallow on MHC class II. Helper T cells check those and send signals.",
+    "Ask first: where is the target now, and was it made in this cell or taken in?"
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.immune_system.claim.displayed",
+        "lesson.immune_system.claim.class_one"
+      ],
+      "question": {
+        "id": "lesson.immune_system.worm_in_the_gut",
+        "scenario": "A small worm lives in a mouse’s gut. Its body is made of its own cells, which don’t carry mouse MHC molecules. The mouse has killer T cells that fit a piece of one worm protein.",
+        "prompt": "Why don’t these T cells kill the worm’s cells?",
+        "options": {
+          "a": "The worm lives in the gut, where the mouse has no immune cells",
+          "b": "The worm’s proteins can’t be cut into pieces",
+          "c": "The worm’s cells don’t display the piece on mouse MHC",
+          "d": "The worm is too large for a killer T cell to swallow"
+        },
+        "key": "c",
+        "hint": "A T cell’s receptor fits two things at once. Which one is missing here?",
+        "replies": {
+          "a": "Not quite. The gut has plenty of immune cells. And the problem would be the same anywhere in the body. What is missing from the worm’s cells?",
+          "b": "Not quite. Suppose the worm’s cells did cut the protein up. How would a piece have to be held before this mouse’s T cell could recognize it?",
+          "c": "Yes. A T cell recognizes a piece only together with the body’s own MHC. The worm’s cells may be full of this protein, but nothing holds it up. Other defenses, such as antibodies, can bind the worm’s surface.",
+          "d": "Not quite. A worm is far too large to swallow, but that isn’t how killer T cells work on any target. What do they need to see on a cell first?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.immune_system.claim.no_entry",
+        "lesson.immune_system.claim.displayed",
+        "lesson.immune_system.claim.class_one"
+      ],
+      "question": {
+        "id": "lesson.immune_system.protein_in_the_nucleus",
+        "scenario": "Certain tumor cells make an altered protein that is found only in their nucleus. They have normal MHC class I. A lab adds one of two things to these living cells: antibodies that fit the altered protein, or killer T cells that fit a piece of it.",
+        "prompt": "Which of them can recognize the living tumor cells?",
+        "options": {
+          "a": "The killer T cells only",
+          "b": "Neither of them",
+          "c": "The antibodies only",
+          "d": "Both of them"
+        },
+        "key": "a",
+        "hint": "Ask what each one could find on the surface of the cells.",
+        "replies": {
+          "a": "Yes. The cells make the protein, so pieces of it can be displayed on class I, wherever the whole protein ends up. The antibodies fit it too, but it is behind a membrane they can’t cross.",
+          "b": "Not quite. The whole protein never leaves the nucleus, that’s right. But does a killer T cell need the whole protein?",
+          "c": "Not quite. The antibodies fit the protein. But these cells are alive, and the protein is in the nucleus. How would an antibody get to it?",
+          "d": "Not quite. Both fit this protein. But fitting isn’t enough, because they also have to meet it. What does each of them find on the outside of these cells?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "3b.antibody_functions",
+    "3b.mhc_classes",
+    "3b.helper_t_role",
+    "3b.innate_vs_adaptive"
+  ]
+}
