@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.toxin_resistance_evolution",
+  "section": "BB",
+  "title": "A resistance allele in laboratory insects",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_bio_19_1",
+      "title": "Biology 2e, 19.1 Population Evolution",
+      "url": "https://openstax.org/books/biology-2e/pages/19-1-population-evolution"
+    },
+    {
+      "id": "os_bio_19_2",
+      "title": "Biology 2e, 19.2 Population Genetics",
+      "url": "https://openstax.org/books/biology-2e/pages/19-2-population-genetics"
+    },
+    {
+      "id": "os_bio_19_3",
+      "title": "Biology 2e, 19.3 Adaptive Evolution",
+      "url": "https://openstax.org/books/biology-2e/pages/19-3-adaptive-evolution"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A pond insect can carry an allele, R, that lets it break down a plant toxin. The other allele, r, gives no protection. The toxin damages the insect's gut, while the enzyme made from R uses up a nutrient that growing insects need. To learn how R spreads, researchers first measured how well each genotype survives from hatching to adulthood. Survivors of all three genotypes were equally likely to find a mate, so any difference in fitness came from survival alone. Table 1 gives the results, set relative to the best genotype in each condition."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Survival to adulthood, relative to the best genotype",
+      "columns": [
+        "Genotype",
+        "With toxin",
+        "Without toxin"
+      ],
+      "rows": [
+        [
+          "RR",
+          "0.80",
+          "0.90"
+        ],
+        [
+          "Rr",
+          "1.00",
+          "0.95"
+        ],
+        [
+          "rr",
+          "0.20",
+          "1.00"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "They then asked whether these differences are enough to predict how the insects evolve, and whether the answer depends on the size of the group. They set up tanks in which R and r were equally common. In large tanks, 5,000 adults bred at random in each generation. In small tanks, only 10 adults did. One large tank contained the toxin. The other large tank and two small tanks did not. All adults that bred left about the same number of eggs. In some generations, the researchers took newly hatched insects, before any had died, and measured how common R was. Figure 1 shows the results over 22 generations."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Frequency of allele R among newly hatched insects",
+      "style": "line",
+      "x": {
+        "label": "Generation",
+        "unit": "",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Frequency of R",
+        "unit": "",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Large, toxin",
+          "points": [
+            {
+              "x": 0,
+              "y": 0.5
+            },
+            {
+              "x": 2,
+              "y": 0.66
+            },
+            {
+              "x": 4,
+              "y": 0.72
+            },
+            {
+              "x": 6,
+              "y": 0.76
+            },
+            {
+              "x": 8,
+              "y": 0.77
+            },
+            {
+              "x": 10,
+              "y": 0.78
+            },
+            {
+              "x": 14,
+              "y": 0.79
+            },
+            {
+              "x": 18,
+              "y": 0.8
+            },
+            {
+              "x": 22,
+              "y": 0.8
+            }
+          ]
+        },
+        {
+          "name": "Large, no toxin",
+          "points": [
+            {
+              "x": 0,
+              "y": 0.5
+            },
+            {
+              "x": 2,
+              "y": 0.47
+            },
+            {
+              "x": 4,
+              "y": 0.45
+            },
+            {
+              "x": 6,
+              "y": 0.42
+            },
+            {
+              "x": 8,
+              "y": 0.4
+            },
+            {
+              "x": 10,
+              "y": 0.37
+            },
+            {
+              "x": 14,
+              "y": 0.32
+            },
+            {
+              "x": 18,
+              "y": 0.28
+            },
+            {
+              "x": 22,
+              "y": 0.24
+            }
+          ]
+        },
+        {
+          "name": "Small A, no toxin",
+          "points": [
+            {
+              "x": 0,
+              "y": 0.5
+            },
+            {
+              "x": 2,
+              "y": 0.4
+            },
+            {
+              "x": 4,
+              "y": 0.45
+            },
+            {
+              "x": 6,
+              "y": 0.25
+            },
+            {
+              "x": 8,
+              "y": 0.3
+            },
+            {
+              "x": 10,
+              "y": 0.15
+            },
+            {
+              "x": 14,
+              "y": 0.05
+            },
+            {
+              "x": 18,
+              "y": 0
+            },
+            {
+              "x": 22,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "name": "Small B, no toxin",
+          "points": [
+            {
+              "x": 0,
+              "y": 0.5
+            },
+            {
+              "x": 2,
+              "y": 0.6
+            },
+            {
+              "x": 4,
+              "y": 0.45
+            },
+            {
+              "x": 6,
+              "y": 0.6
+            },
+            {
+              "x": 8,
+              "y": 0.75
+            },
+            {
+              "x": 10,
+              "y": 0.7
+            },
+            {
+              "x": 14,
+              "y": 0.9
+            },
+            {
+              "x": 18,
+              "y": 1
+            },
+            {
+              "x": 22,
+              "y": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The researchers kept the tanks sealed, so that no insects could enter or leave. When they sequenced the gene at the end of the study, they found no alleles other than R and r. The small tanks were handled in the same way as the large ones and were given the same amount of space and food for each insect."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.toxin_resistance_evolution.q1",
+      "topic": "evolution",
+      "subtopic": "Heterozygote advantage",
+      "needs_passage": true,
+      "prompt": "Why does the frequency of R level off near 0.8 in the large tank with toxin, and not rise to 1?",
+      "options": {
+        "a": "Insects with two copies of R survive best, so r remains only through new mutation",
+        "b": "The insects stop breeding at random once most of them carry a copy of R",
+        "c": "Random changes in a large tank are strong enough to keep returning r to the group",
+        "d": "Insects with one copy of each allele survive best, so neither allele is lost"
+      },
+      "key": "d",
+      "hint": "Which genotype has the highest survival with toxin in Table 1?",
+      "explanation": "With toxin, Rr insects survive best (1.00), ahead of RR (0.80) and rr (0.20). When r is rare, nearly all its copies are in Rr insects, which do better than the common RR insects, so r stops falling. When R is rare, it gains in the same way. The frequency settles where the two effects balance. Chance has little effect with 5,000 breeding adults, and no new alleles were found.",
+      "sources": [
+        "os_bio_19_3"
+      ]
+    },
+    {
+      "id": "bb.p.toxin_resistance_evolution.q2",
+      "topic": "evolution",
+      "subtopic": "Hardy-Weinberg",
+      "needs_passage": true,
+      "prompt": "In generation 22 of the large tank with toxin, about what fraction of the newly hatched insects should be heterozygous?",
+      "options": {
+        "a": "0.16",
+        "b": "0.20",
+        "c": "0.32",
+        "d": "0.64"
+      },
+      "key": "c",
+      "hint": "Read the frequency of R from Figure 1. How do gametes combine when adults mate at random?",
+      "explanation": "Figure 1 shows R at about 0.8, so r is 0.2. Mating is random, and hatchlings are counted before the toxin kills any, so the genotypes should follow p², 2pq and q². The heterozygous fraction is 2 × 0.8 × 0.2 = 0.32. Leaving out the 2 gives 0.16, and 0.64 is the fraction that are RR. Among adults, the fraction would be higher, because heterozygous insects survive best.",
+      "sources": [
+        "os_bio_19_1"
+      ]
+    },
+    {
+      "id": "bb.p.toxin_resistance_evolution.q3",
+      "topic": "evolution",
+      "subtopic": "Genetic drift",
+      "needs_passage": true,
+      "prompt": "In small tank B, R became the only allele. Suppose more tanks are run until one allele is left in each. Which result would best show that this was due to chance and not to a benefit of R in small tanks?",
+      "options": {
+        "a": "In 100 more small tanks, R is lost in most and takes over in the others",
+        "b": "In a tank begun from tank B's insects, R stays the only allele present",
+        "c": "In 10 more large tanks without toxin, R falls slowly and is lost in all",
+        "d": "In 100 more small tanks, R takes over in nearly all and is rarely lost"
+      },
+      "key": "a",
+      "hint": "If you could run tank B again many times, what would chance predict? What would a benefit predict?",
+      "explanation": "If R were helpful in small tanks, it should win nearly every time. If chance is the cause, results should vary from tank to tank, and because R has a small cost without toxin, it should be lost more often than it takes over. Large tanks can't show what happens in small ones. Insects from tank B have only R, so without new mutation nothing else could appear in their offspring, whatever the cause.",
+      "sources": [
+        "os_bio_19_2"
+      ]
+    },
+    {
+      "id": "bb.p.toxin_resistance_evolution.q4",
+      "topic": "evolution",
+      "subtopic": "Selection in a new environment",
+      "needs_passage": true,
+      "prompt": "After generation 22, the toxin is removed from the large tank that had it. What should happen to R over the next 100 generations?",
+      "options": {
+        "a": "It rises toward 1, because R is already the more common allele in the tank",
+        "b": "It falls toward 0, because insects with fewer copies of R now survive better",
+        "c": "It returns to 0.5 and stays there, because neither allele is favored any longer",
+        "d": "It stays close to 0.8, because insects with one copy of each allele survive best"
+      },
+      "key": "b",
+      "hint": "Use the other column of Table 1.",
+      "explanation": "Without toxin, survival is 1.00 for rr, 0.95 for Rr and 0.90 for RR, so every copy of R now carries a cost. Selection lowers its frequency in each generation, as it does in the large tank that never had toxin. The balance at 0.8 depended on toxin. Being common doesn't protect an allele, and nothing in the table pulls its frequency toward 0.5.",
+      "sources": [
+        "os_bio_19_3"
+      ]
+    }
+  ]
+}

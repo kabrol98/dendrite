@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.planthopper_pigment",
+  "section": "BB",
+  "title": "Two genes for body color in a planthopper",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_bio_12_2",
+      "title": "Biology 2e, 12.2 Characteristics and Traits",
+      "url": "https://openstax.org/books/biology-2e/pages/12-2-characteristics-and-traits"
+    },
+    {
+      "id": "os_bio_12_3",
+      "title": "Biology 2e, 12.3 Laws of Inheritance",
+      "url": "https://openstax.org/books/biology-2e/pages/12-3-laws-of-inheritance"
+    },
+    {
+      "id": "os_bio_6_5",
+      "title": "Biology 2e, 6.5 Enzymes",
+      "url": "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Planthoppers are small insects that feed on sap. Wild ones are brown. They turn a colorless compound into a yellow compound with enzyme A, and then turn the yellow compound into a brown pigment with enzyme B. Genes A and B, which encode these enzymes, lie on different chromosomes. The recessive alleles a and b give no working enzyme. An insect that makes neither colored compound is white. Color does not affect survival in the laboratory, where there are no predators."
+    },
+    {
+      "kind": "text",
+      "text": "Researchers had four true-breeding strains: brown, yellow, white 1 and white 2. They crossed the strains in pairs, and then crossed the first-generation (F₁) insects from each pair with each other. Each pair was crossed in both directions, with the female taken first from one strain and then from the other, and the results did not differ. Table 1 shows the combined numbers. The researchers also injected young insects of both white strains with the yellow compound. Those of white 1 turned brown, and those of white 2 turned yellow."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Results of crosses between the strains",
+      "columns": [
+        "Cross",
+        "F₁",
+        "F₂ brown",
+        "F₂ yellow",
+        "F₂ white"
+      ],
+      "rows": [
+        [
+          "1: white 1 × yellow",
+          "All brown",
+          "91",
+          "29",
+          "40"
+        ],
+        [
+          "2: white 1 × white 2",
+          "All white",
+          "0",
+          "0",
+          "160"
+        ],
+        [
+          "3: white 2 × yellow",
+          "All yellow",
+          "0",
+          "119",
+          "41"
+        ],
+        [
+          "4: white 2 × brown",
+          "All brown",
+          "89",
+          "32",
+          "39"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The researchers also measured enzyme A in the F₁ insects of cross 1. It was about half as active as in the brown strain, yet the two groups contained the same amount of brown pigment when they were fully grown."
+    },
+    {
+      "kind": "text",
+      "text": "Later, a third white strain, white 3, was found in a wild population and brought into the laboratory. It also breeds true. When white 3 was crossed with white 1, all of the F₁ insects were brown."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.planthopper_pigment.q1",
+      "topic": "mendelian_genetics",
+      "subtopic": "Genes in a pathway",
+      "needs_passage": true,
+      "prompt": "What is the genotype of the white 2 strain?",
+      "options": {
+        "a": "AAbb",
+        "b": "aaBB",
+        "c": "AaBb",
+        "d": "aabb"
+      },
+      "key": "d",
+      "hint": "Which steps of the pathway still work after white 2 is given the yellow compound?",
+      "explanation": "White 2 turned yellow, not brown, when given the yellow compound, so it has no working enzyme B. It is white to begin with, so it also fails to make the yellow compound and has no working enzyme A. It must be aabb. White 1 turned brown after injection, so white 1 is aaBB. A strain that is AAbb would be yellow without any injection.",
+      "sources": [
+        "os_bio_12_3"
+      ]
+    },
+    {
+      "id": "bb.p.planthopper_pigment.q2",
+      "topic": "mendelian_genetics",
+      "subtopic": "Gene interaction",
+      "needs_passage": true,
+      "prompt": "Suppose all the white F₂ insects from cross 1 in Table 1 had been injected with the yellow compound while young. About how many of them should have turned brown?",
+      "options": {
+        "a": "10",
+        "b": "20",
+        "c": "30",
+        "d": "40"
+      },
+      "key": "c",
+      "hint": "The white insects all share aa. How do their B alleles vary?",
+      "explanation": "The F₁ insects are AaBb. All white F₂ insects are aa, and gene B sorts independently, so among them BB, Bb and bb occur in a 1:2:1 ratio. Those with at least one B can turn the yellow compound brown. That is 3/4 of the 40 white insects, or about 30. The other 10 are aabb and would turn yellow. All 40 would turn brown only if every one of them had a working gene B, as white 1 does.",
+      "sources": [
+        "os_bio_12_3"
+      ]
+    },
+    {
+      "id": "bb.p.planthopper_pigment.q3",
+      "topic": "mendelian_genetics",
+      "subtopic": "Test cross",
+      "needs_passage": true,
+      "prompt": "The F₁ insects from cross 1 are crossed with white 2. What ratio of offspring is expected?",
+      "options": {
+        "a": "1 brown : 2 yellow : 1 white",
+        "b": "1 brown : 1 yellow : 1 white",
+        "c": "1 brown : 1 yellow : 2 white",
+        "d": "9 brown : 3 yellow : 4 white"
+      },
+      "key": "c",
+      "hint": "Which alleles can each parent pass on?",
+      "explanation": "The F₁ insects are AaBb and make four kinds of gametes equally often. White 2 is aabb and passes on only a and b. The offspring are AaBb (brown), Aabb (yellow), aaBb (white) and aabb (white), one part each, which gives 1 : 1 : 2. The ratio 9 : 3 : 4 appears when both parents are AaBb.",
+      "sources": [
+        "os_bio_12_3",
+        "os_bio_12_2"
+      ]
+    },
+    {
+      "id": "bb.p.planthopper_pigment.q4",
+      "topic": "mendelian_genetics",
+      "subtopic": "Dominant alleles and enzymes",
+      "needs_passage": true,
+      "prompt": "Enzyme A is half as active in the F₁ insects of cross 1 as in the brown strain. What best explains why their final color is the same?",
+      "options": {
+        "a": "Enzyme B turns the colorless compound to yellow when enzyme A runs short",
+        "b": "Each enzyme molecule is used again and again, so half as many can still do the job",
+        "c": "Each enzyme molecule works twice as fast, so the total rate matches the brown strain",
+        "d": "The A allele turns off the a allele, so all of the enzyme is made from A"
+      },
+      "key": "b",
+      "hint": "What happens to an enzyme once it has changed one molecule of its substrate?",
+      "explanation": "Enzymes aren't used up, so a smaller number of them can process the same amount of compound if they have enough time. By the time the insects are fully grown, half the normal enzyme A has made enough yellow compound for full color. This is why A is dominant. The measured activity was half of normal, so neither faster enzymes nor extra enzyme from A can be the answer. If enzyme B could replace enzyme A, aaBB insects would not be white.",
+      "sources": [
+        "os_bio_6_5"
+      ]
+    },
+    {
+      "id": "bb.p.planthopper_pigment.q5",
+      "topic": "genetic_analysis",
+      "subtopic": "Testing whether mutations share a gene",
+      "needs_passage": true,
+      "prompt": "What does the cross between white 3 and white 1 suggest about white 3?",
+      "options": {
+        "a": "It has working copies of gene A and is white because of a change in another gene",
+        "b": "It has the same genotype as white 2 and is white because it lacks both enzymes",
+        "c": "It has the same genotype as white 1 and is white because it lacks enzyme A",
+        "d": "It has working copies of gene A and is white because it lacks only enzyme B"
+      },
+      "key": "a",
+      "hint": "The F₁ insects must have gotten a working A allele from one parent. Which one?",
+      "explanation": "White 1 is aaBB, so it can't supply a working A. The brown F₁ insects must have gotten one from white 3. White 3 must then be white for some other reason, such as a fault in a third gene needed to make the colorless compound, and white 1 supplies the working allele of that gene. A strain lacking only enzyme B would be yellow. If white 3 had no working A, the F₁ insects would be white, as in cross 2.",
+      "sources": [
+        "os_bio_12_3"
+      ]
+    }
+  ]
+}
