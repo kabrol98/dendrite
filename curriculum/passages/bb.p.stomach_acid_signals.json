@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.stomach_acid_signals",
+  "section": "BB",
+  "title": "Three signals for stomach acid",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_ap_23_4",
+      "title": "Anatomy and Physiology 2e, 23.4 The Stomach",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-4-the-stomach"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Parietal cells in the glands of the stomach release acid by means of an H⁺/K⁺ ATPase in their apical membrane. Three substances raise the rate: histamine, acetylcholine and gastrin. Researchers wanted to know which of them act on parietal cells directly and which act through other cells."
+    },
+    {
+      "kind": "text",
+      "text": "Whole glands were removed from the stomachs of rabbits and kept alive in warm salt solution. A gland contains parietal cells along with several other kinds of cell. Each substance was added at a dose that gave its largest effect. It was given alone or together with a drug that blocks histamine receptors or a drug that blocks acetylcholine receptors. Neither drug affected the other kind of receptor (Table 1)."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Acid released by whole glands (µmol/h)",
+      "columns": [
+        "Substance added",
+        "No drug",
+        "Histamine blocker",
+        "Acetylcholine blocker"
+      ],
+      "rows": [
+        [
+          "None",
+          "2",
+          "2",
+          "2"
+        ],
+        [
+          "Histamine",
+          "20",
+          "2",
+          "20"
+        ],
+        [
+          "Acetylcholine",
+          "16",
+          "16",
+          "2"
+        ],
+        [
+          "Gastrin",
+          "18",
+          "3",
+          "18"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The glands were then broken up, and parietal cells were separated from all other cells. Acid release by these purified cells was scaled to the number of parietal cells in a whole gland. It was 2 µmol/h with nothing added, 20 with histamine, 16 with acetylcholine and 3 with gastrin."
+    },
+    {
+      "kind": "text",
+      "text": "In a further test, a new compound called D was given to whole glands. With D present, the glands released 19 µmol/h in response to histamine, 16 in response to acetylcholine and 3 in response to gastrin. With nothing added, they still released 2 µmol/h. D did not change the response of purified parietal cells to any of the three substances. When D was washed away, the response to gastrin returned within minutes. All of the tests were repeated in glands from six animals, with similar results."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.stomach_acid_signals.q1",
+      "topic": "digestive_system",
+      "subtopic": "Control of stomach acid",
+      "needs_passage": true,
+      "prompt": "How does gastrin bring about most of its effect on acid release in whole glands?",
+      "options": {
+        "a": "It blocks histamine receptors on parietal cells",
+        "b": "It makes other cells release acetylcholine",
+        "c": "It acts directly on parietal cells",
+        "d": "It makes other cells release histamine"
+      },
+      "key": "d",
+      "hint": "Which drug removes the effect of gastrin, and what is missing when the parietal cells are alone?",
+      "explanation": "Gastrin had almost no effect on purified parietal cells (3 against 2), so in the gland it must work through other cells. The histamine blocker cut its effect from 18 to 3, and the acetylcholine blocker left it at 18. So the message passed on to the parietal cells is histamine. If gastrin acted directly, purified cells would have responded fully.",
+      "sources": [
+        "os_ap_23_4"
+      ]
+    },
+    {
+      "id": "bb.p.stomach_acid_signals.q2",
+      "topic": "digestive_system",
+      "subtopic": "Control of stomach acid",
+      "needs_passage": true,
+      "prompt": "Compound D most likely blocks which of these?",
+      "options": {
+        "a": "Histamine receptors on parietal cells",
+        "b": "The H⁺/K⁺ ATPase of parietal cells",
+        "c": "Gastrin receptors on cells other than parietal cells",
+        "d": "Acetylcholine receptors on parietal cells"
+      },
+      "key": "c",
+      "hint": "Which response did D remove, and which responses prove that the later steps still work?",
+      "explanation": "D removed only the response to gastrin. Histamine and acetylcholine still worked, so their receptors and the H⁺/K⁺ ATPase were not blocked. D also had no effect on purified parietal cells. It must act on the step before histamine is released, in the cells that respond to gastrin. A drug for histamine receptors would have removed the response to histamine as well.",
+      "sources": [
+        "os_ap_23_4"
+      ]
+    },
+    {
+      "id": "bb.p.stomach_acid_signals.q3",
+      "topic": "digestive_system",
+      "subtopic": "Control of stomach acid",
+      "needs_passage": true,
+      "prompt": "Whole glands are given acetylcholine and gastrin together, along with the histamine blocker. About how much acid should they release, in µmol/h?",
+      "options": {
+        "a": "3",
+        "b": "17",
+        "c": "20",
+        "d": "34"
+      },
+      "key": "b",
+      "hint": "With histamine receptors blocked, which of the two substances can still act, and how strongly?",
+      "explanation": "With the histamine blocker, acetylcholine still gives 16 µmol/h, but gastrin gives only 3, which is 1 above the resting rate. Together they should give about 17. The sum 34 takes the values without the drug, and it also counts the resting rate twice. The value 3 would need acetylcholine to work through histamine, and Table 1 shows that it does not.",
+      "sources": [
+        "os_ap_23_4"
+      ]
+    },
+    {
+      "id": "bb.p.stomach_acid_signals.q4",
+      "topic": "digestive_system",
+      "subtopic": "Digestion of protein",
+      "needs_passage": false,
+      "prompt": "A patient takes a drug that stops nearly all acid release in the stomach. Which effect on digestion is most direct?",
+      "options": {
+        "a": "Less pepsinogen is converted to pepsin",
+        "b": "Less amylase is made by salivary glands",
+        "c": "Less pepsinogen is made by chief cells",
+        "d": "Less trypsin is made by the pancreas"
+      },
+      "key": "a",
+      "hint": "Which enzyme needs acid before it can start to work?",
+      "explanation": "Chief cells release pepsinogen, which is inactive. Acid in the stomach converts it to pepsin, which then begins to digest protein. Without acid, pepsinogen is still made but stays mostly inactive. Trypsin and amylase come from other organs, and making them does not depend on acid in the stomach in this direct way.",
+      "sources": [
+        "os_ap_23_4"
+      ]
+    }
+  ]
+}

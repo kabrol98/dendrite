@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.burrowing_rodent_breathing",
+  "section": "BB",
+  "title": "Breathing in a rodent that lives underground",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_ap_22_3",
+      "title": "Anatomy and Physiology 2e, 22.3 The Process of Breathing",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing"
+    },
+    {
+      "id": "os_ap_26_5",
+      "title": "Disorders of Acid-Base Balance",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/26-5-disorders-of-acid-base-balance"
+    },
+    {
+      "id": "os_bio_39_4",
+      "title": "Biology 2e, 39.4 Transport of Gases in Human Bodily Fluids",
+      "url": "https://openstax.org/books/biology-2e/pages/39-4-transport-of-gases-in-human-bodily-fluids"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Air in a closed burrow is low in O₂ and high in CO₂. Researchers compared a rodent that spends nearly all of its life underground with a related species of the same size that lives on the surface. In the burrows they sampled, the air held about 14% O₂ and 5% CO₂. Outdoor air holds 21% O₂ and 0.04% CO₂."
+    },
+    {
+      "kind": "text",
+      "text": "Awake, resting animals breathed gas mixtures with different amounts of CO₂ and a constant 21% O₂. The volume of air that they breathed per minute was recorded (Figure 1). These animals had been caught in the wild and tested within two days. The gases were given in random order, and each was breathed for 20 minutes before any measurement was made."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Air breathed per minute as inhaled CO₂ is raised",
+      "style": "line",
+      "x": {
+        "label": "CO₂ in inhaled air",
+        "unit": "%",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Air breathed",
+        "unit": "mL/min per 100 g",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Surface species",
+          "points": [
+            {
+              "x": 0,
+              "y": 50
+            },
+            {
+              "x": 2,
+              "y": 80
+            },
+            {
+              "x": 4,
+              "y": 130
+            },
+            {
+              "x": 6,
+              "y": 200
+            },
+            {
+              "x": 8,
+              "y": 250
+            }
+          ]
+        },
+        {
+          "name": "Burrowing species",
+          "points": [
+            {
+              "x": 0,
+              "y": 40
+            },
+            {
+              "x": 2,
+              "y": 42
+            },
+            {
+              "x": 4,
+              "y": 48
+            },
+            {
+              "x": 6,
+              "y": 60
+            },
+            {
+              "x": 8,
+              "y": 90
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Blood was then studied in the same animals (Table 1). P₅₀ is the partial pressure of O₂ at which hemoglobin is half saturated. It was measured outside the body at two values of pH. The other three values were measured in arterial blood while the animals breathed 6% CO₂."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Blood of wild-caught animals of the two species",
+      "columns": [
+        "Property",
+        "Surface",
+        "Burrowing"
+      ],
+      "rows": [
+        [
+          "P₅₀ at pH 7.4 (mmHg)",
+          "36",
+          "27"
+        ],
+        [
+          "P₅₀ at pH 7.2 (mmHg)",
+          "43",
+          "32"
+        ],
+        [
+          "Arterial CO₂ (mmHg)",
+          "58",
+          "62"
+        ],
+        [
+          "Arterial HCO₃⁻ (mM)",
+          "24",
+          "34"
+        ],
+        [
+          "Arterial pH",
+          "7.24",
+          "7.36"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Finally, pairs of each species were bred in open cages that were supplied with outdoor air at all times. When their grown offspring breathed 6% CO₂, they took in four times as much air per minute as in 0% CO₂. This was true of both species. Arterial HCO₃⁻ was 24 mM in both groups of offspring. P₅₀ had not changed: it was 27 mmHg at pH 7.4 in the burrowing species and 36 mmHg in the surface species."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.burrowing_rodent_breathing.q1",
+      "topic": "respiratory_system",
+      "subtopic": "Control of breathing",
+      "needs_passage": true,
+      "prompt": "In wild-caught animals, how many times as much air did each species breathe in 6% CO₂ as in 0% CO₂?",
+      "options": {
+        "a": "Surface 4.0 times, burrowing 1.5 times",
+        "b": "Surface 1.5 times, burrowing 4.0 times",
+        "c": "Surface 5.0 times, burrowing 2.3 times",
+        "d": "Surface 4.0 times, burrowing 4.0 times"
+      },
+      "key": "a",
+      "hint": "Read each line of Figure 1 at two points, then divide.",
+      "explanation": "The surface species went from 50 to 200, which is 4.0 times. The burrowing species went from 40 to 60, which is 1.5 times. The pair 5.0 and 2.3 comes from reading the lines at 8% CO₂. Only the offspring bred in outdoor air showed a fourfold rise in both species.",
+      "sources": [
+        "os_ap_22_3"
+      ]
+    },
+    {
+      "id": "bb.p.burrowing_rodent_breathing.q2",
+      "topic": "circulatory_system",
+      "subtopic": "Oxygen binding in blood",
+      "needs_passage": true,
+      "prompt": "If all else is equal, what do the P₅₀ values mean for O₂ transport by the burrowing species, compared with the surface species?",
+      "options": {
+        "a": "It loads less O₂ in burrow air and releases it at a higher tissue O₂ pressure",
+        "b": "It loads more O₂ in burrow air and releases it at a higher tissue O₂ pressure",
+        "c": "It loads more O₂ in burrow air and releases it at a lower tissue O₂ pressure",
+        "d": "It loads less O₂ in burrow air and releases it at a lower tissue O₂ pressure"
+      },
+      "key": "c",
+      "hint": "Does a lower P₅₀ mean that hemoglobin needs more O₂ or less O₂ to fill up?",
+      "explanation": "The burrowing species has the lower P₅₀ (27 against 36 mmHg at pH 7.4), so its hemoglobin binds O₂ more tightly. It is fuller at the low O₂ pressure of burrow air. For the same reason, it lets go of O₂ only when the pressure in the tissues is lower. One shift of the curve can’t improve loading and also make release easier.",
+      "sources": [
+        "os_bio_39_4"
+      ]
+    },
+    {
+      "id": "bb.p.burrowing_rodent_breathing.q3",
+      "topic": "respiratory_system",
+      "subtopic": "Acid-base balance",
+      "needs_passage": true,
+      "prompt": "Which difference accounts for most of the gap in arterial pH between the two species in Table 1?",
+      "options": {
+        "a": "The difference in P₅₀ at pH 7.4",
+        "b": "The difference in arterial CO₂",
+        "c": "The difference in P₅₀ at pH 7.2",
+        "d": "The difference in HCO₃⁻"
+      },
+      "key": "d",
+      "hint": "Blood pH depends on a ratio. Which part of it differs more between the species?",
+      "explanation": "The pH of blood depends on the ratio of HCO₃⁻ to dissolved CO₂. HCO₃⁻ is 34 mM in the burrowing species and 24 mM in the surface species. Arterial CO₂ differs little, and it is slightly higher in the burrowing species, which by itself would make its blood more acidic, not less. The P₅₀ rows show how pH affects hemoglobin, not the reverse.",
+      "sources": [
+        "os_ap_26_5"
+      ]
+    },
+    {
+      "id": "bb.p.burrowing_rodent_breathing.q4",
+      "topic": "respiratory_system",
+      "subtopic": "Inherited and acquired traits",
+      "needs_passage": true,
+      "prompt": "Which traits of the wild burrowing animals do the breeding results suggest are inherited?",
+      "options": {
+        "a": "The weak breathing response, but not the low P₅₀",
+        "b": "The low P₅₀, but not the weak breathing response",
+        "c": "Neither the low P₅₀ nor the weak breathing response",
+        "d": "Both the low P₅₀ and the weak breathing response"
+      },
+      "key": "b",
+      "hint": "Which differences between the species were still there in offspring raised in outdoor air?",
+      "explanation": "Both groups of offspring grew up in the same air. They still differed in P₅₀ (27 and 36 mmHg), so that difference does not depend on living in a burrow. The weak breathing response was gone: both species took in four times as much air in 6% CO₂. That points to the wild animals having adjusted to burrow air during life.",
+      "sources": [
+        "os_ap_22_3"
+      ]
+    },
+    {
+      "id": "bb.p.burrowing_rodent_breathing.q5",
+      "topic": "respiratory_system",
+      "subtopic": "Control of breathing",
+      "needs_passage": false,
+      "prompt": "H⁺ stimulates the central chemoreceptors in the brainstem. Yet adding acid to the blood affects them much less in the first few minutes than raising blood CO₂ does. Why?",
+      "options": {
+        "a": "CO₂ binds the chemoreceptors directly and more tightly than H⁺ can bind them",
+        "b": "CO₂ lowers the O₂ in brain fluid, and low O₂ is what these receptors detect",
+        "c": "CO₂ is carried to the brain by hemoglobin, while H⁺ stays dissolved in the plasma",
+        "d": "CO₂ enters brain fluid easily and forms H⁺ there, but blood H⁺ crosses poorly"
+      },
+      "key": "d",
+      "hint": "What separates the blood from the fluid around these receptors, and which substances can pass through it?",
+      "explanation": "The blood-brain barrier lets CO₂ diffuse through but holds back charged particles such as H⁺. In brain fluid, CO₂ reacts with water and releases H⁺, which the receptors sense. Acid in the blood acts quickly on the peripheral chemoreceptors in the arteries instead. Those, not the central ones, are also the receptors that respond to very low O₂.",
+      "sources": [
+        "os_ap_22_3"
+      ]
+    }
+  ]
+}
