@@ -139,64 +139,84 @@ public struct RecallCards: Sendable {
     }
 }
 
-/// Which new cards come first. Topics that need work supply every other card. The rest starts with the lessons she has
-/// logged, then goes by importance, spread so that every category, and so every exam section, is equally far along whenever
-/// she stops. Every third card is a structure. Cards outside the core come last. docs/learning.md has this in words.
+/// The order to learn cards in: lessons she has logged, then by importance, spread so that every category, and so every exam
+/// section, is equally far along whenever she stops. Cards outside the core come last. It also knows which topics need work.
+/// `CardSchedule` gives those their turns among the new cards. docs/learning.md has this in words.
 public struct CardOrder: Hashable, Sendable {
     private let ranks: [String: Int]
-    /// Core cards on the topics that need work.
-    private let weakCards: Set<String>
+    /// Core cards on topics that need work, with the place of their topic, the most pressing first.
+    private let weakPlaces: [String: Int]
+    /// Which new fact is from a topic that needs work: every second, or every third when such topics are in many categories.
+    let weakEvery: Int
+    /// From this many categories on, every third.
+    static let manyCategories = 4
 
     /// - Parameters:
     ///   - watched: topics, from `Syllabus.topics(forLesson:title:)`.
     ///   - weak: broad topics that need work, the most pressing first, from `TopicStrengths.needingCards`.
-    ///   - met: cards answered on an earlier day. Turns start again with the others each day, so cards already met leave no gaps.
-    public init(_ cards: RecallCards, watched: Set<String> = [], weak: [String] = [], met: Set<String> = []) {
-        self.init(cards.all, library: cards.library, watched: watched, weak: weak, met: met)
+    public init(_ cards: RecallCards, watched: Set<String> = [], weak: [String] = []) {
+        self.init(cards.all, library: cards.library, watched: watched, weak: weak)
     }
 
-    fileprivate init(_ cards: [RecallCard], library: CardLibrary?, watched: Set<String> = [], weak: [String] = [], met: Set<String> = []) {
-        let core = cards.filter(\.isCore), facts = core.compactMap(\.fact)
+    init(_ cards: [RecallCard], library: CardLibrary?, watched: Set<String> = [], weak: [String] = [], weakEvery: Int? = nil) {
+        let core = cards.filter(\.isCore), facts = core.compactMap(\.fact), structures = core.filter(\.isStructure)
         let broad = library.map { TopicStrengths.LessonTopics($0.syllabus).broad } ?? [:]
-        let places = Dictionary(weak.enumerated().map { ($1, $0) }) { first, _ in first }
-        func weakPlace(_ topicID: String) -> Int? { places[broad[topicID] ?? topicID] }
-        func importance(_ topicID: String) -> Int { sizes[broad[topicID] ?? topicID] ?? 0 }
         let sizes = Dictionary(grouping: facts) { broad[$0.topicID] ?? $0.topicID }.mapValues(\.count)
+        func importance(_ topicID: String) -> Int { sizes[broad[topicID] ?? topicID] ?? 0 }
+        let spread = Self.spread(facts.filter { watched.contains($0.topicID) }, importance) + Self.spread(facts.filter { !watched.contains($0.topicID) }, importance)
+        let ordered = Self.thirds(
+            spread.map(\.id), structures.filter { watched.contains($0.topicID) }.map(\.id) + structures.filter { !watched.contains($0.topicID) }.map(\.id))
+        ranks = Dictionary((ordered + cards.filter { !$0.isCore }.map(\.id)).enumerated().map { ($1, $0) }) { first, _ in first }
 
-        // Weak topics take turns, whatever their size. Those with the fewest cards met so far go first.
-        var rounds: [Int: Int] = [:]
-        let weakFacts = Self.spread(facts.filter { weakPlace($0.topicID) != nil }, importance).enumerated().map { index, card in
-            let place = weakPlace(card.topicID)!
-            defer { rounds[place, default: 0] += 1 }
-            return (round: rounds[place, default: 0], place: place, index: index, id: card.id)
-        }.sorted { ($0.round, $0.place, $0.index) < ($1.round, $1.place, $1.index) }.map(\.id)
-        let others = facts.filter { weakPlace($0.topicID) == nil }
-        let otherFacts = (Self.spread(others.filter { watched.contains($0.topicID) }, importance)
-            + Self.spread(others.filter { !watched.contains($0.topicID) }, importance)).map(\.id)
-
-        let structures = core.filter(\.isStructure), otherStructures = structures.filter { weakPlace($0.topicID) == nil }
-        let weakStructures = structures.filter { weakPlace($0.topicID) != nil }.map(\.id)
-        let sortedStructures = (otherStructures.filter { watched.contains($0.topicID) } + otherStructures.filter { !watched.contains($0.topicID) }).map(\.id)
-        func joined(_ isIncluded: (String) -> Bool) -> [String] {
-            Self.thirds(
-                Self.alternating(weakFacts.filter(isIncluded), otherFacts.filter(isIncluded)),
-                Self.alternating(weakStructures.filter(isIncluded), sortedStructures.filter(isIncluded)))
-        }
-        let ordered = joined(met.contains) + joined { !met.contains($0) } + cards.filter { !$0.isCore }.map(\.id)
-        ranks = Dictionary(ordered.enumerated().map { ($1, $0) }) { first, _ in first }
-        weakCards = Set(weakFacts + weakStructures)
+        let places = Dictionary(weak.enumerated().map { ($1, $0) }) { first, _ in first }
+        weakPlaces = Dictionary(core.compactMap { card in places[broad[card.topicID] ?? card.topicID].map { (card.id, $0) } }) { first, _ in first }
+        let categories = Set((library?.syllabus.topics ?? []).filter { places[$0.id] != nil }.map(\.categoryID))
+        self.weakEvery = weakEvery ?? (categories.count >= Self.manyCategories ? 3 : 2)
     }
 
     /// Whether a core card is on a topic that needs work.
-    public func isWeak(_ cardID: String) -> Bool { weakCards.contains(cardID) }
-
-    /// One of each in turn, then what is left of the longer list.
-    private static func alternating(_ a: [String], _ b: [String]) -> [String] {
-        (0..<max(a.count, b.count)).flatMap { index in [a, b].compactMap { $0.indices.contains(index) ? $0[index] : nil } }
-    }
+    func isWeak(_ cardID: String) -> Bool { weakPlaces[cardID] != nil }
 
     func rank(_ cardID: String) -> Int { ranks[cardID] ?? .max }
-    public func sorted(_ cards: [RecallCard]) -> [RecallCard] { cards.sorted { rank($0.id) < rank($1.id) } }
+    /// Without regard to which topics need work.
+    public func sorted(_ cards: [RecallCard]) -> [RecallCard] {
+        // Each rank is looked up once, since this runs after every answer.
+        cards.enumerated().map { (rank: rank($1.id), index: $0) }.sorted { $0 < $1 }.map { cards[$0.index] }
+    }
+
+    /// Gives topics that need work their turns.
+    ///
+    /// - Parameters:
+    ///   - cards: those that can come now, all facts or all structures, in this order.
+    ///   - earlier: cards of the same kind met before today, in the order she met them. Turns go on from there, so a day with
+    ///     room for one card doesn't always start with the same side.
+    ///   - today: those met today. Only how many were on each side counts, so the order she takes them in changes nothing.
+    func takingTurns(_ cards: [String], earlier: [String], today: [String]) -> [String] {
+        guard cards.contains(where: isWeak) else { return cards }
+        // Weak topics take turns, whatever their size. Those with the fewest cards met so far go first.
+        var rounds = Dictionary(grouping: (earlier + today).compactMap { weakPlaces[$0] }) { $0 }.mapValues(\.count)
+        let weak = cards.filter(isWeak).enumerated().map { index, id in
+            let place = weakPlaces[id]!
+            defer { rounds[place, default: 0] += 1 }
+            return (round: rounds[place, default: 0], place: place, index: index, id: id)
+        }.sorted { ($0.round, $0.place, $0.index) < ($1.round, $1.place, $1.index) }.map(\.id)
+        // Without any before, a weak one comes first.
+        let sinceWeak = earlier.isEmpty ? weakEvery - 1 : earlier.suffix(weakEvery - 1).reversed().prefix { !isWeak($0) }.count
+        var (left, others, joined) = (weak[...], cards.filter { !isWeak($0) }[...], [String]())
+        var (weakCount, count) = (today.count(where: isWeak), today.count)
+        while !left.isEmpty || !others.isEmpty {
+            count += 1
+            let isTurn = weakCount < (sinceWeak + count) / weakEvery
+            if let next = left.first, isTurn || others.isEmpty {
+                joined.append(next)
+                left.removeFirst()
+                weakCount += 1
+            } else {
+                joined.append(others.removeFirst())
+            }
+        }
+        return joined
+    }
 
     /// Joins two lists so that at most a third of the result is structures, as long as there are facts. What was given before
     /// counts too.

@@ -177,13 +177,18 @@ private func edited(_ json: String, _ old: String, _ new: String) -> Data {
     }
 
     private func broad(_ card: FactCard) -> String { TopicStrengths.LessonTopics(library.syllabus).broad[card.topicID]! }
-    private func core(_ order: CardOrder, without met: Set<String> = []) -> [FactCard] {
-        order.sorted(cards.all).compactMap(\.fact).filter { $0.isCore && !met.contains($0.id) }
+    private func schedule(_ record: FactRecord = FactRecord()) -> CardSchedule { CardSchedule(cards: cards, record: record) }
+    /// Core facts as the daily review would introduce them.
+    private func coming(_ order: CardOrder, _ record: FactRecord = FactRecord(), at now: StudyMoment = noon(20)) -> [FactCard] {
+        schedule(record).unseen(order, at: now).compactMap(\.fact)
+    }
+    private func answer(_ record: inout FactRecord, _ id: String, _ now: StudyMoment, right: Bool = true) {
+        record.reviews.append(FactReview(id: "r\(record.reviews.count)", cardID: id, response: .typed("a", isRight: right), moment: now))
     }
 
     @Test func importantTopicsComeFirstInEachTurn() {
         let sizes = Dictionary(grouping: library.cards.filter(\.isCore), by: broad).mapValues(\.count)
-        for (category, cards) in Dictionary(grouping: core(cards.order), by: \.categoryID) {
+        for (category, cards) in Dictionary(grouping: coming(cards.order), by: \.categoryID) {
             let first = cards.prefix(Set(cards.map(\.topicID)).count).map { sizes[broad($0)]! }
             #expect(first == first.sorted(by: >), "\(category)")
         }
@@ -191,7 +196,7 @@ private func edited(_ json: String, _ old: String, _ new: String) -> Data {
 
     @Test func weakTopicsSupplyEveryOtherFactAndTakeTurns() {
         let weak = ["enzymes", "glucose_pathways"]
-        let watched = library.syllabus.topics(forLesson: "transcription", title: ""), sorted = core(CardOrder(cards, watched: watched, weak: weak))
+        let watched = library.syllabus.topics(forLesson: "transcription", title: ""), sorted = coming(CardOrder(cards, watched: watched, weak: weak))
         let start = sorted.prefix(12)
         #expect(start.enumerated().allSatisfy { ($0 % 2 == 0) == weak.contains(broad($1)) })
         #expect(stride(from: 0, to: 12, by: 2).map { broad(start[$0]) } == [weak[0], weak[1], weak[0], weak[1], weak[0], weak[1]], "the most pressing first")
@@ -200,43 +205,105 @@ private func edited(_ json: String, _ old: String, _ new: String) -> Data {
         #expect(CardOrder(cards, watched: watched, weak: ["no_such_topic"]) == CardOrder(cards, watched: watched))
     }
 
-    /// Cards already met must not use up the turns of weak topics.
-    @Test func aTopicThatTurnsWeakComesNextWhateverWasMet() {
-        let weak = "enzymes", met = Set(core(cards.order).prefix(300).map(\.id))
-        let left = library.cards.filter { $0.isCore && broad($0) == weak && !met.contains($0.id) }
-        #expect(!left.isEmpty)
-        let start = core(CardOrder(cards, weak: [weak], met: met), without: met).prefix(left.count * 2)
-        #expect(start.enumerated().allSatisfy { ($0 % 2 == 0) == (broad($1) == weak) })
+    /// Every third when many categories have one, and the rest goes on in its usual order.
+    @Test func manyWeakCategoriesLeaveMoreRoomForTheOthers() {
+        let weak = ["enzymes", "glucose_pathways", "covalent_bonding", "associative_learning"], ids = Set(weak)
+        #expect(Set(library.syllabus.topics.filter { ids.contains($0.id) }.map(\.categoryID)).count == 4)
+        let sorted = coming(CardOrder(cards, weak: weak))
+        #expect(sorted.prefix(30).enumerated().allSatisfy { ($0 % 3 == 0) == ids.contains(broad($1)) })
+        #expect(sorted.filter { !ids.contains(broad($0)) } == coming(cards.order).filter { !ids.contains(broad($0)) })
+        #expect(coming(CardOrder(cards, weak: Array(weak.prefix(3)))).prefix(30).enumerated().allSatisfy { ($0 % 2 == 0) == weak.prefix(3).contains(broad($1)) })
     }
 
-    /// Nothing answered today changes what comes next today, or moves a review.
+    /// With room for one new card a day, the turn goes on from the day before.
+    @Test(arguments: [2, 3]) func aDayWithRoomForOneCardGivesEverySideItsTurn(_ every: Int) {
+        let order = CardOrder(cards.all, library: library, weak: ["enzymes"], weakEvery: every)
+        var record = FactRecord(), turns: [Bool] = []
+        for day in 1...12 {
+            let card = coming(order, record, at: noon(day))[0]
+            turns.append(broad(card) == "enzymes")
+            answer(&record, card.id, noon(day))
+        }
+        #expect(turns == (0..<12).map { $0 % every == 0 })
+    }
+
+    /// Skipped and hidden cards, and those met before, take no turn.
+    @Test func onlyCardsThatCanComeUseUpATurn() {
+        let order = CardOrder(cards, weak: ["enzymes"]), first = coming(order).filter { broad($0) == "enzymes" }.map(\.id)
+        var record = FactRecord()
+        record.set(.flagged, first[0], noon(1)); record.set(.known, first[1], noon(1)); record.set(.flagged, coming(order)[1].id, noon(1))
+        answer(&record, coming(order)[3].id, noon(1))
+        for id in first[2...4] { answer(&record, id, noon(2)) }
+        // A weak one was last, so the others are next.
+        let left = coming(order, record, at: noon(3)), count = left.count { broad($0) == "enzymes" }
+        #expect(count == first.count - 5)
+        #expect(left.prefix(count * 2).enumerated().allSatisfy { ($0 % 2 == 1) == (broad($1) == "enzymes") })
+    }
+
+    /// By how many were met, wherever those are in the file.
+    @Test func theWeakTopicWithTheFewestCardsMetGoesFirst() {
+        let weak = ["enzymes", "glucose_pathways"], order = CardOrder(cards, weak: weak)
+        var record = FactRecord()
+        for card in coming(order).filter({ broad($0) == weak[0] }).suffix(3) { answer(&record, card.id, noon(1)) }
+        let next = coming(order, record, at: noon(2)).map(broad).filter(weak.contains)
+        #expect(Array(next.prefix(6)) == [weak[1], weak[1], weak[1], weak[0], weak[1], weak[0]])
+    }
+
+    /// Weak topics decide which new cards come, never which reviews wait.
+    @Test func dueReviewsWaitAsTheyDidBefore() {
+        var record = FactRecord()
+        let core = library.cards.filter { $0.isCore && $0.typedItem != nil }.prefix(200)
+        for card in core { answer(&record, card.id, noon(1)) }
+        func offer(_ weak: [String]) -> CardSchedule.Offer {
+            schedule(record).offer(at: noon(9), mcat: nil, practiceExams: [], order: CardOrder(cards, weak: weak))
+        }
+        let plain = offer([]), weak = offer([broad(core.last!), broad(core[100])])
+        #expect(plain.waiting.count > 50 && weak.due == plain.due && weak.waiting == plain.waiting)
+    }
+
+    /// Nothing answered today changes what else comes today, in whatever order she takes the cards.
     @Test func anAnswerNeverReshufflesToday() {
         var record = FactRecord()
-        func schedule() -> CardSchedule { CardSchedule(cards: cards, record: record) }
         func weak(_ now: StudyMoment) -> [String] {
             TopicStrengths(
-                syllabus: library.syllabus, curriculum: Curriculum(), history: StudyHistory([]), bank: QuestionBank(BankSnapshot()), cards: schedule(),
+                syllabus: library.syllabus, curriculum: Curriculum(), history: StudyHistory([]), bank: QuestionBank(BankSnapshot()), cards: schedule(record),
                 mistakes: MistakeLog(), before: now).needingCards
         }
         func offer(_ now: StudyMoment) -> CardSchedule.Offer {
-            schedule().offer(at: now, mcat: LocalDay("2027-06-30"), practiceExams: [], order: schedule().order(watched: [], weak: weak(now), at: now))
+            schedule(record).offer(at: now, mcat: LocalDay("2027-06-30"), practiceExams: [], order: CardOrder(cards, weak: weak(now)))
         }
-        func miss(_ id: String, _ now: StudyMoment) {
-            record.reviews.append(FactReview(id: "r\(record.reviews.count)", cardID: id, response: .typed("no", isRight: false), moment: now))
-        }
-        let topic = "enzymes", typed = library.cards.filter { $0.isCore && $0.typedItem != nil && broad($0) == topic }.prefix(5)
+        let typed = library.cards.filter { $0.isCore && $0.typedItem != nil && broad($0) == "enzymes" }.prefix(5)
         #expect(typed.count == 5)
         let planned = offer(noon(1)).new
-        for (index, card) in typed.enumerated() { miss(card.id, noon(1, index)) }
+        for (index, card) in typed.enumerated() { answer(&record, card.id, noon(1, index), right: false) }
         #expect(weak(noon(1, 30)).isEmpty)
         let after = offer(noon(1, 30)).new
         #expect(!after.isEmpty && after == Array(planned.filter { id in !typed.contains { $0.id == id } }.prefix(after.count)))
 
-        #expect(weak(noon(2)) == [topic])
-        let order = schedule().order(watched: [], weak: weak(noon(2)), at: noon(2)), next = order.sorted(cards.all.filter { $0.isCore && !schedule().isSeen($0.id) })
-        #expect(broad(next[0].fact!) == topic && schedule().hasWeakCardsLeft(order))
+        #expect(weak(noon(2)) == ["enzymes"])
         // Started cards stay due whatever the order.
-        #expect(Set(offer(noon(2)).due) == Set(typed.map(\.id)))
+        let tomorrow = offer(noon(2))
+        #expect(Set(tomorrow.due) == Set(typed.map(\.id)) && schedule(record).hasWeakCardsLeft(CardOrder(cards, weak: weak(noon(2)))))
+        let new = tomorrow.new.filter { id in cards.card(id)?.fact.map(broad) == "enzymes" }
+        #expect(abs(new.count * 2 - tomorrow.new.count) <= 1)
+        // The last one first. The rest of the day holds the same cards.
+        for (index, id) in tomorrow.new.reversed().prefix(4).enumerated() {
+            answer(&record, id, noon(2, index))
+            let left = Set(tomorrow.new).subtracting(record.reviews.map(\.cardID)), now = offer(noon(2, index)).new
+            #expect(Set(now).isSubset(of: left), "\(index)")
+        }
+    }
+
+    /// A student who started a card that was later replaced keeps its reviews.
+    @Test func aReplacedCardKeepsItsReviews() throws {
+        var record = FactRecord()
+        let old = "5c.how_to_resolve", new = "5c.separating_enantiomers_name"
+        #expect(schedule().card(old)?.isCore == false && schedule().card(new)?.isCore == true)
+        #expect(!schedule().unseen(cards.order, at: noon(1)).contains { $0.id == old })
+        record.reviews.append(FactReview(id: "a", cardID: old, response: .rated(.matched), moment: noon(1)))
+        let now = schedule(record)
+        #expect(now.offer(at: noon(2), mcat: nil, practiceExams: []).due == [old] && now.pending.map(\.cardID) == [old])
+        #expect(now.unseen(cards.order, at: noon(2)).contains { $0.id == new } && now.results.core.correct == 0)
     }
 
     @Test func aLessonIsFoundByIDOrByItsWords() {

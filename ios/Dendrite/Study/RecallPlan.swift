@@ -92,8 +92,11 @@ final class RecallPlan {
         var forecast: CardForecast??
     }
     @ObservationIgnored private var saved: Plan?
-    /// Topics that need work, worked out once a day.
-    @ObservationIgnored private var weak: (day: LocalDay, topics: [String])?
+    /// Broad topics that need work. Worked out once a day and saved with the answers, so changing an older record doesn't move
+    /// today's cards, not even after a relaunch. A backup brings its own.
+    private struct WeakTopics: Codable { let day: String; let topics: [String] }
+    private static let weakKey = "recall.weakTopics"
+    @ObservationIgnored private var weak: WeakTopics?
 
     init(study: StudyModel, exams: ExamPlanModel) {
         (self.study, self.exams) = (study, exams)
@@ -130,8 +133,7 @@ final class RecallPlan {
         if let saved, saved.inputs.lessons == lessons, saved.inputs.moment.localDay == moment.localDay {
             (order, watchesLessons) = (saved.order, saved.watchesLessons)
         } else {
-            if weak?.day != moment.localDay { weak = (moment.localDay, Self.weakTopics(schedule, study, at: moment)) }
-            (order, watchesLessons) = Self.order(schedule, lessons, weak: weak?.topics ?? [], at: moment)
+            (order, watchesLessons) = Self.order(schedule, lessons, weak: weakTopics(schedule))
         }
         let offer = schedule.offer(at: moment, mcat: inputs.mcat, practiceExams: inputs.exams, extra: extra, order: order)
         saved = Plan(inputs: inputs, order: order, watchesLessons: watchesLessons, offer: offer)
@@ -143,26 +145,42 @@ final class RecallPlan {
         Dictionary(study.lessons.map { ($0.topicID, study.title(of: $0.topicID)) }) { first, _ in first }
     }
 
-    /// Broad topics that need work, by what was saved before today, so the list is the same after a relaunch. Empty if that cannot be read.
-    private static func weakTopics(_ schedule: CardSchedule, _ study: StudyModel, at now: StudyMoment) -> [String] {
-        guard let syllabus = schedule.cards.library?.syllabus, let bank = try? study.store.bank(), let mistakes = try? study.store.mistakeLog() else { return [] }
-        return TopicStrengths(
-            syllabus: syllabus, curriculum: study.curriculum, history: study.history, bank: QuestionBank(bank), cards: schedule, mistakes: mistakes, before: now
-        ).needingCards
+    /// Today's list, by what was recorded before today. Empty while something cannot be read, and then it isn't saved.
+    private func weakTopics(_ schedule: CardSchedule) -> [String] {
+        let today = moment.localDay.description
+        if let weak, weak.day == today { return weak.topics }
+        // The data was erased or replaced. This plan is about to go, and must not write into the new data.
+        guard study.generation == generation else { return [] }
+        if let kept: WeakTopics = study.load(Self.weakKey), kept.day == today { weak = kept; return kept.topics }
+        // The question bank is large, so the loaded one is used wherever there is one.
+        let bank = exams.sessions.map { $0.isUnreadable ? nil : $0.bank } ?? (try? study.store.bank()).map(QuestionBank.init)
+        guard let syllabus = schedule.cards.library?.syllabus, let bank, !exams.mistakes.isUnreadable else {
+            weak = WeakTopics(day: today, topics: [])
+            return []
+        }
+        let found = WeakTopics(day: today, topics: TopicStrengths(
+            syllabus: syllabus, curriculum: study.curriculum, history: study.history, bank: bank, cards: schedule, mistakes: exams.mistakes.log, before: moment
+        ).needingCards)
+        // If this fails, the list still holds until the app closes.
+        try? study.store.saveSetting(Self.weakKey, JSONEncoder().encode(found))
+        weak = found
+        return found.topics
     }
 
-    /// Topics that need work, then logged lessons, then the most important. Also says whether there are any cards from logged lessons.
-    private static func order(_ schedule: CardSchedule, _ lessons: [String: String], weak: [String], at now: StudyMoment) -> (CardOrder, Bool) {
+    /// Also says whether there are any cards from logged lessons.
+    private static func order(_ schedule: CardSchedule, _ lessons: [String: String], weak: [String]) -> (CardOrder, Bool) {
         let cards = schedule.cards
+        guard !lessons.isEmpty || !weak.isEmpty else { return (cards.order, false) }
         let topics = lessons.reduce(into: Set<String>()) { $0.formUnion(cards.library?.syllabus.topics(forLesson: $1.key, title: $1.value) ?? []) }
-        return (schedule.order(watched: topics, weak: weak, at: now), cards.all.contains { $0.isCore && topics.contains($0.topicID) })
+        return (CardOrder(cards, watched: topics, weak: weak), cards.all.contains { $0.isCore && topics.contains($0.topicID) })
     }
 
     var order: CardOrder? { plan?.order }
 
     /// `reviewDays` for a plan of exams that is not saved yet, without a model.
     static func reviewDays(_ schedule: CardSchedule, _ study: StudyModel, exams: [LocalDay]) -> [String: Int] {
-        let now = study.now(), order = order(schedule, lessons(study), weak: weakTopics(schedule, study, at: now), at: now).0
+        // Topics that need work only change which new cards come, not the reviews.
+        let (now, order) = (study.now(), order(schedule, lessons(study), weak: []).0)
         let offer = schedule.offer(at: now, mcat: LocalDay(study.preferences.examDay), practiceExams: exams, extra: study.load(extraKey), order: order)
         return schedule.reviewDays(offer, at: now, order: order)
     }
@@ -238,7 +256,7 @@ final class RecallPlan {
         guard !forecast.meetsAll else { return "\(pace), you’ll likely meet every core card before the last two weeks." }
         let isWeak = plan.map { schedule?.hasWeakCardsLeft($0.order) == true } ?? false
         let first = (isWeak ? "topics that need work, mixed with " : "") + (plan?.watchesLessons == true ? "lessons you’ve logged, then some from every exam section" : "some from every exam section")
-        return "\(pace), you’d meet about \(likelyMet(forecast)) of \(forecast.total) core cards before the last two weeks. The most useful come first: \(first)."
+        return "\(pace), you’d meet about \(likelyMet(forecast)) of \(forecast.total) core cards before the last two weeks. The most useful come first: \(first).\(isWeak ? " This number may rise as those topics improve." : "")"
     }
 
     /// Rounded to tens, but never to fewer than she has met, and never to all.
