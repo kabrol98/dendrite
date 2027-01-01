@@ -42,12 +42,11 @@ public enum WeekActivity: Hashable, Sendable, Codable, RawRepresentable {
     }
 }
 
-/// The text is saved with the plan, so it reads the same all day.
 public struct WeekItem: Codable, Hashable, Identifiable, Sendable {
     public let activity: WeekActivity
     /// The topic's name. Empty for the check-up.
     public let topic: String
-    /// Why it is there, in one line.
+    /// Why it was planned, in one line. `WeekReasons` has the words to show, which follow the answers since.
     public let why: String
     /// The practice exam it is a goal for.
     public let goal: String?
@@ -278,7 +277,7 @@ public struct WeekPlanner: Sendable {
     private func checkUpItem(on index: Int, in day: WeekDay) -> WeekItem? {
         guard let checkUp, !isSkipped(.checkUp), !isFinal(today.adding(days: index)), checkUp * Self.questionSeconds <= left(day) else { return nil }
         return WeekItem(
-            activity: .checkUp, topic: "", why: "Some topics have too few answers to tell how they’re going.", goal: nil,
+            activity: .checkUp, topic: "", why: WeekReasons.checkUp, goal: nil,
             seconds: checkUp * Self.questionSeconds, target: checkUp, end: nil)
     }
 

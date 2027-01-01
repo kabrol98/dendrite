@@ -134,8 +134,8 @@ Its place is the setting `tour`. Erasing all data keeps only that it was finishe
 
 After an update, one line at the top of Today, **New in this update**, opens a page on what was added, with a way to each. It goes once she opens or closes it. Profile → **What’s new** always has every set.
 
-- **Who sees it:** someone who used the app before the update, once the tour is finished or skipped. Not on a new install, where the tour covers it. After skipped builds, all the new sets are on one page.
-- **After a restore** the tour comes first, then any set that was seen neither in the backup nor on this iPad. Erasing keeps what was seen.
+- **Who sees it:** someone who used the app before the update, once the tour is finished or skipped. On a new install the line is **More you can do**, after the first tour: what the tour leaves out, without changes that mean nothing to someone new (`WhatsNew.changes`). After skipped builds, all the new sets are on one page.
+- **After a restore** the tour comes first, then any set that was seen neither in the backup nor on this iPad. Nobody counts as new after a restore. Erasing keeps what was seen.
 - **Saved** as the setting `whats-new`, by the ID of each set, so never change or reuse an ID. A damaged value shows the sets once more.
 
 `WhatsNew.released` lists the sets that show, oldest first. To add one for a build, write it in `WhatsNew.swift`, check each line against the code, and add it to the end of that list.

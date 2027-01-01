@@ -56,8 +56,8 @@ private struct WeekRow: View {
                 IconTile(icon: row.isDone ? "checkmark" : row.item.icon, color: row.isDone ? .chosen : row.item.color)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(verbatim: row.title).font(.body.weight(.semibold))
-                    Text(verbatim: row.item.why).font(.subheadline)
-                    if let goal = row.goal, !row.item.why.contains(goal) { Text(verbatim: WeekModel.goalNote(goal)).font(.subheadline) }
+                    Text(verbatim: row.why).font(.subheadline)
+                    if let goal = row.goal, !row.why.contains(goal) { Text(verbatim: WeekModel.goalNote(goal)).font(.subheadline) }
                     Text(row.detail).font(.subheadline).foregroundStyle(Color.quiet)
                 }
                 .fixedSize(horizontal: false, vertical: true)

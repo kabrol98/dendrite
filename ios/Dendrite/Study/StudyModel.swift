@@ -437,10 +437,12 @@ final class StudyModel {
         try Self.addMissing(to: backup.store, cards, starter)
         // Shows the tour again, whatever the backup or this iPad says about it. It also tells the student that the restore worked.
         try backup.store.saveSetting(TourModel.key, JSONEncoder().encode(TourProgress(followsRestore: true)))
-        // What she has seen on this iPad stays seen. What it was installed with may still be new to her.
-        if let here: WhatsNewRecord = load(WhatsNewModel.key), !here.seen.isEmpty {
-            var news = Self.load(WhatsNewModel.key, from: backup.store) ?? WhatsNewRecord()
-            news.seen.formUnion(here.seen)
+        // What she has seen on this iPad stays seen. What it was installed with may still be new to her. She isn't, though.
+        let here: WhatsNewRecord? = load(WhatsNewModel.key), there: WhatsNewRecord? = Self.load(WhatsNewModel.key, from: backup.store)
+        if here?.seen.isEmpty == false || there?.isNew != nil {
+            var news = there ?? WhatsNewRecord()
+            news.seen.formUnion(here?.seen ?? [])
+            news.isNew = nil
             try backup.store.saveSetting(WhatsNewModel.key, JSONEncoder().encode(news))
         }
         // Before the swap, so an open session on her gaps can't come back as if she had agreed to share it on this iPad.

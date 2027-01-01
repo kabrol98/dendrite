@@ -152,7 +152,7 @@ struct RootView: View {
                 case .log: LogLessonSheet(study: study)
                 case .profile: ProfileSheet(study: study, account: account, topUps: topUps, tour: tour, news: WhatsNewList(items: models.whatsNew.all, model: models.whatsNew, sessions: practice, navigation: navigation), share: models.share)
                 case .exams: ExamPlanSheet(plan: exams, navigation: navigation)
-                case .whatsNew: WhatsNewSheet(list: WhatsNewList(items: models.whatsNew.unseen, model: models.whatsNew, sessions: practice, navigation: navigation))
+                case .whatsNew: WhatsNewSheet(list: WhatsNewList(items: models.whatsNew.unseen, title: models.whatsNew.title, model: models.whatsNew, sessions: practice, navigation: navigation))
                 case .shortcuts: ShortcutList()
                 case .share: ShareProgressSheet(model: models.share())
                 case .addExams: ExamPlanSheet(plan: exams, navigation: navigation, path: [.add])

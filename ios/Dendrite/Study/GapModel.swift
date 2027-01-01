@@ -153,7 +153,9 @@ final class GapModel {
     /// For a topic's own page and Progress.
     func offer(on topicID: String) -> Offer? { standing(topicID).flatMap(offer) }
 
-    func standing(_ topicID: String) -> TopicStrengths.Standing? { strengths.strengths?.standings.first { $0.id == topicID } }
+    /// The labels that Progress shows.
+    var labels: TopicStrengths? { strengths.strengths }
+    func standing(_ topicID: String) -> TopicStrengths.Standing? { labels?.standings.first { $0.id == topicID } }
 
     func newQuestions(on topicID: String, after missed: [MissedItem], count: Int) -> [String] {
         MissedItems(study: study, bank: practice.bank, lessons: guided.lessons, ideas: ideas).newQuestions(on: topicID, after: missed, count: count)

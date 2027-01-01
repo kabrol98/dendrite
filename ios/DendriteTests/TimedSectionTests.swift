@@ -483,6 +483,12 @@ import UIKit
 
     // MARK: Results
 
+    /// As `whatHadNoAnswerIsNotOfferedAsNew` shows.
+    @Test func theResultsSayThatWhatHadNoAnswerDoesNotComeBack() {
+        #expect(TimedSectionView.noAnswer(1) == "1 question had no answer. It counts as not right and doesn’t come back.")
+        #expect(TimedSectionView.noAnswer(3) == "3 questions had no answer. They count as not right and don’t come back.")
+    }
+
     @Test func pastResultsPromiseOnlyWhatStillComesBack() throws {
         let model = try launch(), practice = model.practice
         begin(model)

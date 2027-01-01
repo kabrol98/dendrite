@@ -12,6 +12,11 @@ extension WhatsNew {
     /// The sets that are shown, oldest first. To show the next one, add it at the end.
     static let released = [drillsAndChecks, weekAndPassages]
 
+    /// Changes to what the tour covers. They are news only to someone who knew it before.
+    private static let changes: Set<String> = ["questions", "weak-first"]
+    /// What to show someone new.
+    var forNew: [TourFeature] { items.filter { !Self.changes.contains($0.id) } }
+
     static let drillsAndChecks = WhatsNew(id: "drills-and-checks", items: [
         TourFeature(id: "gaps", title: "Work on one weak topic", text: "Your tutor goes over what you missed with you, then gives you new questions. ChatGPT gets what you missed only after you tap Share and start.", icon: "leaf", place: .tab(.progress)),
         TourFeature(id: "drawings", title: "Check my drawing", text: "With ChatGPT connected, you can get a suggested rating for a structure you drew. The first time it asks you, and each check sends only that drawing and its card.", icon: "pencil.and.outline", place: .topic("functional_groups", .draw)),
@@ -35,11 +40,15 @@ extension WhatsNew {
 struct WhatsNewRecord: Codable, Equatable {
     /// Opened or closed by her.
     var seen: Set<String> = []
-    /// Already in the app when it was installed, so the tour covered them.
+    /// Already in the app when it was installed, so no update added them.
     var installed: Set<String> = []
+    /// Set on a new install, so that what it came with is shown after the tour, which leaves most of it out. Missing in what
+    /// earlier versions saved, and taken out by a restore.
+    var isNew: Bool?
 }
 
-/// Which sets Today still offers: those an update added that she hasn't opened or closed, once the tour is out of the way.
+/// Which sets Today still offers, once the tour is out of the way: those she hasn't opened or closed that an update added, or that
+/// the app came with if she is new.
 @MainActor @Observable
 final class WhatsNewModel {
     nonisolated static let key = "whats-new"
@@ -57,7 +66,7 @@ final class WhatsNewModel {
         do { (saved, place) = (try study.store.setting(Self.key), try study.store.setting(TourModel.key)) } catch { return }
         // A damaged one counts as empty, so at worst she sees a set again.
         record = saved.flatMap { try? JSONDecoder().decode(WhatsNewRecord.self, from: $0) } ?? WhatsNewRecord()
-        if saved == nil, place == nil, !hasStudied() { save { $0.installed = Set(sets.map(\.id)) } }
+        if saved == nil, place == nil, !hasStudied() { save { ($0.installed, $0.isNew) = (Set(sets.map(\.id)), true) } }
     }
 
     /// Everything, for Profile. The newest comes first.
@@ -65,8 +74,13 @@ final class WhatsNewModel {
     /// What Today's card opens, all on one page.
     var unseen: [TourFeature] {
         guard let record else { return [] }
-        return sets.reversed().filter { !record.seen.contains($0.id) && !record.installed.contains($0.id) }.flatMap(\.items)
+        return sets.reversed().filter { !record.seen.contains($0.id) }.flatMap { set in
+            !record.installed.contains(set.id) ? set.items : record.isNew == true ? set.forNew : []
+        }
     }
+    /// She never saw the app without some of them, so they aren't called an update.
+    var isForNew: Bool { record.map { record in record.isNew == true && sets.contains { record.installed.contains($0.id) && !record.seen.contains($0.id) } } ?? false }
+    var title: String { isForNew ? "More you can do" : "What’s new" }
     /// Never beside the tour, nor while she is looking around from it.
     var isOffered: Bool { tour.stage == .closed && !unseen.isEmpty }
 
