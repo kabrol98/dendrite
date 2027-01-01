@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.sugar_binding_boron",
+  "section": "CP",
+  "title": "A boron compound that binds sugars",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_chem_13_2",
+      "title": "Chemistry 2e: 13.2 Equilibrium Constants",
+      "url": "https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants"
+    },
+    {
+      "id": "os_chem_8_2",
+      "title": "Chemistry 2e: 8.2 Hybrid Atomic Orbitals",
+      "url": "https://openstax.org/books/chemistry-2e/pages/8-2-hybrid-atomic-orbitals"
+    },
+    {
+      "id": "os_chem_7_4",
+      "title": "Chemistry 2e: 7.4 Formal Charges and Resonance",
+      "url": "https://openstax.org/books/chemistry-2e/pages/7-4-formal-charges-and-resonance"
+    },
+    {
+      "id": "os_chem_13_3",
+      "title": "Chemistry 2e: 13.3 Shifting Equilibria: Le Châtelier’s Principle",
+      "url": "https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle"
+    },
+    {
+      "id": "os_chem_15_3",
+      "title": "Chemistry 2e: 15.3 Coupled Equilibria",
+      "url": "https://openstax.org/books/chemistry-2e/pages/15-3-coupled-equilibria"
+    },
+    {
+      "id": "os_chem_13_4",
+      "title": "Chemistry 2e: 13.4 Equilibrium Calculations",
+      "url": "https://openstax.org/books/chemistry-2e/pages/13-4-equilibrium-calculations"
+    },
+    {
+      "id": "os_org_20_3",
+      "title": "Organic Chemistry: 20.3 Biological Acids and the Henderson–Hasselbalch Equation",
+      "url": "https://openstax.org/books/organic-chemistry/pages/20-3-biological-acids-and-the-henderson-hasselbalch-equation"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A boronic acid, RB(OH)₂, has a boron atom with only three bonds. In water it can accept a hydroxide ion and become the anion RB(OH)₃⁻, in which boron has four bonds. For the compound studied here the change can be written RB(OH)₂ + H₂O ⇌ RB(OH)₃⁻ + H⁺, with a pKa of 8.8. The anion reacts reversibly with two neighboring OH groups of a sugar. Two molecules of water leave, and a ring forms that contains the boron and two oxygen atoms of the sugar. The product keeps its negative charge. The uncharged acid binds sugars so weakly that this can be neglected."
+    },
+    {
+      "kind": "text",
+      "text": "Researchers hoped to use this chemistry to follow glucose without an enzyme. They dissolved a small amount of the boronic acid in a strong buffer at pH 7.4 and added one sugar at a time. Binding changes the light that the compound emits, and this gave the share of the boronic acid bound to sugar (Figure 1). The sugar was always in large excess. At a fixed pH the data fit an apparent equilibrium constant K, equal to [bound] ÷ ([unbound][sugar]), where unbound means both forms of the free boronic acid together."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Share of the boronic acid bound to sugar at pH 7.4",
+      "style": "line",
+      "x": {
+        "label": "Sugar",
+        "unit": "mM",
+        "scale": "log"
+      },
+      "y": {
+        "label": "Boronic acid bound",
+        "unit": "%",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Fructose",
+          "points": [
+            {
+              "x": 0.5,
+              "y": 9.1
+            },
+            {
+              "x": 1,
+              "y": 16.7
+            },
+            {
+              "x": 2,
+              "y": 28.6
+            },
+            {
+              "x": 5,
+              "y": 50.0
+            },
+            {
+              "x": 10,
+              "y": 66.7
+            },
+            {
+              "x": 20,
+              "y": 80.0
+            },
+            {
+              "x": 50,
+              "y": 90.9
+            },
+            {
+              "x": 100,
+              "y": 95.2
+            },
+            {
+              "x": 200,
+              "y": 97.6
+            }
+          ]
+        },
+        {
+          "name": "Glucose",
+          "points": [
+            {
+              "x": 5,
+              "y": 2.4
+            },
+            {
+              "x": 10,
+              "y": 4.8
+            },
+            {
+              "x": 20,
+              "y": 9.1
+            },
+            {
+              "x": 50,
+              "y": 20.0
+            },
+            {
+              "x": 100,
+              "y": 33.3
+            },
+            {
+              "x": 200,
+              "y": 50.0
+            },
+            {
+              "x": 500,
+              "y": 71.4
+            },
+            {
+              "x": 1000,
+              "y": 83.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The boronic acid was then attached at many points to a soft gel. The gel swelled when it took up fixed charges of one sign, since these repel one another and draw in water along with counterions. At pH 7.4 a disk of the gel swelled when glucose was added and shrank again when the glucose was washed out. The swelling followed the share of boron in the bound form."
+    },
+    {
+      "kind": "text",
+      "text": "The authors see two obstacles. The gel responds to other sugars, and its response depends on pH, which varies in body fluids. They suggest attaching an electron-withdrawing group to the ring beside the boron, which would lower the pKa."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.sugar_binding_boron.q1",
+      "topic": "chemical_equilibrium",
+      "subtopic": "Equilibrium constant from half-binding",
+      "needs_passage": true,
+      "prompt": "What is the apparent K for glucose at pH 7.4?",
+      "options": {
+        "a": "0.005 M⁻¹",
+        "b": "0.2 M⁻¹",
+        "c": "5 M⁻¹",
+        "d": "200 M⁻¹"
+      },
+      "key": "c",
+      "hint": "At what concentration is half of the boronic acid bound? What does K equal at that point?",
+      "explanation": "When half is bound, [bound] = [unbound], so K = 1 ÷ [sugar]. For glucose Figure 1 reaches 50% at 200 mM, or 0.200 M, which gives K = 5 M⁻¹. Leaving the concentration in millimolar gives 0.005, which has the unit mM⁻¹. The value of 200 M⁻¹ belongs to fructose, which reaches 50% at 5 mM.",
+      "sources": [
+        "os_chem_13_2"
+      ]
+    },
+    {
+      "id": "cp.p.sugar_binding_boron.q2",
+      "topic": "covalent_bonding",
+      "subtopic": "Hybridization and formal charge of boron",
+      "needs_passage": false,
+      "prompt": "In RB(OH)₂, boron forms three single bonds and has no lone pair. In RB(OH)₃⁻ it forms four single bonds. How do its hybridization and formal charge change when the anion forms?",
+      "options": {
+        "a": "From sp² to sp³, and from 0 to −1",
+        "b": "From sp³ to sp³d, and from 0 to −1",
+        "c": "From sp² to sp³, and from +1 to 0",
+        "d": "From sp³ to sp², and from −1 to 0"
+      },
+      "key": "a",
+      "hint": "Count the regions of electron density around boron. How many valence electrons does a free boron atom have?",
+      "explanation": "Three regions of electron density mean sp², with one empty p orbital. Hydroxide donates a pair into that orbital, and four regions mean sp³. A free boron atom has three valence electrons. With three bonds its formal charge is 3 − 3 = 0, and with four it is 3 − 4 = −1. The negative charge is therefore assigned to boron, although the oxygens attract more of the electron density.",
+      "sources": [
+        "os_chem_8_2",
+        "os_chem_7_4"
+      ]
+    },
+    {
+      "id": "cp.p.sugar_binding_boron.q3",
+      "topic": "chemical_equilibrium",
+      "subtopic": "Coupled equilibria and pH",
+      "needs_passage": true,
+      "prompt": "Fructose is added to a solution of the boronic acid at pH 7.4 that contains no buffer. What happens to the pH?",
+      "options": {
+        "a": "It falls, because the OH groups of the sugar are much stronger acids than boronic acids",
+        "b": "It falls, because removing RB(OH)₃⁻ makes more RB(OH)₂ ionize",
+        "c": "It rises, because each sugar that binds releases two molecules of water",
+        "d": "It stays at 7.4, because neither the sugar nor the product takes part in the acid equilibrium"
+      },
+      "key": "b",
+      "hint": "Which of the two forms does the sugar use up? How does the first equilibrium respond?",
+      "explanation": "Fructose binds the anion, which lowers [RB(OH)₃⁻]. The equilibrium RB(OH)₂ + H₂O ⇌ RB(OH)₃⁻ + H⁺ then shifts to the right and releases H⁺, so the pH falls. The product isn't in the first equation, but it takes up a species that is. Water is the solvent, so two more molecules change nothing. This is why the measurements in the passage needed a strong buffer.",
+      "sources": [
+        "os_chem_13_3",
+        "os_chem_15_3"
+      ]
+    },
+    {
+      "id": "cp.p.sugar_binding_boron.q4",
+      "topic": "chemical_equilibrium",
+      "subtopic": "Two ligands compete for one site",
+      "needs_passage": true,
+      "prompt": "A sample at pH 7.4 contains 5.0 mM glucose and 0.050 mM fructose. What is the ratio of boronic acid bound to fructose to boronic acid bound to glucose?",
+      "options": {
+        "a": "0.010",
+        "b": "0.40",
+        "c": "2.5",
+        "d": "40"
+      },
+      "key": "b",
+      "hint": "Write K for each sugar. What do the two expressions share?",
+      "explanation": "Both sugars draw on the same unbound boronic acid, so the ratio of the products is the ratio of K × [sugar]. From the half-binding points in Figure 1, K is 200 M⁻¹ for fructose and 5 M⁻¹ for glucose. The ratio is (200 × 0.050) ÷ (5 × 5.0) = 10 ÷ 25 = 0.40. Concentrations alone give 0.010 and constants alone give 40. A hundredfold smaller amount of fructose still causes a large error.",
+      "sources": [
+        "os_chem_13_4",
+        "os_chem_13_2"
+      ]
+    },
+    {
+      "id": "cp.p.sugar_binding_boron.q5",
+      "topic": "chemical_equilibrium",
+      "subtopic": "Predicting a response at another pH",
+      "needs_passage": true,
+      "prompt": "The gel is placed in a buffer at pH 10.8 and glucose is added. Compared with its response at pH 7.4, how will it respond?",
+      "options": {
+        "a": "It will swell little, because the sugar can't bind boron that already carries OH⁻",
+        "b": "It will swell much more, because far more of its boron can bind glucose",
+        "c": "It will shrink, because binding glucose removes OH⁻ and its charge from the boron",
+        "d": "It will swell little, because nearly all of its boron is already charged"
+      },
+      "key": "d",
+      "hint": "What makes the gel swell? How much of that is there before any glucose is added at pH 10.8?",
+      "explanation": "The gel swells when it gains fixed charge. At pH 10.8, two units above the pKa of 8.8, about 99% of the boron is already RB(OH)₃⁻. Glucose does bind this anion well, but the product has the same single charge, so the total hardly changes. The idea of much more swelling counts the bound sugar instead of the charge. At pH 7.4 only about 4% is charged without sugar, which leaves room for a large increase.",
+      "sources": [
+        "os_org_20_3",
+        "os_chem_13_3"
+      ]
+    }
+  ]
+}

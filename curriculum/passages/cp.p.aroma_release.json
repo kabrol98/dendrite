@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.aroma_release",
+  "section": "CP",
+  "title": "Aroma compounds above water and oil",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_chem_10_3",
+      "title": "Chemistry 2e: 10.3 Phase Transitions",
+      "url": "https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions"
+    },
+    {
+      "id": "os_chem_10_1",
+      "title": "Chemistry 2e: 10.1 Intermolecular Forces",
+      "url": "https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces"
+    },
+    {
+      "id": "os_chem_13_2",
+      "title": "Chemistry 2e: 13.2 Equilibrium Constants",
+      "url": "https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants"
+    },
+    {
+      "id": "os_org_17_2",
+      "title": "Organic Chemistry: 17.2 Properties of Alcohols and Phenols",
+      "url": "https://openstax.org/books/organic-chemistry/pages/17-2-properties-of-alcohols-and-phenols"
+    },
+    {
+      "id": "os_chem_11_2",
+      "title": "Chemistry 2e: 11.2 Electrolytes",
+      "url": "https://openstax.org/books/chemistry-2e/pages/11-2-electrolytes"
+    },
+    {
+      "id": "os_bio_2_2",
+      "title": "Biology 2e: 2.2 Water",
+      "url": "https://openstax.org/books/biology-2e/pages/2-2-water"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "The smell of a food depends on how much of each aroma compound reaches the air above it. This amount is set partly by the compound's own tendency to evaporate and partly by how strongly the food holds it. A group compared three straight-chain alcohols that carry the OH group on carbon 1, and one ketone, 2-hexanone. The molar masses of 1-hexanol and 2-hexanone are nearly the same, 102 and 100 g/mol."
+    },
+    {
+      "kind": "text",
+      "text": "The vapor pressure of each pure liquid was measured first. Each compound was then dissolved at 1.0 mmol/L in water and, separately, in a vegetable oil. The solutions were kept in closed bottles at 25 °C until the air above them stopped changing, and a small sample of the air was analyzed (Table 1). At these low concentrations, the amount in the air was proportional to the concentration in the liquid."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Pure liquids, and air above solutions of 1.0 mmol/L, at 25 °C",
+      "columns": [
+        "Compound",
+        "Vapor pressure, pure (Pa)",
+        "In air above water (nmol/L)",
+        "In air above oil (nmol/L)"
+      ],
+      "rows": [
+        [
+          "1-Butanol",
+          "900",
+          "350",
+          "150"
+        ],
+        [
+          "1-Hexanol",
+          "110",
+          "700",
+          "20"
+        ],
+        [
+          "1-Octanol",
+          "10",
+          "1,000",
+          "3"
+        ],
+        [
+          "2-Hexanone",
+          "1,500",
+          "3,800",
+          "200"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The amount dissolved in the liquid was so much larger than the amount in the air that evaporation didn't change the concentration of the solution. None of the compounds reacts with water or oil in the time of the experiment. The oil consists almost entirely of triacylglycerols, which have ester groups but no OH groups."
+    },
+    {
+      "kind": "text",
+      "text": "When sodium chloride was added to the water to a concentration of 1 mol/L, the amount of 2-hexanone in the air above it rose from 3,800 to 5,700 nmol/L, although its concentration in the water was unchanged. Dissolved sodium chloride itself doesn't enter the air."
+    },
+    {
+      "kind": "text",
+      "text": "The authors conclude that the vapor pressure of a pure compound is a poor guide to its smell in a real food. A recipe with less fat, they add, may need a different balance of aroma compounds and not simply less of each one."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.aroma_release.q1",
+      "topic": "intermolecular_forces",
+      "subtopic": "Attractions in the liquid and in water",
+      "needs_passage": true,
+      "prompt": "Along the three alcohols, the vapor pressure of the pure liquid and the amount in the air above water change in opposite directions. What best explains both trends?",
+      "options": {
+        "a": "Longer chains attract each other more strongly in the pure liquid, but fit less well among hydrogen-bonded water molecules",
+        "b": "Longer chains move more slowly at the same temperature, which slows evaporation from the pure liquid but not from water",
+        "c": "Longer chains attract each other less strongly in the pure liquid, but hydrogen-bond more strongly to water molecules",
+        "d": "Longer chains make the OH group a weaker hydrogen-bond donor, both in the pure liquid and in water"
+      },
+      "key": "a",
+      "hint": "In each liquid, what surrounds an alcohol molecule? How does each added CH₂ group change those attractions?",
+      "explanation": "Each CH₂ group adds dispersion attractions between neighbors in the pure liquid, so the vapor pressure falls from 900 to 10 Pa in Table 1. In water the same CH₂ group gains only weak attractions, while room has to be made for it among water molecules that hydrogen-bond to one another. The longer alcohol is therefore more easily lost to the air, from 350 to 1,000 nmol/L. All values were taken at equilibrium, so speed plays no part.",
+      "sources": [
+        "os_chem_10_3",
+        "os_chem_10_1"
+      ]
+    },
+    {
+      "id": "cp.p.aroma_release.q2",
+      "topic": "chemical_equilibrium",
+      "subtopic": "Combining two equilibria",
+      "needs_passage": true,
+      "prompt": "Oil and water are shaken together with a little 1-hexanol until equilibrium is reached. What is the ratio of its concentration in the oil to its concentration in the water?",
+      "options": {
+        "a": "0.029",
+        "b": "5.5",
+        "c": "35",
+        "d": "140"
+      },
+      "key": "c",
+      "hint": "At equilibrium both liquids are also in balance with the same air. What concentration in each liquid gives the same amount in the air?",
+      "explanation": "If both liquids are in equilibrium with each other, they are in equilibrium with the same air. At equal concentrations the air above water holds 700 nmol/L and the air above oil holds 20 nmol/L (Table 1). For the air to be the same, the oil must be 700 ÷ 20 = 35 times as concentrated. The inverse, 0.029, is water to oil. Dividing the vapor pressure of the pure liquid by 20 gives 5.5, which mixes two different quantities.",
+      "sources": [
+        "os_chem_13_2",
+        "os_chem_10_3"
+      ]
+    },
+    {
+      "id": "cp.p.aroma_release.q3",
+      "topic": "alcohols",
+      "subtopic": "A second hydroxyl group",
+      "needs_passage": false,
+      "prompt": "1,6-Hexanediol has an OH group at each end of the chain. Compared with 1-hexanol, what should be found for its pure liquid and for the air above its solution in water?",
+      "options": {
+        "a": "A lower vapor pressure and more in the air above water",
+        "b": "A higher vapor pressure and more in the air above water",
+        "c": "A higher vapor pressure and less in the air above water",
+        "d": "A lower vapor pressure and less in the air above water"
+      },
+      "key": "d",
+      "hint": "What kind of attraction does the added group form, and in which of the two liquids can it form?",
+      "explanation": "A second OH group can hydrogen-bond to other diol molecules in the pure liquid, which lowers the vapor pressure. In water it can hydrogen-bond to water molecules, which holds the diol in solution. Both amounts therefore fall. Going from 1-hexanol to 1-octanol lowers the vapor pressure as well, but that change adds CH₂ groups, which water holds poorly, so the amount above water rises.",
+      "sources": [
+        "os_org_17_2",
+        "os_chem_10_1"
+      ]
+    },
+    {
+      "id": "cp.p.aroma_release.q4",
+      "topic": "ions_in_water",
+      "subtopic": "Salt and a dissolved organic compound",
+      "needs_passage": true,
+      "prompt": "Which explanation best accounts for the effect of sodium chloride on 2-hexanone?",
+      "options": {
+        "a": "The ions take the place of the ketone in the air, which forces it to leave the solution faster",
+        "b": "The ions hold water molecules around them, which leaves the solution a poorer solvent for the ketone",
+        "c": "The ions raise the vapor pressure of the water, which carries more of the ketone into the air",
+        "d": "The ions bind to the C=O group of the ketone, which makes the ketone a smaller and lighter unit"
+      },
+      "key": "b",
+      "hint": "What do dissolved ions do to the water near them, and what did the water do for the ketone?",
+      "explanation": "Na⁺ and Cl⁻ attract water molecules strongly and keep them in hydration shells. Fewer water molecules are free to make room for the ketone and hydrogen-bond to it, so more of it goes into the air at the same concentration in the water. If the ions bound the ketone, they would hold it in solution. They don't enter the air, and a dissolved salt lowers the vapor pressure of water.",
+      "sources": [
+        "os_chem_11_2",
+        "os_bio_2_2"
+      ]
+    }
+  ]
+}

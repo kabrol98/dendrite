@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.proton_in_a_crystal",
+  "section": "CP",
+  "title": "Where the proton sits in a crystal",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_org_20_2",
+      "title": "Organic Chemistry: 20.2 Structure and Properties of Carboxylic Acids",
+      "url": "https://openstax.org/books/organic-chemistry/pages/20-2-structure-and-properties-of-carboxylic-acids"
+    },
+    {
+      "id": "os_org_2_4",
+      "title": "Organic Chemistry: 2.4 Resonance",
+      "url": "https://openstax.org/books/organic-chemistry/pages/2-4-resonance"
+    },
+    {
+      "id": "os_org_20_3",
+      "title": "Organic Chemistry: 20.3 Biological Acids and the Henderson–Hasselbalch Equation",
+      "url": "https://openstax.org/books/organic-chemistry/pages/20-3-biological-acids-and-the-henderson-hasselbalch-equation"
+    },
+    {
+      "id": "os_org_2_9",
+      "title": "Organic Chemistry: 2.9 Predicting Acid–Base Reactions from pKa Values",
+      "url": "https://openstax.org/books/organic-chemistry/pages/2-9-predicting-acid-base-reactions-from-pka-values"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "When a carboxylic acid crystallizes together with a base that contains a ring nitrogen, the two often pair through a hydrogen bond. The proton may stay on the acid, in which case the solid is called a cocrystal and both partners are neutral. It may also move to the nitrogen, and then the solid is a salt. The difference matters in practice, because the two kinds of solid can differ in how they melt, store and dissolve."
+    },
+    {
+      "kind": "text",
+      "text": "X-rays are scattered by electrons, so a hydrogen atom is hard to locate with them. The carbon and oxygen atoms can be located well, and the two carbon–oxygen bond lengths of the acid group then show indirectly where the proton is. Chemists grew crystals of one acid, which has its COOH group on a benzene ring and a pKa of 4.2, with four different bases. Table 1 gives the results. The pKa values are for the protonated bases, BH⁺, in water."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Carbon–oxygen bond lengths of the same acid with four bases",
+      "columns": [
+        "Base",
+        "pKa of BH⁺",
+        "Shorter C–O (Å)",
+        "Longer C–O (Å)"
+      ],
+      "rows": [
+        [
+          "1",
+          "3.0",
+          "1.21",
+          "1.32"
+        ],
+        [
+          "2",
+          "5.2",
+          "1.22",
+          "1.31"
+        ],
+        [
+          "3",
+          "7.4",
+          "1.25",
+          "1.27"
+        ],
+        [
+          "4",
+          "9.6",
+          "1.25",
+          "1.26"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "A common rule of thumb compares the pKa values measured in water. By the simplest version, the proton should move whenever the pKa of BH⁺ is higher than that of the acid. Many chemists ask for a difference of at least 2 or 3 units before they expect a salt."
+    },
+    {
+      "kind": "text",
+      "text": "The authors point out that a crystal is not a solution. In water, both ions would be surrounded by water molecules that stabilize their charges. In the crystal each ion has only its neighbors, and these differ from one structure to the next. They expect the rule to fail most often when the two pKa values are close. They also caution that each bond length carries an uncertainty of about 0.01 Å, and that all of their crystals were studied at one temperature."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.proton_in_a_crystal.q1",
+      "topic": "carboxylic_acids",
+      "subtopic": "Recognizing a carboxylate",
+      "needs_passage": true,
+      "prompt": "With which bases did the acid form a salt?",
+      "options": {
+        "a": "Bases 3 and 4 only",
+        "b": "Base 4 only",
+        "c": "Bases 1 and 2 only",
+        "d": "Bases 2, 3 and 4"
+      },
+      "key": "a",
+      "hint": "What should happen to the two carbon–oxygen bonds once the acid loses its proton?",
+      "explanation": "A COOH group has one C=O and one C–OH bond of clearly different length. In a carboxylate the two are nearly equal. In Table 1 the difference is 0.11 and 0.09 Å with bases 1 and 2 but only 0.02 and 0.01 Å with bases 3 and 4. With base 3, 0.02 Å is within the combined uncertainty of two bonds and far from 0.09 Å. Going by pKa alone would add base 2, but its bond lengths show an intact acid.",
+      "sources": [
+        "os_org_20_2"
+      ]
+    },
+    {
+      "id": "cp.p.proton_in_a_crystal.q2",
+      "topic": "covalent_bonding",
+      "subtopic": "Resonance and equal bonds",
+      "needs_passage": false,
+      "prompt": "Why are the two carbon–oxygen bonds of a carboxylate ion equal in length?",
+      "options": {
+        "a": "The carbon becomes sp³ hybridized, so that it forms two single bonds to oxygen",
+        "b": "The ion flips between two structures so fast that only an average length is measured",
+        "c": "The negative charge repels both oxygens equally and stretches both bonds to single-bond length",
+        "d": "The ion has a single structure in which π electrons and charge are shared by both oxygens"
+      },
+      "key": "d",
+      "hint": "What do the two resonance forms of the ion stand for? Does either of them exist on its own?",
+      "explanation": "The two line structures that can be drawn for a carboxylate are equivalent, and the real ion is one hybrid of them. Each bond is between a single and a double bond, and the charge is spread over both oxygens. The ion doesn't switch back and forth. The carbon stays sp² hybridized, and the lengths lie between those of a C=O and a C–O single bond.",
+      "sources": [
+        "os_org_2_4",
+        "os_org_20_2"
+      ]
+    },
+    {
+      "id": "cp.p.proton_in_a_crystal.q3",
+      "topic": "carboxylic_acids",
+      "subtopic": "Proton transfer from pKa values",
+      "needs_passage": true,
+      "prompt": "The acid and base 2 are dissolved in water. What is the equilibrium constant for transfer of a proton from the acid to base 2?",
+      "options": {
+        "a": "0.10",
+        "b": "1.0",
+        "c": "10",
+        "d": "100"
+      },
+      "key": "c",
+      "hint": "Write the transfer as the ionization of the acid minus that of BH⁺. What happens to the two Ka values?",
+      "explanation": "Acid + B ⇌ carboxylate + BH⁺ combines the ionization of the acid with the reverse of the ionization of BH⁺. K is therefore Ka(acid) ÷ Ka(BH⁺), or 10⁻⁴·² ÷ 10⁻⁵·² = 10. In water the transfer is favored, yet Table 1 shows that the proton stayed on the acid in the crystal. The difference in pKa, 1.0, is the logarithm of K and not K itself. The value 0.10 is for the reverse reaction.",
+      "sources": [
+        "os_org_20_3",
+        "os_org_2_9"
+      ]
+    },
+    {
+      "id": "cp.p.proton_in_a_crystal.q4",
+      "topic": "carboxylic_acids",
+      "subtopic": "Testing a rule against data",
+      "needs_passage": true,
+      "prompt": "How well do the results in Table 1 agree with the simplest version of the rule, and with a stricter version that asks for a difference of at least 2 units?",
+      "options": {
+        "a": "The simplest version fails for two bases, and the stricter version fails for one",
+        "b": "The simplest version fails for one base, and the stricter version fits all four",
+        "c": "Both versions fit all four bases, because each difference is larger than 2 units",
+        "d": "The simplest version fits all four bases, and the stricter version fails for one"
+      },
+      "key": "b",
+      "hint": "Work out the pKa difference for each base. Then use the bond lengths to decide what really formed.",
+      "explanation": "The differences are −1.2, 1.0, 3.2 and 5.4 for bases 1 to 4. The simplest version predicts a salt for bases 2, 3 and 4, and the stricter one only for 3 and 4. The two C–O lengths are clearly different with bases 1 and 2, so the COOH group is intact, and nearly equal with 3 and 4, so the proton has moved. The simplest version is therefore wrong for base 2. Four crystals of one acid are too few to prove the stricter version.",
+      "sources": [
+        "os_org_20_2",
+        "os_org_2_9"
+      ]
+    }
+  ]
+}
