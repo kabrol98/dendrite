@@ -13,7 +13,7 @@ Store three layers separately. Curriculum nodes have stable IDs, aliases and sec
 
 Context builder starts at the selected concept, retrieves one-hop neighbors and ranks by relevant prior attempts, recent exposure and unresolved errors. Use up to three prior observations with IDs. If none qualify, omit personal claims. Show the reason for a recommendation and allow dismissal or correction.
 
-For factual recall, use stable cards per concept, direction and skill. For the first prototype, bring every reviewed card back: 1 day after a first independent success, then 3, 7, 14 and every 30 days, each counted from the day a due card was answered independently and correctly. An early success changes nothing. Retry misses after 3 other cards, ahead of other due reviews, and check them the next day; the spacing then restarts. For later scheduling evaluate FSRS using persisted review timestamps and ratings. Keep pending items across restarts. Avoid treating exposure, a reveal or a skipped question as success.
+For factual recall, use stable cards per concept, direction and skill. For the first prototype, bring every reviewed card back: 1 day after a first independent success, then 3, 7, 14 and every 30 days, each counted from the day a due card was answered independently and correctly. An early success changes nothing. Retry misses after 3 other cards of any kind, ahead of other due reviews, and check them the next day; the spacing then restarts. For later scheduling evaluate FSRS using persisted review timestamps and ratings. Keep pending items across restarts. Avoid treating exposure, a reveal or a skipped question as success.
 
 ## What Today suggests
 
@@ -23,63 +23,95 @@ Today shows one main suggestion. It is the first of these that applies, worked o
 2. **A practice exam to log**, from the exam's own day until she logs one missed question, says "No thanks" or two weeks pass. Only the latest exam taken counts. An exam moved to another day asks again.
 3. **Missed questions that are due**, all of them in one review across topics.
 4. **A lesson she started** and has not finished.
-5. **Fact cards that are due.** New cards alone don't count.
+5. **Today's review**, when a card of any kind is due. New cards alone don't count.
 6. **The gene expression lesson**, if she has not started it.
 7. **What follows that lesson** (`LessonNextStep`): questions on its topic, or else the operon lesson.
-8. **Any topic with new questions**, or else amino acid recall.
+8. **Any topic with new questions**, or else Recall, to pick a topic.
 
-Everything else is a short row under Quick practice. While a session is open, the rows for other sessions are left out. Finished lessons stay in Tutor.
+Today's review has its own card below when it isn't the suggestion. The other ways in are short rows: recall, questions or the tutor for one topic, and the topics used last. Lessons stay in Tutor.
 
 ## Self-rated drawings
 
-The student draws a side chain, compares it with the reference, then marks it. The saved ratings set the schedule, using the typed cards' intervals:
+The student draws a side chain or a functional group, compares it with the reference, then marks it. The saved ratings set the schedule, using the typed cards' intervals:
 
 | Rating | Comes back |
 |---|---|
 | Got it, when due | After 1, 3, 7, 14, then every 30 days |
 | Got it, early | No change |
 | Partly | The next day; intervals start over |
-| Missed it | After 3 other drawings, then the next day; intervals start over |
+| Missed it | After 3 other cards, then the next day; intervals start over |
 
-Due and missed drawings come first, then ones never drawn. When nothing is due, the student can practice all 20. Typed cards and drawings have separate queues, so neither counts towards the other's "3 others". Progress shows the latest rating of each drawing and labels it as the student's own.
+Progress shows the latest rating of each drawing and labels it as the student's own.
 
 Any other self-rated card must use the same rule: `SelfGrade.outcome` in DendriteCore, with `ReviewQueue(reviews:)`. [Fact cards](tasks/004-fact-cards.md) do.
 
-## Daily load of fact cards
+## One daily review
 
-Each day has about 30 minutes for facts (`FactSchedule.dailySeconds`). Times are guesses, not measurements: 20 seconds for a typed review, 40 for a rated one or a new typed one, and 60 for a new rated one.
+Fact cards, amino acids and functional groups share one queue, `CardSchedule`. Today, Recall, Progress, the forecast and the practice exam goals all count from it. Joining the queues changed no stored answer and no due date.
+
+| Kind | Core cards, which come up on their own | Others |
+|---|---|---|
+| Facts | 786 | Browsed, and added one by one |
+| Amino acids | All 80: 20 structures, 40 codes, 20 drawings | None |
+| Functional groups | 27 groups to name and to draw, and the 14 molecules made only of those | 8 groups and 1 molecule, in topic sessions |
+
+- A drawing waits until its name was typed right once, and a molecule until all its groups were.
+- Once she answers a card for one of the 8 other groups, that group's cards join her reviews. The other molecule joins once all its groups were named right.
+- In a molecule, one wrong or missing group makes the whole card a miss. She names each kind once, however many there are.
+- The next card is on another topic than the last one when possible.
+
+### Sessions on one topic
+
+She can practice any topic at any time. A session takes the cards that are due first, then new ones with the core ones first, then those seen longest ago. A mix takes turns between the exercises, and a card never directly follows one that gives its answer away, as far as possible.
+
+| Answer in a topic session | Effect on the daily review |
+|---|---|
+| Right, and the card was due or new | The same as in the daily review |
+| Right, and the card was not due | None |
+| Missed, due or not | Comes back after 3 other cards, then the next day; intervals start over. A card that wasn't in the reviews joins them. |
+
+An answer to a card that wasn't due doesn't use up the daily 30 minutes either.
+
+## Daily load
+
+Each day has about 30 minutes for cards (`CardSchedule.dailySeconds`). Times are guesses, not measurements:
+
+| Card | Review | New |
+|---|---|---|
+| Typed fact, name or code | 20 s | 40 s |
+| Rated fact, drawing, or groups in a molecule | 40 s | 60 s |
 
 The time is filled in this order:
 
-1. Cards missed today, and cards she added today. These are never held back, so a day can run a few minutes over.
+1. Cards missed today, and facts she added today. These are never held back, so a day can run a few minutes over.
 2. Due reviews, the most useful first: days waited divided by the card's interval, highest first. One day late matters more after 1 day than after 30. On a tie, missed cards come first.
-3. Cards she added on an earlier day.
+3. Facts she added on an earlier day.
 4. New core cards, only if nothing above is waiting. At most 25 a day, and none on a practice exam day, the day after, or in the 14 days before the MCAT.
 
 Reviews that don't fit wait for the next days, and Coming up shows them there. Their due dates and past answers never change. She can always ask for 10 more.
 
-**Order of new core cards.** Lessons she has logged come first, with their narrower topics, matched by topic or by the words in the title. The rest follow. Both parts are spread so that every content category, and so every exam section, is about equally far along whenever she stops. Within a category, topics take turns.
+**Order of new core cards.** At most one in three is a structure, until the facts run out. Amino acids and functional groups alternate. Among the facts, lessons she has logged come first, with their narrower topics, matched by topic or by the words in the title. The rest follow. Both parts are spread so that every content category, and so every exam section, is about equally far along whenever she stops. Within a category, topics take turns.
 
-**What the app promises.** `FactForecast` plays the days ahead with these rules and her rhythm over the last three weeks: how long she practices on a day, and on what share of days. It gives the number of core cards she would meet and what comes first, never fewer than she has met, and says "every core card" only when it reaches them all. Without an MCAT date the screens ask for one.
+**What the app promises.** `CardForecast` plays the days ahead with these rules and her rhythm over the last three weeks: how long she practices on a day, and on what share of days. It gives the number of core cards she would meet and what comes first, never fewer than she has met, and says "every core card" only when it reaches them all. Without an MCAT date the screens ask for one.
 
 - **Gaps:** the longest gap counts only as long as the second longest. One break changes nothing, however long, and gaps that keep coming back, such as weekdays without practice, count in full.
 - **Little data:** until there are three days with practice, full 30-minute days make up the missing ones, and the number is called a first guess.
 - **Being right:** her own rate, which starts at 85% and is fully hers after 40 answers.
 - **Wording after a break:** when a gap is four or more days longer than usual, the text says "If you pick this up again" until she has practiced on three days. This doesn't change the number.
 
-After the first week, the forecast was within 20% of what a made-up student met from the first day back after any break of 1 to 21 days, at 60% to 95% right. It is too high in three cases: a pattern whose gap has not come back yet (weekends only, for about three weeks), the start of a long break that the app cannot see coming, and weekends that are also practice exam days (by about 20%).
+The forecast is too high in three cases: a pattern whose gap has not come back yet (weekends only, for about three weeks), the start of a long break that the app cannot see coming, and weekends that are also practice exam days.
 
-**Does it fit?** Not all of it. `FactLoadTests` plays a made-up student through 77 days with the 786 core cards, 7 practice exams and 85% right:
+**Does it fit?** Not all of it. `FactLoadTests` plays a made-up student through 77 days with the 934 core cards, 7 practice exams and 85% right:
 
-| Student | Core cards met, no limit → 30 min | Average on days she studies | Longest day |
-|---|---|---|---|
-| Every day | 786 → 473 | 46 → 27 min | 66 → 33 min |
-| 7 days missed | 786 → 443 | 50 → 28 min | 229 → 33 min |
-| 9 days missed before exams | 786 → 422 | 51 → 28 min | 142 → 33 min |
-| Stops at 30 min | 483 → 471 | 27 → 27 min | 31 → 30 min |
-| Stops at 15 min | 253 → 253 | 14 → 14 min | 16 → 16 min |
+| Student | Core cards met | Of these, structures (of 148) | Average on days she studies | Longest day | Most due on one day |
+|---|---|---|---|---|---|
+| Every day | 467 | 143 | 27 min | 32 min | 63 |
+| 7 days missed | 438 | 135 | 27 min | 33 min | 66 |
+| Days missed before exams | 437 | 134 | 28 min | 33 min | 69 |
+| Stops at 30 min | 484 | 140 | 27 min | 30 min | 60 |
+| Stops at 15 min | 259 | 70 | 14 min | 16 min | 36 |
 
-"No limit" is the same schedule with `dailySeconds` lifted. Studying every day with a budget of 40 minutes meets 638, 45 meets 692 and 50 meets 769.
+Structures take a third of the new cards, so fewer facts are met than when facts had the 30 minutes to themselves: about 324 instead of 473 with daily study.
 
 ## Amino acid deck and progress
 
@@ -95,7 +127,7 @@ Goals are suggested once, when an exam is the next one and at most 14 days away.
 
 1. **Missed session questions that are due**, up to 10.
 2. **One topic to work on**, 3 new questions right, or fewer if it has fewer left. It is the first topic on [Progress's list](#what-to-work-on) that still has a new question. Topics logged as gaps from the latest exam come first, until they are [made up for](#exam-mistakes). A topic with only missed questions left is covered by goal 1.
-3. **Core fact cards that are due** and have a typed answer, up to 10. Only cards the daily 30 minutes are expected to reach by the exam are chosen.
+3. **Core fact and functional group cards that are due** and have a typed answer, up to 10. Amino acids have their own goals below. Only cards the daily 30 minutes are expected to reach by the exam are chosen.
 4. **A lesson that was started** but not finished.
 5. **Amino acid cards** missed last time or due now, up to 10, from the exercise with more of them.
 6. **Five more amino acid structures**, or codes once all structures are recalled.
@@ -109,7 +141,7 @@ No goals are made on a practice exam day or the day after. They are made on the 
 | Goal | Counts |
 |---|---|
 | Missed questions, topic | A right answer without a hint. For a topic, any question on it that was not used before the goal was made, including ones added later. A review of missed questions therefore never completes a topic goal too. |
-| Fact cards | The card typed right on its first try of the day, by the same rule as [topic labels](#which-answers-count). Not a shown answer, a rating or "I was right". |
+| Due cards | The card typed right on its first try of the day, by the same rule as [topic labels](#which-answers-count). Not a shown answer, a rating or "I was right". |
 | Amino acid cards | A right answer without help |
 | Finishing a lesson | A right answer, even with a hint, because it is about finishing |
 
@@ -117,7 +149,7 @@ No goals are made on a practice exam day or the day after. They are made on the 
 
 - It was hidden, skipped or withdrawn.
 - A question no longer needs an answer, because its key was corrected or the iPad's clock was behind when it was answered.
-- A fact card isn't due again until after the exam, because of "I was right" or a right answer too soon after the last one. A miss is different: it never makes a goal easier, so the goal stays open and says that the card comes back after the exam.
+- A card isn't due again until after the exam, because of "I was right" or a right answer too soon after the last one. A miss is different: it never makes a goal easier, so the goal stays open and says that the card comes back after the exam.
 
 If too few are left, the goal is done when the rest are right, and it says why. Until the exam day is over, such a goal opens again if something can count after all, as after Undo. If none is left, it says that and leaves the count of goals. Once the exam day is over, nothing lowers what a goal needs.
 
@@ -127,11 +159,11 @@ If an earlier exam is added, the later exam's goals are set again when its turn 
 
 ## Stronger and weaker topics
 
-Progress labels each of the 139 broad topics. `TopicStrengths` in DendriteCore works the labels out from the saved records every time. Only dismissed rewatch suggestions are stored, as a setting. A model never sets one. Narrower topics count towards their broad topic.
+Progress labels each of the 140 broad topics: the syllabus's 139 and Functional groups. `TopicStrengths` in DendriteCore works the labels out from the saved records every time. Only dismissed rewatch suggestions are stored, as a setting. A model never sets one. Narrower topics count towards their broad topic.
 
 ### Which answers count
 
-An answer counts if it was given without help, the first time that question or card came up that day. That covers study session questions, lesson questions, typed fact cards and typed amino acid cards. For a card:
+An answer counts if it was given without help, the first time that question or card came up that day. That covers study session questions, lesson questions, typed fact cards, and typed amino acid and functional group cards. For a card:
 
 - "Show answer" counts as not right, because the answer wasn't recalled.
 - At least 6 hours must have passed since it last came up, so a retry just after midnight doesn't replace a miss. This is only for cards: a question answered right never comes back, so its answer has to count.
