@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.electrostatics",
+  "category": "4C",
+  "topic": "electrostatics",
+  "title": "The place, or the charge you put there?",
+  "minutes": 8,
+  "goal": "Tell field and potential, which belong to a place, from force and energy, which depend on the charge put there, and handle negative charges safely.",
+  "mix_up": "Mixing up potential with potential energy and field with force. The mix-up hurts most with negative charges, and when high potential is taken to mean a strong field.",
+  "sources": [
+    {
+      "id": "os_phys_18_4",
+      "title": "College Physics 2e, 18.4 Electric Field: Concept of a Field Revisited",
+      "url": "https://openstax.org/books/college-physics-2e/pages/18-4-electric-field-concept-of-a-field-revisited"
+    },
+    {
+      "id": "os_phys_19_1",
+      "title": "College Physics 2e, 19.1 Electric Potential Energy: Potential Difference",
+      "url": "https://openstax.org/books/college-physics-2e/pages/19-1-electric-potential-energy-potential-difference"
+    },
+    {
+      "id": "os_phys_19_2",
+      "title": "College Physics 2e, 19.2 Electric Potential in a Uniform Electric Field",
+      "url": "https://openstax.org/books/college-physics-2e/pages/19-2-electric-potential-in-a-uniform-electric-field"
+    },
+    {
+      "id": "os_phys_19_3",
+      "title": "College Physics 2e, 19.3 Electrical Potential Due to a Point Charge",
+      "url": "https://openstax.org/books/college-physics-2e/pages/19-3-electrical-potential-due-to-a-point-charge"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.electrostatics.claim.field",
+      "text": "The electric field at a point is the force per unit of charge there. It doesn't depend on the test charge, and the force on any charge q is qE.",
+      "sources": [
+        "os_phys_18_4"
+      ]
+    },
+    {
+      "id": "lesson.electrostatics.claim.negative_force",
+      "text": "The force on a negative charge points opposite to the field.",
+      "sources": [
+        "os_phys_18_4"
+      ]
+    },
+    {
+      "id": "lesson.electrostatics.claim.potential",
+      "text": "Electric potential is potential energy per unit of charge. It doesn't depend on the charge that is put there. One volt is one joule per coulomb.",
+      "sources": [
+        "os_phys_19_1"
+      ]
+    },
+    {
+      "id": "lesson.electrostatics.claim.energy",
+      "text": "When a charge q moves through a potential difference ΔV, its potential energy changes by qΔV. If only the electric force does work, kinetic energy changes by the opposite amount.",
+      "sources": [
+        "os_phys_19_1"
+      ]
+    },
+    {
+      "id": "lesson.electrostatics.claim.slope",
+      "text": "The field points toward lower potential. Its size is how quickly the potential drops with distance.",
+      "sources": [
+        "os_phys_19_2"
+      ]
+    },
+    {
+      "id": "lesson.electrostatics.claim.point_charge",
+      "text": "Around a point charge, or outside a charged sphere, the potential falls as 1/r and the field falls as 1/r².",
+      "sources": [
+        "os_phys_19_3"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "What a place has",
+      "teach": [
+        "Charges fill the space around them with an electric field and a potential. Both belong to the place, even if nothing is there. The field is the force each coulomb would feel. The potential is the energy each coulomb would have.",
+        "Put a charge q there, and it gets a force, q × field, and an energy, q × potential. Keep the sign of q. A negative charge is pushed against the field, and it has negative energy where the potential is positive."
+      ],
+      "claims": [
+        "lesson.electrostatics.claim.field",
+        "lesson.electrostatics.claim.negative_force",
+        "lesson.electrostatics.claim.potential"
+      ],
+      "question": {
+        "id": "lesson.electrostatics.swap_in_a_negative",
+        "prompt": "A small charge of +3.0 µC at a certain point feels a force of 6.0 N to the east. It is taken away, and a small charge of −1.0 µC is put at the same point. What force does that one feel?",
+        "options": {
+          "a": "2.0 N to the east",
+          "b": "6.0 N to the west",
+          "c": "2.0 N to the west",
+          "d": "0 N, because the field went away with the first charge"
+        },
+        "key": "c",
+        "hint": "What does the first charge tell you about the place? Express it as newtons for each µC.",
+        "replies": {
+          "a": "Not quite. The size is right, because the field gives 2.0 N to each µC. Now use the sign of the new charge.",
+          "b": "Not quite. The sign is taken care of. But this charge is smaller than the first. How much force does the field give to each µC?",
+          "c": "Yes. The point has a field that gives 6.0 ÷ 3.0 = 2.0 N to each µC, eastward for positive charge. The field is the same for the new charge, which has 1 µC and a minus sign. So it feels 2.0 N to the west.",
+          "d": "Not quite. The first charge only showed that the field was there. Did it make that field, or did other charges?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Downhill for plus, uphill for minus",
+      "teach": [
+        "A change in potential energy is q × the change in potential. Think of potential as a hill. A positive charge that is let go rolls down it. A negative charge “falls” up it, because moving to higher potential lowers its energy.",
+        "If only the electric force does work, whatever potential energy is lost turns up as kinetic energy. With µC and volts, the energy comes out in µJ."
+      ],
+      "worked_example": [
+        "Two charges each move from a place at 50 V to a place at −10 V. What happens to their potential energy?",
+        "The change in potential is −10 − 50 = −60 V for both. It belongs to the places.",
+        "A charge of +3.0 µC: 3.0 × (−60) = −180 µJ. It loses energy.",
+        "A charge of −2.0 µC: −2.0 × (−60) = +120 µJ. It gains energy, so something had to push it there."
+      ],
+      "claims": [
+        "lesson.electrostatics.claim.energy",
+        "lesson.electrostatics.claim.potential"
+      ],
+      "question": {
+        "id": "lesson.electrostatics.negative_let_go",
+        "prompt": "A charge of −2.0 µC is let go from rest at a place where the potential is 30 V. Only the electric force acts on it. Later it passes a point with 60 µJ of kinetic energy. What is the potential there?",
+        "options": {
+          "a": "60 V",
+          "b": "0 V",
+          "c": "90 V",
+          "d": "30 V"
+        },
+        "key": "a",
+        "hint": "How much potential energy did it lose? Divide by the charge, sign included, to get the change in potential.",
+        "replies": {
+          "a": "Yes. It gained 60 µJ of kinetic energy, so it lost 60 µJ of potential energy. That takes a change of −60 ÷ −2.0 = +30 V, from 30 V up to 60 V. A negative charge picks up speed by going to higher potential.",
+          "b": "Not quite. The size of the change, 30 V, fits. But which way does a negative charge go when it is let go: toward lower potential or higher?",
+          "c": "Not quite. This adds the 60 to the 30. But the 60 is an energy in µJ, not volts. How many volts does it take to give this charge that much?",
+          "d": "Not quite. The potential would be the same only if its energy hadn't changed. Where did the 60 µJ come from?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "High isn't the same as steep",
+      "teach": [
+        "The field is linked to the potential, but not to how high it is. What counts is how fast the potential drops from one place to the next. The field points downhill, toward lower potential, and it is strongest where the hill is steepest.",
+        "On a high, flat plateau the field is zero. To find the field's size, divide the drop in volts by the distance."
+      ],
+      "claims": [
+        "lesson.electrostatics.claim.slope"
+      ],
+      "question": {
+        "id": "lesson.electrostatics.probe_along_a_line",
+        "scenario": "A probe measures the electric potential at marks along a straight line.",
+        "table": {
+          "columns": [
+            "Mark",
+            "Potential"
+          ],
+          "rows": [
+            [
+              "0 cm",
+              "900 V"
+            ],
+            [
+              "1 cm",
+              "900 V"
+            ],
+            [
+              "2 cm",
+              "870 V"
+            ],
+            [
+              "3 cm",
+              "790 V"
+            ],
+            [
+              "4 cm",
+              "780 V"
+            ]
+          ]
+        },
+        "prompt": "Between which two marks is the field along the line strongest?",
+        "options": {
+          "a": "Between 0 and 1 cm, where the potential is highest",
+          "b": "Between 1 and 2 cm, where the potential starts to drop",
+          "c": "Between 3 and 4 cm, where the potential is lowest",
+          "d": "Between 2 and 3 cm, where the potential drops most"
+        },
+        "key": "d",
+        "hint": "Add a column for the change from each mark to the next.",
+        "replies": {
+          "a": "Not quite. The potential is high there. But does it change at all from one mark to the next?",
+          "b": "Not quite. The drop starts here, so there is some field. How large is the drop, compared with the other gaps?",
+          "c": "Not quite. Low potential says no more about the field than high potential does. Look at differences.",
+          "d": "Yes. It falls by 80 V in that centimeter, so the average field there is 80 V ÷ 0.010 m = 8,000 V/m. From 0 to 1 cm it doesn't change, so along the line the average field is zero there, although the potential is 900 V."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Both fade, but not equally",
+      "teach": [
+        "Near a small charged sphere, both field and potential fade with distance from its center. The field falls as 1/r². The potential falls only as 1/r.",
+        "The two fit together. Far out, the hill is lower, and it is also much flatter. The field is the steepness, so it fades faster than the height does."
+      ],
+      "claims": [
+        "lesson.electrostatics.claim.point_charge",
+        "lesson.electrostatics.claim.slope"
+      ],
+      "question": {
+        "id": "lesson.electrostatics.twice_as_far_out",
+        "prompt": "At 10 cm from the center of a small charged sphere, the potential is 600 V and the field is 6,000 V/m. Nothing else is nearby. What are they at 20 cm?",
+        "options": {
+          "a": "150 V and 1,500 V/m",
+          "b": "300 V and 3,000 V/m",
+          "c": "300 V and 1,500 V/m",
+          "d": "150 V and 3,000 V/m"
+        },
+        "key": "c",
+        "hint": "The distance doubles. Find the factor for 1/r, and then the factor for 1/r².",
+        "replies": {
+          "a": "Not quite. One of these is right. This uses the same rule for both. Which of the two falls more slowly with distance?",
+          "b": "Not quite. One of these is right. This uses the same rule for both. Which of the two falls faster with distance?",
+          "c": "Yes. Twice the distance leaves half of the potential and a quarter of the field. So the potential reaches much farther out than the force would suggest.",
+          "d": "Not quite. This uses both rules, but each on the wrong quantity. Which one is the steepness of the hill, and which is its height?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Field and potential belong to the place. Force and energy also depend on the charge there.",
+    "Force = q × field, and change in energy = q × change in potential. Keep the sign of q.",
+    "Let go, a positive charge heads for lower potential and a negative charge for higher potential.",
+    "The field is the steepness of the potential, not its height.",
+    "Around a point charge, potential falls as 1/r and field as 1/r²."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.electrostatics.claim.energy",
+        "lesson.electrostatics.claim.potential"
+      ],
+      "question": {
+        "id": "lesson.electrostatics.ion_moves_in",
+        "prompt": "The inside of a resting cell is at −70 mV, taking the outside as 0 mV. One ion moves from outside to inside. Looking only at electrical energy, which ion's potential energy rises the most?",
+        "options": {
+          "a": "Ca²⁺, because it has two charges",
+          "b": "HPO₄²⁻, because it has two negative charges",
+          "c": "Na⁺, because it moves toward the negative side",
+          "d": "Cl⁻, because it has a negative charge"
+        },
+        "key": "b",
+        "hint": "Use q × change in potential for each ion. First the sign, then the size.",
+        "replies": {
+          "a": "Not quite. Two charges do make the change larger. But does a positive charge gain or lose energy when it goes to a lower potential?",
+          "b": "Yes. The potential drops by 70 mV on the way in. For a negative charge, that raises the energy, and with two charges the rise is twice that of Cl⁻. Na⁺ and Ca²⁺ lose electrical energy on the way in.",
+          "c": "Not quite. It does move toward the negative side. Is that uphill or downhill for a positive charge?",
+          "d": "Not quite. The direction is right for a negative charge. Is there another ion here for which the change is larger?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.electrostatics.claim.field",
+        "lesson.electrostatics.claim.potential",
+        "lesson.electrostatics.claim.slope"
+      ],
+      "question": {
+        "id": "lesson.electrostatics.electron_at_two_places",
+        "prompt": "Place A has a potential of 900 V and a field of 50 V/m. Place B has a potential of 100 V and a field of 4,000 V/m. An electron could be held at either place. Where is the force on it larger, and where is its potential energy higher?",
+        "options": {
+          "a": "Larger force at A, and higher energy at A",
+          "b": "Larger force at B, and higher energy at A",
+          "c": "Larger force at A, and higher energy at B",
+          "d": "Larger force at B, and higher energy at B"
+        },
+        "key": "d",
+        "hint": "Use one number of each place for the force, and the other for the energy. Remember the sign of the charge.",
+        "replies": {
+          "a": "Not quite. Both of these go by the potential alone. Which of the two numbers for a place tells you about force?",
+          "b": "Not quite. The force is right. For the energy, multiply each potential by the electron's charge, and keep the sign.",
+          "c": "Not quite. The energy is right. For the force, which number do you multiply the charge by?",
+          "d": "Yes. Force goes with the field, which is stronger at B. Energy is charge × potential. For an electron that is −900 eV at A and −100 eV at B, and −100 is higher. For a proton, the energy would be higher at A."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "4c.volt_definition",
+    "4c.electron_in_field",
+    "4c.field_vs_potential_distance",
+    "4c.equipotential_work",
+    "4c.field_inside_conductor",
+    "4c.field_line_direction"
+  ]
+}
