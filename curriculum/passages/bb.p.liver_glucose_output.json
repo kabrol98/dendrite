@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.liver_glucose_output",
+  "section": "BB",
+  "title": "What limits glucose output from liver cells",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_ap_24_2",
+      "title": "Anatomy and Physiology 2e, 24.2 Carbohydrate Metabolism",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-2-carbohydrate-metabolism"
+    },
+    {
+      "id": "os_ap_24_3",
+      "title": "Anatomy and Physiology 2e, 24.3 Lipid Metabolism",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-3-lipid-metabolism"
+    },
+    {
+      "id": "os_ap_24_5",
+      "title": "Anatomy and Physiology 2e, 24.5 Metabolic States of the Body",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-5-metabolic-states-of-the-body"
+    },
+    {
+      "id": "os_bio_37_2",
+      "title": "Biology 2e, 37.2 How Hormones Work",
+      "url": "https://openstax.org/books/biology-2e/pages/37-2-how-hormones-work"
+    },
+    {
+      "id": "os_bio_7_5",
+      "title": "Biology 2e, 7.5 Metabolism without Oxygen",
+      "url": "https://openstax.org/books/biology-2e/pages/7-5-metabolism-without-oxygen"
+    },
+    {
+      "id": "os_bio_7_7",
+      "title": "Biology 2e, 7.7 Regulation of Cellular Respiration",
+      "url": "https://openstax.org/books/biology-2e/pages/7-7-regulation-of-cellular-respiration"
+    },
+    {
+      "id": "os_chem_13_3",
+      "title": "Chemistry 2e, 13.3 Shifting Equilibria: Le Châtelier’s Principle",
+      "url": "https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle"
+    },
+    {
+      "id": "os_org_29_8",
+      "title": "Organic Chemistry, 29.8 Carbohydrate Biosynthesis: Gluconeogenesis",
+      "url": "https://openstax.org/books/organic-chemistry/pages/29-8-carbohydrate-biosynthesis-gluconeogenesis"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Between meals, the liver makes glucose from smaller molecules and releases it into the blood. Lactate enters this pathway by being oxidized to pyruvate, which is then turned into oxaloacetate and phosphoenolpyruvate. Glycerol enters further along, as dihydroxyacetone phosphate. Both routes then share the same steps to glucose. Liver cells can take up either fuel from the blood, along with amino acids such as alanine."
+    },
+    {
+      "kind": "text",
+      "text": "Researchers isolated liver cells from mice that had gone without food long enough to use up their glycogen. They gave the cells one fuel at a time and measured how much glucose appeared in the medium. Some cells also received glucagon, either alone, with compound M, or with ethanol. Liver cells oxidize ethanol quickly in the cytoplasm, and this turns much of the NAD⁺ there into NADH. The cells stayed alive and used oxygen in every trial. Table 1 shows the results."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Glucose released (µmol per gram of cells per hour)",
+      "columns": [
+        "Fuel",
+        "No addition",
+        "Glucagon",
+        "Glucagon + M",
+        "Glucagon + ethanol"
+      ],
+      "rows": [
+        [
+          "None",
+          "2",
+          "2",
+          "2",
+          "2"
+        ],
+        [
+          "Lactate",
+          "20",
+          "50",
+          "4",
+          "18"
+        ],
+        [
+          "Pyruvate",
+          "20",
+          "48",
+          "4",
+          "46"
+        ],
+        [
+          "Glycerol",
+          "24",
+          "40",
+          "40",
+          "20"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The effect of glucagon began within two minutes. It was just as strong when the cells were first treated with a drug that blocks translation, but it disappeared when they were treated with an inhibitor of protein kinase A."
+    },
+    {
+      "kind": "text",
+      "text": "In a last experiment, cells were given lactate and glucagon together with a drug that stops fatty acids from entering the mitochondria. The release of glucose fell by half, and the level of ATP in the cells also fell. When the fatty acids stored in the cells had been labeled with radioactive carbon beforehand, almost none of the label was found in the glucose made by cells without the drug."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.liver_glucose_output.q1",
+      "topic": "glucose_pathways",
+      "subtopic": "Gluconeogenesis",
+      "needs_passage": true,
+      "prompt": "Based on Table 1, which step is compound M most likely to block?",
+      "options": {
+        "a": "Glucose 6-phosphate to glucose",
+        "b": "Oxaloacetate to phosphoenolpyruvate",
+        "c": "Fructose 1,6-bisphosphate to fructose 6-phosphate",
+        "d": "Lactate to pyruvate"
+      },
+      "key": "b",
+      "hint": "Which fuels are affected by M, and where do their routes join the pathway?",
+      "explanation": "M nearly stops glucose output from lactate and pyruvate but has no effect on output from glycerol. So the blocked step comes before glycerol joins, which rules out the last steps to glucose, shared by all three fuels. It must also come after pyruvate, because cells given pyruvate directly are blocked too. Turning oxaloacetate into phosphoenolpyruvate is the only step listed that lies in this stretch.",
+      "sources": [
+        "os_org_29_8",
+        "os_ap_24_2"
+      ]
+    },
+    {
+      "id": "bb.p.liver_glucose_output.q2",
+      "topic": "glucose_pathways",
+      "subtopic": "NADH and NAD⁺ balance",
+      "needs_passage": true,
+      "prompt": "Why does ethanol lower glucose output from lactate but hardly change output from pyruvate?",
+      "options": {
+        "a": "Ethanol blocks the step that turns pyruvate into oxaloacetate",
+        "b": "Ethanol is turned into pyruvate, which competes with lactate for enzymes",
+        "c": "Oxidizing lactate to pyruvate needs NAD⁺, which ethanol has used up",
+        "d": "Oxidizing ethanol uses oxygen, which the cells need to take up lactate"
+      },
+      "key": "c",
+      "hint": "What does the first step for lactate require that pyruvate doesn't need?",
+      "explanation": "Lactate must be oxidized to pyruvate, and that step passes electrons to NAD⁺. Ethanol leaves the cytoplasm with much NADH and little NAD⁺, which holds lactate back. Pyruvate has already passed this step, so its output stays near 46. If ethanol blocked the step from pyruvate to oxaloacetate, output from both fuels would fall. Output from glycerol falls too, which fits, because glycerol must also be oxidized on its way in.",
+      "sources": [
+        "os_bio_7_5",
+        "os_chem_13_3"
+      ]
+    },
+    {
+      "id": "bb.p.liver_glucose_output.q3",
+      "topic": "metabolic_regulation",
+      "subtopic": "Glucagon and the liver",
+      "needs_passage": true,
+      "prompt": "How does glucagon most likely raise glucose output in these cells?",
+      "options": {
+        "a": "Glucagon opens channels that let more lactate and pyruvate into the cells",
+        "b": "Glucagon binds to enzymes of the pathway and activates them directly",
+        "c": "A receptor enters the nucleus and turns on genes for new enzymes",
+        "d": "A kinase adds phosphate to enzymes that the cells already contain"
+      },
+      "key": "d",
+      "hint": "How fast is the effect, and which two drugs were tested against it?",
+      "explanation": "The effect starts within two minutes and doesn't need translation, so no new enzymes are being made. It does need protein kinase A, which is switched on by cyclic AMP after glucagon binds its receptor on the cell surface. The kinase adds phosphate to existing enzymes and changes their activity. Glucagon is a peptide and stays outside the cell, so it can't bind the enzymes itself. If it only let in more lactate and pyruvate, it would not raise output from glycerol.",
+      "sources": [
+        "os_bio_37_2",
+        "os_ap_24_5"
+      ]
+    },
+    {
+      "id": "bb.p.liver_glucose_output.q4",
+      "topic": "fuel_integration",
+      "subtopic": "Fuels that support glucose synthesis",
+      "needs_passage": true,
+      "prompt": "What role do fatty acids most likely play in the cells given lactate and glucagon?",
+      "options": {
+        "a": "Their oxidation supplies ATP, which the steps from lactate to glucose use up",
+        "b": "Their transport into mitochondria carries lactate in along with them",
+        "c": "Their breakdown supplies glycerol, which replaces lactate as the fuel",
+        "d": "Their carbon atoms make up most of the glucose that the cells release"
+      },
+      "key": "a",
+      "hint": "Where did the radioactive carbon go, and what else fell when the drug was given?",
+      "explanation": "Making glucose from lactate costs ATP. When fatty acids can't be burned, ATP falls and glucose output drops by half. The label shows that they don't supply the carbon: almost none of it reached glucose. That makes sense, because their breakdown gives acetyl CoA, whose two carbons match the two released as CO₂ in the citric acid cycle. So fatty acids power the pathway, while lactate provides its carbon.",
+      "sources": [
+        "os_ap_24_3",
+        "os_org_29_8"
+      ]
+    },
+    {
+      "id": "bb.p.liver_glucose_output.q5",
+      "topic": "metabolic_regulation",
+      "subtopic": "Muscle and liver glycogen",
+      "needs_passage": false,
+      "prompt": "Muscle stores more glycogen than the liver does. Why can't muscle release this store into the blood as glucose?",
+      "options": {
+        "a": "Muscle lacks the enzyme that removes the phosphate from glucose 6-phosphate",
+        "b": "Muscle turns its glycogen into fatty acids before its cells can release it",
+        "c": "Muscle glycogen is built from a sugar that other tissues are unable to use",
+        "d": "Muscle lacks the enzyme that breaks the bonds between glucose units in glycogen"
+      },
+      "key": "a",
+      "hint": "In what form does a glucose unit leave glycogen? Can that form cross the cell membrane?",
+      "explanation": "Glycogen breakdown gives glucose 1-phosphate, which becomes glucose 6-phosphate. The charged phosphate keeps this molecule inside the cell. The liver has glucose 6-phosphatase, which removes the phosphate so that glucose can leave. Muscle does not, so it uses its glycogen for its own needs. Muscle does break its glycogen down, as it must when it contracts hard.",
+      "sources": [
+        "os_bio_7_7",
+        "os_ap_24_2"
+      ]
+    }
+  ]
+}

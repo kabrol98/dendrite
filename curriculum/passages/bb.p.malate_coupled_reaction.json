@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.malate_coupled_reaction",
+  "section": "BB",
+  "title": "Pulling an unfavorable reaction forward",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_bio_6_5",
+      "title": "Biology 2e, 6.5 Enzymes",
+      "url": "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
+    },
+    {
+      "id": "os_bio_7_3",
+      "title": "Biology 2e, 7.3 Oxidation of Pyruvate and the Citric Acid Cycle",
+      "url": "https://openstax.org/books/biology-2e/pages/7-3-oxidation-of-pyruvate-and-the-citric-acid-cycle"
+    },
+    {
+      "id": "os_chem_13_3",
+      "title": "Chemistry 2e, 13.3 Shifting Equilibria: Le Châtelier’s Principle",
+      "url": "https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle"
+    },
+    {
+      "id": "os_chem_16_4",
+      "title": "Chemistry 2e, 16.4 Free Energy",
+      "url": "https://openstax.org/books/chemistry-2e/pages/16-4-free-energy"
+    },
+    {
+      "id": "os_org_29_7",
+      "title": "Organic Chemistry, 29.7 The Citric Acid Cycle",
+      "url": "https://openstax.org/books/organic-chemistry/pages/29-7-the-citric-acid-cycle"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "In the last step of the citric acid cycle, malate dehydrogenase (MDH) catalyzes the reaction malate + NAD⁺ ⇌ oxaloacetate + NADH + H⁺. In the first step of the next turn, citrate synthase (CS) joins oxaloacetate to the acetyl group of acetyl CoA, producing citrate and free CoA. The second reaction has a large, negative ΔG°′."
+    },
+    {
+      "kind": "text",
+      "text": "Researchers followed both reactions in a test tube. NADH absorbs ultraviolet light at 340 nm but NAD⁺ does not, so the absorbance at this wavelength shows how much NADH has formed. None of the other compounds absorb there, and neither enzyme was present in an amount large enough to affect the reading."
+    },
+    {
+      "kind": "text",
+      "text": "Each tube held 10 mM malate and 1 mM NAD⁺ in a strong buffer at pH 7.0 and 25 °C. In tube 1, MDH was added at time zero. Tube 2 was the same, but it also held CS and 100 µM acetyl CoA from the start. Figure 1 shows the concentration of NADH in both tubes. In a repeat of tube 1 with twice as much MDH, NADH reached the same final level in about half the time."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "NADH formed with MDH alone and with MDH, CS and acetyl CoA",
+      "style": "line",
+      "x": {
+        "label": "Time",
+        "unit": "min",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "NADH",
+        "unit": "µM",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Tube 1: MDH",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0.5,
+              "y": 7.6
+            },
+            {
+              "x": 1,
+              "y": 9.6
+            },
+            {
+              "x": 2,
+              "y": 10
+            },
+            {
+              "x": 4,
+              "y": 10
+            },
+            {
+              "x": 6,
+              "y": 10
+            },
+            {
+              "x": 8,
+              "y": 10
+            },
+            {
+              "x": 10,
+              "y": 10
+            }
+          ]
+        },
+        {
+          "name": "Tube 2: MDH and CS",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0.5,
+              "y": 8
+            },
+            {
+              "x": 1,
+              "y": 14
+            },
+            {
+              "x": 2,
+              "y": 26
+            },
+            {
+              "x": 4,
+              "y": 50
+            },
+            {
+              "x": 6,
+              "y": 74
+            },
+            {
+              "x": 8,
+              "y": 96
+            },
+            {
+              "x": 10,
+              "y": 101
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "At the end of the run, the researchers measured the other compounds in tube 2. They found almost no acetyl CoA, about 100 µM citrate and about 1 µM oxaloacetate. Most of the malate and NAD⁺ had not reacted in either tube. MDH was still active in both tubes at 10 minutes, as shown by a further rise in NADH when more malate was added."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.malate_coupled_reaction.q1",
+      "topic": "bioenergetics",
+      "subtopic": "Equilibrium constants",
+      "needs_passage": true,
+      "prompt": "Using tube 1, what is the approximate equilibrium constant of the MDH reaction at pH 7.0, leaving H⁺ out of the expression?",
+      "options": {
+        "a": "1 × 10⁻⁸",
+        "b": "1 × 10⁻⁵",
+        "c": "1 × 10⁻³",
+        "d": "1 × 10⁻²"
+      },
+      "key": "b",
+      "hint": "How much oxaloacetate forms along with each NADH? Put every concentration in the same unit.",
+      "explanation": "NADH levels off at 10 µM in Figure 1, and one oxaloacetate forms with each NADH, so both are 1 × 10⁻⁵ M. Malate stays near 1 × 10⁻² M and NAD⁺ near 1 × 10⁻³ M. The constant is (10⁻⁵ × 10⁻⁵) ÷ (10⁻² × 10⁻³) = 10⁻¹⁰ ÷ 10⁻⁵ = 1 × 10⁻⁵. Counting only one of the two products in the numerator would give 1.",
+      "sources": [
+        "os_chem_16_4",
+        "os_org_29_7"
+      ]
+    },
+    {
+      "id": "bb.p.malate_coupled_reaction.q2",
+      "topic": "citric_acid_cycle",
+      "subtopic": "Coupled steps",
+      "needs_passage": true,
+      "prompt": "Why does tube 2 make about ten times as much NADH as tube 1?",
+      "options": {
+        "a": "CS keeps removing oxaloacetate, so the MDH reaction keeps moving forward",
+        "b": "CS makes the standard free energy change of the MDH reaction more negative",
+        "c": "CS joins acetyl groups to oxaloacetate in a step that also releases NADH",
+        "d": "CS speeds up the MDH reaction, so it gets closer to the same end point"
+      },
+      "key": "a",
+      "hint": "Which compound do the two reactions share?",
+      "explanation": "Tube 1 stops when its products are high enough for the forward and reverse reactions to balance. In tube 2, CS turns oxaloacetate into citrate, so its level stays low, the balance isn't reached, and malate keeps being oxidized. CS can't change the standard free energy of another reaction. Extra speed isn't the reason either, since doubling MDH left the final level of NADH the same. Making citrate releases CoA, not NADH.",
+      "sources": [
+        "os_chem_13_3",
+        "os_bio_7_3"
+      ]
+    },
+    {
+      "id": "bb.p.malate_coupled_reaction.q3",
+      "topic": "citric_acid_cycle",
+      "subtopic": "Limiting reactants",
+      "needs_passage": true,
+      "prompt": "If tube 2 had started with 200 µM acetyl CoA instead of 100 µM, about how much NADH should it contain when the reaction stops?",
+      "options": {
+        "a": "50 µM",
+        "b": "100 µM",
+        "c": "200 µM",
+        "d": "1,000 µM"
+      },
+      "key": "c",
+      "hint": "What had nearly run out at the end of the run with tube 2?",
+      "explanation": "In tube 2, NADH stopped rising when the acetyl CoA was used up. Each acetyl group removes one oxaloacetate, and one NADH forms with each oxaloacetate. So 100 µM acetyl CoA gave about 100 µM NADH, and 200 µM should give about 200 µM. An answer of 1,000 µM would mean using all the NAD⁺, but most of the NAD⁺ would still be there when the acetyl CoA ran out.",
+      "sources": [
+        "os_bio_7_3"
+      ]
+    },
+    {
+      "id": "bb.p.malate_coupled_reaction.q4",
+      "topic": "bioenergetics",
+      "subtopic": "pH and equilibrium",
+      "needs_passage": true,
+      "prompt": "The experiment with MDH alone is repeated at pH 8.0. If the enzyme works well at both pH values, about what level should NADH reach? (√10 ≈ 3.2)",
+      "options": {
+        "a": "3 µM",
+        "b": "10 µM",
+        "c": "32 µM",
+        "d": "100 µM"
+      },
+      "key": "c",
+      "hint": "H⁺ is a product. How does its concentration change from pH 7.0 to pH 8.0, and what must the other two products do?",
+      "explanation": "At pH 8.0, H⁺ is ten times lower than at pH 7.0. For the full expression, which includes H⁺, to keep the same value, the product of the NADH and oxaloacetate levels must be ten times higher. The two rise together, so each goes up by √10, from 10 to about 32 µM. An answer of 100 µM gives the whole tenfold increase to NADH alone.",
+      "sources": [
+        "os_chem_13_3"
+      ]
+    },
+    {
+      "id": "bb.p.malate_coupled_reaction.q5",
+      "topic": "enzymes",
+      "subtopic": "Experimental controls",
+      "needs_passage": true,
+      "prompt": "Which extra tube would best test whether the added NADH in tube 2 was made by MDH and not by something in the CS sample?",
+      "options": {
+        "a": "Malate, NAD⁺, MDH and CS, with no acetyl CoA",
+        "b": "Malate, NAD⁺, CS and acetyl CoA, with no MDH",
+        "c": "Malate, MDH, CS and acetyl CoA, with no NAD⁺",
+        "d": "Malate, NAD⁺ and MDH, with extra oxaloacetate"
+      },
+      "key": "b",
+      "hint": "To test whether something is needed, what should be left out?",
+      "explanation": "If MDH makes all the NADH, a tube with everything except MDH should show none. If the CS sample held another enzyme that makes NADH, NADH would still appear. Without NAD⁺, no NADH could form from any source, so that tube can't tell the two apart. Leaving out acetyl CoA stops CS from removing oxaloacetate but keeps MDH in the tube.",
+      "sources": [
+        "os_bio_6_5"
+      ]
+    }
+  ]
+}
