@@ -490,8 +490,8 @@ final class GapSession {
     /// Records what the page shows, or what it is about to show. False if that could not be saved.
     private func markSeen(in step: Step? = nil, item: Int? = nil) -> Bool {
         let seen: [String] = switch step ?? place.step {
-        case .mixUp, .fix: material.missed.map(\.id)
-        case .review: material.missed.prefix((item ?? place.item) + 1).map(\.id)
+        case .mixUp, .fix: material.missed.shownIDs(study)
+        case .review: Array(material.missed.prefix((item ?? place.item) + 1)).shownIDs(study)
         case .lesson, .questions, .end: []
         }
         let today = study.now(), new = seen.filter { id in study.discussed.last(id).map { $0.localDay != today.localDay } ?? true }

@@ -192,7 +192,7 @@ public struct SessionScreen: Sendable {
     }
 
     /// Two prompts with the same wording repeat each other, whatever their case and punctuation.
-    private static func wording(_ text: String) -> String { comparable(text).lowercased() }
+    static func wording(_ text: String) -> String { comparable(text).lowercased() }
 
     /// What two texts are compared by, so that ones that look the same count as the same.
     static func comparable(_ text: String) -> String {
@@ -207,11 +207,11 @@ public struct SessionScreen: Sendable {
 
     private static func checkID(_ index: Int) -> String { "q\(index + 1)" }
 
-    /// Every source must match a returned page. One bad source rejects the lot.
+    /// The sources that match a returned page. Any other is left out, so only pages that were really found are ever shown. `nil` if none is left.
     private static func match(_ written: [WrittenSource], _ pages: Set<URL>) -> [SessionSource]? {
         var sources: [SessionSource] = []
         for source in written {
-            guard let url = SourcePolicy.canonical(source.url), pages.contains(url) else { return nil }
+            guard let url = SourcePolicy.canonical(source.url), pages.contains(url) else { continue }
             if !sources.contains(where: { $0.url == url }) {
                 sources.append(SessionSource(title: SourcePolicy.siteName(url), url: url))
             }

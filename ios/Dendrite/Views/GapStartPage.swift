@@ -211,7 +211,7 @@ struct GapSharedSheet: View {
                         Text("\(item.isCard ? "Card" : "Question") · \(index + 1) of \(material.missed.count)").eyebrow()
                         StudyText(item.prompt)
                         ForEach(item.options, id: \.self) { StudyText("• " + $0).font(.subheadline) }
-                        line("You \(item.isCard ? "typed" : "chose")", item.chosen ?? (item.sawAnswer ? "You asked to see the answer" : "Only that you missed it"))
+                        line(item.isCard ? "Your answer" : "You chose", item.chosen ?? (item.sawAnswer ? "You asked to see the answer" : "Only that you missed it"))
                         if !item.answer.isEmpty { line("Right answer", item.answer) }
                         line("Explanation", item.explanation)
                         if let idea = item.idea { line("Idea", idea) }

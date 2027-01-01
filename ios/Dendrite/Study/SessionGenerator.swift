@@ -58,7 +58,7 @@ struct SessionGenerator: Sendable {
         let (review, reviewPages): (SessionReview, _) = try await send(.review(SessionScreen.reviewQuestions(agreed)), model: model)
         let (questions, rejected) = SessionScreen.approved(agreed, by: review, returned: reviewPages)
         try require(questions.count, for: request.length)
-        return StudySession(request: request, questions: Array(questions.prefix(request.length.questions)), dropped: dropped + rejected)
+        return StudySession(request: request, questions: request.pick(questions), dropped: dropped + rejected)
     }
 
     private func require(_ kept: Int, for length: SessionLength) throws {

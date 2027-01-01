@@ -121,6 +121,27 @@ import Testing
         #expect(!session.questions.flatMap(\.sources).contains { $0.url.absoluteString.contains("invented") || $0.url.host() == "example.invalid" })
     }
 
+    /// A draft in subtopic order used to lose its last subtopic. How many questions the bank has on each stays on the iPad.
+    @Test func theSessionReachesEverySubtopicAndTheCountsAreNotSent() async throws {
+        let (h, app) = await signedIn(), syllabus = try StarterBank.demo().syllabus
+        let plain = try #require(SessionRequest(topicID: "circuits", syllabus: syllabus, length: .five)), names = plain.subtopics
+        #expect(names.count == 3)
+        var number = 0
+        h.provider.editDraft = edit("questions", first: 8) { $0["subtopic"] = names[number / 3 % 3]; number += 1 }
+        #expect(try await app.makeSession(plain) { _ in }.questions.map(\.subtopic) == [0, 1, 2, 0, 1].map { names[$0] })
+        let bank = BankSnapshot(questions: (1...2).compactMap { n in
+            BankQuestion(topicID: "circuits", origin: .generated, content: SessionQuestion(
+                id: "old\(n)", subtopic: names[0], prompt: "Old \(n)?", options: ["a", "b", "c", "d"].map { SessionOption(id: $0, text: $0) }, keyID: "a", hint: "h", explanation: "e",
+                sources: [SessionSource(title: "S", url: URL(string: MockProvider.sessionPage)!)]))
+        })
+        #expect(bank.questions.count == 2)
+        number = 0
+        let request = try #require(SessionRequest(topicID: "circuits", syllabus: syllabus, bank: bank, length: .five)), before = h.requests("/responses").count
+        #expect(try await app.makeSession(request) { _ in }.questions.map(\.subtopic) == [1, 2, 1, 2, 0].map { names[$0] })
+        let input = try #require((body(h.requests("/responses")[before])["input"] as? [[String: String]])?.first?["content"])
+        #expect(try Set(#require(JSONSerialization.jsonObject(with: Data(input.utf8)) as? [String: Any]).keys) == ["topic_id", "topic", "subtopics", "facts", "existing", "question_count"])
+    }
+
     /// The fake starts at question 2 here, because the bank holds one prompt.
     @Test func aQuestionTheBankHasIsLeftOut() async throws {
         let (_, app) = await signedIn()

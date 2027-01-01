@@ -217,6 +217,12 @@ func loadEquations() throws -> EquationDeck { try EquationDeck(curriculumFile("e
     }
 
     /// Pasted text of any length is not worth reading.
+    @Test func herNumberIsShownWithItsUnit() {
+        let speed = NumberAnswer(value: 3, unit: "m/s")
+        #expect(speed.withUnit("12") == "12 m/s" && speed.withUnit("3 x 10^8") == "3 x 10^8 m/s" && speed.withUnit("12 m/s") == "12 m/s" && speed.withUnit("12m/s") == "12m/s")
+        #expect(NumberAnswer(value: 3, unit: "").withUnit("12") == "12")
+    }
+
     @Test func aVeryLongTextIsNotRead() {
         let three = NumberAnswer(value: 3, unit: "")
         #expect(three.read(String(repeating: "0", count: 300) + "3") == .unclear)

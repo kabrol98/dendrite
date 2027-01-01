@@ -10,7 +10,7 @@ It then starts one batch when the app opens or returns, ChatGPT connects, a sess
 
 | Number | Value |
 |---|---|
-| Questions in a batch | Up to 5, at least 3 |
+| Questions in a batch | Up to 5, at least 3, [spread over the subtopics](002-study-sessions.md#pipeline). Spare good ones are not kept. |
 | Batches | 4 in any 24 hours, so at most 20 questions and 12 generation requests |
 | Kept in a topic | 15. A batch starts only at 10 or fewer, so it never overshoots. |
 | Running low | Fewer than 5 unused. The topic then gets a batch even above 15. |

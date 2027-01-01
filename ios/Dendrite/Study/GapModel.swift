@@ -133,7 +133,7 @@ final class GapModel {
         let left = practice.bank.standing(standing.id, at: study.now()), new = min(left.unused, GapSession.newQuestions)
         if standing.strength == .needsWork {
             let items = MissedItems(study: study, bank: practice.bank, lessons: guided.lessons, ideas: ideas)
-            return left.unused + left.due > 0 && standing.missed.contains { items.item($0) != nil } ? Offer(kind: .work, standing: standing, newQuestions: new) : nil
+            return left.unused + left.due > 0 && items.missed(standing).contains { items.item($0) != nil } ? Offer(kind: .work, standing: standing, newQuestions: new) : nil
         }
         return standing.strength == .notEnough && standing.examMistakes > 0 && new > 0 ? Offer(kind: .check, standing: standing, newQuestions: new) : nil
     }
@@ -145,7 +145,7 @@ final class GapModel {
     /// Whether there is something to go over, also once today's answers changed the label.
     func canStart(_ topicID: String) -> Bool {
         let items = MissedItems(study: study, bank: practice.bank, lessons: guided.lessons, ideas: ideas)
-        return standing(topicID)?.missed.contains { items.item($0) != nil } ?? false
+        return standing(topicID).map { items.missed($0).contains { items.item($0) != nil } } ?? false
     }
 
     /// For a topic's own page and Progress.
@@ -164,7 +164,7 @@ final class GapModel {
     /// What the session would be about, and what would be shared. `nil` if nothing that was missed can be shown.
     func material(_ topicID: String) -> GapMaterial? {
         guard let standing = standing(topicID) else { return nil }
-        let missed = MissedItems(study: study, bank: practice.bank, lessons: guided.lessons, ideas: ideas).inOrder(standing.missed)
+        let items = MissedItems(study: study, bank: practice.bank, lessons: guided.lessons, ideas: ideas), missed = items.inOrder(items.missed(standing))
         return missed.isEmpty ? nil : GapMaterial(topicID: topicID, topic: standing.topic.name, missed: missed, examReasons: standing.examReasons.map(\.title), lesson: guided.lesson(on: topicID).map(GapMaterial.Lesson.init))
     }
 
@@ -181,7 +181,7 @@ final class GapModel {
     /// What "See exactly what's sent" shows. It holds right answers, so the items are recorded as gone over first. `nil` if that could not
     /// be saved, or while a study session is open that can ask one of them.
     func shown(_ material: GapMaterial) -> GapShown? {
-        guard study.generation == generation, blocking == nil, practice.goOver(material.missed.map(\.id)) else { return nil }
+        guard study.generation == generation, blocking == nil, practice.goOver(material.missed.shownIDs(study)) else { return nil }
         return GapShown(material: material, request: firstRequest(material))
     }
 
@@ -193,7 +193,7 @@ final class GapModel {
         guard study.generation == generation, isReady, blocking == nil, !practice.isInTimedSection, !material.missed.isEmpty else { return false }
         // First, so that nothing is shared or shown that could come back today as if it were fresh.
         let shown = way == .tutor ? material.missed : way == .alone ? Array(material.missed.prefix(1)) : []
-        if !shown.isEmpty, !practice.goOver(shown.map(\.id)) { return false }
+        if !shown.isEmpty, !practice.goOver(shown.shownIDs(study)) { return false }
         let before = standing(material.topicID)?.answers
         let place = GapSession.Place(
             id: PracticeSession.newGapID(UUID().uuidString), material: material, rightBefore: before?.correct ?? 0, answeredBefore: before?.total ?? 0, started: today,

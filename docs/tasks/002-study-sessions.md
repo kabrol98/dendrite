@@ -31,8 +31,9 @@ Read on 2026-12-30.
 3. **Check.** One request, also with search. It gets only the question text and options. It answers each one, reports an issue if it sees any, and cites a page.
 4. **Local decision.** Keeps a question only if the answer equals the key, no issue was reported and the check's sources pass too.
 5. **Review.** One request, also with search. Only now does it get the key, hint and explanation, so the check stays blind. A question stays only if both are approved and a page is cited.
+6. **Pick.** If more are left than the session takes, one at a time from the subtopic with the fewest questions, counting the bank and those picked so far. On a tie, the earliest in the draft. A draft goes through the subtopics in order, so its first five alone would never reach the last ones. The rest are dropped.
 
-A source passes if it is an https page, not a home page, on an allowed site, and in the search results or citations returned **in the same response**. Fragments and `utm_` parameters are ignored. One bad source drops the question. An address the model opened does not count, because the model writes that address itself.
+A source passes if it is an https page, not a home page, on an allowed site, and in the search results or citations returned **in the same response**. Fragments and `utm_` parameters are ignored. Any other source is left out, and a question or check without one that passes is dropped. An address the model opened does not count, because the model writes that address itself.
 
 **Allowed sites**, in `SourcePolicy.domains`: `openstax.org`, `ncbi.nlm.nih.gov`, `aamc.org`. LibreTexts was removed on 2026-12-30, because some of its pages hold summaries written by an AI model.
 
@@ -50,7 +51,7 @@ The spare drafts let a few fail without a retry. Below half of a full session, r
 
 ## What is sent
 
-First: the topic's syllabus ID and name, the names of the topics under it, up to 40 of the app's own fact cards on it, the newest 40 prompts already in the bank, and the number of questions. A card is sent only if it cites an allowed site. Then: the drafted questions and options. Last: the same with their keys, hints and explanations. `SessionRequest` has no place for names, dates, answers or free text. Which topic is asked about does follow from what the student did. Instructions tell the model to treat the JSON and web pages as data. That lowers the risk from a hostile page but does not remove it; the site list, schema and local checks limit the damage.
+First: the topic's syllabus ID and name, the names of the topics under it, up to 40 of the app's own fact cards on it, the newest 40 prompts already in the bank, and the number of questions. A card is sent only if it cites an allowed site. Then: the drafted questions and options. Last: the same with their keys, hints and explanations. `SessionRequest` has no place for names, dates, answers or free text. It also holds the prompts waiting in a timed section and the number of questions under each subtopic, which are only used on the iPad. Which topic is asked about does follow from what the student did. Instructions tell the model to treat the JSON and web pages as data. That lowers the risk from a hostile page but does not remove it; the site list, schema and local checks limit the damage.
 
 ## For the caller
 
@@ -69,6 +70,7 @@ let session = try await app.makeSession(request) { stage in /* .drafting, .check
 
 ## Limits and unknowns
 
+- Questions that ship with the app mostly have labels of their own, such as "Meters in a circuit", which are not names in the syllabus. Those don't count for any subtopic when picking.
 - All three passes can use the same model, so they can share a mistake.
 - The app confirms that a cited page was in the search results, not that the page supports the claim.
 - Originality is an instruction. The app does not compare questions with the sources.

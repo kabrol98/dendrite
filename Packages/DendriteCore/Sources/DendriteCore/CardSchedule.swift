@@ -211,6 +211,20 @@ public struct CardSchedule: Sendable {
     /// Started, and no longer core. It keeps coming up, but doesn't count as a core card.
     public func isKept(_ card: FactCard) -> Bool { card.wasCore && !card.isCore && seen.contains(card.id) }
 
+    /// Equation and pathway cards on a topic that she last rated "Missed it", the latest last. They have no typed answer, so topic labels
+    /// leave them out. As for those, a rating counts only if she hadn't seen the answer that day.
+    public func ratedMissed(topicID: String) -> [String] {
+        var (last, missed) = ([String: StudyMoment](), [String]())
+        for review in record.reviews {
+            guard let card = card(review.cardID), card.isDrill, !card.isTyped, card.topicID == topicID, isScheduled(card) else { continue }
+            defer { last[card.id] = review.moment }
+            guard last[card.id].map({ TopicStrengths.isLaterDay(review.moment, than: $0) }) ?? true, !isHeld(card.id, at: review.moment) else { continue }
+            missed.removeAll { $0 == card.id }
+            if review.response == .rated(.missed) { missed.append(card.id) }
+        }
+        return missed.suffix(TopicStrengths.latest)
+    }
+
     /// Facts with a mark, the latest first. A hidden card is listed as hidden only.
     public func cards(marked mark: FactMark) -> [RecallCard] {
         let marks = record.marks[mark] ?? [:]

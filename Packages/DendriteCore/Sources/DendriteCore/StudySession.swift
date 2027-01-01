@@ -30,11 +30,13 @@ public struct SessionRequest: Hashable, Sendable {
     /// Also in the bank, but waiting in a timed section. Never sent, and only compared with the drafts here.
     public let held: [String]
     public let length: SessionLength
+    /// How many questions the bank has under each subtopic's name. Never sent, and only used in `pick`.
+    private let counts: [String: Int]
 
     /// `nil` unless `topicID` is a broad topic. Cards without a page on an allowed site are left out.
-    public init?(topicID: String, syllabus: Syllabus, cards: [FactCard] = [], existing: [String] = [], held: [String] = [], length: SessionLength) {
+    public init?(topicID: String, syllabus: Syllabus, cards: [FactCard] = [], existing: [String] = [], held: [String] = [], counts: [String: Int] = [:], length: SessionLength) {
         guard let entry = syllabus.topics.first(where: { $0.id == topicID && $0.parentID == nil }) else { return nil }
-        (self.topicID, topic, self.existing, self.held, self.length) = (topicID, entry.name, existing, held, length)
+        (self.topicID, topic, self.existing, self.held, self.counts, self.length) = (topicID, entry.name, existing, held, counts, length)
         subtopics = syllabus.topics.filter { $0.id != topicID && syllabus.broadTopic(of: $0.id)?.id == topicID }.map(\.name)
         facts = cards.filter { $0.sources.contains { SourcePolicy.canonical($0.url.absoluteString) != nil } }
             .prefix(Self.maximumFacts).map { Fact(question: $0.prompt, answer: $0.answer, explanation: $0.explanation) }
@@ -45,7 +47,21 @@ public struct SessionRequest: Hashable, Sendable {
         let all = bank.questions.filter { $0.topicID == topicID && $0.passageID == nil }
         self.init(
             topicID: topicID, syllabus: syllabus, cards: cards, existing: all.filter { !bank.heldQuestionIDs.contains($0.id) }.map(\.content.prompt),
-            held: all.filter { bank.heldQuestionIDs.contains($0.id) }.map(\.content.prompt), length: length)
+            held: all.filter { bank.heldQuestionIDs.contains($0.id) }.map(\.content.prompt),
+            counts: Dictionary(all.filter { !$0.isRetired }.map { (SessionScreen.wording($0.content.subtopic), 1) }, uniquingKeysWith: +), length: length)
+    }
+
+    /// As many as the session takes. Each time one from the subtopic with the fewest questions, in the bank and picked so far, or else the
+    /// earliest: a draft goes through the subtopics in order, so its first ones alone would never reach the last subtopics.
+    public func pick(_ questions: [SessionQuestion]) -> [SessionQuestion] {
+        var (left, picked, counts) = (questions, [SessionQuestion](), counts)
+        func count(_ question: SessionQuestion) -> Int { counts[SessionScreen.wording(question.subtopic)] ?? 0 }
+        while picked.count < length.questions, let next = left.indices.min(by: { (count(left[$0]), $0) < (count(left[$1]), $1) }) {
+            let question = left.remove(at: next)
+            counts[SessionScreen.wording(question.subtopic), default: 0] += 1
+            picked.append(question)
+        }
+        return picked
     }
 }
 
