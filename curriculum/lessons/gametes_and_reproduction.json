@@ -85,8 +85,8 @@
       "kind": "concept",
       "title": "A running supply, and a stored one",
       "teach": [
-        "The testis keeps stem cells all through adult life. Each time one divides, one of the two new cells can stay a stem cell and the other can go on toward sperm. So the supply is topped up from puberty onward.",
-        "The ovary does its part early. Before birth, its stem cells have divided and turned into cells that have begun meiosis. Then those cells stop, partway through the first division, and wait for years. After birth they are used up, and new ones are rarely or never added."
+        "The testis keeps stem cells all through adult life. Each time one divides, one of the two new cells can stay a stem cell. The other can go on toward sperm: its line copies its DNA, goes through both divisions of meiosis and matures. The whole trip takes about two months.",
+        "The ovary does its part early. Before birth, its stem cells have divided and turned into cells that have begun meiosis. Then those cells stop, in prophase of the first division, and wait for years. After birth, their number only falls."
       ],
       "claims": [
         "lesson.gametes_and_reproduction.claim.sperm_supply",
@@ -94,7 +94,7 @@
       ],
       "question": {
         "id": "lesson.gametes_and_reproduction.drug_on_copying_cells",
-        "prompt": "For a few days, an adult animal gets a drug that kills only cells that are copying their DNA. Which cells does the drug kill directly?",
+        "prompt": "Samples of an adult testis and an adult ovary get a drug that kills only cells that are copying their DNA. Which of these cells does the drug kill directly?",
         "options": {
           "a": "The waiting egg cells, but not the stem cells of the testis",
           "b": "Dividing stem cells of the testis, but not waiting egg cells",
@@ -116,7 +116,7 @@
       "title": "What is in the egg cell at release?",
       "teach": [
         "Two divisions do two different jobs. Meiosis I separates the chromosome pairs, so the number of chromosomes is halved. Meiosis II separates the two chromatids of each chromosome.",
-        "Shortly before ovulation, the egg cell finishes meiosis I and goes on to the middle of meiosis II. There it stops again. So the cell that leaves the ovary has done the first job and not the second."
+        "Shortly before ovulation, the egg cell finishes meiosis I and goes on to metaphase of meiosis II. There it stops again. So the cell that leaves the ovary has done the first job and not the second."
       ],
       "worked_example": [
         "Human body cells have 46 chromosomes, in 23 pairs. Follow one egg cell.",
@@ -141,7 +141,7 @@
         "hint": "An X has two halves joined near the middle. Which division would pull those two halves apart?",
         "replies": {
           "a": "Not quite. Pairs do sit side by side in meiosis I. But that division ended shortly before this cell was released. What is left to separate?",
-          "b": "Not quite. In a finished gamete, each chromosome is a single strand of DNA and its proteins, not an X. Which division is still to come?",
+          "b": "Not quite. In a finished gamete, each chromosome is a single chromatid, not an X. Which division is still to come?",
           "c": "Not quite. It has been copied, but only once. When does that happen in an egg cell, and is there another round between the two divisions?",
           "d": "Yes. The pairs have parted, so only one member of each is here. Its two halves are chromatids, and they stay joined because meiosis II is stopped partway. In the sperm on its way, they have already parted."
         }
@@ -151,8 +151,8 @@
       "kind": "data",
       "title": "The sperm sets off the last step",
       "teach": [
-        "The egg cell waits in meiosis II until a sperm enters. Only then do the chromatids part. If no sperm comes, the cell breaks down without ever finishing.",
-        "Each division leaves a mark. It is very uneven: one cell keeps nearly all the cytoplasm, and the other is a tiny polar body. So counting polar bodies tells you which divisions are over. Some polar bodies break down early, but fresh ones can be seen under a microscope."
+        "The egg cell waits in meiosis II until a sperm enters. Only then do the chromatids part.",
+        "Each division leaves a mark. It is very uneven: one cell keeps nearly all the cytoplasm, and the other is a tiny polar body. So fresh polar bodies tell you which divisions are over. Take it here that they stay whole and don't divide, though in real samples some do divide or break down."
       ],
       "claims": [
         "lesson.gametes_and_reproduction.claim.finish",
@@ -160,7 +160,7 @@
         "lesson.gametes_and_reproduction.claim.uneven"
       ],
       "question": {
-        "id": "lesson.gametes_and_reproduction.never_mated",
+        "id": "lesson.gametes_and_reproduction.after_the_sperm",
         "scenario": "Three egg cells from animals of one species are studied while their polar bodies are still fresh. In this species, egg cells are released at the same stage as in humans.",
         "table": {
           "columns": [
@@ -186,20 +186,20 @@
             ]
           ]
         },
-        "prompt": "Which cell is most likely to come from an animal that ovulated a few hours ago and has never mated?",
+        "prompt": "Sperm are added to a dish of newly released egg cells, and most are fertilized normally. A few hours later, which cell in the table would most of them match?",
         "options": {
           "a": "Cell 1",
           "b": "Cell 2",
           "c": "Cell 3",
           "d": "Either cell 2 or cell 3"
         },
-        "key": "b",
-        "hint": "How many divisions are finished at ovulation? What would it take to finish the next one?",
+        "key": "c",
+        "hint": "How many divisions are finished at release? What does a sperm's entry add?",
         "replies": {
-          "a": "Not quite. No polar body means that no division is finished. Where would you find an egg cell at that stage, in the tube or in the ovary?",
-          "b": "Yes. One polar body shows that meiosis I is over. Meiosis II isn't, because no sperm has entered. Cell 1 is still in its first division, and cell 3 has finished both, so a sperm has probably reached it.",
-          "c": "Not quite. Two polar bodies mean that both divisions are finished. What has to happen before the second one can finish?",
-          "d": "Not quite. One of these fits. For the other, ask what made it go on from metaphase of meiosis II."
+          "a": "Not quite. No polar body means that no division is finished. How many were finished before these cells were released?",
+          "b": "Not quite. One polar body means that one division is finished. What does a sperm's entry set off?",
+          "c": "Yes. These cells were released with meiosis I finished. A sperm's entry sets off the end of meiosis II. That leaves a second polar body, and one chromatid for each pair.",
+          "d": "Not quite. These two differ by one whole division. Does a sperm's entry change how many are finished?"
         }
       }
     },
@@ -208,7 +208,7 @@
       "title": "The polar body holds what the egg doesn't",
       "teach": [
         "Why split so unevenly? The egg supplies nearly all the cytoplasm for the first days of the embryo, so the division keeps it in one cell. The polar body is mainly a way to get rid of spare chromosomes.",
-        "That makes it a kind of mirror. When a pair parts in meiosis I, one member goes to the egg cell and the other to the polar body. So whatever you find in the first polar body is what the egg cell doesn't have."
+        "That makes it a kind of mirror. When a pair parts in meiosis I, one member goes to the egg cell and the other to the polar body. So, crossing over aside, what you find in the first polar body is what the egg cell doesn't have."
       ],
       "claims": [
         "lesson.gametes_and_reproduction.claim.uneven",
@@ -224,7 +224,7 @@
           "d": "Neither, because both copies of the gene have been lost"
         },
         "key": "c",
-        "hint": "Each copied chromosome has two matching chromatids. Where did the chromosome with G go?",
+        "hint": "With no crossing over, both chromatids of a copied chromosome carry the same allele. Where did the chromosome with G go?",
         "replies": {
           "a": "Not quite. The two cells came from one division, so this is tempting. But does each pair's division give both cells the same member?",
           "b": "Not quite. It was random before the division. Now you can see where one member went. What does that leave?",
@@ -238,7 +238,7 @@
     "Testis stem cells keep dividing. Egg cells enter meiosis before birth and wait.",
     "The egg cell is released after meiosis I, stopped in meiosis II. Its chromosomes still have two chromatids each.",
     "A sperm's entry makes it finish. The second polar body is the sign.",
-    "The first polar body holds the chromosomes that the egg cell doesn't."
+    "Crossing over aside, the first polar body holds what the egg cell doesn't."
   ],
   "transfer": [
     {
@@ -260,8 +260,8 @@
         "replies": {
           "a": "Not quite. Two weeks is about how long a follicle's last growth takes in one cycle. Was the egg cell inside it already in meiosis?",
           "b": "Not quite. Puberty starts sperm production, and egg cells begin to be released. But is that when either of these two cells entered meiosis?",
-          "c": "Not quite. This fits one of them. Is the other made from a stored supply, or from one that is topped up?",
-          "d": "Yes. The egg cell entered meiosis before its owner was born, and it waited. The sperm came from a stem cell that divided this year, and the whole trip takes about 64 days. The two cells meet after very different journeys."
+          "c": "Not quite. One of these organs works from a stored supply, and the other keeps topping its supply up. Would a cell from each have waited that long?",
+          "d": "Yes. The egg cell entered meiosis before its owner was born, and it waited. The sperm came from a stem cell that divided this year, and its line finished both divisions within weeks. The two cells meet after very different journeys."
         }
       }
     },
@@ -293,8 +293,6 @@
     }
   ],
   "next_cards": [
-    "2c.oocyte_pauses",
-    "2c.sperm_vs_egg_yield",
     "2c.fertilization_site",
     "2c.sperm_enzyme_cap",
     "2c.one_sperm_only",

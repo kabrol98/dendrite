@@ -5,11 +5,11 @@
   "category": "2B",
   "topic": "bacterial_growth",
   "title": "Is the culture speeding up?",
-  "minutes": 8,
+  "minutes": 9,
   "goal": "Read cell counts from a bacterial culture and say how fast the cells are dividing, and why a count rises or stays flat.",
   "mix_up": "Thinking that a steeper rise means that each cell divides faster, and that a flat count means that nothing is happening.",
   "conventions": [
-    "“Doubling time” here is how long the whole population takes to double. If no cells die, that is also the average time between a cell's divisions.",
+    "“Doubling time” here is how long the whole population takes to double. Take it that all the growing cells in one culture divide at about the same pace.",
     "Real cultures grow less evenly than these."
   ],
   "sources": [
@@ -171,14 +171,14 @@
         "options": {
           "a": "About 17 minutes",
           "b": "About 34 minutes",
-          "c": "45 minutes",
+          "c": "About 45 minutes",
           "d": "About 68 minutes"
         },
         "key": "c",
         "hint": "How many times larger is it? How many doublings does that take?",
         "replies": {
           "a": "Not quite. 135 ÷ 8 is about 17. The culture did become 8 times larger, but did that take 8 doublings?",
-          "b": "Not quite. This shares the time among 4 doublings. Count again: 2, 4, 8. How many steps is that?",
+          "b": "Not quite. This shares the time among 4 doublings. Did you count the starting number as one of them?",
           "c": "Yes. 400,000 ÷ 50,000 = 8, and 8 = 2 × 2 × 2, so there were 3 doublings. 135 ÷ 3 = 45 minutes. Check it forward: 50, 100, 200, then 400 thousand.",
           "d": "Not quite. This shares the time between 2 doublings, which would make the culture only 4 times larger. How much larger did it get?"
         }
@@ -219,7 +219,7 @@
       "kind": "data",
       "title": "What a flat line can hide",
       "teach": [
-        "No flask can feed a doubling culture forever. Nutrients run down and waste builds up, so division slows and more cells die. When as many die as are formed, the count of living cells stays level. This is the stationary phase.",
+        "While a culture doubles steadily, it is in the log phase. But no flask can feed it forever. Nutrients run down and waste builds up, so division slows and more cells die. When as many die as are formed, the count of living cells stays level. This is the stationary phase.",
         "So a count can be flat for two quite different reasons. In the lag phase, almost no cells are being added. In the stationary phase, cells are added and lost in equal numbers. The living count alone can't tell you which one you have."
       ],
       "claims": [
@@ -260,7 +260,7 @@
         "replies": {
           "a": "Not quite. That would leave both columns the same. Did the total change?",
           "b": "Not quite. If cells only died, what would happen to the living count? Compare it at the two times.",
-          "c": "Not quite. New cells would explain the larger total. But then what should the living count have done?",
+          "c": "Not quite. If cells formed and none died, what would the living count have done? Compare it at the two times.",
           "d": "Yes. The total rose by 0.6 billion, so that many new cells formed. The living count stayed at 4.0 billion, so just as many cells must have died. The flat line hides both."
         }
       }
@@ -281,10 +281,10 @@
       ],
       "question": {
         "id": "lesson.bacterial_growth.the_dripping_tank",
-        "scenario": "Fresh broth drips into a tank of bacteria day and night. The mixed contents run out at the same rate, so the volume stays the same. For a week, the tank holds a steady 2 billion cells per mL.",
+        "scenario": "Fresh, sterile broth drips into a tank of bacteria day and night. The mixed contents run out at the same rate, so the volume stays the same. For a week, the tank holds a steady 2 billion living cells per mL.",
         "prompt": "What are the bacteria in the tank doing?",
         "options": {
-          "a": "Dividing just fast enough to replace the cells that leave",
+          "a": "Dividing just fast enough to replace the cells that are lost",
           "b": "Resting, because a flat count means that division has stopped",
           "c": "Dying as fast as they divide, because their food has run out",
           "d": "Dividing faster each day, because fresh broth keeps coming"
@@ -292,7 +292,7 @@
         "key": "a",
         "hint": "If the cells stopped dividing, what would the outflow do to the count?",
         "replies": {
-          "a": "Yes. Cells are washed out all the time, so a steady count means that new ones are formed at the same rate. Fresh broth keeps them growing. The count is flat, but this isn't the stationary phase of a closed flask.",
+          "a": "Yes. Cells are washed out all the time, and a few may die. So a steady count means that new ones form at the same rate. Fresh broth keeps them growing. The count is flat, but this isn't the stationary phase of a closed flask.",
           "b": "Not quite. Suppose that they did rest. The outflow would still carry cells away. What would happen to the count over the week?",
           "c": "Not quite. That happens in a closed flask. What is different about the food here, and where do the missing cells go?",
           "d": "Not quite. Fresh broth does keep them dividing. If they sped up each day while the outflow stayed the same, what would the count do?"
@@ -306,13 +306,13 @@
       ],
       "question": {
         "id": "lesson.bacterial_growth.drug_on_two_flasks",
-        "scenario": "A drug kills bacteria only while they are building new cell wall. Two flasks hold the same strain. Flask 1 has few cells and is in the log phase. Flask 2 has 1,000 times as many, and its closed broth has held a flat count for hours.",
-        "prompt": "The same dose goes into each flask. Where does the drug kill the larger share of the cells in the next hour?",
+        "scenario": "A drug kills bacteria only while they are building new cell wall. Two flasks hold the same strain. Flask 1 has few cells and is in the log phase. Flask 2 has 1,000 times as many and is in the stationary phase, where division has slowed.",
+        "prompt": "The drug is brought to the same concentration in both. Where does it kill the larger share of the cells in the next hour?",
         "options": {
           "a": "In flask 2, because more cells means more targets",
           "b": "In flask 2, because those cells are already weak",
           "c": "In flask 1, because more of its cells are building wall",
-          "d": "In both the same, because the strain and dose are the same"
+          "d": "In both the same, because the strain and concentration are the same"
         },
         "key": "c",
         "hint": "In which flask is a larger share of the cells growing and splitting?",

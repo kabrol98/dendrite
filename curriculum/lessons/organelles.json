@@ -57,7 +57,7 @@
     },
     {
       "id": "lesson.organelles.claim.no_address",
-      "text": "A protein with no signal sequence stays in the cytosol.",
+      "text": "A protein with no signal sequence usually stays in the cytosol.",
       "sources": [
         "wp_targeting",
         "lt_wong"
@@ -108,7 +108,7 @@
       "title": "The address is in the protein",
       "teach": [
         "Nearly every protein starts the same way, on a ribosome in the cytosol. What happens next depends on the protein's own amino acids. A certain stretch of them can work as an address.",
-        "Other proteins in the cell bind that stretch and bring the protein to the matching organelle. If a protein has no address, nothing binds it and nothing carries it. It just stays where it was made."
+        "Other proteins in the cell bind that stretch and bring the protein to the matching organelle. Without an address, a protein usually isn't carried anywhere. It just stays where it was made."
       ],
       "claims": [
         "lesson.organelles.claim.address",
@@ -116,21 +116,21 @@
         "lesson.organelles.claim.no_address"
       ],
       "question": {
-        "id": "lesson.organelles.address_cut_off",
-        "prompt": "An enzyme that repairs DNA is too large to drift through the nuclear pores by itself. Researchers cut off its address but leave its repair part working. Where will new copies of it collect?",
+        "id": "lesson.organelles.covered_address",
+        "prompt": "A large finished protein sits in the cytosol. It has an address for the nucleus, but a small molecule covers it. Then the small molecule comes off, and the protein isn't damaged. What happens to the protein next?",
         "options": {
-          "a": "In the nucleus, because that is where the DNA is",
-          "b": "In the rough ER, because it handles lost proteins",
-          "c": "In the cytosol, because nothing carries it any further",
-          "d": "Outside the cell, because the cell doesn't need it"
+          "a": "It goes to the rough ER, because that is where addresses are read",
+          "b": "It stays there, because it has to be made again to be moved",
+          "c": "It goes to the nucleus, because a transport protein can bind it",
+          "d": "It goes to the nucleus, because DNA pulls in what it needs"
         },
         "key": "c",
-        "hint": "What normally happens when a transport protein finds the address? Now take that step away.",
+        "hint": "What could reach the address only after the small molecule came off?",
         "replies": {
-          "a": "Not quite. The enzyme's work is there, but DNA doesn't reach out and bring it in. What did the missing part use to do?",
-          "b": "Not quite. The ER isn't a stop for proteins without an address. Entering it takes an address too. Where was this enzyme made?",
-          "c": "Yes. It is made in the cytosol, and no transport protein can bind it. It could still repair DNA if it got there. Being able to do a job and being taken to it are separate things.",
-          "d": "Not quite. Leaving the cell is a journey as well, and a protein needs the right address to start it. What happens to a protein with no address at all?"
+          "a": "Not quite. The rough ER takes proteins with an address of its own. Does this protein have that one?",
+          "b": "Not quite. Making it again would give the same protein. Was the address destroyed, or only covered?",
+          "c": "Yes. The address was there all along, but nothing could bind it. Now a transport protein can, and it takes the protein in. An address works only if it can be read.",
+          "d": "Not quite. DNA doesn't reach out into the cytosol. What does the moving, and what does it have to find on the protein?"
         }
       }
     },
@@ -256,21 +256,21 @@
           "d": "Row 4"
         },
         "key": "d",
-        "hint": "“Enough” means that adding S is all it takes. Which row changes a protein by adding S and nothing else?",
+        "hint": "“Enough” means that S works without the rest of M. Which result tests that?",
         "replies": {
           "a": "Not quite. This row shows where M normally goes. But M has many other stretches besides S. How would you rule those out?",
           "b": "Not quite. This is real evidence, but for a different claim. It shows that M fails without S. Would S work for a protein that isn't M?",
           "c": "Not quite. This row matters as a comparison: it shows that C doesn't go to mitochondria by itself. What happens once S is added?",
-          "d": "Yes. C normally stays in the cytosol, as row 3 shows. The only change was adding S, and now C goes to mitochondria. Row 2 shows that S is needed, which is a different claim."
+          "d": "Yes. C normally stays in the cytosol, as row 3 shows. The only change was adding S, and now C goes to mitochondria. Row 2 asks a different question: whether M needs S."
         }
       }
     }
   ],
   "summary": [
-    "Nearly every protein starts on a ribosome in the cytosol. With no address, it stays there.",
+    "Nearly every protein starts on a ribosome in the cytosol. With no address, it usually stays there.",
     "An ER address is read early and brings the ribosome along. That route leads to membranes, lysosomes and the outside.",
     "Proteins for the nucleus, mitochondria and peroxisomes are finished in the cytosol and then go straight in.",
-    "Removing an address shows that it is needed. Adding it to another protein shows that it is enough."
+    "Removing an address tests whether it is needed. Adding it to another protein tests whether it is enough."
   ],
   "transfer": [
     {
@@ -294,7 +294,7 @@
           "a": "Yes. The address brings the ribosome to the ER, and the protein is threaded in as it is made. From there, vesicles can carry it through the Golgi and release it outside.",
           "b": "Not quite. This would move the protein, but through the nuclear pores. Does that route lead out of the cell?",
           "c": "Not quite. More ribosomes might make more of the protein. But where would all of it collect? The problem here is the route.",
-          "d": "Not quite. That would change where the protein is made, and it would then be inside a mitochondrion. Which organelle starts the route to the outside?"
+          "d": "Not quite. Even if the protein were made inside a mitochondrion, it would still be in the wrong place. Which organelle starts the route to the outside?"
         }
       }
     },

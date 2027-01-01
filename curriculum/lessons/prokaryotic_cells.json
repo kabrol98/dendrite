@@ -5,12 +5,13 @@
   "category": "2B",
   "topic": "prokaryotic_cells",
   "title": "No organelles, so where does the work happen?",
-  "minutes": 8,
+  "minutes": 9,
   "goal": "Say where a bacterium does a job that a eukaryotic cell does in an organelle, and predict what stops when that place is damaged.",
   "mix_up": "Thinking that a bacterium can't do a job, such as respiration with oxygen, because it lacks the organelle for it.",
   "conventions": [
     "“Organelle” here means a compartment wrapped in its own membrane. By that meaning, a ribosome isn't one.",
-    "The examples are typical bacteria. Some species have extra compartments, and a few drive their flagella with Na⁺ instead of H⁺."
+    "The examples are typical bacteria. Some species have extra compartments, and a few drive their flagella with Na⁺ instead of H⁺.",
+    "“H⁺ difference” means everything that drives H⁺ into the cell: the difference in concentration, and the voltage across the membrane."
   ],
   "sources": [
     {
@@ -118,8 +119,8 @@
         "key": "c",
         "hint": "For each one, ask whether a bacterium keeps it inside or attached to a membrane.",
         "replies": {
-          "a": "Not quite. You are right about the DNA. Were you picturing ribosomes attached to an ER? Think about where a bacterium's ribosomes are.",
-          "b": "Not quite. You are right about the ribosomes. Is there a membrane around a bacterium's DNA that would take it away?",
+          "a": "Not quite. Were you picturing ribosomes attached to an ER? Think about where a bacterium's ribosomes are.",
+          "b": "Not quite. Is there a membrane around a bacterium's DNA that would take it away?",
           "c": "Yes. Neither is enclosed in a membrane. The DNA lies in the nucleoid, and the ribosomes are in the cytoplasm. A nucleus is a container for DNA, and a cell can have the contents without the container.",
           "d": "Not quite. A bacterium grows and divides, so it must copy genes and make proteins. Which molecules does it need for that, and where are they?"
         }
@@ -129,7 +130,7 @@
       "kind": "concept",
       "title": "One membrane, many jobs",
       "teach": [
-        "Some work does need a membrane. In respiration with oxygen, a chain of proteins pumps H⁺ across a membrane. The H⁺ then flows back through ATP synthase, and the flow drives the making of ATP. That works only if something keeps the H⁺ on one side.",
+        "Some work does need a membrane. In respiration with oxygen, electrons pass along a chain of proteins to oxygen, and the chain pumps H⁺ across a membrane. The H⁺ then flows back through ATP synthase, and the flow drives the making of ATP. That works only if something keeps the H⁺ on one side.",
         "In your cells, that membrane is the inner one of the mitochondria. A bacterium has the same kind of chain in its plasma membrane. The H⁺ collects just outside the cell, and flows back in."
       ],
       "claims": [
@@ -148,8 +149,8 @@
         "key": "b",
         "hint": "Oxygen lets the chain run. What does the chain move, and to which side of which membrane?",
         "replies": {
-          "a": "Not quite. You have the right process. But do bacteria have mitochondria? Find the membrane that does this job here.",
-          "b": "Yes. Oxygen accepts the electrons, so the chain starts to run and pumps H⁺ outward. The plasma membrane is the boundary of the cell, so the H⁺ ends up in the water. In your cells it would stay inside the mitochondria.",
+          "a": "Not quite. Do bacteria have mitochondria? Ask which membrane they do have, and what it could do with oxygen.",
+          "b": "Yes. Oxygen accepts the electrons, so the chain runs and pumps H⁺ out into the water. Once the oxygen is used up, the H⁺ drifts back in. In your cells, the H⁺ would go into the space between a mitochondrion's two membranes.",
           "c": "Not quite. ATP synthase does sit in that membrane. But which way does H⁺ flow through it when it makes ATP?",
           "d": "Not quite. Oxygen just dissolving in water doesn't make it acidic. What changes inside the bacteria once they can use oxygen?"
         }
@@ -222,7 +223,7 @@
             ],
             [
               "Treatment 1",
-              "Almost none",
+              "None",
               "Large",
               "Yes"
             ],
@@ -242,11 +243,11 @@
           "d": "It can run on either one, as long as one is present"
         },
         "key": "c",
-        "hint": "Find two rows that differ in only one of the first two columns. What happens to swimming?",
+        "hint": "Compare each treatment with the untreated cells. Which change goes along with a change in swimming?",
         "replies": {
           "a": "Not quite. Look at treatment 2. The cells have plenty of ATP there. Do they swim?",
           "b": "Not quite. Treatment 1 tests this. Which of the two is missing there, and do the cells still swim?",
-          "c": "Yes. With almost no ATP, the cells still swim. With plenty of ATP but no H⁺ difference, they stop. So the motor is driven by the flow of H⁺. A cilium on one of your cells is different: it runs on ATP.",
+          "c": "Yes. With no ATP, the cells still swim. With plenty of ATP but no H⁺ difference, they stop. So the motor is driven by the flow of H⁺. A cilium on one of your cells is different: it runs on ATP.",
           "d": "Not quite. That would fit treatment 1. But in treatment 2, one of them is still present. What happens?"
         }
       }
@@ -286,26 +287,25 @@
     },
     {
       "claims": [
-        "lesson.prokaryotic_cells.claim.proton_flow",
         "lesson.prokaryotic_cells.claim.flagellum",
-        "lesson.prokaryotic_cells.claim.chain_place"
+        "lesson.prokaryotic_cells.claim.proton_flow"
       ],
       "question": {
-        "id": "lesson.prokaryotic_cells.leaky_membrane",
-        "prompt": "A compound makes the plasma membrane of a bacterium leak H⁺ freely. The bacterium swims and lives by respiration with oxygen. What happens in the first seconds?",
+        "id": "lesson.prokaryotic_cells.acid_restarts_swimming",
+        "prompt": "Bacteria run out of fuel, and the H⁺ difference across their membrane fades until they stop swimming. A little acid is then added to the water, and they swim again for a short time. What best explains this?",
         "options": {
-          "a": "It slows down, and it makes less ATP by respiration",
-          "b": "It slows down, and it makes ATP as fast as before",
-          "c": "It swims as before, and it makes less ATP by respiration",
-          "d": "It swims and makes ATP as before, as it has no mitochondria"
+          "a": "H⁺ flows in through the motor from the more acidic water",
+          "b": "The acid is a fuel, so the cells make ATP for the motor",
+          "c": "H⁺ flows out through the motor into the more acidic water",
+          "d": "The acid makes the water thinner, so swimming is easier"
         },
         "key": "a",
-        "hint": "What is lost when H⁺ leaks back by itself? Which machines were using it?",
+        "hint": "What turns this motor? What does the acid change on one side of the membrane?",
         "replies": {
-          "a": "Yes. The leak lets H⁺ back in without passing through the motor or ATP synthase, so both lose what drives them. One membrane does the work of several organelles, so one leak stops several jobs.",
-          "b": "Not quite. The motor does lose its H⁺ flow. What else in this membrane depends on the same flow?",
-          "c": "Not quite. ATP synthase does lose its H⁺ flow. Is there stored ATP that could keep the flagellum turning? Recall what turns it.",
-          "d": "Not quite. It has no mitochondria, but it does respire. Which membrane does that work here?"
+          "a": "Yes. The acid puts more H⁺ outside than inside, so H⁺ flows in through the motor again. The motor doesn't need the chain itself, only the difference that the chain normally builds. As the H⁺ evens out, the cells stop.",
+          "b": "Not quite. Recall the two treatments in the last step. Was ATP what the motor ran on?",
+          "c": "Not quite. Which side has more H⁺ once the acid is in the water? Which way will H⁺ move?",
+          "d": "Not quite. Nothing here suggests that. Think about what acid adds to the water, and what the motor runs on."
         }
       }
     }

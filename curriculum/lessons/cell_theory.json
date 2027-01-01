@@ -4,13 +4,13 @@
   "id": "lesson.cell_theory",
   "category": "2B",
   "topic": "cell_theory",
-  "title": "Why can't I see it?",
+  "title": "What does cell theory claim, and could you check it?",
   "minutes": 9,
-  "goal": "Work out what is hiding a part of a cell from view, and choose the change that would reveal it.",
+  "goal": "State the three claims of the cell theory, and work out what is hiding a cell or its parts from view.",
   "mix_up": "Thinking that turning up the magnification is the cure for anything you can't see through a microscope.",
   "conventions": [
     "“Resolving distance” here is the smallest gap at which two points still look separate. A smaller number is better.",
-    "The cell theory itself has one fact card. This lesson is about the tool that its evidence came from."
+    "Most of this lesson is about the microscope, because the evidence for the cell theory came from it."
   ],
   "sources": [
     {
@@ -40,6 +40,13 @@
     }
   ],
   "claims": [
+    {
+      "id": "lesson.cell_theory.claim.theory",
+      "text": "The cell theory: living things are made of one or more cells, cells are the basic units of life, and every new cell comes from a cell that was already there.",
+      "sources": [
+        "os_bio_4_1"
+      ]
+    },
     {
       "id": "lesson.cell_theory.claim.two_numbers",
       "text": "Magnification is how much an object is enlarged. Resolving power is how well two neighboring points can be told apart.",
@@ -71,7 +78,7 @@
     },
     {
       "id": "lesson.cell_theory.claim.transparent",
-      "text": "Most single cells are transparent, so their parts are hard to see without added contrast. Ordinary stains usually kill the cells.",
+      "text": "Most single cells are transparent, so their parts are hard to see without added contrast.",
       "sources": [
         "os_bio_4_1"
       ]
@@ -87,15 +94,46 @@
   ],
   "steps": [
     {
+      "kind": "data",
+      "title": "What the theory claims",
+      "teach": [
+        "Microscopes led to the cell theory. It makes three claims. Every living thing is made of one or more cells. Life's basic unit is the cell: nothing smaller is alive by itself. And each new cell comes only from a cell that already exists.",
+        "Each claim can be tested, but only if you can see the evidence. To test the third, it isn't enough to show that new cells appeared. You have to show which cells they came from."
+      ],
+      "claims": [
+        "lesson.cell_theory.claim.theory"
+      ],
+      "question": {
+        "id": "lesson.cell_theory.cells_in_the_gap",
+        "scenario": "Every cell in a sheet gets a permanent mark. The mark passes to the cells it divides into and can't get out of a living cell. A strip of the sheet is then scraped away completely, and fluid fills the gap. Two days later, the gap is full of cells.",
+        "prompt": "Which result would best show that the new cells came from existing cells in the sheet?",
+        "options": {
+          "a": "The fluid holds the same proteins and lipids as the cells",
+          "b": "The cells in the gap carry the mark",
+          "c": "The cells in the gap are as large as the others",
+          "d": "The fluid in the gap has no mark in it"
+        },
+        "key": "b",
+        "hint": "What would a new cell have only if it came from a marked one?",
+        "replies": {
+          "a": "Not quite. That shows what the fluid is made of. Does it show where the new cells came from?",
+          "b": "Yes. The mark passes only from a cell to the cells it divides into, so marked cells in the gap came from the sheet. Cells that formed from the fluid would have no mark. This is the theory's third claim.",
+          "c": "Not quite. Cells could match in size wherever they came from. What would link them to the sheet?",
+          "d": "Not quite. That tells you about the fluid. What would you need to check in the new cells themselves?"
+        }
+      }
+    },
+    {
       "kind": "concept",
       "title": "Every point becomes a small blur",
       "teach": [
         "Light spreads a little as it passes through a lens. So even a perfect point shows up as a small, fuzzy spot. Two points that lie close together give two spots that overlap, and they look like one.",
-        "How close is too close? That is the microscope's resolving distance. It depends on the lens, and on the wavelength: shorter waves spread less. Magnification is a separate number. It says how large the picture is, not how sharp."
+        "How close is too close? That is the microscope's resolving distance. It depends on the lens, and on the wavelength: shorter waves spread less. Electrons have very short waves, so electron microscopes show finer detail, but only in dead samples. Magnification is a separate number. It says how large the picture is, not how sharp."
       ],
       "claims": [
         "lesson.cell_theory.claim.two_numbers",
-        "lesson.cell_theory.claim.wavelength"
+        "lesson.cell_theory.claim.wavelength",
+        "lesson.cell_theory.claim.electrons"
       ],
       "question": {
         "id": "lesson.cell_theory.same_size_picture",
@@ -135,7 +173,7 @@
       ],
       "question": {
         "id": "lesson.cell_theory.enough_enlargement",
-        "prompt": "A cheaper lens has a resolving distance of 0.4 µm. The eye still needs 0.1 mm (100 µm). What magnification is enough to show everything this lens can separate?",
+        "prompt": "A cheaper lens has a resolving distance of 0.4 µm. The eye still needs 0.1 mm (100 µm). What is the least magnification that shows everything this lens can separate?",
         "options": {
           "a": "40×",
           "b": "250×",
@@ -147,7 +185,7 @@
         "replies": {
           "a": "Not quite. Try it: 0.4 µm enlarged 40 times is 16 µm. Is that wide enough for the eye? Divide 100 by 0.4 again.",
           "b": "Yes. 100 ÷ 0.4 = 250. The gap is twice as wide as the one in the example, so half the magnification is enough. A poorer lens runs out of useful magnification sooner.",
-          "c": "Not quite. That was the answer for a 0.2 µm gap. Is a wider gap harder or easier to make visible?",
+          "c": "Not quite. That was the answer for a 0.2 µm gap. It would work here too, but is it the least you need? Is a wider gap harder or easier to make visible?",
           "d": "Not quite. This may come from doubling the example's result because the resolving distance doubled. But a wider gap needs less enlarging. Work it out from the two distances."
         }
       }
@@ -157,100 +195,38 @@
       "title": "Large enough, but see-through",
       "teach": [
         "There is a third way to miss something. Most of a cell is clear. If light passes through a part in the same way as through its surroundings, that part looks just like the background, however large and sharp the picture is.",
-        "What is missing is contrast, a difference in brightness or color. A stain adds it, though ordinary stains usually kill the cell. Some microscopes add it without a stain. A phase-contrast microscope turns small differences in how light passes through the cell into light and dark."
+        "What is missing is contrast, a difference in brightness or color. A stain can add it. Some microscopes add it without a stain, so they suit living cells. A phase-contrast microscope turns small differences in how light passes through the cell into light and dark."
       ],
       "claims": [
         "lesson.cell_theory.claim.transparent",
-        "lesson.cell_theory.claim.phase",
-        "lesson.cell_theory.claim.electrons"
+        "lesson.cell_theory.claim.phase"
       ],
       "question": {
-        "id": "lesson.cell_theory.nucleus_of_a_crawling_cell",
-        "prompt": "An unstained cell is crawling across a dish. Its nucleus is 6 µm wide, but under an ordinary light microscope at 400× it can't be made out. How could a student watch the nucleus as the cell crawls?",
+        "id": "lesson.cell_theory.hidden_boundary",
+        "prompt": "Two clear parts of a living cell lie side by side, each 5 µm wide. They let through equal amounts of light, but one slows it more. At 400×, they look like one part. What would show the boundary?",
         "options": {
-          "a": "Raise the magnification from 400× to 1,000×",
-          "b": "Add an ordinary stain that colors the nucleus",
-          "c": "Use an electron microscope for finer detail",
-          "d": "Use a phase-contrast microscope on the living cell"
+          "a": "A larger picture of the same view, at 1,000×",
+          "b": "A lens with a smaller resolving distance, at 400×",
+          "c": "A brighter lamp, with everything else the same",
+          "d": "A phase-contrast microscope, at the same 400×"
         },
         "key": "d",
-        "hint": "First name the problem: size, resolving distance or contrast? Then check what the cell must still be able to do.",
+        "hint": "First name the problem: size, resolving distance or contrast? Then find the change that deals with it.",
         "replies": {
-          "a": "Not quite. At 400×, a nucleus 6 µm wide is already more than 2 mm wide in the picture. So it isn't too small. What else can hide it?",
-          "b": "Not quite. You have named the right problem, because a stain adds contrast. But what does an ordinary stain usually do to a cell, and what has to be watched here?",
-          "c": "Not quite. Fine detail isn't what is missing, since 6 µm is far above the resolving distance. And could the cell still crawl?",
-          "d": "Yes. The nucleus is large enough and well above the resolving distance, so contrast is the problem. Phase contrast adds it without a stain, so the cell can go on crawling."
-        }
-      }
-    },
-    {
-      "kind": "data",
-      "title": "Find the fault first",
-      "teach": [
-        "You now have three faults and three cures. If the picture is too small for your eye, magnify. If two things run together, you need a smaller resolving distance: a better lens or a shorter wavelength. Electrons have a very short wavelength, which is why electron microscopes show so much more. If something is clear, add contrast.",
-        "A cure for one fault does nothing for the others. So name the fault before you change anything."
-      ],
-      "claims": [
-        "lesson.cell_theory.claim.two_numbers",
-        "lesson.cell_theory.claim.wavelength",
-        "lesson.cell_theory.claim.light_limit",
-        "lesson.cell_theory.claim.electrons",
-        "lesson.cell_theory.claim.transparent"
-      ],
-      "question": {
-        "id": "lesson.cell_theory.which_is_cured",
-        "scenario": "A light microscope has a resolving distance of 0.2 µm. The eye can see things in the picture that are at least 0.1 mm wide or 0.1 mm apart.",
-        "table": {
-          "columns": [
-            "What is hard to see",
-            "Set to",
-            "Real size",
-            "Stained?"
-          ],
-          "rows": [
-            [
-              "A single bacterium",
-              "40×",
-              "1 µm wide",
-              "Yes"
-            ],
-            [
-              "A pair of fibers that look like one",
-              "400×",
-              "0.05 µm apart",
-              "Yes"
-            ],
-            [
-              "A clear vacuole",
-              "400×",
-              "8 µm wide",
-              "No"
-            ]
-          ]
-        },
-        "prompt": "Which of these problems would be solved just by turning the same microscope up to 1,000×?",
-        "options": {
-          "a": "The single bacterium",
-          "b": "The pair of fibers",
-          "c": "The clear vacuole",
-          "d": "All three of them"
-        },
-        "key": "a",
-        "hint": "For each row, ask whether the lens has already captured the detail. Then ask whether your eye can see it.",
-        "replies": {
-          "a": "Yes. At 40×, a bacterium 1 µm wide is only 0.04 mm wide in the picture, too small for the eye. It is stained and wider than the resolving distance, so enlarging is all it needs: at 1,000× it is 1 mm wide. Sometimes magnification is the right cure.",
-          "b": "Not quite. These are stained, so contrast is fine. Compare the gap between them with the resolving distance. Would enlarging change that?",
-          "c": "Not quite. At 400×, 8 µm is already more than 3 mm in the picture. Is size what hides it, or something in the last column?",
-          "d": "Not quite. Each one is hard to see, but for a different reason. Check the last two columns row by row."
+          "a": "Not quite. At 400×, each part is already 2 mm wide in the picture. So it isn't too small. What else can hide it?",
+          "b": "Not quite. That helps when two things lie closer together than the lens can separate. How does 5 µm compare with that limit?",
+          "c": "Not quite. More light would brighten both parts equally. What has to differ between them before you can tell them apart?",
+          "d": "Yes. The parts are large enough and far above the resolving distance. They match in brightness, so contrast is the problem. Phase contrast turns the difference in how much they slow light into light and dark."
         }
       }
     }
   ],
   "summary": [
+    "Cell theory: every living thing is made of cells, the cell is life's basic unit, and each new cell comes from another cell.",
     "Magnification makes the picture larger. Resolving distance says how close two points can be and still look separate.",
     "Magnify until your eye can use all the detail that the lens has captured. More than that adds nothing.",
     "Shorter wavelengths resolve closer points. That is the advantage of electrons.",
-    "If something is large but clear, add contrast. Ordinary stains usually kill cells, and phase contrast doesn't need one."
+    "If something is large but clear, add contrast. Phase contrast does it without a stain."
   ],
   "transfer": [
     {
@@ -260,11 +236,11 @@
       ],
       "question": {
         "id": "lesson.cell_theory.red_to_violet",
-        "prompt": "A student photographs a stained cell in red light, then in violet light, which has a shorter wavelength. The lens and the magnification stay the same, and the stain is dark in both. What should be different in the violet picture?",
+        "prompt": "A student photographs a stained cell in red light, then in violet light, which has a shorter wavelength. The lens and the magnification stay the same, and the stain is dark in both. What does the violet light change?",
         "options": {
           "a": "The whole cell looks larger than before",
           "b": "The clear parts of the cell become visible",
-          "c": "Some close points that had merged look separate",
+          "c": "Points can lie closer together and still look separate",
           "d": "Some close points that were separate now merge"
         },
         "key": "c",
@@ -273,7 +249,7 @@
           "a": "Not quite. The size of the picture comes from the magnification. Did that change? Think about what shorter waves do to each fuzzy spot.",
           "b": "Not quite. Clear parts need contrast. Nothing in the question says that they take up violet light. What does wavelength change for the parts that are already dark?",
           "c": "Yes. Shorter waves spread less, so each point makes a smaller spot, and close spots overlap less. An electron microscope takes the same idea much further.",
-          "d": "Not quite. You are looking at the right thing. Check the direction: do shorter waves spread more or less than longer ones?"
+          "d": "Not quite. Do shorter waves spread more or less than longer ones? Think about what that does to each fuzzy spot."
         }
       }
     },
@@ -294,12 +270,12 @@
           "d": "The cells may have died while they were being watched"
         },
         "key": "b",
-        "hint": "Use the three faults. At 400×, how wide would a cell of 15 µm look?",
+        "hint": "Too small, too close together or too clear? At 400×, how wide would a cell of 15 µm look?",
         "replies": {
           "a": "Not quite. A cell 15 µm wide would be 6 mm wide in the picture. Would you miss that because of its size?",
           "b": "Yes. The cells would be large in the picture and far above the resolving distance. But most cells are transparent, and nothing was done to add contrast. Not seeing something isn't evidence that it is absent, until you know that you could have seen it.",
           "c": "Not quite. Touching cells do lie close. But the centers of cells this wide are 15 µm apart. How does that compare with 0.2 µm?",
-          "d": "Not quite. Nothing here was done to harm them, and a dead cell still has edges. What would make the edges hard to see?"
+          "d": "Not quite. Even a dead cell has edges. What could hide the edges of a whole sheet of cells, living or dead?"
         }
       }
     }

@@ -54,7 +54,7 @@
     },
     {
       "id": "lesson.plasma_membrane.claim.two_pulls",
-      "text": "An ion is pulled by its concentration difference and by the voltage. The inside of a living cell is negative compared with the outside.",
+      "text": "An ion is pulled by its concentration difference and by the voltage. At rest, the inside of a living cell is negative compared with the outside.",
       "sources": [
         "os_bio_5_3"
       ]
@@ -114,7 +114,7 @@
         "replies": {
           "a": "Not quite. It is smaller, but only by one H⁺. Ions much smaller than this drug are still held back. What else changed when the H⁺ left?",
           "b": "Not quite. A charged molecule may well sit near the heads, which face the water. But it still has to get through the middle. What is the middle like?",
-          "c": "Yes. With its H⁺, the drug is neutral, so it can pass through the oily middle. Without it, the drug is a negative ion and mostly stays out. One H⁺ changes how the whole molecule crosses.",
+          "c": "Yes. With its H⁺, the drug is neutral, so it passes through the oily middle far more easily. Without it, the drug is a negative ion and mostly stays out. One H⁺ changes how the whole molecule crosses.",
           "d": "Not quite. The drug and its concentration do match. But the two dishes don't hold it in the same form. Compare the charge in each."
         }
       }
@@ -182,7 +182,7 @@
       "kind": "worked_example",
       "title": "An ion feels two pulls",
       "teach": [
-        "Concentration was the whole story for those solutes because they had no charge. An ion also feels the voltage. The inside of a living cell is negative, so it attracts positive ions and repels negative ones.",
+        "Concentration was the whole story for those solutes because they had no charge. An ion also feels the voltage. At rest, the inside of a living cell is negative, so it attracts positive ions and repels negative ones.",
         "So ask twice: which way does concentration pull, and which way does voltage pull? If they agree, you have the answer. If they disagree, the stronger one wins, and you need more numbers."
       ],
       "worked_example": [
@@ -209,7 +209,7 @@
         "hint": "With equal concentrations, one of the two pulls is zero. What does the other one do to a negative ion?",
         "replies": {
           "a": "Not quite. Equal concentrations take away one pull. X⁻ has a charge, though, so there is a second pull to check.",
-          "b": "Not quite. You checked the right pull. Now check its direction: how do two negative charges act on each other?",
+          "b": "Not quite. The inside is negative, and so is X⁻. How do two negative charges act on each other?",
           "c": "Not quite. Ions do need a protein. But they can cross for free when they go downhill, as M⁺ did in the example. What makes this trip different?",
           "d": "Yes. The concentrations don't pull either way, but the negative inside repels X⁻. Going in is uphill, so it costs energy. For an ion, equal concentrations don't mean balance."
         }
@@ -220,7 +220,7 @@
       "title": "One trip can pay for another",
       "teach": [
         "Energy for an uphill trip can come straight from ATP. That is primary active transport. A pump that does this can build a steep gradient.",
-        "That gradient is itself a store of energy. Some carriers move two substances only as a pair. If one goes downhill, it can drive the other uphill, and the carrier never touches ATP. This is secondary active transport. It works only if the downhill trip gives at least as much as the uphill trip takes. A bigger concentration ratio gives more."
+        "That gradient is itself a store of energy. Some carriers move two substances only as a pair. If one goes downhill, it can drive the other uphill, and the carrier never touches ATP. This is secondary active transport. It works only if the downhill trip gives more than the uphill trip takes. In a one-for-one swap of uncharged substances, that means a larger concentration ratio."
       ],
       "claims": [
         "lesson.plasma_membrane.claim.primary",
@@ -277,19 +277,19 @@
           "d": "Cell 4"
         },
         "key": "c",
-        "hint": "Look for two things in one row: S going uphill as it enters, and T going downhill as it leaves.",
+        "hint": "In which cell does S go uphill as it enters? Then compare the two ratios: is T's downhill ratio larger than S's uphill one?",
         "replies": {
-          "a": "Not quite. S would go uphill here, as the question asks. Now follow T: does leaving this cell take T downhill or uphill?",
+          "a": "Not quite. Follow T: does leaving this cell take T downhill or uphill?",
           "b": "Not quite. T has a steep way out, so the swap would run. But check S. Is entering this cell uphill for it?",
           "c": "Yes. S goes in from 10 to 40 mM, which is uphill by a ratio of 4. T goes out from 80 to 2 mM, which is downhill by a ratio of 40. T's trip more than pays for S's, and the carrier uses no ATP.",
-          "d": "Not quite. S would have to go uphill here. What would pay for it? Compare T on the two sides."
+          "d": "Not quite. What would pay for S's trip here? Compare T on the two sides."
         }
       }
     }
   ],
   "summary": [
     "Small nonpolar molecules slip through the lipid. Ions and most polar molecules need a protein.",
-    "Needing a protein tells you nothing about cost. Direction does: downhill is free, and uphill needs energy.",
+    "Needing a protein tells you nothing about cost. Direction does: a downhill trip can be free, and an uphill one needs energy.",
     "For an ion, check two pulls: concentration and voltage.",
     "Uphill trips are paid for by ATP directly, or by another substance going downhill through the same carrier."
   ],
@@ -327,8 +327,8 @@
       ],
       "question": {
         "id": "lesson.plasma_membrane.yeast_without_atp",
-        "scenario": "A yeast cell holds 30 mM of an uncharged solute, and the liquid around it holds 3 mM. The solute leaves the cell, and it can cross only through one membrane protein.",
-        "prompt": "A drug then uses up all of the cell's ATP. The protein itself isn't damaged. What happens to the solute in the next few seconds?",
+        "scenario": "A yeast cell holds 30 mM of an uncharged solute, and the liquid around it holds 3 mM. The solute leaves the cell, and it can cross only through one kind of membrane channel, which is open all the time.",
+        "prompt": "A drug then uses up all of the cell's ATP. The channels aren't affected and stay open. What happens to the solute in the next few seconds?",
         "options": {
           "a": "It stops crossing, because a membrane protein needs ATP",
           "b": "It keeps leaving, because it is moving down its gradient",
@@ -338,19 +338,17 @@
         "key": "b",
         "hint": "Was the solute going uphill or downhill before the drug was added?",
         "replies": {
-          "a": "Not quite. Some membrane proteins do use ATP. Did this one need to? Compare 30 mM with 3 mM.",
-          "b": "Yes. The solute goes from 30 mM to 3 mM, so the protein only has to give it a path. Running out of ATP doesn't close that path. An uphill trip would have needed energy.",
+          "a": "Not quite. Some membrane proteins do use ATP. What does an open channel do for the solute? Compare 30 mM with 3 mM.",
+          "b": "Yes. The solute goes from 30 mM to 3 mM, so the channel only has to give it a path. Running out of ATP doesn't close that path. An uphill trip would have needed energy.",
           "c": "Not quite. This assumes that a push was sending it out. What would 30 mM inside and 3 mM outside do with no push at all?",
-          "d": "Not quite. The scenario says that it crosses only through the protein. Ask what that protein was doing: pushing, or giving a path?"
+          "d": "Not quite. The scenario says that it crosses only through the channels. Ask what a channel does: does it push, or give a path?"
         }
       }
     }
   ],
   "next_cards": [
     "2a.crossing_unaided",
-    "2a.passive_with_a_protein",
     "2a.electrochemical_gradient",
-    "2a.primary_vs_secondary",
     "2a.opposite_direction_carrier",
     "2a.pump_ion_ratio"
   ]

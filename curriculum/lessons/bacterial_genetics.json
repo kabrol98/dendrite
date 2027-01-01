@@ -157,8 +157,8 @@
         "key": "d",
         "hint": "Do the cells first: does conjugation add any? Then do the plasmids: does a donor lose its own?",
         "replies": {
-          "a": "Not quite. The cell count is right. This number of F⁺ cells would fit if each donor gave its plasmid away. What stays behind in the donor?",
-          "b": "Not quite. The number of F⁺ cells is right. But where would 60 extra cells come from? Two cells go in, and how many come out?",
+          "a": "Not quite. This number of F⁺ cells would fit if each donor gave its plasmid away. What stays behind in the donor?",
+          "b": "Not quite. Where would 60 extra cells come from? Two cells go in, and how many come out?",
           "c": "Not quite. Check both numbers. Does a pair make a third cell? And does the donor still have its plasmid afterward?",
           "d": "Yes. No cell was added, so there are still 200. The 100 donors keep their plasmids, and 60 more cells gain one. Genes can spread through a culture that isn't growing at all."
         }
@@ -169,7 +169,7 @@
       "title": "When the plasmid tows the chromosome",
       "teach": [
         "Sometimes the F plasmid joins the cell's own chromosome. Such a cell is called Hfr. It still starts conjugation, but now the plasmid is part of a much longer piece of DNA, so chromosome genes are dragged across behind the starting point, one after another.",
-        "The whole chromosome takes a long time to cross, and the cells usually drift apart first. So the other cell gets the genes near the starting point, and seldom the rest. It usually misses part of the plasmid too, so it stays F⁻."
+        "The whole chromosome takes a long time to cross, and the cells usually drift apart first. So the other cell gets the genes near the starting point, and seldom the rest. It keeps a gene only if that piece recombines into its own chromosome. It usually misses part of the plasmid, so it stays F⁻."
       ],
       "claims": [
         "lesson.bacterial_genetics.claim.hfr",
@@ -233,15 +233,15 @@
         "prompt": "Which event best explains the sudden spread?",
         "options": {
           "a": "The gene moved from the chromosome into the plasmid",
-          "b": "The plasmid moved into the chromosome and stopped moving",
+          "b": "The plasmid broke down in the cells that had the gene",
           "c": "Cells with the gene began to divide faster than the others",
           "d": "The other cells mutated until they had the same gene"
         },
         "key": "a",
         "hint": "Before the change, which DNA was moving between cells, and was the gene on it?",
         "replies": {
-          "a": "Yes. The plasmid was passing between cells all along, but the gene wasn't on it. Once a transposon carried the gene into the plasmid, every transfer took the gene too. It is the same gene in a new place.",
-          "b": "Not quite. A plasmid can join the chromosome. But would a plasmid that stopped passing between cells on its own spread a gene faster?",
+          "a": "Yes. The plasmid was passing between cells all along, but the gene wasn't on it. If a transposon carried the gene into a plasmid, each transfer of that plasmid would take the gene too. It is the same gene in a new place.",
+          "b": "Not quite. Without the plasmid, how would those cells send any DNA to others? Look for a change that puts the gene on something that travels.",
           "c": "Not quite. The scenario says that no cells are dividing in those hours. How else can the number of cells with a gene go up?",
           "d": "Not quite. A mutation changes DNA that a cell already has. How likely is it that thousands of cells would build one whole gene in a few hours?"
         }
@@ -274,7 +274,7 @@
         "hint": "After the first round, how many donors are there? What can each of them do in the next round?",
         "replies": {
           "a": "Not quite. This lets the first donor work alone, giving one plasmid each round. What can a cell do once it has received the plasmid?",
-          "b": "Not quite. The number of F⁺ cells is right. But were the 15 new ones added to the dish, or were they there from the start?",
+          "b": "Not quite. Were the 15 extra cells added to the dish, or were they there from the start?",
           "c": "Yes. Every F⁺ cell can donate, and each keeps its own copy, so the number doubles each round: 1, 2, 4, 8, 16. It grows like a dividing culture, yet no cell was added.",
           "d": "Not quite. This would be right if the plasmid were handed on and lost each time. What does the donor still have after a transfer?"
         }
@@ -298,8 +298,8 @@
         "key": "a",
         "hint": "What does a cell need in order to start conjugation? Which of the two received that?",
         "replies": {
-          "a": "Yes. The plasmid carries the genes for making a pilus and starting transfer, so cell 1 is now a donor. Cell 2 has the gene for good in its chromosome, but it can pass it on only to the cells it divides into.",
-          "b": "Not quite. Being in the chromosome does keep the gene safe. But does a chromosome gene, by itself, let a cell make a pilus?",
+          "a": "Yes. The plasmid carries the genes for making a pilus and starting transfer, so cell 1 is now a donor. Cell 2 copies its new gene when it divides, but it has no genes for starting a transfer.",
+          "b": "Not quite. Being on the chromosome helps a gene pass to the cells that this one divides into. But does it, by itself, let a cell make a pilus?",
           "c": "Not quite. Both have it. But having a gene and being able to send it are different. What does sending it take?",
           "d": "Not quite. Look at what one of these cells received along with the gene. Could it now do what the first donor did?"
         }

@@ -27,6 +27,11 @@
       "id": "wp_virus",
       "title": "Virus (Wikipedia)",
       "url": "https://en.wikipedia.org/wiki/Virus"
+    },
+    {
+      "id": "lt_t4",
+      "title": "Microbiology Labs II, 11.2: Lytic Life Cycle of Coliphage T4 (LibreTexts)",
+      "url": "https://bio.libretexts.org/Learning_Objects/Laboratory_Experiments/Microbiology_Labs/Microbiology_Labs_II/11:_Viruses_-_The_Bacteriophages/11.02:__Lytic_Life_Cycle_of_Coliphage_T4"
     }
   ],
   "claims": [
@@ -56,9 +61,9 @@
     },
     {
       "id": "lesson.viruses.claim.eclipse",
-      "text": "Early in an infection comes an eclipse phase, when no complete particles can be found.",
+      "text": "Early in an infection comes the eclipse, when no complete particles can be found inside the infected cell.",
       "sources": [
-        "lt_cycle",
+        "lt_t4",
         "wp_virus"
       ]
     },
@@ -84,8 +89,8 @@
       "kind": "concept",
       "title": "A virus comes apart to multiply",
       "teach": [
-        "A bacterium multiplies by growing and splitting. It stays whole all the way through. A virus does nothing like this. Its coat comes off as it gets in, or stays outside, and only its genome goes to work.",
-        "The genome carries instructions. The cell's own machinery follows them and makes two kinds of parts, many times over: new genomes and new coat proteins. Then the parts come together into new particles. It is closer to a factory turning out kits than to one cell becoming two."
+        "A bacterium multiplies by growing and splitting. It stays whole all the way through. A virus does nothing like this. Its coat comes off as it gets in, or stays outside. What goes to work is its genome, sometimes with a few enzymes that it brought.",
+        "The genome carries instructions. The cell's ribosomes follow them and make viral proteins, and enzymes of the cell or the virus copy the genome. So the parts are made many times over, and then they come together into new particles. It is closer to a factory turning out kits than to one cell becoming two."
       ],
       "claims": [
         "lesson.viruses.claim.apart",
@@ -115,7 +120,7 @@
       "kind": "data",
       "title": "The particles that vanish",
       "teach": [
-        "If the virus comes apart first, something odd should follow. For a while after infection, there should be no complete viruses at all, inside the cell or out. This gap is called the eclipse.",
+        "If the virus comes apart first, something odd should follow. For a while after infection, there should be no complete virus inside the cell at all. This gap is called the eclipse.",
         "The infection is going well during the eclipse. The cell is filling up with parts. But a genome by itself, or an empty coat, doesn't count as a virus particle."
       ],
       "claims": [
@@ -184,7 +189,7 @@
       ],
       "worked_example": [
         "Phages infect 1,000 bacteria, one phage in each. The burst size is 80. How many phages are free after one round?",
-        "Each infected cell takes in 1 phage, and that phage comes apart.",
+        "Each infected cell takes in the genome of 1 phage. Each cell then releases 80 new phages.",
         "Each cell then releases 80 new ones.",
         "1,000 × 80 = 80,000 free phages.",
         "If phages split in two instead, one round would give only 2,000. The jump is the sign that they are put together from parts."
@@ -225,7 +230,7 @@
       ],
       "question": {
         "id": "lesson.viruses.six_divisions",
-        "prompt": "One bacterium has a phage's DNA in its chromosome. It and its descendants go through 6 rounds of division. None of them burst. How many copies of the phage's genome are there, and how many phage particles?",
+        "prompt": "One bacterium has a phage's DNA in its chromosome. The phage's DNA stays dormant while the cell and its descendants go through 6 rounds of division. How many copies of the phage's genome are there, and how many phage particles?",
         "options": {
           "a": "64 genomes and no particles",
           "b": "64 genomes and 64 particles",
@@ -236,16 +241,16 @@
         "hint": "Who is copying the DNA here? And is anything being put together from parts?",
         "replies": {
           "a": "Yes. Six doublings give 2⁶ = 64 bacteria, each with one copy of the phage's DNA. No coats are made, so there are no particles. A virus can multiply as pure information.",
-          "b": "Not quite. The number of genomes is right. What else does a particle need, and is it being made?",
-          "c": "Not quite. No particles is right. But when the bacterium copies its chromosome, can it leave out the part that came from the phage?",
-          "d": "Not quite. No particles is right. Now count the bacteria: 1, 2, 4. Does one round add one, or double them all?"
+          "b": "Not quite. What does a particle need besides a genome, and is it being made?",
+          "c": "Not quite. When the bacterium copies its chromosome, can it leave out the part that came from the phage?",
+          "d": "Not quite. Count the bacteria: 1, 2, 4. Does one round add one, or double them all?"
         }
       }
     }
   ],
   "summary": [
-    "A virus doesn't grow or divide. Its genome gets in, and the cell makes many copies of the parts.",
-    "During the eclipse there are no complete particles, even though the infection is going on.",
+    "A virus doesn't grow or divide. Its genome gets in, and many copies of its parts are made there.",
+    "During the eclipse there are no complete particles inside the cell, even though the infection is going on.",
     "New particles can appear in one large burst: infected cells × burst size.",
     "In the lysogenic cycle, the host's own division copies the viral genome, and no particles are made."
   ],
@@ -258,7 +263,7 @@
       ],
       "question": {
         "id": "lesson.viruses.no_coat_protein",
-        "prompt": "A drug stops infected cells from making one coat protein. It doesn't affect the copying of viral genomes or anything else. The infected cells are broken open late in the infection, before any burst. What should be inside?",
+        "prompt": "A drug stops infected cells from making one protein that the coat can't do without. It doesn't affect the copying of viral genomes or anything else. The cells are broken open late in the infection, before any burst. What should be inside?",
         "options": {
           "a": "No viral genomes, and no complete particles",
           "b": "Many viral genomes, and no complete particles",
@@ -268,10 +273,10 @@
         "key": "b",
         "hint": "List the parts that a particle needs. Which one is missing, and which can still pile up?",
         "replies": {
-          "a": "Not quite. No complete particles is right. Does copying a genome depend on having the coat protein, according to the question?",
+          "a": "Not quite. Does copying a genome depend on having the coat protein, according to the question?",
           "b": "Yes. Genomes and coats are made separately, so the genomes pile up. But without that protein the coat can't be finished, so no complete particles form. The cell is full of viral parts, and the infection still goes nowhere.",
           "c": "Not quite. This assumes that the first virus stayed whole and waited. What happened to it on the way in?",
-          "d": "Not quite. Many genomes is right. What would a complete particle be made of, with one coat protein missing?"
+          "d": "Not quite. What would a complete particle be made of, with one coat protein missing?"
         }
       }
     },
@@ -325,8 +330,8 @@
         "replies": {
           "a": "Not quite. A steady doubling is easy to explain if each one splits in two. Which of the two kinds does that?",
           "b": "Not quite. Would free phages stay in the liquid once there are cells to infect?",
-          "c": "Not quite. You have the right sample. But a high final count could come from fast division too. What about the path is special?",
-          "d": "Yes. Free phages vanish from the liquid as they attach and send in their genomes. Then the cells burst and hundreds appear together. Sample 1 doubles every 20 minutes, as dividing bacteria do."
+          "c": "Not quite. A high final count could come from fast division too. What would free phages do when they first meet their host cells?",
+          "d": "Yes. Free phages vanish from the liquid as they attach and send in their genomes. Then the cells burst, and tens of thousands appear together. Sample 1 doubles every 20 minutes, as dividing bacteria do."
         }
       }
     }
@@ -334,10 +339,7 @@
   "next_cards": [
     "2b.why_viruses_need_hosts",
     "2b.virus_protein_shell",
-    "2b.lytic_vs_lysogenic",
-    "2b.envelope_origin",
     "2b.host_specificity",
-    "2b.rna_to_dna_enzyme",
-    "2b.infectious_protein"
+    "2b.rna_to_dna_enzyme"
   ]
 }
