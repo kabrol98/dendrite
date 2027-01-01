@@ -1,10 +1,10 @@
 # Guided lessons
 
-One JSON file per broad topic in [`lessons/`](lessons), such as `fluids.json`. Put nothing else in the folder. Five are written. The other 134 broad topics use the same format.
+One JSON file per broad topic in [`lessons/`](lessons), such as `fluids.json`. Put nothing else in the folder. All 139 broad topics have one.
 
 A lesson is for someone who has watched the course video on a topic and is still shaky. It doesn't replace the video. It takes 5 to 10 minutes, clears up one common mix-up, and hands over to fact cards and the question bank.
 
-Lessons aren't in the app yet. [`GuidedLessons.swift`](../Packages/DendriteCore/Sources/DendriteCore/GuidedLessons.swift) loads them, but no screen shows them, and the Xcode project doesn't include the folder.
+[`GuidedLessons.swift`](../Packages/DendriteCore/Sources/DendriteCore/GuidedLessons.swift) loads them, and [the app shows them](../docs/learning.md#guided-lessons) on each topic's pages in Tutor and Recall. Gene regulation also has two older lessons, which are written in Swift and have their own chat.
 
 ## Write one
 
@@ -56,7 +56,7 @@ The same goes for books. A famous textbook example, such as a child who screams 
 
 ## Format
 
-The five lessons are the best examples. Every field is required unless the table says otherwise, and no others are allowed.
+`excretory_system.json` and `enzymes.json` are good examples. Every field is required unless the table says otherwise, and no others are allowed.
 
 | Field | Rule |
 |---|---|
@@ -113,7 +113,7 @@ The loader marks each question with `countsTowardStrength`. A step's item has th
 
 ### Changing a lesson that has shipped
 
-A stored answer holds only the question's ID and the option's letter. Fix wording freely. If you change what a question asks, what an option means or which option is right, give the question a new ID. Nothing checks this yet, because no lesson has shipped.
+A stored answer holds only the question's ID and the option's letter. Fix wording freely. If you change what a question asks, what an option means or which option is right, give the question a new ID. Nothing checks this yet. A lesson that she has open goes on at the first question without an answer if the one she was on is gone.
 
 ## Evidence
 
