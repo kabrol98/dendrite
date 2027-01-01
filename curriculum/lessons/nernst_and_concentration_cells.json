@@ -84,8 +84,8 @@
       "kind": "concept",
       "title": "The ratio is what counts",
       "teach": [
-        "A concentration cell has the same metal and the same ion on both sides. Nothing favors one side except that the ion is more concentrated there. As the cell runs, ions leave the stronger solution and enter the weaker one, until the two are equal.",
-        "Each ion that is moved this way gives up a little free energy, because ions tend to spread out. How much depends on how many times more dilute its new solution is. So the voltage follows the ratio of the two concentrations. It doesn't follow the difference between them."
+        "A concentration cell has the same metal and the same ion on both sides. In the stronger solution, ions take electrons and become metal. In the weaker one, metal gives up electrons and becomes ions. The overall result is as if ions had moved from strong to weak.",
+        "That gives up a little free energy, because ions tend to spread out. How much depends on how many times more dilute the weaker solution is. So the voltage follows the ratio of the two concentrations. It doesn't follow the difference between them."
       ],
       "claims": [
         "lesson.nernst_and_concentration_cells.claim.cell",
@@ -93,7 +93,7 @@
       ],
       "question": {
         "id": "lesson.nernst_and_concentration_cells.two_ratios",
-        "scenario": "Two cells use the same metal and its ion, at the same temperature. Cell 1 has 1.0 M on one side and 0.10 M on the other. Cell 2 has 0.010 M and 0.0010 M.",
+        "scenario": "Two cells use the same metal and its ion, with the same volumes and at the same temperature. Cell 1 has 1.0 M on one side and 0.10 M on the other. Cell 2 has 0.010 M and 0.0010 M.",
         "prompt": "Which cell has the higher voltage at the start?",
         "options": {
           "a": "Cell 1, because its solutions hold more ions",
@@ -104,10 +104,10 @@
         "key": "d",
         "hint": "For each cell, divide the stronger concentration by the weaker one.",
         "replies": {
-          "a": "Not quite. More ions let a cell run for longer. But voltage is about the energy for each electron that moves. How many times do the concentrations differ in each cell?",
+          "a": "Not quite. More ions let a cell move more electrons before it runs down. But voltage is about the energy for each electron that moves. How many times do the concentrations differ in each cell?",
           "b": "Not quite. The difference is larger: 0.90 M against 0.0090 M. But the voltage doesn't depend on a subtraction. Divide instead.",
           "c": "Not quite. Being dilute doesn't raise the voltage if both sides are. Compare the stronger side with the weaker one in each cell.",
-          "d": "Yes. In both cells an ion moves into a solution that is ten times more dilute. So each electron gives up the same energy and the voltages match. Cell 1 can run for longer, because it holds more ions."
+          "d": "Yes. In both cells the weaker solution is ten times more dilute. So each electron gives up the same energy and the voltages match. Cell 1 can move more electrons in all, because it holds more ions."
         }
       }
     },
@@ -205,8 +205,8 @@
       "kind": "concept",
       "title": "The same steps in an ordinary cell",
       "teach": [
-        "Most cells use two different metals, so they have a voltage of their own, E°. That is the voltage when Q is 1. Q is the reaction quotient: products over reactants, leaving out solids.",
-        "The full equation is E = E° − (0.0592 V ÷ n) × log Q. The minus sign makes sense. When products build up, the reaction has less drive to go forward, so the voltage falls. But it still falls by one small step for each factor of ten."
+        "Most cells use two different metals, so they have a voltage of their own, E°. That is the voltage when Q is 1. Q is the reaction quotient: products over reactants, each raised to its coefficient. Solids and pure liquids are left out.",
+        "The full equation is E = E° − (0.0592 V ÷ n) × log Q. As products build up, the reaction has less drive, so the voltage falls one small step for each factor of ten. In a concentration cell, E° is 0 and Q is weaker ÷ stronger. Its log is negative, so the voltage is positive."
       ],
       "claims": [
         "lesson.nernst_and_concentration_cells.claim.nernst",
@@ -236,7 +236,7 @@
       "title": "The same steps across a membrane",
       "teach": [
         "Suppose a membrane lets only Na⁺ through, and there is ten times more Na⁺ outside. Na⁺ drifts in and makes the inside positive, until that charge pushes Na⁺ out as fast as it comes in. At 25 °C this happens at +59 mV. It is the same step as before, 0.0592 V, and it needs no metal at all.",
-        "For a membrane, the charge of the ion takes the place of n. The reason is that a voltage pushes harder on an ion with more charge."
+        "For a membrane, the charge of the ion takes the place of n, because a voltage pushes harder on an ion with more charge. For H⁺, each pH unit is one factor of ten in concentration."
       ],
       "claims": [
         "lesson.nernst_and_concentration_cells.claim.membrane",
@@ -265,7 +265,7 @@
   "summary": [
     "The voltage depends on the ratio of two concentrations, not on the difference between them.",
     "Every factor of ten in the ratio adds or takes away one step: 0.0592 V ÷ n at 25 °C.",
-    "So a hundredfold change is only two steps, and the voltage of an ordinary cell hardly moves.",
+    "So a hundredfold change is only two steps, which is small next to the voltage of most ordinary cells.",
     "Across a membrane, the charge of the ion takes the place of n."
   ],
   "transfer": [
@@ -300,20 +300,20 @@
         "lesson.nernst_and_concentration_cells.claim.nernst"
       ],
       "question": {
-        "id": "lesson.nernst_and_concentration_cells.double_the_voltage",
-        "prompt": "A concentration cell has 0.50 M and 0.050 M solutions of an ion with a 1+ charge. It gives 0.059 V. Which change would double the voltage?",
+        "id": "lesson.nernst_and_concentration_cells.triple_the_voltage",
+        "prompt": "A concentration cell has 0.50 M and 0.050 M solutions of an ion with a 1+ charge. It gives 0.059 V. Which change would triple the voltage?",
         "options": {
-          "a": "Diluting the 0.050 M solution to 0.0050 M",
-          "b": "Diluting the 0.050 M solution to 0.025 M",
-          "c": "Using twice as much of both solutions",
-          "d": "Diluting both solutions to a tenth"
+          "a": "Diluting the 0.050 M solution to a hundredth",
+          "b": "Diluting the 0.050 M solution to a third",
+          "c": "Using three times as much of both solutions",
+          "d": "Diluting both solutions to a hundredth"
         },
         "key": "a",
-        "hint": "How many steps is 0.059 V when n is 1? How many would double it, and what ratio gives that many?",
+        "hint": "How many steps is 0.059 V when n is 1? How many would triple it, and what ratio gives that many?",
         "replies": {
-          "a": "Yes. The ratio goes from 10 to 100. That is two factors of ten, and so two steps: 0.118 V. To double this voltage you have to square the ratio, not double it.",
-          "b": "Not quite. This doubles the ratio, from 10 to 20. But doubling the ratio is less than one more factor of ten. How many steps do you need in all?",
-          "c": "Not quite. This lets the cell run for longer. But what does it do to the ratio of the concentrations?",
+          "a": "Yes. The weaker solution becomes 0.00050 M, so the ratio goes from 10 to 1,000. That is three steps instead of one. Tripling the ratio would add only about half a step.",
+          "b": "Not quite. This triples the ratio, from 10 to 30. But that is less than one more factor of ten. How many steps do you need in all?",
+          "c": "Not quite. This lets the cell move more electrons in all. But what does it do to the ratio of the concentrations?",
           "d": "Not quite. Both concentrations change, so look at the ratio. Is it any different from before?"
         }
       }

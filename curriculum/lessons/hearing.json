@@ -135,7 +135,7 @@
         "hint": "Take the tones one at a time. For each, find the place first and then the amount.",
         "replies": {
           "a": "Not quite. The strip doesn't average the two tones. If it did, could you hear two notes at once?",
-          "b": "Not quite. Two places is right. Which end responds most to fast vibrations such as 8,000 Hz?",
+          "b": "Not quite. Take the tones one at a time. Which end responds most to fast vibrations such as 8,000 Hz?",
           "c": "Not quite. A loud sound can hide a soft one that is close to it in pitch. Are these two close?",
           "d": "Yes. The slow 200 Hz tone moves the far end, and strongly because it is loud. The fast 8,000 Hz tone moves the base slightly. Each tone gets its own place and its own amount."
         }
@@ -197,7 +197,7 @@
           "d": "Tones 1 and 2, because one is near the base and one in the middle"
         },
         "key": "a",
-        "hint": "For each tone, circle the busiest place. Which two circles are in the same column?",
+        "hint": "Which feature of the firing goes with pitch, and which goes with loudness? Check both for each pair.",
         "replies": {
           "a": "Yes. The middle fibers lead both times, so the pitch is about the same. They fire much faster for Tone 3, so it is louder.",
           "b": "Not quite. Equal top rates suggest a similar strength. But do they come from the same place?",
@@ -231,7 +231,7 @@
         "hint": "Where on the strip would the movement be greatest for 1,100 Hz? Is it exactly at this fiber?",
         "replies": {
           "a": "Not quite. An action potential in a fiber has about the same size whatever the sound. Where else could the brain look?",
-          "b": "Not quite. It would stop in both cases. Which other fibers would act differently for the two tones?",
+          "b": "Not quite. After either tone, the fiber goes back to the rate it has in silence. Would that tell you which tone had been playing?",
           "c": "Yes. For the loud tone, fibers that prefer 1,100 Hz would be the busiest, and many neighbors would join in. For the soft one, this fiber would be among the busiest. The pattern tells them apart.",
           "d": "Not quite. This fiber gave the same answer for two different tones. Can it be enough by itself?"
         }
@@ -272,24 +272,24 @@
     {
       "claims": [
         "lesson.hearing.claim.place",
-        "lesson.hearing.claim.two_properties"
+        "lesson.hearing.claim.amount"
       ],
       "question": {
-        "id": "lesson.hearing.shifted_down",
-        "prompt": "Someone's hair cells near the base no longer work, and the rest are healthy. Making a high whistle louder doesn't help them much. Why might a device that lowers the pitch of the whistle help?",
+        "id": "lesson.hearing.two_fibers_over_time",
+        "prompt": "Researchers record two nerve fibers while a simple tone plays. At first, a fiber from near the tip fires 90 times per second and one from near the base fires 10. Later, the first fires 10 and the second fires 90. What most likely changed?",
         "options": {
-          "a": "The lower sound moves a place where the hair cells still work",
-          "b": "The lower sound moves the damaged place farther than before",
-          "c": "The lower sound has a larger amplitude than the high one did",
-          "d": "The lower sound reaches the nerve without using any hair cells"
+          "a": "The tone became higher in pitch, and about equally loud",
+          "b": "The tone became lower in pitch, and about equally loud",
+          "c": "The tone became much louder, and kept the same pitch",
+          "d": "The tone became much softer, and kept the same pitch"
         },
         "key": "a",
-        "hint": "What does the frequency of a sound decide on the basilar membrane?",
+        "hint": "Ask the two questions separately. Did the busiest place change? Did the highest firing rate change?",
         "replies": {
-          "a": "Yes. Frequency picks the place. Lowering it moves the vibration along the strip to healthy cells. The whistle won't sound the same, but the person can notice it.",
-          "b": "Not quite. If the cells there don't work, would moving them farther help? Where does a lower sound have its largest effect?",
-          "c": "Not quite. The device changed the frequency. Does that have to change the strength too?",
-          "d": "Not quite. That is closer to what an implant does. This person still has healthy hair cells. Which ones?"
+          "a": "Yes. The busiest place moved from near the tip to near the base, so the vibration became faster. The highest rate is the same, which suggests a similar loudness.",
+          "b": "Not quite. Which end of the strip responds most to slow vibrations, and when was that end busy?",
+          "c": "Not quite. If only the loudness had changed, which fiber would still be the busier one?",
+          "d": "Not quite. The first fiber did slow down. But what did the second one do, and would a softer tone explain it?"
         }
       }
     }

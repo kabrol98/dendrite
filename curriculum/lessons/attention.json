@@ -41,6 +41,16 @@
       "id": "wp_sa",
       "title": "Selective auditory attention (Wikipedia)",
       "url": "https://en.wikipedia.org/wiki/Selective_auditory_attention"
+    },
+    {
+      "id": "lt_kr",
+      "title": "Cognitive Psychology and Cognitive Neuroscience, 12.2 Knowledge Representation in the Brain (LibreTexts)",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Psychology/Cognitive_Psychology/Cognitive_Psychology_and_Cognitive_Neuroscience_(Wikibooks)/12:_Knowledge_Representation_and_Hemispheric_Specialization/12.02:_Knowledge_Representation_in_the_Brain"
+    },
+    {
+      "id": "wp_pr",
+      "title": "Priming (psychology) (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Priming_(psychology)"
     }
   ],
   "claims": [
@@ -90,6 +100,14 @@
         "lt_at",
         "wp_tr"
       ]
+    },
+    {
+      "id": "lesson.attention.claim.related",
+      "text": "People respond faster to a word when they have just met one that is related in meaning.",
+      "sources": [
+        "lt_kr",
+        "wp_pr"
+      ]
     }
   ],
   "steps": [
@@ -107,12 +125,12 @@
         "lesson.attention.claim.broadbent"
       ],
       "question": {
-        "id": "lesson.attention.change_in_the_right_ear",
+        "id": "lesson.attention.much_louder",
         "prompt": "You are repeating the left voice. Halfway through, the right voice changes in one way. Which change does Broadbent's model say you are most likely to notice?",
         "options": {
           "a": "It changes from talking about sailing to talking about bread",
           "b": "It starts to say things that don't make any sense",
-          "c": "It changes from a deep voice to a much higher one",
+          "c": "It becomes much louder than it was before",
           "d": "It starts to tell the same story as the left voice"
         },
         "key": "c",
@@ -120,7 +138,7 @@
         "replies": {
           "a": "Not quite. You would need to understand the ignored words to notice this. In this model, do they get that far?",
           "b": "Not quite. Nonsense is a matter of meaning. Does the model process the meaning of the ignored voice?",
-          "c": "Yes. Pitch is a physical feature. In this model, physical features of everything are processed before the filter, so this change can be noticed.",
+          "c": "Yes. Loudness is a physical feature, like pitch. In this model, physical features of everything are processed before the filter, so this change can be noticed.",
           "d": "Not quite. To notice that the stories match, you would need to know what both are about. What does the filter do with the right one?"
         }
       }
@@ -198,55 +216,51 @@
       "kind": "data",
       "title": "Read the results",
       "teach": [
-        "In many studies, what people report and how they react are measured separately. A small change in speed can show that a word was processed, even if the person can't say what it was.",
-        "Compare each row with the ordinary words, which show what happens when the ignored word is nothing special."
+        "In many studies, what people report and how they react are measured separately. Having just understood one word, people read a related word faster. “Spoon” helps with “fork”. So a gain in speed can show that a word's meaning was processed, even if the person can't say what the word was.",
+        "Compare the two rows, and ask what each model expects for the ignored ear."
       ],
       "claims": [
         "lesson.attention.claim.treisman",
         "lesson.attention.claim.late",
-        "lesson.attention.claim.own_name"
+        "lesson.attention.claim.broadbent",
+        "lesson.attention.claim.related"
       ],
       "question": {
-        "id": "lesson.attention.which_model_fits",
-        "scenario": "People repeat a story from the left ear. One word at a time is played in the right ear. “Expected” means that it would fit the story's next sentence.",
+        "id": "lesson.attention.faster_by_meaning",
+        "scenario": "Two words are played at once, one in each ear, and people repeat the left one. Then they read a new word on a screen. Sometimes it is related in meaning to one of the words that were played.",
         "table": {
           "columns": [
-            "Word in the right ear",
-            "People who reported it",
-            "Slowdown in repeating"
+            "Related to the word in the",
+            "Read faster by",
+            "People who could report that word"
           ],
           "rows": [
             [
-              "Ordinary word",
-              "1%",
-              "2 ms"
+              "Left ear, repeated",
+              "40 ms",
+              "99%"
             ],
             [
-              "Expected word",
-              "20%",
-              "45 ms"
-            ],
-            [
-              "Own name",
-              "35%",
-              "80 ms"
+              "Right ear, ignored",
+              "10 ms",
+              "2%"
             ]
           ]
         },
-        "prompt": "Which model fits this whole pattern best?",
+        "prompt": "Which model fits these results best?",
         "options": {
-          "a": "Broadbent's, as most people didn't report the ignored words",
-          "b": "Treisman's, as only the special words had a clear effect",
-          "c": "Deutsch and Deutsch's, as all of the words slowed people equally",
-          "d": "None of them, as the three rows show different results"
+          "a": "Broadbent's, as hardly anyone could report the ignored words",
+          "b": "Treisman's, as the ignored words had a smaller effect of meaning",
+          "c": "Deutsch and Deutsch's, as the ignored words had some effect",
+          "d": "None of them, as people can't be affected by words they don't report"
         },
         "key": "b",
-        "hint": "Did every kind of ignored word have an effect, did none, or did only some?",
+        "hint": "Ignored words could help as much as the others, not at all, or somewhere in between. What does each model expect?",
         "replies": {
-          "a": "Not quite. That is true for most words. But would an early filter let a person's own name slow them down?",
-          "b": "Yes. The name and the expected word got through often, and ordinary words had almost no effect. This is what you expect if the ignored voice is weakened and some words need only a weak signal.",
-          "c": "Not quite. If all words were fully processed, similar effects would make sense. Were the three slowdowns similar?",
-          "d": "Not quite. Different results for different words can be just what a model predicts. Which one says that some words get through more easily?"
+          "a": "Not quite. Look at the other column too. Would a word help with a related word if its meaning had never been processed?",
+          "b": "Yes. The ignored words did help, so their meaning was processed to some degree. But they helped far less than the words people followed. That fits a message that is turned down and not blocked.",
+          "c": "Not quite. Their model does expect an effect. But if all meaning is fully processed, how large should the effect be next to that of the other ear?",
+          "d": "Not quite. The table shows an effect of words that almost nobody reported. Which model allows for that?"
         }
       }
     }
@@ -262,11 +276,12 @@
       "claims": [
         "lesson.attention.claim.late",
         "lesson.attention.claim.broadbent",
-        "lesson.attention.claim.treisman"
+        "lesson.attention.claim.treisman",
+        "lesson.attention.claim.related"
       ],
       "question": {
         "id": "lesson.attention.unreported_words",
-        "prompt": "In another study, people can't report any word from the ignored ear. But every ignored word, ordinary or not, speeds up their response to a related word just as much as an attended word does. Which model does this support?",
+        "prompt": "Suppose that in another study, people can't report any word from the ignored ear. But every ignored word, ordinary or not, speeds up their response to a related word just as much as an attended word does. Which model would this support?",
         "options": {
           "a": "Broadbent's, because people couldn't report any ignored word",
           "b": "Treisman's, because the ignored words were weaker than the others",
@@ -278,7 +293,7 @@
         "replies": {
           "a": "Not quite. They couldn't report them. But could a word help with a related word if its meaning had never been processed?",
           "b": "Not quite. If they were weakened, would their effect be as large as that of attended words?",
-          "c": "Yes. Ignored words had a full effect of meaning, and people still weren't aware of them. That is what late selection predicts. Here the results are different from the last study, so the best model is too.",
+          "c": "Yes. Ignored words had a full effect of meaning, and people still weren't aware of them. That is what late selection predicts. These results differ from the ones in the table, so a different model fits them best.",
           "d": "Not quite. The results show an effect of words that people couldn't report. What does that say about this idea?"
         }
       }

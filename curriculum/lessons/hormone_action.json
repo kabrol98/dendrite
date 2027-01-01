@@ -42,7 +42,7 @@
   "claims": [
     {
       "id": "lesson.hormone_action.claim.made_from",
-      "text": "Hormones made from one amino acid can be very different. Epinephrine is water-soluble and acts at the cell surface. Thyroid hormones are lipid-soluble and act inside the cell.",
+      "text": "Hormones made from the amino acid tyrosine can be very different. Epinephrine is water-soluble and acts at the cell surface. Thyroid hormones are lipid-soluble and act inside the cell.",
       "sources": [
         "os_ap_17_2"
       ]
@@ -102,7 +102,7 @@
       "kind": "concept",
       "title": "The starting material can mislead you",
       "teach": [
-        "Epinephrine and thyroid hormone are both made from the same amino acid. Yet epinephrine dissolves well in water, and thyroid hormone doesn't. So they behave in quite different ways.",
+        "Epinephrine and thyroid hormone are both made from the amino acid tyrosine. Yet epinephrine dissolves well in water, and its receptors are on the cell surface. Thyroid hormone dissolves better in fat, and its receptors are inside the cell.",
         "The inside of a cell membrane is oily. Something that dissolves well in water can't pass through it unaided, so its receptor has to be on the outside of the cell. Something that dissolves well in fat can get in, by itself or with the help of a carrier in the membrane, and its receptor is usually inside."
       ],
       "claims": [
@@ -110,21 +110,21 @@
         "lesson.hormone_action.claim.membrane"
       ],
       "question": {
-        "id": "lesson.hormone_action.new_amine",
-        "prompt": "Scientists find a new hormone and show that a gland makes it from a single amino acid. What does this tell them about where its receptor is?",
+        "id": "lesson.hormone_action.made_from_tyrosine",
+        "prompt": "A gland makes a new hormone from the amino acid tyrosine. What does this tell you about where its receptor is?",
         "options": {
-          "a": "It is on the cell surface, because amino acids dissolve in water",
-          "b": "It is inside the cell, because a single amino acid is small",
+          "a": "It is on the cell surface, because tyrosine dissolves in water",
+          "b": "It is inside the cell, because such a hormone is small",
           "c": "It is on the cell surface, because proteins are made of amino acids",
-          "d": "Not much yet, until they know how well the hormone dissolves in fat"
+          "d": "Not much yet, until you know how well the hormone dissolves in fat"
         },
         "key": "d",
         "hint": "Compare the two hormones in the text. They share a starting material. Do they share a receptor site?",
         "replies": {
-          "a": "Not quite. The starting amino acid may. But the gland changes it. Think of thyroid hormone: is its receptor on the surface?",
-          "b": "Not quite. Being small helps only a little if the molecule can't mix with the oily middle of the membrane. What else do they need to know?",
-          "c": "Not quite. A protein hormone is a long chain of them. This one comes from just one. Two hormones of this kind were compared above. Did they act in the same place?",
-          "d": "Yes. Hormones made from a single amino acid can go either way. How the finished molecule dissolves tells you far more than what it came from."
+          "a": "Not quite. The gland changes tyrosine on the way. Think of thyroid hormone: is its receptor on the surface?",
+          "b": "Not quite. Being small helps only a little if the molecule can't mix with the oily middle of the membrane. What else would you need to know?",
+          "c": "Not quite. A protein is a long chain of amino acids. This hormone is a much smaller molecule. Two hormones of this kind were compared above. Did they act in the same place?",
+          "d": "Yes. Hormones made from tyrosine can go either way. How the finished molecule dissolves tells you far more than what it came from."
         }
       }
     },
@@ -168,8 +168,8 @@
       "kind": "data",
       "title": "Made ahead, or made to order",
       "teach": [
-        "The same property decides how a gland keeps its hormone. Inside a cell, hormones are stored in vesicles, which are small bags made of membrane. A hormone that can't cross a membrane stays in the bag until the vesicle fuses with the cell's surface.",
-        "Look at the two kinds of gland cell below, and ask what each one had ready when its signal came."
+        "The same property decides how a gland keeps its hormone. Peptides, such as insulin, are short chains of amino acids and dissolve in water. Steroids, such as testosterone, dissolve in fat.",
+        "Many glands pack their hormone in vesicles, which are small bags made of membrane. A hormone that can't cross a membrane stays in the bag until it fuses with the cell's surface. Compare what each cell below had stored with what it released."
       ],
       "claims": [
         "lesson.hormone_action.claim.stored",
@@ -274,9 +274,9 @@
         "key": "d",
         "hint": "Do charged groups make a molecule mix better with water or with fat? Use that twice, once for blood and once for the membrane.",
         "replies": {
-          "a": "Not quite. Charged groups mix well with water. Would that make carriers more necessary or less? And what about an oily membrane?",
-          "b": "Not quite. Think about why a steroid needs a carrier in the first place. Blood is mostly water. Does a molecule with charged groups need help to dissolve in it?",
-          "c": "Not quite. The middle of a membrane is oily. How well do charged groups mix with oil, compared with the steroid as it was before?",
+          "a": "Not quite. Charged groups mix well with water. What does that mean in blood, and what does it mean at an oily membrane?",
+          "b": "Not quite. Take blood and the membrane one at a time. One is mostly water, and the middle of the other is oily. How well do charged groups mix with each?",
+          "c": "Not quite. Use the same fact twice. How do charged groups get on with water, and how do they get on with oil? Then apply it to blood and to the membrane.",
           "d": "Yes. The charges help it dissolve in blood and keep it out of the membrane. Its receptor is inside, so it has little effect even though it would fit. One change in solubility alters several things at once."
         }
       }
@@ -308,12 +308,10 @@
   ],
   "next_cards": [
     "3a.peptide_vs_steroid_receptors",
-    "3a.steroid_transport",
     "3a.catecholamine_amino_acid",
     "3a.thyroid_hormone_receptor",
     "3a.camp_enzyme",
     "3a.camp_target",
-    "3a.camp_breakdown_enzyme",
     "3a.fewer_receptors_term"
   ]
 }

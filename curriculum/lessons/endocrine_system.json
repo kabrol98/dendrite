@@ -60,7 +60,7 @@
     },
     {
       "id": "lesson.endocrine_system.claim.remove_brake",
-      "text": "When the last hormone in a chain is low, the signals above it increase.",
+      "text": "When the last hormone in a chain is low because its own gland makes too little, the signals above it increase.",
       "sources": [
         "os_ap_17_4"
       ]
@@ -153,21 +153,21 @@
         "lesson.endocrine_system.claim.receptors"
       ],
       "question": {
-        "id": "lesson.endocrine_system.blocked_everywhere",
-        "prompt": "A drug blocks the receptors for cortisol in every tissue, and has no other effect. What happens to the blood levels of ACTH and cortisol?",
+        "id": "lesson.endocrine_system.blocked_in_muscle",
+        "prompt": "A drug blocks the receptors for cortisol in skeletal muscle and nowhere else. What happens to the blood levels of ACTH and cortisol?",
         "options": {
-          "a": "Both of them fall",
-          "b": "ACTH rises and cortisol falls",
-          "c": "ACTH falls and cortisol rises",
-          "d": "Both of them rise"
+          "a": "Both rise, because muscle can't detect the cortisol",
+          "b": "Both fall, because muscle no longer uses the cortisol",
+          "c": "ACTH rises and cortisol falls, because the chain is cut",
+          "d": "Neither changes much, because the brake still works"
         },
         "key": "d",
-        "hint": "What does the pituitary respond to: the cortisol that is there, or the cortisol that it can detect?",
+        "hint": "Which organs have to detect cortisol for feedback to work?",
         "replies": {
-          "a": "Not quite. If cortisol can't act, is the brake on ACTH stronger or weaker? Start there, then follow the chain down.",
-          "b": "Not quite. Follow the chain one step at a time. The drug doesn't touch the receptor for ACTH. So how do the adrenal glands respond to whatever ACTH does?",
-          "c": "Not quite. This is what you would expect if cortisol were high and could still act on the pituitary. Can it, with the drug there?",
-          "d": "Yes. The brain and the pituitary can't detect cortisol, so the brake is off. ACTH rises and drives cortisol up. Yet the tissues respond as if there were little cortisol. A high level in the blood isn't the same as a strong effect."
+          "a": "Not quite. Which cells respond to cortisol by releasing less CRH and ACTH? Does this drug affect their receptors?",
+          "b": "Not quite. Muscle responds to cortisol, but it doesn't control the chain. Which organs decide how much ACTH is released?",
+          "c": "Not quite. The drug doesn't touch the receptor for ACTH, so the adrenal glands still respond to it. Does anything here change ACTH?",
+          "d": "Yes. The hypothalamus and the pituitary still detect cortisol, so they release about as much CRH and ACTH as before. Only the effect in muscle is lost. A normal level in the blood doesn't mean a normal effect in every tissue."
         }
       }
     },
@@ -185,7 +185,7 @@
       ],
       "question": {
         "id": "lesson.endocrine_system.four_groups",
-        "scenario": "Guinea pigs are divided into four groups and treated in different ways for a week. One group is given ACTH every day. Levels are shown as a multiple of normal, and they include any hormone that was given.",
+        "scenario": "Guinea pigs are divided into four groups and treated in different ways for a week. In one group, a small pump gives a high dose of ACTH without a break. At the end, levels are shown as a multiple of normal. They include any hormone still being given.",
         "table": {
           "columns": [
             "Group",
@@ -231,9 +231,9 @@
         "hint": "If ACTH is given, which two numbers must be high? What does that do to the third?",
         "replies": {
           "a": "Not quite. ACTH is high here, but cortisol is low. What should extra ACTH do to healthy adrenal glands?",
-          "b": "Not quite. Cortisol is high here, which fits a strong signal to the adrenal glands. But look at ACTH itself. What should it be if it was given every day?",
+          "b": "Not quite. Cortisol is high here, which fits a strong signal to the adrenal glands. But look at ACTH itself. What should it be if the pump is still giving it?",
           "c": "Yes. ACTH is high because it was given, and it drives cortisol up. The extra cortisol acts on the hypothalamus, so CRH falls. The pattern flips between CRH and ACTH, and that is where the change came in.",
-          "d": "Not quite. Everything is low here. If ACTH were given every day, which of these numbers couldn't be low?"
+          "d": "Not quite. Everything is low here. If a pump were giving ACTH, which of these numbers couldn't be low?"
         }
       }
     },
@@ -302,7 +302,7 @@
   "summary": [
     "In a chain, each hormone drives the next, and the last one holds back the first two.",
     "Find the first change. Hormones below it follow it. Hormones above it respond to feedback.",
-    "Feedback needs the hormone to act on its receptors. A hormone that can't act is no brake.",
+    "Feedback works through receptors in the hypothalamus and the pituitary. Other tissues don't set the brake.",
     "A hormone given as a medicine also gives feedback, so the body's own supply falls.",
     "Some glands skip the chain and respond to the blood directly."
   ],
@@ -314,8 +314,8 @@
         "lesson.endocrine_system.claim.remove_brake"
       ],
       "question": {
-        "id": "lesson.endocrine_system.missing_last_enzyme",
-        "scenario": "Some animals are born without the last enzyme for making cortisol. Their adrenal glands still make the compound just before it, P. Most of the P is turned into androgens instead, so their androgens are high.",
+        "id": "lesson.endocrine_system.blocked_route",
+        "scenario": "Some animals are born without an enzyme needed to make cortisol. Their adrenal glands still make an earlier compound, P, which is also used to make androgens. The route to cortisol is blocked, so more P goes into androgens, and their androgens are high.",
         "prompt": "Giving these newborn animals cortisol lowers their androgens. How?",
         "options": {
           "a": "Cortisol repairs the missing enzyme, so less P builds up",
@@ -363,10 +363,6 @@
   "next_cards": [
     "3a.hpa_axis_order",
     "3a.tropic_hormones",
-    "3a.tsh_in_thyroid_failure",
-    "3a.pituitary_portal_route",
-    "3a.posterior_pituitary",
-    "3a.pth_actions",
-    "3a.labor_hormone"
+    "3a.tsh_in_thyroid_failure"
   ]
 }

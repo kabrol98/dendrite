@@ -117,8 +117,8 @@
       "kind": "concept",
       "title": "The molecule stops, the message goes on",
       "teach": [
-        "Most signal molecules are too large or too polar to cross the membrane. They bind a receptor on the surface and stay outside. The receptor is one protein with three parts. The outer part binds the signal, the middle crosses the membrane, and the inner part sets off the response.",
-        "When the signal binds, the whole protein changes shape a little, and the inner part changes too. So the cell never “sees” the signal molecule. It only responds to what the inner part does."
+        "Most signal molecules are too large or too polar to cross the membrane. They bind a receptor on the surface and stay outside. Such a receptor has three parts. The outer part binds the signal, the middle crosses the membrane, and the inner part sets off the response.",
+        "When the signal binds, the whole receptor changes shape a little, and the inner part changes too. So the cell never “sees” the signal molecule. It only responds to what the inner part does."
       ],
       "claims": [
         "lesson.receptor_signaling.claim.outside",
@@ -130,9 +130,9 @@
         "prompt": "What should happen when the cells get hormone A?",
         "options": {
           "a": "Nothing, because A has to get in to reach the inner part",
-          "b": "They respond as they normally do to hormone A",
-          "c": "They respond as they normally do to hormone B",
-          "d": "They respond to A and B both at the same time"
+          "b": "They give the response that A's own receptor starts",
+          "c": "They give the response that B's own receptor starts",
+          "d": "They give both of the responses at the same time"
         },
         "key": "c",
         "hint": "Which part of a receptor chooses the signal? Which part sets off the response?",
@@ -148,7 +148,7 @@
       "kind": "concept",
       "title": "Channels let ions in, not the signal",
       "teach": [
-        "Some receptors are gates. The signal binds to the outside, and a pore opens through the middle of the same protein. Ions flow through it, and the charge they carry changes the voltage of the cell.",
+        "Some receptors are gates. The signal binds to the outside, and a pore opens through the middle of the receptor. Ions flow through it, and the charge they carry changes the voltage of the cell.",
         "The signal molecule doesn't go through the pore. It works like a key that stays in the lock. It opens the gate, but something else goes through."
       ],
       "claims": [
@@ -160,7 +160,7 @@
         "scenario": "A receptor is a channel that lets only Na⁺ through. Researchers replace all the Na⁺ outside the cell with a positive ion that is too big for the pore. Then they add the signal molecule.",
         "prompt": "What happens when the signal is added?",
         "options": {
-          "a": "The signal binds and the pore opens, but no current flows",
+          "a": "The signal binds and the pore opens, but no ions come in",
           "b": "The signal can't bind, because Na⁺ has to bind to it first",
           "c": "The signal goes through the pore in place of the Na⁺",
           "d": "The pore stays shut, because Na⁺ is what pushes it open"
@@ -168,7 +168,7 @@
         "key": "a",
         "hint": "Take the events one at a time: binding, opening, flow. Which one needs Na⁺?",
         "replies": {
-          "a": "Yes. Opening the gate and passing through it are separate events. The signal still does its part, but there is no Na⁺ to come in and the replacement doesn't fit. So the voltage hardly changes.",
+          "a": "Yes. Opening the gate and passing through it are separate events. The signal still does its part, but there is no Na⁺ outside to come in, and the ion that replaced it doesn't fit.",
           "b": "Not quite. Nothing here says that the signal needs Na⁺. They have different jobs. What does the signal do, and what does Na⁺ do?",
           "c": "Not quite. The signal stays at its binding site on the outside. What is the pore for?",
           "d": "Not quite. Na⁺ flows through once the pore is open. What is it that opens it?"
@@ -179,7 +179,7 @@
       "kind": "worked_example",
       "title": "Sometimes nothing crosses at all",
       "teach": [
-        "A G protein-coupled receptor has no pore. When the signal binds outside, the inner part changes shape and turns on a G protein, which swaps its GDP for GTP. The G protein then turns on an enzyme in the membrane.",
+        "A G protein-coupled receptor has no pore. When the signal binds outside, the inner part changes shape and turns on a G protein, which swaps its GDP for GTP. The G protein then acts on a channel or, as here, an enzyme in the membrane.",
         "The enzyme makes a small molecule inside the cell, called a second messenger. It spreads the message. At several points, one molecule can turn on or make many others, so the message gets stronger on the way."
       ],
       "worked_example": [
@@ -300,7 +300,7 @@
   ],
   "summary": [
     "At the cell surface, the signal molecule stays outside. The receptor's change of shape carries the message in.",
-    "Channel: ions cross. G protein-coupled receptor: nothing crosses, and a second messenger is made inside.",
+    "Channel: ions cross. G protein-coupled receptor: it has no pore, and a second messenger is often made inside.",
     "Receptor tyrosine kinase: nothing crosses, and two receptors add phosphates to each other.",
     "Small nonpolar signals do enter, but only cells that have the receptor respond."
   ],
@@ -360,8 +360,6 @@
     "3a.channel_gating",
     "3a.nicotinic_vs_muscarinic",
     "3a.g_protein_active_nucleotide",
-    "3a.g_protein_off_switch",
-    "3a.tyrosine_kinase_steps",
     "3a.gpcr_helices"
   ]
 }

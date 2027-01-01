@@ -106,19 +106,19 @@
       ],
       "question": {
         "id": "lesson.sensation.who_changed_how",
-        "prompt": "A month later, the same person is tested again with the same sounds. They now have 78 hits and 10 false alarms. Compared with the second test, what has changed?",
+        "prompt": "A month later, the same person is tested again with the same sounds. They now have 80 hits and 10 false alarms. Compared with the second test, what has changed?",
         "options": {
           "a": "They tell the sounds from silence better than before",
           "b": "They are now readier to say yes when they aren't sure",
           "c": "They are now less ready to say yes, and nothing else",
-          "d": "Nothing has changed, since the hits are almost the same"
+          "d": "Nothing has changed, since the hits are the same"
         },
         "key": "a",
         "hint": "Look at each number separately. Did both move the same way?",
         "replies": {
-          "a": "Yes. The hits stayed about the same, but the false alarms fell from 40 to 10. They no longer have to say yes to silence to catch this many sounds.",
+          "a": "Yes. The hits stayed the same, but the false alarms fell from 40 to 10. They no longer have to say yes to silence to catch this many sounds.",
           "b": "Not quite. That would push both numbers up. Which way did the false alarms go?",
-          "c": "Not quite. Being more careful would lower false alarms. But what would it do to hits?",
+          "c": "Not quite. Saying yes less often would lower false alarms. But with the same hearing, what would it do to hits?",
           "d": "Not quite. The hits are only half of the picture. Compare the false alarms in the two tests."
         }
       }
@@ -171,7 +171,7 @@
         "hint": "For each dog, find the gap between the two columns. Which dog acts most differently at the two kinds of bag?",
         "replies": {
           "a": "Not quite. It found 95. But look at how often it also sat down at a bag with no fruit.",
-          "b": "Yes. It sits at 85 of the bags with fruit and at only 5 without. Dog 1 finds 10 more but makes 65 more mistakes, so it is mostly sitting more often.",
+          "b": "Yes. It sits at 85 of the bags with fruit and at only 5 without. Dog 1 finds 10 more but has 65 more false alarms, so it is mostly sitting more often.",
           "c": "Not quite. It made only 2. But how much of the fruit did it find? A dog that never sat down would make none at all.",
           "d": "Not quite. Each one leads in a column. Could a dog do that simply by sitting almost always, or almost never?"
         }
@@ -221,21 +221,21 @@
         "lesson.sensation.claim.costs"
       ],
       "question": {
-        "id": "lesson.sensation.new_screen",
-        "prompt": "Guards check X-ray images of luggage. A new screen makes the images sharper. What result would best show that the screen helps the guards tell dangerous bags from safe ones?",
+        "id": "lesson.sensation.owl_recordings",
+        "prompt": "Volunteers listen to 200 night recordings. An owl calls faintly in 100 of them. They do this again with new headphones. Which result would best show that the headphones help them tell the two kinds of recording apart?",
         "options": {
-          "a": "They stop more dangerous bags and also stop more safe bags",
-          "b": "They stop fewer safe bags and also stop fewer dangerous bags",
-          "c": "They stop more bags in total on a day with the new screen",
-          "d": "They stop more dangerous bags and the same number of safe bags"
+          "a": "More yeses when there is an owl, and more when there is none",
+          "b": "Fewer yeses when there is no owl, and fewer when there is one",
+          "c": "More yeses in total over all of the 200 recordings",
+          "d": "More yeses when there is an owl, and no more when there is none"
         },
         "key": "d",
-        "hint": "For each result, ask whether a guard could get it just by changing how easily they say stop.",
+        "hint": "For each result, ask whether people could get it just by changing how easily they say yes.",
         "replies": {
-          "a": "Not quite. Both numbers rose. Could that happen with the old screen, if the guards simply became more cautious?",
-          "b": "Not quite. Both numbers fell. What would happen if the guards simply became less ready to stop a bag?",
-          "c": "Not quite. A total mixes the two kinds of bag. Which ones were stopped?",
-          "d": "Yes. A readier yes would have raised both. Here hits rose alone, so the guards are telling the bags apart better."
+          "a": "Not quite. Both numbers rose. Could that happen with the old headphones, if people simply said yes more easily?",
+          "b": "Not quite. Both numbers fell. What would happen if people simply became less ready to say yes?",
+          "c": "Not quite. A total mixes the two kinds of recording. Which kind did the extra yeses come from?",
+          "d": "Yes. A readier yes would have raised both. Here hits rose alone, so people are telling the recordings apart better."
         }
       }
     },
@@ -267,8 +267,6 @@
   "next_cards": [
     "6a.signal_detection_errors",
     "6a.absolute_threshold_percent",
-    "6a.weber_calculation",
-    "6a.transduction_name",
-    "6a.sense_labels"
+    "6a.transduction_name"
   ]
 }

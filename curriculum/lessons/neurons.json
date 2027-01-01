@@ -67,7 +67,7 @@
     },
     {
       "id": "lesson.neurons.claim.rest",
-      "text": "At rest the membrane is much more permeable to K⁺ than to Na⁺. K⁺ leaves until the negative inside holds it back, so the inside is about −70 mV.",
+      "text": "At rest the membrane is much more permeable to K⁺ than to Na⁺. K⁺ leaks out and makes the inside negative. A little Na⁺ leaks in, so the inside is about −70 mV and not −80 mV.",
       "sources": [
         "os_ap_12_4",
         "wp_rest",
@@ -132,7 +132,7 @@
       "title": "The pump builds, the channels spend",
       "teach": [
         "The sodium–potassium pump uses ATP to push Na⁺ out of the neuron and pull K⁺ in. It works slowly and all the time. So there is always more Na⁺ outside and more K⁺ inside. That difference is a store of energy.",
-        "A channel is only a pore. When it is open, its ion flows through by itself, and no ATP is needed. At rest, some K⁺ channels are open. K⁺ leaks out and takes positive charge with it, until the negative inside pulls K⁺ back about as hard as its gradient pushes it out. That happens near −70 mV."
+        "A channel is only a pore. When it is open, its ion flows through by itself, and no ATP is needed. At rest, some K⁺ channels are open. K⁺ leaks out and leaves the inside negative. By itself this would stop near −80 mV. But a little Na⁺ leaks in, so the inside stays near −70 mV and K⁺ goes on leaking out."
       ],
       "claims": [
         "lesson.neurons.claim.pump",
@@ -239,7 +239,7 @@
       ],
       "question": {
         "id": "lesson.neurons.held_at_zero",
-        "prompt": "Right after the peak, a researcher uses an electrode to hold the membrane at 0 mV. Then they give a strong stimulus. Why is there no new action potential?",
+        "prompt": "Right after the peak, a researcher uses an electrode to hold the membrane at 0 mV for 5 ms. The moment they let go, they give a strong stimulus. Why is there no new action potential?",
         "options": {
           "a": "The pump hasn't yet returned the Na⁺ that came in",
           "b": "The Na⁺ channels stay inactivated while the inside isn't negative",
@@ -373,7 +373,7 @@
           "a": "Not quite. K⁺ leaves down its gradient, and that takes no ATP. What does need ATP after many action potentials?",
           "b": "Not quite. The recording shows that the firing stopped with the stimulus. What is different inside the axons after thousands of action potentials?",
           "c": "Not quite. These channels respond to voltage, and ions flow through without ATP. Besides, they are no longer opening. What work is left to do?",
-          "d": "Yes. Each action potential let a little Na⁺ in and a little K⁺ out. After thousands, that adds up. The pumps move it back against the gradients, which takes ATP, and making ATP takes oxygen. So the cost is paid later."
+          "d": "Yes. Each action potential let a little Na⁺ in and a little K⁺ out. After thousands, that adds up. The pumps go on moving it back after the firing ends. That takes ATP, and a nerve makes most of its ATP with oxygen."
         }
       }
     }
@@ -383,7 +383,6 @@
     "3a.rising_phase_ion",
     "3a.falling_phase_ion",
     "3a.refractory_periods",
-    "3a.conduction_speed_factors",
-    "3a.vesicle_release_ion"
+    "3a.conduction_speed_factors"
   ]
 }
