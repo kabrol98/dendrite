@@ -1,6 +1,6 @@
 # Starter question review sheet
 
-Status: **every check is done**, but no person has reviewed the questions. There are 1,371, about 10 for each of the 139 broad topics. Data: [`questions/`](questions). Format and rules: [questions.md](questions.md).
+Status: **every check is done**, but no person has reviewed the questions. There are 2,076, about 15 for each of the 140 broad topics. Data: [`questions/`](questions). Format and rules: [questions.md](questions.md).
 
 A model wrote these questions and other model passes checked them. That reduces mistakes. It does not guarantee accuracy.
 
