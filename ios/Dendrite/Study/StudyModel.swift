@@ -121,7 +121,7 @@ final class StudyModel {
         try FileManager.default.createDirectory(
             at: folder, withIntermediateDirectories: true,
             attributes: [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])
-        try? FileManager.default.removeItem(at: BackupModel.workFolder)
+        for folder in [BackupModel.workFolder, ProgressShare.workFolder] { try? FileManager.default.removeItem(at: folder) }
         let path = folder.appending(path: "study.sqlite").path(percentEncoded: false)
         let starter = StarterBank.standard()
         return try StudyModel(store: SQLiteStudyStore(path: path), deck: bundledDeck(), groups: try? bundledGroups(), starter: starter, factCards: .bundled(starter?.syllabus), topUps: .standard())

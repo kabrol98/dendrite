@@ -57,6 +57,7 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `Study/TopUpModel` | [Adds those questions to the bank](../docs/tasks/007-question-top-ups.md), within a limit |
 | `Study/TopUpLedger` | The switch and the limits, in a file outside the study data |
 | `Study/TopicStrengthModel` | [Stronger and weaker topics, and videos to rewatch](../docs/learning.md#stronger-and-weaker-topics) |
+| `Study/ProgressShare` | [The two files the student can share](#sharing-progress), built field by field |
 | `Study/TodayStep` | [The one thing Today suggests](../docs/learning.md#what-today-suggests), and the question after a practice exam |
 | `Study/PracticeChoices` | The order of topics on the session page, and its search |
 | `Study/PracticeModel`, `Study/StarterBank` | [Study sessions on the question bank](../docs/tasks/003-question-bank.md). Hidden while no questions ship |
@@ -82,6 +83,19 @@ Topic search is `Syllabus.search` in the core package. The everyday names it kno
 
 Its place is the setting `tour`. Erasing all data keeps only that it was finished.
 
+## Sharing progress
+
+Profile → **Share your progress** lists what is included, then opens the iPad's share sheet with two files made on the spot. She picks where they go. The app fills in no address, sends nothing by itself, keeps no record of it and has no reminder. Its copies are deleted when the sheet closes, and when the app opens.
+
+| File | Holds |
+|---|---|
+| Text | Days used, time in study sessions, results by topic, reviews due, features used, exam mistakes by topic and reason, and items marked as looking wrong, with their ID, text and her optional note |
+| JSON, `version` 1 | The same, with each answer's day, kind, topic, item ID and result, each session's day, topic, chosen and spent time, and each logged lesson's day and syllabus topic |
+
+Left out: tutor chats, drawings, what she typed as answers, topic titles she made up, exam names, dates and notes, her name, the tutor's name, the MCAT date, and anything from sign-in.
+
+`SharedProgress` is the whole list of fields. It is filled in one by one, never from the database as a whole. To add a field, change it, `ProgressShare.included`, the table above and the test that lists the allowed names. "Features used" counts only records the app already keeps.
+
 ## Stored data
 
 Study history, settings, drafts, ink and conversations are in one SQLite file in the app's Application Support folder. They are included in the iPad's own backups. Deleting the app erases them. **Erase all study data** clears them and keeps the ChatGPT connection.
@@ -91,6 +105,8 @@ Profile → **Back up and restore** saves all of it to one unencrypted `.dendrit
 Practice exams and their goals are one setting, `exam.plan`, with a version number. What a goal is about is the text in `place` (`GoalPlace`). A version that does not know one keeps the goal but cannot count or open it. For a suggested goal, `isTicked` means it was finished once, so it stays finished, unless `isLowered` says it was finished with fewer than it first asked for. The app ships with none. The MCAT date is separate, in the preferences. A plan that is damaged or from a newer version is left as it is until the student chooses to start a new one. Logged mistakes are in their own tables (`v6-exam-mistakes`), so they outlast the plan. The exams she chose not to log are the setting `today.examLogDismissed`. Unfinished entries are the setting `mistake.drafts`, so backups hold them, like the tutor's drafts.
 
 The place in each unfinished guided lesson is the setting `lessons.open`.
+
+Notes on marked items, for sharing, are the setting `share.notes`. Backups hold them too.
 
 The Keychain holds the tokens, granted scopes, host ID, issued client ID and account subject. Items are device-only and do not sync. The email and name claims are not stored separately, but the retained ID token contains them. **Disconnect** removes the tokens and keeps the identifiers, so the next sign-in reuses the registration. iPadOS may keep Keychain items after the app is deleted, so disconnect first.
 

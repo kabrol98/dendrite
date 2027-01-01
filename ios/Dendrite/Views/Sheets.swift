@@ -71,6 +71,8 @@ struct ProfileSheet: View {
     let topUps: TopUpModel
     /// Missing where Profile opens over a question, so the tour can't interrupt it.
     let tour: TourModel?
+    /// Missing there too.
+    let share: (() -> ProgressShare)?
     @Environment(\.dismiss) private var dismiss
     @State private var examDate: Date
     @State private var confirmsErase = false
@@ -79,11 +81,12 @@ struct ProfileSheet: View {
     @State private var logCopies = 0
     @State private var showsCopied = false
 
-    init(study: StudyModel, account: AppModel, topUps: TopUpModel, tour: TourModel? = nil) {
+    init(study: StudyModel, account: AppModel, topUps: TopUpModel, tour: TourModel? = nil, share: (() -> ProgressShare)? = nil) {
         self.study = study
         self.account = account
         self.topUps = topUps
         self.tour = tour
+        self.share = share
         _examDate = State(initialValue: study.preferences.examDate)
     }
 
@@ -107,6 +110,7 @@ struct ProfileSheet: View {
                             dismiss()
                         }
                     }
+                    if let share { NavigationLink("Share your progress") { ShareProgressView(model: share()) } }
                     NavigationLink("Back up and restore") { BackupView(study: study) }
                     copyLog
                     Button("Erase all study data", role: .destructive) { confirmsErase = true }
@@ -114,7 +118,7 @@ struct ProfileSheet: View {
                             Button("Erase everything", role: .destructive) { study.eraseEverything() }
                         } message: { Text(EraseWarning.text) }
                 } header: { Text("Help and data") } footer: {
-                    Text("Dendrite \(AppInfo.version). Study data stays on this iPad and in its backups. The log holds no messages, names or sign-in codes. Deleting the app erases your history, so save a backup first.")
+                    Text("Dendrite \(AppInfo.version). Study data stays on this iPad and in its backups, unless you share your progress or save a backup somewhere else. The log holds no messages, names or sign-in codes. Deleting the app erases your history, so save a backup first.")
                 }
             }
             // Disconnecting puts the sign-in button where Disconnect was.

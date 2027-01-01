@@ -23,6 +23,8 @@ import SwiftUI
         // Answers that can't be read are still answers.
         !study.history.entries.isEmpty || study.schedule?.record.reviews.isEmpty != true || !practice.bank.record.uses.isEmpty
     }
+    /// Made again each time, since it holds a copy of the records.
+    func share() -> ProgressShare { ProgressShare(study: study, sessions: practice, plan: plan, exams: exams) }
     let network: Connectivity
 
     private var chats: [String: TutorChat] = [:]
@@ -104,8 +106,9 @@ struct RootView: View {
             Group {
                 switch sheet {
                 case .log: LogLessonSheet(study: study)
-                case .profile: ProfileSheet(study: study, account: account, topUps: topUps, tour: tour)
+                case .profile: ProfileSheet(study: study, account: account, topUps: topUps, tour: tour, share: models.share)
                 case .exams: ExamPlanSheet(plan: exams, navigation: navigation)
+                case .share: ShareProgressSheet(model: models.share())
                 case .addExams: ExamPlanSheet(plan: exams, navigation: navigation, path: [.add])
                 case .examLog(let id): ExamPlanSheet(plan: exams, navigation: navigation, path: [.mistakes(id)])
                 case .question(let answered): QuestionTutorSheet(study: study, account: account, topUps: topUps, chat: models.chat(about: answered)).environment(navigation).environment(models.network)

@@ -24,7 +24,7 @@ struct TourStep: Identifiable, Equatable {
 /// One thing the app can do, in one or two plain sentences.
 struct TourFeature: Identifiable, Equatable {
     /// A screen the student can open from here.
-    enum Place: Equatable { case tab(Destination), practice, exams }
+    enum Place: Equatable { case tab(Destination), practice, exams, share }
     let id: String
     let title: String
     let text: String
@@ -48,6 +48,7 @@ extension Tour {
             TourFeature(id: "sessions", title: "Study sessions", text: "Pick a topic and a time, and answer practice questions. Ones you miss come back another day.", icon: "checklist", place: .practice),
             TourFeature(id: "mistakes", title: "Exam mistakes", text: "After a practice exam, log each question you missed and why. That helps choose what to work on next.", icon: "square.and.pencil", place: .exams),
             TourFeature(id: "wrong", title: "Something looks wrong?", text: "Tap Looks wrong on a fact card or practice question. It’s hidden and left out of your results, and you can bring it back.", icon: "flag"),
+            TourFeature(id: "share", title: "Share your progress", text: "Show Dendrite’s maker how studying is going, if you want to. You see what’s included and choose where it goes.", icon: "square.and.arrow.up", place: .share),
         ])),
     ])
 }

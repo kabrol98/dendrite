@@ -231,6 +231,9 @@ struct TourView: View {
         case .exams:
             navigation.sheet = .exams
             return
+        case .share:
+            navigation.sheet = .share
+            return
         }
         // Also when that tab was open already.
         tour.stepAside()
