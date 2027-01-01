@@ -650,7 +650,7 @@ let written = library.syllabus.categories.map(\.id).filter { Bundle.main.url(for
         try pass(model)
         #expect(model.plan.today(isStarted: true).line == "9 left · about 6 min")
         for _ in 0..<9 { try pass(model) }
-        #expect(model.plan.today(isStarted: true) == .init(title: "You’re done for today", line: "The next review is due tomorrow.", more: "Learn 10 more today"))
+        #expect(model.plan.today(isStarted: true) == .init(title: "No review left today", line: "The next review is due tomorrow.", more: "Learn 10 more today"))
         clock.advance(days: 1)
         model.refresh()
         model.set(.added, "1A.x1", true)

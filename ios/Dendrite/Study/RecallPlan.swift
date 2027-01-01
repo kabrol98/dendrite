@@ -226,7 +226,7 @@ final class RecallPlan {
         guard let offer else { return Today(title: title, line: Self.unreadableNote) }
         guard offer.count > 0 else {
             let more = moreCount == 0 ? nil : offer.waiting.isEmpty ? "Learn \(moreCount) more today" : "Review \(moreCount) more"
-            return Today(title: "You’re done for today", line: pauseReason ?? nextDue ?? "Nothing else is due.", note: waitingNote, more: more)
+            return Today(title: "No review left today", line: pauseReason ?? nextDue ?? "Nothing else is due.", note: waitingNote, more: more)
         }
         let minutes = "about \(max(1, (offer.seconds + 30) / 60)) min", (due, new) = (offer.due.count, offer.new.count)
         let count = if isStarted { "\(offer.count) left" }

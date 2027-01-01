@@ -515,6 +515,35 @@ import UIKit
         }
     }
 
+    private func canvases(in view: UIView) -> [PKCanvasView] { ((view as? PKCanvasView).map { [$0] } ?? []) + view.subviews.flatMap(canvases) }
+
+    /// On the real screen, where SwiftUI makes and drops pads as the card changes.
+    @Test func everyCardOfASessionCanBeChecked() async throws {
+        let service = SlowService(), screen = try await screen(service: service), session = screen.session
+        let window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
+        defer { window.isHidden = true }
+        window.frame = CGRect(x: 0, y: 0, width: 1180, height: 820)
+        window.rootViewController = UIHostingController(rootView: SessionView(study: screen.study, model: session).environment(Navigation()))
+        window.makeKeyAndVisible()
+        for round in 0..<3 {
+            var canvas: PKCanvasView?
+            let key = try #require(session.inkKey)
+            try await wait(for: "the pad") {
+                window.layoutIfNeeded()
+                canvas = canvases(in: window).first
+                return canvas != nil && canvases(in: window).count == 1 && screen.study.openInk[key] != nil
+            }
+            try #require(canvas).drawing = Self.stroke([CGPoint(x: 100, y: 200), CGPoint(x: 400, y: 100 + CGFloat(round) * 20)])
+            try await wait(for: "the ink") { session.padHasInk }
+            press(session, "Check my drawing")
+            try await wait(for: "the check or its failure") { service.count == round + 1 || failure(session) != nil }
+            #expect(service.count == round + 1 && failure(session) == nil, "card \(round + 1)")
+            if service.count == round + 1 { service.answer(round, nil) }
+            await session.checking?.value
+            session.rate(.matched)
+        }
+    }
+
     // MARK: Odd sizes
 
     private static func stroke(_ points: [CGPoint]) -> PKDrawing {

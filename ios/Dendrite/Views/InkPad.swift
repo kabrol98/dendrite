@@ -73,6 +73,8 @@ private final class FittingCanvas: PKCanvasView {
     /// Its own, so Undo never reaches typing elsewhere or a pad that has been replaced.
     private let history = UndoManager()
     override var undoManager: UndoManager? { history }
+    /// Runs when it comes on screen.
+    var onShown: () -> Void = {}
 
     /// Follows "Only Draw with Apple Pencil" in Settings. When it is on, fingers scroll the page. When it is off, they draw.
     /// The `.default` policy does not do this: without a tool picker it ignores fingers.
@@ -84,6 +86,7 @@ private final class FittingCanvas: PKCanvasView {
         super.didMoveToWindow()
         NotificationCenter.default.removeObserver(self, name: UIApplication.didBecomeActiveNotification, object: nil)
         guard window != nil else { return }
+        onShown()
         followDrawingSetting()
         NotificationCenter.default.addObserver(self, selector: #selector(becameActive), name: UIApplication.didBecomeActiveNotification, object: nil)
     }
@@ -123,7 +126,8 @@ struct InkCanvas: UIViewRepresentable {
         canvas.tool = PKInkingTool(.pen, color: UIColor(Color.evergreen), width: 4)
         if let data: Data = study.load(key), let saved = try? PKDrawing(data: data) { canvas.drawing = saved }
         canvas.delegate = context.coordinator
-        study.openInk[key] = { [weak canvas] in canvas?.drawing.dataRepresentation() }
+        // Only once it shows: as the card changes, SwiftUI can also make a pad for it that it drops right away.
+        canvas.onShown = { [weak canvas] in if let canvas { Self.note(canvas, study, key) } }
         if isCurrent() { onInk(!canvas.drawing.strokes.isEmpty) }
         let controller = controller
         Task { @MainActor in
@@ -134,6 +138,11 @@ struct InkCanvas: UIViewRepresentable {
     }
 
     func updateUIView(_ canvas: PKCanvasView, context: Context) {}
+
+    /// The pad to send from, if she asks.
+    fileprivate static func note(_ canvas: PKCanvasView, _ study: StudyModel, _ key: String) {
+        study.openInk[key] = { [weak canvas] in canvas?.drawing.dataRepresentation() }
+    }
 
     @MainActor final class Coordinator: NSObject, PKCanvasViewDelegate {
         private let controller: InkController
@@ -157,6 +166,7 @@ struct InkCanvas: UIViewRepresentable {
         func canvasViewDrawingDidChange(_ canvas: PKCanvasView) {
             // PencilKit reports a stroke a moment after the pen lifts, which can be just after a rating cleared the ink.
             guard isCurrent() else { return }
+            InkCanvas.note(canvas, study, key)
             let empty = canvas.drawing.strokes.isEmpty
             onInk(!empty)
             // PencilKit can report a stroke late, after all data was erased or restored.
