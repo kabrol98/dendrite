@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.salt_response_gene",
+  "section": "BB",
+  "title": "How kidney cells switch on a salt-response gene",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_bio_16_3",
+      "title": "Biology 2e, 16.3 Eukaryotic Epigenetic Gene Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/16-3-eukaryotic-epigenetic-gene-regulation"
+    },
+    {
+      "id": "os_bio_16_4",
+      "title": "Biology 2e, 16.4 Eukaryotic Transcription Gene Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/16-4-eukaryotic-transcription-gene-regulation"
+    },
+    {
+      "id": "os_bio_16_6",
+      "title": "Biology 2e, 16.6 Eukaryotic Translational and Post-translational Gene Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/16-6-eukaryotic-translational-and-post-translational-gene-regulation"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Cells deep in the kidney are often surrounded by very salty fluid. They survive by making an enzyme that fills the cytoplasm with a harmless solute. The gene for this enzyme is copied faster when the salt level outside the cell rises."
+    },
+    {
+      "kind": "text",
+      "text": "To find the DNA that controls the gene, researchers joined pieces of the DNA upstream of its start site to a reporter gene whose product gives off light. The full piece held 2,000 base pairs. In one version, region 1, which lies 1,300 to 1,500 base pairs upstream, was cut out. In others, only the 600 or 100 base pairs nearest the start site were kept. In another, region 1 was placed after the end of the reporter gene, which was driven by the 100-base-pair piece. Each version was carried on a plasmid into cultured kidney cells, which then grew in normal or salty medium for 12 hours. Figure 1 shows the light produced."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Light from each version of the reporter in normal and salty medium",
+      "style": "bar",
+      "x": {
+        "label": "Upstream DNA on the plasmid"
+      },
+      "y": {
+        "label": "Light",
+        "unit": "relative units",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Normal medium",
+          "points": [
+            {
+              "category": "Full",
+              "y": 10,
+              "error": 1
+            },
+            {
+              "category": "Region 1 cut",
+              "y": 10,
+              "error": 1
+            },
+            {
+              "category": "600 kept",
+              "y": 40,
+              "error": 3
+            },
+            {
+              "category": "100 kept",
+              "y": 5,
+              "error": 1
+            },
+            {
+              "category": "100 + region 1",
+              "y": 5,
+              "error": 1
+            },
+            {
+              "category": "No DNA",
+              "y": 1,
+              "error": 0.5
+            }
+          ]
+        },
+        {
+          "name": "Salty medium",
+          "points": [
+            {
+              "category": "Full",
+              "y": 80,
+              "error": 6
+            },
+            {
+              "category": "Region 1 cut",
+              "y": 10,
+              "error": 1
+            },
+            {
+              "category": "600 kept",
+              "y": 40,
+              "error": 3
+            },
+            {
+              "category": "100 kept",
+              "y": 5,
+              "error": 1
+            },
+            {
+              "category": "100 + region 1",
+              "y": 40,
+              "error": 4
+            },
+            {
+              "category": "No DNA",
+              "y": 1,
+              "error": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Region 1 binds a protein called protein Q. In normal medium, protein Q is found in the cytoplasm. Within 20 minutes of a move to salty medium, protein Q gains phosphate groups and is found in the nucleus. The researchers then repeated the trial of the full version with a drug that blocks translation. The drug did not prevent the rise in reporter mRNA in salty medium."
+    },
+    {
+      "kind": "text",
+      "text": "Cultured liver cells also contain protein Q. When they were given the plasmids, they produced the same pattern of light as the kidney cells. However, the liver cells' own chromosomal copy of the gene made no mRNA in either medium."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.salt_response_gene.q1",
+      "topic": "gene_regulation",
+      "subtopic": "Promoters and activators",
+      "needs_passage": true,
+      "prompt": "Which conclusion about the DNA between 100 and 600 base pairs upstream is best supported by Figure 1?",
+      "options": {
+        "a": "It lowers transcription about equally in normal and salty medium",
+        "b": "It raises transcription in salty medium but not in normal medium",
+        "c": "It raises transcription about equally in normal and salty medium",
+        "d": "It is the only part of the upstream DNA that is needed to respond to salt"
+      },
+      "key": "c",
+      "hint": "Which two versions differ only in this stretch of DNA?",
+      "explanation": "The version with 600 base pairs gives 40 units and the version with 100 gives 5, and each gives the same light in both media. So the stretch between them raises transcription eightfold whatever the salt level. Neither version responds to salt, so this stretch can't be the salt sensor.",
+      "sources": [
+        "os_bio_16_4"
+      ]
+    },
+    {
+      "id": "bb.p.salt_response_gene.q2",
+      "topic": "gene_regulation",
+      "subtopic": "Enhancers",
+      "needs_passage": true,
+      "prompt": "Which result shows most directly that region 1 acts as an enhancer and not as part of the promoter?",
+      "options": {
+        "a": "Cutting it out lowers the light made in salty medium from 80 to 10 units",
+        "b": "It binds a protein that moves into the nucleus in salty medium",
+        "c": "Cutting it out leaves the light made in normal medium at 10 units",
+        "d": "It restores the response to salt when placed after the reporter gene"
+      },
+      "key": "d",
+      "hint": "What can an enhancer do that a promoter can't?",
+      "explanation": "A promoter must lie next to the start site, but an enhancer can work from a distance and from either side of a gene. Region 1 raises light from 5 to 40 units in salty medium even when it sits downstream. Cutting region 1 out shows that it is needed, and binding protein Q shows how it might work, but a site within a promoter could give both of those results.",
+      "sources": [
+        "os_bio_16_4"
+      ]
+    },
+    {
+      "id": "bb.p.salt_response_gene.q3",
+      "topic": "gene_regulation",
+      "subtopic": "Experimental controls",
+      "needs_passage": true,
+      "prompt": "In the trial with the translation-blocking drug, why did the researchers measure reporter mRNA instead of light?",
+      "options": {
+        "a": "Light depends on new reporter protein, which the drug would stop cells from making",
+        "b": "The drug would keep the plasmid from entering the nucleus of the kidney cells",
+        "c": "The drug would stop the reporter gene from being transcribed in either medium",
+        "d": "Light depends on protein Q reaching the nucleus, which the drug would prevent"
+      },
+      "key": "a",
+      "hint": "What must be made before a cell can give off light?",
+      "explanation": "The reporter's product is a protein. With translation blocked, no light would appear even if transcription rose, so the absence of light would say nothing about the gene's control. Counting mRNA shows transcription directly. The mRNA still rose, which means that protein Q was already present in the cells and only needed to be switched on, not newly made.",
+      "sources": [
+        "os_bio_16_6"
+      ]
+    },
+    {
+      "id": "bb.p.salt_response_gene.q4",
+      "topic": "gene_regulation",
+      "subtopic": "Transcription factors",
+      "needs_passage": true,
+      "prompt": "A mutant protein Q is fixed in the cytoplasm, and the kidney cells have no normal protein Q. How much light should the full version give?",
+      "options": {
+        "a": "About 40 units in normal medium and 40 in salty medium",
+        "b": "About 10 units in normal medium and 10 in salty medium",
+        "c": "About 1 unit in normal medium and 1 in salty medium",
+        "d": "About 10 units in normal medium and 80 in salty medium"
+      },
+      "key": "b",
+      "hint": "Which version in Figure 1 already shows what happens when region 1 can't do its job?",
+      "explanation": "Region 1 works by binding protein Q, which must be in the nucleus to reach DNA. With protein Q held outside, region 1 is useless, and the full version should act like the one with region 1 cut out: 10 units in both media. Light would not fall to 1 unit, because the promoter and its other control sites still work. The version that gives 40 units in both media also lacks other DNA that holds transcription down.",
+      "sources": [
+        "os_bio_16_4"
+      ]
+    },
+    {
+      "id": "bb.p.salt_response_gene.q5",
+      "topic": "chromosome_organization",
+      "subtopic": "Chromatin and gene access",
+      "needs_passage": true,
+      "prompt": "What best explains why liver cells use the plasmid but not their own copy of the gene?",
+      "options": {
+        "a": "Their chromosomal copy is packed into closed chromatin that proteins cannot reach",
+        "b": "Their RNA polymerase is unable to start transcription at the promoter of this gene",
+        "c": "Their protein Q is unable to gain phosphate groups when the medium becomes salty",
+        "d": "Their chromosomal copy has lost region 1, which is still present on the plasmid"
+      },
+      "key": "a",
+      "hint": "The same proteins are in the cell in both cases. What differs about the DNA?",
+      "explanation": "The plasmid works normally in liver cells, so protein Q, RNA polymerase and the other proteins needed are present and active. The difference must lie in the state of the chromosomal DNA. Silent genes are often held in tightly packed chromatin, often with methylated DNA, which shuts proteins out. Liver cells and kidney cells have the same genome, so a loss of region 1 isn't expected.",
+      "sources": [
+        "os_bio_16_3"
+      ]
+    }
+  ]
+}

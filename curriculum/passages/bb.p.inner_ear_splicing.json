@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.inner_ear_splicing",
+  "section": "BB",
+  "title": "Three mutations in an inner ear gene",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_bio_14_6",
+      "title": "Biology 2e, 14.6 DNA Repair",
+      "url": "https://openstax.org/books/biology-2e/pages/14-6-dna-repair"
+    },
+    {
+      "id": "os_bio_15_4",
+      "title": "Biology 2e, 15.4 RNA Processing in Eukaryotes",
+      "url": "https://openstax.org/books/biology-2e/pages/15-4-rna-processing-in-eukaryotes"
+    },
+    {
+      "id": "os_bio_16_5",
+      "title": "Biology 2e, 16.5 Eukaryotic Post-transcriptional Gene Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/16-5-eukaryotic-post-transcriptional-gene-regulation"
+    },
+    {
+      "id": "os_bio_17_1",
+      "title": "Biology 2e, 17.1 Biotechnology",
+      "url": "https://openstax.org/books/biology-2e/pages/17-1-biotechnology"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Young fish use sensory cells in the inner ear to stay upright. These cells need an enzyme made from a gene with four exons. The start codon is in exon 1 and the stop codon is in exon 4. Exon 2 is 120 base pairs long and exon 3 is 100 base pairs long. Researchers found three lines of fish that swim on their sides. In each line, both copies of the gene carry the same single-base substitution."
+    },
+    {
+      "kind": "text",
+      "text": "Line 1 has a change in the first base of intron 3, the intron that follows exon 3. Line 2 has a change inside intron 2, near the end of exon 2. Line 3 has a change in the third base of a codon in the middle of exon 2. By the genetic code, the new codon in line 3 stands for the same amino acid as the old one."
+    },
+    {
+      "kind": "text",
+      "text": "The researchers collected RNA from the inner ear, copied it into DNA with reverse transcriptase, and amplified the copies by PCR. One primer paired with a site in exon 1 and the other with a site in exon 4. In normal fish, the product therefore held all of exons 2 and 3, plus 150 base pairs from exons 1 and 4. They also looked for the enzyme with an antibody that binds the part encoded by exon 1, and measured the enzyme's activity. Table 1 shows the results. Each fish gave only one PCR product."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "PCR product from inner ear RNA, and the enzyme made",
+      "columns": [
+        "Fish",
+        "PCR product (base pairs)",
+        "Enzyme length (amino acids)",
+        "Activity (% of normal)"
+      ],
+      "rows": [
+        [
+          "Normal",
+          "370",
+          "410",
+          "100"
+        ],
+        [
+          "Line 1",
+          "270",
+          "None found",
+          "0"
+        ],
+        [
+          "Line 2",
+          "400",
+          "420",
+          "15"
+        ],
+        [
+          "Line 3",
+          "250",
+          "370",
+          "4"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "When the same region of the gene was amplified from chromosomal DNA instead of RNA, all four groups of fish gave a product of the same length. Finally, the researchers injected normal mature mRNA for the enzyme into newly fertilized eggs of each line. For several days, the young fish from all three lines swam upright."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.inner_ear_splicing.q1",
+      "topic": "transcription",
+      "subtopic": "Splicing",
+      "needs_passage": true,
+      "prompt": "What most likely happens to the gene's RNA in line 1?",
+      "options": {
+        "a": "Exon 3 is removed along with the introns on both sides of it",
+        "b": "Transcription stops in intron 3, so exon 4 is never copied",
+        "c": "Intron 3 is kept in the mRNA between exon 3 and exon 4",
+        "d": "Exon 2 is removed along with the introns on both sides of it"
+      },
+      "key": "a",
+      "hint": "How much shorter is the product in Table 1, and which piece has that length?",
+      "explanation": "The product in line 1 is 370 − 270 = 100 base pairs shorter, which is the length of exon 3. The mutation spoils the start of intron 3, so the splicing machinery joins the end of exon 2 straight to exon 4. Keeping intron 3 would make the product longer. If exon 4 had never been copied, its primer would have had nothing to pair with, and there would be no product.",
+      "sources": [
+        "os_bio_15_4",
+        "os_bio_16_5"
+      ]
+    },
+    {
+      "id": "bb.p.inner_ear_splicing.q2",
+      "topic": "genetic_code",
+      "subtopic": "Reading frame",
+      "needs_passage": true,
+      "prompt": "Lines 1 and 3 each lose a piece of the coding sequence. Why might only line 1 fail to make a stable enzyme that the antibody can detect?",
+      "options": {
+        "a": "Its missing piece holds the codon at which translation starts",
+        "b": "Its missing piece holds the site to which the antibody binds",
+        "c": "Its missing piece is the longer of the two that were lost",
+        "d": "Its missing piece has a length that is not a multiple of three"
+      },
+      "key": "d",
+      "hint": "How many whole codons are lost in each line?",
+      "explanation": "Losing 100 bases shifts the reading frame, so every codon after exon 2 is misread and a stop codon is likely to come early. The shortened, scrambled protein is usually broken down. Line 3 loses 120 bases, exactly 40 codons, so the rest is read normally and the protein is 40 amino acids shorter. The start codon and the antibody's site both lie in exon 1, which neither line loses. Line 3 actually loses more bases.",
+      "sources": [
+        "os_bio_14_6",
+        "os_bio_15_4"
+      ]
+    },
+    {
+      "id": "bb.p.inner_ear_splicing.q3",
+      "topic": "transcription",
+      "subtopic": "Splicing",
+      "needs_passage": true,
+      "prompt": "The new codon in line 3 stands for the same amino acid as the old one. How can the mutation still cause such a large loss of activity?",
+      "options": {
+        "a": "It puts a different amino acid into the active site of the enzyme",
+        "b": "It alters a sequence inside exon 2 that splicing needs to keep the exon",
+        "c": "It stops RNA polymerase from copying the DNA that lies past exon 2",
+        "d": "It creates a stop codon in exon 2 that ends translation early"
+      },
+      "key": "b",
+      "hint": "What does the size of the PCR product say about exon 2 in this line?",
+      "explanation": "The product is 120 base pairs shorter than normal, the exact length of exon 2, and the enzyme lacks 40 amino acids. So the base change makes the splicing machinery pass over exon 2. Exons hold sequences that help mark them for splicing, apart from the amino acids they encode. A stop codon or a swapped amino acid would leave the length of the mRNA unchanged.",
+      "sources": [
+        "os_bio_14_6",
+        "os_bio_16_5"
+      ]
+    },
+    {
+      "id": "bb.p.inner_ear_splicing.q4",
+      "topic": "biotechnology",
+      "subtopic": "RT-PCR",
+      "needs_passage": true,
+      "prompt": "What did the PCR on chromosomal DNA allow the researchers to rule out?",
+      "options": {
+        "a": "A fall in the amount of RNA copied from the gene in the inner ear",
+        "b": "A single-base substitution within one of the gene's introns",
+        "c": "A deletion or insertion in the gene as the cause of the altered RNA",
+        "d": "An error in the splicing of the gene's RNA as the cause of the results"
+      },
+      "key": "c",
+      "hint": "Compare the lengths of the DNA products with the lengths of the RNA products.",
+      "explanation": "If part of the gene had been lost or added, the product from chromosomal DNA would change in length too. All four groups gave the same length, so the differences in Table 1 must arise when the RNA is processed. This supports a splicing error. A substitution doesn't change the length of the DNA, so this test can't detect one, and it says nothing about how much RNA is made.",
+      "sources": [
+        "os_bio_17_1"
+      ]
+    },
+    {
+      "id": "bb.p.inner_ear_splicing.q5",
+      "topic": "transcription",
+      "subtopic": "Splicing",
+      "needs_passage": true,
+      "prompt": "Which event best explains the results for line 2?",
+      "options": {
+        "a": "An extra 30 bases are inserted into exon 2 when the chromosome is copied",
+        "b": "A new splice site forms in intron 2, so 30 bases of the intron stay in the mRNA",
+        "c": "A new start codon forms in intron 2, so translation begins 30 bases early",
+        "d": "The splice site of intron 2 is lost, so the whole intron stays in the mRNA"
+      },
+      "key": "b",
+      "hint": "How many bases are added to the product, and how many amino acids to the enzyme?",
+      "explanation": "The RNA product is 30 base pairs longer and the enzyme is 10 amino acids longer, so 30 extra bases are being read in the normal frame. A base change just inside intron 2 can create a sequence that the splicing machinery takes for the start of the intron. The first 30 bases of the intron are then kept. The fish in line 2 carry a substitution, not an insertion, and their chromosomal DNA gives a product of normal length.",
+      "sources": [
+        "os_bio_15_4"
+      ]
+    },
+    {
+      "id": "bb.p.inner_ear_splicing.q6",
+      "topic": "transcription",
+      "subtopic": "Splicing",
+      "needs_passage": true,
+      "prompt": "During splicing, a small nuclear RNA pairs with the start of an intron. Which result would best show that line 1 fails at this step?",
+      "options": {
+        "a": "A small nuclear RNA altered to pair with the mutant intron restores some 370-base-pair product",
+        "b": "An altered small nuclear RNA that pairs with exon 3 removes the 370-base-pair product in normal fish",
+        "c": "Extra copies of the normal small nuclear RNA increase the amount of 270-base-pair product",
+        "d": "A drug that blocks RNA polymerase II lowers the amount of 270-base-pair product in line 1"
+      },
+      "key": "a",
+      "hint": "If poor pairing is the problem, what change would repair it?",
+      "explanation": "If line 1 fails because the small nuclear RNA no longer pairs with the changed intron, then altering the RNA to match should bring back pairing and some normal splicing. This repairs the proposed fault and nothing else. Blocking transcription would lower any product from this gene, whatever the fault. Results in normal fish can't show what goes wrong in line 1.",
+      "sources": [
+        "os_bio_15_4",
+        "os_bio_16_5"
+      ]
+    }
+  ]
+}
