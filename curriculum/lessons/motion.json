@@ -1,0 +1,365 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.motion",
+  "category": "4A",
+  "topic": "motion",
+  "title": "Fast isn't the same as accelerating",
+  "minutes": 9,
+  "goal": "Work out an acceleration from how a velocity changes, and say what an acceleration does to an object's speed and direction.",
+  "mix_up": "Judging acceleration by speed: thinking that fast means a large acceleration, that stopped means none, and that a minus sign means slowing down.",
+  "sources": [
+    {
+      "id": "os_phys_2_4",
+      "title": "College Physics 2e, 2.4 Acceleration",
+      "url": "https://openstax.org/books/college-physics-2e/pages/2-4-acceleration"
+    },
+    {
+      "id": "os_phys_2_7",
+      "title": "College Physics 2e, 2.7 Falling Objects",
+      "url": "https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects"
+    },
+    {
+      "id": "os_phys_3_4",
+      "title": "College Physics 2e, 3.4 Projectile Motion",
+      "url": "https://openstax.org/books/college-physics-2e/pages/3-4-projectile-motion"
+    },
+    {
+      "id": "os_phys_2_8",
+      "title": "College Physics 2e, 2.8 Graphical Analysis of One-Dimensional Motion",
+      "url": "https://openstax.org/books/college-physics-2e/pages/2-8-graphical-analysis-of-one-dimensional-motion"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.motion.claim.definition",
+      "text": "Average acceleration is the change in velocity divided by the time it takes. Its unit, m/s², is meters per second of change each second.",
+      "sources": [
+        "os_phys_2_4"
+      ]
+    },
+    {
+      "id": "lesson.motion.claim.signs",
+      "text": "An object speeds up when its velocity and acceleration have the same sign, and slows down when the signs are opposite. A minus sign only gives a direction.",
+      "sources": [
+        "os_phys_2_4"
+      ]
+    },
+    {
+      "id": "lesson.motion.claim.constant",
+      "text": "With a steady acceleration, velocity = starting velocity + acceleration × time. An opposite acceleration slows the motion and can then reverse it.",
+      "sources": [
+        "os_phys_2_7",
+        "os_phys_3_4"
+      ]
+    },
+    {
+      "id": "lesson.motion.claim.turning_point",
+      "text": "An object can have zero velocity for an instant while its acceleration isn't zero, as at the top of a throw.",
+      "sources": [
+        "os_phys_2_7"
+      ]
+    },
+    {
+      "id": "lesson.motion.claim.slopes",
+      "text": "Velocity is the change in position divided by time, and acceleration is the change in velocity divided by time.",
+      "sources": [
+        "os_phys_2_8"
+      ]
+    },
+    {
+      "id": "lesson.motion.claim.direction",
+      "text": "Acceleration points the same way as the change in velocity. A change of direction at constant speed is also an acceleration.",
+      "sources": [
+        "os_phys_2_4"
+      ]
+    },
+    {
+      "id": "lesson.motion.claim.arc",
+      "text": "With no air resistance, an object in flight keeps its horizontal velocity, and its acceleration is straight down. At the highest point its vertical velocity is zero.",
+      "sources": [
+        "os_phys_3_4"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Acceleration is change per second",
+      "teach": [
+        "Velocity says how fast something moves and which way. Acceleration says how quickly that velocity is changing. To find it, divide the change in velocity by the time the change took.",
+        "So a large velocity tells you nothing about acceleration on its own. Something very fast may not be changing at all. Something slow may be changing in an instant."
+      ],
+      "claims": [
+        "lesson.motion.claim.definition"
+      ],
+      "question": {
+        "id": "lesson.motion.quickest_change",
+        "prompt": "Which of these has the largest acceleration?",
+        "options": {
+          "a": "An airliner that holds a steady 250 m/s",
+          "b": "A train that goes from 40 to 60 m/s in 40 s",
+          "c": "A frog that goes from 0 to 3.0 m/s in 0.10 s",
+          "d": "A car that goes from 0 to 20 m/s in 5.0 s"
+        },
+        "key": "c",
+        "hint": "For each one, how much does the velocity change, and how long does that take?",
+        "replies": {
+          "a": "Not quite. This is the fastest of the four. But its velocity isn't changing. How much does it gain or lose each second?",
+          "b": "Not quite. The train gains a lot of velocity, 20 m/s. But it takes its time. How much does it gain in each second?",
+          "c": "Yes. The frog gains 3.0 m/s in a tenth of a second, which is 3.0 ÷ 0.10 = 30 m/s². The car manages 4.0 m/s² and the train 0.50 m/s². A small change can be a large acceleration if it is quick.",
+          "d": "Not quite. The car ends up moving much faster than some of the others. Work out its change each second, and do the same for the rest."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Each second adds the same change",
+      "teach": [
+        "On a straight line, use plus and minus signs for the two directions. An acceleration of −1.5 m/s² means that −1.5 m/s is added to the velocity every second.",
+        "If velocity and acceleration have the same sign, the speed grows. If the signs are opposite, the speed shrinks at first."
+      ],
+      "worked_example": [
+        "Call east positive. A model boat moves west at 2.0 m/s and has an acceleration of −1.5 m/s² for 4.0 s. What is its velocity then?",
+        "Starting velocity: −2.0 m/s, because west is negative.",
+        "Change: −1.5 × 4.0 = −6.0 m/s.",
+        "New velocity: −2.0 + (−6.0) = −8.0 m/s. That is 8.0 m/s to the west.",
+        "The acceleration was negative, and the boat sped up. Both signs pointed west."
+      ],
+      "claims": [
+        "lesson.motion.claim.signs",
+        "lesson.motion.claim.constant"
+      ],
+      "question": {
+        "id": "lesson.motion.drone_in_a_gust",
+        "prompt": "Call east positive. A drone flies east at 6.0 m/s. For 4.0 s it has a steady acceleration of 4.0 m/s² toward the west. What is it doing at the end?",
+        "options": {
+          "a": "Flying east at 22 m/s",
+          "b": "Hovering at 0 m/s",
+          "c": "Flying east at 10 m/s",
+          "d": "Flying west at 10 m/s"
+        },
+        "key": "d",
+        "hint": "Find the total change in velocity first, with its sign. Then add it to the starting velocity.",
+        "replies": {
+          "a": "Not quite. This adds 16 m/s to the eastward motion. Which way does the acceleration point, and what sign does that give it?",
+          "b": "Not quite. The drone does pass through zero on the way. But the acceleration doesn't switch off there. How much of the 4.0 s is left?",
+          "c": "Not quite. Something has the wrong sign here. East is positive. So when your sum gives a negative number, what does that say?",
+          "d": "Yes. The change is −4.0 × 4.0 = −16 m/s, and 6.0 − 16 = −10 m/s. The drone slowed, stopped for an instant after 1.5 s, and then sped up toward the west. The acceleration was the same all along."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Stopped for an instant",
+      "teach": [
+        "Something that turns back must pass through zero velocity. Just before, it moves one way. Just after, it moves the other way. So its velocity is changing even at the instant when it reads zero.",
+        "Compare a pebble thrown straight up. At the top its velocity is zero, but gravity still adds the same downward velocity every second. If the acceleration were zero too, the pebble would stay up there."
+      ],
+      "claims": [
+        "lesson.motion.claim.turning_point",
+        "lesson.motion.claim.definition"
+      ],
+      "question": {
+        "id": "lesson.motion.really_not_accelerating",
+        "prompt": "Each of these has a velocity of zero right now. Which one also has an acceleration of zero?",
+        "options": {
+          "a": "A bus that has been waiting at a stop for a minute",
+          "b": "A gymnast at the lowest point of a trampoline bounce",
+          "c": "A tennis ball that a racket is just about to send back",
+          "d": "A sled that slid up a hill and is about to slide back"
+        },
+        "key": "a",
+        "hint": "For each one, picture the velocity a moment earlier and a moment later.",
+        "replies": {
+          "a": "Yes. Its velocity was zero a moment ago and will be zero a moment from now. Nothing is changing, so there is no acceleration. Zero velocity means zero acceleration only if the velocity stays zero.",
+          "b": "Not quite. The gymnast has stopped going down. But what are they doing a moment later? Compare the velocity just before with the velocity just after.",
+          "c": "Not quite. The ball has stopped against the strings. But it arrived moving one way and leaves moving the other. Is its velocity staying the same?",
+          "d": "Not quite. The sled is still for an instant only. Think about its velocity a moment before and a moment after."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Two rounds of subtraction",
+      "teach": [
+        "You can find acceleration from positions alone. Subtract once: how far did it go in each second? That gives the average velocity for that second. Subtract again: how much did the velocity change from one second to the next? That is the acceleration.",
+        "Say a crate is at 0, 2 and 6 m, one second apart. It covers 2 m and then 4 m, so its velocity goes from 2 to 4 m/s. Its acceleration is 2 m/s²."
+      ],
+      "claims": [
+        "lesson.motion.claim.slopes",
+        "lesson.motion.claim.turning_point"
+      ],
+      "question": {
+        "id": "lesson.motion.puck_on_a_slope",
+        "scenario": "A puck is pushed up a smooth, straight slope and let go. Its position is measured up the slope, once a second. Its acceleration is steady.",
+        "table": {
+          "columns": [
+            "Time (s)",
+            "Position (m)"
+          ],
+          "rows": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "5"
+            ],
+            [
+              "2",
+              "8"
+            ],
+            [
+              "3",
+              "9"
+            ],
+            [
+              "4",
+              "8"
+            ],
+            [
+              "5",
+              "5"
+            ]
+          ]
+        },
+        "prompt": "What is the puck's acceleration at 3 s?",
+        "options": {
+          "a": "0 m/s²",
+          "b": "−2 m/s²",
+          "c": "+3 m/s²",
+          "d": "−1 m/s²"
+        },
+        "key": "b",
+        "hint": "Write the distance covered in each second, with its sign. Then look at how those numbers change.",
+        "replies": {
+          "a": "Not quite. The puck does stop for an instant at 3 s. But look at the second before and the second after. Is its velocity the same in both?",
+          "b": "Yes. From 2 to 3 s the puck moves +1 m, and from 3 to 4 s it moves −1 m. So its velocity changes from +1 to −1 m/s in one second. Every other pair of rows gives the same change, even at the turn.",
+          "c": "Not quite. This is 9 m ÷ 3 s, which is an average velocity for the whole climb. You need a change in velocity, so there is a second round of subtraction to do.",
+          "d": "Not quite. You found how far the puck moved in the second after 3 s. That is a velocity. Now compare it with the velocity in the second before."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "A turn is a change too",
+      "teach": [
+        "Velocity has a direction, so turning changes it even if the speed stays the same. To find which way the acceleration points, ask what you would have to add to the old velocity to get the new one.",
+        "Take the directions one at a time. What has to be removed? What has to be added? The acceleration points along the two changes combined."
+      ],
+      "claims": [
+        "lesson.motion.claim.direction"
+      ],
+      "question": {
+        "id": "lesson.motion.skater_turns",
+        "prompt": "A skater glides north at 5 m/s, turns smoothly, and then glides east at 5 m/s. Which way does their average acceleration point during the turn?",
+        "options": {
+          "a": "East, the way the skater ends up going",
+          "b": "Northeast, between the old and new directions",
+          "c": "Southeast, because north is lost and east is gained",
+          "d": "It has no direction, because the speed didn't change"
+        },
+        "key": "c",
+        "hint": "Treat north and east separately. How much of each did the skater have before, and how much after?",
+        "replies": {
+          "a": "Not quite. East is where the motion ends up, and some of the change is eastward. But the skater also had some northward velocity at the start. What happened to it?",
+          "b": "Not quite. That is the average of the two velocities. Acceleration is about the difference between them. Was northward velocity gained or lost?",
+          "c": "Yes. The skater has to lose 5 m/s of north, which is a change toward the south, and gain 5 m/s of east. Together those point southeast. Acceleration follows the change, not the motion.",
+          "d": "Not quite. The speed is the same before and after, and that is worth noticing. But velocity includes direction, and the direction changed."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Acceleration is the change in velocity divided by the time it takes. Speed alone tells you nothing about it.",
+    "Plus and minus give directions. Same signs: speeding up. Opposite signs: slowing down, and then turning back if it goes on long enough.",
+    "At a turning point the velocity is zero for an instant, but it is still changing.",
+    "From positions, subtract once for velocity and again for acceleration.",
+    "A turn at constant speed is an acceleration, because the direction changes."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.motion.claim.definition",
+        "lesson.motion.claim.signs"
+      ],
+      "question": {
+        "id": "lesson.motion.freight_train",
+        "scenario": "A freight train pulls out of a yard along a straight track. A sensor records its acceleration, with forward as positive. Between readings, the acceleration falls smoothly.",
+        "table": {
+          "columns": [
+            "Time (s)",
+            "Acceleration (m/s²)"
+          ],
+          "rows": [
+            [
+              "0",
+              "0.30"
+            ],
+            [
+              "20",
+              "0.20"
+            ],
+            [
+              "40",
+              "0.10"
+            ],
+            [
+              "60",
+              "0.05"
+            ]
+          ]
+        },
+        "prompt": "What is the train doing over this minute?",
+        "options": {
+          "a": "It speeds up all the way, but by less and less each second",
+          "b": "It speeds up at first, and then slows down after 20 s",
+          "c": "It slows down all the way, and has nearly stopped by 60 s",
+          "d": "It moves at a nearly steady speed for the whole minute"
+        },
+        "key": "a",
+        "hint": "What are the units of the numbers? Ask what each one does to the velocity during one second.",
+        "replies": {
+          "a": "Yes. Every reading is positive, the same direction as the motion, so each second still adds some velocity. Only the amount added is shrinking. The train is fastest at 60 s, when its acceleration is smallest.",
+          "b": "Not quite. The numbers do fall after the first reading. But they are accelerations. What sign would one need for the train to lose speed?",
+          "c": "Not quite. This reads the table as if it showed speeds. What does a reading of 0.05 m/s² add to the velocity each second?",
+          "d": "Not quite. The speed does become nearly steady toward the end. But what do the earlier, larger readings do to it?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.motion.claim.arc",
+        "lesson.motion.claim.turning_point"
+      ],
+      "question": {
+        "id": "lesson.motion.leaping_salmon",
+        "prompt": "A salmon leaps out of a river in a long arc and lands farther upstream. Ignore air resistance. What are its velocity and acceleration at the top of the arc?",
+        "options": {
+          "a": "Both are zero for an instant",
+          "b": "Velocity is zero, and acceleration is downward",
+          "c": "Velocity is forward, and acceleration is forward",
+          "d": "Velocity is forward, and acceleration is downward"
+        },
+        "key": "d",
+        "hint": "Split the motion in two: along the river, and up and down. Which part is zero at the top, and which part does gravity change?",
+        "replies": {
+          "a": "Not quite. This would be half right for a leap straight up. But this fish lands farther along. Which part of its motion never stopped?",
+          "b": "Not quite. The acceleration is right. Now picture the fish at the top of a long arc. Does it stop in midair?",
+          "c": "Not quite. The fish is moving forward, that's right. But is anything speeding it up in that direction? Ask what is changing at this moment.",
+          "d": "Yes. Only the up-and-down part of its velocity is zero at the top. Gravity changes that part and leaves the forward part alone. So the velocity points forward while the acceleration points straight down."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "4a.velocity_graph_slope",
+    "4a.top_of_flight",
+    "4a.velocity_graph_area",
+    "4a.kinematics_without_time",
+    "4a.projectile_constant_component",
+    "4a.vector_components"
+  ]
+}
