@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.muscle_diffraction",
+  "section": "CP",
+  "title": "Measuring muscle fibers with laser light",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_phys_27_3",
+      "title": "College Physics 2e, 27.3 Young’s Double Slit Experiment",
+      "url": "https://openstax.org/books/college-physics-2e/pages/27-3-youngs-double-slit-experiment"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Skeletal muscle looks striped because its proteins are arranged in repeating units called sarcomeres, a few micrometers long. Along a single fiber, thousands of sarcomeres lie end to end, all of nearly the same length. When a narrow laser beam passes through the fiber from the side, the stripes act like the lines of a diffraction grating. A screen beyond the fiber shows a bright central spot with fainter spots on each side."
+    },
+    {
+      "kind": "text",
+      "text": "Physiologists used this effect to follow sarcomere length without touching the fiber. They mounted one fiber between two hooks in a salt solution, in a chamber with flat glass walls. The laser had a wavelength of 600 nm in the solution. They stretched the relaxed fiber to three lengths and measured the angle θ between the central spot and the first spot beside it, called the first-order spot. Table 1 gives the sine of this angle, with the sarcomere length calculated from it. Lengths are given as a percentage of the length of the fiber when it was just taut."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "First-order spots from a relaxed fiber",
+      "columns": [
+        "Fiber length (%)",
+        "sin θ",
+        "Sarcomere length (µm)"
+      ],
+      "rows": [
+        [
+          "100",
+          "0.30",
+          "2.0"
+        ],
+        [
+          "120",
+          "0.25",
+          "2.4"
+        ],
+        [
+          "150",
+          "0.20",
+          "3.0"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "As a check, they compared the change in sarcomere length with the change in the length of the whole fiber. The two agreed to within 1%."
+    },
+    {
+      "kind": "text",
+      "text": "In a second experiment, the fiber was held at a fixed length and made to contract many times by electrical pulses. Before the pulses, the first-order spots were small and sharp. After several hundred contractions, the centers of these spots had not moved, but each spot had become much wider along the line of the fiber. The laser, chamber and screen had not been changed. When the fiber was left to rest for 30 minutes, the spots became sharp again. A microscope image taken of a short stretch of the fiber at its most tired state showed stripes of normal appearance, but it covered fewer than 20 sarcomeres."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.muscle_diffraction.q1",
+      "topic": "light",
+      "subtopic": "Grating spacing and angle",
+      "needs_passage": true,
+      "prompt": "At another length, the same fiber gives a first-order spot with sin θ = 0.24. What is the sarcomere length?",
+      "options": {
+        "a": "0.14 µm",
+        "b": "0.25 µm",
+        "c": "2.5 µm",
+        "d": "4.0 µm"
+      },
+      "key": "c",
+      "hint": "The stripes act as the lines of a grating. How are the spacing, the angle and the wavelength related for the first order?",
+      "explanation": "For the first bright spot, d sin θ = λ, so d = 0.600 µm ÷ 0.24 = 2.5 µm. This lies between the table's values of 2.4 µm for 0.25 and 3.0 µm for 0.20. Multiplying 0.600 by 0.24 gives 0.14 µm, which is far too short for a sarcomere.",
+      "sources": [
+        "os_phys_27_3"
+      ]
+    },
+    {
+      "id": "cp.p.muscle_diffraction.q2",
+      "topic": "light",
+      "subtopic": "Spot position and spacing",
+      "needs_passage": true,
+      "prompt": "A relaxed fiber at 150% of its taut length is allowed to shorten to 100%. What happens to the first-order spots on the screen?",
+      "options": {
+        "a": "They stay where they are, because the wavelength of the light is the same",
+        "b": "They move away from the central spot, because the stripes are farther apart",
+        "c": "They move away from the central spot, because the stripes are closer together",
+        "d": "They move toward the central spot, because the stripes are closer together"
+      },
+      "key": "c",
+      "hint": "Compare sin θ for these two lengths in the table. Then check how the spacing of the stripes changed.",
+      "explanation": "Between 150% and 100%, sin θ rises from 0.20 to 0.30, so the spots move outward. Over the same change, the sarcomeres shorten from 3.0 to 2.0 µm. A smaller spacing needs a larger angle before light from neighboring stripes differs in path by a whole wavelength. The wavelength is constant, but the position depends on the spacing too.",
+      "sources": [
+        "os_phys_27_3"
+      ]
+    },
+    {
+      "id": "cp.p.muscle_diffraction.q3",
+      "topic": "light",
+      "subtopic": "Wavelength error in a calculation",
+      "needs_passage": true,
+      "prompt": "The laser is replaced by one with a wavelength of 450 nm in the solution, but the calculation still uses 600 nm. How do the calculated sarcomere lengths compare with the true ones?",
+      "options": {
+        "a": "They are one third too long",
+        "b": "They are correct, because only the angles change",
+        "c": "They are one half too long",
+        "d": "They are one quarter too short"
+      },
+      "key": "a",
+      "hint": "First decide how the real angle changes with the new laser. Then put that angle into the calculation with the old wavelength.",
+      "explanation": "The true spacing satisfies d sin θ = 450 nm, so sin θ falls to three quarters of its old value. The calculation divides 600 nm by this smaller sine, which gives 600 ÷ 450 = 4/3 of the true length, or one third too long. For a 2.0 µm sarcomere, sin θ is 0.225 and the result is about 2.7 µm. The change of angle would be harmless only if the calculation used the new wavelength.",
+      "sources": [
+        "os_phys_27_3"
+      ]
+    },
+    {
+      "id": "cp.p.muscle_diffraction.q4",
+      "topic": "light",
+      "subtopic": "Reading a diffraction pattern",
+      "needs_passage": true,
+      "prompt": "Which explanation best fits the spots after several hundred contractions?",
+      "options": {
+        "a": "All the sarcomeres had shortened by the same amount, while the fiber's length stayed the same",
+        "b": "Sarcomere lengths had become more varied, while their mean stayed the same",
+        "c": "The light's wavelength had increased in the fiber, while the sarcomere lengths stayed the same",
+        "d": "All the sarcomeres had lengthened by the same amount, while the fiber's length stayed the same"
+      },
+      "key": "b",
+      "hint": "What does the center of a spot tell you? What would many slightly different spacings do to it?",
+      "explanation": "Each spacing sends light to its own angle. A mixture of slightly longer and shorter sarcomeres spreads the light over a range of angles around the same center, so the spot widens without moving. If all the sarcomeres had changed alike, or the wavelength had changed, the spots would have stayed sharp and moved. The microscope saw too few sarcomeres to rule out variation along the fiber.",
+      "sources": [
+        "os_phys_27_3"
+      ]
+    }
+  ]
+}

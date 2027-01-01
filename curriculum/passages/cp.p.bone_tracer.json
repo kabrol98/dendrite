@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.bone_tracer",
+  "section": "CP",
+  "title": "Loss of a radioactive tracer from bone",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_bio_1_1",
+      "title": "Biology 2e, 1.1 The Science of Biology",
+      "url": "https://openstax.org/books/biology-2e/pages/1-1-the-science-of-biology"
+    },
+    {
+      "id": "os_chem_21_1",
+      "title": "Chemistry 2e, 21.1 Nuclear Structure and Stability",
+      "url": "https://openstax.org/books/chemistry-2e/pages/21-1-nuclear-structure-and-stability"
+    },
+    {
+      "id": "os_chem_21_3",
+      "title": "Chemistry 2e, 21.3 Radioactive Decay",
+      "url": "https://openstax.org/books/chemistry-2e/pages/21-3-radioactive-decay"
+    },
+    {
+      "id": "os_phys_31_5",
+      "title": "College Physics 2e, 31.5 Half-Life and Activity",
+      "url": "https://openstax.org/books/college-physics-2e/pages/31-5-half-life-and-activity"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Some radioactive tracers collect in bone, especially where new mineral is being laid down. The radiation from the bone then falls with time for two reasons. The nuclei decay, and the body slowly removes the tracer from the mineral and excretes it. Researchers wanted to know how much each process contributes, and whether a compound that slows the breakdown of bone would change the balance."
+    },
+    {
+      "kind": "text",
+      "text": "They used a tracer that emits beta particles (β⁻) and has a physical half-life of 6.0 days. Two groups of eight rats received the same dose. One group had been given the compound for two weeks beforehand, and its treatment continued during the study. The other group received an injection of salt water on the same schedule. Measurements began once the amount of tracer in bone had stopped rising, and this time was called day 0. On that day, both groups had 40% of the injected activity in bone."
+    },
+    {
+      "kind": "text",
+      "text": "The activity in bone was measured every four days by a detector outside the body. A sealed vial of the same tracer was kept beside the cages and measured at the same times. Figure 1 shows the results, with no correction for decay. The vial's activity is given as a percentage of its value on day 0."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Activity in bone and in a sealed vial",
+      "style": "line",
+      "x": {
+        "label": "Time",
+        "unit": "days",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Activity",
+        "unit": "%",
+        "scale": "log"
+      },
+      "series": [
+        {
+          "name": "Vial",
+          "points": [
+            {
+              "x": 0,
+              "y": 100
+            },
+            {
+              "x": 4,
+              "y": 63
+            },
+            {
+              "x": 8,
+              "y": 40
+            },
+            {
+              "x": 12,
+              "y": 25
+            }
+          ]
+        },
+        {
+          "name": "Compound",
+          "points": [
+            {
+              "x": 0,
+              "y": 40
+            },
+            {
+              "x": 4,
+              "y": 25
+            },
+            {
+              "x": 8,
+              "y": 16
+            },
+            {
+              "x": 12,
+              "y": 10
+            }
+          ]
+        },
+        {
+          "name": "Salt water",
+          "points": [
+            {
+              "x": 0,
+              "y": 40
+            },
+            {
+              "x": 4,
+              "y": 20
+            },
+            {
+              "x": 8,
+              "y": 10
+            },
+            {
+              "x": 12,
+              "y": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The researchers pointed out that the detector counted radiation from the whole leg, and that the tracer still in the blood by day 0 was less than 1% of the dose. They also noted that the vial was needed even though the physical half-life of the tracer was already known, because the response of the detector might drift over two weeks. Urine was collected from both groups but had not been analyzed when the report was written."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.bone_tracer.q1",
+      "topic": "nucleus_of_the_atom",
+      "subtopic": "Separating decay from removal",
+      "needs_passage": true,
+      "prompt": "In the rats given salt water, how long would the body take to remove half of the tracer from bone if the nuclei didn't decay?",
+      "options": {
+        "a": "3 days",
+        "b": "4 days",
+        "c": "6 days",
+        "d": "12 days"
+      },
+      "key": "d",
+      "hint": "Use the vial to find what decay alone would have left on day 12. How much less was really there?",
+      "explanation": "In 12 days, decay alone cuts the activity to a quarter, as the vial shows, so 40% would become 10%. The measured value was 5%, so the body had removed half of the tracer in those 12 days. The 4 days in which the measured activity halves reflects both processes together, and 6 days is decay alone.",
+      "sources": [
+        "os_phys_31_5"
+      ]
+    },
+    {
+      "id": "cp.p.bone_tracer.q2",
+      "topic": "nucleus_of_the_atom",
+      "subtopic": "Comparing with a decay standard",
+      "needs_passage": true,
+      "prompt": "What do the results for the rats given the compound show about the tracer in their bones?",
+      "options": {
+        "a": "Almost none of it decayed during the 12 days",
+        "b": "Almost none of it was removed by the body during the 12 days",
+        "c": "About half of it was removed by the body during the 12 days",
+        "d": "More of it entered the bone during the 12 days than in the other group"
+      },
+      "key": "b",
+      "hint": "Compare the fraction left on day 12 in these rats with the fraction left in the vial.",
+      "explanation": "Their bone activity fell from 40% to 10%, a quarter of the starting value, and the vial also fell to a quarter. Decay alone explains the whole drop, so almost no tracer left the bone. It was decaying all along, as the vial was. Removal of half describes the other group. The values for day 0 were the same, and uptake had already stopped.",
+      "sources": [
+        "os_phys_31_5"
+      ]
+    },
+    {
+      "id": "cp.p.bone_tracer.q3",
+      "topic": "nucleus_of_the_atom",
+      "subtopic": "Changes in beta decay",
+      "needs_passage": false,
+      "prompt": "How does a nucleus change when it emits a β⁻ particle?",
+      "options": {
+        "a": "It gains a proton and loses a neutron, and its mass number stays the same",
+        "b": "It keeps its protons and loses a neutron, and its mass number falls by one",
+        "c": "It loses two protons and two neutrons, and its mass number falls by four",
+        "d": "It loses a proton and gains a neutron, and its mass number stays the same"
+      },
+      "key": "a",
+      "hint": "The particle carries away one unit of negative charge. What must happen to the charge left behind?",
+      "explanation": "In β⁻ decay a neutron turns into a proton and an electron, and the electron leaves. The atomic number rises by one, and the total of protons and neutrons is unchanged. Losing a proton and gaining a neutron happens in positron emission or electron capture, and losing two of each is alpha decay.",
+      "sources": [
+        "os_chem_21_3"
+      ]
+    },
+    {
+      "id": "cp.p.bone_tracer.q4",
+      "topic": "nucleus_of_the_atom",
+      "subtopic": "Testing another explanation",
+      "needs_passage": true,
+      "prompt": "A colleague suggests that the compound changes the results by altering how the tracer's nuclei decay. Which test would check this most directly?",
+      "options": {
+        "a": "Measure the tracer in the urine of both groups, and compare the totals at the end of the study",
+        "b": "Give the compound at twice the dose, and compare the activity in bone over time with the lower dose",
+        "c": "Mix the compound with the tracer in a vial, and compare its activity over time with a vial of tracer alone",
+        "d": "Give both groups twice the dose of tracer, and compare the activity in bone over time between them"
+      },
+      "key": "c",
+      "hint": "Which setup contains the compound and the tracer, but no body that could remove anything?",
+      "explanation": "In a sealed vial nothing is excreted, so any difference between the two vials could come only from a change in decay. None is expected, because chemical surroundings leave the nucleus unchanged. In live rats, removal and decay act together, so changing either dose can't separate them. Urine measures removal, which tests the other explanation and not this one.",
+      "sources": [
+        "os_chem_21_1",
+        "os_bio_1_1"
+      ]
+    }
+  ]
+}
