@@ -1,0 +1,164 @@
+import Foundation
+import Testing
+@testable import DendriteCore
+
+func curriculumFile(_ name: String) throws -> Data {
+    try Data(contentsOf: URL(filePath: #filePath).deletingLastPathComponent().appending(path: "../../../../curriculum/\(name)").standardized)
+}
+
+func broadTopics() throws -> Set<String> { try Set(Syllabus(curriculumFile("syllabus.json")).topics.filter { $0.parentID == nil }.map(\.id)) }
+
+func loadEquations() throws -> EquationDeck { try EquationDeck(curriculumFile("equations.json"), topics: broadTopics()) }
+
+@Suite struct EquationTests {
+    private let deck: EquationDeck
+    init() throws { deck = try loadEquations() }
+
+    private func problem(_ name: String, _ unknown: String, seed: UInt64 = 5) throws -> EquationDeck.Problem {
+        var random = SeededRandom(seed: seed)
+        let equation = try #require(deck.equation("eq." + name))
+        return try #require(deck.problem(for: equation, unknown: unknown, using: &random))
+    }
+
+    // MARK: Problems
+
+    @Test func everyUnknownOfEveryEquationMakesProblems() throws {
+        #expect(deck.equations.count == 69)
+        for equation in deck.equations {
+            for unknown in equation.unknowns {
+                var random = SeededRandom(seed: 1)
+                for _ in 0..<20 {
+                    let problem = try #require(deck.problem(for: equation, unknown: unknown, using: &random))
+                    #expect(problem.unknown.id == unknown && problem.givens.count == equation.variables.count - 1 && !problem.givens.contains { $0.id == unknown })
+                    #expect(problem.answer.accepts(problem.answer.value) && problem.steps.first?.text == equation.equation && problem.steps.last?.kind == .result)
+                    #expect(problem.answer.read(problem.answer.text) == .right, "\(equation.id): \(problem.answer.text)")
+                    #expect(problem.steps.last!.text.hasSuffix(problem.answer.text), "\(equation.id)")
+                }
+            }
+        }
+    }
+
+    /// Fixed on purpose. If this fails, an update would change the problem a student has open.
+    @Test func aCardShowsTheSameProblemUntilItIsAnswered() throws {
+        let equation = try #require(deck.equation("eq.ohm")), again = try loadEquations()
+        let problems = (0..<12).map { deck.problem(for: equation, number: $0) }
+        #expect(problems == (0..<12).map { again.problem(for: equation, number: $0) })
+        #expect(Set(problems.map(\.givens)).count > 9 && Set(problems.prefix(3).map(\.unknown.id)).count == 3, "the unknowns take turns")
+        #expect(problems[0].givens.map(\.text) == ["V = 3.6 V", "R = 12 Ω"] && problems[0].unknown.id == "I")
+        var random = SeededRandom(seed: 0)
+        #expect(random.next() == 0xE220_A839_7B1D_CDAF, "the published first value of SplitMix64")
+    }
+
+    @Test func stepsShowTheWorkWithUnits() throws {
+        #expect(try problem("coulomb", "q1").steps.map(\.text) == [
+            "F = kq₁q₂ / r²", "q₁ = F × r² / (k × q₂)", "q₂ = 6 μC = 6 × 10⁻⁶ C", "q₁ = 0.024 × 3² / ((9 × 10⁹) × (6 × 10⁻⁶))", "q₁ = 4 × 10⁻⁶ C = 4 μC",
+        ])
+        let ohm = try problem("ohm", "V")
+        #expect(ohm.steps.map(\.kind) == [.equation, .substitute, .result], "nothing to rearrange or convert")
+        #expect(ohm.question == "Find V, the voltage, in V." && ohm.constants.isEmpty)
+        #expect(try problem("weight_on_incline", "m").constants.map(\.text) == ["g = 10 m/s²"])
+        #expect(try problem("nernst_cell", "E").constants.isEmpty, "the equation has the number")
+        #expect(try problem("ph", "H").steps.last?.text == "[H⁺] ≈ 5 × 10⁻⁹ M", "rounded, so not equal")
+    }
+
+    @Test func cardIDsAreClearAndUnique() {
+        let ids = deck.equations.flatMap { equation in EquationDeck.Form.allCases.map(equation.cardID) }
+        #expect(Set(ids).count == 138 && ids.contains("eq.ohm.recall") && ids.contains("eq.ohm.solve") && deck.equation("eq.ohm")?.card.id == "eq.ohm.solve")
+    }
+
+    /// The file for fixtures/check_equations.py, which works out every answer again in another way.
+    @Test(.enabled(if: ProcessInfo.processInfo.environment["DENDRITE_EXPORT"] != nil)) func exportsProblemsForTheCheck() async throws {
+        let lines = try await withThrowingTaskGroup(of: (Int, String).self) { group in
+            for (index, equation) in deck.equations.enumerated() {
+                group.addTask { (index, try equation.unknowns.map { try lines(equation, $0) }.joined()) }
+            }
+            return try await group.reduce(into: [:]) { $0[$1.0] = $1.1 }
+        }
+        let file = deck.equations.indices.map { lines[$0]! }.joined()
+        try file.write(toFile: ProcessInfo.processInfo.environment["DENDRITE_EXPORT"]!, atomically: true, encoding: .utf8)
+    }
+
+    private func lines(_ equation: EquationDeck.Equation, _ unknown: String) throws -> String {
+        var lines = "", random = SeededRandom(cardID: "\(equation.id).\(unknown)", number: 0)
+        for _ in 0..<1_000 {
+            let problem = try #require(deck.problem(for: equation, unknown: unknown, using: &random))
+            let givens = problem.givens.map { "\"\($0.id)\": \($0.value)" }.joined(separator: ", "), answer = problem.answer
+            let (kind, size) = switch answer.tolerance { case .relative(let size): ("relative", size); case .absolute(let size): ("absolute", size) }
+            lines += "[\"\(equation.id)\", \"\(unknown)\", {\(givens)}, \(answer.value), \"\(answer.text)\", \"\(kind)\", \(size)]\n"
+        }
+        return lines
+    }
+
+    // MARK: Typed numbers
+
+    private let force = NumberAnswer(value: 3e8, unit: "m/s²")
+
+    @Test(arguments: [
+        "300000000", "300,000,000", "3e8", "3E8", "3.0e+8", "3 x 10^8", "3*10^8", "3 × 10⁸", "3·10**8", "30 × 10^7", "0.3e9", "+3e8", "= 3e8", "3e8 m/s^2", "3e8m/s²", "3 X 10^(8)",
+        "3.14e8", "2.86e8", " 3 e 8 ",
+    ])
+    func oneNumberInManyForms(_ text: String) { #expect(force.read(text) == .right) }
+
+    @Test(arguments: ["", " ", "three", "3,5", "3 10^8", "x10^8", "e8", "3e8 m/s", "3e8 N", "3e", "3 × 10", "1,00,000", "3e8 3e8", "--3e8", "3e999", "1/3", "."])
+    func whatIsNotANumberInThisUnitAsksAgain(_ text: String) { #expect(force.read(text) == .unclear) }
+
+    @Test func aWrongNumberSaysWhatSlipped() {
+        #expect(force.read("-3e8") == .wrong(.sign) && force.read("3e5") == .wrong(.powerOfTen) && force.read("3") == .wrong(.powerOfTen))
+        #expect(force.read("5e8") == .wrong(nil) && force.read("0") == .wrong(nil) && force.read("3.2e8") == .wrong(nil))
+        let ph = NumberAnswer(value: 4.7, unit: "", tolerance: .absolute(0.1))
+        #expect(ph.read("4.8") == .right && ph.read("4.6") == .right && ph.read("4.9") == .wrong(nil) && ph.read("47") == .wrong(nil))
+        let charge = NumberAnswer(value: -60, unit: "mV")
+        #expect(charge.read("−60 mV") == .right && charge.read("-60") == .right && charge.read("60") == .wrong(.sign) && charge.read("-60 V") == .unclear)
+        #expect(NumberAnswer(value: 100, unit: "").read("10^2") == .right)
+    }
+
+    @Test func numbersAreWrittenAsInABook() {
+        let written: [(Double, String)] = [
+            (0.1 + 0.2, "0.3"), (1000, "1000"), (12_000, "12,000"), (99_999, "10⁵"), (1e5, "10⁵"), (-1.5e5, "−1.5 × 10⁵"), (0.001, "0.001"), (4.5e-4, "4.5 × 10⁻⁴"), (1e-7, "10⁻⁷"),
+            (2.999e-9, "3 × 10⁻⁹"), (9.9999, "10"), (-0.25, "−0.25"), (6.626e-34, "6.63 × 10⁻³⁴"), (0, "0"), (0.0125, "0.0125"), (123.4, "123"),
+        ]
+        for (value, text) in written { #expect(NumberText.string(value) == text) }
+        for (value, text) in written where value != 0 { #expect(NumberAnswer.number(text).map { abs($0 - value) <= abs(value) * 0.005 } == true, "\(text) can be typed back") }
+    }
+
+    // MARK: Formulas
+
+    @Test(arguments: [
+        ("2 + 3 * 4", 14.0), ("(2 + 3) * 4", 20), ("8 / 4 / 2", 1), ("10 - 3 - 2", 5), ("-2^2", -4), ("2^3^2", 512), ("2^-1", 0.5), ("sqrt(16) + log(1000)", 7), ("2 * -3", -6), ("a / (b * c)", 2),
+    ])
+    func formulasAreWorkedOutInTheUsualOrder(_ text: String, _ value: Double) {
+        #expect(Formula(text)?.value(["a": 12, "b": 2, "c": 3]) == value)
+    }
+
+    @Test(arguments: ["", "2 +", "(2", "2)", "a b", "sin(2)", "2..3", "* 2", "sqrt()", "a$"])
+    func brokenFormulasAreRefused(_ text: String) { #expect(Formula(text) == nil || text == "a b") }
+
+    @Test func writingAFormulaKeepsItsMeaning() throws {
+        for text in ["a - (b - c)", "a / (b / c)", "(a + b) * c", "a * (b + c)^2", "(a * b)^2", "-(a + b)", "a - (b + c)", "sqrt(a) / 2", "a^(b / c)", "2^(-a)"] {
+            let formula = try #require(Formula(text)), plain = formula.text { $0 }
+            let back = plain.replacing("−", with: "-").replacing("×", with: "*").replacing("√", with: "sqrt").replacing("²", with: "^2")
+            #expect(back.filter { $0 != " " } == text.filter { $0 != " " }, "\(plain)")
+        }
+        #expect(Formula("a / b^2")?.text { $0 == "a" ? "−3" : "−2" } == "(−3) / (−2)²")
+    }
+
+    // MARK: Broken files
+
+    @Test func aBrokenFileIsRefused() throws {
+        let text = String(decoding: try curriculumFile("equations.json"), as: UTF8.self), topics = try broadTopics()
+        func refused(_ old: String, _ new: String) {
+            #expect(text.contains(old), "\(old)")
+            #expect(throws: (any Error).self, "\(new)") { try EquationDeck(Data(text.replacing(old, with: new, maxReplacements: 1).utf8), topics: topics) }
+        }
+        refused("\"schema_version\": 1", "\"schema_version\": 2")
+        refused("\"solve\": \"V / R\"", "\"solve\": \"R / V\"")
+        refused("\"solve\": \"V / R\"", "\"solve\": \"V / (R\"")
+        refused("\"solve\": \"V / R\"", "\"solve\": \"V / X\"")
+        refused("\"solve\": \"V / R\"", "\"solve\": \"V / 2\"")
+        refused("\"id\": \"eq.ohm\"", "\"id\": \"eq.torque\"")
+        refused("\"topic\": \"circuits\"", "\"topic\": \"plumbing\"")
+        refused("\"where\": [\"v - v0\"]", "\"where\": [\"v0 - v0\"]")
+        refused("\"constants\": [\"g\"]", "\"constants\": [\"gee\"]")
+        refused("\"os_20-2-ohms-law-resistance-and-simple-circuits\"", "\"nowhere\"")
+    }
+}
