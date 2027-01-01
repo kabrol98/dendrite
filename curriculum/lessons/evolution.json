@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "content_status": "awaiting-blind-check",
+  "content_status": "source-checked",
   "id": "lesson.evolution",
   "category": "1C",
   "topic": "evolution",
@@ -121,15 +121,15 @@
         "options": {
           "a": "Most of the fleas changed during the day so that they could live in salt",
           "b": "The tolerant fleas passed their alleles on to the other fleas",
-          "c": "The other fleas died, and no flea had to change at all",
+          "c": "The salt killed far more of the other fleas, and no flea had to change",
           "d": "The tolerant fleas had many young while the water was salty"
         },
         "key": "c",
-        "hint": "A share has two parts: the tolerant fleas and the total. Which of them can change within this one day?",
+        "hint": "A group’s share can rise in more than one way. Which ways does the scenario rule out?",
         "replies": {
           "a": "Not quite. For that, most of the living fleas would have to be ones that couldn’t live in salt at dawn. What happens to such a flea in salty water?",
           "b": "Not quite. Parents pass alleles to their young. Can one grown flea give them to another? And what does the scenario say about young?",
-          "c": "Yes. A share can rise because the rest of the group shrinks. The salt didn’t create the trait. It removed the fleas without it.",
+          "c": "Yes. A share can rise because the rest of the group shrinks. Fleas without the trait were 98% of the pond at dawn, but only 5% of the living fleas by evening. The salt didn’t create the trait. It removed most of the fleas without it.",
           "d": "Not quite. That does matter over a longer time. Check what the scenario says about young on this day."
         }
       }
@@ -146,7 +146,7 @@
       ],
       "question": {
         "id": "lesson.evolution.split_families",
-        "scenario": "Flea families that have only ever lived in fresh water are each split in two. One half goes into salt water. The other half stays in fresh water, and only its young are ever put in salt.",
+        "scenario": "Flea families that have only ever lived in fresh water are each split in two. One half is tested in salt water, too briefly to adjust to it. The other half stays in fresh water, and only its young ever take the same test.",
         "table": {
           "columns": [
             "Family",
@@ -379,7 +379,7 @@
         "replies": {
           "a": "Yes. Flowers below the rail weren’t cut, so those plants made most of the seed. The difference lasts without any cutting, which points to inherited alleles.",
           "b": "Not quite. A plant can’t teach its young. And how would a cut stem change what is in the seed?",
-          "c": "Not quite. Shade can change how a plant grows. But were today’s plants in the shade when they were compared?",
+          "c": "Not quite. Shade can change how a plant grows. But if shade alone did this, why would the difference last when both groups grow side by side?",
           "d": "Not quite. Injuries like that generally aren’t inherited. Which plants got to make seed, and which didn’t?"
         }
       }

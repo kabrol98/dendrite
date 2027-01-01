@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "content_status": "awaiting-blind-check",
+  "content_status": "source-checked",
   "id": "lesson.oxidative_phosphorylation",
   "category": "1D",
   "topic": "oxidative_phosphorylation",
@@ -58,7 +58,7 @@
     },
     {
       "id": "lesson.oxidative_phosphorylation.claim.stall",
-      "text": "If protons can’t flow back through ATP synthase, the gradient becomes too strong to pump against, and electron flow stalls.",
+      "text": "If protons can’t flow back by any route, the gradient becomes too strong to pump against, and electron flow stalls.",
       "sources": [
         "wp",
         "b77"
@@ -139,7 +139,7 @@
         "replies": {
           "a": "Not quite. That divides 27 ATP by 180 protons. How many protons does each ATP use?",
           "b": "Yes. Pumped: 30 × 6 = 180. Used for ATP: 27 × 4 = 108. So 72 protons leaked, and 72 ÷ 180 = 40%.",
-          "c": "Not quite. That is the share that went through ATP synthase. What is left?",
+          "c": "Not quite. You divided one count of protons by the total pumped. Which count was it, and which one does the question ask for?",
           "d": "Not quite. That is the answer for 30 NADH. Do electrons from FADH₂ pass through every pump?"
         }
       }
@@ -240,7 +240,7 @@
     "The chain uses electrons to pump protons. ATP synthase uses the protons that flow back.",
     "Protons pumped = protons used for ATP + protons leaked, when the gradient is steady.",
     "Blocking ATP synthase raises the gradient. Blocking the chain lets it run down.",
-    "With the same fuel and pumps, oxygen use follows how fast protons return, with or without ATP."
+    "With the same fuel and pumps and a steady gradient, oxygen use follows how fast protons return, with or without ATP."
   ],
   "transfer": [
     {
