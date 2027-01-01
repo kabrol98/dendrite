@@ -125,33 +125,48 @@ extension SQLiteStudyStore {
 
     public func saveSession(_ session: PracticeSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?) throws {
         try database.write { db in
-            let (started, ended) = (session.started, session.ended)
-            try db.execute(sql: """
-                INSERT INTO bank_sessions (id, topic_id, minutes, is_review_only, active_ms, started_ms, started_zone,
-                    started_day, ended_ms, ended_zone, ended_day) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                ON CONFLICT (id) DO UPDATE SET is_review_only = excluded.is_review_only, active_ms = excluded.active_ms,
-                    ended_ms = excluded.ended_ms, ended_zone = excluded.ended_zone, ended_day = excluded.ended_day
-                """, arguments: [
-                    session.id, session.topicID, session.length.rawValue, session.isReviewOnly, session.activeMilliseconds,
-                    started.millisecondsSince1970, started.timeZoneID, started.localDay.description,
-                    ended?.millisecondsSince1970, ended?.timeZoneID, ended?.localDay.description,
-                ])
+            try Self.save(db, session)
             if let flag { try Self.setFlag(db, flag.questionID, flag.at) }
-            guard let use else { return }
-            guard try Self.exists(db, "bank_questions", "id", use.questionID) else {
-                throw StudyStoreError.unknownQuestion(use.questionID)
-            }
-            try db.execute(sql: """
-                INSERT INTO bank_uses (session_id, question_id, was_hinted, option_id, used_ms, used_zone, used_day)
-                VALUES (?, ?, ?, ?, ?, ?, ?)
-                ON CONFLICT (session_id, question_id) DO UPDATE SET was_hinted = excluded.was_hinted,
-                    option_id = excluded.option_id, used_ms = excluded.used_ms, used_zone = excluded.used_zone,
-                    used_day = excluded.used_day
-                """, arguments: [
-                    use.sessionID, use.questionID, use.wasHinted, use.optionID, use.used.millisecondsSince1970,
-                    use.used.timeZoneID, use.used.localDay.description,
-                ])
+            if let use { try Self.save(db, use) }
         }
+    }
+
+    public func startSession(_ session: PracticeSession, uses: [QuestionUse]) throws {
+        try database.write { db in
+            guard try !Self.exists(db, "bank_sessions", "id", session.id) else { throw StudyStoreError.duplicateID(session.id) }
+            try Self.save(db, session)
+            for use in uses { try Self.save(db, use) }
+        }
+    }
+
+    private static func save(_ db: Database, _ session: PracticeSession) throws {
+        let (started, ended) = (session.started, session.ended)
+        try db.execute(sql: """
+            INSERT INTO bank_sessions (id, topic_id, minutes, is_review_only, active_ms, started_ms, started_zone,
+                started_day, ended_ms, ended_zone, ended_day) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT (id) DO UPDATE SET is_review_only = excluded.is_review_only, active_ms = excluded.active_ms,
+                ended_ms = excluded.ended_ms, ended_zone = excluded.ended_zone, ended_day = excluded.ended_day
+            """, arguments: [
+                session.id, session.topicID, session.length.rawValue, session.isReviewOnly, session.activeMilliseconds,
+                started.millisecondsSince1970, started.timeZoneID, started.localDay.description,
+                ended?.millisecondsSince1970, ended?.timeZoneID, ended?.localDay.description,
+            ])
+    }
+
+    private static func save(_ db: Database, _ use: QuestionUse) throws {
+        guard try Self.exists(db, "bank_questions", "id", use.questionID) else {
+            throw StudyStoreError.unknownQuestion(use.questionID)
+        }
+        try db.execute(sql: """
+            INSERT INTO bank_uses (session_id, question_id, was_hinted, option_id, used_ms, used_zone, used_day)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT (session_id, question_id) DO UPDATE SET was_hinted = excluded.was_hinted,
+                option_id = excluded.option_id, used_ms = excluded.used_ms, used_zone = excluded.used_zone,
+                used_day = excluded.used_day
+            """, arguments: [
+                use.sessionID, use.questionID, use.wasHinted, use.optionID, use.used.millisecondsSince1970,
+                use.used.timeZoneID, use.used.localDay.description,
+            ])
     }
 
     public func setFlag(_ questionID: String, _ flagged: StudyMoment?) throws {

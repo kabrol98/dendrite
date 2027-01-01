@@ -193,16 +193,13 @@ final class PracticeModel {
         let new = PracticeSession(id: UUID().uuidString, topicID: PracticeSession.checkUp, length: .freestyle, started: now)
         let uses = questions.map { QuestionUse(sessionID: new.id, questionID: $0.id, used: now) }
         guard isIdle, !uses.isEmpty else { return }
-        guard write({
-            do { for use in uses { try study.store.saveSession(new, use: use) } } catch {
-                // Never leaves half of one open.
-                var ended = new
-                ended.ended = now
-                try? study.store.saveSession(ended, use: nil)
-                throw error
-            }
-        }, then: { record in for use in uses { record.save(new, use: use) } }) else { return }
-        begin(new)
+        guard write({ try study.store.startSession(new, uses: uses) }, then: { record in
+            record.save(new, use: nil)
+            for use in uses { record.save(new, use: use) }
+        }) else { return }
+        // All of it is saved, so showing the first one needs no other write that could fail.
+        (session, current, picked, screen) = (new, uses[0], nil, .question)
+        (runningSince, notice) = (isOnScreen && !isCovered ? uptime() : nil, nil)
     }
 
     private func begin(_ new: PracticeSession) {

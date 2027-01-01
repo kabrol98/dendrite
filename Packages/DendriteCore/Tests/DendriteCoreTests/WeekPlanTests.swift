@@ -8,6 +8,7 @@ private func topic(_ id: String, daysAgo: Int? = nil, goal: (String, Int)? = nil
     var teach = WeekPlanner.Stage(.lesson(id)), ask = WeekPlanner.Stage(.practice(id)), recall = WeekPlanner.Stage(.recall(id, nil))
     (teach.seconds, teach.end, teach.isNew) = (480, "lesson.\(id).end", !isStarted)
     (ask.seconds, ask.target) = (300, 3)
+    if goal != nil { (ask.goalItems, ask.goalItemsMet) = (3, 3) }
     (recall.cards, recall.met, recall.inReview, recall.cardSeconds) = (cards, met, inReview, 30)
     var topic = WeekPlanner.Topic(id: id, name: id.capitalized, why: "Why \(id).", stages: (lesson ? [teach] : []) + [ask, recall])
     topic.goal = goal.map { ($0.0, today.adding(days: $0.1)) }
@@ -30,6 +31,15 @@ private func ids(_ plan: WeekPlan) -> [[String]] { plan.days.map { $0.items.map(
 @Suite struct WeekPlannerTests {
     /// What holds for every plan, whatever is in it.
     private func check(_ plan: WeekPlan, _ planner: WeekPlanner, _ note: Comment = "") {
+        for topic in planner.topics {
+            var last = topic.daysAgo.map { -$0 }
+            for (index, day) in plan.days.enumerated() {
+                guard let item = day.items.first(where: { $0.activity.topicID == topic.id }) else { continue }
+                #expect(last.map { index - $0 >= (item.goal == nil ? 2 : 1) } ?? true, note)
+                #expect(item.goal == nil || item.activity == .practice(topic.id), note)
+                last = index
+            }
+        }
         #expect(plan.days.map(\.id) == (0..<7).map { planner.today.adding(days: $0).description }, note)
         #expect(Set(plan.items.map(\.id)).count == plan.items.count, note)
         for (index, day) in plan.days.enumerated() {
@@ -144,7 +154,9 @@ private func ids(_ plan: WeekPlan) -> [[String]] { plan.days.map { $0.items.map(
         goal.stages.removeFirst()
         let plan = planner([topic("a"), goal], exams: [3]).plan()
         #expect(plan.days[0].items.map(\.id) == ["practice:g", "lesson:a"] && plan.days[0].items.map(\.goal) == ["Trial 3", nil])
-        #expect(plan.days[1].items.first?.id == "recall:g", "a goal can come up on two days in a row")
+        #expect(!plan.days[1].items.contains { $0.id == "recall:g" } && plan.items.allSatisfy { $0.goal == nil || $0.id == "practice:g" }, "recall does nothing for a goal about questions")
+        goal.daysAgo = 1
+        #expect(ids(planner([topic("a"), goal], exams: [3]).plan())[0].first == "practice:g", "a goal can come up on two days in a row")
         // A topic that is only a goal goes once the exam has come.
         goal.isOnlyGoal = true
         goal.goal = ("Trial 1", today.adding(days: 1))
@@ -184,6 +196,24 @@ private func ids(_ plan: WeekPlan) -> [[String]] { plan.days.map { $0.items.map(
             left = source.swapping(item.id, in: plan)
         }
         #expect(left == nil)
+    }
+
+    /// "a" comes up on day 2, so a swap on day 1 or 3 can't bring it in, and neither can one the day after she worked on it.
+    @Test func aSwapKeepsTopicsApart() throws {
+        let source = planner([topic("a"), topic("b")]), plan = source.plan()
+        #expect(ids(plan) == [["lesson:a", "practice:b"], [], ["practice:a", "lesson:b"], [], ["recall:a", "recall:b"], [], []])
+        var recent = planner([topic("b"), topic("a", daysAgo: 1)])
+        let day = recent.plan()
+        #expect(ids(day)[0] == ["lesson:b"])
+        recent.skipped = Dictionary(uniqueKeysWithValues: ["lesson:b", "practice:b", "recall:b"].map { ($0, today.description) })
+        #expect(recent.swapping("lesson:b", in: day) == nil)
+    }
+
+    @Test func questionsThatDoNotFitAreOptional() {
+        var busy = planner([topic("a")], review: 1_500)
+        busy.questions = [5, 6, 0, 0, 0, 0, 0]
+        let days = busy.plan().days
+        #expect(days.map(\.questionsFit).prefix(3) == [true, false, true] && days[1].items.allSatisfy(\.isInReview))
     }
 
     @Test func activitiesAndPlansSurviveSaving() throws {
@@ -292,11 +322,17 @@ private func ids(_ plan: WeekPlan) -> [[String]] { plan.days.map { $0.items.map(
         var evidence = Evidence()
         evidence.session(noon(1), wrong: ids(1...5))
         var both = try source(evidence, at: noon(3), exams: [exam])
-        both.goals = [.init(exam: exam, activity: .practice("enzymes")), .init(exam: exam, activity: .practice("cells"))]
+        both.goals = [.init(exam: exam, activity: .practice("enzymes"), items: ["q5", "q6"]), .init(exam: exam, activity: .practice("cells"), items: ["q7"])]
         let topics = both.planner().topics
         #expect(topics.map(\.id) == ["enzymes", "cells"] && topics.map(\.isOnlyGoal) == [false, true] && topics.allSatisfy { $0.goal?.name == "Trial" })
         #expect(topics[0].stages.map(\.activity) == [.practice("enzymes"), .lesson("enzymes"), .recall("enzymes", nil)])
         #expect(topics[1].why == "It’s one of your goals before Trial." && topics[1].stages.map(\.activity) == [.practice("cells")])
+        #expect(topics[0].stages.map(\.goalItems) == [1, 0, 0], "q5 was answered before, so only q6 is new")
+        #expect(topics[1].stages.map(\.goalItems) == [0], "q7 is on another topic")
+        both.goals = [.init(exam: exam, activity: .recall("enzymes", nil), items: ["t30", "other"])]
+        let recall = try #require(both.planner().topics[0].stages.first)
+        #expect(recall.activity == .recall("enzymes", nil) && recall.goalItems == 1 && recall.goalItemsMet == 0)
+        #expect(both.schedule.weekCards(topicID: "enzymes", nil, count: 5, at: noon(3), order: nil, onlyMet: false, goal: ["t30"]).first?.id == "t30")
     }
 
     /// The same moment on another day of the calendar, and back.
@@ -330,6 +366,28 @@ private func ids(_ plan: WeekPlan) -> [[String]] { plan.days.map { $0.items.map(
         #expect(try done(lesson, at: noon(3, 6)) == 1 && done(lesson, at: noon(4)) == 0)
         for card in 1...5 { evidence.card("t\(card)", .shown, noon(3, 10 + card)) }
         #expect(try done(recall, at: noon(3, 20)) == recall.target)
+    }
+
+    @Test func hiddenAnswersAndAnEmptyCheckUpDoNotCount() throws {
+        var planner = WeekPlanner(today: noon(3).localDay)
+        planner.checkUp = 10
+        planner.reviewSeconds = Array(repeating: 0, count: 7)
+        let item = try #require(planner.plan().items.first), schedule = try source(Evidence(), at: noon(3)).schedule
+        var record = BankSnapshot(questions: (1...4).map { sum("q\($0)", topic: "enzymes") })
+        func done() -> Int { WeekWork(history: StudyHistory([]), bank: QuestionBank(record), schedule: schedule, at: noon(3, 30)).done(item, schedule) }
+        func use(_ session: String, _ question: String, _ option: String?) -> QuestionUse { QuestionUse(sessionID: session, questionID: question, optionID: option, used: noon(3, 1)) }
+        let empty = PracticeSession(id: "empty", topicID: PracticeSession.checkUp, length: .freestyle, started: noon(3), ended: noon(3, 2))
+        record.save(empty, use: use("empty", "q1", nil))
+        record.save(PracticeSession(id: "other", topicID: "enzymes", length: .five, started: noon(3, 3)), use: use("other", "q2", "a"))
+        #expect(done() == 0, "one answer elsewhere doesn't finish it")
+        let open = PracticeSession(id: "open", topicID: PracticeSession.checkUp, length: .freestyle, started: noon(3, 4))
+        record.save(open, use: use("open", "q3", "a"))
+        #expect(done() == 1)
+        record.flags["q3"] = noon(3, 5)
+        #expect(done() == 0, "hidden")
+        record.flags = [:]
+        record.sessions[2].ended = noon(3, 6)
+        #expect(done() == 10)
     }
 
     @Test func recallNeverBringsNewCardsInTheLastTwoWeeks() throws {
@@ -370,6 +428,28 @@ private func ids(_ plan: WeekPlan) -> [[String]] { plan.days.map { $0.items.map(
         // With nothing new left, one that is due again will do.
         for (index, topic) in topics.enumerated() where topic != labeled { record.flags["\(topic).6"] = noon(1); record.flags["\(topic).5"] = noon(1); if index > 200 { break } }
         #expect(questions().first { $0.topicID == near }?.id == "\(near).1")
+    }
+
+    @Test func heldQuestionsAreNeverAsked() throws {
+        let syllabus = try loadCards().library!.syllabus, now = noon(20)
+        var record = BankSnapshot(questions: ["enzymes", "transcription"].flatMap { topic in (1...2).map { sum("\(topic).\($0)", topic: topic) } })
+        func asked(_ reserved: Set<String> = []) -> Set<String> {
+            let bank = QuestionBank(record)
+            return Set(CheckUp.questions(strengths(syllabus, bank), syllabus, bank, at: now, leavingOut: reserved).map(\.id))
+        }
+        #expect(asked() == ["enzymes.1", "transcription.1"] && asked(["enzymes.1"]) == ["enzymes.2", "transcription.1"])
+        record.heldQuestionIDs = ["enzymes.1", "transcription.1", "transcription.2"]
+        #expect(asked() == ["enzymes.2"] && asked(["enzymes.2"]).isEmpty)
+        // Ordinary sessions leave them out too.
+        let bank = QuestionBank(record), session = PracticeSession(id: "s", topicID: "enzymes", length: .five, started: now)
+        #expect(bank.standing("enzymes", at: now).unused == 1 && bank.standing("transcription", at: now) == .init() && bank.unused.map(\.id) == ["enzymes.2"])
+        guard case .question(let question) = bank.next(in: session, at: now) else { Issue.record("nothing to ask"); return }
+        #expect(question.id == "enzymes.2")
+        // A missed one that is held doesn't come back meanwhile.
+        answer(&record, "enzymes", 1...1, right: false, noon(1), in: "missed")
+        #expect(QuestionBank(record).reviews(at: now).isEmpty)
+        record.heldQuestionIDs = []
+        #expect(QuestionBank(record).reviews(at: now).map(\.question.id) == ["enzymes.1"])
     }
 
     @Test func itAsksExactlyItsQuestionsAndEnds() {

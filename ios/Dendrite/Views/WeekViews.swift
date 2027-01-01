@@ -89,6 +89,9 @@ struct WeekPage: View {
                     if notice.canUndo { Button("Undo", systemImage: "arrow.uturn.backward") { week.undo() }.buttonStyle(.quiet).accessibilityLabel("Undo the change to your week") }
                 }
             }
+            if week.hasReplacedPlan {
+                Text("This version of Dendrite couldn’t read your saved week, so it made a new one. Something you skipped may come back.").foregroundStyle(Color.quiet).accessibilityIdentifier("week-replaced")
+            }
             if week.isUnreadable {
                 Text("Your saved answers or exams can’t be read right now, so there is no plan. Nothing was changed. Close Dendrite and open it again.").card()
             } else if let days = week.plan?.days, let today = days.first {
@@ -107,26 +110,35 @@ struct WeekPage: View {
     }
 
     private func card(_ day: WeekDay) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
+        // Only one session can be open.
+        let due = week.checkUpState == .ready ? sessions.dueCount : 0
+        return VStack(alignment: .leading, spacing: 6) {
             Text("Today").font(.display(25)).accessibilityAddTraits(.isHeader)
             if day.rest == nil {
-                let today = plan.today(isStarted: review.hasAnswers), hasCards = (plan.offer?.count ?? 0) > 0, due = sessions.dueCount
+                let today = plan.today(isStarted: review.hasAnswers), hasCards = (plan.offer?.count ?? 0) > 0
                 fixed("Daily review", hasCards ? today.line : review.hasAnswers ? "Done" : "Nothing due today", hasCards ? week.goalNote(.dueCards) : nil, "rectangle.stack", isDone: !hasCards && review.hasAnswers) { navigation.openReview() }
-                // Only one session can be open.
-                if due > 0, week.checkUpState == .ready {
+                if due > 0, day.questionsFit {
                     Color.line.frame(height: 1)
-                    fixed("Questions due again", "\(due) \(due == 1 ? "question" : "questions") · \(WeekModel.minutes(due * WeekPlanner.questionSeconds).lowercasedFirst)", week.goalNote(.missedQuestions), "arrow.counterclockwise", isDone: false) {
-                        sessions.startReview()
-                        navigation.openPractice()
-                    }
+                    dueQuestions(due)
                 }
                 Color.line.frame(height: 1)
             }
-            items(day)
+            items(day, isToday: true)
+            if day.rest == nil, due > 0, !day.questionsFit {
+                Text("If you have time").font(.body.weight(.semibold)).accessibilityAddTraits(.isHeader).padding(.top, 8)
+                dueQuestions(due)
+            }
         }
         .fixedSize(horizontal: false, vertical: true)
         .card()
         .accessibilityElement(children: .contain)
+    }
+
+    private func dueQuestions(_ due: Int) -> some View {
+        fixed("Questions due again", "\(due) \(due == 1 ? "question" : "questions") · \(WeekModel.minutes(due * WeekPlanner.questionSeconds).lowercasedFirst)", week.goalNote(.missedQuestions), "arrow.counterclockwise", isDone: false) {
+            sessions.startReview()
+            navigation.openPractice()
+        }
     }
 
     /// Part of every day, so it can't be skipped here.
@@ -134,9 +146,9 @@ struct WeekPage: View {
         LinkRow(title: title, detail: [detail, goal].compactMap { $0 }.joined(separator: "\n"), icon: isDone ? "checkmark" : icon, color: isDone ? .chosen : .mint, action: action)
     }
 
-    @ViewBuilder private func items(_ day: WeekDay) -> some View {
+    @ViewBuilder private func items(_ day: WeekDay, isToday: Bool) -> some View {
         if day.items.isEmpty { Text(week.emptyText(day)).foregroundStyle(Color.quiet).padding(.vertical, 6) }
-        RowStack(items: week.rows(day.items)) { row in
+        RowStack(items: week.rows(day.items, isToday: isToday)) { row in
             HStack(spacing: 8) {
                 WeekRow(row: row) { week.open(row.item, navigation) }
                 if !row.isDone { options(row) }
@@ -161,10 +173,15 @@ struct WeekPage: View {
                 Text("This can change each morning with what you practice.").font(.subheadline).foregroundStyle(Color.quiet)
             }
             ForEach(Array(days)) { day in
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(day.day?.withWeekday ?? day.id).font(.body.weight(.semibold)).accessibilityAddTraits(.isHeader)
-                    if let text = load(day) { Text(text).font(.subheadline).foregroundStyle(Color.quiet) }
-                    items(day)
+                let name = Text(day.day?.withWeekday ?? day.id).font(.body.weight(.semibold))
+                if day.items.isEmpty, day.rest == nil {
+                    Text("\(name)  \(Text(WeekModel.summary(day)).font(.subheadline).foregroundStyle(Color.quiet))")
+                } else {
+                    VStack(alignment: .leading, spacing: 2) {
+                        name.accessibilityAddTraits(.isHeader)
+                        if let text = load(day) { Text(text).font(.subheadline).foregroundStyle(Color.quiet) }
+                        items(day, isToday: false)
+                    }
                 }
                 if day.id != days.last?.id { Color.line.frame(height: 1) }
             }

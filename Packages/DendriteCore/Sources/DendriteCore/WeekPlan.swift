@@ -70,6 +70,8 @@ public struct WeekDay: Codable, Hashable, Identifiable, Sendable {
     public let exam: String?
     /// What the daily review and the questions that are due again are expected to take.
     public let reviewSeconds, questions: Int
+    /// Otherwise they are there only if she has time. Nothing that takes time is planned beside them then.
+    public var questionsFit: Bool { reviewSeconds + questions * WeekPlanner.questionSeconds <= CardSchedule.dailySeconds }
     public internal(set) var items: [WeekItem]
     public var day: LocalDay? { LocalDay(id) }
     public var seconds: Int { reviewSeconds + questions * WeekPlanner.questionSeconds + items.reduce(0) { $0 + $1.seconds } }
@@ -105,6 +107,8 @@ public struct WeekPlanner: Sendable {
         public var cards = 0, met = 0, cardSeconds = 30
         /// How many of them each day's review is expected to hold.
         public var inReview: [Int] = []
+        /// How many of its questions or cards are still open in the topic's goal, and how many of those she has met.
+        public var goalItems = 0, goalItemsMet = 0
         public init(_ activity: WeekActivity) { self.activity = activity }
     }
 
@@ -175,27 +179,31 @@ public struct WeekPlanner: Sendable {
         // Topics worked on lately and those already placed wait for the others.
         var turns = topics.map { $0.daysAgo.map { $0 < Self.length } == true ? 1 : 0 }, last = topics.map { $0.daysAgo.map { -$0 } }
         for index in days.indices where days[index].rest == nil {
-            let day = today.adding(days: index)
-            func place(_ topic: Int) -> Bool {
-                guard days[index].items.count < Self.itemsPerDay, last[topic].map({ index - $0 >= (isGoal(topics[topic], on: day) ? 1 : Self.daysBetween) }) ?? true,
-                      let item = item(topics[topic], on: index, in: days[index], except: used) else { return false }
+            func place(_ topic: Int, asGoal: Bool) {
+                guard days[index].items.count < Self.itemsPerDay, let item = item(topics[topic], on: index, in: days[index], except: used, asGoal: asGoal),
+                      last[topic].map({ index - $0 >= Self.gap(item) }) ?? true else { return }
                 days[index].items.append(item)
                 used.insert(item.activity)
                 (turns[topic], last[topic]) = (turns[topic] + 1, index)
-                return true
             }
             let order = topics.indices.sorted { (turns[$0], $0) < (turns[$1], $1) }
-            for topic in order where isGoal(topics[topic], on: day) { _ = place(topic) }
+            for topic in order { place(topic, asGoal: true) }
             if !used.contains(.checkUp), days[index].items.count < Self.itemsPerDay, let item = checkUpItem(on: index, in: days[index]) {
                 days[index].items.append(item)
                 used.insert(.checkUp)
             }
-            for topic in order where !isGoal(topics[topic], on: day) { _ = place(topic) }
+            for topic in order { place(topic, asGoal: false) }
         }
         return WeekPlan(days: days)
     }
 
-    private func isGoal(_ topic: Topic, on day: LocalDay) -> Bool { topic.goal.map { day < $0.day } ?? false }
+    /// Whether an activity brings the topic's goal closer that day, not just the topic.
+    private func advancesGoal(_ stage: Stage, _ topic: Topic, on day: LocalDay) -> Bool {
+        guard let goal = topic.goal, day < goal.day else { return false }
+        return (isFinal(day) ? stage.goalItemsMet : stage.goalItems) > 0
+    }
+    /// Days since the topic came up before.
+    private static func gap(_ item: WeekItem) -> Int { item.goal == nil ? daysBetween : 1 }
     private func left(_ day: WeekDay) -> Int { max(0, CardSchedule.dailySeconds - day.seconds) }
 
     private func checkUpItem(on index: Int, in day: WeekDay) -> WeekItem? {
@@ -205,12 +213,13 @@ public struct WeekPlanner: Sendable {
             seconds: checkUp * Self.questionSeconds, target: checkUp, end: nil)
     }
 
-    /// The topic's first stage that fits what is left of the day.
-    private func item(_ topic: Topic, on index: Int, in day: WeekDay, except used: Set<WeekActivity>) -> WeekItem? {
-        let date = today.adding(days: index), isGoal = isGoal(topic, on: date)
-        guard isGoal || !topic.isOnlyGoal else { return nil }
+    /// The topic's first stage that fits what is left of the day. `asGoal` leaves out those that don't bring its goal closer.
+    private func item(_ topic: Topic, on index: Int, in day: WeekDay, except used: Set<WeekActivity>, asGoal: Bool = false) -> WeekItem? {
+        let date = today.adding(days: index)
         let hasLesson = day.items.contains { if case .lesson = $0.activity { true } else { false } }
         for stage in topic.stages where !used.contains(stage.activity) && !isSkipped(stage.activity) {
+            let isGoal = advancesGoal(stage, topic, on: date)
+            guard isGoal || !asGoal && !topic.isOnlyGoal else { continue }
             var (seconds, target) = (stage.seconds, stage.target)
             switch stage.activity {
             case .lesson: if hasLesson || stage.isNew && isFinal(date) { continue }
@@ -230,7 +239,7 @@ public struct WeekPlanner: Sendable {
     // MARK: Changing it
 
     /// Puts something else in an item's place, from what isn't in the plan or else from a later day. Nothing else moves. Another
-    /// topic goes first. `nil` when nothing fits.
+    /// topic goes first, and a topic keeps its distance from its other days as in `plan`. `nil` when nothing fits.
     public func swapping(_ id: String, in plan: WeekPlan) -> WeekPlan? {
         guard let index = plan.days.firstIndex(where: { $0.items.contains { $0.id == id } }), let place = plan.days[index].items.firstIndex(where: { $0.id == id }) else { return nil }
         let old = plan.days[index].items[place], later = Set(plan.days[(index + 1)...].flatMap(\.items).map(\.activity))
@@ -238,10 +247,17 @@ public struct WeekPlanner: Sendable {
         day.items.remove(at: place)
         let taken = Set(day.items.compactMap(\.activity.topicID)), others = Set(plan.items.map(\.activity)).subtracting(later)
         let free = topics.filter { !taken.contains($0.id) }
+        func keepsDistance(_ item: WeekItem, _ topic: Topic) -> Bool {
+            let gap = Self.gap(item)
+            guard topic.daysAgo.map({ index + $0 >= gap }) ?? true else { return false }
+            return plan.days.enumerated().allSatisfy { other, day in
+                day.items.allSatisfy { $0.activity.topicID != topic.id || $0.id == old.id || $0.id == item.id || (other < index ? index - other >= gap : other - index >= Self.gap($0)) }
+            }
+        }
         func find(_ used: Set<WeekActivity>) -> WeekItem? {
             for isSame in [false, true] {
                 for topic in free where (topic.id == old.activity.topicID) == isSame {
-                    if let item = item(topic, on: index, in: day, except: used) { return item }
+                    if let item = item(topic, on: index, in: day, except: used), keepsDistance(item, topic) { return item }
                 }
             }
             return nil

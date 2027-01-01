@@ -111,7 +111,7 @@ Profile → **Back up and restore** saves all of it to one unencrypted `.dendrit
 
 Practice exams and their goals are one setting, `exam.plan`, with a version number. What a goal is about is the text in `place` (`GoalPlace`). A version that does not know one keeps the goal but cannot count or open it. For a suggested goal, `isTicked` means it was finished once, so it stays finished, unless `isLowered` says it was finished with fewer than it first asked for. The app ships with none. The MCAT date is separate, in the preferences. A plan that is damaged or from a newer version is left as it is until the student chooses to start a new one. Logged mistakes are in their own tables (`v6-exam-mistakes`), so they outlast the plan. The exams she chose not to log are the setting `today.examLogDismissed`. Unfinished entries are the setting `mistake.drafts`, so backups hold them, like the tutor's drafts.
 
-The place in each unfinished guided lesson is the setting `lessons.open`. Your week is the setting `week.plan`, with a version number. A version that can't read it makes a new one.
+The place in each unfinished guided lesson is the setting `lessons.open`. Your week is the setting `week.plan`, with a version number. A plan that is damaged or from a newer version is copied to `week.plan.kept.1` (up to 9) before a new one is saved, and the page says so.
 
 Notes on marked items, for sharing, are the setting `share.notes`. Backups hold them too.
 

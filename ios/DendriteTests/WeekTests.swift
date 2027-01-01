@@ -175,7 +175,89 @@ import Testing
         #expect(models.week.plan?.days[0].id == "2027-01-02" && models.week.plan?.days[0].rest == .dayAfterExam)
     }
 
+    @Test func anUndoOnAnOldScreenWritesNothing() async throws {
+        let models = try await weak()
+        models.week.skip(try #require(models.week.plan?.items.first))
+        #expect(models.week.notice?.canUndo == true)
+        study(of: models).eraseEverything()
+        models.week.undo()
+        #expect(store.setting(WeekModel.key) == nil && models.week.notice == nil)
+    }
+
+    @Test(arguments: [#"{"version":2,"plan":"new"}"#, "not JSON"]) func aPlanThatCannotBeReadIsSetAside(_ text: String) async throws {
+        let old = Data(text.utf8)
+        store.saveSetting(WeekModel.key, old)
+        store.saveSetting(WeekModel.keptKey(1), Data("an older one".utf8))
+        let week = try launch().week
+        #expect(week.hasReplacedPlan && week.plan == nil && store.setting(WeekModel.key) == old, "opening changes nothing")
+        await week.update()
+        #expect(week.plan != nil && store.setting(WeekModel.keptKey(2)) == old && store.setting(WeekModel.keptKey(1)) == Data("an older one".utf8))
+        let again = try launch().week
+        #expect(again.plan == week.plan && !again.hasReplacedPlan)
+    }
+
+    @Test func nothingIsSavedOverAPlanThatCannotBeSetAside() async throws {
+        let full = FailingStore(), old = Data("not JSON".utf8)
+        try full.saveSetting(WeekModel.key, old)
+        let models = try launch(full)
+        full.failsToSaveSettings = true
+        await models.week.update()
+        #expect(try models.week.plan != nil && full.setting(WeekModel.key) == old)
+        // The setting itself can't be read: it could hold anything.
+        full.failsToSaveSettings = false
+        let blind = try launch(full)
+        _ = (blind.exams, blind.practice, blind.guided, blind.session)
+        full.failsToReadSettings = true
+        _ = blind.week
+        full.failsToReadSettings = false
+        await blind.week.update()
+        #expect(try full.setting(WeekModel.key) == old && full.setting(WeekModel.keptKey(1)) == nil)
+    }
+
+    @Test func aLaterDayNeverShowsDone() async throws {
+        let models = try await weak(), item = try item("practice:enzymes", target: 1)
+        models.week.open(item, navigation)
+        try answer(models, right: true)
+        #expect(models.week.rows([item])[0].isDone && !models.week.rows([item], isToday: false)[0].isDone)
+        #expect(models.week.rows([item], isToday: false)[0].detail == "About 5 min")
+    }
+
+    @Test func anItemGoesOnceItCannotBeOpened() async throws {
+        let models = try await weak(), practice = try #require(models.week.plan?.items.first { $0.activity == .practice("enzymes") })
+        for question in models.practice.bank.questions where question.topicID == "enzymes" { try store.setFlag(question.id, clock.now) }
+        let later = try launch()
+        #expect(later.week.plan?.items.contains(practice) == false)
+        // This one has no lessons at all.
+        let text = String(decoding: try #require(store.setting(WeekModel.key)), as: UTF8.self)
+        store.saveSetting(WeekModel.key, Data(text.replacingOccurrences(of: "practice:enzymes", with: "lesson:no_such_topic").utf8))
+        let gone = try launch()
+        #expect(gone.week.plan?.items.contains { $0.id == "lesson:no_such_topic" } == true, "lessons are not read yet")
+        await gone.week.update()
+        #expect(gone.week.plan?.items.contains { $0.id == "lesson:no_such_topic" } == false)
+    }
+
+    @Test func laterDaysAreOneShortLine() throws {
+        func day(_ review: Int, _ questions: Int) throws -> WeekDay {
+            try JSONDecoder().decode(WeekDay.self, from: Data(#"{"id":"2027-01-05","reviewSeconds":\#(review),"questions":\#(questions),"items":[]}"#.utf8))
+        }
+        #expect(try WeekModel.summary(day(1_700, 0)) == "Daily review")
+        #expect(try WeekModel.summary(day(1_600, 2)) == "Daily review · 2 questions due again")
+        #expect(try WeekModel.summary(day(1_790, 1)) == "Daily review · 1 question due again if you have time")
+        #expect(try WeekModel.summary(day(0, 0)) == "Nothing planned")
+    }
+
     // MARK: Check-up
+
+    @Test func aCheckUpThatCannotBeSavedLeavesNothing() async throws {
+        let failing = FailingStore(), models = try launch(failing, full: true)
+        failing.failsToStartSessions = true
+        await models.week.startCheckUp(navigation)
+        #expect(try failing.bank().sessions.isEmpty && failing.bank().uses.isEmpty && models.practice.session == nil && navigation.screen == nil)
+        #expect(study(of: models).saveFailed && models.week.checkUpState == .ready)
+        failing.failsToStartSessions = false
+        await models.week.startCheckUp(navigation)
+        #expect(try failing.bank().uses.count == 10 && models.week.checkUpState == .open(0, of: 10))
+    }
 
     @Test func theCheckUpResumesAfterARelaunchAndReports() async throws {
         var models = try launch(full: true)

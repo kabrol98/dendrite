@@ -7,11 +7,13 @@ public enum CheckUp {
 
     /// No topic twice. The exam sections take turns, and so do the categories in each. Topics closest to a label go first, because
     /// one more answer says the most there. A question she has never used goes before one that is due again.
-    public static func questions(_ strengths: TopicStrengths, _ syllabus: Syllabus, _ bank: QuestionBank, at now: StudyMoment) -> [BankQuestion] {
-        let used = bank.used { _ in true }
+    /// - Parameter leavingOut: questions to keep for something else, besides the bank's own `heldQuestionIDs`.
+    public static func questions(
+        _ strengths: TopicStrengths, _ syllabus: Syllabus, _ bank: QuestionBank, at now: StudyMoment, leavingOut reserved: Set<String> = []
+    ) -> [BankQuestion] {
         var unused: [String: BankQuestion] = [:], due: [String: BankQuestion] = [:]
-        for question in bank.questions where !used.contains(question.id) && unused[question.topicID] == nil { unused[question.topicID] = question }
-        for review in bank.reviews(at: now) where review.isDue && due[review.question.topicID] == nil { due[review.question.topicID] = review.question }
+        for question in bank.unused where !reserved.contains(question.id) && unused[question.topicID] == nil { unused[question.topicID] = question }
+        for review in bank.reviews(at: now) where review.isDue && !reserved.contains(review.question.id) && due[review.question.topicID] == nil { due[review.question.topicID] = review.question }
 
         let section = Dictionary(uniqueKeysWithValues: syllabus.categories.map { ($0.id, $0.section) })
         var sections = Dictionary(grouping: strengths.standings.enumerated().filter { _, standing in

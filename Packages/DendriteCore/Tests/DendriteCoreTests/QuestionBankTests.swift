@@ -62,6 +62,20 @@ func fillBank(_ store: some StudyStore) throws {
         }
     }
 
+    @Test(arguments: StoreContractTests.Kind.allCases) func aSessionStartsWithAllItsQuestionsOrNotAtAll(_ kind: StoreContractTests.Kind) throws {
+        try StoreContractTests().withStore(kind) { store in
+            try fillBank(store)
+            let before = try store.bank(), new = session("new")
+            func uses(_ ids: [String]) -> [QuestionUse] { ids.map { QuestionUse(sessionID: "new", questionID: $0, used: noon(9)) } }
+            #expect(throws: StudyStoreError.unknownQuestion("none")) { try store.startSession(new, uses: uses(["q1", "q3", "none"])) }
+            #expect(throws: StudyStoreError.duplicateID("s1")) { try store.startSession(session("s1"), uses: []) }
+            #expect(try store.bank() == before)
+            try store.startSession(new, uses: uses(["q3", "q1"]))
+            let bank = try store.bank()
+            #expect(bank.sessions.last == new && bank.uses.suffix(2).map(\.questionID) == ["q3", "q1"] && bank.uses.suffix(2).allSatisfy { $0.optionID == nil })
+        }
+    }
+
     @Test(arguments: StoreContractTests.Kind.allCases) func newStarterFilesKeepAnswersAndFlags(_ kind: StoreContractTests.Kind) throws {
         try StoreContractTests().withStore(kind) { store in
             try fillBank(store)

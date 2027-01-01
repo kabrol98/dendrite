@@ -30,19 +30,52 @@ final class WeekModel {
     private let session: RecallSession
     private let generation: Int
     private var saved: Saved?
+    /// What was saved and this version can't read, such as a newer version's. It is set aside before anything is saved over it.
+    @ObservationIgnored private var unreadable: Data?
+    /// The setting could not be read at all, so nobody knows what is there. Nothing is saved then.
+    @ObservationIgnored private var canSave = true
+    /// There was one, so what she skipped is forgotten.
+    private(set) var hasReplacedPlan = false
     /// Before the last skip or swap.
     private var before: Saved?
     private(set) var notice: Notice?
     /// A swap or a check-up is being worked out.
     private(set) var isBusy = false
     @ObservationIgnored private var isUpdating = false
+    /// Until then nobody can tell whether a lesson is gone.
+    private var hasLoadedLessons = false
+    /// Set where the page was not open yet.
+    @ObservationIgnored private var keepsNotice = false
 
     init(study: StudyModel, exams: ExamPlanModel, sessions: PracticeModel, recall: RecallPlan, guided: GuidedLessonShelf, session: RecallSession) {
         (self.study, self.exams, self.sessions, self.recall, self.guided, self.session) = (study, exams, sessions, recall, guided, session)
         generation = study.generation
-        let saved: Saved? = study.load(Self.key)
-        self.saved = saved?.version == Saved.currentVersion ? saved : nil
+        do {
+            guard let data = try study.store.setting(Self.key) else { return }
+            if let saved = try? JSONDecoder().decode(Saved.self, from: data), saved.version == Saved.currentVersion { self.saved = saved } else { (unreadable, hasReplacedPlan) = (data, true) }
+        } catch { canSave = false }
     }
+
+    private func write(_ new: Saved) throws {
+        guard canSave else { throw CocoaError(.fileReadUnknown) }
+        let data = try JSONEncoder().encode(new)
+        if let unreadable {
+            try setAside(unreadable)
+            self.unreadable = nil
+        }
+        try study.store.saveSetting(Self.key, data)
+    }
+
+    /// In a place of its own, beside any set aside before.
+    private func setAside(_ data: Data) throws {
+        for number in 1...9 {
+            let key = Self.keptKey(number), kept = try study.store.setting(key)
+            if kept == data { return }
+            if kept == nil { try study.store.saveSetting(key, data); return }
+        }
+        throw CocoaError(.fileWriteUnknown)
+    }
+    static func keptKey(_ number: Int) -> String { "\(key).kept.\(number)" }
 
     // MARK: The plan
 
@@ -52,15 +85,33 @@ final class WeekModel {
     private func isCurrent(_ saved: Saved) -> Bool { saved.plan.days.first?.id == study.now().localDay.description && saved.calendar == calendar }
 
     /// `nil` until today's is ready, and while saved answers can't be read.
-    var plan: WeekPlan? { saved.flatMap { isCurrent($0) ? $0.plan : nil } }
+    /// Leaves out what can't be opened any more.
+    var plan: WeekPlan? {
+        guard let saved, isCurrent(saved) else { return nil }
+        var plan = saved.plan
+        for item in plan.items where !exists(item) { plan.remove(item.id) }
+        return plan
+    }
+
+    /// An update of the app or a hidden question can take away what an item is about.
+    private func exists(_ item: WeekItem) -> Bool {
+        switch item.activity {
+        case .lesson(let id): !hasLoadedLessons || guided.lesson(on: id) != nil
+        case .practice(let id): sessions.bank.counts[id] != nil
+        case .recall(let id, let exercise): study.schedule?.topicCards(id, exercise).isEmpty == false
+        case .checkUp: true
+        }
+    }
     var isUnreadable: Bool { study.schedule == nil || sessions.isUnreadable || exams.isUnreadable || exams.mistakes.isUnreadable }
 
     /// Makes today's plan, unless there is one.
     func update() async {
-        guard !isUpdating, plan == nil, study.generation == generation else { return }
+        guard !isUpdating, plan == nil || !hasLoadedLessons, study.generation == generation else { return }
         isUpdating = true
         defer { isUpdating = false }
         await guided.load()
+        hasLoadedLessons = true
+        guard plan == nil else { return }
         recall.refresh()
         // A calendar changed meanwhile asks for one more.
         for _ in 0..<3 where plan == nil && study.generation == generation {
@@ -70,7 +121,7 @@ final class WeekModel {
             let new = Saved(calendar: calendar, plan: plan, skipped: source.skipped)
             (saved, before, notice) = (new, nil, nil)
             // She did nothing, so a failure isn't reported. The next launch makes the same plan.
-            if let data = try? JSONEncoder().encode(new) { try? study.store.saveSetting(Self.key, data) }
+            try? write(new)
         }
     }
 
@@ -82,7 +133,7 @@ final class WeekModel {
             mistakes: exams.mistakes.log, offer: offer, order: order)
         source.mcat = LocalDay(study.preferences.examDay)
         source.exams = exams.exams.map { .init(name: $0.name, day: $0.day) }
-        source.goals = goals.compactMap { goal, place in
+        source.goals = goals.compactMap { goal, place, open in
             let activity: WeekActivity
             switch place {
             case .topic(let id): activity = .practice(id)
@@ -90,7 +141,7 @@ final class WeekModel {
             // The daily review and the questions due again hold these already. The two older lessons are on Today.
             case .dueCards, .missedQuestions, .lesson: return nil
             }
-            return .init(exam: .init(name: goal.name, day: goal.day), activity: activity)
+            return .init(exam: .init(name: goal.name, day: goal.day), activity: activity, items: open)
         }
         source.lessons = guided.lessons.map(WeekSource.Lesson.init)
         // Old entries no longer matter.
@@ -100,18 +151,27 @@ final class WeekModel {
 
     private var syllabus: Syllabus? { study.starter?.syllabus ?? study.factCards?.syllabus }
 
-    /// Goals before the next exam that are still open.
-    private var goals: [(exam: PracticeExam, place: GoalPlace)] {
+    /// Goals before the next exam that are still open, with the questions or cards that count towards each.
+    private var goals: [(exam: PracticeExam, place: GoalPlace, open: Set<String>)] {
         guard let exam = exams.next else { return [] }
+        let record = exams.record
         return exam.activeGoals.compactMap { goal in
-            guard let place = goal.check.flatMap({ GoalPlace(rawValue: $0.place) }) else { return nil }
-            let progress = exams.progress(of: goal, in: exam)
-            return progress.isDone || progress.isClosed || progress.isUnreadable ? nil : (exam, place)
+            guard let check = goal.check, let place = GoalPlace(rawValue: check.place), let state = study.goalState(check, before: exam.day, in: record) else { return nil }
+            let progress = study.progress(of: goal, before: exam.day, in: record)
+            return progress.isDone || progress.isClosed || progress.isUnreadable ? nil : (exam, place, state.open)
         }
     }
 
-    /// For the daily review and the questions due again, which can be goals too.
-    func goalNote(_ place: GoalPlace) -> String? { goals.first { $0.place == place }.map { Self.goalNote($0.exam.name) } }
+    /// For the daily review and the questions due again, when something in them counts towards a goal.
+    func goalNote(_ place: GoalPlace) -> String? {
+        guard let goal = goals.first(where: { $0.place == place }) else { return nil }
+        let offered: Set<String> = switch place {
+        case .dueCards: Set(recall.offer?.due ?? [])
+        case .missedQuestions: Set(sessions.bank.reviews(at: study.now()).filter(\.isDue).map(\.question.id))
+        case .topic, .aminoAcids, .lesson: []
+        }
+        return goal.open.isDisjoint(with: offered) ? nil : Self.goalNote(goal.exam.name)
+    }
     static func goalNote(_ exam: String) -> String { "Counts toward your goal before \(exam)." }
 
     // MARK: What the screens show
@@ -123,9 +183,9 @@ final class WeekModel {
         var id: String { item.id }
     }
 
-    /// Goes through today's answers, so read it once per screen update.
-    func rows(_ items: [WeekItem]) -> [Row] {
-        guard !items.isEmpty else { return [] }
+    /// Goes through today's answers, so read it once per screen update. They say nothing about a later day.
+    func rows(_ items: [WeekItem], isToday: Bool = true) -> [Row] {
+        guard isToday, !items.isEmpty else { return items.map { Row(item: $0, title: Self.title($0), detail: Self.time($0), isDone: false) } }
         let work = WeekWork(history: study.history, bank: sessions.bank, schedule: study.schedule, at: study.now())
         return items.map { item in
             let done = work.done(item, study.schedule), isDone = done >= item.target
@@ -166,8 +226,15 @@ final class WeekModel {
         case .afterMCAT: return "After your MCAT. Nothing is planned."
         case nil: break
         }
-        if day.seconds >= CardSchedule.dailySeconds - 300 { return "Your daily review fills the time." }
-        return "Nothing extra."
+        return "Just your daily review."
+    }
+
+    /// A later day with nothing to open, in a few words.
+    static func summary(_ day: WeekDay) -> String {
+        let questions = day.questions > 0 ? "\(day.questions) \(day.questions == 1 ? "question" : "questions") due again" : nil
+        let review = day.reviewSeconds > 0 ? "Daily review" : nil
+        if let questions, !day.questionsFit { return [review, "\(questions) if you have time"].compactMap { $0 }.joined(separator: " · ") }
+        return review == nil && questions == nil ? "Nothing planned" : [review, questions].compactMap { $0 }.joined(separator: " · ")
     }
 
     /// For a week with nothing in it.
@@ -183,7 +250,13 @@ final class WeekModel {
     func open(_ item: WeekItem, _ navigation: Navigation) {
         guard study.generation == generation else { return }
         switch item.activity {
-        case .lesson(let id): if let lesson = guided.lesson(on: id) { navigation.open(lesson) }
+        case .lesson(let id):
+            if let lesson = guided.lesson(on: id) { navigation.open(lesson); return }
+            // The app has just opened, and is still reading them.
+            Task {
+                await guided.load()
+                if let lesson = guided.lesson(on: id), study.generation == generation { navigation.open(lesson) }
+            }
         case .practice(let id):
             if openSession == nil {
                 sessions.closeReport()
@@ -204,7 +277,8 @@ final class WeekModel {
             let now = study.now(), work = WeekWork(history: study.history, bank: sessions.bank, schedule: schedule, at: now), done = work.done(item, schedule)
             let isFinal = exams.mcatDay.map { (0...NewCardPlan.finalDays).contains($0.days(since: now.localDay)) } ?? false
             session.start(topicID: id, exercise, cards: schedule.weekCards(
-                topicID: id, exercise, count: done < item.target ? item.target - done : item.target, at: now, order: recall.order, onlyMet: isFinal))
+                topicID: id, exercise, count: done < item.target ? item.target - done : item.target, at: now, order: recall.order, onlyMet: isFinal,
+                goal: item.goal == nil ? [] : goals.first { if case .aminoAcids(let goal) = $0.place { goal.recall == exercise } else { false } }?.open ?? []))
         }
         if session.isPaused { navigation.openSession(id) } else { navigation.openTopic(id, exercise) }
     }
@@ -213,7 +287,7 @@ final class WeekModel {
 
     private func change(_ new: Saved, _ text: String) {
         guard study.generation == generation else { return }
-        do { try study.store.saveSetting(Self.key, JSONEncoder().encode(new)) } catch { study.saveFailed = true; return }
+        do { try write(new) } catch { study.saveFailed = true; return }
         (before, saved, notice) = (saved, new, Notice(text: text, canUndo: true))
     }
 
@@ -243,13 +317,16 @@ final class WeekModel {
     }
 
     func undo() {
-        guard let before, isCurrent(before) else { notice = nil; return }
-        do { try study.store.saveSetting(Self.key, JSONEncoder().encode(before)) } catch { study.saveFailed = true; return }
+        guard let before, isCurrent(before), study.generation == generation else { notice = nil; return }
+        do { try write(before) } catch { study.saveFailed = true; return }
         (saved, self.before, notice) = (before, nil, nil)
     }
 
     /// The page was opened again, so the last notice is old.
-    func appeared() { (before, notice) = (nil, nil) }
+    func appeared() {
+        if !keepsNotice { (before, notice) = (nil, nil) }
+        keepsNotice = false
+    }
 
     // MARK: Check-up
 
@@ -290,6 +367,11 @@ final class WeekModel {
         guard study.generation == generation, openSession == nil else { return }
         guard !questions.isEmpty else {
             notice = Notice(text: "Every topic with new questions has enough answers, so there is nothing to check.")
+            // Only the page shows it.
+            if navigation.screen != .week {
+                keepsNotice = true
+                navigation.openWeek()
+            }
             return
         }
         sessions.closeReport()

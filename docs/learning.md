@@ -286,35 +286,35 @@ A plan for the next 7 days, with today's part on Today and the rest on its own p
 
 **What can be in it.** A guided lesson, a 5-minute study session, recall of 5 to 10 cards on one topic, or a [short check-up](#short-check-up). Each has one line that says why, from her records, such as "You missed 3 of your last 5 questions on this."
 
-**Time.** The daily review comes first, and its rules and limit don't change. Its expected time, a minute for each question due again and the items must fit in the same 30 minutes. Future days are estimates, and count new cards and when those come back. A day has at most two items, one lesson and one item per topic. Nothing comes twice in a week. Recall of cards that the day's review already holds adds no time, and is done through either one. On a day when the review fills the time, that is all that fits.
+**Time.** The daily review comes first, and its rules and limit don't change. Its expected time, a minute for each question due again and the items must fit in the same 30 minutes. If the questions due again don't fit beside the review, the page lists them under "If you have time", and nothing that takes time is planned that day. Future days are estimates, and count new cards and when those come back. A day has at most two items, one lesson and one item per topic. Nothing comes twice in a week. Recall of cards that the day's review already holds adds no time, and is done through either one. On a day when the review fills the time, that is all that fits. A later day with nothing extra is one short line.
 
 **Order.**
 
-1. Open [goals](#goals-before-a-practice-exam) for the next practice exam that are about a topic or amino acids. A topic on the list for another reason too appears once, with both. Goals about missed questions or due cards are noted on the rows for those on the page.
+1. Open [goals](#goals-before-a-practice-exam) for the next practice exam that are about a topic or amino acids. A topic on the list for another reason too appears once, with both. "Counts toward your goal" is shown only on an activity with questions or cards that the goal still needs, and recall asks those first. Goals about missed questions or due cards are noted in the same way on the rows for those.
 2. A check-up, if one is due.
 3. Topics to work on, in the order of [What to work on](#what-to-work-on).
 4. Topics of lessons logged in the last 14 days that are still "Not enough yet".
 
-Topics she worked on in the last 7 days wait behind the others. Each topic starts with its guided lesson if she hasn't finished it, then a study session, then recall. A "Reasoning slip" on an exam, or a lesson just logged, skips the guided lesson. The same topic comes up again after two days at the earliest, or one if it is a goal.
+Topics she worked on in the last 7 days wait behind the others. Each topic starts with its guided lesson if she hasn't finished it, then a study session, then recall. A "Reasoning slip" on an exam, or a lesson just logged, skips the guided lesson. The same topic comes up again after two days at the earliest, or one if the activity counts toward a goal. Swaps keep that distance too.
 
 **Exams.** Nothing is planned on a practice exam day, the day after, on MCAT day or later. In the 14 days before the MCAT there are no lessons she hasn't started, no cards she hasn't met and no suggested check-up. An MCAT date that is unset or has passed is ignored.
 
 **Skip and swap.** What she skips or swaps stays away for 14 days, or 7 for a check-up. Either can be undone until the page is opened again. A swap takes something that isn't planned, or else something from a later day, and prefers another topic.
 
-**Done.** There is no tick. Only answers from that day count.
+**Done.** There is no tick. Only answers from that day count, and a later day never shows as done. Answers to hidden questions and cards don't count. An item whose lesson, questions or cards are gone is left out.
 
 | Item | Done when |
 |---|---|
 | Lesson | Its last question is answered |
 | Study session | 3 different questions on the topic are answered, or all that are left if fewer |
 | Recall | That many different cards on the topic are answered, in the daily review too |
-| Check-up | It is finished, or every question is answered |
+| Check-up | It is finished with at least one answer, or every question is answered |
 
 **When it changes.** It is made once a day, from what was recorded before that day, so an answer never moves it. It is made again only when a practice exam or the MCAT date changes. Each day starts fresh, so a missed day leaves nothing behind.
 
 ### Short check-up
 
-One question on each of up to 10 topics that are "Not enough yet", to find weak spots without covering everything. The exam sections take turns, and so do the categories in each. Topics closest to a label go first. A question she has never used goes before one that is due again. Your week suggests one only when at least 5 topics qualify and none was taken in the last 7 days. She can start one from the page at any time, and stop and come back.
+One question on each of up to 10 topics that are "Not enough yet", to find weak spots without covering everything. The exam sections take turns, and so do the categories in each. Topics closest to a label go first. A question she has never used goes before one that is due again. Questions held for a timed section (`BankSnapshot.heldQuestionIDs`) are left out, as in ordinary sessions. Your week suggests one only when at least 5 topics qualify and none was taken in the last 7 days. She can start one from the page at any time, and stop and come back.
 
 Its answers count like any others, so one answer never labels a topic. The results use the label each topic has afterwards:
 

@@ -98,6 +98,8 @@ public struct BankSnapshot: Hashable, Sendable {
     public var unreadable = 0
     /// Questions by session where that row holds how the question was used. Asking one again there would overwrite the row.
     public var unreadableUses: [String: Set<String>] = [:]
+    /// Waiting in a timed section, so never asked in an ordinary session meanwhile.
+    public var heldQuestionIDs: Set<String> = []
 
     /// Stands in for the time of a flag whose own cannot be read. The question stays hidden.
     public static let unknownTime = StudyMoment(millisecondsSince1970: 0, timeZoneID: "GMT", localDay: LocalDay("1970-01-01")!)
@@ -242,6 +244,9 @@ public struct QuestionBank: Sendable {
         return Standing(due: reviews.count(where: \.isDue), waiting: reviews.count { !$0.isDue && !$0.isCheck })
     }
 
+    /// Questions never used that an ordinary session could ask.
+    public var unused: [BankQuestion] { questions.filter { if case .unused = status($0) { true } else { false } } }
+
     /// Questions not yet answered right without help, whether they can be asked now or later.
     public var unsettled: [BankQuestion] { questions.filter { switch status($0) { case .unused, .missed: true; case .check, .done: false } } }
     var unsettledTopics: Set<String> { Set(unsettled.map(\.topicID)) }
@@ -278,6 +283,7 @@ public struct QuestionBank: Sendable {
 
     /// An answer that was right without help settles a question, except for the one check of some. Anything else brings it back.
     private func status(_ question: BankQuestion) -> Status {
+        if record.heldQuestionIDs.contains(question.id) { return .done }
         guard let uses = spent[question.id], let last = uses.last else { return .unused }
         guard Self.isRight(last, question) else { return .missed(last) }
         return uses.count == 1 && checked.contains(question.id) ? .check(last) : .done
