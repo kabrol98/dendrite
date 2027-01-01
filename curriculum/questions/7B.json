@@ -897,16 +897,16 @@
       "id": "7b.q.town_average_hides_it",
       "topic": "group_decisions",
       "subtopic": "Group polarization",
-      "prompt": "On a scale from −5 (against) to +5 (for), half of a town rates a new stadium +2 and the other half rates it −2. For a year, people discuss it only with those who already agree with them. What will most likely happen to the town's average rating and to the strength of the typical view?",
+      "prompt": "On a scale from 0 (against) to 100 (for), half of a town rates a new stadium 65 and the other half rates it 35. For a year, people discuss it only with those who already agree with them. What will most likely happen to the town's average rating and to the strength of the typical view?",
       "options": {
-        "a": "The average falls toward −4, and the typical view grows weaker",
-        "b": "The average stays near 0, and the typical view grows stronger",
-        "c": "The average stays near 0, and the typical view grows weaker",
-        "d": "The average rises toward +4, and the typical view grows stronger"
+        "a": "The average falls toward 20, and the typical view grows weaker",
+        "b": "The average stays near 50, and the typical view grows stronger",
+        "c": "The average stays near 50, and the typical view grows weaker",
+        "d": "The average rises toward 80, and the typical view grows stronger"
       },
       "key": "b",
       "hint": "Work out what happens inside each half first. Then average the two halves.",
-      "explanation": "Talk among people who agree tends to push each half further the way it already leans. If the halves moved to +4 and −4, they would still average 0, but the typical distance from 0 would have doubled. So an average that hardly moves can hide a town that is splitting apart. Talking only with people who agree isn't likely to weaken their views.",
+      "explanation": "Talk among people who agree tends to push each half further the way it already leans. If the halves moved to 80 and 20, they would still average 50, but the typical distance from 50 would double. So an average that hardly moves can hide a town that is splitting apart. Talking only with people who agree isn't likely to weaken their views.",
       "sources": [
         "os_psy_12_4"
       ]
