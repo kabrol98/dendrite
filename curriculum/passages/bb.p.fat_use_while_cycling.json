@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.fat_use_while_cycling",
+  "section": "BB",
+  "title": "What limits fat use during cycling",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_ap_24_3",
+      "title": "Anatomy and Physiology 2e, 24.3 Lipid Metabolism",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-3-lipid-metabolism"
+    },
+    {
+      "id": "os_bio_7_4",
+      "title": "Biology 2e, 7.4 Oxidative Phosphorylation",
+      "url": "https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Muscles burn a mixture of fat and carbohydrate, and the mixture changes with effort. Twelve trained cyclists rode at a series of steady intensities, each given as a percentage of the rider's highest rate of oxygen use. They held each intensity for ten minutes and rested before the next. Each did the test twice, a week apart and in random order: once after a night without food, and once an hour after a sugar drink. The rate of fat burning was calculated from the oxygen the riders used and the carbon dioxide they gave off. Figure 1 shows the averages."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Fat burned at each intensity after a night without food or after a sugar drink",
+      "style": "line",
+      "x": {
+        "label": "Intensity",
+        "unit": "% of highest oxygen use",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Fat burned",
+        "unit": "g/min",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "No food",
+          "points": [
+            {
+              "x": 25,
+              "y": 0.25
+            },
+            {
+              "x": 40,
+              "y": 0.4
+            },
+            {
+              "x": 50,
+              "y": 0.5
+            },
+            {
+              "x": 60,
+              "y": 0.48
+            },
+            {
+              "x": 70,
+              "y": 0.38
+            },
+            {
+              "x": 80,
+              "y": 0.2
+            },
+            {
+              "x": 90,
+              "y": 0.06
+            }
+          ]
+        },
+        {
+          "name": "Sugar drink",
+          "points": [
+            {
+              "x": 25,
+              "y": 0.12
+            },
+            {
+              "x": 40,
+              "y": 0.2
+            },
+            {
+              "x": 50,
+              "y": 0.25
+            },
+            {
+              "x": 60,
+              "y": 0.24
+            },
+            {
+              "x": 70,
+              "y": 0.18
+            },
+            {
+              "x": 80,
+              "y": 0.1
+            },
+            {
+              "x": 90,
+              "y": 0.03
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "At 50% intensity, the riders used energy at 9 kcal/min in both tests. Burning 1 g of fat releases about 9 kcal. The level of fatty acids in the blood was lower at 80% intensity than at 50%. At 50%, it was lower after the sugar drink than without food."
+    },
+    {
+      "kind": "text",
+      "text": "In further tests, a fat mixture was fed slowly into a vein. The amount was chosen to bring blood fatty acids back to the level seen without food at 50% intensity. One mixture held ordinary long fatty acids, which need a carrier system to enter mitochondria. The other held fatty acids of eight carbons, which enter without it. Once inside, both kinds are broken down by the same pathway. Neither mixture changed the total energy the riders used. Blood samples taken on either side of the leg muscles showed that these muscles burned most of the fat in every test. Table 1 shows the results."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Fat burned (g/min) with and without fatty acids added to the blood",
+      "columns": [
+        "Test",
+        "Nothing added",
+        "Long fatty acids",
+        "Eight-carbon fatty acids"
+      ],
+      "rows": [
+        [
+          "No food, 80% intensity",
+          "0.20",
+          "0.23",
+          "0.42"
+        ],
+        [
+          "Sugar drink, 50% intensity",
+          "0.25",
+          "0.28",
+          "0.47"
+        ]
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.fat_use_while_cycling.q1",
+      "topic": "fuel_integration",
+      "subtopic": "Fuel use in exercise",
+      "needs_passage": true,
+      "prompt": "What share of the energy used at 50% intensity came from fat when the riders had eaten no food?",
+      "options": {
+        "a": "25%",
+        "b": "50%",
+        "c": "75%",
+        "d": "90%"
+      },
+      "key": "b",
+      "hint": "Turn grams of fat per minute into kcal per minute.",
+      "explanation": "Figure 1 shows 0.50 g/min of fat without food at 50% intensity. At 9 kcal/g, that is 4.5 kcal/min, which is half of the 9 kcal/min used. After the sugar drink the rate was 0.25 g/min, which gives 25%. The intensity of 50% describes oxygen use and only happens to match the answer.",
+      "sources": [
+        "os_ap_24_3"
+      ]
+    },
+    {
+      "id": "bb.p.fat_use_while_cycling.q2",
+      "topic": "fat_and_protein_metabolism",
+      "subtopic": "Fatty acid oxidation",
+      "needs_passage": true,
+      "prompt": "Based on Table 1, what mainly limits fat burning at 80% intensity without food?",
+      "options": {
+        "a": "Supply of oxygen to the working muscles",
+        "b": "Entry of long fatty acids into mitochondria",
+        "c": "Breakdown of fatty acids inside mitochondria",
+        "d": "Release of fatty acids into the blood"
+      },
+      "key": "b",
+      "hint": "Compare the two kinds of fatty acid. What does one need that the other doesn't?",
+      "explanation": "Raising long fatty acids in the blood barely helped, from 0.20 to 0.23 g/min, so supply from the blood isn't the main limit, although the blood level was low. Eight-carbon fatty acids, which enter mitochondria without the carrier system, more than doubled fat burning. So the pathway inside the mitochondria, and the oxygen it needs, could handle much more fat. What is left is the entry step that only long fatty acids depend on.",
+      "sources": [
+        "os_ap_24_3"
+      ]
+    },
+    {
+      "id": "bb.p.fat_use_while_cycling.q3",
+      "topic": "fuel_integration",
+      "subtopic": "Fuel use in exercise",
+      "needs_passage": true,
+      "prompt": "Where does the sugar drink mainly act to lower fat burning at 50% intensity?",
+      "options": {
+        "a": "In muscle, at a step after fatty acids arrive in the blood",
+        "b": "In the liver, by using up fatty acids to make glucose",
+        "c": "In the intestine, by slowing the uptake of fatty acids",
+        "d": "In fat tissue, by slowing the release of fatty acids"
+      },
+      "key": "a",
+      "hint": "What happened when blood fatty acids were brought back to the level seen without food?",
+      "explanation": "The drink did lower blood fatty acids, so it is tempting to blame slower release from fat tissue. But when long fatty acids were added to bring the blood level back, fat burning rose only from 0.25 to 0.28 g/min, far below the 0.50 seen without food. The main effect must come later. Eight-carbon fatty acids raised the rate to 0.47, which points to their entry into the mitochondria of muscle. Animals also can't make glucose from fatty acids of this kind.",
+      "sources": [
+        "os_ap_24_3"
+      ]
+    },
+    {
+      "id": "bb.p.fat_use_while_cycling.q4",
+      "topic": "fuel_integration",
+      "subtopic": "Fuel use in exercise",
+      "needs_passage": true,
+      "prompt": "Over one hour at 50% intensity, about how much less fat was burned after the sugar drink than without food?",
+      "options": {
+        "a": "0.25 g",
+        "b": "9 g",
+        "c": "15 g",
+        "d": "30 g"
+      },
+      "key": "c",
+      "hint": "Find the gap between the two curves, then multiply by the time in minutes.",
+      "explanation": "At 50% intensity the rates in Figure 1 are 0.50 and 0.25 g/min, a gap of 0.25 g/min. Over 60 minutes that is 15 g. The answer 0.25 g is the gap for one minute, and 30 g is all the fat burned in an hour without food.",
+      "sources": [
+        "os_ap_24_3"
+      ]
+    },
+    {
+      "id": "bb.p.fat_use_while_cycling.q5",
+      "topic": "oxidative_phosphorylation",
+      "subtopic": "Electron carriers",
+      "needs_passage": false,
+      "prompt": "Each round of fatty acid breakdown in mitochondria yields one NADH and one FADH₂. Why does the NADH lead to more ATP?",
+      "options": {
+        "a": "It carries twice as many electrons to the electron transport chain",
+        "b": "It gives its phosphate group directly to ADP in the matrix",
+        "c": "Its electrons skip complex I, so less of their energy is lost",
+        "d": "Its electrons pass through complex I, so more protons are pumped"
+      },
+      "key": "d",
+      "hint": "Where does each carrier hand over its electrons, and which complexes pump protons?",
+      "explanation": "NADH passes its electrons to complex I, which pumps protons as the electrons move on. The electrons from FADH₂ join the chain after complex I, so fewer protons are pumped for each pair. ATP synthase uses the proton gradient, so fewer protons mean less ATP. Each carrier brings two electrons, and neither hands a phosphate group to ADP.",
+      "sources": [
+        "os_bio_7_4"
+      ]
+    }
+  ]
+}
