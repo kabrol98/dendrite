@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "content_status": "awaiting-blind-check",
+  "id": "lesson.sociological_theories",
+  "category": "9A",
+  "topic": "sociological_theories",
+  "title": "It’s the question, not the topic",
+  "minutes": 8,
+  "goal": "Recognize functionalism, conflict theory and symbolic interactionism by what each one asks, even when the topic points the wrong way.",
+  "mix_up": "Matching theories to moods: functionalism for happy scenes, conflict theory for fights. Each theory is a question that you can ask about any scene.",
+  "conventions": [
+    "The three theories have many versions. This lesson uses the one main question that sets each apart."
+  ],
+  "sources": [
+    {
+      "id": "os_soc_1_3",
+      "title": "Introduction to Sociology 3e, 1.3 Theoretical Perspectives in Sociology",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/1-3-theoretical-perspectives-in-sociology"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.sociological_theories.claim.functionalism",
+      "text": "Functionalism sees society as connected parts that work together to keep it stable, and it asks what each part does for the whole.",
+      "sources": [
+        "os_soc_1_3"
+      ]
+    },
+    {
+      "id": "lesson.sociological_theories.claim.conflict",
+      "text": "Conflict theory sees society as a competition for limited resources, and asks how those who have more use their power to keep an unequal arrangement going.",
+      "sources": [
+        "os_soc_1_3"
+      ]
+    },
+    {
+      "id": "lesson.sociological_theories.claim.interaction",
+      "text": "Symbolic interactionism works at a small scale. People respond to things according to what those things mean to them, and the meanings come from dealing with others.",
+      "sources": [
+        "os_soc_1_3"
+      ]
+    },
+    {
+      "id": "lesson.sociological_theories.claim.levels",
+      "text": "Functionalism and conflict theory mostly look at large structures. Symbolic interactionism looks at people dealing with each other.",
+      "sources": [
+        "os_soc_1_3"
+      ]
+    },
+    {
+      "id": "lesson.sociological_theories.claim.lenses",
+      "text": "The same social issue can be viewed through each perspective, and each shows something different.",
+      "sources": [
+        "os_soc_1_3"
+      ]
+    },
+    {
+      "id": "lesson.sociological_theories.claim.integrate",
+      "text": "Conflict itself can help to hold a society or group together.",
+      "sources": [
+        "os_soc_1_3"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Functionalism: what does it do for the whole?",
+      "teach": [
+        "A functionalist pictures society as connected parts, a little like the organs of a body. Faced with any custom, the question is: what does this do to keep the whole going?",
+        "That question can be asked of unpleasant things too. An argument, a punishment or a boring duty may help people to stay together. So a functionalist isn’t someone who studies nice things. It is someone who looks for effects on stability."
+      ],
+      "claims": [
+        "lesson.sociological_theories.claim.functionalism",
+        "lesson.sociological_theories.claim.integrate"
+      ],
+      "question": {
+        "id": "lesson.sociological_theories.the_yearly_insults",
+        "scenario": "Once a year, two halves of a fishing village meet on the pier. They race their boats and shout rude songs at each other all day.",
+        "prompt": "Which finding would a functionalist be most interested in?",
+        "options": {
+          "a": "The families with the biggest boats choose the rules of the race",
+          "b": "To people in the village, the rudest songs are a sign of respect",
+          "c": "After the race, the two halves share work and quarrels are rarer",
+          "d": "Most people in the village say they look forward to the race"
+        },
+        "key": "c",
+        "hint": "Put the functionalist’s question to each finding. Which one is about the village as a whole and how it keeps going?",
+        "replies": {
+          "a": "Not quite. This is about who holds power over the day. That is a good question, but is it the one about how the parts keep the whole going?",
+          "b": "Not quite. This is about how people read the songs. It tells you what they mean, but not yet what the day does for the village.",
+          "c": "Yes. The day is full of insults, yet here it has an effect that helps the village stay together. A functionalist looks for exactly that, whether the custom itself is friendly or not.",
+          "d": "Not quite. It is a cheerful fact, which may be why it seems to fit. But does enjoying the day show what it does for the village?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Conflict theory: who gains, and how does it last?",
+      "teach": [
+        "A conflict theorist sees people competing for limited things, such as money, land, jobs or influence. The question is: who gets more out of this arrangement, and how do they keep it that way?",
+        "The word “conflict” suggests shouting. But an arrangement can be very unequal and very quiet. People may not see it, may think it natural, or may have no way to object."
+      ],
+      "worked_example": [
+        "A company has 30 parking spaces by its door and 200 more a long walk away. The near ones are for directors. Nobody complains.",
+        "The limited thing: a space by the door.",
+        "Who gets it: directors.",
+        "How it lasts: directors also write the parking rules.",
+        "Nobody is fighting. It is still a conflict theorist’s example, because of the question asked."
+      ],
+      "claims": [
+        "lesson.sociological_theories.claim.conflict",
+        "lesson.sociological_theories.claim.lenses"
+      ],
+      "question": {
+        "id": "lesson.sociological_theories.forty_quiet_years",
+        "prompt": "Two large farms take river water first, and 50 small farms share what is left. In 40 years nobody has argued. “It has always been so,” people say. What would a conflict theorist make of the quiet?",
+        "options": {
+          "a": "It may help the large farms to keep their advantage",
+          "b": "It shows that the theory has nothing to say about them",
+          "c": "It shows that the arrangement works well for everybody",
+          "d": "It means that the small farms have all the water they need"
+        },
+        "key": "a",
+        "hint": "Name the limited thing and who gets most of it. Then ask what the quiet does for them.",
+        "replies": {
+          "a": "Yes. When an unequal arrangement feels normal, nobody challenges it, and those who gain from it go on gaining. The quiet is something to explain. It doesn’t show that the arrangement is equal.",
+          "b": "Not quite. That would be true if the theory were only about open fights. Look again at what it asks. Is there a limited resource here?",
+          "c": "Not quite. It might seem so, since nobody objects. But what do the small farms get, compared with the two large ones?",
+          "d": "Not quite. We aren’t told that. What does their saying “it has always been so” tell you, and what does it leave out?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Symbolic interactionism: what does it mean to them?",
+      "teach": [
+        "The first two theories mostly look at a society from above: its parts, or its winners and losers. Symbolic interactionism comes down to ground level and watches people deal with one another.",
+        "Its starting point is that people don’t respond to a thing itself. They respond to what it means to them, and they work out that meaning together, through talk, looks and gestures. So the question is: what does this mean to the people here, and how did it come to mean that?"
+      ],
+      "claims": [
+        "lesson.sociological_theories.claim.interaction",
+        "lesson.sociological_theories.claim.levels"
+      ],
+      "question": {
+        "id": "lesson.sociological_theories.free_breakfast",
+        "scenario": "A company starts giving the same free breakfast at three similar offices. A month later it compares the offices.",
+        "table": {
+          "columns": [
+            "Office",
+            "What people tell each other",
+            "Change in mood"
+          ],
+          "rows": [
+            [
+              "North",
+              "“They noticed how hard we work”",
+              "Better"
+            ],
+            [
+              "East",
+              "“They’re about to ask for longer hours”",
+              "Worse"
+            ],
+            [
+              "West",
+              "“Head office had money to use up”",
+              "None"
+            ]
+          ]
+        },
+        "prompt": "How would a symbolic interactionist explain the different moods?",
+        "options": {
+          "a": "The offices needed the food to different degrees",
+          "b": "The breakfast came to stand for something else in each one",
+          "c": "The breakfast helped each office to work as one unit",
+          "d": "The company used the food to keep control over its staff"
+        },
+        "key": "b",
+        "hint": "List what was the same in all three offices. Then look for what wasn’t.",
+        "replies": {
+          "a": "Not quite. Need could matter in other cases. But what does the scenario say about the offices, and which column of the table would this explanation ignore?",
+          "b": "Yes. The food was the same, so it can’t explain three moods. In each office, people settled on a meaning by talking, and responded to that.",
+          "c": "Not quite. That is a question about what the breakfast does for the whole. Does it account for the office where the mood got worse?",
+          "d": "Not quite. That asks who holds power. It might be true of all three offices at once. What would explain why they differ?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Two answers can both be right",
+      "teach": [
+        "Because each theory asks its own question, their answers needn’t compete. Finding out what a thing does for the whole doesn’t tell you who gains most from it. Finding out who gains doesn’t tell you what it means to people.",
+        "They can still be wrong. Each makes claims that evidence can support or weaken. But evidence for one isn’t automatically evidence against another."
+      ],
+      "claims": [
+        "lesson.sociological_theories.claim.lenses",
+        "lesson.sociological_theories.claim.functionalism",
+        "lesson.sociological_theories.claim.conflict"
+      ],
+      "question": {
+        "id": "lesson.sociological_theories.the_founders_parade",
+        "prompt": "One sociologist shows that a town’s yearly parade makes neighbors trust each other more. Another shows that it always honors the same three rich families, who win most elections. What follows?",
+        "options": {
+          "a": "The first must be wrong, because the parade favors a few families",
+          "b": "The second must be wrong, because the parade brings people closer",
+          "c": "One of them must have studied it at the wrong level of society",
+          "d": "Both can be right, because they asked different things about it"
+        },
+        "key": "d",
+        "hint": "Write down the question that each one answered. Is it the same question?",
+        "replies": {
+          "a": "Not quite. The parade does seem to favor them. But can something favor a few people and still raise trust among the rest?",
+          "b": "Not quite. Trust did rise. Does that tell you anything about who wins elections?",
+          "c": "Not quite. Both looked at the town as a whole, so the level is the same. What differs is something else.",
+          "d": "Yes. The first asked what the parade does for the town. The second asked who gains and how they stay ahead. A parade can build trust and protect privilege at once. Seeing both gives a fuller picture."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Functionalism asks what something does to keep the whole going, even if it is unpleasant.",
+    "Conflict theory asks who gains from an arrangement and how they keep it, even if nobody is fighting.",
+    "Symbolic interactionism asks what something means to the people involved, and how they came to agree on that.",
+    "To name the theory, find the question. Ignore whether the topic is peaceful or angry.",
+    "Two theories can both be right about the same thing, because they answer different questions."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.sociological_theories.claim.functionalism",
+        "lesson.sociological_theories.claim.integrate",
+        "lesson.sociological_theories.claim.conflict"
+      ],
+      "question": {
+        "id": "lesson.sociological_theories.strikes_at_the_port",
+        "scenario": "A sociologist studies strikes at a port over 60 years. She concludes: “Each short strike lets grievances out before they build up. Afterward the port runs smoothly for years. Strikes are one of the ways this community holds together.”",
+        "prompt": "Which perspective is she using?",
+        "options": {
+          "a": "Conflict theory, because strikes set workers against owners",
+          "b": "Functionalism, because she asks how strikes keep things stable",
+          "c": "Conflict theory, because grievances come from unequal pay",
+          "d": "Symbolic interactionism, because people express their feelings"
+        },
+        "key": "b",
+        "hint": "Cover the word “strike” and read her conclusion again. What is it about?",
+        "replies": {
+          "a": "Not quite. The topic does suggest it. But does she ask who gains, or how one side keeps its power? Look at what she concludes.",
+          "b": "Yes. Her topic is a struggle, but her question is what it does for the whole community. A conflict theorist could study the same strikes and ask who came out ahead.",
+          "c": "Not quite. That may be where the grievances come from. Does she say anything about where they come from? What does she explain?",
+          "d": "Not quite. Feelings are let out. But does she ask what the strikes mean to the people who take part, or what the strikes do?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.sociological_theories.claim.conflict",
+        "lesson.sociological_theories.claim.functionalism",
+        "lesson.sociological_theories.claim.lenses"
+      ],
+      "question": {
+        "id": "lesson.sociological_theories.free_music_lessons",
+        "prompt": "A conflict theorist claims that a city’s free music lessons mainly help richer families to stay ahead. Which finding would weaken this claim most?",
+        "options": {
+          "a": "Nobody in the city has ever complained about the lessons",
+          "b": "The lessons bring together families who would never have met",
+          "c": "Families at every income level say that the lessons are fun",
+          "d": "Poorer children get as many places and gain as much from them"
+        },
+        "key": "d",
+        "hint": "Say what the claim predicts about richer and poorer children. Then look for a finding that contradicts it.",
+        "replies": {
+          "a": "Not quite. Silence can seem like approval. But does an unequal arrangement always bring complaints?",
+          "b": "Not quite. That is a good effect on the city as a whole. Could it be true at the same time as the claim?",
+          "c": "Not quite. Enjoyment is about how people feel. Can two children enjoy a lesson equally and gain different things from it?",
+          "d": "Yes. The claim is about who gains. If places and benefits are shared equally, the lessons aren’t what keeps richer families ahead. The other findings could all be true even if the claim were right."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "9a.functionalism",
+    "9a.conflict_theory",
+    "9a.symbolic_interactionism",
+    "9a.macro_vs_micro",
+    "9a.manifest_vs_latent"
+  ]
+}
