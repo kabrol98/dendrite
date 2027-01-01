@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "category": "4E",
+  "topics": {
+    "nucleus_of_the_atom": [
+      {
+        "id": "composition",
+        "name": "Protons, neutrons and electrons",
+        "mix_up": "Thinks a different number of electrons or neutrons makes a different element"
+      },
+      {
+        "id": "average_mass",
+        "name": "Isotopes and average atomic mass",
+        "mix_up": "Averages the isotope masses as if they were equally common"
+      },
+      {
+        "id": "decay",
+        "name": "Types of decay and radiation",
+        "mix_up": "Thinks beta decay changes the mass number"
+      },
+      {
+        "id": "half_life",
+        "name": "Half-life and activity",
+        "mix_up": "Thinks the same number of nuclei decay in every half-life"
+      },
+      {
+        "id": "binding",
+        "name": "Binding energy and lost mass",
+        "mix_up": "Thinks binding energy is stored in the nucleus, making it heavier"
+      },
+      {
+        "id": "mass_spectra",
+        "name": "Reading a mass spectrum",
+        "mix_up": "Reads m/z as mass and forgets the charge or the isotopes"
+      }
+    ],
+    "electronic_structure": [
+      {
+        "id": "quantum_numbers",
+        "name": "Quantum numbers and orbitals",
+        "mix_up": "Thinks any combination of quantum numbers is allowed"
+      },
+      {
+        "id": "configurations",
+        "name": "Filling and emptying orbitals",
+        "mix_up": "Thinks 3d electrons leave a metal atom before 4s electrons"
+      },
+      {
+        "id": "spectra",
+        "name": "Energy levels and light",
+        "mix_up": "Thinks a bigger change in n always means a bigger energy gap"
+      },
+      {
+        "id": "shielding",
+        "name": "Shielding and effective nuclear charge",
+        "mix_up": "Thinks an electron shields others in its own shell completely"
+      },
+      {
+        "id": "photoelectric",
+        "name": "Photoelectric effect",
+        "mix_up": "Thinks brighter light gives each electron more energy"
+      }
+    ],
+    "periodic_table": [
+      {
+        "id": "ionization",
+        "name": "Ionization energy",
+        "mix_up": "Thinks it rises smoothly, and misses jumps between shells"
+      },
+      {
+        "id": "atom_size",
+        "name": "Atomic size",
+        "mix_up": "Thinks atoms with more protons and electrons are always larger"
+      },
+      {
+        "id": "ion_size",
+        "name": "Sizes of ions",
+        "mix_up": "Thinks ions with equal electrons are the same size"
+      },
+      {
+        "id": "families",
+        "name": "Families and reactivity",
+        "mix_up": "Thinks reactivity changes the same way down every group"
+      },
+      {
+        "id": "transition_metals",
+        "name": "Transition metals",
+        "mix_up": "Thinks every metal forms ions of only one charge"
+      },
+      {
+        "id": "electron_pull",
+        "name": "Electronegativity and electron affinity",
+        "mix_up": "Thinks every atom gives off energy when it gains an electron"
+      }
+    ],
+    "stoichiometry": [
+      {
+        "id": "formulas",
+        "name": "Formulas from analysis",
+        "mix_up": "Takes the simplest ratio of atoms as the molecular formula"
+      },
+      {
+        "id": "moles_and_mass",
+        "name": "Moles, mass and particles",
+        "mix_up": "Uses coefficients as gram ratios, or takes more mass as more molecules"
+      },
+      {
+        "id": "balancing",
+        "name": "Balancing equations",
+        "mix_up": "Balances the atoms and forgets the charge"
+      },
+      {
+        "id": "limiting_reactant",
+        "name": "Limiting reactant",
+        "mix_up": "Thinks the reactant with fewer moles always runs out first"
+      },
+      {
+        "id": "percent_yield",
+        "name": "Percent yield",
+        "mix_up": "Divides the theoretical yield by the actual one"
+      },
+      {
+        "id": "oxidation_states",
+        "name": "Oxidation states",
+        "mix_up": "Takes an ion's charge as the oxidation state of its central atom"
+      },
+      {
+        "id": "redox_roles",
+        "name": "Oxidizing and reducing agents",
+        "mix_up": "Thinks the oxidizing agent is the one that gets oxidized"
+      }
+    ]
+  },
+  "questions": {
+    "4e.q.one_alpha_two_betas": "nucleus_of_the_atom.decay",
+    "4e.q.tracer_activity": "nucleus_of_the_atom.half_life",
+    "4e.q.too_few_neutrons": "nucleus_of_the_atom.decay",
+    "4e.q.lighter_than_its_parts": "nucleus_of_the_atom.binding",
+    "4e.q.two_isotope_peaks": "nucleus_of_the_atom.average_mass",
+    "4e.q.allowed_quantum_numbers": "electronic_structure.quantum_numbers",
+    "4e.q.shortest_emitted_wavelength": "electronic_structure.spectra",
+    "4e.q.brighter_light_on_metal": "electronic_structure.photoelectric",
+    "4e.q.iron_two_plus": "electronic_structure.configurations",
+    "4e.q.pull_on_outer_electrons": "electronic_structure.shielding",
+    "4e.q.big_jump_in_ionization": "periodic_table.ionization",
+    "4e.q.one_gains_one_loses": "periodic_table.ion_size",
+    "4e.q.dip_from_nitrogen_to_oxygen": "periodic_table.ionization",
+    "4e.q.reactivity_down_two_groups": "periodic_table.families",
+    "4e.q.metal_with_two_hydrogens": "periodic_table.families",
+    "4e.q.acid_formula_from_analysis": "stoichiometry.formulas",
+    "4e.q.ammonia_and_oxygen": "stoichiometry.limiting_reactant",
+    "4e.q.ester_percent_yield": "stoichiometry.percent_yield",
+    "4e.q.sulfur_from_two_gases": "stoichiometry.redox_roles",
+    "4e.q.burning_ethanol": "stoichiometry.moles_and_mass",
+    "4e.q.particles_in_chloride": "nucleus_of_the_atom.composition",
+    "4e.q.argon_peak_at_twenty": "nucleus_of_the_atom.mass_spectra",
+    "4e.q.beryllium_takes_an_electron": "nucleus_of_the_atom.decay",
+    "4e.q.equal_activity_unequal_numbers": "nucleus_of_the_atom.half_life",
+    "4e.q.joining_two_deuterium_nuclei": "nucleus_of_the_atom.binding",
+    "4e.q.unpaired_in_sulfur": "electronic_structure.configurations",
+    "4e.q.dark_lines_in_white_light": "electronic_structure.spectra",
+    "4e.q.why_two_s_is_lower": "electronic_structure.shielding",
+    "4e.q.two_metals_one_graph": "electronic_structure.photoelectric",
+    "4e.q.light_on_excited_hydrogen": "electronic_structure.spectra",
+    "4e.q.largest_of_four_metals": "periodic_table.atom_size",
+    "4e.q.sodium_shrinks": "periodic_table.ion_size",
+    "4e.q.metal_with_two_chlorides": "periodic_table.transition_metals",
+    "4e.q.bromine_added_to_salts": "periodic_table.families",
+    "4e.q.three_elements_in_a_row": "periodic_table.ionization",
+    "4e.q.nitrogen_in_four_forms": "stoichiometry.oxidation_states",
+    "4e.q.ammonia_over_copper_oxide": "stoichiometry.balancing",
+    "4e.q.sample_with_most_atoms": "stoichiometry.moles_and_mass",
+    "4e.q.copper_oxide_in_acid": "stoichiometry.redox_roles",
+    "4e.q.burning_an_unknown": "stoichiometry.formulas",
+    "4e.q.three_labeled_particles": "nucleus_of_the_atom.composition",
+    "4e.q.mixing_in_pure_boron_ten": "nucleus_of_the_atom.average_mass",
+    "4e.q.one_chlorine_one_bromine": "nucleus_of_the_atom.mass_spectra",
+    "4e.q.how_much_to_draw_up": "nucleus_of_the_atom.half_life",
+    "4e.q.three_barriers_one_source": "nucleus_of_the_atom.decay",
+    "4e.q.electrons_sharing_two_numbers": "electronic_structure.quantum_numbers",
+    "4e.q.strongest_pull_to_a_magnet": "electronic_structure.configurations",
+    "4e.q.two_steps_or_one": "electronic_structure.spectra",
+    "4e.q.twice_the_wavelength": "electronic_structure.photoelectric",
+    "4e.q.heliums_two_electrons": "electronic_structure.shielding",
+    "4e.q.five_d_electrons_left": "periodic_table.transition_metals",
+    "4e.q.most_uneven_sharing": "periodic_table.electron_pull",
+    "4e.q.an_electron_magnesium_rejects": "periodic_table.electron_pull",
+    "4e.q.length_of_a_mixed_bond": "periodic_table.atom_size",
+    "4e.q.the_third_electron": "periodic_table.ionization",
+    "4e.q.tin_and_permanganate": "stoichiometry.balancing",
+    "4e.q.gas_left_in_the_syringe": "stoichiometry.limiting_reactant",
+    "4e.q.two_steps_to_a_drug": "stoichiometry.percent_yield",
+    "4e.q.which_one_is_oxidized": "stoichiometry.oxidation_states",
+    "4e.q.equal_masses_of_four_fuels": "stoichiometry.moles_and_mass"
+  },
+  "cards": {
+    "4e.isotope_name": "nucleus_of_the_atom.composition",
+    "4e.mass_defect": "nucleus_of_the_atom.binding",
+    "4e.alpha_decay_product": "nucleus_of_the_atom.decay",
+    "4e.beta_minus_change": "nucleus_of_the_atom.decay",
+    "4e.proton_to_neutron_decays": "nucleus_of_the_atom.decay",
+    "4e.half_life_fraction": "nucleus_of_the_atom.half_life",
+    "4e.mass_spec_ratio": "nucleus_of_the_atom.mass_spectra",
+    "4e.halogen_isotope_peaks": "nucleus_of_the_atom.mass_spectra",
+    "4e.quantum_number_meanings": "electronic_structure.quantum_numbers",
+    "4e.d_subshell_capacity": "electronic_structure.quantum_numbers",
+    "4e.hunds_rule": "electronic_structure.configurations",
+    "4e.iron_ion_configuration": "electronic_structure.configurations",
+    "4e.paramagnetic_name": "electronic_structure.configurations",
+    "4e.emission_photon": "electronic_structure.spectra",
+    "4e.hydrogen_level_energy": "electronic_structure.spectra",
+    "4e.zeff_across_period": "electronic_structure.shielding",
+    "4e.threshold_frequency": "electronic_structure.photoelectric",
+    "4e.photoelectron_energy": "electronic_structure.photoelectric",
+    "4e.one_plus_family": "periodic_table.families",
+    "4e.halogens_name": "periodic_table.families",
+    "4e.radius_and_ionization_trends": "periodic_table.ionization",
+    "4e.most_electronegative": "periodic_table.electron_pull",
+    "4e.ion_size": "periodic_table.ion_size",
+    "4e.ionization_jump": "periodic_table.ionization",
+    "4e.empirical_formula": "stoichiometry.formulas",
+    "4e.permanganate_oxidation_state": "stoichiometry.oxidation_states",
+    "4e.reducing_agent_fate": "stoichiometry.redox_roles",
+    "4e.limiting_reactant_name": "stoichiometry.limiting_reactant",
+    "4e.percent_yield_calc": "stoichiometry.percent_yield",
+    "4e.pauli_exclusion": "electronic_structure.quantum_numbers",
+    "4e.position_momentum_limit": "electronic_structure.quantum_numbers",
+    "4e.gamma_decay_change": "nucleus_of_the_atom.decay",
+    "4e.particles_per_mole": "stoichiometry.moles_and_mass",
+    "4e.theoretical_yield_calc": "stoichiometry.limiting_reactant"
+  }
+}
