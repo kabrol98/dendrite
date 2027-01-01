@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "category": "10A",
+  "topics": {
+    "spatial_inequality": [
+      {
+        "id": "who_bears_the_burden",
+        "name": "Who lives near the harm",
+        "mix_up": "Thinks that pollution ends up near poor people only by chance"
+      },
+      {
+        "id": "separation",
+        "name": "Segregation without laws",
+        "mix_up": "Thinks that segregation ends when the laws behind it end"
+      },
+      {
+        "id": "area_averages",
+        "name": "What area averages hide",
+        "mix_up": "Thinks that if an area's average improves, everyone there is better off"
+      },
+      {
+        "id": "rich_and_poor_nations",
+        "name": "Inequality between nations",
+        "mix_up": "Thinks that poor countries are poor only because of what happens inside them"
+      },
+      {
+        "id": "reaching_services",
+        "name": "Distance from what people need",
+        "mix_up": "Thinks that people who don't use a service don't want it"
+      },
+      {
+        "id": "city_shape",
+        "name": "Where poverty is found in cities",
+        "mix_up": "Thinks that poverty is always found in the city center"
+      }
+    ],
+    "social_class": [
+      {
+        "id": "kinds_of_mobility",
+        "name": "Kinds of social mobility",
+        "mix_up": "Thinks that any change of job counts as moving up or down"
+      },
+      {
+        "id": "open_or_closed",
+        "name": "How open a society is",
+        "mix_up": "Thinks that if some people rise, background must make no difference"
+      },
+      {
+        "id": "income_or_wealth",
+        "name": "Income versus wealth",
+        "mix_up": "Thinks that families with the same income are equally well off"
+      },
+      {
+        "id": "other_capital",
+        "name": "Advantages besides money",
+        "mix_up": "Thinks that money is the only thing that gives one class an advantage"
+      },
+      {
+        "id": "ranks_in_parts",
+        "name": "Ranks that don't match",
+        "mix_up": "Thinks that someone who ranks high in one way ranks high in all"
+      },
+      {
+        "id": "beliefs_about_pay",
+        "name": "Beliefs about who deserves what",
+        "mix_up": "Thinks that pay simply shows how important a job is"
+      },
+      {
+        "id": "passing_it_on",
+        "name": "How inequality is passed on",
+        "mix_up": "Thinks that each generation starts from the same line"
+      },
+      {
+        "id": "kinds_of_poverty",
+        "name": "Absolute and relative poverty",
+        "mix_up": "Thinks that poverty always moves with how much poor families earn"
+      }
+    ],
+    "health_inequality": [
+      {
+        "id": "every_step",
+        "name": "Health at each step of status",
+        "mix_up": "Thinks that only the very poorest people have worse health"
+      },
+      {
+        "id": "beyond_care",
+        "name": "Causes of health gaps beyond care",
+        "mix_up": "Thinks that every gap in health is a gap in medical care"
+      },
+      {
+        "id": "equal_cover_unequal_care",
+        "name": "Coverage is not the whole story",
+        "mix_up": "Thinks that people with the same insurance get the same care"
+      },
+      {
+        "id": "putting_off_care",
+        "name": "Why people put off care",
+        "mix_up": "Thinks that people who come late or miss visits don't care about their health"
+      },
+      {
+        "id": "bias_in_diagnosis",
+        "name": "Who gets diagnosed",
+        "mix_up": "Thinks that more diagnoses in a group must mean more illness in it"
+      },
+      {
+        "id": "measuring_gaps",
+        "name": "Measuring a health gap",
+        "mix_up": "Thinks that if everyone's health improves, the gap must shrink"
+      }
+    ]
+  },
+  "questions": {
+    "10a.q.sites_at_every_income": "spatial_inequality.who_bears_the_burden",
+    "10a.q.separate_without_a_law": "spatial_inequality.separation",
+    "10a.q.factories_owned_abroad": "spatial_inequality.rich_and_poor_nations",
+    "10a.q.new_cafes_higher_rents": "spatial_inequality.area_averages",
+    "10a.q.depot_beside_the_poor_district": "spatial_inequality.who_bears_the_burden",
+    "10a.q.whole_region_rises": "social_class.kinds_of_mobility",
+    "10a.q.defending_low_pay": "social_class.beliefs_about_pay",
+    "10a.q.everyone_doubles": "social_class.kinds_of_poverty",
+    "10a.q.same_skill_unequal_pay": "social_class.beliefs_about_pay",
+    "10a.q.respected_but_low_paid": "social_class.ranks_in_parts",
+    "10a.q.same_insurance_worse_care": "health_inequality.equal_cover_unequal_care",
+    "10a.q.news_about_a_risk": "health_inequality.every_step",
+    "10a.q.covered_but_private": "health_inequality.equal_cover_unequal_care",
+    "10a.q.saving_children_first": "health_inequality.beyond_care",
+    "10a.q.arriving_late_for_care": "health_inequality.putting_off_care",
+    "10a.q.steelworks_moves_abroad": "spatial_inequality.rich_and_poor_nations",
+    "10a.q.edge_of_two_cities": "spatial_inequality.city_shape",
+    "10a.q.why_country_m_is_poor": "spatial_inequality.rich_and_poor_nations",
+    "10a.q.same_average_two_valleys": "spatial_inequality.area_averages",
+    "10a.q.nearest_therapist_two_hours": "spatial_inequality.reaching_services",
+    "10a.q.born_a_potter": "social_class.open_or_closed",
+    "10a.q.which_records_to_use": "social_class.kinds_of_mobility",
+    "10a.q.watch_that_tells_same_time": "social_class.other_capital",
+    "10a.q.six_months_without_pay": "social_class.income_or_wealth",
+    "10a.q.hired_through_a_roommate": "social_class.other_capital",
+    "10a.q.blind_scored_entrance_exam": "social_class.open_or_closed",
+    "10a.q.question_for_epidemiologist": "health_inequality.beyond_care",
+    "10a.q.four_income_quarters": "health_inequality.every_step",
+    "10a.q.identical_notes_two_names": "health_inequality.bias_in_diagnosis",
+    "10a.q.car_parked_outside": "health_inequality.putting_off_care",
+    "10a.q.gap_smaller_or_larger": "health_inequality.measuring_gaps",
+    "10a.q.caught_in_the_middle": "spatial_inequality.rich_and_poor_nations",
+    "10a.q.two_hospitals_open": "spatial_inequality.area_averages",
+    "10a.q.nearest_school_rule": "spatial_inequality.separation",
+    "10a.q.dump_or_neighborhood_first": "spatial_inequality.who_bears_the_burden",
+    "10a.q.thirty_years_of_factories": "spatial_inequality.rich_and_poor_nations",
+    "10a.q.manager_and_her_son": "social_class.kinds_of_mobility",
+    "10a.q.equal_pay_ten_years": "social_class.income_or_wealth",
+    "10a.q.recession_removes_poverty": "social_class.kinds_of_poverty",
+    "10a.q.unpaid_six_months": "social_class.passing_it_on",
+    "10a.q.week_without_collection": "social_class.beliefs_about_pay",
+    "10a.q.only_the_poorest_fifth": "health_inequality.every_step",
+    "10a.q.screening_everyone": "health_inequality.bias_in_diagnosis",
+    "10a.q.state_hospitals_full_price": "health_inequality.equal_cover_unequal_care",
+    "10a.q.open_until_nine": "health_inequality.putting_off_care",
+    "10a.q.half_the_gap_left": "health_inequality.beyond_care"
+  },
+  "cards": {
+    "10a.residential_segregation": "spatial_inequality.separation",
+    "10a.environmental_racism": "spatial_inequality.who_bears_the_burden",
+    "10a.food_desert": "spatial_inequality.reaching_services",
+    "10a.ses_components": "social_class.ranks_in_parts",
+    "10a.cultural_capital": "social_class.other_capital",
+    "10a.social_capital": "social_class.other_capital",
+    "10a.false_consciousness": "social_class.beliefs_about_pay",
+    "10a.social_reproduction": "social_class.passing_it_on",
+    "10a.power_privilege_prestige": "social_class.ranks_in_parts",
+    "10a.inter_vs_intra": "social_class.kinds_of_mobility",
+    "10a.horizontal_mobility": "social_class.kinds_of_mobility",
+    "10a.meritocracy": "social_class.open_or_closed",
+    "10a.absolute_vs_relative_poverty": "social_class.kinds_of_poverty",
+    "10a.social_exclusion": "social_class.kinds_of_poverty",
+    "10a.ses_health_gradient": "health_inequality.every_step",
+    "10a.health_vs_healthcare_disparity": "health_inequality.beyond_care"
+  }
+}
