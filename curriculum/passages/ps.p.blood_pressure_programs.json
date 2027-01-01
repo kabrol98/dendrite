@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.blood_pressure_programs",
+  "section": "PS",
+  "title": "Two Programs for High Blood Pressure",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_2_3",
+      "title": "Psychology 2e, 2.3 Analyzing Findings",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
+    },
+    {
+      "id": "os_soc_19_3",
+      "title": "Introduction to Sociology 3e, 19.3 Health in the United States",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/19-3-health-in-the-united-states"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A city has 20 public clinics. All of them give medicine for high blood pressure free of charge. Half of the clinics, chosen by lot, began a phone program. Patients received a free cuff, measured their own blood pressure, and entered the reading in an app that told them when to adjust their dose. The other ten clinics began a visiting program. Once a month, a health worker came to the patient’s home or workplace, measured the pressure with the same kind of cuff, and told the patient when to adjust the dose by the same rules."
+    },
+    {
+      "kind": "text",
+      "text": "Each program enrolled 300 adults, with 100 at each of three levels of schooling. Figure 1 shows the percentage whose blood pressure was under control at the start and one year later."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Patients with blood pressure under control, by level of schooling",
+      "style": "bar",
+      "x": {
+        "label": "Highest schooling completed"
+      },
+      "y": {
+        "label": "Under control",
+        "unit": "% of patients",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Phone, start",
+          "points": [
+            {
+              "category": "Less than secondary",
+              "y": 40
+            },
+            {
+              "category": "Secondary",
+              "y": 50
+            },
+            {
+              "category": "University",
+              "y": 60
+            }
+          ]
+        },
+        {
+          "name": "Phone, one year",
+          "points": [
+            {
+              "category": "Less than secondary",
+              "y": 44
+            },
+            {
+              "category": "Secondary",
+              "y": 60
+            },
+            {
+              "category": "University",
+              "y": 76
+            }
+          ]
+        },
+        {
+          "name": "Visits, start",
+          "points": [
+            {
+              "category": "Less than secondary",
+              "y": 40
+            },
+            {
+              "category": "Secondary",
+              "y": 50
+            },
+            {
+              "category": "University",
+              "y": 60
+            }
+          ]
+        },
+        {
+          "name": "Visits, one year",
+          "points": [
+            {
+              "category": "Less than secondary",
+              "y": 58
+            },
+            {
+              "category": "Secondary",
+              "y": 60
+            },
+            {
+              "category": "University",
+              "y": 62
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The app recorded how often it was used. Patients with less than secondary schooling entered a reading in 30% of weeks on average, those with secondary schooling in 55%, and those with university schooling in 85%. However, among patients at any level who entered a reading in at least 80% of weeks, about 77% had their blood pressure under control at the end."
+    },
+    {
+      "kind": "text",
+      "text": "The workers kept nearly all of their monthly appointments at every level of schooling. Interviews with patients who seldom used the app revealed few doubts about its advice. They spoke of shifts during which phones were locked away, of phones shared with children, and of text too small to read. Patients in the visiting program said that the worker had come to them “between jobs” or during a break."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.blood_pressure_programs.q1",
+      "topic": "health_inequality",
+      "subtopic": "Measuring a health gap",
+      "needs_passage": true,
+      "prompt": "In the phone program, how did the gap in blood pressure control between patients with the most and the least schooling change over the year?",
+      "options": {
+        "a": "It widened by 32 points",
+        "b": "It widened by 12 points",
+        "c": "It widened by 16 points",
+        "d": "It narrowed by 16 points"
+      },
+      "key": "b",
+      "hint": "Find the gap at the start and the gap at the end, and then compare the two.",
+      "explanation": "At the start the gap was 60 − 40 = 20 points. After a year it was 76 − 44 = 32 points, so it widened by 12. The value 32 is the final gap, not the change. The gain of the university group alone was 16 points. In the visiting program the gap narrowed by 16 points, from 20 to 4.",
+      "sources": [
+        "os_soc_19_3"
+      ]
+    },
+    {
+      "id": "ps.p.blood_pressure_programs.q2",
+      "topic": "health_inequality",
+      "subtopic": "Average benefit and its distribution",
+      "needs_passage": true,
+      "prompt": "A manager says that the two programs did equally well. Which judgment do the data in Figure 1 support?",
+      "options": {
+        "a": "The average gain was equal, but the two programs helped different groups most",
+        "b": "The average gain was equal, and it was shared in the same way in both programs",
+        "c": "The average gain was larger by phone, but it went mostly to one group",
+        "d": "The average gain was larger with visits, which also helped every group more"
+      },
+      "key": "a",
+      "hint": "The groups are equal in size, so average the three bars. Then see who gained.",
+      "explanation": "Both programs began at an average of 50%. The phone program ended at (44 + 60 + 76) ÷ 3 = 60%, and so did the visits, at (58 + 60 + 62) ÷ 3 = 60%. But the phone program’s gains were 4, 10 and 16 points, rising with schooling, while the gains from visits were 18, 10 and 2. An average can hide a change in inequality.",
+      "sources": [
+        "os_soc_19_3"
+      ]
+    },
+    {
+      "id": "ps.p.blood_pressure_programs.q3",
+      "topic": "health_inequality",
+      "subtopic": "Why programs reach groups unequally",
+      "needs_passage": true,
+      "prompt": "What best explains why patients with the least schooling gained little from the phone program?",
+      "options": {
+        "a": "Its advice worked less well for them even when they followed it",
+        "b": "They distrusted its advice and preferred to rely on their clinic",
+        "c": "Conditions in their daily lives kept them from using it regularly",
+        "d": "They could not afford the medicine that it told them to take"
+      },
+      "key": "c",
+      "hint": "Compare the results of patients who used the app equally often. Then look at what the others said.",
+      "explanation": "These patients entered a reading in only 30% of weeks. Those who used the app often did about as well as frequent users with more schooling (about 77%), so the advice seems to have worked for them too. In interviews, seldom users spoke of locked or shared phones and small print, not of distrust. Medicine was free at every clinic.",
+      "sources": [
+        "os_soc_19_3"
+      ]
+    },
+    {
+      "id": "ps.p.blood_pressure_programs.q4",
+      "topic": "health_inequality",
+      "subtopic": "Use of a program and its results",
+      "needs_passage": true,
+      "prompt": "Assume that the link between using the app and controlling blood pressure is one of cause and effect. If patients with less than secondary schooling had all entered readings in 85% of weeks, about what percentage would have had their blood pressure under control after one year?",
+      "options": {
+        "a": "44%",
+        "b": "60%",
+        "c": "77%",
+        "d": "85%"
+      },
+      "key": "c",
+      "hint": "Look for patients who did use the app that often, whatever their schooling.",
+      "explanation": "Among patients who entered a reading in at least 80% of weeks, about 77% had their blood pressure under control, whatever their schooling. If use is the cause, more use should bring this group from 44% to about 77%, close to the university group. The value 60% is the average for the whole phone program, and 85% is a rate of use, not of control. The assumption matters: frequent users chose to use the app often, so they may have differed in other ways.",
+      "sources": [
+        "os_psy_2_3"
+      ]
+    },
+    {
+      "id": "ps.p.blood_pressure_programs.q5",
+      "topic": "health_inequality",
+      "subtopic": "Why health gradients persist",
+      "needs_passage": false,
+      "prompt": "A disease that was once equally common among rich and poor becomes preventable. Soon it is much more common among the poor. Which explanation best accounts for this pattern across many different diseases?",
+      "options": {
+        "a": "People with more money are more likely to be tested, so their cases are counted more",
+        "b": "People with less money are born with a weaker resistance to most kinds of disease",
+        "c": "People with a serious disease often lose their jobs, and so become poor afterward",
+        "d": "People with more money, knowledge and contacts can use new ways to avoid harm sooner"
+      },
+      "key": "d",
+      "hint": "What changed just before the gap opened, and who could make use of it first?",
+      "explanation": "Flexible resources such as money, knowledge and social ties help people to take up any new form of protection. That is why a gap can open just when prevention becomes possible, and why the same pattern returns with different diseases. An inborn weakness would have produced a gap earlier. Loss of work due to illness is real but doesn’t explain why the gap appeared with prevention. More testing would raise the count among the rich.",
+      "sources": [
+        "os_soc_19_3"
+      ]
+    }
+  ]
+}
