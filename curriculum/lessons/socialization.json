@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.socialization",
+  "category": "7B",
+  "topic": "socialization",
+  "title": "Who taught you that?",
+  "minutes": 8,
+  "goal": "Spot socialization at any age, name who is doing the teaching, and tell when it begins before the role does.",
+  "mix_up": "Thinking that socialization is what parents teach young children on purpose. It has many agents, much of it is unplanned, and it lasts for life.",
+  "conventions": [
+    "This lesson leaves out resocialization, in which old ways have to be given up. One of the cards covers it."
+  ],
+  "sources": [
+    {
+      "id": "os_soc_5_3",
+      "title": "Introduction to Sociology 3e, 5.3 Agents of Socialization",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/5-3-agents-of-socialization"
+    },
+    {
+      "id": "os_soc_5_4",
+      "title": "Introduction to Sociology 3e, 5.4 Socialization Across the Life Course",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/5-4-socialization-across-the-life-course"
+    },
+    {
+      "id": "os_soc_7_1",
+      "title": "Introduction to Sociology 3e, 7.1 Deviance and Control",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/7-1-deviance-and-control"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.socialization.claim.agents",
+      "text": "People learn a group's norms, beliefs and ways of doing things through agents of socialization, such as family, friends, school, work and the media.",
+      "sources": [
+        "os_soc_5_3"
+      ]
+    },
+    {
+      "id": "lesson.socialization.claim.reactions",
+      "text": "Groups pass on what they expect and reinforce it. Much of this happens informally, through everyday reactions.",
+      "sources": [
+        "os_soc_5_3",
+        "os_soc_7_1"
+      ]
+    },
+    {
+      "id": "lesson.socialization.claim.family_peers",
+      "text": "Family usually comes first. Friends become important in a new way in the teenage years, and parents still have influence.",
+      "sources": [
+        "os_soc_5_3"
+      ]
+    },
+    {
+      "id": "lesson.socialization.claim.media",
+      "text": "Mass media reach people in an impersonal way, and people learn beliefs, values and norms from them.",
+      "sources": [
+        "os_soc_5_3"
+      ]
+    },
+    {
+      "id": "lesson.socialization.claim.lifelong",
+      "text": "Socialization goes on throughout life, because people keep entering new roles and groups.",
+      "sources": [
+        "os_soc_5_4"
+      ]
+    },
+    {
+      "id": "lesson.socialization.claim.anticipatory",
+      "text": "Anticipatory socialization is preparing for a role that a person expects to have in the future.",
+      "sources": [
+        "os_soc_5_4"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Reactions teach, often without a lesson",
+      "teach": [
+        "Socialization is how people learn the ways of a group: what to expect, what to value, how to behave. The word can suggest a parent patiently explaining a rule. That does happen. But much of it is never explained.",
+        "Instead, people notice how others respond. A laugh, a frown or a sudden silence tells you that you have crossed a line that nobody mentioned. Anyone who passes on a group's ways like this is called an agent of socialization."
+      ],
+      "claims": [
+        "lesson.socialization.claim.agents",
+        "lesson.socialization.claim.reactions"
+      ],
+      "question": {
+        "id": "lesson.socialization.sharing_food",
+        "prompt": "At home, Nadia's family eats from one big dish, and everyone reaches in. At 12, she reached for a friend's snack at school. The friends joked about it for a week. Now she asks first at school, but still reaches in at home. Who taught her to ask?",
+        "options": {
+          "a": "Her teachers, because it happened at school",
+          "b": "Her family, because they taught her to eat",
+          "c": "Her friends, because of how they reacted",
+          "d": "Nobody, because no one explained the rule"
+        },
+        "key": "c",
+        "hint": "What happened just before her behavior changed, and who did it?",
+        "replies": {
+          "a": "Not quite. School is where it happened. But nothing here says that a teacher saw it. Whose response did she notice?",
+          "b": "Not quite. Her family did teach her first, and she still does it their way at home. Where did the other way come from?",
+          "c": "Yes. Their jokes showed her what this group expects, and she changed. Friends are an agent of socialization even when they don't mean to teach anything. Notice that she learned it for one group and kept the other way at home.",
+          "d": "Not quite. It's true that no one explained it. But she learned something exact: ask first, at school. What told her?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Different agents, different lessons",
+      "teach": [
+        "Family is usually the first agent. School, friends, work, religion and the media join in, and they overlap. Friends matter in a new way in the teenage years.",
+        "It is tempting to ask which agent is the strongest. Here is a made-up survey to think that through."
+      ],
+      "claims": [
+        "lesson.socialization.claim.family_peers",
+        "lesson.socialization.claim.agents"
+      ],
+      "question": {
+        "id": "lesson.socialization.who_taught_you",
+        "scenario": "A survey asks 15-year-olds where they mostly learned three things. The numbers are percentages.",
+        "table": {
+          "columns": [
+            "What they learned",
+            "Family",
+            "Friends",
+            "Media"
+          ],
+          "rows": [
+            [
+              "How to behave around older relatives",
+              "84",
+              "7",
+              "9"
+            ],
+            [
+              "Which slang sounds out of date",
+              "4",
+              "81",
+              "15"
+            ],
+            [
+              "What daily life is like in other countries",
+              "18",
+              "11",
+              "71"
+            ]
+          ]
+        },
+        "prompt": "Which conclusion fits the table best?",
+        "options": {
+          "a": "By 15, friends have taken over from family",
+          "b": "The main source depends on what is learned",
+          "c": "Family is the main source for most things",
+          "d": "The media teach teenagers hardly anything"
+        },
+        "key": "b",
+        "hint": "Look for the highest number in each row. Is it always in the same column?",
+        "replies": {
+          "a": "Not quite. Friends lead by far on slang. Does that hold in the other two rows?",
+          "b": "Yes. Family leads on how to treat older relatives, friends on slang, and the media on what life is like abroad. So family's influence doesn't vanish when friends' grows. Each agent shows people different things.",
+          "c": "Not quite. Family leads by far in the first row. How many of the three rows does it lead?",
+          "d": "Not quite. The media column is low in two rows. Look at the third row. What did teenagers mostly learn there?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "It never finishes",
+      "teach": [
+        "If people learn a group's ways by being in it, they should go on learning whenever they join a new group. And they do. Starting a job, moving abroad, becoming a parent or retiring all bring expectations that a childhood couldn't have covered.",
+        "So don't look at the person's age. Ask whether they are learning how a group does things."
+      ],
+      "claims": [
+        "lesson.socialization.claim.lifelong",
+        "lesson.socialization.claim.agents",
+        "lesson.socialization.claim.reactions"
+      ],
+      "question": {
+        "id": "lesson.socialization.group_chat",
+        "prompt": "Mei is 74. Her grandchildren add her to their group chat. She ends every message with a period, and they tease her that it sounds angry. Soon she leaves the periods out. Is this socialization?",
+        "options": {
+          "a": "Yes, because she is learning what this group expects",
+          "b": "Yes, but the ones being socialized are the grandchildren",
+          "c": "No, because she was socialized long ago, as a child",
+          "d": "No, because family teaches children, not the reverse"
+        },
+        "key": "a",
+        "hint": "Set ages aside. Who changed, and what did they learn from?",
+        "replies": {
+          "a": "Yes. The chat has its own norms, and teasing showed her one of them. She is an adult, and the people teaching her are much younger, but neither matters. She is learning the ways of a group that is new to her.",
+          "b": "Not quite. Who set the expectation here, and who changed to fit it?",
+          "c": "Not quite. She did learn a great deal as a child. But nobody could have taught her then how to write in a group chat. What is she learning now?",
+          "d": "Not quite. Usually older family members teach younger ones. But what makes someone an agent is what they pass on, not their age. What did the grandchildren pass on?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "It can start before the role does",
+      "teach": [
+        "People don't always wait until they join. Someone who expects to have a role may begin to take on its ways early. This is anticipatory socialization.",
+        "Two checks will find it. Does the person expect to have the role later? And are they already learning or practicing its ways? You need a yes to both."
+      ],
+      "worked_example": [
+        "A couple will foster a child from next month. They start turning down late dinners and spend evenings with other foster parents, doing as they do.",
+        "Do they expect to have the role? Yes, from next month.",
+        "Are they learning or practicing its ways already? Yes. They keep the hours and habits of foster parents.",
+        "Both are yes, so this is anticipatory socialization."
+      ],
+      "claims": [
+        "lesson.socialization.claim.anticipatory",
+        "lesson.socialization.claim.lifelong"
+      ],
+      "question": {
+        "id": "lesson.socialization.before_the_role",
+        "prompt": "Which of these is anticipatory socialization?",
+        "options": {
+          "a": "A new judge learns in her first week how lawyers address her",
+          "b": "An actor copies a pilot's voice to make his friends laugh at dinner",
+          "c": "A man who has retired from fishing still gets up before dawn",
+          "d": "A woman due to start as a ranger next year begins to talk as rangers do"
+        },
+        "key": "d",
+        "hint": "For each person, ask when they have the role: in the past, now, later or never.",
+        "replies": {
+          "a": "Not quite. She is taking on the ways of a role. But does she have the role already, or is it still to come?",
+          "b": "Not quite. Copying can be a way to practice. But is this actor getting ready to be a pilot?",
+          "c": "Not quite. His habit does come from a role. Is that role ahead of him or behind him?",
+          "d": "Yes. The role is ahead of her, and she is already taking on how rangers behave. That may make the first weeks easier, because some of the learning is done."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "To find the agent, ask who showed the person what is expected. The place alone doesn't tell you.",
+    "Family usually comes first, but different agents teach different things. None of them leads in everything.",
+    "Socialization happens at any age, whenever someone learns how a new group does things.",
+    "It is anticipatory when the role is still ahead and the person is already taking on its ways."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.socialization.claim.reactions",
+        "lesson.socialization.claim.lifelong"
+      ],
+      "question": {
+        "id": "lesson.socialization.two_choir_rules",
+        "scenario": "A choir's printed rules say to switch phones off. Phones often ring, and nobody reacts. Nothing is printed about arriving early, but members frown at anyone who arrives exactly on time. After a month, a new singer comes early and leaves her phone on.",
+        "prompt": "Why did the new singer pick up one habit and not the other?",
+        "options": {
+          "a": "Adults can learn only the habits that they first had as children",
+          "b": "People frowned at arriving on time, but nobody reacted to phones",
+          "c": "The rule about phones was written down, and the other one wasn't",
+          "d": "Being early is about manners, and phones are about equipment"
+        },
+        "key": "b",
+        "hint": "Compare what happened around her each time someone broke one of the two rules.",
+        "replies": {
+          "a": "Not quite. Nothing here says that she used to be early as a child. She changed during the month. What did she see in that time?",
+          "b": "Yes. The frowns showed her that this choir expects people early. The phone rule was on paper, but nobody acted on it. She picked up the habit that people reacted to.",
+          "c": "Not quite. That is a real difference between the two rules. But you would expect it to help the phone rule. What was missing when a phone rang?",
+          "d": "Not quite. They are different kinds of habit. But she could have learned either one. What happened when somebody broke each rule?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.socialization.claim.media",
+        "lesson.socialization.claim.agents"
+      ],
+      "question": {
+        "id": "lesson.socialization.the_critic",
+        "scenario": "After a remote village gets television, its teenagers begin to hold birthday parties like the ones in foreign shows. Nobody in the village had done this before. A critic says: “This isn't socialization. The people on the screen never met these teenagers.”",
+        "prompt": "How would a sociologist most likely answer the critic?",
+        "options": {
+          "a": "The critic is right, because an agent has to know the people it teaches",
+          "b": "The critic is right, because holidays and parties aren't part of a culture",
+          "c": "The critic is wrong, because the teenagers had been part of that culture all along",
+          "d": "The critic is wrong, because people can learn norms from media they only watch"
+        },
+        "key": "d",
+        "hint": "Think back to the list of agents. Does every one of them meet the people whom it teaches?",
+        "replies": {
+          "a": "Not quite. Friends and family do know the people they teach. But look at the list of agents in step 2. Do all of them?",
+          "b": "Not quite. How people celebrate is very much part of a culture. So something cultural was learned. Where did it come from?",
+          "c": "Not quite. Nothing says that they knew these customs earlier. They took them up after the shows arrived. What does that suggest?",
+          "d": "Yes. The shows gave them a model of how to celebrate. People can learn a norm from the media without meeting anyone on the screen or getting a reaction from them. Face-to-face reactions are only one way to learn."
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "7b.primary_socialization_agent",
+    "7b.anticipatory_socialization",
+    "7b.resocialization"
+  ]
+}

@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.attribution",
+  "category": "8B",
+  "topic": "attribution",
+  "title": "Is it the person or the situation?",
+  "minutes": 8,
+  "goal": "Use three questions to decide whether someone's behavior points to them, to the situation or to that one occasion.",
+  "mix_up": "Going by first impressions, or thinking that it is always an error to explain behavior by the person. What counts is the evidence.",
+  "conventions": [
+    "The three questions make a cause more or less likely. They don't prove it, and a person and a situation can both play a part."
+  ],
+  "sources": [
+    {
+      "id": "os_psy_12_1",
+      "title": "Psychology 2e, 12.1 What Is Social Psychology?",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-1-what-is-social-psychology"
+    },
+    {
+      "id": "lt_causal",
+      "title": "Principles of Social Psychology, 6.2 Inferring Dispositions Using Causal Attribution (LibreTexts)",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Psychology/Social_Psychology_and_Personality/Principles_of_Social_Psychology_(LibreTexts)/06:_Perceiving_Others/6.02:_Inferring_Dispositions_Using_Causal_Attribution"
+    },
+    {
+      "id": "wp_covariation",
+      "title": "Covariation model (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Covariation_model"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.attribution.claim.two_kinds",
+      "text": "Behavior can be put down to something in the person, such as a trait, or to the surroundings.",
+      "sources": [
+        "os_psy_12_1"
+      ]
+    },
+    {
+      "id": "lesson.attribution.claim.error",
+      "text": "People tend to overrate personal causes and underrate the situation when they explain what someone else did. This is the fundamental attribution error.",
+      "sources": [
+        "os_psy_12_1"
+      ]
+    },
+    {
+      "id": "lesson.attribution.claim.both",
+      "text": "Modern social psychology takes both the person and the situation into account.",
+      "sources": [
+        "os_psy_12_1"
+      ]
+    },
+    {
+      "id": "lesson.attribution.claim.consensus",
+      "text": "If most people act the same way in a situation, that points to the situation. If few do, that points to the person.",
+      "sources": [
+        "lt_causal",
+        "wp_covariation"
+      ]
+    },
+    {
+      "id": "lesson.attribution.claim.distinctiveness",
+      "text": "If someone acts this way only in one situation, that points to the situation. If they act this way everywhere, that points to the person.",
+      "sources": [
+        "lt_causal",
+        "wp_covariation"
+      ]
+    },
+    {
+      "id": "lesson.attribution.claim.consistency",
+      "text": "Consistency asks whether the behavior happens each time. If it is rare, the circumstances of that occasion are a likelier cause.",
+      "sources": [
+        "lt_causal",
+        "wp_covariation"
+      ]
+    },
+    {
+      "id": "lesson.attribution.claim.person",
+      "text": "Behavior that few others show, that appears in many situations and that happens regularly points to the person.",
+      "sources": [
+        "wp_covariation",
+        "lt_causal"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Two places to look for a cause",
+      "teach": [
+        "You see a woman shout in a train station. Is she an angry person? Or is someone across the tracks unable to hear her? The first idea puts the cause in the person. The second puts it in the situation.",
+        "We tend to jump to the person when we explain what other people do, and to miss the situation. That is the fundamental attribution error. But it doesn't follow that the person is never the cause."
+      ],
+      "claims": [
+        "lesson.attribution.claim.two_kinds",
+        "lesson.attribution.claim.error",
+        "lesson.attribution.claim.both"
+      ],
+      "question": {
+        "id": "lesson.attribution.spilled_soup",
+        "prompt": "Ola spills soup in a canteen. Which explanation puts the cause in the situation?",
+        "options": {
+          "a": "She was daydreaming about the weekend",
+          "b": "Someone had left a wet patch on the floor",
+          "c": "She has always been a careless person",
+          "d": "She was in a bad mood that morning"
+        },
+        "key": "b",
+        "hint": "Which cause would still be there if somebody else had been carrying the soup?",
+        "replies": {
+          "a": "Not quite. Daydreaming lasts only a moment. But whose mind was it in?",
+          "b": "Yes. The wet patch is outside Ola, and it would be there for anyone who walked by. The other three all lie in Ola, even though a mood or a daydream soon passes.",
+          "c": "Not quite. This one is a lasting trait. Is a trait part of the person, or of the surroundings?",
+          "d": "Not quite. A mood can change by lunchtime. Does that put it outside Ola?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Three questions that help you decide",
+      "teach": [
+        "To move past a first guess, ask three things. Consensus: do most other people act this way here? Distinctiveness: does this person act this way only here? Consistency: do they act this way each time they are here?",
+        "If it happens regularly, look at who else does it, and where. Most others, and only here, suggest the situation. Few others, and many places, suggest the person."
+      ],
+      "claims": [
+        "lesson.attribution.claim.consensus",
+        "lesson.attribution.claim.distinctiveness",
+        "lesson.attribution.claim.consistency"
+      ],
+      "question": {
+        "id": "lesson.attribution.whispering_in_a_shop",
+        "prompt": "Kofi whispers in a certain bookshop. Which finding would point most clearly to something about the shop?",
+        "options": {
+          "a": "Kofi whispers there on busy days and on quiet days alike",
+          "b": "Kofi whispers in every shop, even when others speak up",
+          "c": "Most customers whisper there, and Kofi talks normally elsewhere",
+          "d": "Few others whisper there, though Kofi always does"
+        },
+        "key": "c",
+        "hint": "Try each finding on both causes. Does it fit the shop better, or does it fit Kofi just as well?",
+        "replies": {
+          "a": "Not quite. This shows that it happens regularly. But that would be true of a quiet man and of a hushed shop. Which finding separates the two?",
+          "b": "Not quite. If he whispers everywhere, what do all those places have in common?",
+          "c": "Yes. Other people act the same way there, and Kofi acts that way only there. Both point to the shop, though they don't tell us what it is about the shop.",
+          "d": "Not quite. If the shop made people whisper, what would you expect the other customers to do?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Three meals sent back",
+      "teach": [
+        "One answer on its own can mislead you, so read all three together. And if someone does a thing only now and then, look at what was different on that occasion."
+      ],
+      "claims": [
+        "lesson.attribution.claim.person",
+        "lesson.attribution.claim.consistency"
+      ],
+      "question": {
+        "id": "lesson.attribution.meals_sent_back",
+        "scenario": "Three people each order their own usual dish at the same café. The table shows how often it was sent back.",
+        "table": {
+          "columns": [
+            "Customer and dish",
+            "Sent back here",
+            "Sent back in other cafés",
+            "Others here who send the dish back"
+          ],
+          "rows": [
+            [
+              "Ana, soup",
+              "9 of 10 visits",
+              "0 of 10 visits",
+              "8 of 10"
+            ],
+            [
+              "Ben, pie",
+              "9 of 10 visits",
+              "9 of 10 visits",
+              "1 of 10"
+            ],
+            [
+              "Cal, fish",
+              "1 of 10 visits",
+              "0 of 10 visits",
+              "1 of 10"
+            ]
+          ]
+        },
+        "prompt": "For whom do the numbers best support an explanation in the person?",
+        "options": {
+          "a": "Ana and Ben equally, since each sent back nine meals here",
+          "b": "Ana, since she sent back meals here but not in other cafés",
+          "c": "Cal, since he sent back one meal although few others did",
+          "d": "Ben, since he does it in other cafés and few others do it here"
+        },
+        "key": "d",
+        "hint": "Take one row at a time. Ask what stays the same when the café changes, and when the customer changes.",
+        "replies": {
+          "a": "Not quite. Their first numbers match. Do their other two?",
+          "b": "Not quite. Does Ana send food back wherever she goes? And what do others do with the dish that she orders?",
+          "c": "Not quite. It is true that few others send the fish back. But does Cal usually do it himself?",
+          "d": "Yes. Ben sends meals back 9 times in 10 both here and elsewhere, and only 1 in 10 others return his dish. For Ana, the signs point to the dish. Cal did it once, so something about that day is likelier."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "When “it’s the person” is a fair answer",
+      "teach": [
+        "Being careful doesn't mean always blaming the situation. It means checking before you decide. In this example the check points to the person, and then the facts change."
+      ],
+      "worked_example": [
+        "Dev takes the stairs at work each day, up to the sixth floor. Why?",
+        "Do others? No, nearly everyone takes the elevator. Does he do it elsewhere? Yes, at the station and at the mall. Each time? Yes. All three fit an explanation in Dev: perhaps he likes the exercise.",
+        "Now change two facts. Nearly everyone at work takes the stairs, and Dev takes the elevator in other places. The same climb now points to the building: perhaps its elevator is slow."
+      ],
+      "claims": [
+        "lesson.attribution.claim.person",
+        "lesson.attribution.claim.both"
+      ],
+      "question": {
+        "id": "lesson.attribution.quiet_on_mondays",
+        "prompt": "Lou has said nothing in a year of Monday meetings. Everyone else there talks a lot. A coworker decides that Lou is a quiet person. What should the coworker find out next?",
+        "options": {
+          "a": "Whether Lou talks in other places",
+          "b": "Whether Lou is silent next Monday",
+          "c": "Whether others talk on Mondays",
+          "d": "Whether quiet people make good listeners"
+        },
+        "key": "a",
+        "hint": "Two of the three questions have been answered already. Which one hasn't?",
+        "replies": {
+          "a": "Yes. We know that others talk there, and that Lou is silent each time. What is missing is how Lou acts elsewhere. If Lou is talkative in other places, it may be something about this meeting that keeps Lou silent.",
+          "b": "Not quite. A year of Mondays already tells you how steady this is. Which question has no answer yet?",
+          "c": "Not quite. Look again at what we know about everyone else in the meeting.",
+          "d": "Not quite. That might be worth knowing some day. Would it tell you why Lou is silent in this meeting?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Explaining behavior by the person isn't always wrong. Skipping the situation is the error.",
+    "Ask: do others do it here? Does this person do it only here? Do they do it each time?",
+    "Few others, in many places, regularly: look at the person. Most others, only here, regularly: look at the situation.",
+    "If it happened only once, look at what was different on that occasion."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.attribution.claim.consistency",
+        "lesson.attribution.claim.distinctiveness",
+        "lesson.attribution.claim.consensus"
+      ],
+      "question": {
+        "id": "lesson.attribution.silent_bus_ride",
+        "prompt": "Mina has chatted with her bus driver every morning for a year. Today she walked past without a word. She chats with other drivers as well, and other passengers chatted with this driver today. Which explanation fits best?",
+        "options": {
+          "a": "Mina is an unfriendly person",
+          "b": "This driver is hard to talk to",
+          "c": "Something was different for Mina today",
+          "d": "Mina doesn't like talking to bus drivers"
+        },
+        "key": "c",
+        "hint": "How often has this happened before? Start there.",
+        "replies": {
+          "a": "Not quite. One silent morning stands against a year of chatting. Which of them says more about Mina as a person?",
+          "b": "Not quite. What did the other passengers do today? And what has Mina done for the past year?",
+          "c": "Yes. It happened once in a year, and it fits neither Mina's habits nor the driver's effect on others. So look at the occasion. The facts don't say what was different, and it would be kind to ask.",
+          "d": "Not quite. Check this against how she acts with the other drivers."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.attribution.claim.error",
+        "lesson.attribution.claim.consensus",
+        "lesson.attribution.claim.distinctiveness"
+      ],
+      "question": {
+        "id": "lesson.attribution.missing_dates",
+        "scenario": "An office starts using a new form. Eva leaves the date off 12 of her first 20. Her manager calls her careless and books her a training day. Her coworkers leave the date off about as often. With the old form, neither Eva nor her coworkers ever did.",
+        "prompt": "What do these facts suggest to the manager?",
+        "options": {
+          "a": "Eva needs the training, because most of her forms had the mistake",
+          "b": "The form is the likelier cause, so look at it before training Eva",
+          "c": "The whole staff is careless, so they all should have the training",
+          "d": "No cause can be suggested, because everyone makes some mistakes"
+        },
+        "key": "b",
+        "hint": "What changed when the mistakes began? And who makes them?",
+        "replies": {
+          "a": "Not quite. 12 of 20 is a lot. But how does it compare with her coworkers, and with her own work on the old form?",
+          "b": "Yes. Others make the same mistake about as often, and Eva didn't make it with the old form. Both point to the form. The manager's first thought, that she is careless, skipped the situation.",
+          "c": "Not quite. You noticed that it isn't only Eva. Now, were these same people leaving out dates before the new form came?",
+          "d": "Not quite. People do slip at times. But these slips began with one change and are common across the staff. Is that no clue at all?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "8b.fundamental_attribution_error",
+    "8b.actor_observer",
+    "8b.self_serving_bias"
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.norms_and_deviance",
+  "category": "7B",
+  "topic": "norms_and_deviance",
+  "title": "Three places to look for the cause",
+  "minutes": 9,
+  "goal": "Say what makes an act deviant, and tell three theories of deviance apart by where each one puts the cause.",
+  "mix_up": "Treating the theories of deviance as different names for one idea. Each looks at a different point: a blocked goal, the people close by, or the reaction afterward.",
+  "conventions": [
+    "Each theory is one account among several. They can be true together, and none of them says what a particular person will do."
+  ],
+  "sources": [
+    {
+      "id": "os_soc_7_1",
+      "title": "Introduction to Sociology 3e, 7.1 Deviance and Control",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/7-1-deviance-and-control"
+    },
+    {
+      "id": "os_soc_7_2",
+      "title": "Introduction to Sociology 3e, 7.2 Theoretical Perspectives on Deviance and Crime",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/7-2-theoretical-perspectives-on-deviance-and-crime"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.norms_and_deviance.claim.deviance",
+      "text": "Deviance is breaking a norm. It doesn't have to be a crime, and it isn't necessarily bad.",
+      "sources": [
+        "os_soc_7_1"
+      ]
+    },
+    {
+      "id": "lesson.norms_and_deviance.claim.relative",
+      "text": "Whether an act counts as deviant depends on how a society responds to it, so it can change with time and place.",
+      "sources": [
+        "os_soc_7_1"
+      ]
+    },
+    {
+      "id": "lesson.norms_and_deviance.claim.strain",
+      "text": "Strain theory says that deviance can arise when people share a society's goals but lack accepted ways to reach them.",
+      "sources": [
+        "os_soc_7_2"
+      ]
+    },
+    {
+      "id": "lesson.norms_and_deviance.claim.association",
+      "text": "Differential association theory says that people learn deviance from those close to them, when views that favor it outweigh views against it.",
+      "sources": [
+        "os_soc_7_2"
+      ]
+    },
+    {
+      "id": "lesson.norms_and_deviance.claim.labeling",
+      "text": "Labeling theory looks at how others react. A person who is labeled deviant may come to see themselves that way and act on it.",
+      "sources": [
+        "os_soc_7_2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "Deviance is measured against a norm",
+      "teach": [
+        "In everyday speech, “deviant” sounds like an insult. In sociology it is closer to a description. It means that an act breaks a norm, which is a shared expectation in some group.",
+        "So you can't judge it from the act alone. You have to ask who is watching and what they expect. The act may be illegal or legal, harmful or kind. Many deviant acts are never crimes."
+      ],
+      "claims": [
+        "lesson.norms_and_deviance.claim.deviance",
+        "lesson.norms_and_deviance.claim.relative"
+      ],
+      "question": {
+        "id": "lesson.norms_and_deviance.friendly_driver",
+        "prompt": "On one town's buses, drivers never speak to passengers. A new driver greets everyone who gets on. Passengers frown and look away, and other drivers ask the new one to stop. Is the greeting deviant there?",
+        "options": {
+          "a": "No, because no law or company rule forbids it",
+          "b": "Yes, because it breaks what people there expect",
+          "c": "No, because being friendly does nobody any harm",
+          "d": "Yes, because the driver set out to annoy people"
+        },
+        "key": "b",
+        "hint": "Ignore whether you approve of it. What are you comparing the act with?",
+        "replies": {
+          "a": "Not quite. Written rules are only one kind of norm. What tells you that there is an unwritten one here?",
+          "b": "Yes. People there share an expectation, and the frowns show that it was broken. In the next town the same greeting could be ordinary. Calling it deviant says nothing about whether it is wrong.",
+          "c": "Not quite. You may well like this driver. But “deviant” isn't a judgment about harm. What did the people on the bus expect?",
+          "d": "Not quite. Nothing says that the driver wanted to annoy anyone. What were the passengers reacting to?"
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "Strain: a goal without a way",
+      "teach": [
+        "Now a different question: why would someone break a norm? Theories differ in where they look for the cause.",
+        "Robert Merton looked at how society is arranged. A society teaches nearly everyone to want certain things, such as a good income. But accepted ways of getting them aren't open to everyone. That gap is called strain. Some people close it with a way that isn't accepted. This is strain theory."
+      ],
+      "worked_example": [
+        "A student pays someone else to write an essay. Could strain explain it?",
+        "Is there a goal that society approves of? Yes: good grades and a degree.",
+        "Is the accepted way open? Not fully. The student works nights to pay rent and has no time to write.",
+        "So strain theory would say that the gap pushed the student toward a way that isn't accepted. It explains the pressure. It doesn't say that everyone under it will cheat."
+      ],
+      "claims": [
+        "lesson.norms_and_deviance.claim.strain"
+      ],
+      "question": {
+        "id": "lesson.norms_and_deviance.street_vendor",
+        "prompt": "A woman sells hot meals on the street without a permit. Which fact would strain theory need in order to explain this?",
+        "options": {
+          "a": "Her neighbors have long called her a rule breaker",
+          "b": "Two aunts who sell without permits showed her how",
+          "c": "She wants a good income, and permits cost too much for her",
+          "d": "She has no close ties to anyone else who lives in the town"
+        },
+        "key": "c",
+        "hint": "Look for two parts: something that society teaches people to want, and something in the way.",
+        "replies": {
+          "a": "Not quite. A reputation might matter later on. But it doesn't tell you what she is trying to reach, or what blocks her.",
+          "b": "Not quite. That could explain how she learned to do it. Strain theory looks elsewhere. Is there a goal here, and a closed door?",
+          "c": "Yes. A good income is a goal that her society approves of, and the accepted way to it is closed to her. Strain theory puts the cause in that gap, not in her character.",
+          "d": "Not quite. Weak ties are another theory's explanation. Strain theory needs something that she wants and can't reach. Which fact gives you both?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Learned from people close by",
+      "teach": [
+        "Not everyone under strain breaks rules, and some people break them without any strain. Edwin Sutherland looked at company instead. People learn deviance as they learn anything else, from those close to them. They pick up methods, and also views about whether it is all right.",
+        "Most of us hear both kinds of view. What counts is which kind outweighs the other. This is differential association."
+      ],
+      "claims": [
+        "lesson.norms_and_deviance.claim.association"
+      ],
+      "question": {
+        "id": "lesson.norms_and_deviance.tax_talk",
+        "scenario": "Four people are asked about those close to them: how many see hiding income from the tax office as fine, and how many see it as wrong.",
+        "table": {
+          "columns": [
+            "Person",
+            "See it as fine",
+            "See it as wrong"
+          ],
+          "rows": [
+            [
+              "Ada",
+              "5",
+              "12"
+            ],
+            [
+              "Bo",
+              "4",
+              "1"
+            ],
+            [
+              "Chen",
+              "1",
+              "6"
+            ],
+            [
+              "Dara",
+              "0",
+              "9"
+            ]
+          ]
+        },
+        "prompt": "Suppose that all of these people are equally close and talk about it equally often. Going by differential association theory, who is most likely to start hiding income from the tax office?",
+        "options": {
+          "a": "Ada",
+          "b": "Chen",
+          "c": "Dara",
+          "d": "Bo"
+        },
+        "key": "d",
+        "hint": "Don't look at one column by itself. Compare the two numbers in each row.",
+        "replies": {
+          "a": "Not quite. Ada does hear more approval than anyone else. But look at the other number in that row. Which view does Ada hear more of?",
+          "b": "Not quite. Chen hears some approval. But what does Chen hear from the other six?",
+          "c": "Not quite. Nobody close to Dara approves of it. Under this theory, where would Dara have learned to see it as fine?",
+          "d": "Yes. Bo is the only one who hears more approval than disapproval, 4 to 1. Ada knows more people who approve, but they are outnumbered 12 to 5. The theory turns on the balance, not on the count of bad influences."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Labeling: what happens next",
+      "teach": [
+        "The last two theories ask why someone breaks a norm. Labeling theory asks what other people's reaction does. Many people break a small norm and carry on as before. But if others start to call someone a troublemaker, they may treat that person differently.",
+        "The person may come to accept the name and act like it. So the label can help to cause the next act, and the one after that."
+      ],
+      "claims": [
+        "lesson.norms_and_deviance.claim.labeling"
+      ],
+      "question": {
+        "id": "lesson.norms_and_deviance.missed_rehearsal",
+        "scenario": "Kai skips one rehearsal. The director calls him unreliable in front of the whole cast. Friends stop inviting him to practice with them. The director gives his part to someone else, and with it the key to the rehearsal room.",
+        "prompt": "Which part does labeling theory explain least well?",
+        "options": {
+          "a": "Why he skipped the rehearsal",
+          "b": "Why friends stopped inviting him",
+          "c": "Why he lost his part in the show",
+          "d": "Why he can't get into the room"
+        },
+        "key": "a",
+        "hint": "Put the events in order. When does the label arrive?",
+        "replies": {
+          "a": "Yes. The label came after he skipped, so it can't be what caused that. Strain or the people around him might explain it. Labeling theory is about what a name sets off.",
+          "b": "Not quite. Had the friends heard the director's judgment before they decided whom to invite?",
+          "c": "Not quite. How might the director's view of Kai affect casting decisions?",
+          "d": "Not quite. The key went with the part. Could a reputation affect who gets to keep that part?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Deviance is breaking a norm. It depends on what people expect, not on whether the act is harmful or illegal.",
+    "Strain: people want what society tells them to want, but the accepted way is closed.",
+    "Differential association: people learn deviance from those close to them, when approval outweighs disapproval.",
+    "Labeling: others' reaction can change how a person sees themselves, and so what they do next.",
+    "Ask when each cause acts. A label can't explain what happened before it was given."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.norms_and_deviance.claim.strain",
+        "lesson.norms_and_deviance.claim.association",
+        "lesson.norms_and_deviance.claim.labeling"
+      ],
+      "question": {
+        "id": "lesson.norms_and_deviance.three_advisers",
+        "scenario": "Many people in a city do electrical work without a license. Three advisers want less of it. The first says: make the license course free. The second says: place beginners with licensed electricians instead of unlicensed relatives. The third says: stop publishing the names of people who are fined.",
+        "prompt": "Which theory is each adviser relying on?",
+        "options": {
+          "a": "First strain, second labeling, third differential association",
+          "b": "First labeling, second strain, third differential association",
+          "c": "First differential association, second strain, third labeling",
+          "d": "First strain, second differential association, third labeling"
+        },
+        "key": "d",
+        "hint": "For each adviser, ask what they think the cause is: a closed route, the company someone keeps, or other people's reaction.",
+        "replies": {
+          "a": "Not quite. Look again at the second adviser. Does their plan change what people are called, or whom they learn from?",
+          "b": "Not quite. You have the third adviser talking about whom people learn from. Read that plan again. What is it trying to protect people from?",
+          "c": "Not quite. Start with the first adviser. A free course doesn't change anyone's company. What does it open up?",
+          "d": "Yes. A free course takes away a cost that blocks an accepted route. A licensed mentor changes whom beginners learn from. Keeping names private makes a label less likely to stick. Each cure follows from where the theory puts the cause."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.norms_and_deviance.claim.relative",
+        "lesson.norms_and_deviance.claim.deviance"
+      ],
+      "question": {
+        "id": "lesson.norms_and_deviance.front_yard_hens",
+        "scenario": "The same street is surveyed twice, 20 years apart. Keeping hens in the front yard was legal both times.",
+        "table": {
+          "columns": [
+            "Finding",
+            "First survey",
+            "Second survey"
+          ],
+          "rows": [
+            [
+              "Homes with hens in the front yard",
+              "12%",
+              "12%"
+            ],
+            [
+              "Neighbors who disapprove of it",
+              "70%",
+              "8%"
+            ]
+          ]
+        },
+        "prompt": "What has happened to keeping hens in the front yard?",
+        "options": {
+          "a": "It is less deviant now, though it is just as common",
+          "b": "It is less deviant now, because fewer people do it",
+          "c": "It is exactly as deviant now, because as many do it",
+          "d": "It was never deviant, because it isn't a crime there"
+        },
+        "key": "a",
+        "hint": "One row is about what people do. The other is about how people respond. Which one decides whether it is deviant?",
+        "replies": {
+          "a": "Yes. The share of homes stays at 12%, but disapproval falls from 70% to 8%. Since deviance depends on the norm, the act can stop being deviant without becoming more common.",
+          "b": "Not quite. Check both parts of that answer. Which row tells you how many people do it, and what happened in that row?",
+          "c": "Not quite. The first row does stay the same. But it counts how common hens are. What do the neighbors make of them now?",
+          "d": "Not quite. It may never have been a crime. But what did most neighbors think in the first survey, and does deviance need a law?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "7b.strain_theory",
+    "7b.differential_association",
+    "7b.labeling_theory",
+    "7b.sanctions"
+  ]
+}

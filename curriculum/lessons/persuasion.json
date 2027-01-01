@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.persuasion",
+  "category": "7C",
+  "topic": "persuasion",
+  "title": "The route is in the listener, not the ad",
+  "minutes": 9,
+  "goal": "Work out which route to persuasion someone is taking from what they do with a message, and predict when strong reasons will matter.",
+  "mix_up": "Sorting messages by what is in them, so that facts are “central” and famous faces are “peripheral”. The route depends on how the person uses them.",
+  "conventions": [
+    "The two routes are ends of a scale. Most people do some of each, so read “central” as “mostly central”."
+  ],
+  "sources": [
+    {
+      "id": "os_psy_12_3",
+      "title": "Psychology 2e, 12.3 Attitudes and Persuasion",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-3-attitudes-and-persuasion"
+    },
+    {
+      "id": "lt_elm",
+      "title": "Persuasion and Critical Thinking, 12.1 Elaboration Likelihood Model (LibreTexts)",
+      "url": "https://socialsci.libretexts.org/Courses/Diablo_Valley_College/Persuasion_and_Critical_Thinking/12:_Persuasive_Theories_-_Elaboration_Likelihood_Model/12.01:_Elaboration_Likelihood_Model"
+    },
+    {
+      "id": "lt_theories",
+      "title": "Persuasion, Critical Thinking, and Writing, 3.3 Theories of Persuasion (LibreTexts)",
+      "url": "https://socialsci.libretexts.org/Courses/Folsom_Lake_College/Persuasion_Critical_Thinking_and_Writing/03:_A_Compendium_of_Persuasion_Theories/3.03:_Theories_of_Persuasion"
+    },
+    {
+      "id": "wp_elm",
+      "title": "Elaboration likelihood model (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Elaboration_likelihood_model"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.persuasion.claim.routes",
+      "text": "In the elaboration likelihood model, people on the central route think through the arguments. People on the peripheral route rely on surface cues and put in little effort.",
+      "sources": [
+        "os_psy_12_3",
+        "lt_theories"
+      ]
+    },
+    {
+      "id": "lesson.persuasion.claim.number",
+      "text": "The sheer number of arguments can work as a surface cue for people who aren't engaged.",
+      "sources": [
+        "lt_theories",
+        "wp_elm"
+      ]
+    },
+    {
+      "id": "lesson.persuasion.claim.roles",
+      "text": "The same feature can be a cue for one person and part of an argument for another, depending on how much they think about it.",
+      "sources": [
+        "wp_elm",
+        "lt_theories"
+      ]
+    },
+    {
+      "id": "lesson.persuasion.claim.both",
+      "text": "The central route needs both motivation and ability to think about the message.",
+      "sources": [
+        "lt_elm",
+        "wp_elm"
+      ]
+    },
+    {
+      "id": "lesson.persuasion.claim.quality",
+      "text": "The strength of the arguments matters more to people who are engaged, and surface cues matter more to people who aren't.",
+      "sources": [
+        "lt_theories",
+        "wp_elm"
+      ]
+    },
+    {
+      "id": "lesson.persuasion.claim.relevance",
+      "text": "People are more motivated to think about a message that affects them.",
+      "sources": [
+        "lt_elm",
+        "wp_elm"
+      ]
+    },
+    {
+      "id": "lesson.persuasion.claim.distraction",
+      "text": "Distraction lowers the ability to think about a message. It can make a weak argument more persuasive and a strong one less so.",
+      "sources": [
+        "wp_elm",
+        "lt_elm"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "concept",
+      "title": "The route is in the listener",
+      "teach": [
+        "The elaboration likelihood model says that a message can persuade in two ways. On the central route, people think through the reasons. On the peripheral route, they go by something on the surface, such as a friendly face or a polished look, and think little.",
+        "It is tempting to sort ads instead: facts are central, famous faces are peripheral. But the route isn't a property of the ad. It is what a person does with it. “Elaboration” just means how much they think."
+      ],
+      "claims": [
+        "lesson.persuasion.claim.routes",
+        "lesson.persuasion.claim.number"
+      ],
+      "question": {
+        "id": "lesson.persuasion.eleven_charts",
+        "prompt": "An ad for a mattress shows eleven charts. Jo glances at it and thinks, “That's a lot of charts. It must be good.” Which route is this for Jo, and why?",
+        "options": {
+          "a": "Central, because the ad is made up of data",
+          "b": "Central, because charts take effort to draw",
+          "c": "Peripheral, because an ad isn't a real argument",
+          "d": "Peripheral, because Jo went by how many there were"
+        },
+        "key": "d",
+        "hint": "What did Jo do with the charts?",
+        "replies": {
+          "a": "Not quite. The ad does offer data. But did Jo use what the data say? Look at the thought that went through Jo's head.",
+          "b": "Not quite. The effort that matters is the viewer's, not the designer's. How hard did Jo think about what the charts show?",
+          "c": "Not quite. An ad can contain real arguments. Which part of this ad did Jo use to decide?",
+          "d": "Yes. Jo never looked at what the charts said. The number of them worked as a surface cue, much as a famous face would. Someone who read the charts and weighed them would be on the central route, with the same ad."
+        }
+      }
+    },
+    {
+      "kind": "worked_example",
+      "title": "One ad, two readers",
+      "teach": [
+        "Because the route is in the listener, one feature can do two jobs. Take a person who recommends a product. Their face or title can be a shortcut: “an expert said so.” Or what they know can be a reason that the listener examines.",
+        "To tell which, look at the thought itself. Does it connect what was said to whether the claim is true?"
+      ],
+      "worked_example": [
+        "An ad for hiking boots shows a park ranger. Two people see it.",
+        "Ana thinks, “I like her smile. Those boots look nice.” She goes by a feeling about the picture. That is the peripheral route.",
+        "Ben thinks, “Rangers walk on wet rock all day. If she chose these, the soles probably grip, and grip is what I need.” He uses the ranger as evidence and tests it. That is the central route.",
+        "It was one ad and one ranger. The thinking made the difference."
+      ],
+      "claims": [
+        "lesson.persuasion.claim.roles",
+        "lesson.persuasion.claim.routes"
+      ],
+      "question": {
+        "id": "lesson.persuasion.pipe_sealant",
+        "prompt": "A plumber's review recommends a pipe sealant. Four readers decide to buy it. Whose thinking shows the central route?",
+        "options": {
+          "a": "“Plumbers know best, so this one will do for me.”",
+          "b": "“He tried it on wet joints, and mine are always wet.”",
+          "c": "“Nearly nine hundred people gave his review a like.”",
+          "d": "“He writes in such a warm way that I trust him.”"
+        },
+        "key": "b",
+        "hint": "Which reader is checking something that the review says against their own problem?",
+        "replies": {
+          "a": "Not quite. A plumber's experience can be a good reason. But this reader stops at the job title. Did they look at anything that he said?",
+          "b": "Yes. This reader took a fact from the review and weighed it against their own need. The same plumber is a shortcut for the reader who only notices his job.",
+          "c": "Not quite. That many people could be right. But the reader is counting likes. What does the review say, and did this reader use it?",
+          "d": "Not quite. A warm style can make people trust a writer. Does it say anything about whether the sealant works?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Wanting to think isn't enough",
+      "teach": [
+        "What decides the route? Two things, and the central route needs both. One is motivation: does the person care enough to think it through? People usually care more when a message affects them. The other is ability: do they have the time, the quiet and the knowledge to follow it?",
+        "If either one is missing, people lean on surface cues."
+      ],
+      "claims": [
+        "lesson.persuasion.claim.both",
+        "lesson.persuasion.claim.relevance"
+      ],
+      "question": {
+        "id": "lesson.persuasion.boiler_brochure",
+        "prompt": "Sol must replace a boiler this week and cares a great deal about choosing well. The brochure is written for engineers, and Sol can't follow it. What will Sol most likely go by?",
+        "options": {
+          "a": "Surface cues, such as how professional the brochure looks",
+          "b": "The reasons in the brochure, because the choice matters so much",
+          "c": "Surface cues, because people who are in a hurry don't care",
+          "d": "The reasons in the brochure, because engineers wrote it well"
+        },
+        "key": "a",
+        "hint": "Check the two conditions one at a time. Does Sol have both?",
+        "replies": {
+          "a": "Yes. Sol has the motivation but not the ability. The reasons may be excellent, but Sol can't weigh what can't be understood. So caring a lot doesn't guarantee the central route.",
+          "b": "Not quite. Sol does want to weigh the reasons. But read what happens when Sol opens the brochure. What is missing?",
+          "c": "Not quite. Does the story say that Sol doesn't care? Read the first sentence again.",
+          "d": "Not quite. The reasons may well be good ones. But who has to understand them for the central route to work?"
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "Test the route by changing the reasons",
+      "teach": [
+        "You can't see which route people took. But you can find out. Show one group a message with strong reasons, and a similar group the same message with weak ones.",
+        "If people are thinking, that swap should matter a lot, because careful thought shows up the flaws in weak reasons and the force of strong ones. If they aren't, it should hardly matter."
+      ],
+      "claims": [
+        "lesson.persuasion.claim.quality",
+        "lesson.persuasion.claim.routes"
+      ],
+      "question": {
+        "id": "lesson.persuasion.town_and_visitors",
+        "scenario": "People read a leaflet in favor of a new bridge toll. Some get strong reasons, and some get weak ones. They rate the toll from 0 (bad idea) to 10 (good idea). Residents cross the bridge daily. Visitors will leave tomorrow.",
+        "table": {
+          "columns": [
+            "Readers",
+            "Strong reasons",
+            "Weak reasons"
+          ],
+          "rows": [
+            [
+              "Residents",
+              "7.6",
+              "3.1"
+            ],
+            [
+              "Visitors",
+              "6.0",
+              "5.7"
+            ]
+          ]
+        },
+        "prompt": "What do the ratings suggest?",
+        "options": {
+          "a": "The visitors weighed the reasons more than the residents did",
+          "b": "Neither group weighed the reasons, because all ratings are above 3",
+          "c": "The residents weighed the reasons more than the visitors did",
+          "d": "Both groups weighed the reasons, because strong ones always win"
+        },
+        "key": "c",
+        "hint": "For each group, work out how far the rating moves when the reasons change.",
+        "replies": {
+          "a": "Not quite. The visitors' rating for weak reasons is the higher one. But the test is how far a rating moves between the two columns. Which group moves more?",
+          "b": "Not quite. How high a rating is doesn't tell you the route. What happens to each group's rating when the reasons get weaker?",
+          "c": "Yes. The residents drop from 7.6 to 3.1, a fall of 4.5. The visitors drop from 6.0 to 5.7, only 0.3. The bridge affects the residents, so they have more cause to think it through.",
+          "d": "Not quite. Strong reasons did score higher in both groups. But compare the sizes of the two drops. Are they alike?"
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Central means thinking through the reasons. Peripheral means going by surface cues. It is the person who does one or the other.",
+    "The same chart or expert can be a shortcut for one reader and evidence for another.",
+    "The central route needs both motivation and ability. Without either one, surface cues take over.",
+    "To find the route, change the strength of the reasons and see whether opinions move."
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.persuasion.claim.distraction",
+        "lesson.persuasion.claim.both"
+      ],
+      "question": {
+        "id": "lesson.persuasion.beeps_and_strong_reasons",
+        "prompt": "Listeners who care about a topic hear a speech that gives strong reasons. Half of them must also count beeps. They can still hear the speech, but the counting takes up much of their attention. Who is likely to end up more persuaded, and why?",
+        "options": {
+          "a": "The half counting beeps, because they can't look for flaws as easily",
+          "b": "The half without beeps, because they can think the reasons through",
+          "c": "The half counting beeps, because extra effort makes people think harder",
+          "d": "The half without beeps, because caring about a topic makes people agree"
+        },
+        "key": "b",
+        "hint": "What does counting take away? And what do strong reasons need from a listener?",
+        "replies": {
+          "a": "Not quite. Counting does make flaws harder to spot. But how many flaws would a careful listener find in strong reasons?",
+          "b": "Yes. Both halves want to think, but counting takes away some of the ability. Without beeps, people can weigh the reasons, and strong reasons hold up when they are weighed.",
+          "c": "Not quite. They do put in effort, but where does it go? What is left over for the speech?",
+          "d": "Not quite. Both halves care about the topic. So what differs between them, and what does it do to their thinking?"
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.persuasion.claim.relevance",
+        "lesson.persuasion.claim.quality"
+      ],
+      "question": {
+        "id": "lesson.persuasion.two_groups_one_leaflet",
+        "scenario": "Two similar groups each read the same leaflet once. It is plain and unsigned, and gives strong reasons for changing some bus routes. Only the second group is told first that the plan covers their own street. Far more people in that group change their minds.",
+        "prompt": "Why did the same leaflet change more minds in the second group?",
+        "options": {
+          "a": "They had more reason to weigh its arguments, and the arguments were sound",
+          "b": "They had seen it so many times that it had begun to feel familiar",
+          "c": "They noticed its design, which the first group had overlooked",
+          "d": "They had less time to think, so they relied on the leaflet's looks"
+        },
+        "key": "a",
+        "hint": "What did only one of the groups know, and what would that make them do?",
+        "replies": {
+          "a": "Yes. The plan affected their own street, so they were motivated to think it through, and the strong reasons could do their work. The first group had less cause to look closely.",
+          "b": "Not quite. Familiar things can grow on people. But how many times did each group read it?",
+          "c": "Not quite. Both groups saw the same plain design. Is there anything in it that would win people over?",
+          "d": "Not quite. Nothing says that they had less time. And what would they have found in this leaflet's looks?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "7c.central_vs_peripheral",
+    "7c.foot_in_the_door"
+  ]
+}

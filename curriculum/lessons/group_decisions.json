@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "lesson.group_decisions",
+  "category": "7B",
+  "topic": "group_decisions",
+  "title": "Did they agree, or did they just go quiet?",
+  "minutes": 9,
+  "goal": "Tell group polarization from groupthink by asking how the group got there, and choose a remedy that fits the cause.",
+  "mix_up": "Using “groupthink” for any group that ends up sure of itself. Polarization comes from what members say. Groupthink comes from what they keep back.",
+  "conventions": [
+    "Polarization has more than one cause. Members may also take a stronger position to be liked by the group. This lesson uses the exchange of reasons.",
+    "The two can happen in the same meeting. The questions here are about cases where one of them stands out."
+  ],
+  "sources": [
+    {
+      "id": "os_psy_12_4",
+      "title": "Psychology 2e, 12.4 Conformity, Compliance, and Obedience",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-4-conformity-compliance-and-obedience"
+    },
+    {
+      "id": "lt_group",
+      "title": "Principles of Social Psychology, 11.2 Group Process (LibreTexts)",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Psychology/Social_Psychology_and_Personality/Principles_of_Social_Psychology/11:_Working_Groups-_Performance_and_Decision_Making/11.02:_Group_Process_-_The_Pluses_and_Minuses_of_Working_Together"
+    },
+    {
+      "id": "wp_polar",
+      "title": "Group polarization (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Group_polarization"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lesson.group_decisions.claim.polarization",
+      "text": "After a group talks, the view that it already leaned toward usually becomes stronger.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "lesson.group_decisions.claim.arguments",
+      "text": "One explanation is that members who lean the same way mostly bring arguments for that side, so each of them hears new reasons to go further.",
+      "sources": [
+        "lt_group",
+        "wp_polar"
+      ]
+    },
+    {
+      "id": "lesson.group_decisions.claim.conditions",
+      "text": "A shared leaning and discussion together push a group's average further the same way. That isn't expected in an evenly mixed group.",
+      "sources": [
+        "os_psy_12_4",
+        "lt_group"
+      ]
+    },
+    {
+      "id": "lesson.group_decisions.claim.groupthink",
+      "text": "In groupthink, members of a close group protect its harmony and go along with what they believe is the shared view.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "lesson.group_decisions.claim.silence",
+      "text": "Members hold back information and doubts, so the group seems to agree more than it does.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    },
+    {
+      "id": "lesson.group_decisions.claim.private",
+      "text": "Voting in private and seeking outside opinions are ways to avoid groupthink.",
+      "sources": [
+        "os_psy_12_4"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "kind": "worked_example",
+      "title": "Talking piles up reasons on one side",
+      "teach": [
+        "You might expect a discussion to pull people toward the middle. When most members already lean the same way, it usually does the opposite, and their view gets stronger. This is group polarization.",
+        "One explanation is simple. People who lean one way mostly know reasons for that side. When they talk, those reasons pile up, and each member hears some new ones."
+      ],
+      "worked_example": [
+        "Three friends lean toward buying a used boat together. Each knows two reasons for it, all different. All three know the same one reason against it.",
+        "Before they talk, each friend knows 2 reasons for and 1 against.",
+        "After they talk, each has heard 3 × 2 = 6 reasons for. The reason against is the same one, so it is still 1.",
+        "Nobody lied or pushed. Yet each friend now has a much more one-sided list, and is likely to feel more sure."
+      ],
+      "claims": [
+        "lesson.group_decisions.claim.polarization",
+        "lesson.group_decisions.claim.arguments"
+      ],
+      "question": {
+        "id": "lesson.group_decisions.count_the_reasons",
+        "prompt": "Four students are against a new timetable. They share one reason against it. Each also knows two more reasons against it that nobody else knows. All four know the same single reason for it. After they share everything, how many different reasons does each student know?",
+        "options": {
+          "a": "3 reasons against, 1 reason for",
+          "b": "12 reasons against, 4 reasons for",
+          "c": "9 reasons against, 1 reason for",
+          "d": "8 reasons against, 1 reason for"
+        },
+        "key": "c",
+        "hint": "Count different reasons, so a reason that several people know counts once. Do the two sides separately.",
+        "replies": {
+          "a": "Not quite. That is what each student knew before the talk. What do the other three add?",
+          "b": "Not quite. You added up everything that was said, repeats included. But hearing the same reason four times doesn't make it four reasons. Which ones are shared?",
+          "c": "Yes. The reasons that only one student knows come to 4 × 2 = 8. The shared one makes 9. The reason for it is the same for everyone, so it stays at 1. Each student went from 3 against 1 to 9 against 1.",
+          "d": "Not quite. Which kinds of reasons did you count against the plan? Go through what one student knew at the start."
+        }
+      }
+    },
+    {
+      "kind": "data",
+      "title": "When reasons pile up on one side",
+      "teach": [
+        "If that explanation is right, it tells you when a group's view should move and when it should stay where it is. Think about what has to happen for reasons to pile up. Somebody has to say them. And they have to fall mostly on one side.",
+        "Here is a small study that puts this to the test."
+      ],
+      "claims": [
+        "lesson.group_decisions.claim.conditions",
+        "lesson.group_decisions.claim.arguments"
+      ],
+      "question": {
+        "id": "lesson.group_decisions.silent_half_hour",
+        "scenario": "Groups rate a plan to pay for a town fireworks show, from 1 (strongly against) to 9 (strongly for). They rate it alone, spend half an hour as shown, then rate it alone again.",
+        "table": {
+          "columns": [
+            "Group",
+            "Half an hour of",
+            "Average before",
+            "Average after"
+          ],
+          "rows": [
+            [
+              "All near 6",
+              "Sitting in silence",
+              "6.1",
+              "6.2"
+            ],
+            [
+              "All near 6",
+              "Talking",
+              "6.1",
+              "7.8"
+            ],
+            [
+              "Half near 3, half near 7",
+              "Talking",
+              "5.0",
+              "5.1"
+            ]
+          ]
+        },
+        "prompt": "What do the three rows show about the average rating?",
+        "options": {
+          "a": "It moves further when people with a shared lean talk",
+          "b": "It moves further whenever a group of people talks",
+          "c": "It moves further when people get time to think alone",
+          "d": "It moves back toward 5 when people talk things over"
+        },
+        "key": "a",
+        "hint": "Compare the first two rows, then the second and the third. What differs in each pair?",
+        "replies": {
+          "a": "Yes. The like-minded group that talked moved by 1.7. The other two averages moved by only 0.1. That fits the idea that one-sided talk does the work. An average can hide members who moved in opposite directions, so it isn't the whole story.",
+          "b": "Not quite. That fits the second row. But the people in the third row talked for just as long. What happened to their average, and how did they differ at the start?",
+          "c": "Not quite. The first row tests this. Those people had half an hour to think and no talk. How far did their average move?",
+          "d": "Not quite. Many people expect that. Look at the second row, where the average began above 5. Which way did it go?"
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Groupthink works through silence",
+      "teach": [
+        "Groupthink can look the same from outside: a group ends up firmly behind one plan. But it gets there in a different way. In a close group, keeping the peace can matter more than getting it right. So people who have doubts keep them to themselves.",
+        "Polarization comes from what people say. Groupthink comes from what they don't say."
+      ],
+      "claims": [
+        "lesson.group_decisions.claim.groupthink",
+        "lesson.group_decisions.claim.silence"
+      ],
+      "question": {
+        "id": "lesson.group_decisions.five_partners",
+        "prompt": "Five close friends run a theater. Asked separately, exactly three doubt the next play will sell. At the meeting the plan passes without a word of dissent. Which false impression is each doubter most likely to take away?",
+        "options": {
+          "a": "That most of the others doubt the play too",
+          "b": "That the meeting dealt with everyone's doubts",
+          "c": "That the others kept quiet to be polite",
+          "d": "That they were the only one with doubts"
+        },
+        "key": "d",
+        "hint": "Stand where one of the doubters stands. What did they see and hear from the other four?",
+        "replies": {
+          "a": "Not quite. Two of the other four have doubts, so that would be false. But what in the meeting would give a doubter this idea?",
+          "b": "Not quite. No doubts came up, so nothing was said to deal with them. What did each doubter notice about the others?",
+          "c": "Not quite. It is possible to keep quiet for that reason. But did any of them hear the others say why they were silent?",
+          "d": "Yes. Each doubter sees four people raise no objection and takes that for agreement. So the group looks more united than it is. That makes the next person even less likely to speak up."
+        }
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Have people changed their minds?",
+      "teach": [
+        "Here is a way to tell the two apart. Imagine asking each member, alone and in confidence, what they think now.",
+        "After polarization, they mean it. They heard more reasons, and their own view moved. In groupthink, some would tell you something that they didn't tell the group. What they say in the room and what they think don't match."
+      ],
+      "claims": [
+        "lesson.group_decisions.claim.groupthink",
+        "lesson.group_decisions.claim.silence",
+        "lesson.group_decisions.claim.polarization",
+        "lesson.group_decisions.claim.private"
+      ],
+      "question": {
+        "id": "lesson.group_decisions.secret_ballot",
+        "prompt": "Two clubs each vote 10 to 0, by show of hands, to sell their building. In club A, discussion won everyone over. In club B, several members oppose it but went along to keep the peace. Both vote again in secret. What should happen to the 10 to 0 result?",
+        "options": {
+          "a": "The result changes in club A and stays the same in club B",
+          "b": "The result stays the same in club A and changes in club B",
+          "c": "The result changes in both, because nobody is watching now",
+          "d": "The result stays the same in both, because all have agreed"
+        },
+        "key": "b",
+        "hint": "A secret ballot shows what people think. In which club is that different from what they showed?",
+        "replies": {
+          "a": "Not quite. For each club, compare the reason people raised their hands with the reason they'd vote in private.",
+          "b": "Yes. In club A the raised hands were honest, so secrecy has nothing to reveal. In club B, hidden opponents can now vote no, though the sale might still pass. A private vote helps against groupthink and does little about polarization.",
+          "c": "Not quite. Secrecy lets people say what they really think. But that only changes a vote if it differs from what they showed before. Is that so in both clubs?",
+          "d": "Not quite. All the hands did go up. But a raised hand isn't always an opinion. Read what each club's members think."
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Polarization: people with a shared lean talk, hear more reasons for their side, and really do go further.",
+    "It takes a shared lean as well as a talk. A mixed group hears reasons on both sides, so its average may hardly move.",
+    "Groupthink: people in a close group hide doubts to keep the peace, so the group looks more united than it is.",
+    "To tell them apart, ask what each person thinks in private. Has their view really moved, or are they hiding it?"
+  ],
+  "transfer": [
+    {
+      "claims": [
+        "lesson.group_decisions.claim.arguments",
+        "lesson.group_decisions.claim.conditions",
+        "lesson.group_decisions.claim.private"
+      ],
+      "question": {
+        "id": "lesson.group_decisions.one_sided_evening",
+        "prompt": "A gardening club mildly favors removing an old tree. Members speak openly, and nobody hides a doubt. They know mostly reasons to remove it. The chair worries that the evening's talk will push them further without good cause. Which step would do the most to prevent that?",
+        "options": {
+          "a": "Hold the final vote by secret ballot, so that people can be honest",
+          "b": "Give members an extra hour to go on sharing their own reasons",
+          "c": "Ask the chair to leave, so that nobody feels any pressure",
+          "d": "Have each member look up and present a reason to keep the tree"
+        },
+        "key": "d",
+        "hint": "First decide what is pushing this group. Is it silence, or is it what they hear?",
+        "replies": {
+          "a": "Not quite. That helps when people hide what they think. Here they speak openly, so a secret vote would show the same opinions. What makes those opinions shift?",
+          "b": "Not quite. More time sounds careful. But which reasons would fill that hour, if members mostly know one side?",
+          "c": "Not quite. That could help if people were afraid to disagree with the chair. But the members already speak openly. What else could push their view further?",
+          "d": "Yes. The push comes from hearing mostly one side. Adding reasons for the other side makes the pile less lopsided. The cure fits the cause: silence needs a safe way to speak, and one-sided talk needs the other side."
+        }
+      }
+    },
+    {
+      "claims": [
+        "lesson.group_decisions.claim.silence",
+        "lesson.group_decisions.claim.private",
+        "lesson.group_decisions.claim.groupthink"
+      ],
+      "question": {
+        "id": "lesson.group_decisions.any_objections",
+        "prompt": "A close-knit team of researchers is about to choose a field site. The leader asks, “Does anyone disagree?” Nobody speaks. The leader wants to know whether the silence means that they agree. What should the leader do next?",
+        "options": {
+          "a": "Ask each of them to write down any doubts, without signing",
+          "b": "Ask the same question once more, and wait longer for an answer",
+          "c": "Go around the table and have each of them say yes or no aloud",
+          "d": "Point out that nobody has objected, and ask if that is right"
+        },
+        "key": "a",
+        "hint": "If someone did have a doubt, what would stop them from saying so? Which step takes that away?",
+        "replies": {
+          "a": "Yes. An unsigned note lets a doubt come out without anyone having to break the peace. It can also show a doubter that others have doubts as well. Silence alone can't tell you whether people agree.",
+          "b": "Not quite. More time helps people who need to think. But someone who is keeping the peace would still have to object in front of everyone. What would make it safe?",
+          "c": "Not quite. This does make everyone answer. But they answer in front of the friends whom they don't want to upset. What would a doubter say?",
+          "d": "Not quite. That tells a doubter that everyone else agrees. Would it make them more likely to speak, or less?"
+        }
+      }
+    }
+  ],
+  "next_cards": [
+    "7b.groupthink",
+    "7b.group_polarization"
+  ]
+}
