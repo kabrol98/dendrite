@@ -1116,7 +1116,7 @@
       "id": "2b.q.three_hundred_nuclei",
       "topic": "cell_theory",
       "subtopic": "Cells come from cells",
-      "prompt": "A muscle fiber is one very long cell with about 300 nuclei, and it never divides. It formed in the embryo when about 300 small cells joined together. A student says that it breaks the rule that new cells come from existing cells. What is the best reply?",
+      "prompt": "A muscle fiber is one very long cell with about 300 nuclei, and it never divides. It formed as about 300 small cells joined together, some of them before birth and some later. A student says that it breaks the rule that new cells come from existing cells. What is the best reply?",
       "options": {
         "a": "It fits the rule, because it came from cells that already existed",
         "b": "It breaks the rule, because no cell divided to form it",
@@ -1135,7 +1135,7 @@
       "id": "2b.q.thinner_than_the_limit",
       "topic": "cell_theory",
       "subtopic": "Magnification and resolution",
-      "prompt": "A light microscope can separate points that are 200 nm apart. A bacterium’s flagellum is only 20 nm thick. When one flagellum is filled with a glowing dye, it shows up in this microscope as a thin, bright line. How wide will the line look, and why?",
+      "prompt": "A light microscope can separate points that are 200 nm apart. A bacterium’s flagellum is only 20 nm thick. When one flagellum is labeled along its length with a glowing dye, it shows up in this microscope as a thin, bright line. How wide will the line look, and why?",
       "options": {
         "a": "About 20 nm, because a bright object is always seen at its true size",
         "b": "About 2,000 nm, because the dye makes the flagellum swell",
@@ -1182,7 +1182,7 @@
         "d": "25 µm"
       },
       "key": "b",
-      "hint": "Which of the two, the label or the scale bar, was enlarged along with the picture? Use that one.",
+      "hint": "The whole picture was enlarged. Which still gives the true scale afterward: a printed number of times, or a length drawn in the picture?",
       "explanation": "On the screen, 50 mm stands for 10 µm, so 25 mm stands for 5 µm. The scale bar grew with the picture, so it still tells the truth. The label doesn’t: the screen image is enlarged 50 mm ÷ 10 µm = 5,000 times. Dividing 25 mm by 2,000 gives 12.5 µm, which is too large because it ignores the second enlargement.",
       "sources": [
         "os_bio_4_1"
@@ -1256,7 +1256,7 @@
         "d": "They keep the chromosome away from the light"
       },
       "key": "c",
-      "hint": "In a plant cell, the light-capturing proteins sit in membranes. Where could they sit in a cell that has no such organelle?",
+      "hint": "What does folding do to the amount of membrane in a cell? Ask why that would matter most when there is little light.",
       "explanation": "Capturing light needs proteins set in a membrane. In this cell they are in the plasma membrane and its folds, so more folds make room for more of them. That helps most when light is scarce. A cell without chloroplasts can still do this work, because it has the molecules for it. Bacteria don’t build chloroplasts, and a wall isn’t made of membrane.",
       "sources": [
         "os_bio_22_2",
@@ -1289,14 +1289,14 @@
       "subtopic": "Capsules",
       "prompt": "Two strains of one bacterium have the same cell wall but capsules made of different sugars. Mice are given a vaccine made from the capsule of strain 1. They survive infection with strain 1 but not with strain 2. When strain 2 is replaced by a mutant of it that has no capsule, even unvaccinated mice survive. What do these results show?",
       "options": {
-        "a": "The antibodies fit only capsule 1, and capsule 2 protects its strain",
-        "b": "The antibodies fit both capsules, but strain 2 has a stronger wall",
-        "c": "The antibodies enter the cells, and capsule 2 is too thin to stop them",
-        "d": "The antibodies bind the cell wall, which only strain 1 has"
+        "a": "The vaccine protects against capsule 1 only, and capsule 2 helps strain 2 kill",
+        "b": "The vaccine protects against both capsules, but strain 2 has a stronger wall",
+        "c": "The vaccine protects from inside the bacteria, and capsule 2 is too thin to stop it",
+        "d": "The vaccine protects against the cell wall, which only strain 1 has"
       },
       "key": "a",
-      "hint": "Use the two results separately. What does the vaccine recognize, and what does the mutant show about strain 2’s capsule?",
-      "explanation": "The vaccine gave antibodies against the sugars of capsule 1. Strain 2 has other sugars on its surface, so those antibodies don’t bind to it. The mutant shows that strain 2 depends on its capsule to escape the body’s defenses, since without it even unprotected mice clear the infection. The walls are the same in both strains, so a difference in the wall can’t explain the results.",
+      "hint": "Compare vaccinated mice across the two strains first. Then ask what changes when strain 2 loses its capsule.",
+      "explanation": "Vaccinated mice survive strain 1 but not strain 2, and the strains differ in the sugars of their capsules. So protection seems to depend on the kind of capsule. Strain 2 without its capsule no longer kills even unvaccinated mice, so the capsule helps it cause deadly disease. The walls are the same in both strains, so the wall can’t explain the results. The likely reason is that antibodies to capsule 1 fit capsule 2 poorly, but this test didn’t measure binding.",
       "sources": [
         "os_bio_22_2",
         "wp_capsule"
@@ -1325,16 +1325,16 @@
       "id": "2b.q.two_ways_to_count",
       "topic": "bacterial_growth",
       "subtopic": "Growth phases",
-      "prompt": "An old culture is counted in two ways. Under a microscope, the number of cells stays at 1 billion per mL from day 3 to day 8. When samples are spread on plates, the number that form colonies falls from 1 billion to 10 million per mL. What is happening?",
+      "prompt": "An old culture is counted in two ways. Under a microscope, the number of cells stays at 1 billion per mL from day 3 to day 8. When samples are spread on plates, the number that form colonies falls from 1 billion to 10 million per mL. What do the two counts show?",
       "options": {
         "a": "Cells are bursting, so they can be seen but can no longer be counted",
-        "b": "Most of the cells are dying, but dead cells still show under the microscope",
+        "b": "Most cells can no longer form colonies, but they still show under the microscope",
         "c": "Cells are dying and being replaced at equal rates, so both counts are right",
-        "d": "Most of the cells are dividing, but new cells are too small to form colonies"
+        "d": "Most cells are dividing, but the new cells are too small to form colonies"
       },
       "key": "b",
       "hint": "What must a cell be able to do to be counted on a plate? Is that also needed under a microscope?",
-      "explanation": "A colony forms only if a cell is alive and can keep dividing. A microscope count includes every whole cell, living or dead. So here 99% of the cells have lost the ability to grow, while their bodies remain. If deaths were matched by new cells, the plate count would stay level too. If cells were bursting, the microscope count would fall.",
+      "explanation": "A colony forms only if a cell can keep dividing on the plate. A microscope count includes every whole cell, whether or not it can divide. Only 10 million of the 1 billion cells, or 1%, still form colonies on day 8. Many of the others are probably dead, though some could be alive but unable to grow on these plates. If deaths were matched by new cells, the plate count would stay level too. If cells were bursting, the microscope count would fall.",
       "sources": [
         "os_bio_10_5",
         "wp_bacterial_growth",
@@ -1354,7 +1354,7 @@
       },
       "key": "b",
       "hint": "If the survivors had passed on resistance, how would the second test have turned out?",
-      "explanation": "If the survivors had carried a resistance gene, nearly all of their descendants would have lived through the second dose. Instead, the new culture was as sensitive as the first. So the survivors had the same genes as the rest but were in a temporary state, growing very little, in which the drug did little harm. Surviving a drug isn’t proof of resistance. Resistance is inherited.",
+      "explanation": "If the survivors had carried a resistance gene, most of their descendants would have lived through the second dose. Instead, the same tiny share survived. So survival wasn’t inherited, which fits a temporary state. Cells that are resting when the drug arrives can live through it, because many drugs act best on growing cells. Later they grow into a culture that is as sensitive as before. Surviving a drug once isn’t proof of resistance.",
       "sources": [
         "os_bio_22_4",
         "wp_persister"
@@ -1430,7 +1430,7 @@
       },
       "key": "c",
       "hint": "Multiply the number of cells by the chance for each cell. What does an answer much smaller than one mean?",
-      "explanation": "For patient 1, 1 million ÷ 100 million = 0.01, so there is about a 1% chance of even one resistant cell. For patient 2, 10 billion ÷ 100 million = 100 resistant cells, ready to multiply when the others die. These mutations arise by chance before the drug is used. The drug then selects the cells that have them. So a large infection is more likely to hold resistant cells from the start.",
+      "explanation": "For patient 1, 1 million ÷ 100 million = 0.01 resistant cells on average, so the chance of even one is about 1% at most. For patient 2, 10 billion ÷ 100 million = 100 resistant cells on average, ready to multiply when the others die. These mutations arise by chance before the drug is used. The drug then selects the cells that have them. So a large infection is more likely to hold resistant cells from the start.",
       "sources": [
         "os_bio_22_4",
         "os_bio_22_2"
@@ -1488,7 +1488,7 @@
       },
       "key": "b",
       "hint": "Mark where the matching DNA starts and stops. What does a sharp edge between “same” and “different” tell you?",
-      "explanation": "The match covers the gene and the stretches beside it, and then it stops. That is what you would see if this whole piece had jumped into three different places, as a transposon does. If one plasmid had carried it into all three, the DNA farther out should match as well. Separate mutations wouldn’t give identical sequences of this length, and bacteria that inherited it from an ancestor should have it in the same surroundings.",
+      "explanation": "The match covers the gene and the stretches beside it, and then it stops. This suggests that the whole block moved together into different places, as a transposon does. If one plasmid had simply been passed to all three, the DNA farther out should match as well. Separate mutations are very unlikely to give identical sequences of this length, and a gene inherited from a shared ancestor would usually sit in similar surroundings. The data don’t show how the block got into each cell.",
       "sources": [
         "os_bio_13_2",
         "os_bio_20_3",
@@ -1528,7 +1528,7 @@
       },
       "key": "b",
       "hint": "The new DNA does get in. What keeps the resident phage quiet, and could the same thing act on a newcomer?",
-      "explanation": "Phage DNA stays quiet in the chromosome because one of its genes makes a repressor, which keeps the genes for new phages turned off. This protein moves freely in the cell, so it binds to matching sites on incoming DNA of the same phage as well. Removed receptors can’t be the reason, because the new phages attached and injected their DNA. The cells also divide normally, so their chromosome is being copied.",
+      "explanation": "Phage DNA stays quiet in the chromosome because one of its genes makes a repressor, which keeps the genes for new phages turned off. This protein moves freely in the cell, so it binds to matching sites on incoming DNA of the same phage as well. Removed receptors can’t be the reason, because the new phages attached and injected their DNA. A chromosome that couldn’t be copied would harm the cells, and they aren’t harmed.",
       "sources": [
         "os_bio_21_2",
         "os_bio_16_2",
@@ -1585,7 +1585,7 @@
       },
       "key": "d",
       "hint": "Look at the whole genome of each strain. Which pattern would copying errors make, and which would a mixed infection make?",
-      "explanation": "Copying errors change a few positions at a time, which fits strain 1. In strain 2, one whole protein is replaced by a bird version while the rest is nearly unchanged. That fits a cell infected by both viruses, where a new virus picked up one segment from the bird strain. Hundreds of mutations in one gene wouldn’t happen to match a bird virus. People have little immunity to such a swapped protein.",
+      "explanation": "Copying errors change a few positions at a time, which fits strain 1. In strain 2, one whole protein is replaced by a bird version while the rest is nearly unchanged. That fits a cell infected by both viruses, where a new virus picked up one segment from the bird strain. Hundreds of separate mutations in one gene would be very unlikely to end up matching a bird virus.",
       "sources": [
         "os_bio_21_3",
         "wp_antigenic_shift"

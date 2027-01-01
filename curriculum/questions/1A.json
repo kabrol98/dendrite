@@ -1096,8 +1096,8 @@
         "d": "9.7"
       },
       "key": "d",
-      "hint": "Each proton uses up one hydroxide. How many millimoles does it take to finish one group before the next begins?",
-      "explanation": "Each molecule has three protons to give, and they leave in order of pKa. The first 10 mmol of base takes the first proton from every molecule, and the next 10 mmol takes the second. The last 5 mmol takes the third proton from half of the molecules. A group is half deprotonated when pH equals its pKa, so the pH is about 9.7. A pH of 4.3 would come after only 15 mmol.",
+      "hint": "How many millimoles of base are there for each millimole of glutamic acid? Match that number to a stage of the titration.",
+      "explanation": "There are 25 mmol of base for 10 mmol of glutamic acid, or 2.5 for each molecule on average. The first 20 mmol accounts for the protons of the two carboxyl groups. That leaves 5 mmol, which takes the amino proton from half of the molecules. When the two forms are equally common, pH equals the pKa, so the pH is about 9.7. A pH of 4.3 would come after only 15 mmol.",
       "sources": [
         "os_org_26_2"
       ]
@@ -1106,7 +1106,7 @@
       "id": "1a.q.ring_at_two_ph_values",
       "topic": "amino_acids",
       "subtopic": "Charge and pH",
-      "prompt": "The two ends of a peptide chain are joined to each other by a new peptide bond, which makes a ring. The side chains don’t change. In the chain, the end groups had pKa values of about 3 and 8. How does the ring’s net charge compare with the chain’s?",
+      "prompt": "The two ends of a peptide chain are joined to each other by a new peptide bond, which makes a ring. The side chains don’t change. In the chain, the end groups had pKa values of about 3 and 8. Give each end group the charge of its more common form at each pH. How does the ring’s net charge compare with the chain’s?",
       "options": {
         "a": "The same at pH 7, but 1 lower at pH 12",
         "b": "1 lower at pH 7, but the same at pH 12",
@@ -1134,7 +1134,7 @@
       },
       "key": "b",
       "hint": "Start with every proton in place and find the total charge. How many protons must leave to reach zero?",
-      "explanation": "With every proton on, the two nitrogens make the dipeptide +2. Losing the protons at pKa 3.2 and 4.0 brings it to 0, and losing the next, at 8.0, takes it to −1. The neutral form lies between 4.0 and 8.0, so the isoelectric point is 6.0. Averaging the two lowest values (3.6) is a shortcut for an acidic amino acid, and averaging the two highest (9.3) is one for a basic amino acid. This dipeptide has one of each.",
+      "explanation": "With every proton on, the amino end and the lysine side chain make the dipeptide +2. The nitrogen in the peptide bond carries no charge. Losing the protons at pKa 3.2 and 4.0 brings the total to 0, and losing the next, at 8.0, takes it to −1. The neutral form lies between 4.0 and 8.0, so the isoelectric point is 6.0. Averaging the two lowest values (3.6) suits an acidic amino acid, and averaging the two highest (9.3) suits a basic one. This dipeptide has one of each.",
       "sources": [
         "os_org_26_2"
       ]
@@ -1220,7 +1220,7 @@
       "id": "1a.q.two_dead_enzymes_revive",
       "topic": "protein_structure",
       "subtopic": "Levels of structure",
-      "prompt": "An enzyme works only as a pair of identical chains. Mutant 1, with one amino acid changed, is inactive. So is mutant 2, which has a different amino acid changed. Both still form pairs. The two are mixed, gently separated into single chains and allowed to pair up again, and some activity appears. What best explains this?",
+      "prompt": "An enzyme works only when two chains pair up, and the two are normally identical. Mutant 1, with one amino acid changed, is inactive. So is mutant 2, which has a different amino acid changed. Both still form pairs. The two are mixed, gently separated into single chains and allowed to pair up again, and some activity appears. What best explains this?",
       "options": {
         "a": "Each active site uses parts of both chains, so mixed pairs have one complete site",
         "b": "Each pair becomes one longer chain, which has two copies of every amino acid",
@@ -1229,7 +1229,7 @@
       },
       "key": "a",
       "hint": "Some of the new pairs have one chain of each kind. What could such a pair have that neither original pair did?",
-      "explanation": "When the chains pair up again, some pairs have one chain from each mutant. Suppose the active site lies where the chains meet and needs one amino acid from each. Then a mixed pair can build one site from two undamaged parts, which a pair of identical mutants can’t do. Separating and mixing chains changes only the quaternary structure. It can’t alter a sequence or join chains with peptide bonds.",
+      "explanation": "When the chains pair up again, some pairs have one chain from each mutant. Suppose each active site needs amino acid X from one chain and Y from the other. Mutant 1 has lost X, and mutant 2 has lost Y. In a mixed pair, one site can take X from mutant 2 and Y from mutant 1, so it works. The pair’s other site has both faults and stays dead. No sequence had to change, and no chains were joined by peptide bonds.",
       "sources": [
         "os_bio_3_4",
         "os_bio_6_5"
@@ -1342,7 +1342,7 @@
       },
       "key": "d",
       "hint": "Two things were measured. Which one changed, and which one didn’t?",
-      "explanation": "Binding is normal, so the substrate fits well enough without the shape change. The reaction is what suffers, so the shift must help with the step after binding, such as bringing the right groups up to the substrate. This is the idea behind induced fit. If the empty site were already a perfect match, holding it still would do no harm.",
+      "explanation": "The mutant binds its substrate normally, so holding on to the substrate doesn’t depend on the shape change. The reaction is what suffers, so the shift must help with the step after binding, such as bringing the right groups up to the substrate. This is the idea behind induced fit. An enzyme can bind its substrate tightly and still be slow if those groups aren’t in place.",
       "sources": [
         "os_bio_6_5",
         "os_org_26_10"
@@ -1429,7 +1429,7 @@
       "id": "1a.q.displaced_label",
       "topic": "nonenzymatic_proteins",
       "subtopic": "Competitive binding",
-      "prompt": "A lab mixes a fixed amount of a labeled hormone with a small, fixed amount of antibody to it. When a patient’s blood is added, unlabeled hormone in the blood competes for the same sites. The antibody ends up holding 80% of the original label with patient 1’s blood and 30% with patient 2’s. What do the results show?",
+      "prompt": "A lab mixes a fixed amount of a labeled hormone with a small, fixed amount of antibody to it. Blood samples of equal volume are then added, and any unlabeled hormone in them competes for the same sites. Compared with a control that has no hormone in the blood, the antibody holds 80% as much label with patient 1’s blood and 30% as much with patient 2’s. What do the results show?",
       "options": {
         "a": "Patient 1 has more of the hormone than patient 2",
         "b": "Patient 1 has hormone that binds the antibody more tightly",
@@ -1474,7 +1474,7 @@
       },
       "key": "b",
       "hint": "P leads when there is little drug, and Q leads when there is a lot. Put each level into the rate equation for both.",
-      "explanation": "The half-rate levels are the Km values, and each rate is Vmax × [S] ÷ (Km + [S]). At 8 mM, P runs at 40 × 8 ÷ 10 = 32 units and Q at 100 × 8 ÷ 25 = 32 units. Below this level P is faster, because it reaches its top rate early. Above it Q is faster, because its top rate is higher. At 2 mM or 17 mM, one of them runs at half of its own Vmax, but that doesn’t make the two rates equal. A low Km alone doesn’t tell you which enzyme is faster.",
+      "explanation": "The half-rate levels are the Km values, and each rate is Vmax × [S] ÷ (Km + [S]). At 8 mM, P runs at 40 × 8 ÷ 10 = 32 units and Q at 100 × 8 ÷ 25 = 32 units. With very little drug, the rate is about Vmax ÷ Km × [S], and P leads because 40 ÷ 2 is more than 100 ÷ 17. With a lot of drug, Q leads because its top rate is higher. At 2 mM or 17 mM, one of them runs at half of its own Vmax, but that doesn’t make the two rates equal.",
       "sources": [
         "os_bio_6_5",
         "os_org_26_10",
@@ -1487,14 +1487,14 @@
       "subtopic": "Enzyme inhibition",
       "prompt": "A new drug slows an enzyme, and it lets go of the enzyme easily. A researcher suspects that it competes with the substrate for the active site. Which experiment tests this idea best?",
       "options": {
-        "a": "Measure rates with the drug while the substrate is raised to very high levels",
-        "b": "Measure rates with and without the drug at one low substrate level",
+        "a": "Measure rates with and without the drug, up to very high substrate levels",
+        "b": "Measure rates with and without the drug, at one low substrate level",
         "c": "Measure the final amount of product with the drug and without it",
         "d": "Measure rates with the drug while the amount of enzyme is doubled"
       },
       "key": "a",
       "hint": "Several kinds of inhibitor slow an enzyme. Under what conditions would this kind behave differently from the others?",
-      "explanation": "If the drug competes for the active site, enough substrate will crowd it out, and the rate will climb to the normal top rate. If it acts from another site, the top rate will stay low. One low substrate level shows slowing for either kind. Doubling the enzyme also raises the rate either way. The final amount of product depends on the equilibrium, which an inhibitor doesn’t change.",
+      "explanation": "Compare the top rates of the two curves. If drug and substrate compete, enough substrate crowds the drug out, and the rate climbs to the same top rate as without it. If the top rate with the drug stays lower, simple competition is unlikely. One low substrate level shows slowing for either kind. Doubling the enzyme raises the rate either way, and an inhibitor doesn’t change the final amount of product at equilibrium. Rates alone can’t show where the drug binds.",
       "sources": [
         "os_bio_6_5",
         "wp_competitive"
@@ -1504,7 +1504,7 @@
       "id": "1a.q.stuck_in_the_active_site",
       "topic": "enzyme_control",
       "subtopic": "Enzyme inhibition",
-      "prompt": "An inhibitor enters an enzyme’s active site, forms a covalent bond there and never lets go. A tube holds 10 nmol of enzyme. After 4 nmol of inhibitor is added, all of it reacts, one molecule per active site. The free enzyme is unaffected. How do the kinetics of the whole sample change?",
+      "prompt": "An inhibitor enters an enzyme’s active site, forms a covalent bond there and never lets go. A tube holds 10 nmol of enzyme, with one active site per molecule. After 4 nmol of inhibitor is added, all of it reacts, one molecule per active site. The remaining enzyme is unaffected. How do the kinetics of the whole sample change?",
       "options": {
         "a": "Vmax falls to 40% of normal, and Km stays the same",
         "b": "Vmax falls to 60% of normal, and the apparent Km rises",
@@ -1513,7 +1513,7 @@
       },
       "key": "c",
       "hint": "Divide the enzyme molecules into two groups. What can each group still do, however much substrate there is?",
-      "explanation": "Four of the 10 nmol are permanently blocked, and no amount of substrate can push the inhibitor out. The other 6 nmol work as before, so Vmax is 60% of normal. Those working molecules need the same amount of substrate to reach half speed, so Km doesn’t change. Binding in the active site suggests competition, but competition requires an inhibitor that comes and goes.",
+      "explanation": "Four of the 10 nmol are permanently blocked, and no amount of substrate can push the inhibitor out. The other 6 nmol work as before, so Vmax is 60% of normal. Those molecules need the same amount of substrate to reach half speed, so Km doesn’t change. Binding in the active site suggests competitive inhibition, but there extra substrate restores the full rate. Here the blocked sites are lost for good.",
       "sources": [
         "os_bio_6_5",
         "os_org_26_10",

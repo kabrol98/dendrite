@@ -1839,7 +1839,7 @@
         "d": "Three"
       },
       "key": "c",
-      "hint": "Follow the strand that holds B, one round at a time. Write down both members of the pair after each round.",
+      "hint": "After each round, draw both of the new double helices. Which old strand is in each, and what was put in opposite it?",
       "explanation": "In the first round, the strand with B is the template and G goes in opposite it, giving a B–G pair. That pair isn’t ordinary yet. In the second round, the strand with the new G is the template, and C pairs with it. Now there is an ordinary G–C pair where A–T used to be, and nothing is left for repair enzymes to notice. Stopping after one round leaves B still in the DNA.",
       "sources": [
         "os_bio_14_6",
@@ -1916,7 +1916,7 @@
       },
       "key": "d",
       "hint": "Which sugars in this strand have the group that does the attacking?",
-      "explanation": "Ribose has an –OH on carbon 2', while deoxyribose has only a hydrogen there. Just one of the 20 sugars is ribose, so only the link after nucleotide 8 can be cut, and the strand falls into two pieces. A strand of RNA would be cut at every link, and one of pure DNA at none. Every sugar in the strand joins through its 3' oxygen, but that isn’t the –OH that attacks.",
+      "explanation": "Ribose has an –OH on carbon 2', while deoxyribose has only a hydrogen there. Just one of the 20 sugars is ribose, so only the link between nucleotides 8 and 9 can be cut. The strand falls into pieces of 8 and 12 nucleotides. A strand of RNA could be cut at every link, and one of pure DNA at none. Deoxyribose does have a 3' oxygen, but that isn’t the –OH that attacks.",
       "sources": [
         "os_bio_3_5",
         "os_bio_14_2"
@@ -1926,7 +1926,7 @@
       "id": "1b.q.two_nicks_close_together",
       "topic": "nucleic_acids",
       "subtopic": "Bonds in DNA",
-      "prompt": "Two DNA double helices of 1,000 base pairs each have one broken backbone link in the top strand and one in the bottom strand. In helix 1 the two breaks are 10 base pairs apart. In helix 2 they are 400 base pairs apart. Both are warmed gently, well below the temperature that separates long strands. What happens?",
+      "prompt": "Two DNA double helices of 1,000 base pairs each have one broken backbone link in the top strand and one in the bottom strand, near the middle. In helix 1 the two breaks are 10 base pairs apart. In helix 2 they are 400 base pairs apart. Both are warmed to a temperature at which 15 or fewer matching base pairs can’t hold two strands together, but 100 or more can. What happens?",
       "options": {
         "a": "Both fall into two pieces, because both strands are broken",
         "b": "Helix 1 falls into two pieces, and helix 2 stays together",
@@ -1935,7 +1935,7 @@
       },
       "key": "b",
       "hint": "Look at the stretch between the two breaks. What alone is holding the left and right halves together there?",
-      "explanation": "Between the breaks, neither backbone is continuous all the way across, so the halves are held only by the base pairs in that stretch. Ten pairs make a weak grip that gentle warming can shake loose. Four hundred pairs are far too many to come apart at that temperature. Breaking both strands splits the molecule only if the pairs between the breaks give way too.",
+      "explanation": "Between the breaks, neither backbone is continuous all the way across, so the halves are held together only by the base pairs in that stretch. At this temperature, 10 pairs can’t hold and 400 can, so only helix 1 falls into two pieces. Breaking both strands splits the molecule only if the pairs between the breaks give way too.",
       "sources": [
         "os_bio_17_1",
         "os_bio_14_2"
@@ -1982,16 +1982,16 @@
       "id": "1b.q.where_it_opens_first",
       "topic": "nucleic_acids",
       "subtopic": "Strand separation",
-      "prompt": "A double helix of 5,000 base pairs is 60% G–C overall, but one stretch of 100 base pairs near its middle is all A–T. It is warmed slowly. What is the DNA like when the first base pairs to separate have just done so?",
+      "prompt": "A double helix of 5,000 base pairs is 60% G–C overall. One stretch of 100 base pairs near its middle is all A–T, and G–C pairs are spread evenly through the rest. It is warmed slowly. Leave out the last few pairs at each end, which open and close easily. What is the DNA like when a long stretch has just opened for the first time?",
       "options": {
         "a": "Open at evenly spaced places along the whole molecule",
         "b": "Separated into two single strands along its whole length",
         "c": "Open in the A–T stretch and paired on both sides of it",
-        "d": "Open at both of its ends and paired through the A–T stretch"
+        "d": "Open far inward from both ends and paired through the A–T stretch"
       },
       "key": "c",
       "hint": "The overall percentage is an average. Ask which part of the molecule is held most weakly.",
-      "explanation": "A–T pairs have two hydrogen bonds and G–C pairs have three, so a long run of A–T is the easiest part to open. It separates while the G–C-rich DNA on either side is still paired, which leaves a bubble in the middle. The strands come fully apart only at a higher temperature. An average of 60% G–C hides this weak spot.",
+      "explanation": "A–T pairs have two hydrogen bonds and G–C pairs have three, so the long run of A–T is the easiest part to open. It separates while the DNA on either side, which is rich in G–C, is still paired, and this leaves a bubble in the middle. The strands come fully apart only at a higher temperature. An average of 60% G–C hides this weak spot.",
       "sources": [
         "os_bio_14_2",
         "os_bio_15_3"
@@ -2147,7 +2147,7 @@
       "id": "1b.q.choose_the_antibiotic",
       "topic": "translation",
       "subtopic": "Ribosomes",
-      "prompt": "Four drugs are tested for how much they block protein synthesis by bacterial ribosomes, by ribosomes from human cytoplasm and by ribosomes from human mitochondria. The results, in that order, are: drug 1, 95%, 90% and 93%. Drug 2, 94%, 4% and 6%. Drug 3, 96%, 5% and 88%. Drug 4, 20%, 3% and 2%. Which is the best candidate for an antibiotic that harms human cells least?",
+      "prompt": "At equal doses, four drugs are tested for how much they block protein synthesis by bacterial ribosomes, by ribosomes from human cytoplasm and by ribosomes from human mitochondria. The results, in that order, are: drug 1, 95%, 90% and 93%. Drug 2, 94%, 4% and 6%. Drug 3, 96%, 5% and 88%. Drug 4, 20%, 3% and 2%. Which drug blocks bacterial ribosomes by at least 90% while blocking human ones least?",
       "options": {
         "a": "Drug 1",
         "b": "Drug 2",
@@ -2156,7 +2156,7 @@
       },
       "key": "b",
       "hint": "Decide which number should be high and which should be low. A human cell has more than one place where ribosomes work.",
-      "explanation": "A good antibiotic stops bacterial ribosomes and leaves both kinds of human ribosome alone. Drug 2 does this. Drug 3 looks nearly as good if you check only the cytoplasm, but it also blocks mitochondrial ribosomes, which resemble bacterial ones. Drug 1 blocks everything, and drug 4 hardly slows the bacteria.",
+      "explanation": "Drugs 1, 2 and 3 all block bacterial ribosomes by at least 90%. Of these, only drug 2 has little effect on both kinds of human ribosome, at 4% and 6%. Drug 3 looks nearly as good if you check only the cytoplasm, but it also blocks mitochondrial ribosomes, which resemble bacterial ones. Drug 4 spares human ribosomes most, but it blocks bacterial ones by only 20%.",
       "sources": [
         "os_bio_15_5"
       ]
@@ -2174,7 +2174,7 @@
       },
       "key": "a",
       "hint": "How does a human ribosome find its start? Then check whether 50 fits the grouping of bases into threes.",
-      "explanation": "In human cells the small subunit binds at the cap and moves along until it meets a suitable AUG, so it now meets the new one first. Fifty isn’t a multiple of three, so starting there reads the normal coding sequence in the wrong frame and gives a different, usually useless, chain. If the distance had been 51 bases, with no stop codon between, the protein could have been normal with an addition at its front.",
+      "explanation": "In human cells the small subunit binds at the cap and moves along until it meets a suitable AUG, so it now meets the new one first. Fifty isn’t a multiple of three, so starting there sets a different reading frame. Translation may stop early in that frame or run on into the normal coding sequence and misread it. Either way, fewer ribosomes start at the normal AUG. With 51 bases and no stop codon between, the protein could have been normal with an addition at its front.",
       "sources": [
         "os_bio_15_5",
         "os_bio_15_1"
@@ -2184,7 +2184,7 @@
       "id": "1b.q.fake_acetyl_lysine",
       "topic": "chromosome_organization",
       "subtopic": "Chromatin",
-      "prompt": "Enzymes add acetyl groups to lysines in histone tails, which removes their positive charge. Scientists make two mutant histones. In one, these lysines are replaced by glutamine, which has no charge. In the other, they are replaced by arginine, which is positive and can’t be acetylated here. How should genes wound on these histones behave?",
+      "prompt": "Enzymes add acetyl groups to lysines in histone tails, which removes their positive charge. In normal cells, about half of the copies of these lysines are acetylated. Scientists make two mutant histones. In one, these lysines are replaced by glutamine, which has no charge. In the other, they are replaced by arginine, which is positive and can’t be acetylated here. If only charge matters, how should genes wound on these histones behave, compared with normal cells?",
       "options": {
         "a": "More active with both, because both replace the lysines",
         "b": "More active with glutamine, and less active with arginine",
@@ -2193,7 +2193,7 @@
       },
       "key": "b",
       "hint": "Ask what charge each mutant tail has, and which state of a normal tail that resembles.",
-      "explanation": "Glutamine is uncharged, like an acetylated lysine, so the tail holds the negative DNA loosely all the time, and genes are easier to reach. Arginine stays positive, like a lysine that is never acetylated, so the grip stays tight. What matters here is the charge that the acetyl group removes. A tail can act as if it were acetylated without carrying an acetyl group.",
+      "explanation": "Glutamine is uncharged, like an acetylated lysine, so every tail holds the negative DNA loosely, where only half did before. Genes are easier to reach. Arginine stays positive, like a lysine without an acetyl group, so every tail grips tightly and genes are harder to reach. What matters here is the charge that the acetyl group removes. A tail can act as if it were acetylated without carrying an acetyl group.",
       "sources": [
         "os_bio_16_3",
         "os_org_26_1"
@@ -2203,7 +2203,7 @@
       "id": "1b.q.ladder_of_lengths",
       "topic": "chromosome_organization",
       "subtopic": "Nucleosomes",
-      "prompt": "Chromatin is treated very briefly with an enzyme that cuts DNA only where no protein covers it. The DNA pieces measure about 200, 400, 600 and 800 base pairs, with few lengths in between. What best explains this pattern?",
+      "prompt": "The same DNA is packed with histones in two ways. Each sample is treated very briefly with an enzyme that cuts DNA only where no protein covers it. Sample 1 gives pieces of about 200, 400 and 600 base pairs, and sample 2 gives pieces of about 180, 360 and 540. Few lengths fall in between. What best explains both patterns?",
       "options": {
         "a": "Cuts fall anywhere on the DNA, but only short pieces are seen",
         "b": "Cuts fall inside nucleosomes, and each one is cut in half",
@@ -2212,7 +2212,7 @@
       },
       "key": "c",
       "hint": "What lies between one place the enzyme can reach and the next? Then ask what a very short treatment would leave undone.",
-      "explanation": "Nucleosomes are spaced about evenly, with a short stretch of bare linker DNA between them. The enzyme can cut only in the linkers, so every piece holds a whole number of nucleosomes: one, two, three or four. The treatment was brief, so many linkers were left uncut. Longer treatment would leave mostly the shortest pieces. Cutting at random places would give every length.",
+      "explanation": "Nucleosomes are spaced about evenly, with a stretch of bare linker DNA between them. The enzyme cuts only in the linkers, and the treatment was brief, so many linkers were missed. Each piece therefore spans one, two or three repeats. The nucleosomes sit closer together in sample 2, so its repeat is shorter. The DNA is the same in both, so a repeating base sequence can’t explain the difference. Cuts at random places would give every length.",
       "sources": [
         "os_bio_14_2",
         "os_bio_16_3"
@@ -2222,7 +2222,7 @@
       "id": "1b.q.patchy_eye_color",
       "topic": "chromosome_organization",
       "subtopic": "Heterochromatin",
-      "prompt": "In a fly, a rearrangement places an eye-color gene next to tightly packed DNA. The gene’s sequence is unchanged. The eye becomes a patchwork: some patches of neighboring cells have full color and others have none. What is the best explanation?",
+      "prompt": "In one cell, a rearrangement places a gene for a colored protein next to tightly packed DNA. The gene’s sequence is unchanged. The cell divides again and again to form a sheet of cells. The sheet is a patchwork: some patches of neighboring cells have full color and others have none. What is the best explanation?",
       "options": {
         "a": "Each cell packs and unpacks the gene at random from hour to hour",
         "b": "A mutation destroyed the gene in some early cells, and their descendants kept it",
@@ -2231,7 +2231,7 @@
       },
       "key": "d",
       "hint": "The color is all or none, and it comes in patches. What does a patch of neighboring cells have in common?",
-      "explanation": "Tight packing can spread from its usual region into a gene beside it. Whether it covers the gene differs from cell to cell, and the state is then passed on when cells divide, so each patch comes from one early cell. The sequence is unchanged, so this isn’t a mutation in the gene. If each cell kept switching, neighbors wouldn’t match, and the eye would look evenly mixed.",
+      "explanation": "Tight packing can spread from its usual region into a gene beside it. Whether it covers the gene differs from cell to cell, and the state is then passed on when cells divide, so each patch comes from one early cell. The sequence is unchanged, so this isn’t a mutation in the gene. If each cell kept switching, neighbors wouldn’t match, and the sheet would look evenly mixed.",
       "sources": [
         "os_bio_16_3",
         "os_bio_14_2",
@@ -2271,7 +2271,7 @@
       },
       "key": "c",
       "hint": "All three must match. How do you combine the chances of independent events that must all happen?",
-      "explanation": "For independent events that must all occur, multiply: 1/10 × 1/20 × 1/50 = 1/10,000. Adding the denominators gives 1 in 80, which would make a match more likely with each new site. In fact every extra site makes a chance match rarer, which is why many sites are tested.",
+      "explanation": "For independent events that must all occur, multiply: 1/10 × 1/20 × 1/50 = 1/10,000. Matching at just the first two sites has a chance of 1/200, and only 1 in 50 of those people also match at the third. Adding the denominators gives 1 in 80, which can’t be right, because it is more likely than matching at the first two sites alone. Each extra site makes a chance match much rarer, which is why many sites are tested.",
       "sources": [
         "os_bio_17_2",
         "os_bio_12_1"
@@ -2281,16 +2281,16 @@
       "id": "1b.q.pause_between_sugars",
       "topic": "gene_regulation",
       "subtopic": "Bacterial operons",
-      "prompt": "E. coli is grown in a flask with a little glucose and plenty of lactose. The cells multiply, stop for about half an hour, and then multiply again. What is happening during the pause?",
+      "prompt": "Two flasks hold the same broth, with a little glucose and plenty of lactose. Flask 1 gets E. coli from a culture that was living on glucose. Flask 2 gets the same strain from a culture that was living on lactose. In both, the cells use up the glucose first. Then flask 1 stops growing for half an hour, but flask 2 pauses for only a few minutes. What best explains the shorter pause?",
       "options": {
-        "a": "Rare cells with a mutation for using lactose are taking over",
-        "b": "cAMP is rising, and the cells are building up lactose enzymes",
-        "c": "cAMP is falling, and CAP is leaving the lac promoter",
-        "d": "Lactose is running out, and the repressor is binding the operator"
+        "a": "Cells in flask 2 have lost their gene for the lac repressor",
+        "b": "Cells in flask 2 still hold lactose enzymes that they made earlier",
+        "c": "Cells in flask 2 have gained a mutation in their lac operon",
+        "d": "Cells in flask 2 have more cAMP while the glucose lasts"
       },
       "key": "b",
-      "hint": "Which sugar would the cells use first? Work out what changes inside them when it is gone.",
-      "explanation": "The cells use glucose first. While it lasts, cAMP is low, CAP can’t help at the lac promoter, and little of the lactose enzymes is made. When glucose runs out, cAMP rises and binds CAP, which boosts transcription of the lac operon. It takes time to build enough enzyme, and then growth on lactose begins. The change is too quick, and happens in too many cells, to need a new mutation.",
+      "hint": "What do cells have to build before they can grow on lactose? Which cells had a reason to build it before the experiment?",
+      "explanation": "When glucose runs out, cAMP rises and binds CAP, and the lac operon is strongly transcribed. Cells in flask 1 must then build up lactose enzymes almost from nothing, which takes time. Cells in flask 2 made these enzymes before the move, and a few divisions don’t dilute them all away. Both flasks hold the same strain, so a changed or lost gene isn’t likely. While glucose lasts, cAMP is low in both.",
       "sources": [
         "os_bio_16_2"
       ]
@@ -2326,7 +2326,7 @@
       },
       "key": "d",
       "hint": "Which parts of this system are proteins that can move through the cell, and which are stretches of DNA that can’t?",
-      "explanation": "The repressor is a protein, so it can reach any operator in the cell. An operator is just a stretch of DNA, and it blocks transcription only of the genes it is joined to. The repressor sits on the plasmid’s operator and shuts off the operon with the broken gene. Nothing can sit on the chromosome’s damaged operator, so the working gene is transcribed even without lactose.",
+      "explanation": "The repressor is a protein, so it can reach any operator in the cell. It blocks transcription only where it can bind, and only for the genes joined to that operator. It sits on the plasmid’s operator and shuts off the operon with the broken gene. It can’t bind the chromosome’s operator, so the working gene there is transcribed even without lactose. With glucose absent, CAP helps as well.",
       "sources": [
         "os_bio_16_2"
       ]
@@ -2335,7 +2335,7 @@
       "id": "1b.q.skin_nucleus_in_an_egg",
       "topic": "gene_regulation",
       "subtopic": "Epigenetics",
-      "prompt": "A skin cell has many silenced genes, and it passes the silencing on each time it divides. Its nucleus is moved into an egg whose own nucleus has been removed, and in a few cases a complete animal develops. What does this show about the genes silenced in the skin cell?",
+      "prompt": "In skin cells, the genes for muscle proteins are silenced, and the silencing is passed on at each division. The nuclei of skin cells from a donor are moved into eggs whose own nuclei have been removed. A few eggs develop into complete animals. Their muscles make rare forms of the muscle proteins that only the donor has. What does this show about these genes in the skin cells?",
       "options": {
         "a": "They were still present, and the silencing could be undone",
         "b": "They were lost, and the egg supplied new copies of them",
@@ -2343,8 +2343,8 @@
         "d": "They were never silenced, only copied less often"
       },
       "key": "a",
-      "hint": "A complete animal needs genes for every cell type. In this experiment, where could those genes have come from?",
-      "explanation": "The animal’s muscle, nerve and liver cells need genes that were silent in skin. The egg had no nucleus, so these genes must have been in the skin cell’s nucleus all along, and something in the egg allowed them to be used again. Marks on DNA and histones can last through many divisions, but they don’t change the sequence and can be removed. It works only in a few cases because the marks are hard to clear completely.",
+      "hint": "The rare forms tell you whose genes the new muscles are using. How did those genes get into the egg?",
+      "explanation": "The new muscles make the donor’s rare forms, so the instructions came from the skin cell’s nucleus and not from the egg. The genes were there all along, and their silencing was undone during development. Marks on DNA and histones can last through many divisions, but they don’t change the sequence and can be removed. The result doesn’t tell you why most of the eggs failed to develop.",
       "sources": [
         "os_bio_16_3",
         "os_ap_3_6",
@@ -2391,7 +2391,7 @@
       "id": "1b.q.two_resistance_genes",
       "topic": "biotechnology",
       "subtopic": "Cloning",
-      "prompt": "A plasmid carries two genes, one for resistance to drug A and one for resistance to drug T. A foreign gene is inserted into the middle of the T gene. Bacteria that are killed by both drugs are mixed with the plasmids. Which cells most likely carry a plasmid with the foreign gene?",
+      "prompt": "A plasmid carries two genes, one for resistance to drug A and one for resistance to drug T. It is cut in the middle of the T gene and mixed with a foreign gene and ligase. Some plasmids close with the foreign gene inside, and others close without it. Bacteria that are killed by both drugs are mixed with the plasmids, and only some take one up. Which cells most likely carry a plasmid with the foreign gene?",
       "options": {
         "a": "Those that grow with drug T but die with drug A",
         "b": "Those that grow with drug A but die with drug T",
@@ -2400,7 +2400,7 @@
       },
       "key": "b",
       "hint": "What does inserting a piece of DNA into the middle of a gene do to that gene? Which gene is left alone?",
-      "explanation": "Inserting the foreign gene breaks up the T gene, so cells with that plasmid are killed by drug T. The A gene is intact, so they still grow with drug A. Cells that grow with both took up a plasmid that closed without the insert. Cells that die with both took up no plasmid. Growth with drug A alone isn’t enough, because both kinds of plasmid give it.",
+      "explanation": "The foreign gene breaks up the T gene, so cells with that plasmid are killed by drug T. The A gene is intact, so they still grow with drug A. Cells that grow with both took up a plasmid that closed without the foreign gene. Cells that die with both most likely took up no plasmid. Growth with drug A alone isn’t enough, because both kinds of plasmid give it.",
       "sources": [
         "os_bio_17_1"
       ]
@@ -2418,7 +2418,7 @@
       },
       "key": "c",
       "hint": "Say what each blot measures. At which step between gene and protein does the patient first differ?",
-      "explanation": "The Southern blot shows that the gene is its normal length, and the Northern blot shows the same for the mRNA. The difference first appears in the protein, so the mRNA is probably being read only part of the way. An early stop codon does that without changing any length. A weaker promoter would give a fainter mRNA band, lost exons would shorten the DNA and mRNA, and a kept intron would lengthen the mRNA.",
+      "explanation": "The Southern and Northern blots show no change in the size of the gene’s DNA fragment or its mRNA. The difference first appears in the protein, so the mRNA is probably being read only part of the way. Changing one base can create an early stop codon without changing the length of the gene or the mRNA. A weaker promoter would give a fainter mRNA band, lost exons would shorten the DNA and mRNA, and a kept intron would lengthen the mRNA.",
       "sources": [
         "os_bio_17_1",
         "os_bio_14_6"
@@ -2630,7 +2630,7 @@
       "id": "1b.q.repeating_auc_message",
       "topic": "genetic_code",
       "subtopic": "Reading frame",
-      "prompt": "An artificial mRNA is a long repeat of the three bases AUC. In a special test mixture, ribosomes can begin at any base, without a start codon. AUC, UCA and CAU code for three different amino acids. What is made?",
+      "prompt": "An artificial mRNA is a long repeat of the three bases AUC. In a special test mixture, no start codon is needed. Three ribosomes begin at bases 1, 5 and 9 of the mRNA. AUC, UCA and CAU code for three different amino acids. What is made?",
       "options": {
         "a": "One kind of chain, with three amino acids in a repeating order",
         "b": "Three kinds of chain, each with a single kind of amino acid",
@@ -2638,8 +2638,8 @@
         "d": "Three kinds of chain, each with three kinds of amino acid"
       },
       "key": "b",
-      "hint": "Pick a starting base and mark off the next four codons. Then move the start by one base and do it again.",
-      "explanation": "A ribosome that begins at A reads AUC, AUC, AUC and adds the same amino acid each time. One that begins at U reads UCA over and over, and one that begins at C reads CAU. So there are three frames and three kinds of chain, each made of one amino acid. A ribosome stays in the frame it started in, so it never mixes the three codons in one chain.",
+      "hint": "Write out the first 12 bases and number them. What is the first codon for each ribosome, and what comes next?",
+      "explanation": "Bases 1, 5 and 9 are A, U and C. The ribosome that begins at base 1 reads AUC over and over, the one at base 5 reads UCA, and the one at base 9 reads CAU. The starting points are four bases apart, which isn’t a multiple of three, so each ribosome is in a different frame. A ribosome moves three bases at a time and stays in its frame, so it doesn’t mix the three codons in one chain.",
       "sources": [
         "os_bio_15_1"
       ]
