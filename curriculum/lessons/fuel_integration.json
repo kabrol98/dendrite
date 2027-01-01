@@ -10,7 +10,7 @@
   "mix_up": "Thinking that a steady blood glucose level means little is happening. Glucose can pour in and out quickly while the level stays the same.",
   "conventions": [
     "Flows in people are in milligrams of glucose per minute (mg/min). The numbers are made up but realistic in size.",
-    "The only tissue counted as adding glucose between meals is the liver. The kidneys can add a little, and this is left out."
+    "The only tissue counted as adding glucose between meals is the liver. The kidneys add some too, above all in a long fast, and this is left out."
   ],
   "sources": [
     {
@@ -86,7 +86,7 @@
       ],
       "question": {
         "id": "lesson.fuel_integration.walk_to_the_shop",
-        "scenario": "Before breakfast, a person’s liver releases 150 mg of glucose a minute, and their tissues take up 150. They go for a walk. Muscle now takes up 80 mg a minute more, and nothing else takes up less. Their blood glucose stays the same.",
+        "scenario": "Before breakfast, a person’s liver releases 150 mg of glucose a minute, and their tissues take up 150. They go for a walk. Muscle now takes up 80 mg a minute more, and all other uptake stays the same. Their blood glucose stays steady.",
         "prompt": "What must the liver be doing during the walk?",
         "options": {
           "a": "Releasing 80 mg a minute, just enough for the extra need",
@@ -124,7 +124,7 @@
       ],
       "question": {
         "id": "lesson.fuel_integration.the_tap_alone",
-        "scenario": "A pool holds 15,000 mg of glucose, with 150 mg/min going in and 150 going out. A drug copies glucagon’s effect on the liver and doubles the liver’s release. Uptake by tissues doesn’t change at first.",
+        "scenario": "A pool holds 15,000 mg of glucose, with 150 mg/min going in and 150 going out. A drug copies glucagon’s effect on the liver and doubles the liver’s release. Uptake by tissues stays at 150 the whole time.",
         "prompt": "How long does it take for the level to rise by 10%?",
         "options": {
           "a": "5 minutes",
@@ -147,7 +147,7 @@
       "title": "Find which flow changed",
       "teach": [
         "If blood glucose falls, the level alone can’t tell you why. The tap may have been turned down, the drain may have opened wider, or both.",
-        "Researchers can measure the two flows separately by adding a little labeled glucose to the blood and watching how quickly it is thinned out and removed."
+        "It also matters which tissues respond. Insulin raises uptake mostly in muscle and fat. Red blood cells and the brain take up glucose without needing insulin."
       ],
       "claims": [
         "lesson.fuel_integration.claim.insulin",
@@ -243,26 +243,26 @@
     {
       "claims": [
         "lesson.fuel_integration.claim.fast_timeline",
-        "lesson.fuel_integration.claim.glucagon",
-        "lesson.fuel_integration.claim.liver_supplies"
+        "lesson.fuel_integration.claim.red_cells",
+        "lesson.fuel_integration.claim.no_insulin_needed"
       ],
       "question": {
-        "id": "lesson.fuel_integration.glycogen_locked",
-        "scenario": "A drug stops the liver from breaking down glycogen but doesn’t affect how it makes new glucose. Fasting rats are tested at two times. Early on, their livers hold plenty of glycogen. Later, they hold almost none.",
-        "prompt": "When does the drug lower blood glucose more?",
+        "id": "lesson.fuel_integration.share_of_the_red_cells",
+        "scenario": "At hour 12 of a fast, a person’s tissues take up 150 mg of glucose a minute. Red blood cells take 25 of that, or 17%. By hour 48, the total has fallen to 100 mg a minute. The red blood cells need as much ATP as before.",
+        "prompt": "What happens to the red blood cells’ share of the total uptake?",
         "options": {
-          "a": "Later, because the rats have gone longer without food",
-          "b": "Early, because glycogen supplies more of the glucose then",
-          "c": "Equally at both times, because the drug blocks the same enzyme",
-          "d": "At neither time, because making new glucose fills any gap at once"
+          "a": "It stays at 17%, because all tissues cut back equally",
+          "b": "It falls to 0%, because they burn fatty acids instead",
+          "c": "It falls to 13%, because low insulin halves their uptake",
+          "d": "It rises to 25%, because they still take up just as much"
         },
-        "key": "b",
-        "hint": "For each time, ask where the liver’s glucose comes from.",
+        "key": "d",
+        "hint": "Can red blood cells change fuel? Then compare their uptake with each total.",
         "replies": {
-          "a": "Not quite. They have. But what is the liver’s source of glucose by then, and does the drug block it?",
-          "b": "Yes. The drug blocks one source. That matters most while the liver depends on it. Later, almost all of the glucose is newly made, so there is little left to block.",
-          "c": "Not quite. The enzyme is the same. But how much glucose comes through it at each time?",
-          "d": "Not quite. If new glucose could cover everything at once, the liver wouldn’t need glycogen. What does the liver rely on first?"
+          "a": "Not quite. Muscle can cut back because it has another fuel. Is that true of every tissue?",
+          "b": "Not quite. Where in a cell are fatty acids burned? Do red blood cells have that part?",
+          "c": "Not quite. Low insulin does cut uptake in muscle and fat. Do red blood cells need insulin to take up glucose?",
+          "d": "Yes. Red blood cells have no mitochondria, so they still take up 25 mg/min. The total has dropped to 100, and 25 ÷ 100 = 25%."
         }
       }
     },
@@ -298,7 +298,6 @@
     "1d.glucagon_actions",
     "1d.islet_cell_types",
     "1d.insulin_dependent_transporter",
-    "1d.fasting_fuel_timeline",
     "1d.red_cell_fuel",
     "1d.brain_fuel"
   ]

@@ -9,7 +9,7 @@
   "goal": "Follow the alleles of a cell through meiosis, and say when they part, which gametes form and where new combinations come from.",
   "mix_up": "Mixing up homologous chromosomes, which can carry different alleles, with sister chromatids, which start out as identical copies.",
   "conventions": [
-    "Until crossing over is taught in step 4, every question assumes that it doesn’t happen near the gene."
+    "Until step 4 teaches crossing over, assume that none happens."
   ],
   "sources": [
     {
@@ -111,7 +111,7 @@
       "title": "Two kinds of “two”",
       "teach": [
         "You got one copy of chromosome 7 from each parent. These two are homologous chromosomes, or homologs: the same genes in the same places. But one may carry allele A of a gene where the other carries allele a.",
-        "Before a cell divides, it copies each chromosome. The two copies stay joined and are called sister chromatids. Since one was copied from the other, they have the same alleles. So homologs are partners from two parents, and sisters are copies."
+        "Before mitosis or meiosis begins, a cell copies each chromosome once. The two copies stay joined and are called sister chromatids. They start out with the same alleles. So homologs are partners from two parents, and sisters are copies."
       ],
       "diagram_wanted": "One pair of homologous chromosomes after copying, in two colors. Each is an X shape made of two sister chromatids. Mark the gene’s place on all four chromatids with an empty circle, with no letters.",
       "claims": [
@@ -189,7 +189,7 @@
       ],
       "question": {
         "id": "lesson.meiosis_and_variation.four_sperm_sets",
-        "scenario": "A male mouse has alleles A, a, B and b. The two genes are on different chromosomes. A lab follows two of his cells through meiosis and reads the four sperm from each. No crossing over occurs near either gene.",
+        "scenario": "A male mouse has alleles A, a, B and b. The two genes are on different chromosomes. A lab follows two of his cells through meiosis and reads the four sperm from each. No crossing over occurs in these two cells.",
         "table": {
           "columns": [
             "Cell",
@@ -228,7 +228,7 @@
       "title": "Crossing over mixes one pair",
       "teach": [
         "If two genes are on the same chromosome, lining up can’t separate them. Crossing over can. Early in meiosis I, a chromatid from one homolog swaps matching pieces with a chromatid from the other.",
-        "Each crossover involves two of the four chromatids. So if one falls between two genes, two of the four gametes get a new combination. The other two keep the old one."
+        "Say one homolog carries A and B, and the other a and b. One crossover between the genes swaps parts of two of the four chromatids. So two of the four gametes get a new combination, Ab and aB. The other two keep AB and ab."
       ],
       "diagram_wanted": "A pair of homologs in two colors, lying side by side. One chromatid of the left one crosses one chromatid of the right one. The outer two chromatids aren’t touched. No letters and no result shown.",
       "claims": [
@@ -237,7 +237,7 @@
       ],
       "question": {
         "id": "lesson.meiosis_and_variation.three_cells_in_ten",
-        "scenario": "Two genes sit on one chromosome. In 30% of the cells that go through meiosis, exactly one crossover falls between them. In the other 70%, none does.",
+        "scenario": "A male has AB on one homolog and ab on the other. In 30% of his cells that go through meiosis, exactly one crossover falls between the two genes. In the other 70%, none does.",
         "prompt": "What share of all the gametes carry a new combination of these genes?",
         "options": {
           "a": "15%",
@@ -260,7 +260,7 @@
     "Homologs are partners, one from each parent. Their alleles can differ. Sister chromatids are copies.",
     "Meiosis I pulls homologs apart. Meiosis II pulls sisters apart. Mitosis only pulls sisters apart.",
     "Each pair lines up on its own, so genes on different chromosomes combine in every way.",
-    "Crossing over swaps pieces between homologs. One crossover changes two of the four gametes.",
+    "Crossing over swaps pieces between homologs. One crossover between two genes puts new combinations in two of the four gametes, if the homologs differ at both genes.",
     "For any question, draw the homologs after copying, mark the alleles, and ask what is being pulled apart."
   ],
   "transfer": [
@@ -283,7 +283,7 @@
         "key": "b",
         "hint": "What do both kinds of mixing need that this male doesn’t have?",
         "replies": {
-          "a": "Not quite. Crossing over needs two partners that carry different alleles. How many copies of each chromosome does he have?",
+          "a": "Not quite. Crossing over can make new combinations only when two partners carry different alleles. How many copies of each chromosome does he have?",
           "b": "Yes. With one copy of each chromosome, there are no partners to line up, separate or swap pieces. Each sperm simply gets a copy of everything he has.",
           "c": "Not quite. Random lining up matters when each pair can face two ways. Does he have any pairs?",
           "d": "Not quite. His mother’s egg did get a mixed set when it formed. But that is one fixed set. Why can’t it be mixed again in him?"
@@ -299,7 +299,7 @@
       ],
       "question": {
         "id": "lesson.meiosis_and_variation.polar_body_clue",
-        "scenario": "When an egg forms, the first division of meiosis makes one large cell and one tiny one, the first polar body. Only the large cell goes on to become the egg. In a mouse with alleles D and d, a tiny cell holds two copies of D and no d. No crossing over took place near the gene.",
+        "scenario": "When an egg forms, the first division of meiosis makes one large cell and one tiny one, the first polar body. Only the large cell goes on to become the egg. In a mouse with alleles D and d, a tiny cell holds two copies of D and no d. No crossing over took place on this chromosome.",
         "prompt": "Which allele will the egg carry?",
         "options": {
           "a": "D, because the tiny cell shows what is in the egg",
@@ -323,7 +323,6 @@
     "1c.meiosis_separations",
     "1c.variation_from_meiosis",
     "1c.crossing_over_stage",
-    "1c.linked_genes",
     "1c.chromosome_separation_failure"
   ]
 }

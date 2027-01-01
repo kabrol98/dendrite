@@ -5,11 +5,12 @@
   "category": "1D",
   "topic": "metabolic_regulation",
   "title": "Why does ATP slow an enzyme that uses it?",
-  "minutes": 8,
+  "minutes": 9,
   "goal": "Tell a molecule that an enzyme works on from one that controls it, and predict how fast glycolysis runs when a cell’s energy changes.",
   "mix_up": "Thinking that more ATP must speed up phosphofructokinase, because ATP is one of the things it uses.",
   "conventions": [
-    "This lesson is about control inside one cell. Control of the whole body by insulin and glucagon is in the cards and questions."
+    "This lesson is about control inside one cell. Control of the whole body by insulin and glucagon is in the cards and questions.",
+    "In the living cells here, ATP falls and rises, but there is always enough to fill PFK’s active site."
   ],
   "sources": [
     {
@@ -56,14 +57,14 @@
     },
     {
       "id": "lesson.metabolic_regulation.claim.lets_go",
-      "text": "A control molecule stays on only while its concentration is high. When it falls, the molecule leaves and the control ends.",
+      "text": "A control molecule binds and leaves again. When its concentration falls, fewer sites are filled and its effect fades.",
       "sources": [
         "os_bio_7_7"
       ]
     },
     {
       "id": "lesson.metabolic_regulation.claim.pull_through",
-      "text": "Fructose 1,6-bisphosphate, made by phosphofructokinase, speeds up pyruvate kinase, the last enzyme of glycolysis.",
+      "text": "Fructose 1,6-bisphosphate, made by phosphofructokinase, can speed up pyruvate kinase, the last enzyme of glycolysis.",
       "sources": [
         "os_bio_7_7"
       ]
@@ -85,7 +86,7 @@
       ],
       "question": {
         "id": "lesson.metabolic_regulation.up_then_down",
-        "scenario": "PFK is tested with a fixed amount of sugar and different amounts of ATP. No other control molecules are present.",
+        "scenario": "Equal amounts of PFK and sugar are mixed with different amounts of ATP. The rate is measured at the very start, before much sugar is used. No other control molecules are present.",
         "table": {
           "columns": [
             "ATP",
@@ -120,7 +121,7 @@
         "key": "b",
         "hint": "Take the rise and the fall one at a time. Which binding place explains each?",
         "replies": {
-          "a": "Not quite. The same amount of sugar was there in every test. What else can ATP do to this enzyme?",
+          "a": "Not quite. The rate was measured before much sugar was used. What else can ATP do to this enzyme?",
           "b": "Yes. A little ATP is needed for the reaction, so at first more ATP means more speed. At higher levels it also settles in the allosteric site and slows the enzyme.",
           "c": "Not quite. If the second site filled first, would a little ATP speed the enzyme up or slow it down?",
           "d": "Not quite. The amount of enzyme doesn’t change in a test like this. Use the two places where ATP can bind."
@@ -131,7 +132,7 @@
       "kind": "concept",
       "title": "A brake that lets go",
       "teach": [
-        "The ATP in the allosteric site isn’t stuck. It comes and goes. When a cell has plenty of ATP, the site is mostly full and glycolysis is slow. When the cell uses ATP up, the site empties and PFK speeds up again.",
+        "The ATP in the allosteric site isn’t stuck. It comes and goes. When a cell has plenty of ATP, the site is mostly full and glycolysis is slow. When ATP falls, the site is empty more of the time, and PFK speeds up again.",
         "So nothing has to measure or decide. The same molecule that glycolysis helps to make slows it down by binding. This is called feedback inhibition."
       ],
       "claims": [
@@ -164,13 +165,13 @@
       "title": "Why AMP is such a clear signal",
       "teach": [
         "A working cell rebuilds ATP so well that its ATP falls only a little. AMP, which has one phosphate instead of three, is different. A cell normally has very little of it, and it rises when energy runs low.",
-        "AMP binds to PFK too, and it speeds the enzyme up. To judge a signal, ask how many times larger or smaller it becomes."
+        "AMP binds to PFK too, and it speeds the enzyme up. To compare two changes, ask how many times larger or smaller each one becomes."
       ],
       "worked_example": [
         "In a muscle cell, ATP falls from 5.0 to 4.5 mM. AMP rises from 0.05 to 0.30 mM.",
         "ATP: 4.5 ÷ 5.0 = 0.9. It has lost only a tenth.",
         "AMP: 0.30 ÷ 0.05 = 6. It is six times as high.",
-        "Both changes push PFK the same way. The AMP change is far easier to notice."
+        "Both changes push PFK the same way. For its size, AMP changes far more."
       ],
       "claims": [
         "lesson.metabolic_regulation.claim.fast",
@@ -190,9 +191,9 @@
         "hint": "Divide the new value by the old one for each. Then ask whether each change helps or slows PFK.",
         "replies": {
           "a": "Yes. 3.2 ÷ 4.0 = 0.8, and 0.80 ÷ 0.10 = 8. Less ATP means less of the brake, and more AMP means more of the accelerator. Both make PFK faster.",
-          "b": "Not quite. The numbers are right. But think about what each does to PFK. Is there now more of the brake, or less?",
-          "c": "Not quite. Those are the differences. But a signal is judged by how many times it changes. And do the two push PFK in opposite directions?",
-          "d": "Not quite. AMP and PFK are right. Check the ATP: what is 3.2 divided by 4.0?"
+          "b": "Not quite. Think about what each one does to PFK. Is there now more of the brake, or less?",
+          "c": "Not quite. Those are the differences. Divide the new value by the old one instead. And do the two push PFK in opposite directions?",
+          "d": "Not quite. Check both ratios again. Which value goes on the bottom?"
         }
       }
     },
@@ -200,30 +201,30 @@
       "kind": "concept",
       "title": "Keeping the last step in step",
       "teach": [
-        "Control can also run forward. PFK makes fructose 1,6-bisphosphate. This molecule speeds up pyruvate kinase, the last enzyme of glycolysis.",
+        "Control can also run forward. PFK makes fructose 1,6-bisphosphate. In the liver and many other tissues, this molecule speeds up pyruvate kinase, the last enzyme of glycolysis.",
         "So when PFK speeds up, more fructose 1,6-bisphosphate forms, and the last step speeds up as well. What comes in at the top can leave at the bottom. This is called feed-forward activation."
       ],
       "claims": [
         "lesson.metabolic_regulation.claim.pull_through",
-        "lesson.metabolic_regulation.claim.fast"
+        "lesson.metabolic_regulation.claim.second_place"
       ],
       "question": {
-        "id": "lesson.metabolic_regulation.deaf_last_enzyme",
-        "scenario": "In a mutant cell, pyruvate kinase works but doesn’t respond to fructose 1,6-bisphosphate. The rest of glycolysis is normal.",
-        "prompt": "The cell’s energy runs low, and PFK suddenly speeds up. Compared with a normal cell, what should happen at first?",
+        "id": "lesson.metabolic_regulation.signal_or_fuel",
+        "scenario": "Two tubes hold the same amounts of pyruvate kinase from liver, its substrate and ADP, and no other enzymes. A little fructose 1,6-bisphosphate is added to tube 2. Tube 2 then makes pyruvate faster.",
+        "prompt": "How does it do this?",
         "options": {
-          "a": "The compounds between the two enzymes run short",
-          "b": "The compounds between the two enzymes stay the same",
-          "c": "The compounds before PFK pile up instead",
-          "d": "The compounds between the two enzymes pile up"
+          "a": "It is turned into pyruvate, which adds to the total",
+          "b": "It speeds up PFK, which sends more material down",
+          "c": "It gives its phosphates to ADP in place of the substrate",
+          "d": "It binds pyruvate kinase and makes the enzyme faster"
         },
         "key": "d",
-        "hint": "Compare how fast material enters after PFK and how fast it leaves at the last step.",
+        "hint": "Check which enzymes are present. Can any of them use up fructose 1,6-bisphosphate?",
         "replies": {
-          "a": "Not quite. More is entering than before, because PFK is faster. What is happening at the other end?",
-          "b": "Not quite. That is closer to what a normal cell achieves. How does a normal cell keep its last step up to speed?",
-          "c": "Not quite. PFK is running faster, so it uses up those compounds sooner. Look further down the pathway.",
-          "d": "Yes. PFK sends more material down the path, but the last enzyme doesn’t speed up to match. So material collects between them, like traffic where a road narrows."
+          "a": "Not quite. That takes several enzymes between it and the last step. Which enzymes are in these tubes?",
+          "b": "Not quite. That could matter in a whole cell. Is there any PFK in these tubes?",
+          "c": "Not quite. Pyruvate kinase takes phosphate from its own substrate. What else can a molecule do to an enzyme besides being used by it?",
+          "d": "Yes. Nothing here can use it up, so it acts only as a signal. In a cell, PFK makes this signal, which is how the first part of the pathway sets the pace of the last step."
         }
       }
     }
@@ -232,7 +233,7 @@
     "ATP binds PFK in two places. In the active site it is used. In the allosteric site it slows the enzyme.",
     "The brake lets go when ATP falls, so glycolysis speeds up when a cell uses more energy.",
     "AMP is low at rest and rises many times over when energy runs low. It speeds PFK up.",
-    "Fructose 1,6-bisphosphate speeds up the last step, so both ends keep pace."
+    "In the liver and many other tissues, fructose 1,6-bisphosphate speeds up the last step, so both ends keep pace."
   ],
   "transfer": [
     {
@@ -319,7 +320,7 @@
         "hint": "Go through the columns one by one and cross out the cells in which something slows PFK.",
         "replies": {
           "a": "Not quite. Count the things that slow PFK in this cell. How many can you find?",
-          "b": "Not quite. Its ATP and AMP both favor speed. But look at the last column. What does a low pH mean, and what does it do?",
+          "b": "Not quite. Go along this cell’s row once more. Does anything in it slow PFK?",
           "c": "Yes. Less ATP takes off the brake and high AMP speeds the enzyme up. With little citrate and no extra acid, nothing else holds it back. Cell K is the same except for the acid.",
           "d": "Not quite. Citrate and pH are fine here. But what do high ATP and low AMP do?"
         }

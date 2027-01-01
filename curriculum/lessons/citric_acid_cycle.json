@@ -84,10 +84,10 @@
   "steps": [
     {
       "kind": "concept",
-      "title": "The same four carbons go round",
+      "title": "Oxaloacetate comes back every turn",
       "teach": [
         "Fuel reaches the cycle as acetyl CoA, which carries a two-carbon acetyl group. That group joins oxaloacetate, which has four carbons, and makes citrate, which has six.",
-        "On the way round, two carbons leave as CO₂. Four are left, and they end up as oxaloacetate again, ready for the next acetyl group. So oxaloacetate works like a reusable tray. The fuel is the acetyl group."
+        "On the way round, two carbons leave as CO₂. The count is back to four, and these end up as oxaloacetate, ready for the next acetyl group. Single atoms get swapped over time, but the number of oxaloacetate stays the same. It works like a reusable tray. The fuel is the acetyl group."
       ],
       "diagram_wanted": "A circle with the number of carbons at each stage: 4, then 2 coming in to make 6, then 5, then 4, and back to the start. CO₂ leaves at two places. No counts of NADH.",
       "claims": [
@@ -97,7 +97,7 @@
       ],
       "question": {
         "id": "lesson.citric_acid_cycle.fifty_trays",
-        "scenario": "A mitochondrion has 50 oxaloacetate and 1,000 acetyl CoA. NAD⁺ and FAD are kept supplied. The cycle runs until all of the acetyl CoA is gone.",
+        "scenario": "A mitochondrion has 50 oxaloacetate and 1,000 acetyl CoA. NAD⁺ and FAD are kept supplied. The cycle runs until all of the acetyl CoA is gone and every turn is finished.",
         "prompt": "About how many oxaloacetate are there at the end?",
         "options": {
           "a": "None, because each one was burned with an acetyl group",
@@ -110,7 +110,7 @@
         "replies": {
           "a": "Not quite. Carbons do leave as CO₂, but only two on each turn. How many carbons are left from the six, and what do they become?",
           "b": "Not quite. An acetyl group brings two carbons. How many carbons leave as CO₂ on each turn? So what is the net gain?",
-          "c": "Not quite. Oxaloacetate isn’t made out of acetyl groups here. Follow one tray through one full turn.",
+          "c": "Not quite. Starting a turn does use one oxaloacetate. Follow one tray through the whole turn. What is there at the end?",
           "d": "Yes. Each oxaloacetate took up about 20 acetyl groups, one after another. Two carbons came in and two went out on every turn, so the stock of oxaloacetate stayed the same."
         }
       }
@@ -135,7 +135,7 @@
       ],
       "question": {
         "id": "lesson.citric_acid_cycle.co2_as_a_counter",
-        "prompt": "A lab can measure only the CO₂ that the cycle gives off. It collects 40 CO₂, all from the cycle. How many pairs of electrons were passed to carriers in the same time?",
+        "prompt": "A lab can measure only the CO₂ that the cycle gives off. It collects 40 CO₂, all from complete turns. How many pairs of electrons were passed to carriers in those turns?",
         "options": {
           "a": "20 pairs",
           "b": "60 pairs",
@@ -147,7 +147,7 @@
         "replies": {
           "a": "Not quite. This is the number of turns, since each turn gives 2 CO₂. How many pairs of electrons does one turn pass on?",
           "b": "Not quite. 20 turns is right. But 3 pairs for each turn counts only NADH. Which other carrier is loaded?",
-          "c": "Yes. 40 ÷ 2 = 20 turns. Each turn loads 3 NADH and 1 FADH₂, which is 4 pairs, so 20 × 4 = 80. In the same time, only 20 GTP were made.",
+          "c": "Yes. 40 ÷ 2 = 20 turns. Each turn loads 3 NADH and 1 FADH₂, which is 4 pairs, so 20 × 4 = 80. Those turns made only 20 GTP.",
           "d": "Not quite. This multiplies 40 by 4. But each turn gives off more than one CO₂. How many turns were there?"
         }
       }
@@ -156,13 +156,14 @@
       "kind": "data",
       "title": "Block one step",
       "teach": [
-        "The loop works only if it can close. If one step is blocked, the molecules before the block pile up, and oxaloacetate isn’t made again.",
-        "The late steps go: succinate → fumarate → malate → oxaloacetate. Keep that order in mind for the next question."
+        "The loop works only if it can close. If one step is blocked, the molecule just before the block piles up, and oxaloacetate isn’t made again.",
+        "Here is the later part. One CO₂ has already left when α-ketoglutarate (5 carbons) forms. It loses the second CO₂ and becomes succinyl CoA, which has 4 carbons besides its CoA. Then: succinate → fumarate → malate → oxaloacetate."
       ],
       "claims": [
         "lesson.citric_acid_cycle.claim.late_steps",
         "lesson.citric_acid_cycle.claim.loop",
-        "lesson.citric_acid_cycle.claim.joins"
+        "lesson.citric_acid_cycle.claim.joins",
+        "lesson.citric_acid_cycle.claim.co2"
       ],
       "question": {
         "id": "lesson.citric_acid_cycle.trays_that_never_return",
@@ -198,8 +199,8 @@
         "hint": "Follow a single oxaloacetate. Where does it end up, and can it be used again?",
         "replies": {
           "a": "Yes. Each oxaloacetate takes one acetyl group and gets as far as succinate. It can’t come back, so after 80 there is nothing left for acetyl groups to join. The fuel is still there, but the trays are stuck.",
-          "b": "Not quite. The number is right. But oxaloacetate comes after the block. Which molecule comes just before it?",
-          "c": "Not quite. Succinate is right. But each acetyl group needs an oxaloacetate to join. Can one oxaloacetate be used twice here?",
+          "b": "Not quite. Oxaloacetate comes after the block. Which molecule comes just before it?",
+          "c": "Not quite. Each acetyl group needs an oxaloacetate to join. Can one oxaloacetate be used twice here?",
           "d": "Not quite. The first steps still work. Follow one oxaloacetate from the start and see how far it gets."
         }
       }
@@ -265,7 +266,7 @@
         "replies": {
           "a": "Not quite. It can go two steps forward. But where does it get stuck?",
           "b": "Not quite. It does have the right number of carbons. But there is plenty of it already. Why isn’t it turning into oxaloacetate?",
-          "c": "Yes. Fumarate comes after the block, so the last two steps turn it into oxaloacetate. Each fumarate lets one more acetyl group in, and then its carbons end up as succinate.",
+          "c": "Yes. Fumarate comes after the block, so the last two steps turn it into oxaloacetate. Each fumarate lets one more acetyl group in, before the path stops at succinate again.",
           "d": "Not quite. Fuel isn’t what is missing here. What does an acetyl group need to join?"
         }
       }
@@ -301,8 +302,6 @@
     "1d.cycle_first_product",
     "1d.malate_product",
     "1d.succinate_product",
-    "1d.cycle_rate_limiting_enzyme",
-    "1d.cycle_control_signals",
     "1d.cycle_amphibolic"
   ]
 }

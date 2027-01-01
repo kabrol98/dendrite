@@ -106,7 +106,7 @@
         "hint": "Decide which of the two sets of enzymes is still in the tube.",
         "replies": {
           "a": "Not quite. Where does a cell keep the enzymes that cut up long chains? Are they in this tube?",
-          "b": "Not quite. One half is right. Check where each route runs, then check what was taken out of the tube.",
+          "b": "Not quite. Check where each route runs. Then check what was taken out of the tube.",
           "c": "Yes. The cytoplasm has the enzymes that build chains, and the tube has what they need. The enzymes of β-oxidation left with the organelles, so the labeled chain stays whole.",
           "d": "Not quite. New chains are built from acetyl CoA. Does it have to come from an old chain?"
         }
@@ -116,7 +116,7 @@
       "kind": "worked_example",
       "title": "Count the cuts",
       "teach": [
-        "In each round of β-oxidation, one pair of electrons goes to FAD and one goes to NAD⁺. Then the last two carbons are cut off as acetyl CoA.",
+        "In each round of β-oxidation, FAD and then NAD⁺ take a pair of electrons from the chain, along with hydrogen. Then the two carbons at the CoA end are cut off as acetyl CoA.",
         "The number of cuts is one less than the number of pieces, just as four cuts turn a rope into five pieces. So the last round gives two acetyl CoA."
       ],
       "worked_example": [
@@ -162,7 +162,7 @@
       ],
       "question": {
         "id": "lesson.fat_and_protein_metabolism.the_quiet_tube",
-        "scenario": "Three tubes hold purified enzymes of both routes, along with everything they need. The table shows the changes over one minute, in the same units for each tube.",
+        "scenario": "Three tubes hold purified enzymes of both routes but get different supplies. Only whole 16-carbon chains are made or broken down. The table shows the changes over one minute, in µmol.",
         "table": {
           "columns": [
             "Tube",
@@ -206,9 +206,9 @@
         "hint": "Compare each column of tube 3 with the same column for tubes 1 and 2.",
         "replies": {
           "a": "Not quite. An amount can hold steady in two ways: nothing happens, or gains match losses. What do the carriers say?",
-          "b": "Yes. The carriers show 7 rounds of cutting and 7 rounds of building. One route makes 8 acetyl CoA while the other uses 8, so that column hides them both.",
-          "c": "Not quite. NADPH does point to building. Does building explain the NADH and FADH₂ as well?",
-          "d": "Not quite. Those do point to cutting. But which route uses NADPH?"
+          "b": "Yes. The carriers fit 1 µmol of chains cut and 1 µmol built. Cutting makes 8 µmol of acetyl CoA and building uses 8, so that column hides them both.",
+          "c": "Not quite. Would building alone fill every column of tube 3? Compare it with tube 2.",
+          "d": "Not quite. Would cutting alone fill every column of tube 3? Compare it with tube 1."
         }
       }
     },
@@ -237,9 +237,9 @@
         "hint": "Follow the two labels separately. What does acetyl CoA get used for in these cells?",
         "replies": {
           "a": "Yes. The amino acid comes apart. Its carbon can join a growing chain as acetyl groups, and its nitrogen leaves through the urea cycle.",
-          "b": "Not quite. The carbon is right. Look at what a fatty acid is made of. Does it have any nitrogen?",
+          "b": "Not quite. Look at what a fatty acid is made of. Does it have any nitrogen?",
           "c": "Not quite. NADPH brings electrons to the chain. What supplies the chain’s carbon? And does the chain have any nitrogen?",
-          "d": "Not quite. The nitrogen is right. But does the body keep a store of extra amino acids?"
+          "d": "Not quite. Does the body keep a store of extra amino acids?"
         }
       }
     }
@@ -284,11 +284,11 @@
       ],
       "question": {
         "id": "lesson.fat_and_protein_metabolism.heavy_hydrogen",
-        "scenario": "Cells build fatty acids with NADPH that carries heavy hydrogen. Each time NADPH gives up electrons, one heavy hydrogen goes onto the chain. Later, the cells break down these same chains by β-oxidation.",
+        "scenario": "Cells build fatty acids with NADPH that carries heavy hydrogen. In each round, NADPH puts two of them on one carbon of the chain. Later, the cells break these chains down. The two oxidation steps of each round take hydrogen from that same carbon.",
         "prompt": "Which carriers can pick up heavy hydrogen directly from the chains?",
         "options": {
           "a": "NADPH only, because it was the one that brought it",
-          "b": "NADH only, because each round has one oxidation step",
+          "b": "NADH only, because NAD⁺ is what takes up hydrogen",
           "c": "NADH and FADH₂, because they take hydrogen from the chain",
           "d": "None of them, because all of it stays in the acetyl CoA"
         },
@@ -296,9 +296,9 @@
         "hint": "Forget how the hydrogen got there. What does β-oxidation load in each round?",
         "replies": {
           "a": "Not quite. That would be the first route run backward. Which carriers take electrons in β-oxidation?",
-          "b": "Not quite. β-Oxidation does load NAD⁺. But how many times is the chain oxidized in each round?",
+          "b": "Not quite. Each round has two oxidation steps. Which carrier is loaded at each of them?",
           "c": "Yes. Building and burning work on the same carbons but with different carriers. So hydrogen that came in on NADPH can leave on NADH and FADH₂.",
-          "d": "Not quite. β-Oxidation takes electrons from the chain before each cut. What moves along with them?"
+          "d": "Not quite. The scenario says that the oxidation steps take hydrogen from that carbon. Where does it go?"
         }
       }
     }

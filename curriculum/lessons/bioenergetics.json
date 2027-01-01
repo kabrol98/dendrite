@@ -41,7 +41,7 @@
   "claims": [
     {
       "id": "lesson.bioenergetics.claim.direction",
-      "text": "A reaction with a negative ΔG can go forward on its own. One with a positive ΔG can’t.",
+      "text": "A reaction with a negative ΔG can go forward on its own. With a positive ΔG, the net change goes the other way.",
       "sources": [
         "os_bio_6_2",
         "os_org_29_1"
@@ -78,7 +78,7 @@
     },
     {
       "id": "lesson.bioenergetics.claim.coupling",
-      "text": "A favorable reaction can drive an unfavorable one only if the two are linked through a shared intermediate.",
+      "text": "A favorable reaction can drive an unfavorable one if the two are linked, for example by a shared intermediate, and their ΔG values add up to a negative number.",
       "sources": [
         "os_org_29_1"
       ]
@@ -103,8 +103,8 @@
       "kind": "concept",
       "title": "Downhill, but over a hump",
       "teach": [
-        "ΔG compares two ends: the free energy of the products minus that of the reactants. If it is negative, the reaction is downhill and can go forward. That is all it tells you.",
-        "In between, the molecules must be bent into an awkward, high-energy shape, called the transition state. Few molecules have enough energy to get there. The height of that hump is the activation energy. It sets the speed, and ΔG says nothing about it."
+        "ΔG compares two ends: the free energy of the products minus that of the reactants. If it is negative, the reaction is downhill and can go forward. The size of the drop is the most work the reaction could do for each mole that reacts.",
+        "In between, the molecules must be bent into an awkward, high-energy shape, called the transition state. The climb to it is the activation energy. At the same temperature, all else equal, fewer molecules get over a higher hump each second. ΔG says nothing about that."
       ],
       "diagram_wanted": "Free energy on the vertical axis, progress on the horizontal. Reactants on a ledge, a hump, then products on a lower ledge. Label only the ledges and the top of the hump, without numbers.",
       "claims": [
@@ -127,7 +127,7 @@
         "replies": {
           "a": "Not quite. The scenario says that ΔG is negative in the wash. What else does a reaction need, besides a downhill direction?",
           "b": "Yes. The products are lower in free energy, so the direction is right. But without an enzyme the activation energy is high, and at washing temperature hardly any bonds get past it.",
-          "c": "Not quite. At equilibrium ΔG would be zero, and here it is negative. So the reaction still has a long way to go. What holds it up?",
+          "c": "Not quite. At equilibrium ΔG would be zero, and here it is negative. What else could hold the reaction up?",
           "d": "Not quite. The energy given off isn’t what starts the next split. Where do molecules get the energy to reach the transition state?"
         }
       }
@@ -188,10 +188,10 @@
         "key": "c",
         "hint": "Draw the two ledges first. Which one do the reactants stand on?",
         "replies": {
-          "a": "Not quite. Uphill by 20 is right. But 15 is the climb from the products up to the top. Where does the forward reaction start?",
-          "b": "Not quite. Uphill by 20 is right. But 75 is how high the top is, not how far the molecules must climb. Where do they start from?",
+          "a": "Not quite. 15 is the climb from the products up to the top. Where does the forward reaction start?",
+          "b": "Not quite. 75 is how high the top is, not how far the molecules must climb. Where do they start from?",
           "c": "Yes. The activation energy is the climb, 75 − 40 = 35. Without the enzyme it was 75. ΔG is 60 − 40 = +20 both times. The enzyme made the hump lower, but this reaction still leads uphill.",
-          "d": "Not quite. The climb is right. Check the order of the subtraction for ΔG. Are the products higher or lower than the reactants?"
+          "d": "Not quite. Check the order of the subtraction for ΔG. Are the products higher or lower than the reactants?"
         }
       }
     },
@@ -200,7 +200,7 @@
       "title": "An enzyme can’t push uphill",
       "teach": [
         "A lower hump is lower from both sides. So an enzyme speeds up both the forward and the reverse reaction. It favors neither.",
-        "So an enzyme can’t make an uphill reaction go. Whichever direction is downhill under the conditions is the direction that wins."
+        "A few molecules still go uphill. But an enzyme can’t make that direction win. Whichever direction is downhill under the conditions is the way the net change goes."
       ],
       "claims": [
         "lesson.bioenergetics.claim.enzyme",
@@ -231,7 +231,7 @@
       "kind": "data",
       "title": "ATP has to take part",
       "teach": [
-        "To get an uphill reaction to go, a cell links it to a downhill one, usually the breakdown of ATP. The link is physical. ATP passes a phosphate to one of the molecules, which makes it less stable and ready to react.",
+        "To get an uphill reaction to go, a cell links it to a downhill one, often the breakdown of ATP. The two ΔG values must add up to less than zero. The link is physical: most often, ATP passes a phosphate to one of the molecules, which makes it ready to react.",
         "If ATP breaks down without passing anything on, the energy just becomes heat. Heat spread through the water doesn’t join two molecules."
       ],
       "claims": [
@@ -284,7 +284,7 @@
           "d": "In tube 4, the phosphate passes to X, which links the two reactions"
         },
         "key": "d",
-        "hint": "Follow the phosphate in each tube. Which molecule does it end up on?",
+        "hint": "Follow the phosphate in each tube. Which molecule does it go to first?",
         "replies": {
           "a": "Not quite. The free energy released by splitting ATP is the same in the same conditions. What differs is where it goes.",
           "b": "Not quite. Warming isn’t how ATP does this work. Look at what enzyme 2 does to X.",
@@ -296,9 +296,9 @@
   ],
   "summary": [
     "ΔG is products minus reactants. Negative means that the reaction can go forward, not that it goes fast.",
-    "Activation energy is the climb to the top. It sets the speed.",
+    "Activation energy is the climb to the top. A higher climb makes a reaction slower, all else equal.",
     "An enzyme lowers the climb in both directions. It doesn’t change ΔG.",
-    "ATP drives an uphill reaction by taking part in it, usually by passing on a phosphate."
+    "ATP drives an uphill reaction by taking part in it, usually by passing on a phosphate. Together, the two ΔG values must be negative."
   ],
   "transfer": [
     {
@@ -339,10 +339,10 @@
         "key": "b",
         "hint": "Use one column for speed and the other for work.",
         "replies": {
-          "a": "Not quite. N is the one that could do more work. But the speed doesn’t come from ΔG. Which column does it come from?",
+          "a": "Not quite. The speed doesn’t come from ΔG. Which column does it come from?",
           "b": "Yes. M has the lower climb, so more of its molecules get over each second. N releases much more free energy per mole, but without an enzyme hardly any of it reacts.",
-          "c": "Not quite. You have the two columns swapped. Which one is about the climb, and which one is about the drop?",
-          "d": "Not quite. M is faster, because its climb is lower. Now compare how much free energy each releases per mole."
+          "c": "Not quite. Which column is about the climb, and which one is about the drop?",
+          "d": "Not quite. Compare how much free energy each one releases per mole."
         }
       }
     },
@@ -368,7 +368,7 @@
           "a": "Not quite. Splitting ATP isn’t enough by itself. What does the phosphate normally do to the pump?",
           "b": "Not quite. The phosphate isn’t a brake. It is what makes this pump change shape. What happens when it never arrives?",
           "c": "Yes. The phosphate never joins the pump, so nothing links splitting ATP to moving the ion. The ATP is spent, and its free energy warms the surroundings.",
-          "d": "Not quite. You are right that pumping stops. But ADP and phosphate have less free energy than ATP had. Where did the difference go?"
+          "d": "Not quite. ADP and phosphate have less free energy than ATP had. Where did the difference go?"
         }
       }
     }
@@ -378,7 +378,6 @@
     "1d.spontaneous_sign",
     "1d.actual_vs_standard",
     "1d.atp_coupling_mechanism",
-    "1d.high_energy_bond_misconception",
-    "1d.positive_standard_forward"
+    "1d.high_energy_bond_misconception"
   ]
 }

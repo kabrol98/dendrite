@@ -10,7 +10,8 @@
   "mix_up": "Treating every ring in a sugar as the same, when a ring can open only if its special carbon isn’t bonded to something else.",
   "conventions": [
     "“Free” here means that the anomeric carbon still holds an OH group, not a bond to another sugar.",
-    "Only neutral water, or the mildly basic Benedict’s reagent, is used here. Strong acid can break the bonds between sugars."
+    "Only neutral water, or the mildly basic Benedict’s reagent, is used here. Strong acid can break the bonds between sugars.",
+    "When two sugars are “bonded”, they are joined through an oxygen atom."
   ],
   "sources": [
     {
@@ -176,22 +177,22 @@
         "lesson.carbohydrates.claim.anomeric"
       ],
       "question": {
-        "id": "lesson.carbohydrates.methyl_cap",
-        "scenario": "A chemist has two pure solids. One is the α form of glucose. The other is the same, except that the OH on the anomeric carbon has been replaced by OCH₃. Each is dissolved in neutral water and left for a day.",
-        "prompt": "What is in each solution the next day?",
+        "id": "lesson.carbohydrates.cap_on_carbon_three",
+        "scenario": "A chemist takes the pure α form of glucose and replaces the OH on C3 with OCH₃. Nothing else changes, and C1 is the anomeric carbon. The solid is dissolved in neutral water and left for a day.",
+        "prompt": "What is in the solution the next day?",
         "options": {
-          "a": "Both hold a mix of α and β forms",
-          "b": "The glucose is a mix, and the other is still α",
-          "c": "The glucose is still α, and the other is a mix",
-          "d": "Both are still α, because both were pure"
+          "a": "Only α, because an OCH₃ group locks any sugar ring",
+          "b": "A mix of α and β, because C1 still holds an OH",
+          "c": "Only α, because the solid was pure α at the start",
+          "d": "Only β, because the ring always closes the same way"
         },
         "key": "b",
-        "hint": "Which of the two rings can open? That is the only way to switch between α and β.",
+        "hint": "Find the anomeric carbon. Has anything on it changed?",
         "replies": {
-          "a": "Not quite. The glucose does. But look at the second solid. What would have to happen to its ring before it could turn into β?",
-          "b": "Yes. Glucose has an OH on its anomeric carbon, so its ring opens and closes either way. With OCH₃ there, the carbon is an acetal. Its ring can’t open in neutral water, so it stays α.",
-          "c": "Not quite. You have the two swapped. Which group on the anomeric carbon lets the ring open again?",
-          "d": "Not quite. Being pure at the start doesn’t stop a change. What can a ring with a free OH on its anomeric carbon do in water?"
+          "a": "Not quite. An OCH₃ group locks a ring only from one place. Which carbon has to let go for the ring to open?",
+          "b": "Yes. The ring opens and closes at C1, the anomeric carbon, and that carbon is still a hemiacetal. The OCH₃ sits on C3, which takes no part in opening the ring.",
+          "c": "Not quite. Being pure at the start doesn’t stop a change. Can this ring open in water?",
+          "d": "Not quite. When an open chain closes again, can the new OH end up on only one face?"
         }
       }
     },
@@ -200,7 +201,7 @@
       "title": "Check each sugar in turn",
       "teach": [
         "When two sugars join, the anomeric carbon of one bonds to an oxygen of the other. That first sugar is locked. The second one may still be free.",
-        "An open ring of this kind shows an aldehyde, which reacts with the copper in Benedict’s reagent. Such a sugar is called a reducing sugar. So to predict the test, look for one free anomeric carbon."
+        "When a ring of glucose or galactose opens, it shows an aldehyde, which reacts with the copper in Benedict’s reagent. A sugar that does this is called a reducing sugar. So to predict the test, look for one free anomeric carbon."
       ],
       "worked_example": [
         "Maltose is two glucose units. C1 of the first is bonded to C4 of the second.",
@@ -245,12 +246,12 @@
       ],
       "question": {
         "id": "lesson.carbohydrates.starch_and_saliva",
-        "scenario": "Starch is mixed with an enzyme that splits its bonds. Samples are tested with plenty of Benedict’s reagent. A stronger color means that more copper has reacted.",
+        "scenario": "Starch is mixed with an enzyme that splits its bonds. Equal samples are heated with plenty of Benedict’s reagent. A stronger color means that more copper has reacted.",
         "table": {
           "columns": [
             "Time",
             "Color",
-            "Glucose units, free or in chains"
+            "Glucose units, free or in chains (µmol)"
           ],
           "rows": [
             [
@@ -340,8 +341,8 @@
         "key": "a",
         "hint": "Go through the three anomeric carbons and mark each as bonded or free. Then do it again after the split.",
         "replies": {
-          "a": "Yes. At first all three anomeric carbons are in bonds. The split frees C1 of galactose. Glucose and fructose are still joined through both of their anomeric carbons, which is ordinary table sugar.",
-          "b": "Not quite. Before is right. Now check which bond was split. What holds glucose and fructose together afterward?",
+          "a": "Yes. At first all three anomeric carbons are in bonds. The split frees C1 of galactose. Glucose and fructose are still joined through both of their anomeric carbons, so neither of those rings can open.",
+          "b": "Not quite. Check which bond was split. What holds glucose and fructose together afterward?",
           "c": "Not quite. Fructose is at the end of the chain, but being at the end isn’t what counts. Which of its carbons is in the bond?",
           "d": "Not quite. Look at which carbon galactose uses in its bond. Is that carbon free before the split, or after it?"
         }
@@ -352,9 +353,6 @@
     "1d.glucose_anomeric_carbon",
     "1d.aldose_ring_group",
     "1d.anomer_vs_epimer",
-    "1d.ring_opening_interconversion",
-    "1d.glycoside_functional_group",
-    "1d.reducing_sugar_test",
     "1d.linkage_notation"
   ]
 }

@@ -147,7 +147,7 @@
         "Each parent gives B half of the time and b half of the time.",
         "Straight needs b from both: ½ × ½ = ¼.",
         "The other ¾ have at least one B, so they are curly. That is 3:1.",
-        "Inside that ¾, one third are BB and two thirds are Bb."
+        "The four equally likely pairings are BB, Bb, bB and bb. That is 1:2:1 by genotype."
       ],
       "claims": [
         "lesson.mendelian_genetics.claim.equal_halves",
@@ -187,41 +187,41 @@
         "lesson.mendelian_genetics.claim.three_to_one"
       ],
       "question": {
-        "id": "lesson.mendelian_genetics.three_golden_finches",
-        "scenario": "Three golden birds, 1, 2 and 3, come from the same flock. Golden is dominant over gray. Two pairings with bird 1 are recorded.",
+        "id": "lesson.mendelian_genetics.three_golden_squashes",
+        "scenario": "Each squash plant makes both pollen and eggs, so any two can be crossed. Plants 1, 2 and 3 all have golden fruit. Golden is dominant over gray. Two crosses are recorded, and plants 2 and 3 are crossed next.",
         "table": {
           "columns": [
-            "Pair",
+            "Cross",
             "Golden young",
             "Gray young"
           ],
           "rows": [
             [
-              "Bird 1 × bird 2",
+              "Plant 1 × plant 2",
               "58",
               "20"
             ],
             [
-              "Bird 1 × bird 3",
+              "Plant 1 × plant 3",
               "81",
               "0"
             ]
           ]
         },
-        "prompt": "Birds 2 and 3 are paired next. How many gray young should you expect?",
+        "prompt": "What share of the young from plants 2 and 3 should be gray?",
         "options": {
-          "a": "Almost none, because bird 3 puts a golden allele in all its young",
-          "b": "About a quarter, because both of these birds are golden",
-          "c": "About half, because only one of these two birds carries gray",
-          "d": "About an eighth, halfway between the two pairs in the table"
+          "a": "Almost none, because plant 3 puts a golden allele in all its young",
+          "b": "About a quarter, because both of these plants are golden",
+          "c": "About half, because only one of these two plants carries gray",
+          "d": "About an eighth, halfway between the two crosses in the table"
         },
         "key": "a",
-        "hint": "Use the first row for birds 1 and 2. Then use what you know of bird 1 to read the second row.",
+        "hint": "Use the first row for plants 1 and 2. Then use what you know of plant 1 to read the second row.",
         "replies": {
-          "a": "Yes. Birds 1 and 2 must both carry gray, since they had gray young. Bird 1 had none with bird 3, out of 81, so bird 3 almost certainly has two golden alleles. That decides the new pairing too.",
-          "b": "Not quite. Two golden parents give a quarter only if both carry the gray allele. Use the second row to check bird 3.",
-          "c": "Not quite. You are right that only one carries it. But half gray needs the other parent to be gray itself. What does bird 3 give to each of its young?",
-          "d": "Not quite. Ratios of different pairs can’t be averaged. Each pair has its own set of combinations. Work out the alleles of birds 2 and 3."
+          "a": "Yes. Plants 1 and 2 must both carry gray, since they had gray young. Plant 1 had none with plant 3, out of 81, so plant 3 almost certainly has two golden alleles. That decides the new cross too.",
+          "b": "Not quite. Two golden parents give a quarter only if both carry the gray allele. Use the second row to check plant 3.",
+          "c": "Not quite. A gray plant needs a gray allele from each side. What does plant 3 give to each of its young?",
+          "d": "Not quite. Ratios of different crosses can’t be averaged. Each cross has its own set of combinations. Work out the alleles of plants 2 and 3."
         }
       }
     },
@@ -267,22 +267,22 @@
         "lesson.mendelian_genetics.claim.equal_halves"
       ],
       "question": {
-        "id": "lesson.mendelian_genetics.lilac_peppers",
-        "scenario": "A seed company crosses a purple pepper plant with a white one, and every seed grows into a lilac plant. Customers love lilac.",
-        "prompt": "The company wants to sell seed that gives only lilac plants. Which cross should it use to make the seed?",
+        "id": "lesson.mendelian_genetics.gaps_between_pods",
+        "scenario": "A bean plant with two S alleles has short gaps between its pods. One with two L alleles has long gaps. One with S and L has medium gaps. A grower has only plants with medium gaps.",
+        "prompt": "The grower lets these plants pollinate each other. About what share of the young should have short gaps?",
         "options": {
-          "a": "Lilac × lilac, because the color has now been mixed in",
-          "b": "Lilac × purple, because purple makes the lilac stronger",
-          "c": "No cross can do it, because in-between colors don’t last",
-          "d": "Purple × white, because every seed gets one of each allele"
+          "a": "None, because the two alleles have blended in medium plants",
+          "b": "Half, because each parent passes on S half of the time",
+          "c": "All, because S is passed on by every one of these plants",
+          "d": "A quarter, because that is how often two S alleles meet"
         },
         "key": "d",
-        "hint": "A lilac plant needs one allele of each kind. Which parents always give that?",
+        "hint": "Write down the two alleles of a medium plant. What does a plant with short gaps need?",
         "replies": {
-          "a": "Not quite. Lilac plants still hold one purple and one white allele, whole and separate. What happens when two of the same kind meet in a seed?",
-          "b": "Not quite. A lilac plant gives a purple allele to half of its seeds. Together with another purple allele, what color do you get?",
-          "c": "Not quite. The company has already done it once. Look at which cross gave only lilac. Could the company do it again?",
-          "d": "Yes. The purple plant can give only purple alleles and the white plant only white ones. Two lilac plants would give ¼ purple, ½ lilac and ¼ white, because their alleles separate again."
+          "a": "Not quite. Plants with medium gaps still hold one S and one L, whole and separate. What happens when two S alleles meet?",
+          "b": "Not quite. That is how often one parent gives S. How many S alleles does a plant with short gaps need?",
+          "c": "Not quite. Each plant can pass on S. But what else can it pass on?",
+          "d": "Yes. Each parent is SL and gives S half of the time, and ½ × ½ = ¼. Half of the young would be medium again and a quarter long. The alleles never mixed."
         }
       }
     }
@@ -307,7 +307,7 @@
         "prompt": "About how many kids should have short ears, and about how many should carry the short-ear allele?",
         "options": {
           "a": "None with short ears, and about 12 carry the allele",
-          "b": "About 6 with short ears, and about 12 carry the allele",
+          "b": "About 6 with short ears, and about 18 carry the allele",
           "c": "None with short ears, and none carry the allele",
           "d": "About 12 with short ears, and about 12 carry the allele"
         },
@@ -316,8 +316,8 @@
         "replies": {
           "a": "Yes. The female gives E to every kid, so none can be ee. The male gives e to half of them, so about 12 are Ee. They look like the others, but the trait could show up in their own young.",
           "b": "Not quite. That is what two Ee parents would give. Look at the female. Can any kid get a short-ear allele from her?",
-          "c": "Not quite. It is true that none will have short ears. But the male has a short-ear allele, and it has to go somewhere. How often does he pass it on?",
-          "d": "Not quite. Half of the kids do get a short-ear allele from the male. Is one copy enough to make short ears?"
+          "c": "Not quite. The male has a short-ear allele, and it has to go somewhere. How often does he pass it on?",
+          "d": "Not quite. A kid needs two short-ear alleles to have short ears. Where could the second one come from?"
         }
       }
     },

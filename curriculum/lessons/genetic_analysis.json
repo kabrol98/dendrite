@@ -10,7 +10,8 @@
   "mix_up": "Treating the share of individuals who show a trait as if it were the share of alleles behind it.",
   "conventions": [
     "This lesson covers allele frequencies. Gene maps and test crosses are in the cards and questions for this topic.",
-    "“Equilibrium” means Hardy-Weinberg equilibrium: allele and genotype frequencies stay the same from one generation to the next."
+    "“Equilibrium” means Hardy-Weinberg equilibrium: allele and genotype frequencies stay the same from one generation to the next.",
+    "Genes here have two alleles and aren’t on a sex chromosome. Allele frequencies are the same in males and females. Genotypes are counted before any selection."
   ],
   "sources": [
     {
@@ -75,7 +76,7 @@
       "title": "Count copies, not animals",
       "teach": [
         "Every animal has two alleles of a gene. So 50 animals hold 100 copies of it. The frequency of an allele is its share of all those copies.",
-        "That isn’t the same as the share of animals that have the allele, because an animal can have one copy or two. To count copies, give each homozygote two and each heterozygote one. We write p for the frequency of one allele and q for the other. If there are only two alleles, p + q = 1."
+        "That isn’t the same as the share of animals that have the allele, because an animal can have one copy or two. To count copies of t, give each tt animal two, each Tt animal one and each TT animal none. We write p for the frequency of T and q for that of t. If there are only two alleles, p + q = 1."
       ],
       "claims": [
         "lesson.genetic_analysis.claim.allele_frequency",
@@ -106,7 +107,7 @@
       "title": "Draw two alleles at random",
       "teach": [
         "In a large population that mates at random, making a genotype is like drawing two alleles from a big bag. The chance of two t alleles is q × q, so q² of the animals are tt. In the same way, p² are TT.",
-        "For Tt there are two ways: T from the egg and t from the sperm, or the reverse. So the share is pq twice, 2pq."
+        "For Tt there are two ways: T from the egg and t from the sperm, or the reverse. So the share is pq twice, 2pq. If T is fully dominant, both TT and Tt show its trait."
       ],
       "worked_example": [
         "Allele t has a frequency of 0.25, so T has 0.75. Which genotypes do you expect?",
@@ -230,7 +231,7 @@
       "title": "Dominant alleles don’t take over",
       "teach": [
         "It is tempting to think that a dominant allele must spread until the recessive one is gone. But dominance only affects what shows. When an Aa animal has young, it still passes on a as often as A.",
-        "So if neither allele helps or harms, both keep their frequencies, whatever those are. Equilibrium doesn’t mean half and half."
+        "So in a large population where nothing favors one allele, both keep their frequencies, whatever those are. Equilibrium doesn’t mean half and half."
       ],
       "claims": [
         "lesson.genetic_analysis.claim.stable",
@@ -258,7 +259,7 @@
     }
   ],
   "summary": [
-    "Allele frequency counts copies. A homozygote has two, and a heterozygote has one.",
+    "Allele frequency counts copies. For allele t, a tt animal has two, a Tt animal one and a TT animal none.",
     "At equilibrium, genotypes come from two random draws: p², 2pq and q².",
     "To work backward from a trait, start from the recessive group. Its share is q².",
     "Random mating changes pairs, not allele frequencies. Dominance doesn’t make an allele spread."
@@ -309,7 +310,7 @@
         "hint": "Work out q in each year before you compare.",
         "replies": {
           "a": "Yes. It went from √0.01 = 0.1 to √0.04 = 0.2. A moth needs two copies, so when the allele becomes twice as common, the trait becomes 2 × 2 = 4 times as common.",
-          "b": "Not quite. This would be right if every copy of the allele showed. Where are the copies that don’t show?",
+          "b": "Not quite. That compares the shares of moths that show the trait. How do you get from the share of tt moths to the frequency of t?",
           "c": "Not quite. There is a square here, but which way does it go? Find the allele’s frequency in each year and compare.",
           "d": "Not quite. Random mating alone would leave it unchanged. But here the recessive share grew even though the moths mated at random in both years. Work out q for each year."
         }
@@ -319,7 +320,6 @@
   "next_cards": [
     "1c.hardy_weinberg_conditions",
     "1c.two_carriers_child",
-    "1c.unknown_genotype_cross",
-    "1c.map_distance"
+    "1c.unknown_genotype_cross"
   ]
 }

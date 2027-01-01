@@ -5,7 +5,7 @@
   "category": "1C",
   "topic": "evolution",
   "title": "Did they change because they needed to?",
-  "minutes": 9,
+  "minutes": 10,
   "goal": "Explain how a population changes over generations, without saying that any individual adapted because it had to.",
   "mix_up": "Thinking that a hard environment makes individuals develop the trait they need, instead of sorting differences that were already there.",
   "conventions": [
@@ -31,7 +31,7 @@
   "claims": [
     {
       "id": "lesson.evolution.claim.already_there",
-      "text": "The variation that selection works on is already in the population. It doesn’t arise in response to the change in the environment.",
+      "text": "Selection works on inherited differences that already exist, including new mutations that happen to help. A difference doesn’t arise because it is needed.",
       "sources": [
         "os_bio_18_1"
       ]
@@ -59,7 +59,7 @@
     },
     {
       "id": "lesson.evolution.claim.needs_variation",
-      "text": "Selection needs inherited differences among individuals. Without them, the next generation doesn’t change.",
+      "text": "Selection needs inherited differences among individuals. Without them, it can’t change the next generation.",
       "sources": [
         "os_bio_18_1"
       ]
@@ -115,22 +115,22 @@
         "lesson.evolution.claim.acquired"
       ],
       "question": {
-        "id": "lesson.evolution.salt_in_the_pond",
-        "scenario": "Water fleas live in a pond. A flood washes in sea water, and the pond turns salty within hours. Almost all of the fleas die that day. A few live, and their young can live in salt too.",
-        "prompt": "Where did the survivors’ salt tolerance most likely come from?",
+        "id": "lesson.evolution.share_by_evening",
+        "scenario": "In a freshwater pond, 2% of the water fleas can live in salt, an inherited trait. One morning, a flood of sea water turns the pond salty. By evening, 95% of the living fleas have the trait. No young hatch that day, and no fleas move in or out.",
+        "prompt": "What made the share of tolerant fleas rise so much?",
         "options": {
-          "a": "The salt changed their genes so that they could live in it",
-          "b": "Their bodies worked harder than the others’ did to adjust",
-          "c": "They already had alleles for it before the flood came",
-          "d": "The species made the change so that it would not die out"
+          "a": "Most of the fleas changed during the day so that they could live in salt",
+          "b": "The tolerant fleas passed their alleles on to the other fleas",
+          "c": "The other fleas died, and no flea had to change at all",
+          "d": "The tolerant fleas had many young while the water was salty"
         },
         "key": "c",
-        "hint": "The flood took only hours. What must have been true of the survivors before it began?",
+        "hint": "A share has two parts: the tolerant fleas and the total. Which of them can change within this one day?",
         "replies": {
-          "a": "Not quite. A few hours in salt don’t tell a flea’s genes what to become. Could these fleas have differed from the rest before the flood?",
-          "b": "Not quite. Animals can adjust a little during life. But changes like that usually aren’t inherited, and these young can live in salt too.",
-          "c": "Yes. Fleas with those alleles were there all along, unnoticed, because fresh water didn’t test them. The salt didn’t create the trait. It removed the fleas without it.",
-          "d": "Not quite. A species can’t plan or decide. Look at the single fleas. In what way could the ones that lived differ from the ones that died?"
+          "a": "Not quite. For that, most of the living fleas would have to be ones that couldn’t live in salt at dawn. What happens to such a flea in salty water?",
+          "b": "Not quite. Parents pass alleles to their young. Can one grown flea give them to another? And what does the scenario say about young?",
+          "c": "Yes. A share can rise because the rest of the group shrinks. The salt didn’t create the trait. It removed the fleas without it.",
+          "d": "Not quite. That does matter over a longer time. Check what the scenario says about young on this day."
         }
       }
     },
@@ -146,7 +146,7 @@
       ],
       "question": {
         "id": "lesson.evolution.split_families",
-        "scenario": "Each flea family is split in two. One half goes into salt water. The other half stays in fresh water, and only its young are ever put in salt.",
+        "scenario": "Flea families that have only ever lived in fresh water are each split in two. One half goes into salt water. The other half stays in fresh water, and only its young are ever put in salt.",
         "table": {
           "columns": [
             "Family",
@@ -193,7 +193,7 @@
       "title": "How fast can a population change?",
       "teach": [
         "Selection is a matter of counting. Work out how many of each kind survive, and then the share of each kind among the survivors. The total falls, but the share of the useful trait rises.",
-        "If the trait is inherited and both kinds then breed equally well, the next generation starts from the new share."
+        "If the trait is inherited and both kinds then breed equally well, the trait should be much more common in the next generation too."
       ],
       "worked_example": [
         "A field has 1,000 beetles. 10% can digest a new crop’s toxin, and 90% can’t.",
@@ -252,7 +252,7 @@
         "replies": {
           "a": "Not quite. A trait isn’t locked in. It has to be passed on in every generation. Who has more young now?",
           "b": "Yes. Tolerance still works, but salt is no longer there, and its cost is. Fleas without it leave more young, so their share grows. The same trait went up in salt and goes down in fresh water.",
-          "c": "Not quite. You have the right direction. But a flea that doesn’t use a trait still has its alleles and passes them on. What makes the share fall?",
+          "c": "Not quite. A flea that doesn’t use a trait still has its alleles and passes them on. Which fleas leave more young now?",
           "d": "Not quite. Useful depends on where you live. Does tolerance help in fresh water, or does it cost something?"
         }
       }
@@ -262,7 +262,7 @@
       "title": "Selection or luck?",
       "teach": [
         "Not every change is selection. By luck, some individuals leave more young than others, whatever their traits. This is genetic drift, and it is strongest in small populations.",
-        "One population can’t always tell you which it was. Several can. Luck pushes different populations in different directions. Selection in similar places tends to push them the same way."
+        "One population can’t always tell you which it was. Several give better clues. Luck can push each population either way. Selection in similar places tends to push them the same way."
       ],
       "claims": [
         "lesson.evolution.claim.drift",
@@ -317,14 +317,14 @@
         "replies": {
           "a": "Not quite. Any small population changes a little by luck. Compare the direction of change from lake to lake.",
           "b": "Not quite. If the same hunter favored one tail color, what would you expect in all four lakes?",
-          "c": "Not quite. That is true of each minnow. But twenty generations have passed, and a population can change in that time.",
+          "c": "Not quite. One minnow can’t change the alleles it was born with. But twenty generations have passed. What can change in a population over that time?",
           "d": "Yes. Four separate lakes moved the same way, which luck alone would rarely do. Red tails went up in two lakes and down in two, as you would expect from drift."
         }
       }
     }
   ],
   "summary": [
-    "Differences come first. The environment then affects who survives and breeds.",
+    "Inherited differences come first, and new mutations add more. Need doesn’t create them. The environment then affects who survives and breeds.",
     "Individuals don’t evolve. The share of a trait in the population changes over generations.",
     "A trait that helps in one place can cost something in another, so selection can change direction.",
     "Chance changes populations as well, especially small ones. If many populations change the same way, suspect selection."
@@ -365,22 +365,22 @@
         "lesson.evolution.claim.acquired"
       ],
       "question": {
-        "id": "lesson.evolution.holes_in_the_net",
-        "scenario": "For 40 years, fishing boats use nets with wide holes, which catch large fish and let small ones slip out. Four-year-old fish are now smaller than they used to be. Young from today’s fish also stay smaller when raised in tanks with plenty of food.",
-        "prompt": "What best explains the smaller fish?",
+        "id": "lesson.evolution.below_the_rail",
+        "scenario": "For 40 years, a nursery cuts off every flower that rises above a low rail, before it can make seed. Each year it sows the seed that is left. Then seed from year 1 and seed from year 40 are grown side by side for two generations, with no cutting. The year-40 plants still have shorter stalks.",
+        "prompt": "What best explains the shorter stalks?",
         "options": {
-          "a": "Fish with alleles for slower growth slipped out and left more young",
-          "b": "Fish learned to stay small so that they could get through the holes",
-          "c": "Fish had less food in the sea, and hunger kept each one of them small",
-          "d": "Fish were hurt by the nets, and the damage was passed on to the young"
+          "a": "Plants with alleles for short stalks kept their flowers and left more seed",
+          "b": "Plants that were cut learned to stay short and taught this to their young",
+          "c": "Plants under the rail got less light, and the shade kept each of them short",
+          "d": "Plants were weakened by the cutting, and the damage was passed on in seed"
         },
         "key": "a",
-        "hint": "What do the tanks rule out? Then ask which fish lived long enough to have young.",
+        "hint": "What does growing both kinds side by side rule out? Then ask which plants could make seed.",
         "replies": {
-          "a": "Yes. The tanks show that the difference is inherited. Small fish were more likely to live long enough to breed, so alleles for slow growth became common. No single fish shrank.",
-          "b": "Not quite. A fish can’t choose its size. Besides, the young in the tanks have never seen a net. What did they get from their parents?",
-          "c": "Not quite. Hunger can make fish small. But look at the young in the tanks, which had plenty to eat.",
-          "d": "Not quite. Injuries like that generally aren’t inherited. Think about which fish got to breed, and which didn’t."
+          "a": "Yes. Flowers below the rail weren’t cut, so those plants made most of the seed. The difference lasts without any cutting, which points to inherited alleles.",
+          "b": "Not quite. A plant can’t teach its young. And how would a cut stem change what is in the seed?",
+          "c": "Not quite. Shade can change how a plant grows. But were today’s plants in the shade when they were compared?",
+          "d": "Not quite. Injuries like that generally aren’t inherited. Which plants got to make seed, and which didn’t?"
         }
       }
     }

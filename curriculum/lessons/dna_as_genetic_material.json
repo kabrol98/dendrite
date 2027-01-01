@@ -39,13 +39,6 @@
       ]
     },
     {
-      "id": "lesson.dna_as_genetic_material.claim.protein_favored",
-      "text": "Even after this work, many scientists expected protein, not DNA, to carry inherited information.",
-      "sources": [
-        "os_bio_14_1"
-      ]
-    },
-    {
       "id": "lesson.dna_as_genetic_material.claim.destroy",
       "text": "Destroying DNA stopped the extract from transforming bacteria. Destroying protein or RNA did not.",
       "sources": [
@@ -75,7 +68,7 @@
     },
     {
       "id": "lesson.dna_as_genetic_material.claim.result",
-      "text": "The phosphorus label ended up with the bacteria and the sulfur label stayed in the liquid, so DNA had gone in.",
+      "text": "Most of the phosphorus label ended up with the bacteria and most of the sulfur label stayed in the liquid, so DNA had gone in.",
       "sources": [
         "os_bio_14_1"
       ]
@@ -89,7 +82,7 @@
     },
     {
       "id": "lesson.dna_as_genetic_material.claim.whole_entry",
-      "text": "Viruses of bacteria leave the coat outside. Some viruses of animals are taken into the cell whole.",
+      "text": "The virus of bacteria used in this work leaves its coat outside. Some viruses of animals are taken into the cell whole.",
       "sources": [
         "os_bio_21_2"
       ]
@@ -119,7 +112,7 @@
         "key": "a",
         "hint": "What does the colleague think was still alive? Find the plate where only those cells could grow.",
         "replies": {
-          "a": "Yes. If any had survived the heat, they would grow into glowing colonies here too. If nothing grows, the glowing colonies in the mix must come from cells that were changed.",
+          "a": "Yes. Colonies here would show that some glowing cells survived. If nothing grows, that idea looks weak, and a change in the living cells looks more likely.",
           "b": "Not quite. This is a useful plate, but it tests a different worry: that these cells start to glow without any help. Which cells does the colleague doubt?",
           "c": "Not quite. They would surely grow, and that only shows they were healthy at the start. The colleague’s doubt is about what the heat did.",
           "d": "Not quite. You might get more glowing colonies, but both explanations predict that: more survivors, or more material to take in. Find a plate where the two ideas predict different results."
@@ -131,14 +124,14 @@
       "title": "Destroy one thing at a time",
       "teach": [
         "An extract of dead cells holds protein, RNA and DNA. To find the one that matters, Avery’s team destroyed each in turn and tested what was left.",
-        "Read such results with care. If the change still happens, the destroyed molecule wasn’t needed. If it stops, that molecule was needed. So the important tube is the one that fails."
+        "Read such results with care. If the change still happens, the destroyed molecule wasn’t needed. If it stops, that molecule was needed, though it could be only a helper. So the case is strong only when the other candidates have been ruled out."
       ],
       "worked_example": [
         "Three tubes hold an extract that makes harmless bacteria harmful. One kind of molecule is destroyed in each.",
         "Protein destroyed: bacteria still change. So protein isn’t needed.",
         "RNA destroyed: bacteria still change. So RNA isn’t needed.",
         "DNA destroyed: nothing changes. So DNA is needed.",
-        "Only DNA passes the test, so DNA carries the instructions."
+        "The other two are ruled out, and only DNA is needed. So DNA carries the instructions."
       ],
       "claims": [
         "lesson.dna_as_genetic_material.claim.destroy",
@@ -184,7 +177,7 @@
           "a": "Not quite. Look at what that result means. The leaves got sick with the protein gone. So did they need it?",
           "b": "Not quite. That is true of cells. But this is a virus, so let the table decide. What happened when DNA was destroyed?",
           "c": "Not quite. A “yes” means the juice still works after that molecule is gone. Would a molecule that carries the instructions be missed or not?",
-          "d": "Yes. Only the loss of RNA stops the disease, so RNA is the molecule the virus can’t do without. Cells use DNA, but some viruses really do keep their instructions in RNA."
+          "d": "Yes. The juice works without protein and without DNA, so both are ruled out. Only the loss of RNA stops the disease. Cells use DNA, but some viruses really do keep their instructions in RNA."
         }
       }
     },
@@ -192,8 +185,8 @@
       "kind": "concept",
       "title": "Follow a label into the cell",
       "teach": [
-        "Hershey and Chase used a virus that attacks bacteria. It is only DNA in a protein coat, and what it puts inside the cell leads to new viruses. They marked protein with radioactive sulfur in one batch and DNA with radioactive phosphorus in another.",
-        "After infection, the coats still clung to the outside of the cells. A blender shook them off. Then a fast spin sent the heavy bacteria to the bottom, and the light coats stayed in the liquid. The phosphorus was at the bottom: DNA had gone in."
+        "Hershey and Chase used a virus that attacks bacteria. It is only DNA in a protein coat. What it puts inside the cell makes new viruses, and in the end the cell bursts. They marked protein with radioactive sulfur in one batch and DNA with radioactive phosphorus in another.",
+        "After infection, the coats still clung to the outside of the cells. A blender shook most of them off. Then a fast spin sent the heavy bacteria to the bottom, and the light coats stayed in the liquid. Most of the phosphorus was at the bottom: DNA had gone in."
       ],
       "diagram_wanted": "A bacterium with a virus on its surface. The coat is one color, and the DNA inside the virus is another. Beside it, an empty spin tube with the liquid and the bottom labeled. Show no radioactivity in the tube.",
       "claims": [
@@ -214,8 +207,8 @@
         "hint": "Where are the coats just before the spin? What happens to anything attached to a heavy cell?",
         "replies": {
           "a": "Not quite. Sulfur marks the coats. Without the blender, what are those coats still holding on to when the tube is spun?",
-          "b": "Yes. The coats are still stuck to the cells, so they are dragged down with them. The bottom of the tube shows what is with the cells, not only what is inside. The blender makes those two the same.",
-          "c": "Not quite. That would be a correct conclusion, but from the other batch. Which molecule is marked in this one?",
+          "b": "Yes. The coats are still stuck to the cells, so they are dragged down with them. The bottom of the tube shows what is with the cells, not only what is inside. The blender makes those two nearly the same.",
+          "c": "Not quite. That uses the label from the other batch. Which molecule is marked in this one?",
           "d": "Not quite. A label doesn’t vanish when a step is skipped. Think about where each marked coat is sitting when the spin begins."
         }
       }
@@ -224,7 +217,7 @@
       "kind": "data",
       "title": "When the label can’t decide",
       "teach": [
-        "The labels gave a clear answer because only one molecule went in. The logic was: new viruses are made inside the cell, so the instructions must be inside too. Whatever stayed out can’t be carrying them.",
+        "The labels gave a clear answer because most of the DNA went in and most of the protein stayed out. The logic was: new viruses are made inside the cell, so the instructions must be inside too. A molecule that stayed out can’t be carrying them.",
         "So a label rules out the molecule that is left outside. It can’t choose between two molecules that both get in. For that, you need another kind of test."
       ],
       "claims": [
@@ -266,14 +259,14 @@
         "replies": {
           "a": "Not quite. Compare 88% with 90%. Protein is inside as well, so has anything been ruled out?",
           "b": "Not quite. Most of the protein did get in. But so did something else. Getting inside is needed to carry the instructions, but is it enough to prove it?",
-          "c": "Yes. This virus is taken in whole, so the labels rule nothing out. To decide, you could destroy each molecule in turn and see which loss stops new viruses from being made.",
-          "d": "Not quite. A little is always lost, and it was nearly the same for both. Look at where most of each molecule went."
+          "c": "Yes. Both molecules got in, so the labels rule neither of them out. You need another kind of test, such as putting only one of the two into a cell and seeing whether new viruses are made.",
+          "d": "Not quite. Some of each did stay outside, but nearly the same share of both. Look at where most of each molecule went."
         }
       }
     }
   ],
   "summary": [
-    "Living cells can change when they take in material from dead ones. A control shows that the dead cells were really dead.",
+    "Living cells can change when they take in material from dead ones. A plate of only the heated cells checks whether any survived.",
     "If destroying a molecule stops the effect, that molecule was needed. If the effect goes on, it wasn’t.",
     "Sulfur marks protein and phosphorus marks DNA. A label tells you only where that molecule went.",
     "A molecule that stays outside is ruled out. If both go in, a label can’t decide."
@@ -308,26 +301,25 @@
     {
       "claims": [
         "lesson.dna_as_genetic_material.claim.destroy",
-        "lesson.dna_as_genetic_material.claim.uptake",
-        "lesson.dna_as_genetic_material.claim.protein_favored"
+        "lesson.dna_as_genetic_material.claim.uptake"
       ],
       "question": {
-        "id": "lesson.dna_as_genetic_material.one_percent_protein",
-        "scenario": "A lab purifies DNA from heat-loving bacteria. Added to ordinary bacteria, it lets some of them grow in the heat. A test finds that the sample still contains 1% protein. A critic says, “That protein is doing it.”",
+        "id": "lesson.dna_as_genetic_material.blame_the_enzyme",
+        "scenario": "An extract lets ordinary bacteria grow in the heat. When an enzyme mix that destroys DNA is added to it, no bacteria are changed. A critic says, “The mix harmed the bacteria, so they couldn’t take anything in.”",
         "prompt": "Which result would count most strongly against the critic?",
         "options": {
-          "a": "The sample works better when more of it is added",
-          "b": "The sample fails once its DNA has been destroyed",
-          "c": "The sample still works once its protein has been destroyed",
-          "d": "The sample still works after it has been stored for a year"
+          "a": "The same enzyme mix stops a second batch of the extract too",
+          "b": "More of the enzyme mix leaves even fewer changed cells",
+          "c": "Cells kept in the enzyme mix and then rinsed can be changed by fresh extract",
+          "d": "The extract still works after a year if no enzyme is added"
         },
         "key": "c",
         "hint": "For each result, ask whether the critic could still be right.",
         "replies": {
-          "a": "Not quite. Adding more sample adds more DNA and more protein together. Could the critic explain this result too?",
-          "b": "Not quite. This shows that DNA is needed. But the critic could say that the protein is needed as well. Which result removes the protein from the story?",
-          "c": "Yes. With the protein gone, it can’t be the cause, and the effect is still there. Real critics had the same doubt, because many scientists expected protein to carry inherited information.",
-          "d": "Not quite. That tells you the active molecule is stable. Both DNA and some proteins can last that long. Which result would the critic be unable to explain?"
+          "a": "Not quite. That shows that the result can be repeated. Could the critic explain it too?",
+          "b": "Not quite. More enzyme would destroy more DNA, but it could also do more harm to the cells. Do the two ideas predict different results here?",
+          "c": "Yes. If the mix had harmed the cells, they would fail even after rinsing. They don’t, so the mix most likely acted on the DNA in the extract.",
+          "d": "Not quite. That tells you about the extract alone. The critic’s doubt is about what the enzyme mix does to the cells."
         }
       }
     }
