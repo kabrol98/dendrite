@@ -452,6 +452,21 @@ import Testing
         #expect(models.exams.goalCount(try #require(models.exams.next)).total == 0)
     }
 
+    /// At launch the exams are checked before the review exists. The bank that is loaded already is enough then.
+    @Test func theLoadedQuestionsAreNotReadAgainAtLaunch() throws {
+        let folder = URL.temporaryDirectory.appending(path: UUID().uuidString), path = folder.appending(path: "study.sqlite").path(percentEncoded: false)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let study = try StudyModel(store: SQLiteStudyStore(path: path), deck: StudyModel.bundledDeck(), starter: .demo(), now: { [clock] in clock.now })
+        let models = ScreenModels(study: study, account: Harness().app())
+        #expect(!models.practice.isUnreadable)
+        var database: OpaquePointer?
+        #expect(sqlite3_open(path, &database) == SQLITE_OK && sqlite3_exec(database, "ALTER TABLE bank_uses RENAME TO gone", nil, nil, nil) == SQLITE_OK)
+        sqlite3_close(database)
+        models.exams.refresh()
+        #expect(study.goalRecord().bank == nil && models.exams.record.bank != nil)
+    }
+
     @Test func undoingLooksWrongReopensTheGoal() throws {
         let models = try launch()
         try session(models, "enzymes", [false, false])

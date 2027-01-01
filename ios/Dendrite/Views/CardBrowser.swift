@@ -55,7 +55,7 @@ struct HiddenCards: View {
     private func part(_ title: String, _ mark: FactMark, _ empty: String, _ footer: String) -> HiddenList.Part {
         let cards = plan.schedule?.cards(marked: mark) ?? []
         return .init(
-            title: title, rows: cards.map { .init(id: $0.id, text: $0.fact?.prompt ?? "", detail: plan.name(of: $0.topicID)) },
+            title: title, rows: cards.map { .init(id: $0.id, text: $0.summary, detail: plan.name(of: $0.topicID)) },
             footer: cards.isEmpty ? empty : footer, bringBack: { plan.set(mark, $0, false) })
     }
 }
@@ -111,7 +111,7 @@ struct CardBrowser: View {
     }
 }
 
-/// Everything one topic has: its structures, then its facts.
+/// Everything one topic has: its structures, equations and pathways, then its facts.
 private struct TopicCards: View {
     let plan: RecallPlan
     let study: StudyModel
@@ -128,8 +128,11 @@ private struct TopicCards: View {
             if topicID == AminoAcidDeck.topicID {
                 Section("Amino acids") { ForEach(study.deck.aminoAcids) { acid in StructureRow(title: acid.name) { AnswerCard(aminoAcid: acid, showsStructure: true, note: study.deck.contrast(for: acid.id)) } } }
             }
+            let equations = study.cards.equations?.equations.filter { $0.topicID == topicID } ?? [], pathways = study.cards.pathways?.pathways.filter { $0.topicID == topicID } ?? []
+            if !equations.isEmpty { Section("Equations") { ForEach(equations) { equation in StructureRow(title: equation.name) { EquationAnswer(equation: equation) } } } }
+            if !pathways.isEmpty { Section("Pathways") { ForEach(pathways) { pathway in StructureRow(title: pathway.name) { PathwaySteps(pathway: pathway) } } } }
             let facts = study.factCards?.cards(topicID: topicID) ?? []
-            if !facts.isEmpty { Section(Self.hasStructures(topicID) ? "Fact cards" : "") { FactRows(plan: plan, cards: facts) } }
+            if !facts.isEmpty { Section(Self.hasStructures(topicID) || !equations.isEmpty || !pathways.isEmpty ? "Fact cards" : "") { FactRows(plan: plan, cards: facts) } }
         }
     }
 }
@@ -138,6 +141,17 @@ private struct StructureRow<Content: View>: View {
     let title: String
     @ViewBuilder let content: Content
     var body: some View { DisclosureGroup { content.padding(.vertical, 6) } label: { Text(title).frame(minHeight: 32) } }
+}
+
+private struct PathwaySteps: View {
+    let pathway: PathwayDeck.Pathway
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            StudyText(pathway.summary)
+            StepList(steps: pathway.steps)
+        }
+        .fixedSize(horizontal: false, vertical: true)
+    }
 }
 
 private struct MoleculeParts: View {

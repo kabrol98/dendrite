@@ -77,13 +77,14 @@ Any other self-rated card must use the same rule: `SelfGrade.outcome` in Dendrit
 
 ## One daily review
 
-Fact cards, amino acids and functional groups share one queue, `CardSchedule`. Today, Recall, Progress, the forecast and the practice exam goals all count from it. Joining the queues changed no stored answer and no due date.
+Fact cards, amino acids, functional groups, equations and pathways share one queue, `CardSchedule`. Today, Recall, Progress, the forecast and the practice exam goals all count from it. Joining the queues changed no stored answer and no due date.
 
 | Kind | Core cards, which come up on their own | Others |
 |---|---|---|
 | Facts | 786 | Browsed, and added one by one |
 | Amino acids | All 80: 20 structures, 40 codes, 20 drawings | None |
 | Functional groups | 27 groups to name and to draw, and the 14 molecules made only of those | 8 groups and 1 molecule, in topic sessions |
+| [Equations and pathways](tasks/008-equations-pathways.md) | None | 249 cards. Each joins the reviews once she has answered it. |
 
 - A drawing waits until its name was typed right once, and a molecule until all its groups were.
 - Once she answers a card for one of the 8 other groups, that group's cards join her reviews. The other molecule joins once all its groups were named right.
@@ -110,6 +111,10 @@ Each day has about 30 minutes for cards (`CardSchedule.dailySeconds`). Times are
 |---|---|---|
 | Typed fact, name or code | 20 s | 40 s |
 | Rated fact, drawing, or groups in a molecule | 40 s | 60 s |
+| Enzyme of a step | 20 s | 40 s |
+| Equation, or what controls a step | 40 s | 60 s |
+| Steps in order | 60 s | 80 s |
+| Problem to solve | 90 s | 110 s |
 
 The time is filled in this order:
 
@@ -130,7 +135,7 @@ Groups 2 and 3 are each spread so that every content category, and so every exam
 
 At most one in three new cards is a structure, until the facts run out. If one of the two structure topics needs work, it takes its turns among the structures in the same way. Otherwise amino acids and functional groups alternate, with logged lessons first.
 
-**Nothing moves during the day.** The list of weak topics is worked out once a day, from what was recorded on earlier days, and kept until midnight in the `recall.weakTopics` setting. An answer today, or a change to an older exam mistake, counts from tomorrow, also after a relaunch. A backup brings its own list. Logging a lesson still changes the order at once.
+**Nothing moves during the day.** The list of weak topics is worked out once a day, from what was recorded on earlier days, and kept until midnight in the `recall.weakTopics` setting. An answer today, or a change to an older exam mistake, counts from tomorrow, also after a relaunch. A backup brings its own list. If the mistake log or the question bank can't be read, the list stays empty and isn't kept, so it is worked out as soon as they can. Logging a lesson still changes the order at once.
 
 Weak topics only decide which new cards come. Which reviews come first, and which wait, doesn't depend on them, and due dates and past answers never change.
 

@@ -92,11 +92,11 @@ final class StudyModel {
     /// Runs after an answer or a mark is saved, so a goal it finishes is saved as finished.
     @ObservationIgnored var onAnswer: () -> Void = {}
 
-    init(store: any StudyStore, deck: AminoAcidDeck, groups: FunctionalGroupDeck? = nil, starter: StarterBank? = nil, factCards: CardLibrary? = nil, topUps: TopUpLedger = TopUpLedger(), now: @escaping () -> StudyMoment = { StudyMoment(.now, in: .current) }) throws {
+    init(store: any StudyStore, deck: AminoAcidDeck, groups: FunctionalGroupDeck? = nil, starter: StarterBank? = nil, factCards: CardLibrary? = nil, equations: EquationDeck? = nil, pathways: PathwayDeck? = nil, topUps: TopUpLedger = TopUpLedger(), now: @escaping () -> StudyMoment = { StudyMoment(.now, in: .current) }) throws {
         self.store = store
         self.deck = deck
         self.starter = starter
-        cards = RecallCards(library: factCards, aminoAcids: deck, groups: groups)
+        cards = RecallCards(library: factCards, aminoAcids: deck, groups: groups, equations: equations, pathways: pathways)
         self.topUps = topUps
         self.now = now
         try prepare()
@@ -115,6 +115,14 @@ final class StudyModel {
         try FunctionalGroupDeck(deck: bundled("functional_groups"), structures: bundled("functional_group_structures"))
     }
 
+    static func bundledEquations(_ syllabus: Syllabus?) throws -> EquationDeck { try EquationDeck(bundled("equations"), topics: broadTopics(syllabus)) }
+    static func bundledPathways(_ syllabus: Syllabus?) throws -> PathwayDeck { try PathwayDeck(bundled("pathways"), topics: broadTopics(syllabus)) }
+
+    /// The topics that Recall lists. A card on any other could not be found.
+    private static func broadTopics(_ syllabus: Syllabus?) -> Set<String> {
+        Set((syllabus ?? CardLibrary.bundledSyllabus())?.topics.filter { $0.parentID == nil }.map(\.id) ?? [])
+    }
+
     /// The student's database, encrypted by iPadOS whenever the iPad has not been unlocked since starting.
     static func standard() throws -> StudyModel {
         let folder = URL.applicationSupportDirectory.appending(path: "Study")
@@ -123,8 +131,11 @@ final class StudyModel {
             attributes: [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])
         for folder in [BackupModel.workFolder, ProgressShare.workFolder] { try? FileManager.default.removeItem(at: folder) }
         let path = folder.appending(path: "study.sqlite").path(percentEncoded: false)
-        let starter = StarterBank.standard()
-        return try StudyModel(store: SQLiteStudyStore(path: path), deck: bundledDeck(), groups: try? bundledGroups(), starter: starter, factCards: .bundled(starter?.syllabus), topUps: .standard())
+        let starter = StarterBank.standard(), factCards = CardLibrary.bundled(starter?.syllabus), syllabus = starter?.syllabus ?? factCards?.syllabus
+        // Without one of these files the rest still works, and the answers to its cards stay as they are.
+        return try StudyModel(
+            store: SQLiteStudyStore(path: path), deck: bundledDeck(), groups: try? bundledGroups(), starter: starter, factCards: factCards,
+            equations: try? bundledEquations(syllabus), pathways: try? bundledPathways(syllabus), topUps: .standard())
     }
 
     /// Adds topics, cards and questions this version needs and keeps every edit already made.
