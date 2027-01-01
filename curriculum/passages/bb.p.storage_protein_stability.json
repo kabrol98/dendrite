@@ -7,16 +7,6 @@
   "data": "invented",
   "sources": [
     {
-      "id": "os_bio_17_1",
-      "title": "Biology 2e, 17.1 Biotechnology",
-      "url": "https://openstax.org/books/biology-2e/pages/17-1-biotechnology"
-    },
-    {
-      "id": "os_bio_3_4",
-      "title": "Biology 2e, 3.4 Proteins",
-      "url": "https://openstax.org/books/biology-2e/pages/3-4-proteins"
-    },
-    {
       "id": "os_chem_11_2",
       "title": "Chemistry 2e, 11.2 Electrolytes",
       "url": "https://openstax.org/books/chemistry-2e/pages/11-2-electrolytes"
@@ -40,11 +30,11 @@
   "blocks": [
     {
       "kind": "text",
-      "text": "Protein S is a single chain of 110 amino acids found in the seeds of a desert plant, where the soil can become both hot and salty. Its folded shape contains one disulfide bond, between cysteines 12 and 71. Aspartate 30 and lysine 58 lie close together on its surface. Leucine 44 is buried in the center of the protein."
+      "text": "Protein S is a single chain of 110 amino acids found in the seeds of a desert plant, where the soil can become both hot and salty. Its folded shape contains one disulfide bond, between cysteines 12 and 71. Aspartate 30 lies on the surface, close to the side chain of residue 58. No other charged group is near this pair. Leucine 44 is buried in the center of the protein."
     },
     {
       "kind": "text",
-      "text": "To measure how much each feature adds to stability, researchers made variants with one amino acid replaced: C12S (cysteine 12 to serine), D30N (aspartate 30 to asparagine) and L44A (leucine 44 to alanine). Each variant folds into the same shape as the original at 20 °C."
+      "text": "To measure how much each feature matters, researchers made variants with one amino acid replaced: C12S (cysteine 12 to serine), D30N (aspartate 30 to asparagine) and L44A (leucine 44 to alanine). Each variant folds into the same shape as the original at 20 °C."
     },
     {
       "kind": "text",
@@ -63,51 +53,51 @@
       "rows": [
         [
           "Original",
-          "64",
           "60",
-          "50"
+          "66",
+          "42"
         ],
         [
           "C12S",
-          "50",
           "46",
-          "50"
+          "52",
+          "42"
         ],
         [
           "D30N",
-          "60",
-          "60",
-          "46"
+          "66",
+          "66",
+          "48"
         ],
         [
           "L44A",
           "48",
-          "44",
-          "34"
+          "54",
+          "42"
         ]
       ]
     },
     {
       "kind": "text",
-      "text": "The researchers proposed that the three features act independently, so that the loss caused by one change is the same whether or not another feature is present. They plan to test this idea with variants that carry two replacements. If a double variant were much less stable than predicted, that would suggest that one feature can partly make up for the loss of another."
+      "text": "The researchers had assumed that the features act independently, so that removing one of them changes Tm by the same amount whether or not another has been altered. They used Table 1 to test this assumption for each pair of features, and plan to check the result with variants that carry two replacements."
     }
   ],
   "questions": [
     {
       "id": "bb.p.storage_protein_stability.q1",
       "topic": "protein_structure",
-      "subtopic": "Tertiary structure",
+      "subtopic": "Side chains and folding",
       "needs_passage": true,
-      "prompt": "Which explanation best accounts for the effect of NaCl on the original protein in Table 1?",
+      "prompt": "Which amino acid is most likely at position 58 of the original protein?",
       "options": {
-        "a": "Dissolved ions break the covalent bond between cysteines 12 and 71",
-        "b": "Sodium ions enter the center of the protein and push leucine 44 aside",
-        "c": "Chloride ions remove the proton from lysine 58 and leave it uncharged",
-        "d": "Dissolved ions weaken the attraction between aspartate 30 and lysine 58"
+        "a": "Lysine",
+        "b": "Glutamate",
+        "c": "Serine",
+        "d": "Leucine"
       },
-      "key": "d",
-      "hint": "Which variant loses no stability when salt is added?",
-      "explanation": "Salt lowers the Tm of every protein that has aspartate 30 by 4 °C, but has no effect on D30N. Replacing aspartate 30 also costs 4 °C. So salt removes the same contribution as the D30N change does: the attraction between a negative aspartate and a positive lysine, which ions in the solution screen. The disulfide can't be the target, since C12S has none and still loses 4 °C.",
+      "key": "b",
+      "hint": "Is the protein better or worse off when the charge at position 30 is removed or screened?",
+      "explanation": "Removing the negative charge of aspartate 30 raises Tm from 60 to 66 °C. Salt, whose ions screen charges, also adds 6 °C, but adds nothing once the charge at position 30 is gone. So the charge at position 30 makes the original protein less stable, as expected if its neighbor is also negative. Lysine is the tempting choice, but aspartate would attract it, and both changes would then lower Tm.",
       "sources": [
         "os_org_26_9",
         "os_chem_11_2"
@@ -118,16 +108,16 @@
       "topic": "protein_structure",
       "subtopic": "Protein stability",
       "needs_passage": true,
-      "prompt": "If the researchers' proposal is right, what Tm should a variant with both C12S and D30N have in dilute buffer?",
+      "prompt": "If their effects are independent, what Tm should a variant with both C12S and D30N have in dilute buffer?",
       "options": {
-        "a": "46 °C",
-        "b": "50 °C",
-        "c": "55 °C",
-        "d": "60 °C"
+        "a": "40 °C",
+        "b": "46 °C",
+        "c": "52 °C",
+        "d": "56 °C"
       },
-      "key": "a",
-      "hint": "How many degrees does each replacement cost by itself?",
-      "explanation": "C12S costs 64 − 50 = 14 °C and D30N costs 64 − 60 = 4 °C. If the two act independently, the losses add to 18 °C, and 64 − 18 = 46 °C. D30N in reducing agent, which also lacks both features, melts at the same temperature. An answer of 55 °C averages the two values instead of adding the losses.",
+      "key": "c",
+      "hint": "Find the change each replacement causes by itself, including its direction.",
+      "explanation": "C12S lowers Tm by 60 − 46 = 14 °C and D30N raises it by 66 − 60 = 6 °C. Together, 60 − 14 + 6 = 52 °C. An answer of 40 °C treats both replacements as harmful, and 56 °C averages the two single variants.",
       "sources": [
         "os_org_26_9"
       ]
@@ -135,80 +125,58 @@
     {
       "id": "bb.p.storage_protein_stability.q3",
       "topic": "protein_structure",
-      "subtopic": "Side chains and folding",
-      "needs_passage": true,
-      "prompt": "Alanine and leucine both have nonpolar side chains. Why does L44A melt at such a low temperature?",
-      "options": {
-        "a": "Its side chain is pulled out of the center toward the water",
-        "b": "Its smaller side chain makes fewer contacts inside the protein",
-        "c": "Its backbone can no longer form hydrogen bonds at position 44",
-        "d": "Its side chain forms an ionic bond that holds the chain open"
-      },
-      "key": "b",
-      "hint": "Compare the sizes of the two side chains. What surrounds position 44?",
-      "explanation": "Leucine 44 is packed among other nonpolar groups, away from water. Alanine is nonpolar too, but its side chain is only a methyl group, so it fills less of the space and loses many of leucine's contacts with its neighbors. Less is then gained by folding. Alanine has no charge, and its backbone can form the same hydrogen bonds as that of leucine.",
-      "sources": [
-        "os_org_26_9",
-        "os_bio_3_4"
-      ]
-    },
-    {
-      "id": "bb.p.storage_protein_stability.q4",
-      "topic": "amino_acids",
-      "subtopic": "Charge and pH",
-      "needs_passage": true,
-      "prompt": "The side chain of aspartate 30 has a pKa of about 3.5. If the original protein and D30N are compared at pH 1.5 instead of pH 7.0, what should happen to the 4 °C gap between them?",
-      "options": {
-        "a": "It should stay the same, because lysine 58 keeps its positive charge",
-        "b": "It should grow, because lysine 58 loses its proton at a low pH",
-        "c": "It should nearly vanish, because aspartate 30 is mostly uncharged",
-        "d": "It should grow, because aspartate 30 takes on a full negative charge"
-      },
-      "key": "c",
-      "hint": "What form is a carboxyl group in when the pH is well below its pKa?",
-      "explanation": "At pH 1.5, two units below its pKa, about 99% of aspartate 30 has a proton and no charge. It can no longer attract lysine 58 as an ion, so it behaves much like the uncharged asparagine in D30N. Lysine does stay positive, but one charge alone makes no ionic attraction. Both proteins may be less stable in acid for other reasons, but the gap due to this pair should shrink.",
-      "sources": [
-        "os_org_20_3",
-        "os_org_26_9"
-      ]
-    },
-    {
-      "id": "bb.p.storage_protein_stability.q5",
-      "topic": "protein_structure",
       "subtopic": "Experimental controls",
       "needs_passage": true,
-      "prompt": "What does the result for C12S in reducing agent add to the study?",
+      "prompt": "By how much does the reducing agent lower the Tm of the original protein by breaking its disulfide bond?",
       "options": {
-        "a": "It suggests the agent lowers Tm only by breaking the disulfide bond",
-        "b": "It suggests serine 12 forms a new bond with the free cysteine 71",
-        "c": "It suggests the disulfide bond adds nothing to the protein's stability",
-        "d": "It suggests the agent failed to reach the inside of the folded protein"
+        "a": "4 °C",
+        "b": "14 °C",
+        "c": "18 °C",
+        "d": "22 °C"
       },
-      "key": "a",
-      "hint": "What can the reducing agent break in C12S?",
-      "explanation": "C12S has no disulfide bond, and the agent leaves its Tm at 50 °C. So the agent does not harm the protein in some other way, and the 14 °C drop in the original protein can be credited to the lost disulfide. The same 14 °C loss appears in the original protein when cysteine 12 is replaced, so the bond clearly does add stability.",
+      "key": "b",
+      "hint": "What does the agent do to a protein that has no disulfide bond?",
+      "explanation": "The agent lowers the Tm of the original by 18 °C. But it also lowers the Tm of C12S, which has no disulfide bond to break, by 46 − 42 = 4 °C. That part must come from some other effect. The bond itself accounts for 18 − 4 = 14 °C, which matches the loss seen when cysteine 12 is replaced.",
       "sources": [
         "os_org_26_4"
       ]
     },
     {
-      "id": "bb.p.storage_protein_stability.q6",
+      "id": "bb.p.storage_protein_stability.q4",
       "topic": "protein_structure",
-      "subtopic": "Electrophoresis and disulfides",
+      "subtopic": "Protein stability",
       "needs_passage": true,
-      "prompt": "Samples are boiled in a detergent that unfolds proteins and coats every chain with about the same negative charge per amino acid. They are then run through a gel. Which sample should travel farthest?",
+      "prompt": "For which pair of features does Table 1 argue most strongly against the assumption of independence?",
       "options": {
-        "a": "The original protein, not reduced, since its chain is held in a loop",
-        "b": "The original protein, reduced, since its chain is split into two pieces",
-        "c": "C12S, reduced, since its chain is free to stretch out to full length",
-        "d": "C12S, not reduced, since its chain has lost one negative charge"
+        "a": "None, since every pair acts independently",
+        "b": "The disulfide bond and aspartate 30",
+        "c": "Aspartate 30 and leucine 44",
+        "d": "The disulfide bond and leucine 44"
+      },
+      "key": "d",
+      "hint": "Compare how far each protein falls when the disulfide bond is broken, and how far each one rises in salt.",
+      "explanation": "Reducing agent lowers Tm by 18 °C in the original and in D30N, but by only 6 °C in L44A. So the disulfide bond adds much less when leucine 44 has been replaced, and those two features are linked. The charge at position 30 looks independent of both: salt raises Tm by 6 °C in the original, C12S and L44A alike.",
+      "sources": [
+        "os_org_26_9"
+      ]
+    },
+    {
+      "id": "bb.p.storage_protein_stability.q5",
+      "topic": "amino_acids",
+      "subtopic": "Charge and pH",
+      "needs_passage": false,
+      "prompt": "The side chain of an aspartate on a protein's surface has a pKa of 3.5. Replacing it with asparagine changes the protein's Tm at pH 7.0. What should the same replacement do at pH 1.5?",
+      "options": {
+        "a": "Change Tm very little, because the aspartate is mostly uncharged",
+        "b": "Change Tm by the same amount, because pKa does not depend on pH",
+        "c": "Change Tm by more, because the asparagine has lost a proton",
+        "d": "Change Tm by more, because the aspartate is now fully charged"
       },
       "key": "a",
-      "hint": "All the chains have the same length and nearly the same charge. What else affects how easily a chain slips through a gel?",
-      "explanation": "With charge and length nearly equal, shape decides. Boiling in detergent doesn't break a disulfide, so in the unreduced original protein the bond still ties residue 12 to residue 71. The looped chain is more compact and slips through the gel more easily. Protein S is one chain, so reducing it opens the loop without cutting it in two. A fully stretched chain is slowed the most.",
+      "hint": "What form is a carboxyl group in when the pH is well below its pKa?",
+      "explanation": "At pH 1.5, two units below its pKa, about 99% of the aspartate side chains hold a proton and have no charge. They then act much like asparagine, which is uncharged and nearly the same size. An effect that came from the charge should almost disappear. The pKa does stay about the same, but the fraction that is charged depends on both pKa and pH.",
       "sources": [
-        "os_org_26_4",
-        "os_bio_17_1"
+        "os_org_20_3"
       ]
     }
   ]
