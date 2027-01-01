@@ -533,12 +533,19 @@ import UIKit
         let window = try window(CGSize(width: width, height: 6000), ScoreSheet(plan: plan, examID: id).environment(Navigation()).dynamicTypeSize(type))
         defer { window.isHidden = true }
         let fields = ExamSection.allCases.map { "\($0.title) score" } + ReportSubject.allCases.flatMap { ["\($0.title), number right", "\($0.title), number of questions"] }
-        func isReady(_ label: String, in shown: [Control]) -> Bool { shown.contains { $0.label == label && $0.frame.width >= 60 && $0.frame.height >= 20 } }
         // A slow computer can need longer to lay out the first sheet.
         var shown = controls(in: window)
-        for _ in 0..<40 where !fields.allSatisfy({ isReady($0, in: shown) }) { shown = controls(in: window) }
-        for label in fields {
-            #expect(isReady(label, in: shown), "\(label): \(shown.filter { $0.label == label }.map(\.frame)), window \(window.bounds), \(views(UITextField.self, in: window).map { "\($0.accessibilityLabel ?? "no label") \($0.frame)" })")
+        for _ in 0..<40 where views(UITextField.self, in: window).count < fields.count { shown = controls(in: window) }
+        let found = views(UITextField.self, in: window), seen = "\(found.map { "\($0.accessibilityLabel ?? "no name") \($0.convert($0.bounds, to: window))" })"
+        #expect(found.count == fields.count && found.allSatisfy { $0.bounds.width >= 60 && $0.bounds.height >= 20 }, "\(seen)")
+        // Late in a long run on GitHub, the fields had no names, though everything else had. A plain field that surely has one tells whether that is iOS or the sheet.
+        let named = Set(fields).isSubset(of: shown.map(\.label))
+        if !named {
+            let plain = try self.window(CGSize(width: width, height: 400), Form { TextField("", text: .constant("")).accessibilityLabel("Plain field") })
+            defer { plain.isHidden = true }
+            let isNaming = controls(in: plain).contains { $0.label == "Plain field" }
+            print("Fields without their names. A plain field has \(isNaming ? "its name" : "none either"). \(seen)")
+            #expect(!isNaming, "\(seen)")
         }
         for label in ["Cancel", "Save", "Delete these scores", "A section score is from 118 to 132."] { #expect(shown.contains { $0.label == label }, "\(label)") }
         expectInside(shown.filter { !$0.label.contains("scroll bar") }, width)

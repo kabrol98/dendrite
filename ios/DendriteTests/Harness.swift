@@ -5,7 +5,7 @@ import Testing
 
 /// Waits for something that should happen soon. A slow machine can miss it, so this fails instead of hanging the whole run.
 @MainActor func wait(for what: Comment, until isReady: () -> Bool) async throws {
-    // In a full run, other tests can hold the main thread for most of two minutes.
+    // In a full run, other tests can hold the main thread for over three minutes.
     let deadline = ContinuousClock.now + .seconds(300)
     while !isReady(), ContinuousClock.now < deadline { try await Task.sleep(for: .milliseconds(5)) }
     try #require(isReady(), what)
