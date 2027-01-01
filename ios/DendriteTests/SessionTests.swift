@@ -206,7 +206,7 @@ import Testing
             let (h, app) = await signedIn()
             h.provider.streamDelay = .milliseconds(50)
             let task = Task { try await app.makeSession(request) { _ in } }
-            while h.requests("/responses").count < sent { try await Task.sleep(for: .milliseconds(5)) }
+            try await wait(for: "request \(sent)") { h.requests("/responses").count >= sent }
             task.cancel()
             await #expect(throws: CancellationError.self, "\(stage)") { try await task.value }
             #expect(h.requests("/responses").count == sent && app.activity == nil)
@@ -222,7 +222,7 @@ import Testing
             return nil
         }
         async let first = app.makeSession(request) { _ in }
-        while h.requests("/responses").isEmpty { try await Task.sleep(for: .milliseconds(2)) }
+        try await wait(for: "the first draft") { !h.requests("/responses").isEmpty }
         #expect(await failure(app) == .request(Failure(.app, .busy)))
         #expect(app.isMakingSession && app.activity == nil)
         var answer = ""

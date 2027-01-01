@@ -107,7 +107,7 @@ import Testing
         let h = Harness()
         h.browser.action = .wait
         async let result = h.failure()
-        while h.browser.opened.isEmpty { try await Task.sleep(for: .milliseconds(5)) }
+        try await wait(for: "the sheet to open") { !h.browser.opened.isEmpty }
         await h.receiver.checkListener()
         #expect(h.browser.closeCount == 0, "a live listener must not end the attempt")
         h.browser.killListener()
@@ -128,7 +128,7 @@ import Testing
         let h = Harness()
         h.browser.action = .wait
         let task = Task { try await h.flow.signIn() }
-        while h.browser.opened.isEmpty { try await Task.sleep(for: .milliseconds(5)) }
+        try await wait(for: "the sheet to open") { !h.browser.opened.isEmpty }
         task.cancel()
         await #expect(throws: CancellationError.self) { try await task.value }
         #expect(h.browser.closeCount == 1)
