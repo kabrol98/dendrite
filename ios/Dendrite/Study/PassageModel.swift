@@ -40,6 +40,7 @@ final class PassageModel: QuestionAnswering {
     private let generation: Int
     /// The saved answers could not be read, so nothing is offered until they can.
     private var isUnreadable = true
+    @ObservationIgnored private var reloading: Task<Void, Never>?
     private(set) var record = PassageRecord()
     private(set) var screen = Screen.choosing
     var filter = Filter()
@@ -112,8 +113,12 @@ final class PassageModel: QuestionAnswering {
     }
     /// As everywhere else. A right answer to one she had seen that day doesn't count. `nil` only while the answers can't be read.
     func result(_ use: QuestionUse) -> SessionReport.Result? { practice.bank.result(of: use) }
-    var score: Tally { Tally(correct: answered.count { result($0.use) == .right }, total: answered.count) }
-    var seenCount: Int { answered.count { result($0.use) == .seen } }
+    /// Only answers that count, so a passage repeated on the same day may have none.
+    var score: Tally {
+        let counted = answered.filter { practice.bank.counts($0.use) }
+        return Tally(correct: counted.count { result($0.use) == .right }, total: counted.count)
+    }
+    var uncounted: Int { answered.count - score.total }
     /// How many come back in study sessions, and the day all of them can. One left after opening its hint does too.
     var comingBack: (count: Int, from: LocalDay)? {
         let now = study.now(), here = Set(questions.map(\.id)), days = practice.bank.reviews(at: now).filter { here.contains($0.question.id) }.map(\.daysAway)
@@ -268,9 +273,19 @@ final class PassageModel: QuestionAnswering {
 
     private static let placeKey = "passage.place"
 
-    /// Takes in what a timed section used. Not on screen, so nothing was seen.
+    /// Takes in what a timed section used. Not on screen, so nothing was seen. If it can't be read now, it tries again until it can.
     func reload() {
-        guard study.generation == generation, let saved = try? study.store.passages() else { return }
+        reloading?.cancel()
+        guard study.generation == generation else { return }
+        guard let saved = try? study.store.passages() else {
+            reloading = Task { [weak self] in
+                do { try await Task.sleep(for: .seconds(1)) } catch { return }
+                // Closes the pages if it still can't.
+                self?.practice.reload()
+                self?.reload()
+            }
+            return
+        }
         record = saved
         if isUnreadable {
             isUnreadable = false

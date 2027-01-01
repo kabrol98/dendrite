@@ -109,7 +109,7 @@ struct RootView: View {
             if timed.screen == .running {
                 TimedSectionPage(model: timed).ignoresTapsAtFirst(timed.screen)
             } else if isLocked {
-                UnreadPage { practice.goOnUnread() }
+                UnreadPage()
             } else if tour.isShowing {
                 TourView(tour: tour, study: study, account: account, exams: exams, sessions: practice, backup: models.backup)
             } else {
@@ -133,6 +133,7 @@ struct RootView: View {
             exams.refresh()
             refreshCards()
             topUps.run()
+            showedOvernight()
             Task { await models.gaps.load() }
         }
         // When only a bar is left of the keyboard, its frame changes but it never hides.
@@ -243,6 +244,8 @@ struct RootView: View {
 
     /// Answers on the page that is open may be from an earlier day, and were seen today too. `practice` sees to its own.
     private func showedOvernight() {
+        // Over whichever page it was opened from, and while that is locked.
+        if case .question(let answered) = navigation.sheet { practice.showedAnswers([answered.content.id]) }
         guard timed.screen != .running, !isLocked, !tour.isShowing else { return }
         switch navigation.screen {
         case .passage: models.passages.showedAnswers()
@@ -254,8 +257,6 @@ struct RootView: View {
         case .gapCheck: models.gaps.checking?.showedAnswers()
         default: break
         }
-        // Over whichever page it was opened from.
-        if case .question(let answered) = navigation.sheet { practice.showedAnswers([answered.content.id]) }
     }
 
     private func refreshCards() {

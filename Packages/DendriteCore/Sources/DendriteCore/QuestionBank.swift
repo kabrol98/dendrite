@@ -357,6 +357,9 @@ public struct QuestionBank: Sendable {
         return optionID != question.content.keyID ? .wrong : use.wasHinted ? .helped : afterSeeing.contains(use) ? .seen : .right
     }
 
+    /// Whether an answer counts at all. A second one on the same day never does, nor a right one she had seen that day.
+    public func counts(_ use: QuestionUse) -> Bool { result(of: use).map { $0 != .seen } == true && spent[use.questionID]?.contains(use) == true }
+
     /// Computed from the answers alone. Hidden and withdrawn questions are left out.
     public func report(on session: PracticeSession) -> SessionReport {
         let items = record.uses.compactMap { use -> SessionReport.Item? in

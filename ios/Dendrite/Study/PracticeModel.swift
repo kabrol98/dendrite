@@ -57,11 +57,9 @@ final class PracticeModel: QuestionAnswering {
     /// A sheet hides the session, such as Profile.
     @ObservationIgnored var isCovered = false { didSet { if isCovered { pause() } else { refresh() } } }
     @ObservationIgnored private var reloading: Task<Void, Never>?
-    /// It can't be read whether a timed section is open. Tells the screens, which can't ask the store again by themselves.
-    private var isUnsure = false
+    /// The last try to read the saved answers failed. Another follows within a second.
+    private(set) var isBehind = false
     @ObservationIgnored private var asking: Task<Void, Never>?
-    /// She chose to go on all the same, until it can be read.
-    private var goesOn = false
     /// Measures session time, which a change to the iPad's date or time must not affect.
     @ObservationIgnored private let uptime: () -> ContinuousClock.Instant
 
@@ -98,7 +96,8 @@ final class PracticeModel: QuestionAnswering {
     func reload() {
         reloading?.cancel()
         guard study.generation == generation else { return }
-        guard let saved = try? study.bankSnapshot() else {
+        guard let saved = try? study.bankSnapshot(), (try? study.store.isInTimedSection()) != nil else {
+            isBehind = true
             reloading = Task { [weak self] in
                 do { try await Task.sleep(for: .seconds(1)) } catch { return }
                 self?.reload()
@@ -106,7 +105,7 @@ final class PracticeModel: QuestionAnswering {
             return
         }
         bank = QuestionBank(saved, discussed: study.discussed)
-        goesOn = false
+        isBehind = false
         if isUnreadable {
             isUnreadable = false
             resume()
@@ -398,40 +397,29 @@ final class PracticeModel: QuestionAnswering {
 
     /// The answers to these are on screen again. One given today needs nothing, since a second answer that day never counts.
     func showedAnswers(_ questionIDs: [String]) {
+        // Which were answered today isn't known yet.
+        guard !isUnreadable else { return }
         let now = study.now(), shown = Set(questionIDs)
         let given = Set(bank.record.uses.filter { shown.contains($0.questionID) && $0.optionID != nil && now.days(since: $0.used) == 0 }.map(\.questionID))
         let new = questionIDs.filter { !given.contains($0) && study.discussed.last($0).map { now.days(since: $0) != 0 } ?? true }
         if !new.isEmpty { _ = goOver(new) }
     }
 
-    /// Its questions wait, and nothing about her studies is sent to ChatGPT meanwhile. Asks the saved section itself each time, and while that
-    /// can't be read the answer is yes, unless she chose to go on.
+    /// Its questions wait, and nothing about her studies is sent to ChatGPT meanwhile. Asks the saved section itself each time. The answer is
+    /// also yes while that or her saved answers can't be read, and then it tries again until they can.
     var isInTimedSection: Bool {
         // So that the screens ask again.
-        _ = (changes, isUnsure)
-        if goesOn { return false }
+        _ = changes
+        if isUnreadable || isBehind { return true }
         if let isOpen = try? study.store.isInTimedSection() { return isOpen }
-        askAgain()
-        return true
-    }
-
-    /// Lets her use the rest of the app when reading doesn't recover. Nothing is deleted, and a section that is open returns once it can be read.
-    func goOnUnread() { goesOn = true }
-    /// A section is starting, so that is over.
-    func stopGoingOn() { goesOn = false }
-
-    /// Until it is known whether a section is open.
-    private func askAgain() {
-        guard asking == nil else { return }
-        asking = Task { [weak self] in
-            while let self, study.generation == generation, (try? study.store.isInTimedSection()) == nil {
-                isUnsure = true
-                do { try await Task.sleep(for: .seconds(1)) } catch { break }
+        // Not right away, because a screen may be asking.
+        if asking == nil {
+            asking = Task { [weak self] in
+                self?.asking = nil
+                self?.reload()
             }
-            guard let self else { return }
-            (asking, isUnsure) = (nil, false)
-            reload()
         }
+        return true
     }
 
     /// Saves an answer given outside the session page. Its session is never open, so it can't get in the way of one that is.

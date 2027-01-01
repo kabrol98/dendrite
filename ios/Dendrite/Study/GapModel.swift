@@ -226,7 +226,7 @@ final class GapModel {
     }
 
     func finished(_ session: GapSession) {
-        guard holds(session) else { return }
+        guard holds(session), !practice.isUnreadable else { return }
         done = done.filter { $0.value == today }
         done[session.topicID] = today
         study.save(Self.doneKey, done)

@@ -65,6 +65,7 @@ final class QuestionRun {
 
     /// While it was closed, a question could be hidden or answered elsewhere. That one is left out, and another can take its place.
     func settle(_ more: (Int) -> [String]) {
+        guard !practice.isUnreadable else { return }
         let unused = Set(practice.bank.unused.map(\.id)), count = ids.count
         let kept = ids.filter { answer($0) != nil || unused.contains($0) }
         guard kept != ids else { return }
@@ -179,7 +180,7 @@ final class GapSession {
     /// The page would show right answers that could not be recorded as seen, so it waits. `opened` tries again.
     var isHeldBack: Bool { !isRecorded && [.mixUp, .fix, .review].contains(place.step) }
     /// Something else is on screen in place of the step, so nothing may act on it, by key either.
-    var isCovered: Bool { isGivingAway || isHeldBack }
+    var isCovered: Bool { isUnreadable || isGivingAway || isHeldBack }
     /// Changes when a reply is no longer wanted.
     @ObservationIgnored private var round = 0
     /// A timed section opened before the request went out. It is sent once she is back here.
@@ -607,7 +608,7 @@ final class GapSession {
 
     /// The end page is not kept: what it shows is in Progress and in the reviews.
     func finish() {
-        guard place.step != .end else { return }
+        guard !isUnreadable, place.step != .end else { return }
         change { $0.step = .end }
         gaps?.finished(self)
     }

@@ -149,10 +149,9 @@ private struct TimedChooser: View {
 
 // MARK: When it isn't known
 
-/// In place of every page while it can't be read whether a section is open. Usually that passes within a second or two, and the app goes on by
-/// itself. If not, this says so and lets her use the rest.
+/// In place of every page while her saved answers can't be read, or whether a section is open. Usually that passes within a second or two, and the app goes on by
+/// itself. If not, this says what she can do.
 struct UnreadPage: View {
-    let goOn: @MainActor () -> Void
     @State private var isLong = false
 
     var body: some View {
@@ -160,19 +159,18 @@ struct UnreadPage: View {
             Text(isLong ? "Your saved answers can’t be read yet" : "Opening your saved answers").font(.display(40, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader)
             if isLong {
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("Dendrite keeps trying. Until then it doesn’t know whether you have a timed section open. Nothing was deleted.")
-                    Text("You can close Dendrite and open it again, or free some storage if the iPad is almost full. Don’t delete the app: that would erase everything since your last backup.")
-                    Text("You can also use the rest of Dendrite. Questions, passages and timed sections stay closed until your answers can be read. If a section is open, its answers are kept and its clock goes on. It comes back by itself.")
+                    Text("Nothing was deleted. Dendrite keeps trying, and opens by itself as soon as it can read them.")
+                    Text("If this stays, close Dendrite and open it again. If the iPad is almost full, free some storage first. Don’t delete the app: that would erase everything since your last backup.")
+                    Text("If you have a timed section open, its answers are kept and its clock goes on.")
                 }
                 .fixedSize(horizontal: false, vertical: true)
                 .card()
-                Button("Use the rest of Dendrite", action: goOn).buttonStyle(.primary)
             } else {
                 ProgressView()
             }
         }
-        // Also while there are none, so that the menu drops those of the pages.
-        .keys(isLong ? KeyAction.go("Use the rest of Dendrite", space: false) { goOn() } : [], shown: isLong)
+        // None, so that the menu drops those of the pages.
+        .keys([])
         .task {
             do { try await Task.sleep(for: .seconds(3)) } catch { return }
             isLong = true

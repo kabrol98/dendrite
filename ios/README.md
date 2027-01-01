@@ -142,7 +142,7 @@ After an update, one line at the top of Today, **New in this update**, opens a p
 
 ## Sharing progress
 
-Profile → **Share your progress** lists what is included, then opens the iPad's share sheet with two files made on the spot. She picks where they go. The app fills in no address, sends nothing by itself, keeps no record of it and has no reminder. Its copies are deleted when the sheet closes, and when the app opens.
+Profile → **Share your progress** lists what is included, then opens the iPad's share sheet with two files made on the spot. She picks where they go. The app fills in no address, sends nothing by itself, keeps no record of it and has no reminder. Its copies are deleted when the sheet closes, and when the app opens. While some of her records can't be read, it makes no files and says so, because what is missing would count as zero.
 
 | File | Holds |
 |---|---|

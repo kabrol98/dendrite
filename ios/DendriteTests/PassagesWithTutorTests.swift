@@ -141,13 +141,48 @@ import UIKit
         store.failsToReadPassages = true
         let later = screens(study), open = try #require(later.gaps.session)
         open.opened()
-        let isKept = open.place.questions == session.place.questions
-        #expect(isKept)
+        open.sideDraft = "half a thought"
+        // As the Finish key does, and the end of a lesson.
+        open.finish()
+        later.gaps.finished(open)
+        open.hideQuestion()
+        let isKept = open.place.questions == session.place.questions && open.place.step == .questions && open.isCovered
+        let isSaved = try store.setting(GapSession.key) != nil && store.setting(GapSession.sideDraftKey) != nil && later.gaps.open != nil
+        #expect(isKept && isSaved)
         store.failsToReadPassages = false
         try await wait(for: "the answers") { !later.practice.isUnreadable }
         open.opened()
         let isKeptAndShown = open.place.questions == session.place.questions && open.run?.question != nil
         #expect(isKeptAndShown)
+    }
+
+    /// A sheet stays open over the locked page, so midnight counts for it too.
+    @Test(arguments: [false, true]) func aQuestionLeftOpenWhileLockedIsSeenTheNextDay(cannotSave: Bool) async throws {
+        let store = FailingStore(), study = try StudyModel(store: store, deck: StudyModel.bundledDeck(), starter: Self.starter, now: { [clock] in clock.now })
+        let s = screens(study), navigation = Navigation()
+        s.practice.start("enzymes", .freestyle)
+        let id = try #require(s.practice.question).id
+        s.practice.answer(wrong(try #require(s.practice.question).content))
+        let answered = try #require(s.practice.answered(id))
+        s.practice.finish()
+        s.practice.closeReport()
+        let window = try show(s, navigation)
+        defer { window.isHidden = true }
+        navigation.sheet = .question(answered)
+        settle(window)
+        store.failsToReadPassages = true
+        let isLocked = s.practice.isInTimedSection
+        #expect(isLocked)
+        settle(window)
+        store.failsToSaveSettings = cannotSave
+        passMidnight(window)
+        let isSeen = wasSeenToday(s, id)
+        #expect(isSeen == !cannotSave)
+        (store.failsToReadPassages, store.failsToSaveSettings) = (false, false)
+        try await wait(for: "the lock to go") { !s.practice.isInTimedSection }
+        try await wait(for: "the explanation to count as seen") { window.layoutIfNeeded(); return wasSeenToday(s, id) }
+        let isOpen = navigation.sheet != nil
+        #expect(isOpen)
     }
 
     // MARK: New questions

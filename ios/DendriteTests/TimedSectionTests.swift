@@ -347,14 +347,15 @@ import UIKit
         model.start()
         #expect(model.screen == .running && practice.isInTimedSection)
         store.failsToReadPassages = false
-        #expect(practice.isInTimedSection)
+        let isHeld = practice.isInTimedSection
+        #expect(isHeld)
         try await wait(for: "its questions to be held") { !practice.bank.record.heldQuestionIDs.isEmpty }
         try answer(model, right: false)
         store.failsToReadPassages = true
         model.end()
         #expect(model.screen == .results && practice.isInTimedSection, "not known")
         store.failsToReadPassages = false
-        #expect(!practice.isInTimedSection)
+        try await wait(for: "the lock to go") { !practice.isInTimedSection }
         try await wait(for: "the miss to count") { practice.bank.reviews(at: clock.now).count == 1 && practice.bank.record.heldQuestionIDs.isEmpty }
     }
 
@@ -580,55 +581,74 @@ import UIKit
     }
     private func showsPages(_ keys: Keys) -> Bool { keys.items.contains { $0.title == "All shortcuts" } }
 
-    /// No page and no key while it isn't known whether a section is open. If that stays so she can go on, and her section is kept.
-    @Test func pagesAndKeysWaitAsLongAsRequestsDo() async throws {
+    /// Nothing opens the app before its answers can be read: no page, no key and no request. Return used to.
+    @Test(arguments: [true, false]) func allOfItWaitsForTheAnswers(passagesComeFirst: Bool) async throws {
         let store = FailingStore(), before = model(try study(store: store))
         begin(before)
         try answer(before)
-        store.failsToReadPassages = true
+        let left = before.unanswered.count
+        (store.failsToReadPassages, store.failsToReadBank) = (true, true)
+        let study = try study(store: store), account = Harness().app(), models = ScreenModels(study: study, account: account), keys = Keys()
+        let window = try show(models, study, account, keys)
+        defer { window.isHidden = true }
+        try await settle(window, seconds: 5)
+        keys.press("0 \r")
+        try await settle(window)
+        let isClosed = account.isInTimedSection() && !showsPages(keys) && !study.saveFailed
+        #expect(isClosed)
+        if passagesComeFirst { store.failsToReadPassages = false } else { store.failsToReadBank = false }
+        try await settle(window, seconds: 2)
+        let isStillClosed = account.isInTimedSection() && !showsPages(keys), isRunning = models.timed.screen == .running
+        #expect(isStillClosed && isRunning == passagesComeFirst)
+        (store.failsToReadPassages, store.failsToReadBank) = (false, false)
+        try await wait(for: "the section") { models.timed.screen == .running && !models.practice.isUnreadable }
+        let isBack = account.isInTimedSection() && models.timed.unanswered.count == left
+        #expect(isBack)
+    }
+
+    /// Without a section too.
+    @Test func allOfItWaitsForTheQuestionBank() async throws {
+        let store = FailingStore()
+        _ = try study(store: store)
+        store.failsToReadBank = true
         let study = try study(store: store), account = Harness().app(), models = ScreenModels(study: study, account: account), keys = Keys()
         let window = try show(models, study, account, keys)
         defer { window.isHidden = true }
         try await settle(window)
-        let isLockedAtLaunch = models.timed.screen == .choosing && account.isInTimedSection() && !showsPages(keys) && !study.saveFailed
-        #expect(isLockedAtLaunch)
-        try await settle(window, seconds: 4)
-        let isStillLocked = account.isInTimedSection() && !showsPages(keys)
-        #expect(isStillLocked)
-        keys.press("0 \r")
-        try await settle(window)
-        let isUnlocked = !account.isInTimedSection() && showsPages(keys) && models.practice.isUnreadable && !models.timed.isOffered
-        #expect(isUnlocked, "the rest of the app, without her questions")
-        store.failsToReadPassages = false
-        try await wait(for: "the section") { models.timed.screen == .running }
-        try await settle(window)
-        let isBackInSection = account.isInTimedSection() && !showsPages(keys) && models.timed.unanswered.count == before.items.count - 1
-        #expect(isBackInSection)
+        let isClosed = account.isInTimedSection() && !showsPages(keys)
+        #expect(isClosed)
+        store.failsToReadBank = false
+        try await settle(window, seconds: 2)
+        let isOpen = !account.isInTimedSection() && showsPages(keys) && models.practice.hasQuestions
+        #expect(isOpen)
     }
 
-    /// Here the section itself can be read, but never its answers. She still gets out, and nothing is lost.
-    @Test func sheGetsOutWhenOnlyTheAnswersCannotBeRead() async throws {
+    /// Here the section itself can be read, but not its answers. Everything is still there afterwards.
+    @Test func aDamagedDatabaseLosesNothingMeanwhile() async throws {
         let before = try launch()
         begin(before)
         try answer(before)
-        let study = try study()
+        let left = before.unanswered.count, study = try study()
         try edit("live", "ALTER TABLE passage_uses RENAME TO away")
         let account = Harness().app(), models = ScreenModels(study: study, account: account), keys = Keys()
         let window = try show(models, study, account, keys)
         defer { window.isHidden = true }
-        try await settle(window, seconds: 5)
-        let isLocked = account.isInTimedSection() && !showsPages(keys)
-        #expect(isLocked)
-        keys.press("0 \r")
-        try await settle(window)
-        let isOut = !account.isInTimedSection() && showsPages(keys) && !models.timed.isOffered
-        #expect(isOut)
-        let isSaved = study.logLesson("Translation") && !study.saveFailed
-        #expect(isSaved, "the rest works")
+        try await settle(window, seconds: 4)
+        let isClosed = account.isInTimedSection() && !showsPages(keys)
+        #expect(isClosed)
         try edit("live", "ALTER TABLE away RENAME TO passage_uses")
         try await wait(for: "the section") { models.timed.screen == .running }
-        let isBackInIt = account.isInTimedSection() && models.timed.unanswered.count == before.items.count - 1
-        #expect(isBackInIt)
+        let isBack = account.isInTimedSection() && models.timed.unanswered.count == left
+        #expect(isBack)
+    }
+
+    /// One failed read hides passages for a moment, not until the next launch.
+    @Test func passagesComeBackAfterOneFailedRead() async throws {
+        let store = FailingStore(), practice = PracticeModel(study: try study(store: store))
+        store.passageReadsToFail = 1
+        let passages = PassageModel(practice: practice), isHidden = !passages.hasPassages
+        #expect(isHidden)
+        try await wait(for: "the passages") { passages.hasPassages }
     }
 
     /// The same when reading fails later, and it passes by itself.

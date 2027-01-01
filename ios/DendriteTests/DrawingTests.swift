@@ -235,7 +235,9 @@ import Testing
 /// An in-memory store that can refuse new observations or settings, as when the iPad is full.
 final class FailingStore: StudyStore, @unchecked Sendable {
     private let store = InMemoryStudyStore()
-    var failsToAppend = false, failsToSaveSettings = false, failsToReadSettings = false, failsToStartSessions = false, failsToReadPassages = false
+    var failsToAppend = false, failsToSaveSettings = false, failsToReadSettings = false, failsToStartSessions = false, failsToReadPassages = false, failsToReadBank = false
+    /// How many of the next reads of passages fail.
+    var passageReadsToFail = 0
 
     func append(_ observations: [StudyObservation], with setting: SettingChange?) throws {
         if failsToAppend { throw CocoaError(.fileWriteOutOfSpace) }
@@ -257,7 +259,10 @@ final class FailingStore: StudyStore, @unchecked Sendable {
     func messages(in conversationID: String) throws -> [ChatMessage] { store.messages(in: conversationID) }
     func saveMessages(_ messages: [ChatMessage]) throws { store.saveMessages(messages) }
     func deleteMessages(in conversationID: String) throws { store.deleteMessages(in: conversationID) }
-    func bank() throws -> BankSnapshot { store.bank() }
+    func bank() throws -> BankSnapshot {
+        if failsToReadBank { throw CocoaError(.fileReadUnknown) }
+        return store.bank()
+    }
     func saveStarterQuestions(_ questions: [BankQuestion]) throws { store.saveStarterQuestions(questions) }
     func addGeneratedQuestions(_ questions: [SessionQuestion], topicID: String) throws -> [BankQuestion] { try store.addGeneratedQuestions(questions, topicID: topicID) }
     func saveSession(_ session: PracticeSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?) throws {
@@ -269,6 +274,7 @@ final class FailingStore: StudyStore, @unchecked Sendable {
     }
     func setFlag(_ questionID: String, _ flagged: StudyMoment?) throws { try store.setFlag(questionID, flagged) }
     func passages() throws -> PassageRecord {
+        if passageReadsToFail > 0 { passageReadsToFail -= 1; throw CocoaError(.fileReadUnknown) }
         if failsToReadPassages { throw CocoaError(.fileReadUnknown) }
         return store.passages()
     }

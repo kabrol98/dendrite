@@ -439,7 +439,7 @@ import Testing
         #expect(results.count == 10 && results.allSatisfy { $0.verdict == .notEnough }, "one answer never decides a topic")
         #expect(models.week.canShowResults && models.week.lastCheckUp == clock.now.localDay)
 
-        let shared = SharedProgress(ShareRecords(study: study(of: models), sessions: models.practice, plan: models.plan, exams: models.exams))
+        let shared = SharedProgress(try #require(ShareRecords(study: study(of: models), sessions: models.practice, plan: models.plan, exams: models.exams)))
         #expect(shared.sessions.map(\.isCheckUp) == [true] && shared.sessions[0].topic == nil && shared.features.checkUps == 1 && shared.features.studySessions == 0)
         #expect(shared.text.contains("Short check-ups: 1"))
 

@@ -100,10 +100,12 @@ struct ShareRecords: Sendable {
 }
 
 extension ShareRecords {
-    @MainActor init(study: StudyModel, sessions: PracticeModel, plan: RecallPlan, exams: ExamPlanModel) {
+    /// `nil` while any of it can't be read, since what is missing would count as zero.
+    @MainActor init?(study: StudyModel, sessions: PracticeModel, plan: RecallPlan, exams: ExamPlanModel) {
+        guard let saved = try? study.store.passages(), !sessions.isUnreadable, !sessions.isBehind, study.schedule != nil, !exams.isUnreadable, !exams.mistakes.isUnreadable else { return nil }
         (now, syllabus, shipped) = (study.now(), study.starter?.syllabus ?? study.factCards?.syllabus, study.starter?.questions ?? [])
         shipped += (study.starter?.passages ?? []).flatMap(\.questions).compactMap { BankQuestion(topicID: $0.topicID, origin: .starter, content: $0.content) }
-        if let saved = try? study.store.passages() { passages = saved }
+        passages = saved
         (cards, curriculum, history, schedule) = (study.cards, study.curriculum, study.history, study.schedule)
         (bank, mistakes, discussed) = (sessions.bank, exams.mistakes.log, study.discussed)
         examDays = Dictionary(exams.exams.map { ($0.id, $0.day) }) { first, _ in first }
@@ -396,6 +398,8 @@ final class ProgressShare {
     /// The screen and both files are made from this, so they always say the same.
     private var records: SharedProgress?
     private var isReading = false
+    /// Something she saved can't be read right now, so nothing is shared.
+    private(set) var isUnreadable = false
     private(set) var isPreparing = false
     private(set) var notice: String?
     var files: SharedFiles?
@@ -424,6 +428,8 @@ final class ProgressShare {
         plan.refresh()
         exams.refresh()
         let copy = ShareRecords(study: study, sessions: sessions, plan: plan, exams: exams)
+        isUnreadable = copy == nil
+        guard let copy else { records = nil; return }
         records = await Task.detached { SharedProgress(copy) }.value
     }
 

@@ -159,17 +159,17 @@ private struct PassageResults: View {
             PageTitle(title: "Your results", detail: model.passage?.title)
             QuestionNotice(model: model)
             VStack(alignment: .leading, spacing: 12) {
-                let score = model.score, left = model.questions.count - score.total
+                let score = model.score, seen = model.uncounted, left = model.questions.count - model.answered.count
                 if score.total > 0 { Text("\(score.correct) of \(score.total) right without help").font(.display(25)).accessibilityIdentifier("passage-score") }
-                let seen = model.seenCount
+                else if seen > 0 { Text("No score this time").font(.display(25)).accessibilityIdentifier("passage-no-score") }
                 if seen > 0 {
-                    Text("\(seen) right \(seen == 1 ? "answer doesn’t" : "answers don’t") count, because you’d already seen \(seen == 1 ? "it" : "them") the same day.").accessibilityIdentifier("passage-seen")
+                    Text("\(seen) \(seen == 1 ? "answer doesn’t" : "answers don’t") count, because you’d already seen the right \(seen == 1 ? "one" : "ones") the same day.").accessibilityIdentifier("passage-seen")
                 }
                 if let back = model.comingBack {
                     Text("\(back.count) \(back.count == 1 ? "question comes" : "questions come") back in Study session from \(back.from.friendly), with the passage.")
-                } else if score.total > 0 { Text("Nothing from this passage needs review.") }
+                } else if !model.answered.isEmpty { Text("Nothing from this passage needs review.") }
                 if left > 0 { Text("You left \(left) \(left == 1 ? "question" : "questions") unanswered.") }
-                if score.total == 0, left == 0 { Text("Every question from this passage is hidden, so there are no results.") }
+                if model.answered.isEmpty, left == 0 { Text("Every question from this passage is hidden, so there are no results.") }
             }
             .fixedSize(horizontal: false, vertical: true)
             .card()

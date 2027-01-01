@@ -171,7 +171,6 @@ final class TimedSectionModel {
         let new = PassageSession(id: UUID().uuidString, kind: .timed, section: section.rawValue, limitMilliseconds: length.limitMilliseconds, started: study.now())
         let uses = new.reserve([], questionIDs: ids), place = Place(session: new.id, clock: SectionClock(read(), elapsed: 0), question: ids.first)
         guard write({ try study.store.startPassages(new, reserving: uses) }, then: { $0.save(new, uses: uses) }) else { return }
-        practice.stopGoingOn()
         practice.reload()
         show(new)
         (self.place, clock, screen, notice, isWarning) = (place, place.clock, .running, nil, false)

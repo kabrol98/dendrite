@@ -37,6 +37,33 @@ import Testing
         try (String(contentsOf: files.summary, encoding: .utf8), String(contentsOf: files.data, encoding: .utf8))
     }
 
+    /// Zeros would look as if she had done nothing. The last one fails only after the app opened.
+    @Test(arguments: [("passage_uses", true), ("bank_uses", true), ("fact_reviews", true), ("mistake_entries", true), ("passage_uses", false)])
+    func nothingIsSharedWhileSomethingCannotBeRead(_ table: String, atLaunch: Bool) async throws {
+        let store = try SQLiteStudyStore(path: path("study")), other = try database("study")
+        defer { sqlite3_close(other) }
+        func rename(_ from: String, _ to: String) throws { try #require(sqlite3_exec(other, "ALTER TABLE \(from) RENAME TO \(to)", nil, nil, nil) == SQLITE_OK) }
+        if atLaunch { try rename(table, "away") }
+        let study = try StudyModel(
+            store: store, deck: StudyModel.bundledDeck(), groups: StudyModel.bundledGroups(), starter: StarterBank.demo(), factCards: CardLibrary.bundled(nil), now: { [clock] in clock.now })
+        let models = ScreenModels(study: study, account: Harness().app()), share = share(models)
+        if !atLaunch {
+            await share.load()
+            let isReady = share.canShare
+            #expect(isReady)
+            try rename(table, "away")
+        }
+        await share.load()
+        await share.prepare()
+        let isRefused = share.progress == nil && share.files == nil && !share.canShare
+        #expect(isRefused)
+        try rename("away", table)
+        try await wait(for: "the answers") { !models.practice.isInTimedSection && !models.practice.isUnreadable }
+        await share.load()
+        let isReadyAgain = share.canShare
+        #expect(isReadyAgain)
+    }
+
     private func database(_ name: String) throws -> OpaquePointer {
         var database: OpaquePointer?
         try #require(sqlite3_open(path(name), &database) == SQLITE_OK)

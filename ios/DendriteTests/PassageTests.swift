@@ -121,11 +121,39 @@ import UIKit
         model.next()
         try answer(model)
         model.finish()
-        let leavesOutTheMiss = model.score == Tally(correct: 1, total: 2)
+        let leavesOutTheMiss = model.score == Tally(correct: 1, total: 1) && model.uncounted == 1
         #expect(leavesOutTheMiss, "the one missed earlier today doesn't count")
         let use = try #require(model.use(missed.id))
         let staysDue = model.comingBack?.count == 1 && practice.bank.result(of: use) == .seen
         #expect(staysDue)
+    }
+
+    /// None of it counts, so there is no score, and the topics stay as they were. A slip changes nothing either.
+    @Test func aWholeRepeatOnTheSameDayHasNoScore() throws {
+        let study = try study(), models = ScreenModels(study: study, account: Harness().app()), practice = models.practice
+        let passage = try #require(study.starter?.passages.first { $0.questions.count > 2 }), others = (study.starter?.passages ?? []).filter { $0.id != passage.id }
+        for (index, other) in others.enumerated() {
+            var session = PassageSession(id: "\(index)", kind: .practice, section: other.section, started: clock.now)
+            session.ended = clock.now
+            try study.store.startPassages(session, reserving: session.reserve([other]))
+        }
+        let model = PassageModel(practice: practice)
+        func sit(slipsOnce: Bool) throws {
+            clock.advance(minutes: 1)
+            while model.passage?.id != passage.id { model.finish(); model.closeResults(); model.start() }
+            for index in passage.questions.indices {
+                try answer(model, right: !(slipsOnce && index == 0))
+                model.next()
+            }
+        }
+        try sit(slipsOnce: false)
+        let count = passage.questions.count, first = model.score, before = models.strengths.strengths?.standings
+        model.closeResults()
+        try sit(slipsOnce: true)
+        let hasNoScore = first == Tally(correct: count, total: count) && model.score == Tally() && model.uncounted == count && model.answered.count == count
+        #expect(hasNoScore)
+        let after = models.strengths.strengths?.standings, isUnchanged = before != nil && before?.map(\.questions) == after?.map(\.questions)
+        #expect(isUnchanged)
     }
 
     @Test func finishingWithNothingAnsweredStillUsesThePassage() throws {
