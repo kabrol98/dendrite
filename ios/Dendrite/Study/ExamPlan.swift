@@ -100,21 +100,23 @@ final class ExamPlanModel {
         mistakes = MistakeLogModel(study: study)
         generation = study.generation
         today = study.now().localDay
+        read()
+        study.onAnswer = { [weak self] in self?.noteFinished() }
+        refresh()
+    }
+
+    private func read() {
         do {
             if let data = try study.store.setting(Self.key) {
                 struct Header: Decodable { let version: Int }
                 let decoder = JSONDecoder()
-                if try decoder.decode(Header.self, from: data).version == ExamPlan.currentVersion {
-                    plan = try decoder.decode(ExamPlan.self, from: data)
-                } else {
-                    isUnreadable = true
-                }
+                guard try decoder.decode(Header.self, from: data).version == ExamPlan.currentVersion else { isUnreadable = true; return }
+                plan = try decoder.decode(ExamPlan.self, from: data)
             }
+            isUnreadable = false
         } catch {
             isUnreadable = true
         }
-        study.onAnswer = { [weak self] in self?.noteFinished() }
-        refresh()
     }
 
     // MARK: Dates
@@ -250,6 +252,8 @@ final class ExamPlanModel {
     /// Moves on when an exam has passed, and sets the next one's goals. The student did nothing, so a failure is not reported:
     /// it is tried again next time.
     func refresh() {
+        // A read can fail once and work the next time.
+        if isUnreadable, study.generation == generation { read() }
         mistakes.refresh()
         commit({ _ in }, reports: false)
     }

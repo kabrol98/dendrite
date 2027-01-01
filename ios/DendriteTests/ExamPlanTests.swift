@@ -307,6 +307,18 @@ import Testing
         #expect(try ExamPlanModel(study: study()).exams.map(\.name) == ["Trial"])
     }
 
+    /// A read can fail once, and sharing waits for the plan.
+    @Test func aPlanThatCanBeReadAgainComesBack() throws {
+        try ExamPlanModel(study: study()).add("Trial", on: day("2027-01-02"))
+        let saved = try #require(store.setting(ExamPlanModel.key))
+        store.saveSetting(ExamPlanModel.key, Data("not json".utf8))
+        let plan = ExamPlanModel(study: try study())
+        #expect(plan.isUnreadable)
+        store.saveSetting(ExamPlanModel.key, saved)
+        plan.refresh()
+        #expect(!plan.isUnreadable && plan.exams.map(\.name) == ["Trial"])
+    }
+
     @Test func aBackupCarriesThePlanAndAnOlderOneClearsIt() async throws {
         let folder = URL.temporaryDirectory.appending(path: UUID().uuidString)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
