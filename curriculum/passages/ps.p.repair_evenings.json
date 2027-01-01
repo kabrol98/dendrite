@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.repair_evenings",
+  "section": "PS",
+  "title": "Free Repairs at a Community Hall",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_soc_13_4",
+      "title": "Introduction to Sociology 3e, 13.4 Theoretical Perspectives on Aging",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/13-4-theoretical-perspectives-on-aging"
+    },
+    {
+      "id": "os_soc_1_3",
+      "title": "Introduction to Sociology 3e, 1.3 Theoretical Perspectives in Sociology",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/1-3-theoretical-perspectives-in-sociology"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "In one town, volunteers began to hold a weekly evening at which anyone could bring a broken lamp, toaster or chair and sit with a volunteer while it was repaired, free of charge. The founders had a single stated aim: to reduce the amount of household goods sent to landfill. Sociologists compared the town with a second town of similar size that had no such evening. Table 1 shows both towns in the year before the evenings began and two years later."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "The two towns before the evenings began and two years later",
+      "columns": [
+        "Measure",
+        "Town, before",
+        "Town, after",
+        "Other town, before",
+        "Other town, after"
+      ],
+      "rows": [
+        [
+          "Goods sent to landfill (tonnes a year)",
+          "200",
+          "196",
+          "210",
+          "206"
+        ],
+        [
+          "Adults who know five neighbors by name",
+          "30%",
+          "52%",
+          "31%",
+          "32%"
+        ],
+        [
+          "Income of paid repairers (thousands)",
+          "80",
+          "56",
+          "78",
+          "77"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The sociologists also watched what happened at the evenings. Volunteers wore a canvas apron. The same person was asked for advice when wearing it and was ignored after taking it off. An object put down by the door was called “junk,” but on the table it became “a patient.” Visitors began to use the same word at home."
+    },
+    {
+      "kind": "text",
+      "text": "The town council had once considered paying the two repair businesses in the town to offer cheap repairs to people with low incomes. It had not yet decided when the evenings began. Council minutes from the following years mention the evenings only to note how popular they were."
+    },
+    {
+      "kind": "text",
+      "text": "During the second year, the organizers made two changes, one at a time. First, for eight weeks, they charged each visitor about the price of a repair in a shop. The mean number of visitors was 41 a week before the charge and 40 a week during it. They then dropped the charge and returned to the usual arrangement for two months, and the mean was 41 again. Next, for eight weeks, visitors left their objects at a counter and collected them, repaired, the following morning. This was free, and it took visitors five minutes instead of an hour. The mean fell to 15. Repairs were as likely to succeed in every period."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.repair_evenings.q1",
+      "topic": "sociological_theories",
+      "subtopic": "Manifest and latent functions",
+      "needs_passage": true,
+      "prompt": "Using both towns in Table 1, how well did the evenings serve their manifest function?",
+      "options": {
+        "a": "They served it well, because landfill fell in the town after they began",
+        "b": "There is little sign that they did, because landfill fell equally in both towns",
+        "c": "They worked against it, because landfill fell more in the other town",
+        "d": "They served it well, because far more adults came to know their neighbors"
+      },
+      "key": "b",
+      "hint": "The manifest function is the intended one. Did it change more here than where there were no evenings?",
+      "explanation": "The stated aim was to cut landfill. It fell by 4 tonnes in the town (200 to 196) and by 4 tonnes in the other town (210 to 206), so the fall can’t be credited to the evenings. Looking at the first town alone makes them seem successful. Knowing more neighbors was a real difference, but nobody had set out to achieve it, so it is a latent function.",
+      "sources": [
+        "os_soc_1_3"
+      ]
+    },
+    {
+      "id": "ps.p.repair_evenings.q2",
+      "topic": "sociological_theories",
+      "subtopic": "Exchange and rational choice",
+      "needs_passage": true,
+      "prompt": "Exchange theory says that people continue an activity when its rewards outweigh its costs. Which reward best accounts for how attendance responded to both changes?",
+      "options": {
+        "a": "The time that visitors saved by not repairing things themselves",
+        "b": "The satisfaction of knowing that an object had been repaired",
+        "c": "The money that visitors saved by not paying for a repair",
+        "d": "The time that visitors spent with other people during a repair"
+      },
+      "key": "d",
+      "hint": "For each reward, ask which of the two changes took it away and what attendance did.",
+      "explanation": "The charge removed the saving of money, and attendance hardly moved (41 to 40). The counter removed the hour spent with others, and attendance fell to 15 although it was free and quicker. So company was the reward that mattered most. Saving time would predict more visitors at the counter. Repairs succeeded equally often in every period, so a repaired object can’t explain the fall.",
+      "sources": [
+        "os_soc_13_4"
+      ]
+    },
+    {
+      "id": "ps.p.repair_evenings.q3",
+      "topic": "sociological_theories",
+      "subtopic": "Conflict theory",
+      "needs_passage": true,
+      "prompt": "Which further finding would best support a conflict theorist’s reading of the evenings over a functionalist’s?",
+      "options": {
+        "a": "The repair businesses closed for the same number of weeks in both of the towns",
+        "b": "The evenings drew people of all ages, who later helped one another during a flood",
+        "c": "The council dropped its plan to pay repairers once it saw the work being done for free",
+        "d": "Visitors who used the word “patient” at home threw away fewer objects than others"
+      },
+      "key": "c",
+      "hint": "Conflict theory asks who gains and who loses from an arrangement.",
+      "explanation": "Conflict theory looks at competition over resources and at whose interests are served. If the council saved its money because volunteers worked for nothing, while paid repairers lost income (80 to 56 thousand), one group gained at the expense of another. Help during a flood fits functionalism, because it strengthens the community. The effect of a shared word is an interactionist theme.",
+      "sources": [
+        "os_soc_1_3"
+      ]
+    },
+    {
+      "id": "ps.p.repair_evenings.q4",
+      "topic": "sociological_theories",
+      "subtopic": "Symbolic interactionism",
+      "needs_passage": true,
+      "prompt": "Which observation from the evenings would a symbolic interactionist find most useful for explaining how people there understood their situation?",
+      "options": {
+        "a": "The same person was treated differently with and without an apron",
+        "b": "The council noted the popularity of the evenings in its minutes",
+        "c": "More adults knew five neighbors by name after two years than before",
+        "d": "Paid repairers in the town earned less after two years than before"
+      },
+      "key": "a",
+      "hint": "This approach looks at face-to-face exchanges and at what things come to stand for.",
+      "explanation": "Symbolic interactionism studies how people create shared meanings as they interact. The apron was a symbol: with it, a person was treated as an expert, and without it, as anyone else. Income, council decisions and the number of acquaintances describe the town as a whole or its outcomes, not the meanings that people used with one another.",
+      "sources": [
+        "os_soc_1_3"
+      ]
+    },
+    {
+      "id": "ps.p.repair_evenings.q5",
+      "topic": "sociological_theories",
+      "subtopic": "Levels of analysis",
+      "needs_passage": false,
+      "prompt": "Two sociologists study public libraries. One asks how tax cuts shift library services from poor districts to rich ones. The other records how readers and librarians signal to each other that a conversation is over. Which description fits their work?",
+      "options": {
+        "a": "Both are macro-level studies, because libraries are public institutions",
+        "b": "The first is a macro-level study and the second is a micro-level study",
+        "c": "The first is a micro-level study and the second is a macro-level study",
+        "d": "Both are micro-level studies, because each observes particular people"
+      },
+      "key": "b",
+      "hint": "How large is the unit that each sociologist is looking at?",
+      "explanation": "The level of analysis depends on the question, not on the place. Tax policy and the division of services among districts are large-scale patterns, so the first study is macro-level. Signals between two people are small-scale interaction, so the second is micro-level. A public institution can be studied at either level.",
+      "sources": [
+        "os_soc_1_3"
+      ]
+    }
+  ]
+}
