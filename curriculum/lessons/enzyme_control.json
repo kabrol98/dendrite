@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "content_status": "awaiting-blind-check",
+  "content_status": "source-checked",
   "id": "lesson.enzyme_control",
   "category": "1A",
   "topic": "enzyme_control",
@@ -255,7 +255,7 @@
         "replies": {
           "a": "Not quite. The rate does get close to Vmax in the end, but that takes far more substrate than this. Go back to what Km means: how fast does an enzyme run when substrate equals its Km?",
           "b": "Yes. By definition, an enzyme runs at half of Vmax when substrate equals its Km. A competitive inhibitor doesn't change Vmax, so this is half of the original value. Before the inhibitor, 2 mM was enough to get there.",
-          "c": "Not quite. Half is right. But look at the Vmax. Given enough substrate, can this kind of inhibitor still keep substrate out?",
+          "c": "Not quite. Think about the top rate first. What happens to competition as substrate becomes very abundant?",
           "d": "Not quite. 2 is one third of 6, but those are concentrations, not rates. Use what Km means instead of the ratio of the two Km values."
         }
       }
@@ -267,7 +267,7 @@
         "A noncompetitive inhibitor binds somewhere else on the enzyme, equally well whether substrate is there or not. Substrate can still enter the active site. But while the inhibitor is on, that enzyme makes no product.",
         "The two aren't fighting over one place, so more substrate doesn't push the inhibitor off. At every substrate level the same share of the enzyme is out of action, as if you had taken it away. What does that do to Vmax and to Km? Here is one case."
       ],
-      "diagram_wanted": "Show this only after the question is answered. Rate against substrate, two curves. The one with the noncompetitive inhibitor levels off at about two thirds of the height. Both reach half of their own top rate at the same Km.",
+      "diagram_wanted": "Show only after the answer. Plot rate against substrate with plateaus of 80 µmol/min without X and 40 with X. At 2 mM each curve reaches half its own plateau.",
       "claims": [
         "lesson.enzyme_control.claim.noncompetitive_site",
         "lesson.enzyme_control.claim.dead_end",
