@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "content_status": "awaiting-blind-check",
+  "content_status": "source-checked",
   "id": "lesson.viruses",
   "category": "2B",
   "topic": "viruses",
@@ -189,7 +189,7 @@
       ],
       "worked_example": [
         "Phages infect 1,000 bacteria, one phage in each. The burst size is 80. How many phages are free after one round?",
-        "Each infected cell takes in the genome of 1 phage. Each cell then releases 80 new phages.",
+        "Each infected cell takes in the genome of one phage.",
         "Each cell then releases 80 new ones.",
         "1,000 × 80 = 80,000 free phages.",
         "If phages split in two instead, one round would give only 2,000. The jump is the sign that they are put together from parts."
