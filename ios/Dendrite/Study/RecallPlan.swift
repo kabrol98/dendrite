@@ -81,6 +81,8 @@ final class RecallPlan {
         let lessons: [String: String]
         /// Answers and marks.
         let changes: Int
+        /// The mistake log and the question bank could be read.
+        let isComplete: Bool
     }
     /// What was worked out from the inputs, since every screen asks several times while drawing.
     private struct Plan {
@@ -126,11 +128,12 @@ final class RecallPlan {
         guard let schedule else { return nil }
         let lessons = Self.lessons(study)
         let inputs = Inputs(
-            moment: moment, mcat: LocalDay(study.preferences.examDay), exams: exams.exams.map(\.day), extra: extra, lessons: lessons, changes: study.changes)
+            moment: moment, mcat: LocalDay(study.preferences.examDay), exams: exams.exams.map(\.day), extra: extra, lessons: lessons, changes: study.changes,
+            isComplete: !exams.mistakes.isUnreadable && exams.sessions?.isUnreadable != true)
         if let saved, saved.inputs == inputs { return saved }
         // An answer never changes the order of today's new cards. A logged lesson or another day does.
         let (order, watchesLessons): (CardOrder, Bool)
-        if let saved, saved.inputs.lessons == lessons, saved.inputs.moment.localDay == moment.localDay {
+        if let saved, saved.inputs.lessons == lessons, weak?.day == moment.localDay.description, saved.inputs.moment.localDay == moment.localDay {
             (order, watchesLessons) = (saved.order, saved.watchesLessons)
         } else {
             (order, watchesLessons) = Self.order(schedule, lessons, weak: weakTopics(schedule))
@@ -145,7 +148,8 @@ final class RecallPlan {
         Dictionary(study.lessons.map { ($0.topicID, study.title(of: $0.topicID)) }) { first, _ in first }
     }
 
-    /// Today's list, by what was recorded before today. Empty while something cannot be read, and then it isn't saved.
+    /// Today's list, by what was recorded before today. While something cannot be read it is empty and not kept, so it is worked
+    /// out as soon as everything can be.
     private func weakTopics(_ schedule: CardSchedule) -> [String] {
         let today = moment.localDay.description
         if let weak, weak.day == today { return weak.topics }
@@ -154,10 +158,7 @@ final class RecallPlan {
         if let kept: WeakTopics = study.load(Self.weakKey), kept.day == today { weak = kept; return kept.topics }
         // The question bank is large, so the loaded one is used wherever there is one.
         let bank = exams.sessions.map { $0.isUnreadable ? nil : $0.bank } ?? (try? study.store.bank()).map { QuestionBank($0, discussed: study.discussed) }
-        guard let syllabus = schedule.cards.library?.syllabus, let bank, !exams.mistakes.isUnreadable else {
-            weak = WeakTopics(day: today, topics: [])
-            return []
-        }
+        guard let syllabus = schedule.cards.library?.syllabus, let bank, !exams.mistakes.isUnreadable else { return [] }
         let found = WeakTopics(day: today, topics: TopicStrengths(
             syllabus: syllabus, curriculum: study.curriculum, history: study.history, bank: bank, cards: schedule, mistakes: exams.mistakes.log, discussed: study.discussed, before: moment
         ).needingCards)

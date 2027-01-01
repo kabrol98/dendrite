@@ -284,7 +284,7 @@ final class ExamPlanModel {
 
     /// The answers on screen, or else the saved ones.
     var record: GoalRecord {
-        guard let sessions, recall != nil, !sessions.isUnreadable, let schedule = study.schedule else { return study.goalRecord() }
+        guard let sessions, !sessions.isUnreadable, let schedule = study.schedule else { return study.goalRecord() }
         return GoalRecord(bank: sessions.bank, schedule: schedule)
     }
 
