@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "content_status": "awaiting-blind-check",
+  "content_status": "source-checked",
   "id": "lesson.perception",
   "category": "6A",
   "topic": "perception",
@@ -154,7 +154,7 @@
       ],
       "question": {
         "id": "lesson.perception.lanterns_cut_out",
-        "scenario": "Three identical paper lanterns, each 30 cm wide, hang along a street. Each is photographed from the same spot with the same camera. One group judges their real widths from the whole photos. Another group sees copies in which everything except the lantern is painted white.",
+        "scenario": "Three identical paper lanterns, each 30 cm wide, hang along a street. Each is photographed from the same spot with the same camera and zoom. One group judges their real widths from the whole photos. Another group sees copies in which everything except the lantern is painted white.",
         "table": {
           "columns": [
             "Lantern",
@@ -184,7 +184,7 @@
           "a": "In the whole photos, people judged by image size alone",
           "b": "Painting the photos white made the lanterns' images smaller",
           "c": "With signs of distance gone, people judged by image size",
-          "d": "In the white copies, people could still judge distance"
+          "d": "In the white copies, people still allowed for distance"
         },
         "key": "c",
         "hint": "Twice as far away means an image half as wide. Compare that with how the answers change in each column.",
@@ -192,7 +192,7 @@
           "a": "Not quite. The lantern at 40 m has an image a quarter as wide as the one at 10 m. Were the answers for the whole photos that different?",
           "b": "Not quite. Only the area around each lantern was painted. What did that take away?",
           "c": "Yes. In the whole photos, answers were close to the real width. On white, they halved when the image halved. This fits the idea that size constancy needs information about distance.",
-          "d": "Not quite. If they could, they could allow for it, as the other group did. What happened to their answers as the lanterns got farther away?"
+          "d": "Not quite. If they had allowed for distance, how would the three widths compare? Check the last column."
         }
       }
     },

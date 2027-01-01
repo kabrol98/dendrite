@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "content_status": "awaiting-blind-check",
+  "content_status": "source-checked",
   "id": "lesson.attention",
   "category": "6A",
   "topic": "attention",
@@ -103,7 +103,7 @@
     },
     {
       "id": "lesson.attention.claim.related",
-      "text": "People respond faster to a word when they have just met one that is related in meaning.",
+      "text": "People often read a word faster just after a related word than after an unrelated one.",
       "sources": [
         "lt_kr",
         "wp_pr"
@@ -216,7 +216,7 @@
       "kind": "data",
       "title": "Read the results",
       "teach": [
-        "In many studies, what people report and how they react are measured separately. Having just understood one word, people read a related word faster. “Spoon” helps with “fork”. So a gain in speed can show that a word's meaning was processed, even if the person can't say what the word was.",
+        "In many studies, what people report and how they react are measured separately. People often read “fork” faster just after “spoon” than after an unrelated word. So a gain in speed can show that a word's meaning was processed, even if the person can't report it. Here, take a bigger gain to mean that more meaning was processed.",
         "Compare the two rows, and ask what each model expects for the ignored ear."
       ],
       "claims": [
@@ -227,7 +227,7 @@
       ],
       "question": {
         "id": "lesson.attention.faster_by_meaning",
-        "scenario": "Two words are played at once, one in each ear, and people repeat the left one. Then they read a new word on a screen. Sometimes it is related in meaning to one of the words that were played.",
+        "scenario": "Two words are played at once, one in each ear, and people focus on the left one. Then they read a new word aloud. The gain in speed compares words related to the one they heard with unrelated words. It leaves out the few trials where people could report the right-ear word.",
         "table": {
           "columns": [
             "Related to the word in the",
@@ -236,7 +236,7 @@
           ],
           "rows": [
             [
-              "Left ear, repeated",
+              "Left ear, attended",
               "40 ms",
               "99%"
             ],
@@ -260,7 +260,7 @@
           "a": "Not quite. Look at the other column too. Would a word help with a related word if its meaning had never been processed?",
           "b": "Yes. The ignored words did help, so their meaning was processed to some degree. But they helped far less than the words people followed. That fits a message that is turned down and not blocked.",
           "c": "Not quite. Their model does expect an effect. But if all meaning is fully processed, how large should the effect be next to that of the other ear?",
-          "d": "Not quite. The table shows an effect of words that almost nobody reported. Which model allows for that?"
+          "d": "Not quite. The gain leaves out every trial where the ignored word was reported. Did that word still help on the other trials?"
         }
       }
     }
@@ -293,7 +293,7 @@
         "replies": {
           "a": "Not quite. They couldn't report them. But could a word help with a related word if its meaning had never been processed?",
           "b": "Not quite. If they were weakened, would their effect be as large as that of attended words?",
-          "c": "Yes. Ignored words had a full effect of meaning, and people still weren't aware of them. That is what late selection predicts. These results differ from the ones in the table, so a different model fits them best.",
+          "c": "Yes. Ignored words helped just as much as attended ones, though people couldn't report them. That is what late selection predicts. These results differ from the ones in the table, so a different model fits them best.",
           "d": "Not quite. The results show an effect of words that people couldn't report. What does that say about this idea?"
         }
       }
