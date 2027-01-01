@@ -111,6 +111,8 @@ extension GapMaterial.Lesson {
         case .group(let group), .groupDrawing(let group): ChemicalText.typeset(group.recognize)
         case .molecule(let molecule): "It has: " + molecule.parts.compactMap { part in study.groups?.groups.first { $0.id == part.groupID }?.name }.joined(separator: ", ")
         case .fact(let fact): fact.explanation
+        // Not in these sessions yet. `item(_:)` leaves them out.
+        case .equation, .pathwayOrder, .pathwayStep: ""
         }
     }
 

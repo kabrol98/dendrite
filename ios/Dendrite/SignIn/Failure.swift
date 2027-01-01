@@ -29,7 +29,7 @@ struct SafeText: Equatable, Sendable, CustomStringConvertible {
     static func param(_ raw: String?) -> SafeText? {
         guard let raw else { return nil }
         let field = raw.prefix { $0.isASCII && $0.isLetter }
-        return SafeText(["model", "input", "text", "store", "stream", "instructions", "tools", "tool", "include"].contains(String(field)) ? String(field) : "unrecognized")
+        return SafeText(["model", "input", "text", "store", "stream", "instructions", "tools", "tool", "include", "reasoning"].contains(String(field)) ? String(field) : "unrecognized")
     }
 
     static func requestID(_ raw: String?) -> SafeText? {
@@ -89,7 +89,7 @@ struct Failure: Error, Equatable {
         case storage(Int)
         case provider(ProviderError)
         case network(Int)
-        case malformed, interrupted, refused, busy
+        case malformed, interrupted, refused, busy, noSuitableModel
         case incomplete(SafeText?)
     }
     let step: Step
@@ -132,6 +132,7 @@ struct Failure: Error, Equatable {
         case .interrupted: "ended before response.completed"
         case .refused: "model refused"
         case .busy: "another request was running"
+        case .noSuitableModel: "no listed model is good enough for this"
         case .incomplete: "response.incomplete"
         }
     }
@@ -167,6 +168,7 @@ struct Failure: Error, Equatable {
         case .interrupted: return "The response stopped early, so it is incomplete. Nothing was retried."
         case .refused: return "The model declined to answer."
         case .busy: return "Another request is still running. Try again when it finishes."
+        case .noSuitableModel: return "None of the models your ChatGPT plan offers here can do this."
         case .incomplete: return "The provider ended the response before it was complete."
         case .provider(let error):
             switch error.rawCode {

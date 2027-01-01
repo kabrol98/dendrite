@@ -72,6 +72,25 @@ The student draws a side chain or a functional group, compares it with the refer
 
 Progress shows the latest rating of each drawing and labels it as the student's own.
 
+### Checking a drawing with ChatGPT
+
+When the student is signed in and online, **Check my drawing** asks a ChatGPT model whether the drawing looks right. The example shows beside it at once.
+
+It uses `gpt-6.1-terra`. If the plan doesn't offer that, it uses the tutor's model, which may be slower. If that is a small one, such as `gpt-6-luna`, the app says checking isn't available and sends nothing.
+
+| The reply | What is preselected |
+|---|---|
+| Looks right | Got it |
+| Looks wrong, one difference in a side chain | Partly |
+| Looks wrong, more differences or a functional group | Missed it |
+| Can't tell, or an answer that contradicts itself or gives no reason | Nothing |
+
+- It is a suggestion. She confirms or changes it with one tap, and only her own rating is saved. The reply is never stored, scored or counted toward topic strength.
+- Each check is one tap and one request. It is stopped 20 seconds after the drawing is sent, or after 10 if it can't be sent, and never repeated or queued. She can rate or cancel at any moment. Without an answer, one line says why and she rates the drawing herself.
+- Rotated, mirrored, condensed or messy drawings are fine. Side chains are asked for at physiological pH, so their charge counts.
+- On 2026-12-31 the real prompt was run on 220 computer-made drawings it was not tuned on, two right and two wrong for each card. `gpt-6.1-terra` passed 3 of 110 wrong ones and rejected 1 of 110 right ones. `gpt-6-luna` passed 20 and rejected 14, so it is not used. No real handwriting was tested.
+- Its weak spot is carbons drawn as bare lines: it passed a phenylalanine without its CH₂ and a leucine one carbon short.
+
 Any other self-rated card must use the same rule: `SelfGrade.outcome` in DendriteCore, with `ReviewQueue(reviews:)`. [Fact cards](tasks/004-fact-cards.md) do.
 
 ## One daily review

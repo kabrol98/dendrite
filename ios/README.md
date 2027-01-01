@@ -1,6 +1,6 @@
 # Dendrite for iPad
 
-The native SwiftUI app. iPadOS 17 or later, iPad only, Swift 6. Built with Xcode 27.3. Its only third-party package is GRDB, through [DendriteCore](../Packages/DendriteCore). It works offline except for questions to the tutor, which use the student's ChatGPT plan.
+The native SwiftUI app. iPadOS 17 or later, iPad only, Swift 6. Built with Xcode 27.3. Its only third-party package is GRDB, through [DendriteCore](../Packages/DendriteCore). It works offline except for questions to the tutor and checks of a drawing, which use the student's ChatGPT plan.
 
 Every build connects to the student's real ChatGPT account. Each request follows a button tap, except [question top-ups](../docs/tasks/007-question-top-ups.md), which run by themselves once the student turns them on. A request is never repeated by itself, with one exception: while [working on a gap](../docs/tutor.md#working-on-a-gap), a reply the app can't use is asked for once more.
 
@@ -40,6 +40,7 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `Study/BackupModel` | Saving a backup, and checking one before a restore |
 | `Study/RecallPlan` | What today's review offers, the forecast and their wording. The one source for every count |
 | `Study/RecallSession` | Answering cards, in the daily review or [on one topic](../docs/learning.md#sessions-on-one-topic) |
+| `Study/DrawingChecker` | [Sends one drawing to be checked](../docs/learning.md#checking-a-drawing-with-chatgpt). The prompt and the reading of the reply are `DrawingCheck` in the core package |
 | `Study/TopicCatalog` | Topics to pick in Recall and Tutor, their search, and the ones used last |
 | `Study/TopicMap` | Correcting topic connections, and what the tutor can use |
 | `Study/ReviewReason` | Why a card is showing, and the reviews coming up |
@@ -122,6 +123,8 @@ The Keychain holds the tokens, granted scopes, host ID, issued client ID and acc
 
 The switch and limits for question top-ups are in a separate file, `TopUps/topups.json`, that no backup includes. Restoring leaves it alone, and erasing or signing out only turns the switch off.
 
-A question top-up sends the topic, Dendrite's own cards on it and prompts already in the bank, then the new questions to be checked. A question in one of the two lessons with a chat sends the conversation, the lesson's subject, the tutor's name and style, any attached screenshot and up to three notes from the study history. Those notes leave out answers in guided lessons, which send nothing themselves. From a study session it sends the practice question, its topic, options, answer and explanation, the student's answer and whether they used a hint instead of the notes. A topic chat sends only the topic's name, its conversation, the tutor's name and style, and any attached screenshot. Working on a gap sends [what its start page lists](../docs/tutor.md#working-on-a-gap), after Share and start. Ink is never sent.
+A question top-up sends the topic, Dendrite's own cards on it and prompts already in the bank, then the new questions to be checked. A question in one of the two lessons with a chat sends the conversation, the lesson's subject, the tutor's name and style, any attached screenshot and up to three notes from the study history. Those notes leave out answers in guided lessons, which send nothing themselves. From a study session it sends the practice question, its topic, options, answer and explanation, the student's answer and whether they used a hint instead of the notes. A topic chat sends only the topic's name, its conversation, the tutor's name and style, and any attached screenshot. Working on a gap sends [what its start page lists](../docs/tutor.md#working-on-a-gap), after Share and start.
+
+**Check my drawing** sends a picture of that one drawing, what the card asked, and Dendrite's own answer: its name, structure and rule. Nothing else goes with it, and the first time the app says so and asks. It goes to `gpt-6.1-terra`, or to the tutor's model if that isn't offered. That she agreed is the setting `drawing.checkConsent`. No other ink is ever sent.
 
 The log takes only fixed text, numbers, and codes whose shape was checked. An unfamiliar provider code can therefore show as `unrecognized`.

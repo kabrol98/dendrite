@@ -100,7 +100,13 @@ final class RecallSession {
     /// Changes with every new drawing, so the pad starts blank even when the same card comes back at once.
     private(set) var attempt = 0
     /// What the pad last reported. Saved ink can be missing during the first stroke, or if saving it failed.
-    @ObservationIgnored var padHasInk = false
+    var padHasInk = false
+    /// What ChatGPT made of this drawing, if she asked. Never saved: only her own rating is.
+    private(set) var drawingCheck: DrawingChecker.State?
+    /// Asks before the first drawing is sent.
+    var asksToSend = false
+    @ObservationIgnored private let checker: DrawingChecker?
+    @ObservationIgnored private(set) var checking: Task<Void, Never>?
     /// Its screen is showing, so midnight doesn't end it.
     @ObservationIgnored var isOpen = false
     /// Built on the first answer that is not exact, to keep launch fast.
@@ -112,7 +118,8 @@ final class RecallSession {
 
     private var key: String { "recall.\(scope.rawValue)" }
 
-    init(_ scope: Scope, study: StudyModel, plan: RecallPlan) {
+    init(_ scope: Scope, study: StudyModel, plan: RecallPlan, checker: DrawingChecker? = nil) {
+        self.checker = checker
         (self.scope, self.study, self.plan) = (scope, study, plan)
         generation = study.generation
         let today = study.now().localDay.description
@@ -370,6 +377,8 @@ final class RecallSession {
         attempt += 1
         (round.result, round.note, round.reviewID, round.wasAdded, round.number, round.wording) = (nil, nil, nil, nil, nil, nil)
         (isRevealed, hint, unclear, padHasInk) = (false, nil, [], false)
+        checking?.cancel()
+        (checking, drawingCheck, asksToSend) = (nil, nil, false)
     }
 
     private func clearInk() {
@@ -546,6 +555,49 @@ final class RecallSession {
         (hint, unclear) = (nil, [])
     }
 
+    /// "Check my drawing". The first time, it only asks.
+    func checkDrawing() {
+        guard let checker, checker.isOffered, card?.drawingCheck != nil, !isRevealed else { return }
+        if checker.hasConsent { sendDrawing() } else { asksToSend = true }
+    }
+
+    func agreeToSend() {
+        checker?.consent()
+        sendDrawing()
+    }
+
+    /// Shows the example at once, so she can compare and rate without waiting.
+    private func sendDrawing() {
+        guard let checker, let check = card?.drawingCheck, let inkKey, canWrite, !isRevealed else { return }
+        reveal()
+        drawingCheck = .checking
+        let attempt = attempt
+        checking = Task {
+            let state = await checker.check(check, inkKey: inkKey)
+            // She may have rated it already, or erased everything.
+            if self.attempt == attempt, canWrite, drawingCheck == .checking { drawingCheck = state }
+        }
+    }
+
+    /// Stops waiting. She rates it as if nothing had been asked.
+    func stopChecking() {
+        guard drawingCheck == .checking else { return }
+        checking?.cancel()
+        drawingCheck = .failed(DrawingChecker.stopped)
+    }
+
+    /// The rating ChatGPT's answer points to. She confirms or changes it.
+    var suggestion: SelfGrade? { if case .done(let reply) = drawingCheck { reply.suggestion } else { nil } }
+
+    /// Nothing is preselected while it checks, or when it can't tell.
+    private var preselected: SelfGrade? {
+        switch drawingCheck {
+        case nil, .failed: .matched
+        case .checking: nil
+        case .done: suggestion
+        }
+    }
+
     func rate(_ grade: SelfGrade) {
         guard isRevealed, let card else { return }
         if !card.isStructure {
@@ -652,7 +704,11 @@ final class RecallSession {
     /// For the card on screen.
     var actions: [RecallAction] {
         guard let card else { return [] }
-        if isRevealed { return [SelfGrade.matched, .partial, .missed].map { grade in RecallAction(title: grade.title, isPrimary: grade == .matched) { self.rate(grade) } } }
+        if isRevealed {
+            return [SelfGrade.matched, .partial, .missed].map { grade in
+                RecallAction(title: grade.title, label: grade == suggestion ? "\(grade.title), suggested" : nil, isPrimary: grade == preselected) { self.rate(grade) }
+            }
+        }
         let next = RecallAction(title: "Next", isPrimary: true, isDefault: true) { self.next() }
         switch result {
         case .wrong where !card.isStructure: return [next, RecallAction(title: "I was right", hint: "Counts this answer as right, as your own rating.") { self.claim() }]
@@ -660,11 +716,15 @@ final class RecallSession {
         case .some: return [next]
         case nil: break
         }
-        let show = RecallAction(title: card.exercise == .draw ? "Show an example" : "Show answer", isPrimary: !card.isTyped) { self.reveal() }
+        let show = RecallAction(title: card.exercise == .draw ? "Show an example" : "Show answer", isPrimary: !card.isTyped && !offersCheck) { self.reveal() }
+        if offersCheck { return [RecallAction(title: "Check my drawing", isPrimary: true, isEnabled: padHasInk) { self.checkDrawing() }, show] }
         guard card.isTyped else { return [show] }
         let canCheck = !text.allSatisfy(\.isWhitespace) || ([.find, .order].contains(card.exercise) && !entries.isEmpty)
         return [RecallAction(title: "Check answer", isPrimary: true, isEnabled: canCheck) { self.check() }, show]
     }
+
+    /// Signed in and online, on a card that is drawn.
+    var offersCheck: Bool { card?.drawingCheck != nil && checker?.isOffered == true }
 
     var markActions: [RecallAction] {
         guard card?.isStructure == false else { return [] }

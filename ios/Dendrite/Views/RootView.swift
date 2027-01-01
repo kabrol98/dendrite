@@ -19,8 +19,9 @@ import SwiftUI
     var exams: ExamPlanModel { plans.exams }
     lazy var practice = PracticeModel(study: study)
     var plan: RecallPlan { plans.recall }
-    lazy var review = RecallSession(.review, study: study, plan: plan)
-    lazy var session = RecallSession(.topic, study: study, plan: plan)
+    lazy var drawings = DrawingChecker(study: study, service: account, network: network)
+    lazy var review = RecallSession(.review, study: study, plan: plan, checker: drawings)
+    lazy var session = RecallSession(.topic, study: study, plan: plan, checker: drawings)
     lazy var topUps = TopUpModel(study: study, practice: practice, account: account)
     lazy var examLog = ExamLogPrompt(study: study, exams: exams)
     lazy var strengths = TopicStrengthModel(study: study, sessions: practice, exams: exams)
