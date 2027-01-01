@@ -358,7 +358,7 @@ struct ReportPage: View {
                 }
                 QuestionNotice(model: model)
                 // After a review, what the week has next comes first.
-                let next = session.topicID == PracticeSession.allTopics ? week?.next : nil
+                let next = next
                 if report.items.isEmpty {
                     Text("Every question from this session is hidden, so there are no results.").card()
                 } else {
@@ -370,7 +370,18 @@ struct ReportPage: View {
                 if next != nil, !report.items.isEmpty { done.buttonStyle(.quiet) } else { done.buttonStyle(.primary) }
             }
         }
-        .keys(KeyAction.go("Done") { model.closeReport() } + [.escape("Done") { model.closeReport() }])
+        .keys(mainKey + [.escape("Done") { model.closeReport() }])
+    }
+
+    /// Only the report of a review across topics leads on to the week.
+    private var next: WeekModel.Row? { model.session?.topicID == PracticeSession.allTopics ? week?.next : nil }
+
+    /// Return does what the main button does.
+    private var mainKey: [KeyAction] {
+        if let week, let next, model.report?.items.isEmpty == false {
+            return KeyAction.go(next.isOpen ? next.title : "Start \(next.title)") { week.open(next.item, navigation) }
+        }
+        return KeyAction.go("Done") { model.closeReport() }
     }
 
     private var done: some View { Button("Done") { model.closeReport() } }
