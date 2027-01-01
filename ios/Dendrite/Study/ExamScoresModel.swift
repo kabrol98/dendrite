@@ -168,6 +168,8 @@ final class ExamScoresModel {
     func draft(_ examID: String) -> ScoreDraft? { drafts[examID] }
     /// Also one that this version can't read, since deleting the exam takes it along.
     func hasDraft(_ examID: String) -> Bool { drafts[examID] != nil || savedDrafts?[examID] != nil }
+    /// False while the drafts could not be read, so there may be some.
+    var hasReadDrafts: Bool { savedDrafts != nil }
     /// An entry for an exam without scores. It goes with the plan, while a change to saved scores stays with them.
     var hasNewDraft: Bool { savedDrafts?.keys.contains { result($0) == nil } ?? false }
 

@@ -206,6 +206,33 @@ import UIKit
         #expect(reopened.scores.scores.results.map(\.id) == [other])
     }
 
+    /// A new plan that couldn't be saved must not cost her what she started, nor a read that failed once her exams.
+    @Test func aNewPlanThatFailsTakesNothingAlong() throws {
+        let (store, study) = try failing(), first = ExamPlanModel(study: study), id = try add(first, "Trial", "2026-12-30")
+        #expect(first.scores.keep(draft("12"), for: id))
+        MistakeEditor(first.mistakes, examID: id, exam: first.exam(id)).draft.note = "New"
+        let saved = try #require(try store.setting(ExamPlanModel.key))
+        func isKept() -> Bool {
+            let plan = ExamPlanModel(study: study)
+            return plan.scores.draft(id) == draft("12") && plan.mistakes.draft(for: id)?.note == "New"
+        }
+        try store.saveSetting(ExamPlanModel.key, Data("damaged".utf8))
+        let damaged = ExamPlanModel(study: study)
+        store.settingsToFail = [ExamPlanModel.key]
+        damaged.startNewPlan()
+        #expect(damaged.isUnreadable && damaged.saveFailed && damaged.scores.draft(id) == draft("12") && isKept())
+        store.settingsToFail = []
+
+        try store.saveSetting(ExamPlanModel.key, saved)
+        store.failsToReadSettings = true
+        let unread = ExamPlanModel(study: study)
+        unread.startNewPlan()
+        #expect(unread.isUnreadable && unread.saveFailed, "nobody can tell if it is damaged")
+        store.failsToReadSettings = false
+        unread.startNewPlan()
+        #expect(!unread.isUnreadable && unread.exams.map(\.name) == ["Trial"] && isKept())
+    }
+
     /// The plan is replaced, and the scores still say which exam they are from.
     @Test func theyOutlastAPlanThatCannotBeRead() throws {
         let id = try add(plan(), "Trial", "2026-12-30", [124])
@@ -490,7 +517,9 @@ import UIKit
         #expect(plan.scores.keep(draft, for: id))
         let window = try window(CGSize(width: width, height: 6000), ScoreSheet(plan: plan, examID: id).environment(Navigation()).dynamicTypeSize(type))
         defer { window.isHidden = true }
-        let shown = controls(in: window)
+        // A navigation stack draws its page a moment later, and later still on a busy machine.
+        var shown = controls(in: window)
+        for _ in 0..<40 where !shown.contains(where: { $0.label == "Delete these scores" }) { shown = controls(in: window) }
         for label in ExamSection.allCases.map({ "\($0.title) score" }) + ReportSubject.allCases.flatMap({ ["\($0.title), number right", "\($0.title), number of questions"] }) {
             #expect(shown.contains { $0.label == label && $0.frame.width >= 60 && $0.frame.height >= 20 }, "\(label)")
         }

@@ -234,9 +234,14 @@ final class ExamPlanModel {
     func dismissGoal(_ goalID: String, in id: String) { editGoal(goalID, in: id) { if $0.check != nil { $0.isDismissed = true } } }
     func bringBackGoals(in id: String) { edit(id) { for index in $0.goals.indices { $0.goals[index].isDismissed = false } } }
 
-    /// Replaces a plan that could not be read. The student has confirmed it.
+    /// Replaces a plan that is damaged. The student has confirmed it. If it can be read after all, it stays.
     func startNewPlan() {
+        guard isUnreadable, study.generation == generation else { return }
+        refresh()
         guard isUnreadable else { return }
+        // While nothing can be read, nobody can tell if the plan is damaged, or which unfinished entries go with it.
+        do { _ = try study.store.setting(Self.key) } catch { return saveFailed = true }
+        guard !mistakes.isUnreadable, scores.hasReadDrafts else { return saveFailed = true }
         isUnreadable = false
         if !commit({ _ in }, always: true) { isUnreadable = true }
     }
@@ -277,11 +282,12 @@ final class ExamPlanModel {
         change(&updated)
         finishGoals(in: &updated)
         setGoals(in: &updated)
-        defer {
+        // Never after a failed save: a damaged plan would then still be there, and the entries for its exams gone.
+        func keepUp() {
             mistakes.keepUp(with: plan.exams)
             scores.keepUp(with: plan.exams)
         }
-        guard always || updated != plan else { return true }
+        guard always || updated != plan else { keepUp(); return true }
         do { try study.store.saveSettings([(Self.key, JSONEncoder().encode(updated))] + others) } catch {
             if reports { saveFailed = true }
             return false
@@ -289,6 +295,7 @@ final class ExamPlanModel {
         plan = updated
         // Before the names are copied below, or that would save what was just deleted again.
         saved()
+        keepUp()
         return true
     }
 

@@ -48,7 +48,11 @@ struct ExamPlanSheet: View {
     private var unreadable: some View {
         Section {
             Text("Your exam plan can’t be read. It may come from a newer version of Dendrite, so check TestFlight for an update. Nothing was changed.")
-            Button("Start a new plan", role: .destructive) { confirmsNewPlan = true }
+            Button("Start a new plan", role: .destructive) {
+                // It may be readable by now, and so may the entries that the question below names.
+                plan.refresh()
+                confirmsNewPlan = plan.isUnreadable
+            }
                 .confirmationDialog("Replace the plan that can’t be read?", isPresented: $confirmsNewPlan, titleVisibility: .visible) {
                     Button("Start a new plan", role: .destructive) { plan.startNewPlan() }
                 } message: { Text(plan.newPlanWarning) }

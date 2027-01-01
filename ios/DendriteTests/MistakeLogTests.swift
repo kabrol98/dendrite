@@ -374,6 +374,7 @@ import Testing
         #expect(damaged.isUnreadable && damaged.mistakes.hasNewDraft, "the exams may still come back")
         try study.store.saveSetting(ExamPlanModel.key, saved)
         #expect(ExamPlanModel(study: study).mistakes.draft(for: exam.id)?.note == "New")
+        try study.store.saveSetting(ExamPlanModel.key, Data("not json".utf8))
         damaged.startNewPlan()
         for mistakes in [damaged.mistakes, MistakeLogModel(study: study)] {
             #expect(!mistakes.hasNewDraft && mistakes.draft(for: exam.id, changing: entry)?.note == "Changed")
