@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.one_group_at_a_time",
+  "section": "CP",
+  "title": "Changing one group on a molecule",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_org_20_3",
+      "title": "Organic Chemistry: 20.3 Biological Acids and the Henderson–Hasselbalch Equation",
+      "url": "https://openstax.org/books/organic-chemistry/pages/20-3-biological-acids-and-the-henderson-hasselbalch-equation"
+    },
+    {
+      "id": "os_org_24_5",
+      "title": "Organic Chemistry: 24.5 Biological Amines and the Henderson–Hasselbalch Equation",
+      "url": "https://openstax.org/books/organic-chemistry/pages/24-5-biological-amines-and-the-henderson-hasselbalch-equation"
+    },
+    {
+      "id": "os_org_2_12",
+      "title": "Organic Chemistry: 2.12 Noncovalent Interactions between Molecules",
+      "url": "https://openstax.org/books/organic-chemistry/pages/2-12-noncovalent-interactions-between-molecules"
+    },
+    {
+      "id": "os_bio_5_2",
+      "title": "Biology 2e: 5.2 Passive Transport",
+      "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
+    },
+    {
+      "id": "os_chem_10_1",
+      "title": "Chemistry 2e: 10.1 Intermolecular Forces",
+      "url": "https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces"
+    },
+    {
+      "id": "os_org_3_1",
+      "title": "Organic Chemistry: 3.1 Functional Groups",
+      "url": "https://openstax.org/books/organic-chemistry/pages/3-1-functional-groups"
+    },
+    {
+      "id": "os_org_18_1",
+      "title": "Organic Chemistry: 18.1 Names and Properties of Ethers",
+      "url": "https://openstax.org/books/organic-chemistry/pages/18-1-names-and-properties-of-ethers"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "How easily a small molecule crosses a membrane depends strongly on its functional groups. To compare them fairly, chemists prepared six compounds with the structure R–X, in which R is always the same hydrocarbon group with a benzene ring at its end, and only X changes."
+    },
+    {
+      "kind": "text",
+      "text": "Two properties were measured at 25 °C. The first is log D, the base-10 logarithm of the concentration in octanol divided by the concentration in water, counting both charged and uncharged forms. Octanol, CH₃(CH₂)₇OH, was saturated with water. Only uncharged forms enter it to any extent. The second is the permeability of an artificial membrane, a thin film of lipids whose interior consists of hydrocarbon chains. Here, too, only uncharged forms cross at a rate that can be measured. Both were measured in a buffer at pH 7.4 (Table 1)."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Properties of compounds R–X at pH 7.4",
+      "columns": [
+        "X",
+        "log D",
+        "Permeability (10⁻⁶ cm/s)"
+      ],
+      "rows": [
+        [
+          "CH₃",
+          "3.6",
+          "800"
+        ],
+        [
+          "OCH₃",
+          "2.6",
+          "600"
+        ],
+        [
+          "OH",
+          "1.9",
+          "300"
+        ],
+        [
+          "CONH₂",
+          "1.2",
+          "8"
+        ],
+        [
+          "COOH",
+          "−0.3",
+          "0.5"
+        ],
+        [
+          "NH₂",
+          "−0.9",
+          "0.3"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The compound with a COOH group has a pKa of 4.7. For the one with an NH₂ group, the pKa of the protonated form is 10.2. The other four compounds neither gain nor lose a proton between pH 2 and pH 12. Measured for the uncharged forms alone, the logarithm of the ratio is 2.4 for the COOH compound and 1.9 for the NH₂ compound."
+    },
+    {
+      "kind": "text",
+      "text": "The authors remark that log D is often used to predict permeability because it is quick to measure. In their set the two agree in rank order, but not in size. They suggest that the numbers of hydrogen bonds a group can donate and accept should be considered as well. They also warn that real cell membranes contain proteins that carry certain molecules across, which an artificial membrane doesn't have, so that a low value in Table 1 doesn't prove that a compound stays out of cells."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.one_group_at_a_time.q1",
+      "topic": "functional_groups",
+      "subtopic": "Charge of acids and amines with pH",
+      "needs_passage": true,
+      "prompt": "The pH of the water is lowered from 7.4 to 5.4. What happens to log D of the COOH compound and of the NH₂ compound?",
+      "options": {
+        "a": "COOH rises to about 2.4, and NH₂ falls to about −2.9",
+        "b": "COOH rises to about 1.6, and NH₂ falls to about −2.9",
+        "c": "COOH rises to about 1.6, and NH₂ rises to about 1.1",
+        "d": "COOH falls to about −2.3, and NH₂ rises to about 1.1"
+      },
+      "key": "b",
+      "hint": "Which form of each compound enters octanol? What does added H⁺ do to the share of that form?",
+      "explanation": "Only uncharged forms enter octanol. Adding H⁺ turns COO⁻ into uncharged COOH, so this compound moves toward its limit of 2.4. At pH 5.4 about one molecule in six is uncharged, and log D is about 1.6. It would reach 2.4 only if every molecule were uncharged. The amine is already almost all NH₃⁺ at pH 7.4, and lowering the pH by two units makes the uncharged share a hundred times smaller, so log D falls by 2, from −0.9 to −2.9.",
+      "sources": [
+        "os_org_20_3",
+        "os_org_24_5"
+      ]
+    },
+    {
+      "id": "cp.p.one_group_at_a_time.q2",
+      "topic": "intermolecular_forces",
+      "subtopic": "Hydrogen bonds lost on entering a membrane",
+      "needs_passage": true,
+      "prompt": "Going from the OH compound to the CONH₂ compound changes D and the permeability by different factors. What best explains this?",
+      "options": {
+        "a": "Octanol can hydrogen-bond to the amide, but the inside of the membrane can't",
+        "b": "Octanol takes up the amide in its charged form, but the membrane takes up only the uncharged form",
+        "c": "The inside of the membrane can hydrogen-bond to the amide, but octanol can't",
+        "d": "The amide is much larger than the alcohol, which slows entry into octanol more than into the membrane"
+      },
+      "key": "a",
+      "hint": "Turn the difference in log D into a factor. Which drop is larger, and what can each medium offer to N–H and C=O groups?",
+      "explanation": "The difference in log D is 0.7, so D falls about fivefold, while permeability falls from 300 to 8, almost fortyfold (Table 1). Leaving water means giving up hydrogen bonds. Octanol has OH groups and dissolved water, so it replaces many of them. The hydrocarbon interior of the membrane offers none, and the amide, with two N–H bonds and a C=O group, loses more there than the alcohol does. If only the membrane could hydrogen-bond, D would fall more than the permeability. The amide carries no charge in this pH range, and its size is close to that of the alcohol.",
+      "sources": [
+        "os_org_2_12",
+        "os_bio_5_2",
+        "os_chem_10_1"
+      ]
+    },
+    {
+      "id": "cp.p.one_group_at_a_time.q3",
+      "topic": "functional_groups",
+      "subtopic": "Isolating the effect of one property",
+      "needs_passage": false,
+      "prompt": "Compounds R–X differ only in the group X, and their permeability is measured at pH 7.4. Which pair of X groups best shows the effect of a hydrogen-bond donor on permeability, with the fewest other changes?",
+      "options": {
+        "a": "OH and OCH₃",
+        "b": "OH and CH₃",
+        "c": "NH₂ and CONH₂",
+        "d": "COOH and CONH₂"
+      },
+      "key": "a",
+      "hint": "Look for two groups that differ in a hydrogen on oxygen or nitrogen but not in charge or in the number of acceptor atoms.",
+      "explanation": "OH and OCH₃ each have one oxygen that can accept hydrogen bonds, and neither is charged at pH 7.4. Only OH can donate one. Permeability doubles from 300 to 600 when the donor is removed (Table 1). CH₃ lacks the oxygen altogether, so that pair changes the acceptor as well. COOH and NH₂ are almost fully charged at pH 7.4, so comparing either with the amide mixes the effect of charge with that of hydrogen bonds.",
+      "sources": [
+        "os_org_3_1",
+        "os_org_18_1",
+        "os_chem_10_1"
+      ]
+    },
+    {
+      "id": "cp.p.one_group_at_a_time.q4",
+      "topic": "acids_and_bases",
+      "subtopic": "Permeability of the uncharged form",
+      "needs_passage": true,
+      "prompt": "The permeability in Table 1 counts all molecules of a compound, charged or not. What is the approximate permeability of the uncharged form of the COOH compound, in the same units? (10 raised to the power 2.7 is about 500.)",
+      "options": {
+        "a": "0.001",
+        "b": "2.5",
+        "c": "250",
+        "d": "2,500"
+      },
+      "key": "c",
+      "hint": "What share of the COOH compound is uncharged at pH 7.4? That share carries all of the traffic.",
+      "explanation": "At pH 7.4, 2.7 units above the pKa of 4.7, there are about 500 ionized molecules for each uncharged one. Only the uncharged one crosses, so the measured 0.5 is about 1/500 of the value for the uncharged form: 0.5 × 500 = 250. This is close to the 300 of the OH compound, which shows that charge, more than the COOH group itself, keeps the compound out. Dividing by 500 instead gives 0.001.",
+      "sources": [
+        "os_org_20_3",
+        "os_bio_5_2"
+      ]
+    }
+  ]
+}

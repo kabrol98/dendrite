@@ -281,7 +281,7 @@ private struct TopicPicker: View {
             ForEach(groups) { group in
                 Section(group.name) {
                     ForEach(group.topics) { topic in
-                        Button { topicID = topic.id; dismiss() } label: { row(topic, showsPlace: isSearching || topic.parentID != nil) }
+                        Button { pick(topic) } label: { row(topic, showsPlace: isSearching || topic.parentID != nil) }
                             .buttonStyle(.plain).accessibilityAddTraits(topicID == topic.id ? .isSelected : [])
                     }
                 }
@@ -291,6 +291,14 @@ private struct TopicPicker: View {
         .searchable(text: $text, isPresented: $isSearchOpen, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search topics")
         .autocorrectionDisabled()
         .navigationTitle("Topic").navigationBarTitleDisplayMode(.inline)
+    }
+
+    /// An open search bar would stay over the form's own buttons, so it closes first.
+    private func pick(_ topic: Syllabus.Entry) {
+        topicID = topic.id
+        guard isSearchOpen else { return dismiss() }
+        isSearchOpen = false
+        Task { dismiss() }
     }
 
     private func row(_ topic: Syllabus.Entry, showsPlace: Bool) -> some View {

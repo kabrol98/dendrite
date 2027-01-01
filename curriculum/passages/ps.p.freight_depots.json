@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.freight_depots",
+  "section": "PS",
+  "title": "Freight Depots and Their Neighborhoods",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_2_3",
+      "title": "Psychology 2e, 2.3 Analyzing Findings",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
+    },
+    {
+      "id": "os_soc_11_3",
+      "title": "Introduction to Sociology 3e, 11.3 Prejudice, Discrimination, and Racism",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/11-3-prejudice-discrimination-and-racism"
+    },
+    {
+      "id": "os_soc_19_3",
+      "title": "Introduction to Sociology 3e, 19.3 Health in the United States",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/19-3-health-in-the-united-states"
+    },
+    {
+      "id": "os_soc_20_3",
+      "title": "Introduction to Sociology 3e, 20.3 The Environment and Society",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/20-3-the-environment-and-society"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Between years 10 and 12 of a long-term study, a region opened 20 large freight depots, each in a different city district. Trucks came and went at all hours. Residents complained that depots had been placed where people were poor. The freight companies replied that the districts had become poor later, because noise and traffic had driven wealthier families away."
+    },
+    {
+      "kind": "text",
+      "text": "Sociologists compared the 20 depot districts with 20 matched districts, which had the same income and rents in year 8 but never received a depot. They also compared them with all the other districts in the region. Figure 1 shows household income in each set of districts as a percentage of the median for the region."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Household income in three sets of districts",
+      "style": "line",
+      "x": {
+        "label": "Year",
+        "unit": "years",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Income, as a share of the regional median",
+        "unit": "%",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Depot districts",
+          "points": [
+            {
+              "x": 0,
+              "y": 84
+            },
+            {
+              "x": 8,
+              "y": 70
+            },
+            {
+              "x": 16,
+              "y": 70
+            },
+            {
+              "x": 24,
+              "y": 71
+            }
+          ]
+        },
+        {
+          "name": "Matched districts",
+          "points": [
+            {
+              "x": 0,
+              "y": 83
+            },
+            {
+              "x": 8,
+              "y": 70
+            },
+            {
+              "x": 16,
+              "y": 69
+            },
+            {
+              "x": 24,
+              "y": 70
+            }
+          ]
+        },
+        {
+          "name": "All other districts",
+          "points": [
+            {
+              "x": 0,
+              "y": 105
+            },
+            {
+              "x": 8,
+              "y": 107
+            },
+            {
+              "x": 16,
+              "y": 107
+            },
+            {
+              "x": 24,
+              "y": 108
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In year 24, the sociologists measured air pollution for the first time. They also collected that year’s hospital records of emergency visits for asthma. Table 1 shows the results. Smoking was equally common in the depot and matched districts."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Air and child health in year 24",
+      "columns": [
+        "Measure",
+        "Depot",
+        "Matched",
+        "All others"
+      ],
+      "rows": [
+        [
+          "Fine particles (µg/m³)",
+          "16",
+          "11",
+          "9"
+        ],
+        [
+          "Asthma visits (per 1,000 children)",
+          "26",
+          "20",
+          "11"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Planning files showed that 44 sites had been proposed. Engineers had rated all of them as equally suitable, and the land cost about the same at each. Of the 20 proposed sites in high-income districts, none was built on. Residents there had hired lawyers, and several sat on the planning board. Of the 24 proposed sites in low-income districts, 20 were built on. Few residents of these districts had heard about the plans before work began, because notices had been sent only to property owners and most residents rented. The depots created about 3,000 jobs, and residents of the depot districts held 8% of them."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.freight_depots.q1",
+      "topic": "spatial_inequality",
+      "subtopic": "Which came first, poverty or the hazard",
+      "needs_passage": true,
+      "prompt": "The residents and the companies disagree about the order of events. What does Figure 1 show about the income of depot districts?",
+      "options": {
+        "a": "It was low before the depots opened and then fell further",
+        "b": "It was near the regional median until the depots opened",
+        "c": "It began to fall at about the time that the depots opened",
+        "d": "It was low before the depots opened and then changed little"
+      },
+      "key": "d",
+      "hint": "Find years 10 to 12 on the figure. Did the line move before or after them?",
+      "explanation": "Income in depot districts fell from 84% to 70% of the regional median by year 8, before any depot opened. It was 70% in year 16 and 71% in year 24, close to the matched districts. The districts were already poor before the depots opened, as the residents say. The figure shows no lasting decline after opening.",
+      "sources": [
+        "os_soc_20_3"
+      ]
+    },
+    {
+      "id": "ps.p.freight_depots.q2",
+      "topic": "health_inequality",
+      "subtopic": "Separating income from exposure",
+      "needs_passage": true,
+      "prompt": "For every 1,000 children, how many of the emergency visits for asthma in Table 1 are beyond the number seen in districts with similar income but no depot?",
+      "options": {
+        "a": "5",
+        "b": "6",
+        "c": "9",
+        "d": "15"
+      },
+      "key": "b",
+      "hint": "Which two columns differ in depots but hardly differ in income?",
+      "explanation": "The matched districts had the same income in year 8 and nearly the same in year 24, but no depot. They had 20 visits per 1,000 children, and the depot districts had 26, which is 6 more. Subtracting the figure for all other districts gives 15, but those districts were also much richer. The gap of 9 is between matched and other districts, and 5 is the difference in particles. The extra 6 visits go along with the depots, but the table alone doesn’t prove that the depots caused them.",
+      "sources": [
+        "os_soc_19_3"
+      ]
+    },
+    {
+      "id": "ps.p.freight_depots.q3",
+      "topic": "spatial_inequality",
+      "subtopic": "Power over where hazards go",
+      "needs_passage": true,
+      "prompt": "Which explanation for the location of the depots do the planning files support best?",
+      "options": {
+        "a": "Residents of low-income districts wanted depots because of the jobs",
+        "b": "Engineers judged sites in low-income districts to be more suitable",
+        "c": "Districts differed in their power to learn about a plan and oppose it",
+        "d": "Land in low-income districts cost the companies much less to buy"
+      },
+      "key": "c",
+      "hint": "Cross out each explanation that the files say was equal across sites.",
+      "explanation": "Engineers rated sites equally suitable and prices were similar. Yet 0 of 20 high-income sites and 20 of 24 low-income sites were used. Residents of wealthy districts had lawyers and seats on the board. Few residents of poorer districts even knew of the plans before work began. The files give no evidence that demand for jobs drove the choice.",
+      "sources": [
+        "os_soc_20_3"
+      ]
+    },
+    {
+      "id": "ps.p.freight_depots.q4",
+      "topic": "spatial_inequality",
+      "subtopic": "Ruling out other explanations",
+      "needs_passage": true,
+      "prompt": "In Table 1, emergency visits for asthma were more common in depot districts than in matched ones. Which explanation other than the depots does the study leave open?",
+      "options": {
+        "a": "The air may have been just as polluted in the matched districts",
+        "b": "Asthma may already have been more common in the depot districts",
+        "c": "Adults in the depot districts may have been more likely to smoke",
+        "d": "The depot districts may have had lower incomes in year 8"
+      },
+      "key": "b",
+      "hint": "For each explanation, look for a measurement that deals with it, and note the year in which it was made.",
+      "explanation": "Air and health were measured only in year 24, long after the depots opened in years 10 to 12. So the districts could have differed in asthma beforehand. They did not differ in income in year 8, because they had been matched on it. Smoking was equally common in both sets. The air was not equally polluted: fine particles were at 16 µg/m³ in depot districts and 11 in matched ones.",
+      "sources": [
+        "os_psy_2_3"
+      ]
+    },
+    {
+      "id": "ps.p.freight_depots.q5",
+      "topic": "spatial_inequality",
+      "subtopic": "Neutral rules with unequal effects",
+      "needs_passage": false,
+      "prompt": "A city announces plans for a waste plant only in letters to property owners. Nobody intends to keep tenants uninformed. Why might a sociologist still see this rule as a source of spatial inequality?",
+      "options": {
+        "a": "It gives a say to areas where people own homes, which tend to be wealthier",
+        "b": "It affects every area in the same way, so each has an equal chance to object",
+        "c": "It shows that the officials who wrote the rule are prejudiced against tenants",
+        "d": "It lowers the income of tenants, who then have to move to cheaper areas"
+      },
+      "key": "a",
+      "hint": "Think about who receives the letters and where those people tend to live.",
+      "explanation": "A rule can have unequal effects without unequal treatment in mind. Owners are more common in wealthier areas, so those areas hear of plans and can object, and hazards drift toward places where most people rent. The rule says nothing about the officials’ attitudes. It reads the same everywhere, but it doesn’t work the same everywhere.",
+      "sources": [
+        "os_soc_11_3"
+      ]
+    }
+  ]
+}

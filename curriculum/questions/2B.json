@@ -461,7 +461,7 @@
       "subtopic": "Plasmids",
       "prompt": "A resistant strain is grown for many generations without antibiotic. Most cells become sensitive, but they still grow well and their chromosome is unchanged. What is the best explanation?",
       "options": {
-        "a": "The resistance gene was on the chromosome and was switched off",
+        "a": "The resistance gene was deleted from the chromosome",
         "b": "The resistance gene was needed for growth without the drug",
         "c": "The resistance gene was on a plasmid that many cells lost",
         "d": "The resistance gene was destroyed by the missing antibiotic"
@@ -569,7 +569,7 @@
       "id": "2b.q.enzyme_test_on_agent",
       "topic": "viruses",
       "subtopic": "Prions",
-      "prompt": "An agent that causes brain disease can be passed between animals. It stays infectious after its DNA and RNA are destroyed, but not after its proteins are destroyed. How does it most likely spread through the brain?",
+      "prompt": "An agent that causes brain disease can be passed between animals. A sample stays infectious after enzymes destroy all DNA and RNA in it, but loses infectivity when proteins are destroyed. How does it most likely spread through the brain?",
       "options": {
         "a": "It uses the cell's ribosomes to translate its genes",
         "b": "It inserts its genes into the chromosomes of brain cells",
@@ -704,7 +704,7 @@
       },
       "key": "c",
       "hint": "Both cells were enlarged by the same amount. What does 1 mm on the print stand for?",
-      "explanation": "On this print, 4 mm stands for 8 µm, so 1 mm stands for 2 µm. The white blood cell is 7 × 2 = 14 µm wide. The print is enlarged 500 times. Adding the 3 mm difference to 8 µm gives 11 µm, but enlarging multiplies sizes and doesn't add to them.",
+      "explanation": "On this print, 4 mm stands for 8 µm, so 1 mm stands for 2 µm. The white blood cell is 7 × 2 = 14 µm wide. The print is enlarged 500 times. Ignoring units and adding 3 to 8 gives the mistaken answer of 11 µm, but enlarging multiplies sizes and doesn't add to them.",
       "sources": [
         "os_bio_4_1"
       ]
@@ -822,7 +822,7 @@
       "id": "2b.q.protein_within_seconds",
       "topic": "prokaryotic_cells",
       "subtopic": "Life without a nucleus",
-      "prompt": "A new gene is switched on in a bacterium and in a yeast cell. In the bacterium, ribosomes are making the protein before the end of the mRNA has been copied from the DNA. In yeast, which is a eukaryote, this doesn't happen. What best explains the difference?",
+      "prompt": "A new gene is switched on in a bacterium and in a yeast cell. In the bacterium, ribosomes are making the protein before transcription of the gene is complete. In yeast, which is a eukaryote, this doesn't happen. What best explains the difference?",
       "options": {
         "a": "Bacterial genes are made of RNA, so ribosomes read them directly",
         "b": "Yeast has no ribosomes of its own, so it has to wait for new ones to form",
@@ -904,7 +904,7 @@
       },
       "key": "b",
       "hint": "What would switching allow a cell to do that it couldn't do otherwise?",
-      "explanation": "Species 2 grows with or without oxygen, so it must have a way to make ATP in each case. It grows best at the top because aerobic respiration yields more ATP than fermentation. Species 3 needs oxygen. Species 1 can't live where oxygen is present.",
+      "explanation": "Species 2 grows with or without oxygen, so it must have a way to make ATP in each case. It grows best at the top because aerobic respiration yields more ATP than fermentation. Species 3 needs oxygen. Species 1 grows only where oxygen is absent in this gel.",
       "sources": [
         "os_bio_7_5"
       ]
@@ -1373,7 +1373,7 @@
       },
       "key": "c",
       "hint": "Find the number of doublings in each place. The bacteria in the fridge start from the number left by the first stage.",
-      "explanation": "Three hours outside gives 6 doublings, and 2⁶ = 64, so there are 64,000 cells. Ten hours in the fridge gives 2 more doublings, and 2² = 4, so there are 64,000 × 4 = 256,000. Adding 64 and 4 gives 68,000, but each stage multiplies what the last one left. The fridge slows the cells without stopping them or removing those already there.",
+      "explanation": "Three hours outside gives 6 doublings, and 2⁶ = 64, so there are 64,000 cells. Ten hours in the fridge gives 2 more doublings, and 2² = 4, so there are 64,000 × 4 = 256,000. Multiplying 1,000 by the sum of 64 and 4 gives 68,000, but each stage multiplies what the last one left. The fridge slows the cells without stopping them or removing those already there.",
       "sources": [
         "os_bio_10_5",
         "os_bio_22_2"
@@ -1584,7 +1584,7 @@
         "d": "Strain 1 by mutations, and strain 2 by swapping a segment with a bird virus"
       },
       "key": "d",
-      "hint": "Look at the whole genome of each strain. Which pattern would copying errors make, and which would a mixed infection make?",
+      "hint": "Compare the surface protein with the other proteins in each strain. Which pattern would copying errors make, and which would a mixed infection make?",
       "explanation": "Copying errors change a few positions at a time, which fits strain 1. In strain 2, one whole protein is replaced by a bird version while the rest is nearly unchanged. That fits a cell infected by both viruses, where a new virus picked up one segment from the bird strain. Hundreds of separate mutations in one gene would be very unlikely to end up matching a bird virus.",
       "sources": [
         "os_bio_21_3",

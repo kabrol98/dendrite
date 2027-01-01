@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.river_radios",
+  "section": "PS",
+  "title": "Radios on a Working River",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_2_3",
+      "title": "Psychology 2e, 2.3 Analyzing Findings",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
+    },
+    {
+      "id": "os_soc_21_3",
+      "title": "Social Change",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/21-3-social-change"
+    },
+    {
+      "id": "os_soc_3_1",
+      "title": "Introduction to Sociology 3e, 3.1 What Is Culture?",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/3-1-what-is-culture"
+    },
+    {
+      "id": "os_soc_3_3",
+      "title": "Introduction to Sociology 3e, 3.3 High, Low, Pop, Sub, Counter-culture and Cultural Change",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/3-3-high-low-pop-sub-counter-culture-and-cultural-change"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "River pilots guide cargo ships past sandbanks and bridges. Sociologists followed the 60 pilots at each of two ports, A and B, for 16 years after the first marine radios went on sale. Every four years they counted the pilots whose boats carried a radio. They also asked, in an anonymous questionnaire, whether a pilot who nearly hits another boat must always tell the other pilots. Figure 1 shows the share with a radio and the share who agreed with this norm."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Radios and support for the reporting norm at two ports",
+      "style": "line",
+      "x": {
+        "label": "Years since radios went on sale",
+        "unit": "years",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Share of pilots",
+        "unit": "%",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "A, has radio",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 4,
+              "y": 60
+            },
+            {
+              "x": 8,
+              "y": 90
+            },
+            {
+              "x": 12,
+              "y": 95
+            },
+            {
+              "x": 16,
+              "y": 100
+            }
+          ]
+        },
+        {
+          "name": "A, holds norm",
+          "points": [
+            {
+              "x": 0,
+              "y": 10
+            },
+            {
+              "x": 4,
+              "y": 15
+            },
+            {
+              "x": 8,
+              "y": 25
+            },
+            {
+              "x": 12,
+              "y": 55
+            },
+            {
+              "x": 16,
+              "y": 85
+            }
+          ]
+        },
+        {
+          "name": "B, has radio",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 4,
+              "y": 10
+            },
+            {
+              "x": 8,
+              "y": 20
+            },
+            {
+              "x": 12,
+              "y": 60
+            },
+            {
+              "x": 16,
+              "y": 90
+            }
+          ]
+        },
+        {
+          "name": "B, holds norm",
+          "points": [
+            {
+              "x": 0,
+              "y": 70
+            },
+            {
+              "x": 4,
+              "y": 75
+            },
+            {
+              "x": 8,
+              "y": 75
+            },
+            {
+              "x": 12,
+              "y": 80
+            },
+            {
+              "x": 16,
+              "y": 85
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The ports had different histories. At port A, the harbor office paid for the radios. Pilots there had long felt that talking about a near collision was either boasting or blaming. At port B, pilots had to buy their own radios. For decades they had pinned notes about near collisions to a board on the dock. In year 9, senior pilots at port A began to hold a weekly breakfast at which they described their own mistakes on the river. Port B had nothing like it, and neither port ever made a rule about reporting."
+    },
+    {
+      "kind": "text",
+      "text": "The pilots at both ports had much in common. They used slang that other townspeople did not follow, wore a knotted cord on the wrist and never whistled on deck. They also obeyed the harbor laws, voted in local elections and sent their children to the same schools as everyone else. Twelve of the 60 pilots at port A, who called themselves the Quiet Hands throughout the 16 years, were different. They rejected licenses, inspections and the authority of the harbor office, and trained apprentices in secret. They said that the town should be run without any offices at all."
+    },
+    {
+      "kind": "text",
+      "text": "Early in the study, one of the sociologists wrote in her notes: “Where I come from, we whistle as we please. This ban is a backward superstition, and they should drop it.” A newspaper reporter asked the pilots what the ban did for them. They explained that a whistle in fog could be taken for a signal from another boat."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.river_radios.q1",
+      "topic": "culture",
+      "subtopic": "Cultural lag",
+      "needs_passage": true,
+      "prompt": "Suppose that cultural lag is measured as the share of pilots with a radio minus the share who hold the norm. In which year shown in Figure 1 was the lag at port A greatest?",
+      "options": {
+        "a": "Year 4",
+        "b": "Year 8",
+        "c": "Year 12",
+        "d": "Year 16"
+      },
+      "key": "b",
+      "hint": "Work out the gap between the two lines for port A at each year.",
+      "explanation": "Cultural lag is the delay between a change in material culture and the change in norms that goes with it. At port A the gap was 60 − 15 = 45 points in year 4, 90 − 25 = 65 in year 8, 95 − 55 = 40 in year 12 and 100 − 85 = 15 in year 16. Every boat had a radio by year 16, but the norm had nearly caught up by then.",
+      "sources": [
+        "os_soc_21_3"
+      ]
+    },
+    {
+      "id": "ps.p.river_radios.q2",
+      "topic": "culture",
+      "subtopic": "Material and nonmaterial culture",
+      "needs_passage": true,
+      "prompt": "Someone claims that a norm about sharing warnings can become common only after most pilots have radios. How do the results at port B bear on this claim?",
+      "options": {
+        "a": "They support it, because the norm spread there only after most boats had radios",
+        "b": "They leave it open, because too few pilots there ever bought a radio to judge",
+        "c": "They support it, because the norm and the radios both became more common there",
+        "d": "They count against it, because the norm was common there before the radios were"
+      },
+      "key": "d",
+      "hint": "The claim is about order. Which of the two lines for port B was high first?",
+      "explanation": "In year 0 no pilot at port B had a radio, yet 70% already held the norm. They had long shared warnings on a board at the dock. So the norm was common before the radios were, and radios can’t have been required for it. Both lines did rise later, but a shared rise doesn’t show that the radios had to come first. By year 16, 90% had a radio, so there were enough to judge.",
+      "sources": [
+        "os_soc_3_1"
+      ]
+    },
+    {
+      "id": "ps.p.river_radios.q3",
+      "topic": "culture",
+      "subtopic": "Explaining cultural change",
+      "needs_passage": true,
+      "prompt": "Which explanation fits best with the timing of the rise in the norm at port A between years 8 and 12?",
+      "options": {
+        "a": "Most of the boats at the port gained a radio in that period",
+        "b": "Respected pilots had begun to speak openly about their errors",
+        "c": "Notes about near collisions had long been pinned to a board",
+        "d": "The harbor office had begun to require reports of near collisions"
+      },
+      "key": "b",
+      "hint": "What changed a great deal in those years, and what had already changed before them?",
+      "explanation": "Support rose from 25% in year 8 to 55% in year 12. Senior pilots began the breakfasts in year 9, within that interval. Radio use was already 90% in year 8 and rose only to 95% by year 12. Neither port required reporting, and the board was at B. The breakfasts fit best, though the exact timing and cause of the rise are unknown.",
+      "sources": [
+        "os_psy_2_3"
+      ]
+    },
+    {
+      "id": "ps.p.river_radios.q4",
+      "topic": "culture",
+      "subtopic": "Countercultures and the wider culture",
+      "needs_passage": true,
+      "prompt": "The sociologists counted the Quiet Hands among the 60 pilots at port A. What must be true of the twelve Quiet Hands in year 16?",
+      "options": {
+        "a": "All of them had a radio, and at least three of them held the reporting norm",
+        "b": "All of them had a radio, and none of them held the reporting norm",
+        "c": "At least three of them had a radio, and all of them held the reporting norm",
+        "d": "None of them had a radio, and at least three of them held the reporting norm"
+      },
+      "key": "a",
+      "hint": "Turn the two percentages for port A in year 16 into numbers of pilots. How many pilots are left over?",
+      "explanation": "In year 16, 100% of the pilots at port A had a radio, so all twelve Quiet Hands did. The norm was held by 85% of 60, or 51 pilots, which leaves 9 who did not hold it. Even if all 9 were Quiet Hands, the other 3 held it. A counterculture rejects central rules of the larger society, here those of licenses and public offices, but it can still share tools and some norms with the people around it.",
+      "sources": [
+        "os_soc_3_3"
+      ]
+    },
+    {
+      "id": "ps.p.river_radios.q5",
+      "topic": "culture",
+      "subtopic": "Ethnocentrism and cultural relativism",
+      "needs_passage": true,
+      "prompt": "Which terms best describe how the sociologist, in her early notes, and the reporter approached the ban on whistling?",
+      "options": {
+        "a": "Cultural relativism for both the sociologist and the reporter",
+        "b": "Ethnocentrism for both the sociologist and the reporter",
+        "c": "Ethnocentrism for the sociologist and cultural relativism for the reporter",
+        "d": "Cultural relativism for the sociologist and ethnocentrism for the reporter"
+      },
+      "key": "c",
+      "hint": "Look at whose standards each of them used, not at their professions.",
+      "explanation": "In her notes, the sociologist judged the custom by what people do where she comes from, which is ethnocentrism. The reporter asked what the custom meant to those who follow it, which is cultural relativism. It is tempting to expect the reverse, since sociologists are trained to avoid such judgments, but the terms describe an approach and not a job.",
+      "sources": [
+        "os_soc_3_1"
+      ]
+    }
+  ]
+}

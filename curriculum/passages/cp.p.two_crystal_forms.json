@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.two_crystal_forms",
+  "section": "CP",
+  "title": "Dissolving two crystal forms of one compound",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_chem_11_3",
+      "title": "Chemistry 2e: 11.3 Solubility",
+      "url": "https://openstax.org/books/chemistry-2e/pages/11-3-solubility"
+    },
+    {
+      "id": "os_chem_3_3",
+      "title": "Chemistry 2e: 3.3 Molarity",
+      "url": "https://openstax.org/books/chemistry-2e/pages/3-3-molarity"
+    },
+    {
+      "id": "os_chem_11_1",
+      "title": "Chemistry 2e: 11.1 The Dissolution Process",
+      "url": "https://openstax.org/books/chemistry-2e/pages/11-1-the-dissolution-process"
+    },
+    {
+      "id": "os_chem_13_3",
+      "title": "Chemistry 2e: 13.3 Shifting Equilibria: Le Châtelier’s Principle",
+      "url": "https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle"
+    },
+    {
+      "id": "os_chem_15_1",
+      "title": "Chemistry 2e: 15.1 Precipitation and Dissolution",
+      "url": "https://openstax.org/books/chemistry-2e/pages/15-1-precipitation-and-dissolution"
+    },
+    {
+      "id": "os_chem_16_4",
+      "title": "Chemistry 2e: 16.4 Free Energy",
+      "url": "https://openstax.org/books/chemistry-2e/pages/16-4-free-energy"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "The same molecule can sometimes pack into crystals in more than one way. Compound X, which has a molar mass of 300 g/mol and no acidic or basic groups, was obtained in two crystal forms, called form 1 and form 2. Once dissolved, the molecules are identical whichever form they came from."
+    },
+    {
+      "kind": "text",
+      "text": "An excess of each form was stirred in its own flask of water at 25 °C. Samples were taken over 24 hours and passed through a fine filter, and the concentration of dissolved X was measured (Figure 1). Solid remained in both flasks throughout. X-ray diffraction was used to identify the crystals. At 4 hours the solid in the second flask was still almost all form 2. At 24 hours both flasks contained only form 1."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Dissolved X in flasks that started with an excess of each form",
+      "style": "line",
+      "x": {
+        "label": "Time",
+        "unit": "h",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Dissolved X",
+        "unit": "mM",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Form 1 added",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 1,
+              "y": 1.0
+            },
+            {
+              "x": 2,
+              "y": 1.6
+            },
+            {
+              "x": 4,
+              "y": 2.0
+            },
+            {
+              "x": 8,
+              "y": 2.0
+            },
+            {
+              "x": 16,
+              "y": 2.0
+            },
+            {
+              "x": 24,
+              "y": 2.0
+            }
+          ]
+        },
+        {
+          "name": "Form 2 added",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 1,
+              "y": 4.4
+            },
+            {
+              "x": 2,
+              "y": 5.0
+            },
+            {
+              "x": 4,
+              "y": 5.0
+            },
+            {
+              "x": 8,
+              "y": 4.2
+            },
+            {
+              "x": 16,
+              "y": 2.4
+            },
+            {
+              "x": 24,
+              "y": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In a repeat of the second flask, a few small crystals of form 1 were added at 2 hours. The concentration then fell to 2.0 mM within 40 minutes. Without them, the fall started at a different time in each of five repeats, between 4 and 9 hours."
+    },
+    {
+      "kind": "text",
+      "text": "Form 1 was also stirred to equilibrium at other temperatures. Its solubility was 1.4 mM at 15 °C and 2.8 mM at 35 °C."
+    },
+    {
+      "kind": "text",
+      "text": "The authors concluded that form 1 is the more stable of the two at 25 °C. They were careful not to extend this to other temperatures, because the order of stability of two crystal forms can reverse on heating. For a compound given by mouth, the less stable form has an attraction and a risk: more of it dissolves at first, but the gain lasts only until crystals of the other form appear."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.two_crystal_forms.q1",
+      "topic": "solubility",
+      "subtopic": "Saturated or supersaturated",
+      "needs_passage": true,
+      "prompt": "How is the solution in the second flask at 4 hours best described?",
+      "options": {
+        "a": "Saturated with respect to form 2 and supersaturated with respect to form 1",
+        "b": "Saturated with respect to both forms, because solid remains in the flask",
+        "c": "Supersaturated with respect to both forms, because its concentration later falls",
+        "d": "Supersaturated with respect to form 2 and saturated with respect to form 1"
+      },
+      "key": "a",
+      "hint": "Compare the concentration at 4 hours with the level at which each form stops dissolving.",
+      "explanation": "In Figure 1 the second flask holds steady at 5.0 mM between 2 and 4 hours while form 2 is still present, so form 2 has reached its own limit. Form 1 is in equilibrium at only 2.0 mM, and 5.0 mM is well above that. The concentration falls later because form 1 starts to crystallize, not because the solution holds more than form 2 allows.",
+      "sources": [
+        "os_chem_11_3"
+      ]
+    },
+    {
+      "id": "cp.p.two_crystal_forms.q2",
+      "topic": "solubility",
+      "subtopic": "Volume needed to dissolve a mass",
+      "needs_passage": true,
+      "prompt": "What is the smallest volume of water at 25 °C that can hold 30 mg of X in solution at equilibrium, however long it is stored?",
+      "options": {
+        "a": "7 mL",
+        "b": "20 mL",
+        "c": "50 mL",
+        "d": "150 mL"
+      },
+      "key": "c",
+      "hint": "Turn the mass into moles. Which of the two crystal forms sets the limit in the long run?",
+      "explanation": "Thirty milligrams is 30 ÷ 300 = 0.10 mmol. In the long run form 1 sets the limit, at 2.0 mM (Figure 1), so the volume is 0.10 mmol ÷ 2.0 mmol/L = 0.050 L, or 50 mL. Using 5.0 mM gives 20 mL, but that solution would be supersaturated and would in time deposit form 1.",
+      "sources": [
+        "os_chem_11_3",
+        "os_chem_3_3"
+      ]
+    },
+    {
+      "id": "cp.p.two_crystal_forms.q3",
+      "topic": "thermodynamics",
+      "subtopic": "Heat of solution and attractions",
+      "needs_passage": true,
+      "prompt": "What do the measurements at 15, 25 and 35 °C suggest about dissolving form 1 in water?",
+      "options": {
+        "a": "The energies can't be compared, because warming speeds up dissolving whichever one is larger",
+        "b": "Separating X and making room in the water takes more energy than attractions between X and water release",
+        "c": "The two energies are equal, and X dissolves only because the molecules become more spread out",
+        "d": "Attractions between X and water release more energy than separating X and making room in the water takes"
+      },
+      "key": "b",
+      "hint": "Is heat on the side of the crystal or of the solution? How does an equilibrium respond when heat is added?",
+      "explanation": "Solubility rises from 1.4 to 2.0 to 2.8 mM with temperature, so warming shifts the equilibrium toward the solution, and dissolving must absorb heat. That happens when pulling the crystal and the water apart costs more than the new attractions repay. These are equilibrium values, so the speed of dissolving doesn't affect them. If dissolving released heat, solubility would fall on warming.",
+      "sources": [
+        "os_chem_11_1",
+        "os_chem_13_3"
+      ]
+    },
+    {
+      "id": "cp.p.two_crystal_forms.q4",
+      "topic": "solubility",
+      "subtopic": "Common ion and a chloride salt",
+      "needs_passage": false,
+      "prompt": "A different compound is sold as its chloride salt, BH⁺Cl⁻, which has a Ksp of 4.0 × 10⁻⁴. Its solubility in pure water is 20 mM. What is its approximate solubility in 0.10 M NaCl? (Assume that BH⁺ stays protonated.)",
+      "options": {
+        "a": "0.4 mM",
+        "b": "4 mM",
+        "c": "20 mM",
+        "d": "120 mM"
+      },
+      "key": "b",
+      "hint": "Which ion is already in the solution before any salt dissolves?",
+      "explanation": "The product [BH⁺][Cl⁻] has to equal 4.0 × 10⁻⁴. With chloride already near 0.10 M, [BH⁺] is about 4.0 × 10⁻⁴ ÷ 0.10 = 4 × 10⁻³ M, or 4 mM. The chloride that comes from the salt itself adds only about 4 mM to the 100 mM present, so leaving it out is reasonable. In pure water both ions come from the salt and the solubility is the square root of Ksp, 20 mM.",
+      "sources": [
+        "os_chem_15_1"
+      ]
+    },
+    {
+      "id": "cp.p.two_crystal_forms.q5",
+      "topic": "chemical_equilibrium",
+      "subtopic": "Which form is more stable",
+      "needs_passage": true,
+      "prompt": "Which result would show that the order of stability has reversed at 60 °C?",
+      "options": {
+        "a": "At 60 °C, the equilibrium solubilities of both forms are higher than at 25 °C",
+        "b": "At 60 °C, form 2 reaches a steady concentration sooner than form 1 does",
+        "c": "At 60 °C, form 2 gives a higher concentration in the first hour than form 1 does",
+        "d": "At 60 °C, the equilibrium solubility of form 2 is lower than that of form 1"
+      },
+      "key": "d",
+      "hint": "At 25 °C, which form is more stable, and how do the two steady concentrations compare?",
+      "explanation": "The more stable crystal holds its molecules at the lower free energy, so it is in equilibrium with a lower concentration. At 25 °C this is form 1, with 2.0 mM against 5.0 mM (Figure 1). A reversal would make form 2 the less soluble one. How fast a form dissolves depends on particle size and stirring as well, so early concentrations don't settle it. Higher solubility of both forms says nothing about their order.",
+      "sources": [
+        "os_chem_11_3",
+        "os_chem_16_4"
+      ]
+    }
+  ]
+}

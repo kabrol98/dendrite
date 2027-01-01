@@ -49,7 +49,7 @@
       "id": "5c.q.last_off_the_column",
       "topic": "separations",
       "subtopic": "Chromatography",
-      "prompt": "Three compounds are carried through a chromatography column by the same solvent. Compound Y comes out last. What does this suggest about Y?",
+      "prompt": "Three compounds are carried through an adsorption chromatography column, such as silica gel, by the same solvent. Compound Y comes out last. What does this suggest about Y?",
       "options": {
         "a": "It holds most strongly to the material packed in the column",
         "b": "It dissolves most readily in the moving solvent",
@@ -167,7 +167,7 @@
       },
       "key": "b",
       "hint": "What form is the amine in now, and what has to change before it prefers ether to water?",
-      "explanation": "In HCl the amine is a charged salt, which stays in the water however much ether is added. NaOH takes the extra proton away, and the neutral amine then moves into the ether. More HCl would only keep it charged. Diluting the layer doesn't remove the charge.",
+      "explanation": "In dilute HCl most of the amine is protonated and strongly favors water, so ether alone extracts little. NaOH takes the extra proton away, and the neutral amine then moves into the ether. More HCl would only keep it charged. Diluting the layer doesn't remove the charge.",
       "sources": [
         "os_org_24_3"
       ]
@@ -302,7 +302,7 @@
       "id": "5c.q.two_acids_two_washes",
       "topic": "separations",
       "subtopic": "Extraction with acid and base",
-      "prompt": "Ether holds a carboxylic acid with a pKa of 4.5 and a phenol with a pKa of 10. Uncharged, both strongly favor ether, and their ions strongly favor water. How can they be separated from each other by shaking?",
+      "prompt": "Ether holds a carboxylic acid with a pKa of 4.5 and a phenol with a pKa of 10. Uncharged, both strongly favor ether, and their ions strongly favor water. How can they be separated by shaking the ether with buffered water?",
       "options": {
         "a": "With water at pH 12 first, which takes out the phenol only",
         "b": "With water at pH 2 first, which takes out the carboxylic acid only",

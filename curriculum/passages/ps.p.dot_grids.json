@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.dot_grids",
+  "section": "PS",
+  "title": "Seeing Rows or Columns in Dot Grids",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_5_6",
+      "title": "Gestalt Principles of Perception, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/5-6-gestalt-principles-of-perception"
+    },
+    {
+      "id": "os_psy_5_1",
+      "title": "Sensation versus Perception, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A grid of evenly spaced marks can be seen as a set of rows or as a set of columns. Researchers used this fact to measure how strongly two features of a picture, spacing and shape, lead people to group its parts."
+    },
+    {
+      "kind": "text",
+      "text": "Fifty adults saw hundreds of small grids, each for half a second, and said whether the marks seemed to form rows or columns. The gap between neighboring marks within a column was always 12 mm. The gap between neighboring marks within a row was 8, 10, 12, 14 or 16 mm. There were two kinds of grid. In plain grids, all of the marks were circles. In mixed grids, a row of circles alternated with a row of squares, so that all of the marks in any one row had the same shape. The two kinds were shown in random order, and the marks were equally large and equally dark. Figure 1 shows how often people answered “columns.”"
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Share of “columns” answers for each gap between marks in a row. The gap within a column was always 12 mm.",
+      "style": "line",
+      "x": {
+        "label": "Gap within a row",
+        "unit": "mm",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "“Columns” answers",
+        "unit": "%",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Plain grids",
+          "points": [
+            {
+              "x": 8,
+              "y": 10
+            },
+            {
+              "x": 10,
+              "y": 25
+            },
+            {
+              "x": 12,
+              "y": 50
+            },
+            {
+              "x": 14,
+              "y": 80
+            },
+            {
+              "x": 16,
+              "y": 95
+            }
+          ]
+        },
+        {
+          "name": "Mixed grids",
+          "points": [
+            {
+              "x": 8,
+              "y": 5
+            },
+            {
+              "x": 10,
+              "y": 10
+            },
+            {
+              "x": 12,
+              "y": 25
+            },
+            {
+              "x": 14,
+              "y": 50
+            },
+            {
+              "x": 16,
+              "y": 80
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In a second session, 80 new people saw only plain grids, with gaps of 8, 12 or 16 mm within a row. Before they began, half of them, chosen by chance, were told that the pictures were maps of orchards in which the trees had been planted in rows. The others were told only that the pictures were grids of marks. With a gap of 8 mm within a row, both groups answered “columns” 10% of the time. With a gap of 16 mm, both did so 95% of the time. With a gap of 12 mm, the group that had heard about orchards answered “columns” 30% of the time, and the other group did so 50% of the time."
+    },
+    {
+      "kind": "text",
+      "text": "One reviewer of the study praised the first session but questioned the second. The reviewer wrote that the instructions might have altered what people said about the grids while leaving what they saw unchanged."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.dot_grids.q1",
+      "topic": "perception",
+      "subtopic": "Gestalt grouping by similarity",
+      "needs_passage": true,
+      "prompt": "How much wider than the gap within a column did the gap within a row have to be to balance the effect of shape in mixed grids?",
+      "options": {
+        "a": "0 mm",
+        "b": "2 mm",
+        "c": "4 mm",
+        "d": "8 mm"
+      },
+      "key": "b",
+      "hint": "Find where people were equally likely to see rows and columns in mixed grids.",
+      "explanation": "Rows and columns are balanced where “columns” answers reach 50%. In mixed grids, that happens with a gap of 14 mm within a row, which is 2 mm wider than the 12 mm gap within a column. Matching shapes pulled the marks into rows, so the marks in a row had to be farther apart to cancel that pull. A difference of 0 mm is the balance point for plain grids, and 4 mm already gave 80% “columns.”",
+      "sources": [
+        "os_psy_5_6"
+      ]
+    },
+    {
+      "id": "ps.p.dot_grids.q2",
+      "topic": "perception",
+      "subtopic": "Combining grouping principles",
+      "needs_passage": true,
+      "prompt": "Suppose that a column of circles alternated with a column of squares, and that shape had as strong an effect as it did in the study. About how often would people answer “columns” with a gap of 10 mm within a row?",
+      "options": {
+        "a": "10%",
+        "b": "25%",
+        "c": "50%",
+        "d": "80%"
+      },
+      "key": "c",
+      "hint": "Which way would shape pull now, and how far did it shift the curve before?",
+      "explanation": "Marks in a column would now match, so shape would favor columns. In the study, shape shifted the curve by 2 mm: mixed grids at 14 mm gave the same answers as plain grids at 12 mm. Here the shift runs the other way, so a gap of 10 mm should act like 12 mm in plain grids, or about 50%. The figure of 10% is what mixed grids gave when shape favored rows, and 25% ignores shape.",
+      "sources": [
+        "os_psy_5_6"
+      ]
+    },
+    {
+      "id": "ps.p.dot_grids.q3",
+      "topic": "perception",
+      "subtopic": "Top-down processing",
+      "needs_passage": true,
+      "prompt": "What do the results of the second session suggest about the effect of expectation on people's answers?",
+      "options": {
+        "a": "It mattered only when spacing strongly favored rows",
+        "b": "It mattered about equally at every spacing tested",
+        "c": "It mattered only when spacing strongly favored columns",
+        "d": "It mattered only when spacing favored neither arrangement"
+      },
+      "key": "d",
+      "hint": "At which gaps did the two groups give different answers?",
+      "explanation": "The groups differed only with a gap of 12 mm, where marks were equally far apart in both directions (30% and 50%). With gaps of 8 mm and 16 mm, spacing clearly favored one arrangement, and the groups gave the same answers. Knowledge and expectation, which are top-down influences, appear to count most when the bottom-up information is ambiguous.",
+      "sources": [
+        "os_psy_5_1",
+        "os_psy_5_6"
+      ]
+    },
+    {
+      "id": "ps.p.dot_grids.q4",
+      "topic": "perception",
+      "subtopic": "Separating perception from reporting",
+      "needs_passage": true,
+      "prompt": "Which addition to the second session would best answer the reviewer?",
+      "options": {
+        "a": "A timed search that is faster for people who see the grid as rows",
+        "b": "A group told that the trees in the orchards were planted in columns",
+        "c": "A larger number of plain grids shown at every one of the spacings",
+        "d": "A rating by each person of how sure they feel about every answer"
+      },
+      "key": "a",
+      "hint": "Could two people see the same thing and still give different answers?",
+      "explanation": "The reviewer's point is that people told about rows may simply have said “rows” more often. A timed search has right answers and a speed that depends on how the grid is actually grouped, so a change in speed would be hard to explain as a choice of words. More grids, ratings of confidence or a story about columns would still leave only people's own descriptions, which the story could influence.",
+      "sources": [
+        "os_psy_5_6"
+      ]
+    }
+  ]
+}

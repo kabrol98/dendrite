@@ -603,7 +603,7 @@
       "id": "1a.class_lyase",
       "topic": "enzyme_classes",
       "kind": "typed",
-      "prompt": "Which enzyme class adds or removes a small molecule, as when a decarboxylase takes CO₂ off a substrate?",
+      "prompt": "Which enzyme class cleaves bonds without hydrolysis or oxidation, as when a decarboxylase takes CO₂ off a substrate?",
       "answer": "Lyase",
       "accepted_answers": ["Lyase", "lyases", "ec 4", "ec4"],
       "explanation": "Enzymes that remove water, called dehydratases, belong here too.",
@@ -1126,7 +1126,7 @@
       "kind": "typed",
       "prompt": "Which ratio of two kinetic constants measures an enzyme's catalytic efficiency?",
       "answer": "kcat/Km",
-      "accepted_answers": ["kcat/Km", "kcat over Km", "kcat divided by Km", "kcat to Km", "turnover number over Km", "turnover number divided by Km", "turnover number/Km"],
+      "accepted_answers": ["kcat/Km", "kcat over Km", "kcat divided by Km", "kcat to Km", "turnover number over Km", "turnover number divided by Km", "turnover number/Km", "k_cat/K_m", "k_cat/Km", "kcat/K_m"],
       "explanation": "A fast turnover (high kcat) and a low Km both raise it. It is used to compare how well an enzyme handles different substrates.",
       "sources": ["os_6-5-enzymes", "web_uw_enzyme_kinetics", "lt_6.03"]
     },

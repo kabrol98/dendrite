@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.parents_and_children",
+  "section": "PS",
+  "title": "Incomes of Parents and Their Children",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_soc_9_1",
+      "title": "Introduction to Sociology 3e, 9.1 What Is Social Stratification?",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/9-1-what-is-social-stratification"
+    },
+    {
+      "id": "os_soc_9_2",
+      "title": "Introduction to Sociology 3e, 9.2 Social Stratification and Mobility in the United States",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/9-2-social-stratification-and-mobility-in-the-united-states"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Sociologists used tax records to compare people born in two regions, R and S, with their own parents. Within each region, they ranked parents by income at age 40 and split them into three equal groups, called thirds. They ranked the children at age 40 in the same way, against others of their own generation. Table 1 shows where the children ended up."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Final income third of every 100 children from each background",
+      "columns": [
+        "Parents’ third",
+        "Region",
+        "Bottom",
+        "Middle",
+        "Top"
+      ],
+      "rows": [
+        [
+          "Bottom",
+          "R",
+          "60",
+          "30",
+          "10"
+        ],
+        [
+          "Middle",
+          "R",
+          "30",
+          "40",
+          "30"
+        ],
+        [
+          "Top",
+          "R",
+          "10",
+          "30",
+          "60"
+        ],
+        [
+          "Bottom",
+          "S",
+          "36",
+          "34",
+          "30"
+        ],
+        [
+          "Middle",
+          "S",
+          "34",
+          "32",
+          "34"
+        ],
+        [
+          "Top",
+          "S",
+          "30",
+          "34",
+          "36"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The sociologists also compared each child’s income at 40 with the parents’ income at the same age, after correcting for the rise in prices. In region R, where factories and offices replaced small farms between the two generations, 84% of children earned more than their parents had. The figure was above 75% in every third. In region S, where the economy hardly grew, 47% did."
+    },
+    {
+      "kind": "text",
+      "text": "Universities in the two regions choose students differently. Those in region S are free and admit students by examination alone. Those in region R charged high fees and also required a personal letter from a former graduate. In region R, 20% of children from the bottom third attended university, compared with 70% of those from the top third. Of the children from the bottom third who did attend, 30% later reached the top third."
+    },
+    {
+      "kind": "text",
+      "text": "Two provinces of region R later changed one rule each. The first abolished the fees but kept the letter. Attendance among children from the bottom third went from 20% to 22%. The second kept the fees, for which loans had always been available, but dropped the letter. There, attendance among children from the bottom third went from 20% to 37%. School grades and the number of university places did not change in either province. In interviews, families from the bottom third often said that they had never met a graduate."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.parents_and_children.q1",
+      "topic": "social_class",
+      "subtopic": "Absolute and relative mobility",
+      "needs_passage": true,
+      "prompt": "How do the two regions compare in absolute mobility (earning more than one’s parents) and in relative mobility (changing rank)?",
+      "options": {
+        "a": "Region S had more of both absolute mobility and relative mobility",
+        "b": "Region S had more absolute mobility, and region R had more relative mobility",
+        "c": "Region R had more of both absolute mobility and relative mobility",
+        "d": "Region R had more absolute mobility, and region S had more relative mobility"
+      },
+      "key": "d",
+      "hint": "One kind can be read from Table 1. The other is in the text.",
+      "explanation": "In region R, 84% of children earned more than their parents, compared with 47% in region S, so absolute mobility was higher in R. Rank was another matter: 60% of children from the bottom third in R stayed there and 10% reached the top, while in S the three outcomes were almost equally common (36, 34 and 30). When incomes rise for nearly everyone, people can earn more than their parents and keep the same rank.",
+      "sources": [
+        "os_soc_9_2"
+      ]
+    },
+    {
+      "id": "ps.p.parents_and_children.q2",
+      "topic": "social_class",
+      "subtopic": "Measuring relative mobility",
+      "needs_passage": false,
+      "prompt": "Researchers split parents by income into three equal groups and do the same with their grown children. If knowing the parents’ rank told you nothing about the rank of their children, what would the results look like?",
+      "options": {
+        "a": "About a third of the children from each group would end up in each third",
+        "b": "Nearly all children from each group would end up in their parents’ third",
+        "c": "Most children from the bottom group would end up in the top third",
+        "d": "Nearly all children would end up with higher incomes than their parents"
+      },
+      "key": "a",
+      "hint": "Would the chances of reaching the top differ from one group of children to another?",
+      "explanation": "If rank were unrelated across generations, children from every group would have the same chances. The thirds are equal in size, so each outcome would hold about a third of each group. If children stayed in their parents’ third, or if most poor children reached the top, the parents’ rank would tell you a great deal. Earning more than one’s parents says nothing about rank.",
+      "sources": [
+        "os_soc_9_2"
+      ]
+    },
+    {
+      "id": "ps.p.parents_and_children.q3",
+      "topic": "social_class",
+      "subtopic": "Forms of capital",
+      "needs_passage": true,
+      "prompt": "Which resource do the two rule changes suggest was the greater barrier to university for children from the bottom third in region R?",
+      "options": {
+        "a": "Economic capital, meaning money and other property",
+        "b": "Cultural capital, meaning valued tastes and manners",
+        "c": "Social capital, meaning useful ties to other people",
+        "d": "Human capital, meaning knowledge and skills from schooling"
+      },
+      "key": "c",
+      "hint": "Which province saw the larger change, and what had it removed?",
+      "explanation": "Dropping the letter raised attendance from 20% to 37%, while dropping the fees raised it only from 20% to 22%. A letter from a graduate depends on whom a family knows, which is social capital. High fees often do keep poorer students out, but here removing them did little while the letter remained. Grades didn’t change in either province, so skills don’t explain the difference.",
+      "sources": [
+        "os_soc_9_1"
+      ]
+    },
+    {
+      "id": "ps.p.parents_and_children.q4",
+      "topic": "social_class",
+      "subtopic": "Reading mobility tables",
+      "needs_passage": true,
+      "prompt": "Consider 100 children from the bottom third in region R, before any rule was changed. About how many of them reached the top third without having attended university?",
+      "options": {
+        "a": "4",
+        "b": "6",
+        "c": "10",
+        "d": "14"
+      },
+      "key": "a",
+      "hint": "First find how many of the 100 attended university and also reached the top.",
+      "explanation": "Of the 100 children, 20 attended university, and 30% of these, or 6, reached the top third. Table 1 shows that 10 of the 100 reached it in all, so 10 − 6 = 4 did so without university. The value 6 counts those who did attend, 10 counts both kinds, and 14 is the number who attended but did not reach the top. Chances were far better with university (6 of 20, compared with 4 of 80), though those who attended may have differed in other ways too.",
+      "sources": [
+        "os_soc_9_2"
+      ]
+    }
+  ]
+}

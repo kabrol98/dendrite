@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.light_and_body_clock",
+  "section": "PS",
+  "title": "Bright Light and the Body Clock",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_4_1",
+      "title": "What Is Consciousness?, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/4-1-what-is-consciousness"
+    },
+    {
+      "id": "wiki_phase_response_curve",
+      "title": "Phase response curve, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Phase_response_curve"
+    },
+    {
+      "id": "os_psy_2_3",
+      "title": "Analyzing Findings, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Body temperature falls during the night and reaches its lowest point about two hours before a person usually wakes. Because this low point is set by the body clock, researchers can use it to tell what “time” it is inside a person."
+    },
+    {
+      "kind": "text",
+      "text": "Eighty-four adults with similar habits lived for three days in rooms without windows or clocks, where the light was always dim. On the second day, 72 of them sat in front of a bright lamp for one hour. Chance divided these people into six groups of 12, each with a different time for the lamp, measured from that person's own low point of temperature. The other 12 people sat in front of a lamp that was switched on but gave only dim light. The researchers compared when melatonin began to rise in the evening before the lamp and in the evening after it. Figure 1 shows the results. A positive shift means that the clock moved earlier, and a negative shift means that it moved later. In the group with the dim lamp, the average shift was −0.1 hours."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Shift of the body clock after one hour of bright light. Negative times are before the low point of temperature, and positive times are after it.",
+      "style": "line",
+      "x": {
+        "label": "Time of light from low point",
+        "unit": "h",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Shift of the clock",
+        "unit": "h",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Bright light",
+          "points": [
+            {
+              "x": -9,
+              "y": 0
+            },
+            {
+              "x": -6,
+              "y": -0.8
+            },
+            {
+              "x": -3,
+              "y": -2
+            },
+            {
+              "x": 3,
+              "y": 0.6
+            },
+            {
+              "x": 6,
+              "y": 0.3
+            },
+            {
+              "x": 9,
+              "y": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The researchers then studied 40 nurses who were starting several weeks of night work and had to sleep during the day. Their low point of temperature came at 5 a.m. on average. Chance decided which 20 of them worked under a bright lamp in the first half of each shift, and the other 20 worked in ordinary dim light. All of them wore very dark glasses on the way home. After two weeks, the low point came at 11 a.m. in the lamp group and at 6 a.m. in the other group. The lamp group slept for 6.5 hours per day, and the other group slept for 5.0 hours."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.light_and_body_clock.q1",
+      "topic": "consciousness",
+      "subtopic": "Timing light to shift the clock",
+      "needs_passage": true,
+      "prompt": "A person whose low point of temperature comes at 5 a.m. wants to fall asleep earlier in the evening. At which of these times would an hour of bright light help most?",
+      "options": {
+        "a": "2 a.m.",
+        "b": "8 a.m.",
+        "c": "11 a.m.",
+        "d": "2 p.m."
+      },
+      "key": "b",
+      "hint": "Which way must the clock move? Turn each time into hours from the low point.",
+      "explanation": "Falling asleep earlier calls for a positive shift. The largest advance in Figure 1, 0.6 hours, followed light 3 hours after the low point, here 8 a.m. At 11 a.m. the advance was half as large. At 2 p.m. there was no shift. Light at 2 a.m., 3 hours before the low point, moved the clock later.",
+      "sources": [
+        "os_psy_4_1",
+        "wiki_phase_response_curve"
+      ]
+    },
+    {
+      "id": "ps.p.light_and_body_clock.q2",
+      "topic": "consciousness",
+      "subtopic": "Jet lag and the timing of light",
+      "needs_passage": true,
+      "prompt": "A traveler whose low point of temperature comes at 5 a.m. flies east to a city where clocks are 6 hours ahead. What would bright light at 8 a.m. local time on the first morning most likely do?",
+      "options": {
+        "a": "Move the body clock later, toward local time",
+        "b": "Move the body clock earlier, away from local time",
+        "c": "Move the body clock earlier, toward local time",
+        "d": "Move the body clock later, away from local time"
+      },
+      "key": "d",
+      "hint": "What time is it at home when it is 8 a.m. in the city?",
+      "explanation": "When it is 8 a.m. in the city, it is 2 a.m. at home, and the body clock still runs on home time. That is 3 hours before the low point, when light moves the clock later. To match a city where clocks are ahead, the body clock has to move earlier, so this light would make jet lag worse. Morning light is often helpful, but only if it comes after the low point, which here falls at 11 a.m. local time.",
+      "sources": [
+        "os_psy_4_1",
+        "wiki_phase_response_curve"
+      ]
+    },
+    {
+      "id": "ps.p.light_and_body_clock.q3",
+      "topic": "consciousness",
+      "subtopic": "Shift work and light",
+      "needs_passage": true,
+      "prompt": "Suppose that a nurse in the lamp group had an hour of bright sunlight, without dark glasses, at 8 a.m. What would it do to the body clock at the start of the two weeks, and what would it do at the end?",
+      "options": {
+        "a": "Move it earlier at the start, but later at the end",
+        "b": "Move it later both at the start and at the end",
+        "c": "Move it earlier both at the start and at the end",
+        "d": "Move it later at the start, but earlier at the end"
+      },
+      "key": "a",
+      "hint": "How many hours is 8 a.m. from the low point, first at the start and then at the end?",
+      "explanation": "At the start, the low point was at 5 a.m., so 8 a.m. was 3 hours after it, and light then moves the clock earlier. By the end, the low point had moved to 11 a.m., so 8 a.m. was 3 hours before it, and light then moves the clock later. The same light at the same hour can have opposite effects, because what counts is the time inside the body.",
+      "sources": [
+        "os_psy_4_1",
+        "wiki_phase_response_curve"
+      ]
+    },
+    {
+      "id": "ps.p.light_and_body_clock.q4",
+      "topic": "consciousness",
+      "subtopic": "Control groups in sleep research",
+      "needs_passage": true,
+      "prompt": "Which explanation of the results in Figure 1 does the group with the dim lamp make unlikely?",
+      "options": {
+        "a": "That the clock responds to light only at certain times of day",
+        "b": "That people differ in when their temperature is at its lowest",
+        "c": "That the stay in the rooms by itself caused the large shifts",
+        "d": "That brighter light makes melatonin begin to rise later"
+      },
+      "key": "c",
+      "hint": "What did this group share with the others, and what was different?",
+      "explanation": "This group lived in the same rooms and sat in front of a lamp too, but got no bright light. Its clock moved by only −0.1 hours, so the rooms, the routine and the days that passed can't account for shifts of up to 2 hours. They may still have had a very small effect. Whether the time of light matters is tested by comparing the six bright-light groups with one another.",
+      "sources": [
+        "os_psy_2_3"
+      ]
+    },
+    {
+      "id": "ps.p.light_and_body_clock.q5",
+      "topic": "biology_of_behavior",
+      "subtopic": "From light to melatonin",
+      "needs_passage": false,
+      "prompt": "Bright light late in the evening lowers melatonin in the blood. Through which structures, in order, does the signal pass?",
+      "options": {
+        "a": "Retina, pituitary gland, adrenal cortex",
+        "b": "Retina, pineal gland, suprachiasmatic nucleus",
+        "c": "Retina, visual cortex, pituitary gland",
+        "d": "Retina, suprachiasmatic nucleus, pineal gland"
+      },
+      "key": "d",
+      "hint": "Where is the body's clock, and which gland makes melatonin?",
+      "explanation": "Retinal neurons signal the suprachiasmatic nucleus, the body's clock in the hypothalamus. Through an indirect pathway, light reduces the drive to the pineal gland, so it releases less melatonin. The pituitary and adrenal cortex are part of the cortisol pathway.",
+      "sources": [
+        "os_psy_4_1"
+      ]
+    }
+  ]
+}

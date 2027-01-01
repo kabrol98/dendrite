@@ -465,7 +465,7 @@
       },
       "key": "b",
       "hint": "How many forks leave each origin?",
-      "explanation": "8 hours is 28,800 seconds, so one fork copies 50 × 28,800 = 1.44 million base pairs. Two forks leave each origin in opposite directions, so each origin covers 2.88 million. Then 150 ÷ 2.88 is 52.08, and 52 is the closest choice. An answer of 104 is the number of forks, not origins.",
+      "explanation": "8 hours is 28,800 seconds, so one fork copies 50 × 28,800 = 1.44 million base pairs. Two forks leave each origin in opposite directions, so each origin covers 2.88 million. Then 150 ÷ 2.88 is 52.08, and 52 is the closest estimate. Finishing within 8 hours would require rounding up to 53 origins. About 104 counts forks instead of origins.",
       "sources": [
         "os_bio_14_4",
         "os_bio_14_5"
@@ -777,7 +777,7 @@
       },
       "key": "b",
       "hint": "Which stretches of DNA would the enzyme be unable to reach?",
-      "explanation": "The enzyme destroys the bare linker DNA between nucleosomes. DNA wound around a histone core is shielded, and each core holds 146 base pairs. A length of 10 base pairs is one turn of the double helix, but each nucleosome protects many turns.",
+      "explanation": "The enzyme destroys the bare linker DNA between nucleosomes. DNA wound around a histone core is shielded, and each core holds about 146 base pairs (some books say 147). A length of 10 base pairs is one turn of the double helix, but each nucleosome protects many turns.",
       "sources": [
         "os_bio_15_3",
         "os_bio_10_1"
@@ -1123,7 +1123,7 @@
       },
       "key": "d",
       "hint": "How do the sugars of the two nucleic acids differ, and which –OH is free at the 3' end?",
-      "explanation": "The last sugar in either strand has a free –OH on C3'. In RNA the sugar is ribose, which also has an –OH on the neighboring C2'. DNA's deoxyribose has only a hydrogen there, so the reagent finds no pair of –OH groups. Uracil is part of the base and doesn't change the sugar. Both sugars have five carbons.",
+      "explanation": "The last sugar in either strand has a free –OH on C3'. In RNA the sugar is ribose, which also has an –OH on the neighboring C2'. DNA's deoxyribose has only a hydrogen there, so the reagent finds no pair of –OH groups. Uracil is an RNA base. The extra –OH belongs to ribose. Both sugars have five carbons.",
       "sources": [
         "os_bio_3_5",
         "os_org_28_1"
@@ -1290,7 +1290,7 @@
       },
       "key": "a",
       "hint": "The message is the same in both places. What changes is who reads it.",
-      "explanation": "In the cytoplasm UGA normally means stop, so translation ends at the first one and releases a short chain. The base sequence alone doesn't fix the protein; it also depends on the code used to read it. A shift in the amino acids after UGA would need a change of reading frame, and the bases are still read in threes.",
+      "explanation": "In the cytoplasm UGA normally means stop, so translation ends at the first one and releases a short chain. The base sequence alone doesn't fix the protein; it also depends on the code used to read it. The meaning of UGA changes even though the reading frame stays the same.",
       "sources": [
         "os_bio_15_5",
         "os_bio_15_1"
@@ -1759,7 +1759,7 @@
       "id": "1b.q.colonies_on_the_plate",
       "topic": "biotechnology",
       "subtopic": "Cloning",
-      "prompt": "A plasmid with a gene for ampicillin resistance is cut, mixed with a foreign gene and treated with ligase. Bacteria sensitive to ampicillin are exposed to the mixture and grown on a plate with ampicillin. What can be said of the colonies that grow?",
+      "prompt": "A plasmid with a gene for ampicillin resistance is cut, mixed with a foreign gene and treated with ligase. Bacteria sensitive to ampicillin are exposed to the mixture and grown on a plate with ampicillin. What most likely explains the colonies that grow?",
       "options": {
         "a": "Their cells took up a plasmid that contains the foreign gene",
         "b": "Their cells took up the foreign gene without any plasmid",
@@ -2001,7 +2001,7 @@
       "id": "1b.q.genes_facing_opposite_ways",
       "topic": "transcription",
       "subtopic": "Template strand",
-      "prompt": "A DNA double helix is drawn with its top strand running 5' to 3' from left to right. RNA polymerase copies gene A from left to right, and it copies the neighboring gene B from right to left. Which strand is the template for each gene?",
+      "prompt": "A DNA double helix is drawn with its top strand running 5' to 3' from left to right. RNA polymerase transcribes gene A from left to right and the neighboring gene B from right to left. Which strand is the template for each gene?",
       "options": {
         "a": "The bottom strand for both A and B",
         "b": "The bottom strand for A and the top strand for B",
@@ -2222,7 +2222,7 @@
       "id": "1b.q.patchy_eye_color",
       "topic": "chromosome_organization",
       "subtopic": "Heterochromatin",
-      "prompt": "In one cell, a rearrangement places a gene for a colored protein next to tightly packed DNA. The gene’s sequence is unchanged. The cell divides again and again to form a sheet of cells. The sheet is a patchwork: some patches of neighboring cells have full color and others have none. What is the best explanation?",
+      "prompt": "In one cell, a rearrangement places a gene for a colored protein next to tightly packed DNA. The cell divides repeatedly to form a sheet of cells, all with the gene’s sequence unchanged. The sheet is a patchwork: some patches of neighboring cells have full color and others have none. What is the best explanation?",
       "options": {
         "a": "Each cell packs and unpacks the gene at random from hour to hour",
         "b": "A mutation destroyed the gene in some early cells, and their descendants kept it",

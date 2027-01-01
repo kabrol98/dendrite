@@ -36,6 +36,8 @@ public protocol StudyStore: MistakeStore, PassageStore {
     func setting(_ key: String) throws -> Data?
     /// `nil` removes the setting.
     func saveSetting(_ key: String, _ value: Data?) throws
+    /// Saves all of them or none.
+    func saveSettings(_ settings: [SettingChange]) throws
     /// One conversation, oldest first.
     func messages(in conversationID: String) throws -> [ChatMessage]
     /// Appends messages, or replaces the text and status of those whose ID exists.
@@ -235,6 +237,7 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
 
     public func setting(_ key: String) -> Data? { lock.withLock { settings[key] } }
     public func saveSetting(_ key: String, _ value: Data?) { lock.withLock { settings[key] = value } }
+    public func saveSettings(_ changes: [SettingChange]) { lock.withLock { for change in changes { settings[change.key] = change.value } } }
 
     public func messages(in conversationID: String) -> [ChatMessage] {
         lock.withLock { messages.filter { $0.conversationID == conversationID } }

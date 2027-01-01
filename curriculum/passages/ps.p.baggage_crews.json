@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.baggage_crews",
+  "section": "PS",
+  "title": "Help and Strain Among Baggage Crews",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_12_7",
+      "title": "Psychology 2e, 12.7 Prosocial Behavior",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-7-prosocial-behavior"
+    },
+    {
+      "id": "os_psy_14_4",
+      "title": "Psychology 2e, 14.4 Regulation of Stress",
+      "url": "https://openstax.org/books/psychology-2e/pages/14-4-regulation-of-stress"
+    },
+    {
+      "id": "os_psy_2_3",
+      "title": "Psychology 2e, 2.3 Analyzing Findings",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Airport baggage crews work at night, in noise and under time pressure. Researchers surveyed 800 crew members at several airports. Each person reported how many of four kinds of serious trouble, such as a family illness or a debt, they had faced in the past six months. They also said whether there were people whom they could count on for help if they needed it. Those above the middle score were said to have high perceived support. Figure 1 shows the mean score on a scale of depressive symptoms, on which a higher score means more symptoms."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Depressive symptoms, recent troubles and perceived support",
+      "style": "line",
+      "x": {
+        "label": "Troubles in the past six months",
+        "unit": "",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Symptom score",
+        "unit": "points",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Low perceived support",
+          "points": [
+            {
+              "x": 0,
+              "y": 11
+            },
+            {
+              "x": 1,
+              "y": 13
+            },
+            {
+              "x": 2,
+              "y": 15
+            },
+            {
+              "x": 3,
+              "y": 17
+            },
+            {
+              "x": 4,
+              "y": 19
+            }
+          ]
+        },
+        {
+          "name": "High perceived support",
+          "points": [
+            {
+              "x": 0,
+              "y": 6
+            },
+            {
+              "x": 1,
+              "y": 8
+            },
+            {
+              "x": 2,
+              "y": 10
+            },
+            {
+              "x": 3,
+              "y": 12
+            },
+            {
+              "x": 4,
+              "y": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "A second part of the survey asked about received support, meaning how often others had actually helped the person in the past month. Here the result was reversed: people who had received more help had more symptoms. To look into this, 100 crew members kept a diary for 12 weeks. It showed that symptoms usually rose first and that help came a week or two later. In the weeks after help arrived, symptoms tended to go down slightly."
+    },
+    {
+      "kind": "text",
+      "text": "Finally, the researchers ran a trial with 240 volunteers from the crews, divided by lot into three groups of 80. For ten weeks, each person in the first group called a coworker once a week to ask how things were going and to offer help. Each person in the second group received such a call every week. The third group continued as usual. The people who called and the people who were called were never in the same pair: callers phoned coworkers outside the trial, and the second group was called by coworkers outside the trial. From the start to the end, the mean symptom score fell by 4 points among those who made calls, by 1 point among those who received them, and by 1 point in the group that continued as usual. The groups had started at the same level."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.baggage_crews.q1",
+      "topic": "social_behavior",
+      "subtopic": "Direct and buffering effects of support",
+      "needs_passage": true,
+      "prompt": "One idea is that support protects people mainly when they are under heavy stress. What does Figure 1 show?",
+      "options": {
+        "a": "High support went with fewer symptoms only among people with no trouble at all",
+        "b": "High support went with fewer symptoms by the same amount at every level of trouble",
+        "c": "High support went with fewer symptoms mainly among people with the least trouble",
+        "d": "High support went with fewer symptoms mainly among people with the most trouble"
+      },
+      "key": "b",
+      "hint": "Measure the distance between the two lines at 0 troubles and again at 4.",
+      "explanation": "The lines are parallel. The gap is 5 points at 0 troubles (11 and 6) and 5 points at 4 troubles (19 and 14). That pattern is called a direct effect of support. The idea in the question is the buffering hypothesis, which is often described in textbooks. It predicts lines that move apart as trouble grows, because support would soften the effect of stress. These data don’t show that.",
+      "sources": [
+        "os_psy_14_4"
+      ]
+    },
+    {
+      "id": "ps.p.baggage_crews.q2",
+      "topic": "social_behavior",
+      "subtopic": "Received support and reverse causation",
+      "needs_passage": true,
+      "prompt": "What explains best why people who received more help had more symptoms?",
+      "options": {
+        "a": "Worse symptoms led others to offer help",
+        "b": "Help from others made symptoms worse",
+        "c": "Help was offered mainly by people with symptoms",
+        "d": "People with few symptoms had refused help"
+      },
+      "key": "a",
+      "hint": "Use the diaries to work out which came first.",
+      "explanation": "In the diaries, symptoms rose first and help followed a week or two later, so distress seems to have drawn help, not the other way around. Symptoms then went down slightly. That doesn’t prove that the help worked, since they might have fallen anyway, but it gives no sign of harm. The passage doesn’t report on the helpers’ symptoms or on refusals. A survey at a single time can’t show such an order.",
+      "sources": [
+        "os_psy_2_3"
+      ]
+    },
+    {
+      "id": "ps.p.baggage_crews.q3",
+      "topic": "social_behavior",
+      "subtopic": "Giving and receiving support",
+      "needs_passage": true,
+      "prompt": "Which claim does the trial support?",
+      "options": {
+        "a": "Regularly receiving calls from others can reduce a person’s own symptoms",
+        "b": "Offering help and receiving it reduce a person’s symptoms about equally",
+        "c": "Offering help reduces symptoms only if the other person offers help too",
+        "d": "Regularly offering help to others can reduce a person’s own symptoms"
+      },
+      "key": "d",
+      "hint": "Compare each group with the one that continued as usual.",
+      "explanation": "The usual group improved by 1 point without any calls. Receiving calls gave the same 1 point, so it had no visible effect. Making calls gave 4 points, which is 3 more than usual. Because groups were formed by lot, making calls is the likely cause. The trial doesn’t report whether the people called offered help in return, so it can’t show that this is needed. Many people would expect the receivers to gain the most.",
+      "sources": [
+        "os_psy_2_3"
+      ]
+    },
+    {
+      "id": "ps.p.baggage_crews.q4",
+      "topic": "social_behavior",
+      "subtopic": "Motives for helping",
+      "needs_passage": false,
+      "prompt": "A man sees a stranger drop a bag of groceries. The sight upsets him, and he helps mainly so that he will stop feeling upset. How would a psychologist classify his act?",
+      "options": {
+        "a": "Altruistic, because he did not know the stranger",
+        "b": "Not prosocial, because he helped himself as well",
+        "c": "Prosocial, but with an egoistic motive",
+        "d": "Altruistic, because he had nothing to gain"
+      },
+      "key": "c",
+      "hint": "Separate what the act does from why it is done.",
+      "explanation": "Prosocial behavior is any act that is meant to help others, whatever the motive, so his act counts. Altruism in the strict sense is helping for the other person’s sake, without regard for one’s own benefit. He acted mainly to relieve his own distress, which is an egoistic motive. Helping a stranger can be altruistic, but not knowing the person doesn’t settle the motive.",
+      "sources": [
+        "os_psy_12_7"
+      ]
+    }
+  ]
+}

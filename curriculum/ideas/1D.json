@@ -33,7 +33,7 @@
       {
         "id": "reducing",
         "name": "Which sugars are reducing",
-        "mix_up": "Thinks any sugar reacts, even when every anomeric carbon is bonded"
+        "mix_up": "Thinks any sugar reacts, even when every anomeric carbon is in a glycosidic bond"
       },
       {
         "id": "ring_opening",
@@ -48,12 +48,12 @@
       {
         "id": "epimers",
         "name": "Epimers, anomers and mirror images",
-        "mix_up": "Thinks changing one chirality center gives the mirror image"
+        "mix_up": "Thinks inverting just one of several chirality centers always gives the mirror image"
       },
       {
         "id": "glycosidic_bond",
         "name": "Making and breaking glycosidic bonds",
-        "mix_up": "Forgets that each new bond between sugars releases one water"
+        "mix_up": "Forgets to subtract one H₂O per glycosidic bond from the combined mass of free sugars"
       },
       {
         "id": "sugar_names",
@@ -186,7 +186,7 @@
       {
         "id": "beta_oxidation",
         "name": "Counting rounds of β-oxidation",
-        "mix_up": "Counts one round for each acetyl CoA, though the last round gives two"
+        "mix_up": "Counts one round for each acetyl CoA, though an even chain's last round gives two"
       },
       {
         "id": "ketones",
@@ -265,7 +265,7 @@
       {
         "id": "pfk_signals",
         "name": "Signals that control phosphofructokinase",
-        "mix_up": "Thinks more ATP speeds this enzyme up, because the enzyme uses ATP"
+        "mix_up": "Thinks more ATP always speeds up PFK-1, even when ATP is already abundant"
       },
       {
         "id": "opposing_pathways",

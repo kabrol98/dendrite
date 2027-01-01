@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.running_blades",
+  "section": "CP",
+  "title": "Energy returned by two running blades",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_phys_7_1",
+      "title": "College Physics 2e, 7.1 Work: The Scientific Definition",
+      "url": "https://openstax.org/books/college-physics-2e/pages/7-1-work-the-scientific-definition"
+    },
+    {
+      "id": "os_phys_7_5",
+      "title": "College Physics 2e, 7.5 Nonconservative Forces",
+      "url": "https://openstax.org/books/college-physics-2e/pages/7-5-nonconservative-forces"
+    },
+    {
+      "id": "os_phys_7_7",
+      "title": "College Physics 2e, 7.7 Power",
+      "url": "https://openstax.org/books/college-physics-2e/pages/7-7-power"
+    },
+    {
+      "id": "os_phys_7_3",
+      "title": "College Physics 2e, 7.3 Gravitational Potential Energy",
+      "url": "https://openstax.org/books/college-physics-2e/pages/7-3-gravitational-potential-energy"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A running blade is a curved carbon-fiber spring that takes the place of the foot and ankle. It bends as the runner lands and straightens as the runner leaves the ground. Engineers compared two blades, P and Q, made for runners of the same weight. Blade Q had a longer curve and fewer layers of fiber."
+    },
+    {
+      "kind": "text",
+      "text": "Each blade was held upright in a press. The press pushed it down slowly until the force reached 2,000 N, and then let it rise again at the same rate. Force and compression were recorded all the way. Figure 1 shows one full cycle for each blade. “Down” means that the press was compressing the blade, and “up” means that the blade was pushing back as it was released. In every test the blade returned to its starting height."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Force between press and blade as each blade was compressed (down) and released (up)",
+      "style": "line",
+      "x": {
+        "label": "Compression",
+        "unit": "cm",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Force",
+        "unit": "N",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "P, down",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 1,
+              "y": 500
+            },
+            {
+              "x": 2,
+              "y": 1000
+            },
+            {
+              "x": 3,
+              "y": 1500
+            },
+            {
+              "x": 4,
+              "y": 2000
+            }
+          ]
+        },
+        {
+          "name": "P, up",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 1,
+              "y": 400
+            },
+            {
+              "x": 2,
+              "y": 850
+            },
+            {
+              "x": 3,
+              "y": 1350
+            },
+            {
+              "x": 4,
+              "y": 2000
+            }
+          ]
+        },
+        {
+          "name": "Q, down",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 2,
+              "y": 500
+            },
+            {
+              "x": 4,
+              "y": 1000
+            },
+            {
+              "x": 6,
+              "y": 1500
+            },
+            {
+              "x": 8,
+              "y": 2000
+            }
+          ]
+        },
+        {
+          "name": "Q, up",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 2,
+              "y": 300
+            },
+            {
+              "x": 4,
+              "y": 700
+            },
+            {
+              "x": 6,
+              "y": 1200
+            },
+            {
+              "x": 8,
+              "y": 2000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "From the areas under the curves, the engineers worked out the energy that each blade took in and gave back. Blade P took in 40 J and gave back 36 J. They then repeated the test ten times faster, and the fraction of the energy returned changed by less than 1%. After 500 cycles in a row, the surface of blade P had warmed by 1 °C and that of blade Q by 5 °C."
+    },
+    {
+      "kind": "text",
+      "text": "Force plates in a running track gave the time for which each blade pushed on the ground while straightening. With a runner of weight 600 N, this was 0.060 s for blade P and 0.16 s for blade Q, and the peak force on both was close to 2,000 N. The makers of blade Q claimed that it “returns more energy”. A coach objected that it wastes more. The runners themselves were not asked which blade they preferred, and their oxygen use was not measured."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.running_blades.q1",
+      "topic": "work",
+      "subtopic": "Work from a force graph",
+      "needs_passage": true,
+      "prompt": "Use Figure 1. How much work did the press do on blade Q while compressing it to 2,000 N?",
+      "options": {
+        "a": "20 J",
+        "b": "64 J",
+        "c": "80 J",
+        "d": "160 J"
+      },
+      "key": "c",
+      "hint": "The force wasn't 2,000 N all the way down. What average force acted over the distance?",
+      "explanation": "Work is the area under the “down” line. The force rises evenly from 0 to 2,000 N, so its mean is 1,000 N, and 1,000 N × 0.080 m = 80 J. Using the full 2,000 N over the whole distance gives 160 J. The area under the “up” line is 64 J, which is what the blade gives back.",
+      "sources": [
+        "os_phys_7_1"
+      ]
+    },
+    {
+      "id": "cp.p.running_blades.q2",
+      "topic": "mechanical_energy",
+      "subtopic": "Fraction of energy returned",
+      "needs_passage": true,
+      "prompt": "Which statement about one cycle of each blade does Figure 1 support?",
+      "options": {
+        "a": "Q returns fewer joules than P, but a larger fraction of what it took in",
+        "b": "Q returns more joules than P, but a smaller fraction of what it took in",
+        "c": "Q returns fewer joules than P, and a smaller fraction of what it took in",
+        "d": "Q returns more joules than P, and a larger fraction of what it took in"
+      },
+      "key": "b",
+      "hint": "Estimate the area under each of the four lines, then compare them in two ways.",
+      "explanation": "Blade P returns 36 of 40 J, or 90%. For blade Q, the area under the “down” line is 80 J and that under the “up” line is (300 + 700 + 1,200 + 1,000) N × 0.020 m = 64 J, or 80%. So the makers and the coach are both right, about different quantities.",
+      "sources": [
+        "os_phys_7_5"
+      ]
+    },
+    {
+      "id": "cp.p.running_blades.q3",
+      "topic": "work",
+      "subtopic": "Average power",
+      "needs_passage": true,
+      "prompt": "During push-off on the track, how does the average power delivered by blade P compare with that of blade Q? Assume that each returns the energy it returned in the press.",
+      "options": {
+        "a": "P delivers 1.5 times the power of Q",
+        "b": "Q delivers 1.5 times the power of P",
+        "c": "Q delivers 1.8 times the power of P",
+        "d": "P delivers 2.7 times the power of Q"
+      },
+      "key": "a",
+      "hint": "Power needs two quantities for each blade: one from the press test and one from the track.",
+      "explanation": "Blade P returns 36 J in 0.060 s, or 600 W. Blade Q returns 64 J in 0.16 s, or 400 W. Comparing times alone gives 2.7, and comparing energies alone gives 1.8 in favor of Q. Power depends on both.",
+      "sources": [
+        "os_phys_7_7"
+      ]
+    },
+    {
+      "id": "cp.p.running_blades.q4",
+      "topic": "mechanical_energy",
+      "subtopic": "Energy and height",
+      "needs_passage": true,
+      "prompt": "If all the energy that blade P returns in one cycle went into raising the 600 N runner, how far would the runner rise?",
+      "options": {
+        "a": "0.6 cm",
+        "b": "6.0 cm",
+        "c": "6.7 cm",
+        "d": "60 cm"
+      },
+      "key": "b",
+      "hint": "Which of the two energies for blade P is available to the runner?",
+      "explanation": "The gain in gravitational potential energy is weight × height, so the height is 36 J ÷ 600 N = 0.060 m. Using the 40 J that went in gives 6.7 cm, but 4 J of that became thermal energy. Treating 600 as a mass gives 0.6 cm.",
+      "sources": [
+        "os_phys_7_3"
+      ]
+    },
+    {
+      "id": "cp.p.running_blades.q5",
+      "topic": "mechanical_energy",
+      "subtopic": "Control for a heating effect",
+      "needs_passage": false,
+      "prompt": "A springy blade is squeezed and released 500 times in a press and becomes 5 °C warmer. A critic says that it only picked up heat from the press. Which control would test this best?",
+      "options": {
+        "a": "Putting a stiffer blade through 500 cycles in the press, up to the same force",
+        "b": "Leaving the blade on a bench beside the press for as long as 500 cycles take",
+        "c": "Putting the blade through 1,000 cycles in the press, at the same rate as before",
+        "d": "Holding the blade in the press at a steady force for as long as 500 cycles take"
+      },
+      "key": "d",
+      "hint": "What two things happen to the blade during 500 cycles in the press?",
+      "explanation": "A control should keep the suspected cause, contact with the press, and remove the other, repeated bending. If the blade warms much less under a steady force, and the press itself is as warm in both runs, heat from the press can't explain most of the 5 °C. More cycles change both contact time and bending together. On the bench, the blade doesn't touch the press at all.",
+      "sources": [
+        "os_phys_7_5"
+      ]
+    }
+  ]
+}

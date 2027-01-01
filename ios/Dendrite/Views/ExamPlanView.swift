@@ -48,10 +48,14 @@ struct ExamPlanSheet: View {
     private var unreadable: some View {
         Section {
             Text("Your exam plan can’t be read. It may come from a newer version of Dendrite, so check TestFlight for an update. Nothing was changed.")
-            Button("Start a new plan", role: .destructive) { confirmsNewPlan = true }
+            Button("Start a new plan", role: .destructive) {
+                // It may be readable by now, and so may the entries that the question below names.
+                plan.refresh()
+                confirmsNewPlan = plan.isUnreadable
+            }
                 .confirmationDialog("Replace the plan that can’t be read?", isPresented: $confirmsNewPlan, titleVisibility: .visible) {
                     Button("Start a new plan", role: .destructive) { plan.startNewPlan() }
-                } message: { Text("This deletes the saved exams and goals\(plan.mistakes.hasNewDraft ? ", and any missed question you started" : ""). Your study history and logged mistakes stay.") }
+                } message: { Text(plan.newPlanWarning) }
         }
     }
 
@@ -79,7 +83,7 @@ struct ExamPlanSheet: View {
         NavigationLink(value: Page.exam(exam.id)) {
             VStack(alignment: .leading, spacing: 4) {
                 Text(verbatim: exam.name).font(.body.weight(.semibold))
-                Text([exam.day.withWeekday, plan.countdown(to: exam.day), plan.mistakes.countText(exam.id)].compactMap { $0 }.joined(separator: " · ")).font(.subheadline).foregroundStyle(Color.quiet)
+                Text([exam.day.withWeekday, plan.countdown(to: exam.day), plan.mistakes.countText(exam.id), plan.scores.result(exam.id).map { _ in "Scores entered" }].compactMap { $0 }.joined(separator: " · ")).font(.subheadline).foregroundStyle(Color.quiet)
                 Notices(plan.notices(for: exam.day, except: exam.id))
             }
             .padding(.vertical, 4)
@@ -184,15 +188,14 @@ private struct ExamDetail: View {
                     Notices(plan.notices(for: editor.day, except: id))
                     if !editor.isSaved { Button("Not saved yet. Try again") { editor.save() }.frame(minHeight: 44) }
                 }
+                ScoreSection(plan: plan, exam: exam)
                 MistakeSection(plan: plan, exam: exam)
                 GoalSection(plan: plan, exam: exam, open: open)
                 Section {
                     Button("Delete exam", role: .destructive) { confirmsDelete = true }
                         .confirmationDialog("Delete \(exam.name)?", isPresented: $confirmsDelete, titleVisibility: .visible) {
                             Button("Delete exam", role: .destructive) { if plan.delete(id) { dismiss() } }
-                        } message: { Text("Its goals are deleted too. Your answers stay in your history."
-                            + (plan.mistakes.draft(for: id) == nil ? "" : " The missed question you started is deleted.")
-                            + (plan.mistakes.count(id) > 0 || plan.mistakes.isUnreadable ? " The mistakes you logged are kept, and stay listed under Practice exams." : "")) }
+                        } message: { Text(plan.deleteWarning(id)) }
                 }
             }
         }

@@ -62,7 +62,7 @@ private struct Dice: RandomNumberGenerator {
             record.save(session, uses: session.reserve([], questionIDs: ids))
             #expect(pool(section, record).left(length) == max(0, promised - made), "the number left is true")
         }
-        #expect(made == promised && made == (length == .full ? 3 : 6))
+        #expect(made == promised && made == pool(section).passages.count / length.passages)
     }
 
     /// With few single questions left, the number promised is the most the passages allow, and it goes down by one each time.
@@ -71,7 +71,7 @@ private struct Dice: RandomNumberGenerator {
         for available in 0...60 {
             let bank = BankSnapshot(questions: Array(all.questions.prefix(available)))
             // Sections made of the longest passages need the fewest single questions.
-            let most = (1...(30 / length.passages)).last { $0 * length.questions - counts.prefix($0 * length.passages).reduce(0, +) <= available } ?? 0
+            let most = (1...(counts.count / length.passages)).last { $0 * length.questions - counts.prefix($0 * length.passages).reduce(0, +) <= available } ?? 0
             var record = PassageRecord(), dice = Dice(state: UInt64(available)), left = pool(section, bank: bank).left(length)
             #expect(left == most, "\(available) single questions")
             while left > 0 {
@@ -84,7 +84,6 @@ private struct Dice: RandomNumberGenerator {
             }
             #expect(pool(section, record, bank: bank).section(length, using: &dice) == nil)
         }
-        if length == .full { #expect(length.questions * 3 - counts.reduce(0, +) == [.bioBiochem: 34, .chemPhys: 37, .psychSoc: 47][section]) }
     }
 
     @Test func aSectionStartsAndEndsSensibly() throws {
@@ -97,19 +96,19 @@ private struct Dice: RandomNumberGenerator {
 
     @Test func itSaysWhenThereIsNotEnough() throws {
         let all = Self.shipped.passages.filter { $0.section == "BB" }
-        func used(_ count: Int) -> PassageRecord {
+        func used(leaving left: Int) -> PassageRecord {
             let session = PassageSession(id: "p", kind: .practice, section: "BB", started: noon(1))
-            return PassageRecord(sessions: [session], uses: session.reserve(Array(all.prefix(count))))
+            return PassageRecord(sessions: [session], uses: session.reserve(Array(all.dropLast(left))))
         }
         var dice = Dice(state: 3)
-        #expect(pool(.bioBiochem, used(20)).left(.full) == 1)
-        #expect(pool(.bioBiochem, used(21)).left(.full) == 0 && pool(.bioBiochem, used(21)).section(.full, using: &dice) == nil)
-        #expect(pool(.bioBiochem, used(21)).left(.half) == 1 && pool(.bioBiochem, used(21)).section(.half, using: &dice)?.count == 30)
-        #expect(pool(.bioBiochem, used(26)).left(.half) == 0 && pool(.bioBiochem, used(26)).section(.half, using: &dice) == nil)
+        #expect(pool(.bioBiochem, used(leaving: 10)).left(.full) == 1)
+        #expect(pool(.bioBiochem, used(leaving: 9)).left(.full) == 0 && pool(.bioBiochem, used(leaving: 9)).section(.full, using: &dice) == nil)
+        #expect(pool(.bioBiochem, used(leaving: 9)).left(.half) == 1 && pool(.bioBiochem, used(leaving: 9)).section(.half, using: &dice)?.count == 30)
+        #expect(pool(.bioBiochem, used(leaving: 4)).left(.half) == 0 && pool(.bioBiochem, used(leaving: 4)).section(.half, using: &dice) == nil)
         // Passages, but almost no single questions.
         let few = BankSnapshot(questions: Array(Self.shipped.questions.filter { $0.topicID == "enzymes" }.prefix(2)))
         #expect(pool(.bioBiochem, bank: few).left(.full) == 0 && pool(.bioBiochem, bank: few).section(.full, using: &dice) == nil)
-        #expect(pool(.bioBiochem, bank: BankSnapshot()).passages.count == 30)
+        #expect(pool(.bioBiochem, bank: BankSnapshot()).passages.count == all.count)
     }
 
     @Test func nothingShownAnsweredOrHiddenIsTaken() throws {
@@ -120,7 +119,7 @@ private struct Dice: RandomNumberGenerator {
         let passage = try #require(Self.shipped.passages.first { $0.section == "BB" })
         bank.flags[passage.questions[1].id] = noon(1)
         let pool = pool(.bioBiochem, bank: bank)
-        #expect(Set(pool.questions.map(\.id)) == Set(questions.dropFirst(4).map(\.id)) && !pool.passages.contains { $0.id == passage.id } && pool.passages.count == 29)
+        #expect(Set(pool.questions.map(\.id)) == Set(questions.dropFirst(4).map(\.id)) && !pool.passages.contains { $0.id == passage.id } && pool.passages.count == Self.shipped.passages.count { $0.section == "BB" } - 1)
     }
 
     // MARK: The clock

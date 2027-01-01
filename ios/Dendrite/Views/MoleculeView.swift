@@ -10,10 +10,14 @@ struct MoleculeView: View {
     var maximumBond = 46.0
     /// Draws what is highlighted with heavier lines too, so it doesn't rest on color alone.
     var emphasizes = false
+    /// Grows with the text around it, up to two and a half times the size. It still shrinks to fit.
+    @ScaledMetric(relativeTo: .body) private var textScale = 1.0
     @State private var isZoomed = false
 
+    static func bond(_ maximum: Double, textScale: Double) -> Double { maximum * min(2.5, max(1, textScale)) }
+
     var body: some View {
-        Button { isZoomed = true } label: { MoleculeCanvas(structure: structure, maximumBond: maximumBond, emphasizes: emphasizes) }
+        Button { isZoomed = true } label: { MoleculeCanvas(structure: structure, maximumBond: Self.bond(maximumBond, textScale: textScale), emphasizes: emphasizes) }
             .buttonStyle(.plain)
             .accessibilityLabel(label)
             .accessibilityHint("Opens a larger view")

@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.water_lessons",
+  "section": "PS",
+  "title": "Water Lessons and Water Use at Home",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_2_3",
+      "title": "Psychology 2e, 2.3 Analyzing Findings",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
+    },
+    {
+      "id": "os_soc_3_2",
+      "title": "Introduction to Sociology 3e, 3.2 Elements of Culture",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/3-2-elements-of-culture"
+    },
+    {
+      "id": "os_soc_5_3",
+      "title": "Introduction to Sociology 3e, 5.3 Agents of Socialization",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/5-3-agents-of-socialization"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A region with dry summers wanted households to use less water. Earlier leaflets and radio messages for adults had made no visible difference. Researchers worked with 600 families that had a child aged 10. The children’s schools were assigned by lot to one of three conditions, with 200 families in each. In the first, there were no lessons about water. In the second, children had a weekly lesson about water for eight weeks. In the third, children had the same lessons and a weekly task: to read the water meter with an adult at home, mark the use on a chart on the kitchen wall, and agree on one change for the coming week. The lessons, the meter readings and the charts all ended after week 8."
+    },
+    {
+      "kind": "text",
+      "text": "Water companies supplied the amount of water that each household used. Figure 1 shows the means. Parents in all three conditions knew that water use was being studied."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Water use at home in three conditions",
+      "style": "line",
+      "x": {
+        "label": "Weeks since the lessons began",
+        "unit": "weeks",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Water use",
+        "unit": "L per person per day",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "No lessons",
+          "points": [
+            {
+              "x": 0,
+              "y": 150
+            },
+            {
+              "x": 4,
+              "y": 151
+            },
+            {
+              "x": 8,
+              "y": 149
+            },
+            {
+              "x": 14,
+              "y": 150
+            },
+            {
+              "x": 20,
+              "y": 150
+            }
+          ]
+        },
+        {
+          "name": "Lessons only",
+          "points": [
+            {
+              "x": 0,
+              "y": 150
+            },
+            {
+              "x": 4,
+              "y": 149
+            },
+            {
+              "x": 8,
+              "y": 151
+            },
+            {
+              "x": 14,
+              "y": 150
+            },
+            {
+              "x": 20,
+              "y": 149
+            }
+          ]
+        },
+        {
+          "name": "Lessons and task",
+          "points": [
+            {
+              "x": 0,
+              "y": 150
+            },
+            {
+              "x": 4,
+              "y": 136
+            },
+            {
+              "x": 8,
+              "y": 127
+            },
+            {
+              "x": 14,
+              "y": 126
+            },
+            {
+              "x": 20,
+              "y": 128
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Children and adults also answered a questionnaire before the lessons and in week 8. One item asked whether people have a duty to save water. Table 1 shows the results from week 8. Before the lessons, 40% to 42% had agreed in every group of children and of adults."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Questionnaire results in week 8",
+      "columns": [
+        "Measure",
+        "No lessons",
+        "Lessons only",
+        "Lessons and task"
+      ],
+      "rows": [
+        [
+          "Children’s knowledge score (0–10)",
+          "4",
+          "8",
+          "8"
+        ],
+        [
+          "Children who agree with the duty",
+          "41%",
+          "72%",
+          "73%"
+        ],
+        [
+          "Adults who agree with the duty",
+          "41%",
+          "43%",
+          "67%"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In interviews, adults in the third condition described a change at home. “She stood by the chart and waited for my number,” one father said. “I was the one who had to explain myself.” Several said that they had begun to remind relatives and colleagues about leaking taps."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.water_lessons.q1",
+      "topic": "socialization",
+      "subtopic": "Agents of socialization and their reach",
+      "needs_passage": true,
+      "prompt": "Judging by Figure 1 and Table 1, what did the lessons achieve when they were given without the task?",
+      "options": {
+        "a": "They changed what children knew but not what they valued or how much water homes used",
+        "b": "They changed what children valued and cut water use at home by about a tenth",
+        "c": "They changed what children and adults valued but not how much water homes used",
+        "d": "They changed what children knew and valued but not how much water homes used"
+      },
+      "key": "d",
+      "hint": "Compare the second condition with the first, one measure at a time.",
+      "explanation": "With lessons only, children scored 8 rather than 4 on knowledge, and 72% rather than 41% felt a duty to save water. Adults’ views were about the same as without lessons (43% and 41%). Water use stayed between 149 and 151 L in both conditions, and such small ups and downs are no sign of an effect. A cut of a tenth would be about 15 L. The school had socialized the children, but there is no sign that the new norm had reached the rest of the household.",
+      "sources": [
+        "os_soc_5_3"
+      ]
+    },
+    {
+      "id": "ps.p.water_lessons.q2",
+      "topic": "socialization",
+      "subtopic": "Direction of socialization",
+      "needs_passage": true,
+      "prompt": "Which description of socialization fits the homes in the third condition best?",
+      "options": {
+        "a": "Children acted as agents who passed a norm on to their parents",
+        "b": "Children gave up an old identity in order to take on a new one",
+        "c": "Parents acted as agents who passed a norm on to their children",
+        "d": "Parents prepared in advance for a role that they would take on later"
+      },
+      "key": "a",
+      "hint": "Who checked on whom at home?",
+      "explanation": "Children were taught the norm at school, and adults in the same homes came to share it far more often than where there was no task (67%, compared with 43%). The father’s remark shows the child checking and the adult explaining. Influence is usually pictured as running from parent to child, but it can also run the other way. Preparing for a later role is anticipatory socialization, and giving up an identity is part of resocialization. Neither happened here.",
+      "sources": [
+        "os_soc_5_3"
+      ]
+    },
+    {
+      "id": "ps.p.water_lessons.q3",
+      "topic": "socialization",
+      "subtopic": "Internalized norms and outside control",
+      "needs_passage": false,
+      "prompt": "In the third condition, water use was still low in week 20. Which finding would best show that adults had internalized the norm and were not just responding to being checked by their children?",
+      "options": {
+        "a": "Adults used just as little water when the chart was put back on the kitchen wall",
+        "b": "Adults used just as little water in weeks when their children were away at camp",
+        "c": "Adults could still recall how much water they had used in each of the eight weeks",
+        "d": "Adults used less water in weeks when their children asked about it more often"
+      },
+      "key": "b",
+      "hint": "What would tell a private commitment from mere compliance?",
+      "explanation": "A person who has internalized a norm follows it because it has become their own, so the behavior should last when nobody can praise or criticize. Low use while the child is away fits that. Use that falls when children ask more often suggests outside control. So might low use with the chart back on the wall. Remembering past numbers shows knowledge, not commitment.",
+      "sources": [
+        "os_soc_3_2"
+      ]
+    },
+    {
+      "id": "ps.p.water_lessons.q4",
+      "topic": "socialization",
+      "subtopic": "Separating parts of a program",
+      "needs_passage": true,
+      "prompt": "Someone claims that the third condition worked only because the children had been taught about water beforehand. Which added condition would test this claim most directly?",
+      "options": {
+        "a": "A leaflet about water for adults without any lessons at school",
+        "b": "The lessons and the task with younger children",
+        "c": "The weekly task at home without any lessons at school",
+        "d": "The weekly lessons at school for twice as many weeks"
+      },
+      "key": "c",
+      "hint": "Which parts did the third condition have, and which one does the claim say was needed?",
+      "explanation": "The study has neither part, lessons alone, and both parts together. It lacks the full task alone. If water use fell as much with only the meter, the chart and the weekly agreement, the lessons weren’t needed. If it didn’t fall, the claim would gain support. A leaflet leaves out the lessons but also replaces the task, so it wouldn’t show what the task can do alone. Longer lessons or younger children would change something that the claim isn’t about.",
+      "sources": [
+        "os_psy_2_3"
+      ]
+    }
+  ]
+}

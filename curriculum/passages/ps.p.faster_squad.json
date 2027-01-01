@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.faster_squad",
+  "section": "PS",
+  "title": "Moving Up to a Faster Swimming Squad",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_11_5",
+      "title": "Psychology 2e, 11.5 Humanistic Approaches",
+      "url": "https://openstax.org/books/psychology-2e/pages/11-5-humanistic-approaches"
+    },
+    {
+      "id": "os_psy_2_3",
+      "title": "Psychology 2e, 2.3 Analyzing Findings",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
+    },
+    {
+      "id": "os_soc_6_1",
+      "title": "Introduction to Sociology 3e, 6.1 Types of Groups",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/6-1-types-of-groups"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A swimming club had 80 members aged 13 to 15 who were the fastest in their own squads and just short of the time required for the next squad. The club had 40 free places in the faster squads, and it filled them by lot. The other 40 stayed where they were. All squads trained for the same number of hours, with the same coaches."
+    },
+    {
+      "kind": "text",
+      "text": "Every swimmer was timed over 100 meters and completed a questionnaire before the change and six months later. It measured how good they felt they were at swimming, how good they felt they were at schoolwork, and how much they valued themselves as a person in general. Table 1 shows the means."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Means before the change and six months later",
+      "columns": [
+        "Measure",
+        "Moved, before",
+        "Moved, after",
+        "Stayed, before",
+        "Stayed, after"
+      ],
+      "rows": [
+        [
+          "Time for 100 m (s)",
+          "72.0",
+          "67.5",
+          "72.0",
+          "70.0"
+        ],
+        [
+          "Swimming self-concept (0–50)",
+          "37",
+          "30",
+          "37",
+          "39"
+        ],
+        [
+          "Schoolwork self-concept (0–50)",
+          "33",
+          "33",
+          "33",
+          "33"
+        ],
+        [
+          "General self-esteem (0–40)",
+          "29",
+          "29",
+          "29",
+          "29"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "When asked how they judged their own swimming, 85% of those who had moved, and 80% of those who had stayed, said that they looked at the others in their squad. Few mentioned the clock. A swimmer who had moved said, “I used to touch the wall first. Now I see everybody’s feet.”"
+    },
+    {
+      "kind": "text",
+      "text": "The head coach worried about the swimmers who had moved. He believed that a lower opinion of their own swimming was holding back their progress. The club had already tried something that bears on this. Half of the 40 swimmers who moved, again chosen by lot, had received a card each month showing only their own past times. The two halves had started with the same mean time and the same mean swimming self-concept. After six months, the mean swimming self-concept was 36 among swimmers with cards and 24 among those without. The mean time for 100 meters was 67.5 seconds in both halves."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.faster_squad.q1",
+      "topic": "self_concept",
+      "subtopic": "Self-concept and actual performance",
+      "needs_passage": true,
+      "prompt": "Over the six months, how did those who moved compare with those who stayed?",
+      "options": {
+        "a": "They improved less and came to rate their own swimming lower",
+        "b": "They improved more but came to rate their own swimming lower",
+        "c": "They improved more and came to rate their own swimming higher",
+        "d": "They improved as much but came to rate their own swimming lower"
+      },
+      "key": "b",
+      "hint": "In a race, a smaller number is better.",
+      "explanation": "Swimmers who moved cut 4.5 seconds from their time (72.0 to 67.5), while those who stayed cut 2.0 (72.0 to 70.0). Yet swimming self-concept fell from 37 to 30 in the first group and rose from 37 to 39 in the second. It is easy to assume that self-concept tracks achievement, or to read the lower times as worse. Here the faster group thought less of its own ability.",
+      "sources": [
+        "os_psy_11_5"
+      ]
+    },
+    {
+      "id": "ps.p.faster_squad.q2",
+      "topic": "self_concept",
+      "subtopic": "Comparing with others or with oneself",
+      "needs_passage": true,
+      "prompt": "Why did the cards most plausibly keep swimming self-concept close to where it had been before the move?",
+      "options": {
+        "a": "They gave swimmers their own past as a standard to compare with",
+        "b": "They told swimmers that the coaches were pleased with their efforts",
+        "c": "They showed swimmers that their squadmates were improving slowly",
+        "d": "They helped swimmers to become faster than the others who had moved"
+      },
+      "key": "a",
+      "hint": "What was printed on a card, and what did most swimmers otherwise use to judge themselves?",
+      "explanation": "Most swimmers judged themselves by the others in their squad, and after the move those others were faster. The cards showed only a swimmer’s own past times, and these were getting better. That offers a different comparison, with oneself over time. Swimmers with cards were no faster (67.5 seconds in both halves), and the cards said nothing about squadmates or about what the coaches thought.",
+      "sources": [
+        "os_soc_6_1"
+      ]
+    },
+    {
+      "id": "ps.p.faster_squad.q3",
+      "topic": "self_concept",
+      "subtopic": "Does self-concept drive performance?",
+      "needs_passage": true,
+      "prompt": "How does the comparison of swimmers with and without cards bear on the head coach’s belief?",
+      "options": {
+        "a": "It supports it, because self-concept and times both differed",
+        "b": "It counts against it, because neither self-concept nor times differed",
+        "c": "It counts against it, because self-concept differed but times did not",
+        "d": "It supports it, because those without cards had the lower self-concept"
+      },
+      "key": "c",
+      "hint": "If he were right, what should the group with the higher self-concept have done in the water?",
+      "explanation": "The coach expected lower self-concept to slow progress. The cards, given by lot, left one half at 36 and the other at 24, yet both halves swam 67.5 seconds from the same starting time. That counts against his belief, at least over six months. Belief in one’s ability often goes along with better performance, so this result is not the usual one. It also isn’t final proof: the lot decided who got a card, not who had which self-concept.",
+      "sources": [
+        "os_psy_2_3"
+      ]
+    },
+    {
+      "id": "ps.p.faster_squad.q4",
+      "topic": "self_concept",
+      "subtopic": "Self-concept in separate domains",
+      "needs_passage": true,
+      "prompt": "What does the whole of Table 1 suggest about how people see themselves?",
+      "options": {
+        "a": "A lower view of one’s ability in one area is made up for by a higher view in another",
+        "b": "A lower view of one’s ability in one area soon lowers how one values oneself overall",
+        "c": "A view of one’s ability in any area is fixed by the early teens and seldom changes",
+        "d": "A view of one’s ability in one area can change while views in other areas do not"
+      },
+      "key": "d",
+      "hint": "Compare the swimming row with the two rows below it.",
+      "explanation": "Swimming self-concept moved in both groups, down by 7 and up by 2, while schoolwork self-concept stayed at 33 and general self-esteem at 29. So these views can change separately, at least over six months. A drop that spread would have lowered the general score, and making up for it would have raised the schoolwork score. Nothing was fixed, since the swimming scores did change.",
+      "sources": [
+        "os_psy_11_5"
+      ]
+    }
+  ]
+}

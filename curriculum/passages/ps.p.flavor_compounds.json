@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.flavor_compounds",
+  "section": "PS",
+  "title": "Four Flavor Compounds and a Nose Clip",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_anat_14_1",
+      "title": "Sensory Perception, Anatomy and Physiology 2e",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception"
+    },
+    {
+      "id": "os_psy_5_5",
+      "title": "The Other Senses, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/5-5-the-other-senses"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Food scientists wanted to know how people notice four compounds, called J, K, L and M, that are found in spices and fruit. None of them has a visible color. Thirty adults were given pairs of cups on many trials. One cup held plain water and the other held water with a small amount of one compound. People sipped from both cups and chose the one that was not plain water. Someone who noticed nothing would be right 50% of the time by guessing."
+    },
+    {
+      "kind": "text",
+      "text": "Each compound was tested in four ways. In the first, nothing else was done. In the second, a soft clip closed the nose, so that no air could carry vapor from the mouth up to the top of the nasal cavity. In the third, the nose was open, but people had rinsed their mouths with a plant extract that briefly blocks the receptors for sweet taste. In the fourth, the nose was open, but a gel had quieted the nerve endings in the mouth that respond to heat and irritation. The extract and the gel had no taste or smell of their own by the time of the test. Table 1 shows the results."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Correct choices (%) for each compound. Guessing gives 50%.",
+      "columns": [
+        "Compound",
+        "No treatment",
+        "Nose clip",
+        "Sweet blocked",
+        "Irritation blocked"
+      ],
+      "rows": [
+        [
+          "J",
+          "95",
+          "51",
+          "95",
+          "94"
+        ],
+        [
+          "K",
+          "94",
+          "93",
+          "52",
+          "95"
+        ],
+        [
+          "L",
+          "96",
+          "95",
+          "94",
+          "51"
+        ],
+        [
+          "M",
+          "97",
+          "86",
+          "85",
+          "96"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "When people wore the clip and had also used the extract, they chose correctly on 51% of the trials with compound M."
+    },
+    {
+      "kind": "text",
+      "text": "In a second test, the same people rated how sweet a drink was, from 0 (not sweet) to 10 (extremely sweet). Water with compound K was rated 5.0 on average. Water with the same amount of K and a little of J was rated 6.5. When the nose clip was worn, both drinks were rated 5.0. Instruments showed that adding J changed neither the amount of K in the water nor how fast K spread through it. People who were asked to describe the smell of J most often wrote “ripe fruit.”"
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.flavor_compounds.q1",
+      "topic": "other_senses",
+      "subtopic": "Irritation and the chemical senses",
+      "needs_passage": true,
+      "prompt": "Which compound do people notice through receptors that also signal heat and pain?",
+      "options": {
+        "a": "J",
+        "b": "K",
+        "c": "L",
+        "d": "M"
+      },
+      "key": "c",
+      "hint": "For each compound, find the treatment that brought people down to guessing.",
+      "explanation": "Only the gel, which quiets endings that respond to heat and irritation, reduced L to guessing (51%). Blocking smell or sweetness made almost no difference to it. Hot peppers feel hot for a similar reason: they act on receptors for heat and pain, not on taste buds. J was lost with the nose clip, so it is smelled, and K was lost with the extract, so it is tasted as sweet.",
+      "sources": [
+        "os_anat_14_1"
+      ]
+    },
+    {
+      "id": "ps.p.flavor_compounds.q2",
+      "topic": "other_senses",
+      "subtopic": "Taste and smell in flavor",
+      "needs_passage": true,
+      "prompt": "Which description best fits how people notice compound M?",
+      "options": {
+        "a": "Either its smell or its sweetness is enough on its own",
+        "b": "Either its smell or its irritation is enough on its own",
+        "c": "Only its sweetness is used, and its smell goes unnoticed",
+        "d": "Its smell and its sweetness are both needed together"
+      },
+      "key": "a",
+      "hint": "What happened with one route blocked, and what happened with two?",
+      "explanation": "With the nose closed, 86% of choices were still correct, and with sweetness blocked, 85% were. So each route works without the other. With both blocked, people were guessing (51%), so no third route helped. If both routes were needed together, blocking either one would have left people guessing.",
+      "sources": [
+        "os_psy_5_5"
+      ]
+    },
+    {
+      "id": "ps.p.flavor_compounds.q3",
+      "topic": "other_senses",
+      "subtopic": "Losing the sense of smell",
+      "needs_passage": true,
+      "prompt": "A head injury cuts the fibers that run from a person's olfactory receptors to the olfactory bulbs on both sides. Which compounds should the person still notice?",
+      "options": {
+        "a": "J and M, but not K or L",
+        "b": "L, but not J, K or M",
+        "c": "K and L, but not J or M",
+        "d": "K, L and M, but not J"
+      },
+      "key": "d",
+      "hint": "Which column in Table 1 is most like this injury?",
+      "explanation": "Without these fibers, odors cannot be signaled to the brain, which should have the same effect as the nose clip. People wearing the clip still noticed K (93%), L (95%) and M (86%), but not J (51%). M has a smell, so it is tempting to leave it out, but its sweetness is enough for people to notice it.",
+      "sources": [
+        "os_psy_5_5"
+      ]
+    },
+    {
+      "id": "ps.p.flavor_compounds.q4",
+      "topic": "perception",
+      "subtopic": "Combining the senses",
+      "needs_passage": true,
+      "prompt": "What best explains the effect of adding J on the ratings of sweetness?",
+      "options": {
+        "a": "J irritated the mouth, and this was mistaken for sweetness",
+        "b": "The brain combined the smell of J with the taste of K",
+        "c": "J caused more K to reach the receptors on the tongue",
+        "d": "J stimulated the receptors for sweet taste directly"
+      },
+      "key": "b",
+      "hint": "Use what Table 1 shows about J, and what the nose clip did to the ratings.",
+      "explanation": "J raised sweetness from 5.0 to 6.5 only when people could smell it. With the clip, J alone was undetectable and the extra sweetness vanished. Blocking sweet taste or irritation barely affected detection of J. The amount and spread of K stayed the same. Together these findings favor the brain combining smell and taste.",
+      "sources": [
+        "os_psy_5_5"
+      ]
+    },
+    {
+      "id": "ps.p.flavor_compounds.q5",
+      "topic": "other_senses",
+      "subtopic": "Which route carries a flavor",
+      "needs_passage": true,
+      "prompt": "Someone rinses their mouth with the extract and also wears the nose clip. Which mixture would they still tell apart from plain water?",
+      "options": {
+        "a": "J and M",
+        "b": "J and K",
+        "c": "K and L",
+        "d": "K and M"
+      },
+      "key": "c",
+      "hint": "With both treatments in place, which receptors are still working?",
+      "explanation": "The clip removes smell and the extract removes sweetness, which leaves the endings that respond to heat and irritation. Only L acts on those, so a mixture has to contain L. J depends on smell and K on sweetness. M can be noticed by either route, but not when both are blocked, as the result of 51% shows.",
+      "sources": [
+        "os_anat_14_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.feared_sensations",
+  "section": "PS",
+  "title": "Practicing Feared Sensations",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_15_4",
+      "title": "Anxiety Disorders, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/15-4-anxiety-disorders"
+    },
+    {
+      "id": "wiki_safety_behaviors__anxiety_",
+      "title": "Safety behaviors (anxiety), Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Safety_behaviors_(anxiety)"
+    },
+    {
+      "id": "os_psy_16_2",
+      "title": "Types of Treatment, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/16-2-types-of-treatment"
+    },
+    {
+      "id": "os_psy_2_3",
+      "title": "Analyzing Findings, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
+    },
+    {
+      "id": "os_psy_2_2",
+      "title": "Approaches to Research, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-2-approaches-to-research"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "People with panic disorder have repeated panic attacks that seem to come from nowhere. For at least a month afterward, they worry about having more, or change their lives to avoid them. Many become afraid of harmless sensations, such as a pounding heart, that remind them of an attack. Some develop small habits that make them feel safe, such as sitting down at once, holding a water bottle or phoning a friend."
+    },
+    {
+      "kind": "text",
+      "text": "A clinic compared three eight-week programs for adults with panic disorder. All 120 people who took part gave consent, and chance assigned 40 of them to each program. In programs 1 and 2, people practiced bringing on the sensations that they feared, for example by climbing stairs quickly or turning in a chair, and stayed with the sensations until the fear eased. The exercises and the number of sessions were identical. In program 1, people agreed to do without their safety habits during practice. In program 2, they could use them whenever they wished. Program 3 had the same number of sessions, but taught people to relax their muscles and breathe slowly, and did not bring on any sensations."
+    },
+    {
+      "kind": "text",
+      "text": "Each group had an average of 8 panic attacks per month and avoided an average of 12 of the 20 everyday places on a list before the study. Table 1 shows the later results. The interviewers who collected them did not know which program anyone had been in."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Average results after the programs",
+      "columns": [
+        "Program",
+        "Attacks per month, week 8",
+        "Attacks per month, 6 months later",
+        "Places avoided, 6 months later"
+      ],
+      "rows": [
+        [
+          "1",
+          "3",
+          "2",
+          "3"
+        ],
+        [
+          "2",
+          "3",
+          "6",
+          "9"
+        ],
+        [
+          "3",
+          "5",
+          "5",
+          "8"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In interviews after program 2, one person said, “My heart raced on the stairs, but I sat down in time, so nothing happened.” After program 1, another said, “My heart raced, and it turned out to be just my heart racing.”"
+    },
+    {
+      "kind": "text",
+      "text": "Within program 2, the people who still used their safety habits most often at week 8 tended to have the most attacks six months later. Some of the people in this group had stopped using the habits without being asked to."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.feared_sensations.q1",
+      "topic": "psychological_disorders",
+      "subtopic": "Judging whether a treatment lasts",
+      "needs_passage": true,
+      "prompt": "In which program or programs was more than half of the early reduction in attacks lost over the next six months?",
+      "options": {
+        "a": "None of the programs",
+        "b": "Program 3 only",
+        "c": "Programs 2 and 3",
+        "d": "Program 2 only"
+      },
+      "key": "d",
+      "hint": "For each program, find the fall from 8 attacks by week 8, and then how much of it was undone.",
+      "explanation": "In program 2, attacks fell from 8 to 3, a reduction of 5, and then rose to 6. That undid 3 of the 5, or 60%. In program 3, attacks fell from 8 to 5 and stayed there, so its smaller benefit lasted. In program 1, attacks went on falling. Judging by week 8 alone, programs 1 and 2 would have looked equally good.",
+      "sources": [
+        "os_psy_15_4"
+      ]
+    },
+    {
+      "id": "ps.p.feared_sensations.q2",
+      "topic": "psychological_disorders",
+      "subtopic": "How safety habits keep fear going",
+      "needs_passage": true,
+      "prompt": "Why might program 2 have had less lasting results than program 1?",
+      "options": {
+        "a": "People used their habits before any of the sensations began",
+        "b": "People gave their habits the credit when nothing bad happened",
+        "c": "People practiced in fewer sessions than others in the study",
+        "d": "People learned to relax their bodies in place of facing fear"
+      },
+      "key": "b",
+      "hint": "Compare what the two people said they had learned on the stairs.",
+      "explanation": "The person in program 2 felt the sensations, but concluded that sitting down had prevented something bad. That leaves the belief that the sensations are dangerous untouched. The person in program 1 had no habit to credit, and so could learn that a racing heart was harmless. The exercises and the number of sessions were the same in both programs, and the quotation shows that the heart was already racing when the person sat down. Relaxation was taught only in program 3.",
+      "sources": [
+        "os_psy_15_4",
+        "wiki_safety_behaviors__anxiety_"
+      ]
+    },
+    {
+      "id": "ps.p.feared_sensations.q3",
+      "topic": "associative_learning",
+      "subtopic": "Extinction of conditioned fear",
+      "needs_passage": true,
+      "prompt": "Suppose that a pounding heart has become a conditioned stimulus for fear. In terms of conditioning, what did program 1 do that program 3 did not?",
+      "options": {
+        "a": "It presented the conditioned stimulus again and again without harm",
+        "b": "It paired the conditioned stimulus with a new relaxing response",
+        "c": "It kept the conditioned stimulus from occurring during the sessions",
+        "d": "It removed the fear after each safety habit that people carried out"
+      },
+      "key": "a",
+      "hint": "In which program did people feel their hearts pound during the sessions?",
+      "explanation": "In program 1, people repeatedly experienced a pounding heart without harm, favoring extinction of conditioned fear. Program 3 taught relaxation without bringing on the feared sensations. Relief after a safety habit would count as negative reinforcement if it made the habit more likely next time. Program 1 asked people to forgo those habits.",
+      "sources": [
+        "os_psy_15_4",
+        "os_psy_16_2"
+      ]
+    },
+    {
+      "id": "ps.p.feared_sensations.q4",
+      "topic": "psychological_disorders",
+      "subtopic": "Random assignment as evidence",
+      "needs_passage": true,
+      "prompt": "The link within program 2 is weak evidence that safety habits made attacks return, because people chose how often to use them. Which comparison gives the strongest evidence about the habits?",
+      "options": {
+        "a": "Program 2 at two times, because the same people are compared",
+        "b": "Programs 1 and 3, because neither of them allowed the habits",
+        "c": "Programs 1 and 2, because only the rule about habits differed",
+        "d": "Programs 2 and 3, because only one of them allowed the habits"
+      },
+      "key": "c",
+      "hint": "Which two programs were alike in everything else, and how did people get into them?",
+      "explanation": "Programs 1 and 2 had identical exercises and the same number of sessions, and chance decided who was in each. The rule about safety habits was the planned difference, so it is the most likely reason why attacks later fell to 2 in one and rose to 6 in the other. Program 3 had quite different content, and the passage doesn't say that it banned the habits. Following program 2 over time can't show what would have happened without them.",
+      "sources": [
+        "os_psy_2_3",
+        "os_psy_2_2"
+      ]
+    },
+    {
+      "id": "ps.p.feared_sensations.q5",
+      "topic": "psychological_disorders",
+      "subtopic": "Telling anxiety disorders apart",
+      "needs_passage": false,
+      "prompt": "For a year, a person has had sudden surges of intense fear, but only when speaking in meetings or eating with others. They fear looking foolish, and now avoid such events. Which diagnosis fits best?",
+      "options": {
+        "a": "Social anxiety disorder",
+        "b": "Agoraphobia",
+        "c": "Panic disorder",
+        "d": "Generalized anxiety disorder"
+      },
+      "key": "a",
+      "hint": "Are the surges of fear unexpected? What exactly does the person fear?",
+      "explanation": "The fear arises in situations where others might judge the person, and being judged is what they dread. That is typical of social anxiety disorder. Panic attacks can occur in many disorders. Panic disorder requires attacks that are unexpected, and these always have a clear trigger. In agoraphobia, people fear being unable to escape or get help. Generalized anxiety disorder involves worry about many parts of life.",
+      "sources": [
+        "os_psy_15_4"
+      ]
+    }
+  ]
+}

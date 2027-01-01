@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.zinc_air_cell",
+  "section": "CP",
+  "title": "Air supply in hearing-aid cells",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_chem_17_3",
+      "title": "Chemistry 2e, 17.3 Electrode and Cell Potentials",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials"
+    },
+    {
+      "id": "os_chem_17_7",
+      "title": "Chemistry 2e, 17.7 Electrolysis",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-7-electrolysis"
+    },
+    {
+      "id": "os_chem_17_5",
+      "title": "Chemistry 2e, 17.5 Batteries and Fuel Cells",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-5-batteries-and-fuel-cells"
+    },
+    {
+      "id": "os_chem_12_2",
+      "title": "Chemistry 2e, 12.2 Factors Affecting Reaction Rates",
+      "url": "https://openstax.org/books/chemistry-2e/pages/12-2-factors-affecting-reaction-rates"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Many hearing aids run on small cells that take one of their reactants from the air. Inside the cell, zinc powder is mixed with a solution of potassium hydroxide. A thin porous sheet on the other side lets in oxygen through tiny holes in the steel case. The cell is sold with a sticky tab over the holes. The half-reactions, written as reductions, are ZnO + H₂O + 2e⁻ → Zn + 2OH⁻ (E° = −1.25 V) and O₂ + 2H₂O + 4e⁻ → 4OH⁻ (E° = +0.40 V)."
+    },
+    {
+      "kind": "text",
+      "text": "A group tested cells that each contained 0.65 g of zinc (65 g/mol). Cases were made with one hole or with four identical holes, and cells were run in different gases at the same total pressure. Table 1 shows the voltage with no current flowing and with a steady current of 10 mA."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Voltage of cells under four conditions",
+      "columns": [
+        "Holes",
+        "Surrounding gas",
+        "Voltage at 0 mA (V)",
+        "Voltage at 10 mA (V)"
+      ],
+      "rows": [
+        [
+          "1",
+          "Air",
+          "1.40",
+          "0.85"
+        ],
+        [
+          "4",
+          "Air",
+          "1.40",
+          "1.28"
+        ],
+        [
+          "1",
+          "Pure oxygen",
+          "1.41",
+          "1.26"
+        ],
+        [
+          "4",
+          "Nitrogen",
+          "1.12",
+          "Below 0.10"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In a storage test, cells with four holes had their tabs removed and stood unused for four weeks. They were then discharged at 10 mA in ordinary air. Cells kept in dry air gave 55% of the charge that a fresh cell gives. Cells kept in dry air from which carbon dioxide had been removed gave 58%. Cells kept in moist air that contained carbon dioxide gave 88%."
+    },
+    {
+      "kind": "text",
+      "text": "The group noted that carbon dioxide reacts with hydroxide to form carbonate, and that water can pass through the holes in either direction. A cell with fewer holes lasts longer on the shelf once opened, but may not suit a powerful hearing aid. They advised users to keep the tab on until the cell is needed. Putting a tab back on after use helps only a little."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.zinc_air_cell.q1",
+      "topic": "electrochemistry",
+      "subtopic": "Standard cell potential",
+      "needs_passage": true,
+      "prompt": "What is the standard cell potential for the reaction that powers the hearing aid?",
+      "options": {
+        "a": "0.85 V",
+        "b": "1.65 V",
+        "c": "2.05 V",
+        "d": "2.90 V"
+      },
+      "key": "b",
+      "hint": "Which half-reaction runs in reverse? Does multiplying a half-reaction change its E°?",
+      "explanation": "Oxygen is reduced and zinc is oxidized, so E° = 0.40 − (−1.25) = 1.65 V. Adding the two values as listed gives a size of 0.85 V. The zinc half-reaction occurs twice for each O₂, but E° isn't multiplied, since potential doesn't depend on amount. Doubling the zinc value gives 2.90 V. The measured 1.40 V is lower because a real cell isn't ideal.",
+      "sources": [
+        "os_chem_17_3"
+      ]
+    },
+    {
+      "id": "cp.p.zinc_air_cell.q2",
+      "topic": "electrochemistry",
+      "subtopic": "Charge and running time",
+      "needs_passage": true,
+      "prompt": "If all the zinc can react, for about how long can a cell run at 10 mA? (F is about 96,500 C/mol, and 1 h is 3,600 s.)",
+      "options": {
+        "a": "27 h",
+        "b": "54 h",
+        "c": "107 h",
+        "d": "540 h"
+      },
+      "key": "b",
+      "hint": "How many moles of electrons does the zinc give up?",
+      "explanation": "The cell holds 0.65 ÷ 65 = 0.010 mol of zinc, and each atom gives up 2 electrons, so the charge is 0.020 × 96,500 = 1,930 C. At 0.010 C/s this lasts 193,000 s, or about 54 h. Counting one electron per zinc atom gives 27 h, and counting four gives 107 h.",
+      "sources": [
+        "os_chem_17_7"
+      ]
+    },
+    {
+      "id": "cp.p.zinc_air_cell.q3",
+      "topic": "stoichiometry",
+      "subtopic": "Mass change in an open cell",
+      "needs_passage": true,
+      "prompt": "Assume that no water or carbon dioxide passes through the holes. How does the mass of a cell change as all of its zinc reacts?",
+      "options": {
+        "a": "It rises by 0.32 g",
+        "b": "It falls by 0.65 g",
+        "c": "It does not change",
+        "d": "It rises by 0.16 g"
+      },
+      "key": "d",
+      "hint": "Add the two half-reactions. What enters the case, and does anything leave?",
+      "explanation": "The overall reaction is 2Zn + O₂ → 2ZnO. The 0.010 mol of zinc takes up 0.0050 mol of O₂, which weighs 0.0050 × 32 = 0.16 g, and the zinc oxide stays in the case. Using one O₂ for each zinc gives 0.32 g. The mass would stay the same only in a sealed cell that held both of its reactants from the start.",
+      "sources": [
+        "os_chem_17_5"
+      ]
+    },
+    {
+      "id": "cp.p.zinc_air_cell.q4",
+      "topic": "electrochemistry",
+      "subtopic": "Choosing a comparison",
+      "needs_passage": true,
+      "prompt": "The group argued that one hole gives a low voltage at 10 mA because oxygen enters too slowly, and not because of something else about the one-hole case. Which comparison in Table 1 tests this best, and what does it show?",
+      "options": {
+        "a": "One hole in air with four holes in air, which goes against the group",
+        "b": "One hole in air with one hole in oxygen, which goes against the group",
+        "c": "One hole in air with one hole in oxygen, which supports the group",
+        "d": "Four holes in air with four holes in nitrogen, which supports the group"
+      },
+      "key": "c",
+      "hint": "How many things should differ between the two rows you choose?",
+      "explanation": "Only the gas differs between the two rows with one hole. Changing air to pure oxygen raised the voltage at 10 mA from 0.85 to 1.26 V, close to the value for four holes in air, so the case itself isn't at fault. Comparing one hole with four changes the case as well. The nitrogen row shows that the cell needs oxygen, but says nothing about one hole.",
+      "sources": [
+        "os_chem_12_2"
+      ]
+    },
+    {
+      "id": "cp.p.zinc_air_cell.q5",
+      "topic": "electrochemistry",
+      "subtopic": "Causes of loss in storage",
+      "needs_passage": true,
+      "prompt": "What does the storage test suggest about why opened cells lose charge?",
+      "options": {
+        "a": "Loss of water matters much more than uptake of carbon dioxide",
+        "b": "Neither loss of water nor uptake of carbon dioxide matters much",
+        "c": "Uptake of carbon dioxide matters much more than loss of water",
+        "d": "Loss of water and uptake of carbon dioxide matter about equally"
+      },
+      "key": "a",
+      "hint": "Which two storage conditions differ only in moisture, and which two only in carbon dioxide?",
+      "explanation": "Removing carbon dioxide from dry air raised the result only from 55% to 58%. Keeping carbon dioxide but adding moisture raised it from 55% to 88%. So drying out accounts for most of the loss in these conditions. The reaction of carbon dioxide with hydroxide is real, and might matter more over a longer time, but it did little in four weeks.",
+      "sources": [
+        "os_chem_17_5"
+      ]
+    }
+  ]
+}

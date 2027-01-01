@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.three_surveys_of_religion",
+  "section": "PS",
+  "title": "Three Surveys of Religious Practice",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_2_2",
+      "title": "Psychology 2e, 2.2 Approaches to Research",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-2-approaches-to-research"
+    },
+    {
+      "id": "os_soc_13_1",
+      "title": "Introduction to Sociology 3e, 13.1 Who Are the Elderly? Aging in Society",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/13-1-who-are-the-elderly-aging-in-society"
+    },
+    {
+      "id": "os_soc_15_3",
+      "title": "Religion in the United States",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/15-3-religion-in-the-united-states"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A country’s statistics office surveyed adults about religion in 1980, 2000 and 2020. Each time, it drew a new random sample of 3,000 people, 1,000 in each of three age groups. One question asked whether people attended a religious service at least once a month. Table 1 shows the percentage who said that they did. Few people moved into or out of the country during this period."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Adults who attended a service at least monthly",
+      "columns": [
+        "Age at survey",
+        "1980",
+        "2000",
+        "2020"
+      ],
+      "rows": [
+        [
+          "20–39",
+          "49%",
+          "33%",
+          "21%"
+        ],
+        [
+          "40–59",
+          "60%",
+          "48%",
+          "32%"
+        ],
+        [
+          "60–79",
+          "71%",
+          "61%",
+          "47%"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In every survey, older people attended more often than younger ones. A newspaper concluded that people turn to religious services as they grow older, and that congregations therefore had no reason to worry about empty seats."
+    },
+    {
+      "kind": "text",
+      "text": "Other questions gave a different picture. The share of all adults who said that religion was important in their own lives was 64% in 1980, 62% in 2000 and 63% in 2020. The share who prayed or meditated in private every week was 51%, 52% and 51%. The share who belonged to a registered congregation fell from 58% to 29% over the whole period. Small groups that met in homes to read and talk about religious texts were rare in 1980, but 14% of adults had joined one by 2020."
+    },
+    {
+      "kind": "text",
+      "text": "The office also interviewed 60 people who had stopped going to services. Many said that their beliefs had not changed. Some had moved to a new town and had not looked for a congregation there. Others said that on Sundays they now worked. Members of shrinking congregations most often said that they missed the singing, the shared meals and the feeling of “being one body,” and mentioned the sermons less."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.three_surveys_of_religion.q1",
+      "topic": "demographics",
+      "subtopic": "Age effects and cohort effects",
+      "needs_passage": true,
+      "prompt": "Which account of why older people attended more often in 2020 do all three surveys in Table 1 support best?",
+      "options": {
+        "a": "They belong to generations that attended more at every age",
+        "b": "They attended less when they were young than young adults do now",
+        "c": "They were the only group whose attendance did not fall",
+        "d": "They began to attend more often as they became older"
+      },
+      "key": "a",
+      "hint": "People aged 20–39 in 1980 were 40–59 in 2000. Follow them through the table.",
+      "explanation": "The group aged 20–39 in 1980 had a rate of 49% then, 48% at ages 40–59 and 47% at ages 60–79. Other generations were as steady: 60% and 61%, and 33% and 32%. So the differences seem to lie between generations, called birth cohorts, more than between ages. Reading down a single column makes this look like an effect of age, which is the newspaper’s mistake. Each survey asked different people, so single individuals may still have changed.",
+      "sources": [
+        "os_soc_13_1"
+      ]
+    },
+    {
+      "id": "ps.p.three_surveys_of_religion.q2",
+      "topic": "demographics",
+      "subtopic": "Projecting from cohorts",
+      "needs_passage": true,
+      "prompt": "If the pattern in Table 1 continues, about what percentage of people aged 60–79 will attend at least monthly in 2040?",
+      "options": {
+        "a": "21%",
+        "b": "32%",
+        "c": "47%",
+        "d": "61%"
+      },
+      "key": "b",
+      "hint": "Who will be 60 to 79 years old in 2040, and how old were they in 2020?",
+      "explanation": "People aged 60–79 in 2040 were 40–59 in 2020, when 32% attended. Each generation in the table kept nearly the same rate over 20 years, so about 32% is the best estimate. The value 47% assumes that this age group always attends at its present rate, but its rate fell from 71% to 61% to 47% as new generations entered it. The value 21% belongs to people who will be only 40–59 in 2040.",
+      "sources": [
+        "os_soc_13_1"
+      ]
+    },
+    {
+      "id": "ps.p.three_surveys_of_religion.q3",
+      "topic": "social_institutions",
+      "subtopic": "Dimensions of secularization",
+      "needs_passage": true,
+      "prompt": "Secularization can refer to different things. Which description fits this country between 1980 and 2020?",
+      "options": {
+        "a": "Participation in formal religion and personal importance both held steady",
+        "b": "Participation in formal religion and personal importance fell together",
+        "c": "Participation in formal religion held steady, while personal importance fell",
+        "d": "Participation in formal religion fell, while personal importance held steady"
+      },
+      "key": "d",
+      "hint": "Sort the measures into those about organizations and those about a person’s own life.",
+      "explanation": "Attendance and membership of registered congregations (58% to 29%) both fell, and they describe formal religion. The share calling religion important (64%, 62%, 63%) and the share praying or meditating weekly (51%, 52%, 51%) hardly moved. New home groups also suggest that some practice moved out of the formal institution. Empty seats alone could be mistaken for a loss of belief.",
+      "sources": [
+        "os_soc_15_3"
+      ]
+    },
+    {
+      "id": "ps.p.three_surveys_of_religion.q4",
+      "topic": "demographics",
+      "subtopic": "Population change without individual change",
+      "needs_passage": false,
+      "prompt": "In a country without migration, nobody over 20 ever changes how often they sing in a choir. Yet the share of adults who sing in one falls every decade. How is this possible?",
+      "options": {
+        "a": "Adults sing in choirs more often when they are young than when they are old",
+        "b": "Fewer children are born, so the average age of the adults keeps rising",
+        "c": "Choir participation is lower among new adults than among those dying",
+        "d": "Researchers ask different adults each time, so the answers vary by chance"
+      },
+      "key": "c",
+      "hint": "If no person changes, what else about the population can?",
+      "explanation": "Suppose 20 of every 100 adults who die sang in a choir and only 10 of every 100 entering adulthood sing in one. With equal numbers entering and leaving, the population loses 10 singers per 100 replacements even if nobody changes their habits. Age alone tells us nothing about participation. Different samples could change an estimate but would not change the population share.",
+      "sources": [
+        "os_soc_13_1"
+      ]
+    },
+    {
+      "id": "ps.p.three_surveys_of_religion.q5",
+      "topic": "social_institutions",
+      "subtopic": "Limits of repeated surveys",
+      "needs_passage": true,
+      "prompt": "Which possibility could make Table 1 hide a real fall in attendance among the people who were aged 20–39 in 1980?",
+      "options": {
+        "a": "People who attend often have more children than those who seldom do",
+        "b": "People who attend often live longer than people who seldom do",
+        "c": "People overstated their attendance by the same amount each time",
+        "d": "People who seldom attend dropped out after their first interview"
+      },
+      "key": "b",
+      "hint": "How did the office choose the people for each survey?",
+      "explanation": "If frequent attenders live longer, they make up a growing share of their generation’s survivors. That alone would push the rate up, so a steady rate could hide the fact that individuals attended less. Dropping out between interviews is a problem when the same people are followed, but here each survey drew a new random sample. An equal overstatement shifts every figure alike and leaves the trend intact. Children belong to a later generation.",
+      "sources": [
+        "os_psy_2_2"
+      ]
+    }
+  ]
+}

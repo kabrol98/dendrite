@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.shear_waves",
+  "section": "CP",
+  "title": "Timing slow waves in soft gels",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_phys_17_2",
+      "title": "College Physics 2e, 17.2 Speed of Sound, Frequency, and Wavelength",
+      "url": "https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength"
+    },
+    {
+      "id": "os_phys_16_9",
+      "title": "College Physics 2e, 16.9 Waves",
+      "url": "https://openstax.org/books/college-physics-2e/pages/16-9-waves"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A scarred liver is stiffer than a healthy one. One way to measure stiffness without surgery is to shake the skin gently and time the waves that spread below. Before trying this on people, researchers used blocks of gel with the density of soft tissue."
+    },
+    {
+      "kind": "text",
+      "text": "A small vibrator touched one face of a block and moved up and down along that face, 100 times per second. The waves traveled into the block at right angles to the face, and a scanner recorded the motion of the gel at several distances. At every point the gel moved parallel to the face, as the vibrator did. Figure 1 shows when the first wave arrived."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Arrival of the first wave in three blocks of gel",
+      "style": "line",
+      "x": {
+        "label": "Distance from vibrator",
+        "unit": "mm",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Arrival time",
+        "unit": "ms",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Gel 1",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 10,
+              "y": 10
+            },
+            {
+              "x": 20,
+              "y": 20
+            },
+            {
+              "x": 30,
+              "y": 30
+            },
+            {
+              "x": 40,
+              "y": 40
+            }
+          ]
+        },
+        {
+          "name": "Gel 2",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 10,
+              "y": 5
+            },
+            {
+              "x": 20,
+              "y": 10
+            },
+            {
+              "x": 30,
+              "y": 15
+            },
+            {
+              "x": 40,
+              "y": 20
+            }
+          ]
+        },
+        {
+          "name": "Gel 3",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 10,
+              "y": 10
+            },
+            {
+              "x": 20,
+              "y": 20
+            },
+            {
+              "x": 30,
+              "y": 22.5
+            },
+            {
+              "x": 40,
+              "y": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "Gels 1 and 2 were each uniform. The researchers sheared samples of them, by sliding the top face sideways, to find the stiffness, which is the shear stress divided by the shear strain. It was 1.0 kPa for gel 1 and 4.0 kPa for gel 2. Gel 3 had been prepared by a colleague, who did not say how it was made. Running the vibrator at 200 Hz gave the same arrival times in every block."
+    },
+    {
+      "kind": "text",
+      "text": "In another block of gel 1, a layer of water 10 mm thick was sealed inside, 20 mm from the vibrator. Waves arrived normally at the near edge of the water, but no motion was detected in the water or in the gel beyond it. Sound pulses from the scanner crossed the same layer easily. The researchers noted that cysts filled with fluid might therefore confuse a measurement in a patient, and that the liver, unlike these gels, also contains blood vessels."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.shear_waves.q1",
+      "topic": "waves_basics",
+      "subtopic": "Speed from arrival times",
+      "needs_passage": true,
+      "prompt": "What do the arrival times in Figure 1 suggest about gel 3?",
+      "options": {
+        "a": "Its first 20 mm are like gel 1, and the part beyond is stiffer than gel 2",
+        "b": "It has one stiffness throughout, which lies between those of gels 1 and 2",
+        "c": "Its first 20 mm are like gel 1, and the part beyond is softer than gel 1",
+        "d": "Its first 20 mm are like gel 1, and the part beyond is the same as gel 2"
+      },
+      "key": "a",
+      "hint": "On this graph, what does a less steep line say about the speed of the wave?",
+      "explanation": "Up to 20 mm the times match those of gel 1, a speed of 1.0 m/s. Beyond it, the wave covers 20 mm in 5 ms, or 4.0 m/s, faster than the 2.0 m/s of gel 2. Gels 1 and 2 show that waves are faster in the stiffer gel. A flatter line is easy to misread as a slower wave, but time is on the vertical axis.",
+      "sources": [
+        "os_phys_17_2",
+        "os_phys_16_9"
+      ]
+    },
+    {
+      "id": "cp.p.shear_waves.q2",
+      "topic": "waves_basics",
+      "subtopic": "Speed and stiffness",
+      "needs_passage": true,
+      "prompt": "Assume each doubling of wave speed multiplies stiffness by the same factor in all three gels. What is the stiffness of gel 3 beyond 20 mm?",
+      "options": {
+        "a": "4.0 kPa",
+        "b": "8.0 kPa",
+        "c": "16 kPa",
+        "d": "32 kPa"
+      },
+      "key": "c",
+      "hint": "How did the speed change between gels 1 and 2 when the stiffness rose from 1.0 to 4.0 kPa?",
+      "explanation": "Gel 2 is 4 times as stiff as gel 1 but carries waves only twice as fast (2.0 and 1.0 m/s), so stiffness goes as the square of speed. Beyond 20 mm in gel 3 the wave covers 20 mm in 5 ms, or 4.0 m/s. This is 4 times the speed in gel 1, so the stiffness is 16 times 1.0 kPa. Assuming direct proportion gives 4.0 kPa from gel 1 or 8.0 kPa from gel 2.",
+      "sources": [
+        "os_phys_17_2"
+      ]
+    },
+    {
+      "id": "cp.p.shear_waves.q3",
+      "topic": "waves_basics",
+      "subtopic": "Wavelength, speed and frequency",
+      "needs_passage": true,
+      "prompt": "What is the wavelength in gel 2 when the vibrator runs at 200 Hz?",
+      "options": {
+        "a": "5 mm",
+        "b": "10 mm",
+        "c": "20 mm",
+        "d": "40 mm"
+      },
+      "key": "b",
+      "hint": "Find the wave's speed from Figure 1. Did it depend on the frequency?",
+      "explanation": "In gel 2 the wave covers 40 mm in 20 ms, which is 2.0 m/s, and the arrival times were the same at 200 Hz. Then λ = v ÷ f = 2.0 ÷ 200 = 0.010 m. At 100 Hz the wavelength would be 20 mm, and 5 mm is the value for gel 1 at 200 Hz.",
+      "sources": [
+        "os_phys_17_2"
+      ]
+    },
+    {
+      "id": "cp.p.shear_waves.q4",
+      "topic": "waves_basics",
+      "subtopic": "Transverse and longitudinal waves",
+      "needs_passage": false,
+      "prompt": "A wave travels through a block of gel and shakes it sideways, perpendicular to the way the wave is going. It can't cross a layer of water, although sound can. Why?",
+      "options": {
+        "a": "Water doesn't spring back when it is squeezed along the wave's path",
+        "b": "Water changes the frequency of a wave that enters it from a solid",
+        "c": "Water is less dense than gel, so a wave can't be passed on to it",
+        "d": "Water doesn't spring back when its layers slide past one another"
+      },
+      "key": "d",
+      "hint": "What must a material do, after it is pushed out of place, to pass on each of the two kinds of wave?",
+      "explanation": "The motion is at right angles to the direction of travel, so the wave is transverse. Each layer has to drag the next one sideways and be pulled back. Water does resist being squeezed, which is why longitudinal sound waves get through, but its layers slide freely. A wave keeps its frequency when it enters another material.",
+      "sources": [
+        "os_phys_16_9"
+      ]
+    },
+    {
+      "id": "cp.p.shear_waves.q5",
+      "topic": "waves_basics",
+      "subtopic": "Crossing into another material",
+      "needs_passage": true,
+      "prompt": "A 100 Hz wave passes from the first 20 mm of gel 3 into the rest of the block. What happens to its frequency and wavelength?",
+      "options": {
+        "a": "The frequency and the wavelength both become twice as large",
+        "b": "The frequency stays the same, and the wavelength becomes 4 times as long",
+        "c": "The frequency becomes 4 times as high, and the wavelength stays the same",
+        "d": "The frequency stays the same, and the wavelength becomes one quarter as long"
+      },
+      "key": "b",
+      "hint": "Which of the two is set by the vibrator? How does the speed change at the boundary?",
+      "explanation": "Each cycle that reaches the boundary sends one cycle on, so the frequency stays at 100 Hz. The speed rises from 1.0 to 4.0 m/s, and λ = v ÷ f rises from 10 to 40 mm. Reading the flatter line as a slower wave would give one quarter.",
+      "sources": [
+        "os_phys_17_2"
+      ]
+    }
+  ]
+}

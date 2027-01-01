@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.program_interviews",
+  "section": "PS",
+  "title": "Interviews for a Summer Science Program",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_2_3",
+      "title": "Psychology 2e, 2.3 Analyzing Findings",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
+    },
+    {
+      "id": "os_soc_16_2",
+      "title": "Introduction to Sociology 3e, 16.2 Theoretical Perspectives on Education",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/16-2-theoretical-perspectives-on-education"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A university runs a free summer program in science for 16-year-olds. Applicants are interviewed, and a high rating nearly guarantees a place. Sociologists studied 240 applicants who had all earned about the same score on a written science test. Half had parents with university degrees (group D), and half had parents without them (group N)."
+    },
+    {
+      "kind": "text",
+      "text": "Each applicant was assigned at random to one of two interview formats. The open format was a friendly conversation, after which interviewers rated the applicant’s “scientific promise” from 0 to 100. In the structured format, each applicant worked through the same three problems aloud, and interviewers gave points for listed steps in the reasoning, also up to 100. Interviewers were not told anything about the families. Table 1 shows the results. Mentions are the number of times that an applicant spoke of a museum, a trip abroad or a book read for pleasure."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Mean results by interview format and group",
+      "columns": [
+        "Measure",
+        "Open, D",
+        "Open, N",
+        "Structured, D",
+        "Structured, N"
+      ],
+      "rows": [
+        [
+          "Interview rating",
+          "75",
+          "59",
+          "67",
+          "66"
+        ],
+        [
+          "Mentions per interview",
+          "6",
+          "1",
+          "1",
+          "1"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The sociologists then removed all such mentions from transcripts of the open interviews. A panel of scientists, who knew nothing of the study, rated the quality of the reasoning in what was left. The mean was 64 for group D and 65 for group N. The original interviewers had been asked what guided their ratings. Most said that they had looked only at reasoning, and that the best applicants had seemed “naturally curious” and “easy to talk to.”"
+    },
+    {
+      "kind": "text",
+      "text": "In the following year, 80 new applicants from group N had one of two lessons before an open interview, decided by lot. Forty practiced talking about their interests in the style that the interviewers seemed to like. The other 40 had an extra lesson in science. The mean ratings were 72 after the conversation lesson and 60 after the science lesson. The panel rated the reasoning in both sets of transcripts at 65."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.program_interviews.q1",
+      "topic": "social_institutions",
+      "subtopic": "How selection affects groups",
+      "needs_passage": true,
+      "prompt": "Compared with the open format, what happened to the ratings of the two groups in the structured format (Table 1)?",
+      "options": {
+        "a": "Group N was rated higher and group D lower, so the gap nearly closed",
+        "b": "Group N was rated the same and group D lower, so the gap nearly closed",
+        "c": "Both groups were rated higher by about as much, so the gap stayed the same",
+        "d": "Group N was rated higher and group D the same, so the gap nearly closed"
+      },
+      "key": "a",
+      "hint": "Compare each group with itself in the other format before comparing the two groups.",
+      "explanation": "Group D went from 75 in the open format to 67 in the structured one, and group N went from 59 to 66. The gap shrank from 16 points to 1 because both groups’ ratings moved. It would be wrong to say that the structured format only helped group N: group D also lost an advantage that it had in conversation.",
+      "sources": [
+        "os_soc_16_2"
+      ]
+    },
+    {
+      "id": "ps.p.program_interviews.q2",
+      "topic": "social_class",
+      "subtopic": "Cultural capital",
+      "needs_passage": true,
+      "prompt": "Which result is the strongest evidence that cultural capital, and not better reasoning, lay behind the gap in the open format?",
+      "options": {
+        "a": "The ratings of both groups in the structured format",
+        "b": "The interviewers’ account of what had guided them",
+        "c": "The panel’s ratings of the edited transcripts",
+        "d": "The two groups’ similar scores on the written test"
+      },
+      "key": "c",
+      "hint": "Which comparison changes the least about the work being judged?",
+      "explanation": "Cultural capital is knowledge, taste and manner that a society’s institutions reward. Once the mentions were removed, the panel found the reasoning in the same open interviews equally good (64 and 65). The structured interviews and the written test also suggest similar ability, but they measured it in another setting. The interviewers believed that they had judged only reasoning, and the other results contradict them.",
+      "sources": [
+        "os_soc_16_2"
+      ]
+    },
+    {
+      "id": "ps.p.program_interviews.q3",
+      "topic": "social_class",
+      "subtopic": "Cultural capital",
+      "needs_passage": true,
+      "prompt": "Suppose that the 80 applicants from the following year had been given structured interviews after their lessons. Going by the results in the passage, how would the ratings of the two lesson groups most likely have compared?",
+      "options": {
+        "a": "They would have been higher after the conversation lesson",
+        "b": "They would have been about the same in both lesson groups",
+        "c": "They would have been lower in both groups than in open interviews",
+        "d": "They would have been higher after the science lesson"
+      },
+      "key": "b",
+      "hint": "What does the structured format give points for, and did either lesson change it?",
+      "explanation": "The structured format gives points for steps of reasoning, and the panel rated reasoning at 65 after either lesson. So neither lesson should give an edge. The conversation lesson raised open ratings (72 against 60) by changing style, which earns no points here. A science lesson sounds as if it should help, but it left the rated reasoning no better than the other lesson did.",
+      "sources": [
+        "os_psy_2_3"
+      ]
+    },
+    {
+      "id": "ps.p.program_interviews.q4",
+      "topic": "social_institutions",
+      "subtopic": "What a matched comparison can miss",
+      "needs_passage": false,
+      "prompt": "All of the applicants had about the same score on the written test. What does this feature of the study keep it from showing?",
+      "options": {
+        "a": "Whether the format of an interview changes the ratings of each group",
+        "b": "Whether interviewers respond to style when reasoning is equally good",
+        "c": "Whether applicants from group N can learn to speak in a favored style",
+        "d": "Whether family background affects the chance of earning such a score"
+      },
+      "key": "d",
+      "hint": "Who was left out because of this requirement?",
+      "explanation": "Including only people with similar scores makes the interviews easy to compare, but it removes any earlier inequality from view. Children of parents without degrees might reach such scores less often, because of their schools or the help available at home, and this study couldn’t detect that. The other three questions are the ones that the formats, the edited transcripts and the lessons addressed.",
+      "sources": [
+        "os_soc_16_2"
+      ]
+    }
+  ]
+}

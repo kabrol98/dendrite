@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.catheter_coil",
+  "section": "CP",
+  "title": "Steering a catheter with a small coil",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_phys_22_7",
+      "title": "College Physics 2e, 22.7 Magnetic Force on a Current-Carrying Conductor",
+      "url": "https://openstax.org/books/college-physics-2e/pages/22-7-magnetic-force-on-a-current-carrying-conductor"
+    },
+    {
+      "id": "os_phys_22_8",
+      "title": "College Physics 2e, 22.8 Torque on a Current Loop: Motors and Meters",
+      "url": "https://openstax.org/books/college-physics-2e/pages/22-8-torque-on-a-current-loop-motors-and-meters"
+    },
+    {
+      "id": "os_phys_20_4",
+      "title": "College Physics 2e, 20.4 Electric Power and Energy",
+      "url": "https://openstax.org/books/college-physics-2e/pages/20-4-electric-power-and-energy"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A catheter that is threaded through blood vessels must be turned into the right branch. Inside a magnetic resonance scanner this might be done without pull wires, because the scanner already supplies a strong, steady magnetic field. Engineers built a catheter whose flexible tip holds a flat rectangular coil of 50 turns. Current for the coil comes through fine wires from outside."
+    },
+    {
+      "kind": "text",
+      "text": "Each long side of the coil is 10 mm in length and stays perpendicular to the scanner's field, whatever the angle of the tip. The two long sides are 2 mm apart. With no current, the tip is straight and the plane of the coil is parallel to the field. A current makes the tip bend and the coil turn with it, so that its plane moves away from that position. The short sides of the coil don't help to turn the tip."
+    },
+    {
+      "kind": "text",
+      "text": "The tip was first tested without a magnet. Small weights were used to apply known torques, and the bending angle was proportional to the torque up to 60°. The tip was then placed in two scanners with fields of 1.5 T and 3.0 T. Figure 1 shows the angles that were reached."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Bending angle of the tip at two field strengths",
+      "style": "line",
+      "x": {
+        "label": "Current",
+        "unit": "A",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Bending angle",
+        "unit": "degrees",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "1.5 T",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0.1,
+              "y": 15
+            },
+            {
+              "x": 0.2,
+              "y": 28
+            },
+            {
+              "x": 0.3,
+              "y": 37
+            }
+          ]
+        },
+        {
+          "name": "3.0 T",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0.1,
+              "y": 28
+            },
+            {
+              "x": 0.2,
+              "y": 44
+            },
+            {
+              "x": 0.3,
+              "y": 54
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The coil also warms up. In still salt water at 37 °C, the water touching the coil was warmer by 0.5 °C at a current of 0.10 A, by 2.0 °C at 0.20 A and by 4.5 °C at 0.30 A. These values were the same in both scanners. The engineers wanted the rise to stay below 1 °C near a vessel wall. The bending angle was unaffected by the temperature of the water."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.catheter_coil.q1",
+      "topic": "magnetism",
+      "subtopic": "Force on a current-carrying wire",
+      "needs_passage": true,
+      "prompt": "What is the magnetic force on one long side of the coil in the 1.5 T scanner when the current is 0.20 A?",
+      "options": {
+        "a": "0.0030 N",
+        "b": "0.030 N",
+        "c": "0.15 N",
+        "d": "0.30 N"
+      },
+      "key": "c",
+      "hint": "How many wires lie side by side along one long side of the coil?",
+      "explanation": "For one wire, F = ILB = 0.20 A × 0.010 m × 1.5 T = 0.0030 N. The 50 turns put 50 wires along each side, so the force is 0.15 N. Adding both long sides would give 0.30 N, but those forces point in opposite directions.",
+      "sources": [
+        "os_phys_22_7"
+      ]
+    },
+    {
+      "id": "cp.p.catheter_coil.q2",
+      "topic": "magnetism",
+      "subtopic": "Torque on a coil",
+      "needs_passage": true,
+      "prompt": "In either scanner, doubling the current less than doubled the angle. Which explanation fits the design and the tests?",
+      "options": {
+        "a": "As the coil turned, the magnetic force on each long side became weaker at a given current",
+        "b": "As the coil turned, the lines along which its two forces act came closer together",
+        "c": "As the coil warmed, the field of the scanner passing through it became weaker",
+        "d": "As the tip bent, each added degree took a larger torque than the one before"
+      },
+      "key": "b",
+      "hint": "Torque is force times lever arm. Which of these did the turning of the coil change?",
+      "explanation": "The long sides stay perpendicular to the field, so the force on each remains NILB and keeps rising in proportion to the current. But the lever arm between the two opposite forces is greatest when the plane of the coil is parallel to the field, and shrinks as the coil turns from it. The test with weights rules out a tip that stiffens, since angle and torque were proportional up to 60°.",
+      "sources": [
+        "os_phys_22_8"
+      ]
+    },
+    {
+      "id": "cp.p.catheter_coil.q3",
+      "topic": "circuits",
+      "subtopic": "Heating by a current",
+      "needs_passage": true,
+      "prompt": "The engineers need a bend of 28°. What does a 3.0 T scanner change, compared with a 1.5 T scanner?",
+      "options": {
+        "a": "Warming falls to one half, which still breaks the limit",
+        "b": "Warming doubles, which moves it further above the limit",
+        "c": "Warming stays the same, which still breaks the limit",
+        "d": "Warming falls to one quarter, which meets the limit"
+      },
+      "key": "d",
+      "hint": "Read the current needed in each scanner. How does heating depend on current?",
+      "explanation": "Figure 1 shows 28° at 0.20 A in 1.5 T and at 0.10 A in 3.0 T. The water warms by 2.0 °C at the first current and by 0.5 °C at the second. Heating follows I²R, so half the current gives one quarter of the heating, and 0.5 °C is below the 1 °C limit.",
+      "sources": [
+        "os_phys_20_4"
+      ]
+    },
+    {
+      "id": "cp.p.catheter_coil.q4",
+      "topic": "magnetism",
+      "subtopic": "Testing a model",
+      "needs_passage": true,
+      "prompt": "One engineer predicted that current and field affect the angle only through their product. Which comparison in Figure 1 tests this most directly, and what does it show?",
+      "options": {
+        "a": "0.20 A at 1.5 T with 0.10 A at 3.0 T; the angles agree, which fits the prediction",
+        "b": "0.20 A at 1.5 T with 0.20 A at 3.0 T; the angles differ, which goes against it",
+        "c": "0.10 A at 1.5 T with 0.20 A at 3.0 T; the angles differ, which confirms it",
+        "d": "0.20 A at 1.5 T with 0.10 A at 3.0 T; the angles differ, which goes against it"
+      },
+      "key": "a",
+      "hint": "What does the prediction say about two settings that have the same product?",
+      "explanation": "The prediction says that equal products give equal angles, whatever the separate values. The product is 0.30 A·T for 0.20 A at 1.5 T and for 0.10 A at 3.0 T, and both gave 28°. In the other comparisons the products differ, so unequal angles are expected, and they neither break the prediction nor test it well.",
+      "sources": [
+        "os_phys_22_7"
+      ]
+    }
+  ]
+}

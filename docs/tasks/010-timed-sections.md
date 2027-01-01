@@ -15,7 +15,7 @@ Passages have 4 to 6 questions, so the number of single questions makes up the e
 |---|---|
 | Sections | Bio/Biochem, Chem/Phys or Psych/Soc. Single questions are on topics of the section's own categories, one for each topic as far as possible. |
 | Only new | Takes passages never opened, and questions never shown in any session. None that is hidden, written by ChatGPT, or waiting in an open tutor session. Starting uses them all up. |
-| How many are left | Shown for each section. The 90 passages make 3 full sections each, or 6 of half length. Opening one passage for practice takes that to 2. The number comes from the real lengths of the passages and the single questions left, and each section is picked so that the others can still be made. When a full one can't be made, the screen offers the half length or says there is none. |
+| How many are left | Shown for each section. The 159 passages make 6 full sections each in chemistry and physics and in psychology, and 3 in biology. At half length they make 12, 12 and 7. Opening passages for practice lowers that. The number comes from the real lengths of the passages and the single questions left, and each section is picked so that the others can still be made. When a full one can't be made, the screen offers the half length or says there is none. |
 | Until the end | No hints, answers, tutor or other screens. She can go back, change an answer, flag a question, and open a list of flagged and unanswered ones. |
 | No pause | The clock goes on if she leaves or closes the app, as in the exam. The first screen says so. |
 | Clock | Can be hidden. One warning when 5 minutes are left, even while hidden and over the list of questions. It shows the time left until she closes it. |

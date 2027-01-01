@@ -34,12 +34,15 @@ import UIKit
 
     // MARK: Choosing
 
-    @Test func allNinetyShip() throws {
+    /// How many passages ship.
+    private static let shipped = 159
+
+    @Test func everyPassageShips() throws {
         let clock = ContinuousClock()
         var starter = try StarterBank.demo()
         let time = clock.measure { starter.addShippedPassages() }
         print("Loaded passages in \(time)")
-        #expect(starter.passages.count == 90 && Dictionary(grouping: starter.passages, by: \.section).mapValues(\.count) == ["BB": 30, "CP": 30, "PS": 30])
+        #expect(starter.passages.count == Self.shipped && Dictionary(grouping: starter.passages, by: \.section).mapValues(\.count) == ["BB": 39, "CP": 60, "PS": 60])
         #expect(starter.questions.count == 13, "the question bank does not grow")
     }
 
@@ -52,7 +55,7 @@ import UIKit
             model.finish()
         }
         #expect(Set(sections) == ["BB", "CP", "PS"], "any section means the one used least")
-        #expect(model.unusedCount(.init()) == 87)
+        #expect(model.unusedCount(.init()) == Self.shipped - 3)
 
         let topic = try #require(model.topics(in: "CP").first { $0.unused > 1 })
         model.filter = .init(section: "CP", topicID: topic.id)
@@ -160,7 +163,7 @@ import UIKit
         let model = try launch()
         model.start()
         model.finish()
-        #expect(model.screen == .choosing && model.notice?.text.contains("still counts as used") == true && model.unusedCount(.init()) == 89)
+        #expect(model.screen == .choosing && model.notice?.text.contains("still counts as used") == true && model.unusedCount(.init()) == Self.shipped - 1)
         #expect(model.practice.dueCount == 0 && model.practice.bank.questions.count == 13)
     }
 
@@ -336,7 +339,7 @@ import UIKit
         #expect(new.screen == .choosing, "a screen from before the restore writes nothing")
         let restored = PassageModel(practice: PracticeModel(study: study))
         if isOlder {
-            #expect(try study.store.passages() == PassageRecord() && restored.screen == .choosing && restored.unusedCount(.init()) == 90)
+            #expect(try study.store.passages() == PassageRecord() && restored.screen == .choosing && restored.unusedCount(.init()) == Self.shipped)
             restored.start()
             #expect(restored.screen == .question)
         } else {

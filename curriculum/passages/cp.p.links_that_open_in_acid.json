@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.links_that_open_in_acid",
+  "section": "CP",
+  "title": "Links that open in acid",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_org_19_10",
+      "title": "Organic Chemistry: 19.10 Nucleophilic Addition of Alcohols: Acetal Formation",
+      "url": "https://openstax.org/books/organic-chemistry/pages/19-10-nucleophilic-addition-of-alcohols-acetal-formation"
+    },
+    {
+      "id": "os_chem_12_4",
+      "title": "Chemistry 2e: 12.4 Integrated Rate Laws",
+      "url": "https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws"
+    },
+    {
+      "id": "os_chem_12_3",
+      "title": "Chemistry 2e: 12.3 Rate Laws",
+      "url": "https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws"
+    },
+    {
+      "id": "os_org_7_9",
+      "title": "Organic Chemistry: 7.9 Carbocation Structure and Stability",
+      "url": "https://openstax.org/books/organic-chemistry/pages/7-9-carbocation-structure-and-stability"
+    },
+    {
+      "id": "os_org_19_5",
+      "title": "Organic Chemistry: 19.5 Nucleophilic Addition of H2O: Hydration",
+      "url": "https://openstax.org/books/organic-chemistry/pages/19-5-nucleophilic-addition-of-h2o-hydration"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Particles taken up by a cell are carried from the blood, at a pH near 7.4, into compartments where the pH is about 5. A link that is stable in the first setting and opens in the second could release its cargo only inside the cell. Chemists tested this idea with a dye attached to a water-soluble polymer through four kinds of link."
+    },
+    {
+      "kind": "text",
+      "text": "In links 1 and 2, a C=O group of the dye was masked. Its carbon was joined by two C–O single bonds to two OH groups of the polymer, and water was lost. The dye in link 1 was an aldehyde, so this carbon also carries one hydrogen. The dye in link 2 was a ketone, and the carbon carries two carbon groups. In link 3 the COOH group of a dye was joined to an OH group of the polymer as an ester. In link 4 the dye and the polymer were joined as a simple ether, with a single oxygen between two CH₂ groups."
+    },
+    {
+      "kind": "text",
+      "text": "Each polymer was kept at 37 °C in buffers of different pH, and the time needed for half of the dye to come off was measured (Figure 1). At each pH, release from links 1 to 3 was first order. Links 1 and 2 opened to give back the original dye. Changing the concentration of the buffer at constant pH had no effect. Link 4 released no dye at any pH within 60 days and is not shown."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Time for half of the dye to be released at 37 °C",
+      "style": "line",
+      "x": {
+        "label": "pH",
+        "unit": "",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Half-life",
+        "unit": "h",
+        "scale": "log"
+      },
+      "series": [
+        {
+          "name": "Link 1",
+          "points": [
+            {
+              "x": 4,
+              "y": 1
+            },
+            {
+              "x": 5,
+              "y": 10
+            },
+            {
+              "x": 6,
+              "y": 100
+            },
+            {
+              "x": 7,
+              "y": 1000
+            }
+          ]
+        },
+        {
+          "name": "Link 2",
+          "points": [
+            {
+              "x": 5,
+              "y": 0.1
+            },
+            {
+              "x": 6,
+              "y": 1
+            },
+            {
+              "x": 7,
+              "y": 10
+            },
+            {
+              "x": 8,
+              "y": 100
+            }
+          ]
+        },
+        {
+          "name": "Link 3",
+          "points": [
+            {
+              "x": 5,
+              "y": 3000
+            },
+            {
+              "x": 6,
+              "y": 4000
+            },
+            {
+              "x": 7,
+              "y": 1000
+            },
+            {
+              "x": 8,
+              "y": 100
+            },
+            {
+              "x": 9,
+              "y": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The authors add two cautions. The polymer doesn't stay in an acidic compartment forever, so a link that opens too slowly may be carried out of the cell again. In addition, blood contains enzymes that split esters, and the buffers did not. Results in a buffer can therefore show which links are worth testing further but can't show how any of them will behave in an animal."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.links_that_open_in_acid.q1",
+      "topic": "aldehydes_and_ketones",
+      "subtopic": "Choosing a link from rate data",
+      "needs_passage": true,
+      "prompt": "A link is needed that keeps at least 90% of the dye for 24 hours at pH 7 and releases more than half of it within 24 hours at pH 5. Which link meets both requirements?",
+      "options": {
+        "a": "Link 2",
+        "b": "Link 3",
+        "c": "Link 4",
+        "d": "Link 1"
+      },
+      "key": "d",
+      "hint": "Compare 24 hours with each half-life, first at pH 7 and then at pH 5.",
+      "explanation": "Link 1 has a half-life of 1,000 h at pH 7, so it loses only about 2% in 24 h. At pH 5 its half-life is 10 h, so more than two half-lives pass and about 80% is released (Figure 1). Link 2 opens fastest at pH 5, but with a half-life of 10 h at pH 7 it loses most of its dye within a day there. Link 3 takes 3,000 h to release half of its dye at pH 5. Link 4 released none within 60 days.",
+      "sources": [
+        "os_org_19_10",
+        "os_chem_12_4"
+      ]
+    },
+    {
+      "id": "cp.p.links_that_open_in_acid.q2",
+      "topic": "reaction_kinetics",
+      "subtopic": "Order of reaction from half-lives",
+      "needs_passage": true,
+      "prompt": "If the trend in Figure 1 continues, what is the half-life of link 2 at pH 4?",
+      "options": {
+        "a": "0.001 h",
+        "b": "0.01 h",
+        "c": "0.05 h",
+        "d": "1 h"
+      },
+      "key": "b",
+      "hint": "By what factor does the half-life change for each pH unit? How does [H⁺] change?",
+      "explanation": "For link 2 the half-life is 10 h at pH 7, 1 h at pH 6 and 0.1 h at pH 5. Each step of one pH unit raises [H⁺] tenfold and cuts the half-life tenfold, so the rate is first order in H⁺. At pH 4 the half-life should be 0.01 h, or 36 s. The value of 1 h belongs to link 1 at pH 4. A value of 0.05 h would mean a twofold change for this pH unit and not a tenfold one.",
+      "sources": [
+        "os_chem_12_3",
+        "os_chem_12_4"
+      ]
+    },
+    {
+      "id": "cp.p.links_that_open_in_acid.q3",
+      "topic": "aldehydes_and_ketones",
+      "subtopic": "Cation stability and acetal opening",
+      "needs_passage": true,
+      "prompt": "Opening of links 1 and 2 starts with protonation of one oxygen, which then leaves. What best explains the difference in speed between the two links?",
+      "options": {
+        "a": "The cation left behind is stabilized more in link 2, by an extra carbon group",
+        "b": "The cation left behind is stabilized more in link 2, by the hydrogen on its carbon",
+        "c": "The oxygens in link 2 are much weaker bases, so they let go of a proton faster",
+        "d": "The carbon in link 2 is less crowded, so water reaches it more easily"
+      },
+      "key": "a",
+      "hint": "What does the carbon carry in each link, and what charge does it have after one oxygen leaves?",
+      "explanation": "When the protonated oxygen leaves, the carbon is left with a positive charge that it shares with the other oxygen. In link 2 the carbon came from a ketone and carries two carbon groups, which donate electron density to the cation. In link 1 one of them is replaced by a hydrogen, which stabilizes less. The more stable cation forms faster, by a factor of 100 at each pH in Figure 1. The carbon in link 2 is more crowded, not less, which doesn't hold back a step in which a group leaves.",
+      "sources": [
+        "os_org_19_10",
+        "os_org_7_9"
+      ]
+    },
+    {
+      "id": "cp.p.links_that_open_in_acid.q4",
+      "topic": "aldehydes_and_ketones",
+      "subtopic": "Following oxygen through hydrolysis",
+      "needs_passage": true,
+      "prompt": "Link 2 is opened at pH 5 in water whose oxygen is ¹⁸O. Where is the ¹⁸O found in the products right after the link opens?",
+      "options": {
+        "a": "In both the C=O group of the dye and the OH groups of the polymer",
+        "b": "In the OH groups of the polymer only",
+        "c": "In the C=O group of the dye only",
+        "d": "In neither product, because water acts only as a source of protons"
+      },
+      "key": "c",
+      "hint": "Which bonds break when an OH group of the polymer leaves? Which atom does water attack?",
+      "explanation": "The protonated oxygen of the polymer leaves and takes its electrons, so the bond that breaks is between it and the former carbonyl carbon. Both polymer oxygens stay on the polymer. Water then adds to the positively charged carbon, and its oxygen becomes the oxygen of the C=O group. The polymer would pick up ¹⁸O only if water attacked the polymer's own carbons. Water is used up in the reaction, one molecule for each link, so it is more than a source of protons.",
+      "sources": [
+        "os_org_19_10",
+        "os_org_19_5"
+      ]
+    }
+  ]
+}

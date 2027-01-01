@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.leg_on_board",
+  "section": "CP",
+  "title": "Finding the weight of a lower leg",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_phys_9_2",
+      "title": "College Physics 2e, 9.2 The Second Condition for Equilibrium",
+      "url": "https://openstax.org/books/college-physics-2e/pages/9-2-the-second-condition-for-equilibrium"
+    },
+    {
+      "id": "os_phys_9_1",
+      "title": "College Physics 2e, 9.1 The First Condition for Equilibrium",
+      "url": "https://openstax.org/books/college-physics-2e/pages/9-1-the-first-condition-for-equilibrium"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "People who make artificial legs need to know how heavy the natural lower leg is, but a leg can't be weighed while it is attached. One indirect method uses a stiff, level board. Near one end the board rests on a fixed metal edge, which acts as a pivot. At the other end it rests on a small post that stands on a scale. The distance from the pivot to the post is 2.0 m. The scale was set to read zero with the empty board in place, so that later readings show only the effect of the person."
+    },
+    {
+      "kind": "text",
+      "text": "A volunteer lies face down along the board with the body straight and the ankles directly above the pivot. The reading is taken. Then the volunteer bends one knee until that lower leg points straight up, while the thigh, trunk, head and arms stay where they were. The reading is taken again. Here “lower leg” means everything below the knee, including the foot. Bending the knee moves the center of mass of the lower leg toward the scale. This horizontal shift was estimated from a body scan."
+    },
+    {
+      "kind": "text",
+      "text": "Three volunteers were tested. Volunteer 3 has an artificial lower leg on one side, and bent that knee. The scan of the artificial leg took the density of each of its parts into account. Table 1 shows the results. Each reading is the mean of five, and repeated readings agreed to within 0.3 N."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Scale readings before and after one knee was bent",
+      "columns": [
+        "Volunteer",
+        "Body weight (N)",
+        "Reading, straight (N)",
+        "Reading, knee bent (N)",
+        "Shift of lower leg (m)"
+      ],
+      "rows": [
+        [
+          "1",
+          "600",
+          "300",
+          "306",
+          "0.30"
+        ],
+        [
+          "2",
+          "800",
+          "420",
+          "428",
+          "0.32"
+        ],
+        [
+          "3",
+          "700",
+          "364",
+          "367",
+          "0.30"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The authors noted two weaknesses of the method. The change in the reading is small, so an error of a few tenths of a newton matters. The method also assumes that nothing except the lower leg moves. Volunteers tended to slide along the board as they bent the knee, and in later sessions a strap was used to hold the hips in place. Lying still was easier for volunteers who were allowed to rest the forehead on a small pad."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.leg_on_board.q1",
+      "topic": "mechanical_equilibrium",
+      "subtopic": "Center of mass from torques",
+      "needs_passage": true,
+      "prompt": "Use Table 1. With the body straight, how far from the pivot is the center of mass of volunteer 2?",
+      "options": {
+        "a": "0.53 m",
+        "b": "0.95 m",
+        "c": "1.05 m",
+        "d": "1.90 m"
+      },
+      "key": "c",
+      "hint": "Which two forces have a torque about the pivot, and how far from it does each act?",
+      "explanation": "The board is at rest, so the torques about the pivot balance: 420 N × 2.0 m = 800 N × d, and d = 1.05 m. The board's own weight was taken out by setting the scale to zero. The 0.53 comes from the ratio of the forces alone, without the 2.0 m. The value 0.95 m is the distance from the scale end.",
+      "sources": [
+        "os_phys_9_2"
+      ]
+    },
+    {
+      "id": "cp.p.leg_on_board.q2",
+      "topic": "mechanical_equilibrium",
+      "subtopic": "Torque from a moved weight",
+      "needs_passage": true,
+      "prompt": "What is the weight of the artificial lower leg of volunteer 3?",
+      "options": {
+        "a": "3 N",
+        "b": "10 N",
+        "c": "20 N",
+        "d": "40 N"
+      },
+      "key": "c",
+      "hint": "The change in the scale's torque must equal the change in some other torque.",
+      "explanation": "Only the lower leg moved, so the change in its torque equals the change in the scale's torque: w × 0.30 m = 3 N × 2.0 m, and w = 20 N. The 3 N is just the change in the reading. Dividing it by 0.30 and forgetting the 2.0 m gives 10 N. The same method gives 40 N for the natural leg of volunteer 1.",
+      "sources": [
+        "os_phys_9_2"
+      ]
+    },
+    {
+      "id": "cp.p.leg_on_board.q3",
+      "topic": "mechanical_equilibrium",
+      "subtopic": "Error from an unwanted movement",
+      "needs_passage": true,
+      "prompt": "Suppose volunteer 1's whole body had really slid 1 cm toward the scale while the knee was being bent, and no one noticed. What would the lower leg really weigh?",
+      "options": {
+        "a": "20 N",
+        "b": "34 N",
+        "c": "40 N",
+        "d": "60 N"
+      },
+      "key": "a",
+      "hint": "How much of the change in torque would the slide explain by itself?",
+      "explanation": "The total change in torque is 6 N × 2.0 m = 12 N·m. Sliding 600 N by 0.01 m accounts for 6 N·m, which leaves 6 N·m for the bend. Then w = 6 ÷ 0.30 = 20 N, half the 40 N that the method reports. Adding the slide's torque instead of subtracting it gives 60 N. A slide of 1 cm matters because the whole body is so much heavier than the leg.",
+      "sources": [
+        "os_phys_9_2"
+      ]
+    },
+    {
+      "id": "cp.p.leg_on_board.q4",
+      "topic": "mechanical_equilibrium",
+      "subtopic": "Balance of vertical forces",
+      "needs_passage": true,
+      "prompt": "How does the upward force of the pivot on the board change when volunteer 1 bends the knee?",
+      "options": {
+        "a": "It falls by 40 N",
+        "b": "It rises by 6 N",
+        "c": "It does not change",
+        "d": "It falls by 6 N"
+      },
+      "key": "d",
+      "hint": "The board is at rest before and after. What must the two upward forces add up to?",
+      "explanation": "The total weight is the same before and after, and the board stays at rest, so the two upward forces must have the same sum. The scale pushes up with 6 N more, so the pivot pushes up with 6 N less. The pivot doesn't lose the leg's full 40 N, because the leg only moved 0.30 m along a 2.0 m span.",
+      "sources": [
+        "os_phys_9_1"
+      ]
+    }
+  ]
+}

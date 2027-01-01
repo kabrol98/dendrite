@@ -268,6 +268,10 @@ public final class SQLiteStudyStore: StudyStore {
         try database.write { try Self.save((key, value), $0) }
     }
 
+    public func saveSettings(_ settings: [SettingChange]) throws {
+        try database.write { db in for setting in settings { try Self.save(setting, db) } }
+    }
+
     static func save(_ setting: SettingChange, _ db: Database) throws {
         if let value = setting.value {
             try db.execute(sql: """

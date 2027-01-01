@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "ps.p.drinks_before_lunch",
+  "section": "PS",
+  "title": "Four Drinks Before Lunch",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_psy_10_2",
+      "title": "Hunger and Eating, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/10-2-hunger-and-eating"
+    },
+    {
+      "id": "os_anat_23_4",
+      "title": "The Stomach, Anatomy and Physiology 2e",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-4-the-stomach"
+    },
+    {
+      "id": "os_bio_34_4",
+      "title": "Digestive System Regulation, Biology 2e",
+      "url": "https://openstax.org/books/biology-2e/pages/34-4-digestive-system-regulation"
+    },
+    {
+      "id": "os_psy_10_1",
+      "title": "Motivation, Psychology 2e",
+      "url": "https://openstax.org/books/psychology-2e/pages/10-1-motivation"
+    },
+    {
+      "id": "wiki_incentive_salience",
+      "title": "Incentive salience, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Incentive_salience"
+    },
+    {
+      "id": "wiki_motivation",
+      "title": "Motivation, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Motivation"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "What makes people stop eating? Two likely signals are how full the stomach is and how much energy has been taken in. These usually rise together, so researchers designed four drinks that separated them."
+    },
+    {
+      "kind": "text",
+      "text": "Sixty adults came to a laboratory on four days, a week apart, after eating the same breakfast. Each time, they were given one of the drinks 20 minutes before lunch. The drinks contained either 200 or 600 mL, and either 100 or 400 kilocalories (kcal). They had been made to taste equally sweet and feel equally thick, and nobody was told how they differed. Everyone received all four, in an order set by chance. Lunch was a large dish of pasta, and people ate as much as they liked. Table 1 shows how much energy they took in from the pasta, which does not include the energy in the drink. It also shows how far the hormone ghrelin, which promotes hunger, had fallen in the blood just before lunch."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Energy eaten at lunch, and fall in ghrelin before lunch",
+      "columns": [
+        "Volume of drink (mL)",
+        "Energy in drink (kcal)",
+        "Pasta eaten (kcal)",
+        "Fall in ghrelin"
+      ],
+      "rows": [
+        [
+          "200",
+          "100",
+          "900",
+          "10%"
+        ],
+        [
+          "600",
+          "100",
+          "780",
+          "10%"
+        ],
+        [
+          "200",
+          "400",
+          "800",
+          "30%"
+        ],
+        [
+          "600",
+          "400",
+          "680",
+          "30%"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "On the last day, when everyone had put down their forks and said that they wanted no more, the researchers waited five minutes and then made an offer. Half of the people, chosen by chance, were offered more of the pasta, and 4 of the 30 ate some. The other half were offered a warm fruit tart, and 23 of the 30 ate some. When asked, both groups had given the same average rating for how full they were just before the offer."
+    },
+    {
+      "kind": "text",
+      "text": "The participants all had a body weight in the middle of the range for their height, and none was trying to gain or lose weight. The researchers did not follow what people ate for the rest of the day, so some differences at lunch may have been made up later."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ps.p.drinks_before_lunch.q1",
+      "topic": "motivation",
+      "subtopic": "Adding up energy from drink and meal",
+      "needs_passage": true,
+      "prompt": "Counting the drink as well as the pasta, which drink led to the lowest total intake of energy?",
+      "options": {
+        "a": "200 mL with 100 kcal",
+        "b": "600 mL with 100 kcal",
+        "c": "200 mL with 400 kcal",
+        "d": "600 mL with 400 kcal"
+      },
+      "key": "b",
+      "hint": "Add two columns of Table 1 in each row.",
+      "explanation": "The totals are 1,000 kcal for the 200 mL drink with 100 kcal, 880 for the 600 mL drink with 100 kcal, 1,200 for the 200 mL drink with 400 kcal, and 1,080 for the 600 mL drink with 400 kcal. People ate the least pasta after the large drink with 400 kcal, but they ate only 100 kcal less because of the extra 300 kcal in it, so their total was higher.",
+      "sources": [
+        "os_psy_10_2"
+      ]
+    },
+    {
+      "id": "ps.p.drinks_before_lunch.q2",
+      "topic": "motivation",
+      "subtopic": "Signals that end a meal",
+      "needs_passage": true,
+      "prompt": "People ate less pasta after the larger drinks. Which signal do the results count against as the reason, and why?",
+      "options": {
+        "a": "Ghrelin, because it fell less after the larger of the drinks",
+        "b": "Stretch of the stomach, because both volumes cut pasta equally",
+        "c": "Stretch of the stomach, because the larger drinks held more energy",
+        "d": "Ghrelin, because it fell equally after small and large drinks"
+      },
+      "key": "d",
+      "hint": "Compare two drinks with the same energy but different volumes.",
+      "explanation": "With the energy held constant, 600 mL cut the pasta eaten by 120 kcal compared with 200 mL. The fall in ghrelin was the same for both volumes (10% or 30%, depending on energy), so ghrelin can't explain that difference. A larger drink does stretch the wall of the stomach more, and stretch receptors signal fullness, so stretch remains a likely reason. Volume and energy were varied separately, so the larger drinks did not hold more energy.",
+      "sources": [
+        "os_anat_23_4",
+        "os_bio_34_4"
+      ]
+    },
+    {
+      "id": "ps.p.drinks_before_lunch.q3",
+      "topic": "motivation",
+      "subtopic": "Drive and incentive",
+      "needs_passage": true,
+      "prompt": "Which theory of motivation best accounts for the difference between the two offers made after lunch?",
+      "options": {
+        "a": "Incentive theory, because an appealing food drew people to eat",
+        "b": "Arousal theory, because people were more alert after the meal",
+        "c": "Instinct theory, because people eat in the same way everywhere",
+        "d": "Drive-reduction theory, because people were still short of energy"
+      },
+      "key": "a",
+      "hint": "How full were the two groups, and what differed between the offers?",
+      "explanation": "Both groups felt equally full and had said that they wanted no more, so an unmet need for food can't explain why 23 of 30 ate tart and only 4 of 30 ate pasta. What differed was the food itself. Incentive theory says that attractive things outside the person can pull behavior, even without a need. Drive-reduction theory would predict little eating of either food.",
+      "sources": [
+        "os_psy_10_1",
+        "wiki_incentive_salience",
+        "wiki_motivation"
+      ]
+    },
+    {
+      "id": "ps.p.drinks_before_lunch.q4",
+      "topic": "motivation",
+      "subtopic": "Making up for energy in a drink",
+      "needs_passage": true,
+      "prompt": "Some drinks held 300 kcal more than others of the same volume. How much of that extra energy did people make up for by eating less pasta?",
+      "options": {
+        "a": "None of it",
+        "b": "About one third of it",
+        "c": "About two thirds of it",
+        "d": "All of it"
+      },
+      "key": "b",
+      "hint": "Hold the volume fixed and see how much the pasta eaten changed.",
+      "explanation": "At 200 mL, pasta fell from 900 to 800 kcal, and at 600 mL it fell from 780 to 680 kcal. Each time, people ate 100 kcal less after drinking 300 kcal more, so they made up for one third. The other two thirds were added to the total. If hunger tracked energy exactly, people would have made up for all of it.",
+      "sources": [
+        "os_psy_10_2"
+      ]
+    }
+  ]
+}

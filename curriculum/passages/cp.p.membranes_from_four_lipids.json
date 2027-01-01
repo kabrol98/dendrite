@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.membranes_from_four_lipids",
+  "section": "CP",
+  "title": "Membranes built from four synthetic lipids",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_bio_22_2",
+      "title": "Biology 2e: 22.2 Structure of Prokaryotes: Bacteria and Archaea",
+      "url": "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea"
+    },
+    {
+      "id": "os_org_18_3",
+      "title": "Organic Chemistry: 18.3 Reactions of Ethers: Acidic Cleavage",
+      "url": "https://openstax.org/books/organic-chemistry/pages/18-3-reactions-of-ethers-acidic-cleavage"
+    },
+    {
+      "id": "os_org_21_6",
+      "title": "Organic Chemistry: 21.6 Chemistry of Esters",
+      "url": "https://openstax.org/books/organic-chemistry/pages/21-6-chemistry-of-esters"
+    },
+    {
+      "id": "os_org_20_3",
+      "title": "Organic Chemistry: 20.3 Biological Acids and the Henderson–Hasselbalch Equation",
+      "url": "https://openstax.org/books/organic-chemistry/pages/20-3-biological-acids-and-the-henderson-hasselbalch-equation"
+    },
+    {
+      "id": "os_bio_5_1",
+      "title": "Biology 2e: 5.1 Components and Structure",
+      "url": "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
+    },
+    {
+      "id": "os_org_27_1",
+      "title": "Organic Chemistry: 27.1 Waxes, Fats, and Oils",
+      "url": "https://openstax.org/books/organic-chemistry/pages/27-1-waxes-fats-and-oils"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "The membrane lipids of many heat-loving microbes differ from ours in two ways at once. Their chains are joined to glycerol through ether bonds instead of ester bonds, and the chains carry a methyl branch on every fourth carbon. To separate the two effects, chemists made all four combinations. Each lipid had glycerol bound to two chains of the same kind and to the same phosphate head group. All chains were saturated, with 16 carbons along their length."
+    },
+    {
+      "kind": "text",
+      "text": "Each lipid was formed into small closed vesicles. To test resistance to base, the vesicles were kept at pH 12 and 25 °C for 24 hours, and the lipid that still had both chains was measured. To test resistance to heat, vesicles filled with a dye were kept at pH 7 and 60 °C for 24 hours, and the dye that had leaked out was measured. The transition temperature, at which the packed chains of a membrane become disordered and fluid, was found by calorimetry. Table 1 shows the results."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Properties of vesicles made from four lipids",
+      "columns": [
+        "Lipid",
+        "Bond to glycerol, chain",
+        "Transition (°C)",
+        "Intact after base (%)",
+        "Dye leaked at 60 °C (%)"
+      ],
+      "rows": [
+        [
+          "1",
+          "Ester, straight",
+          "41",
+          "4",
+          "62"
+        ],
+        [
+          "2",
+          "Ether, straight",
+          "44",
+          "98",
+          "57"
+        ],
+        [
+          "3",
+          "Ester, branched",
+          "Below −20",
+          "22",
+          "15"
+        ],
+        [
+          "4",
+          "Ether, branched",
+          "Below −20",
+          "99",
+          "12"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In separate experiments, none of the lipids lost a chain at pH 7 and 60 °C within 24 hours, so the leaks were not caused by broken lipids. The vesicles also kept their size."
+    },
+    {
+      "kind": "text",
+      "text": "The authors suggest that the branches fill space in the middle of the membrane and leave fewer passing gaps through which a dye can slip. They note that the lipids of living cells differ in other ways too. Some span the whole membrane, and a real membrane contains proteins. The results therefore show what each feature can do alone and not how much it matters to a cell."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.membranes_from_four_lipids.q1",
+      "topic": "lipids",
+      "subtopic": "Separating two structural effects",
+      "needs_passage": true,
+      "prompt": "Which feature of the lipids is mainly responsible for resistance to base, and which for a slow leak at 60 °C?",
+      "options": {
+        "a": "The ether bond for base, and the branched chain for the leak",
+        "b": "The branched chain for base, and the ether bond for the leak",
+        "c": "The ether bond for both, with little effect of the branched chain",
+        "d": "The branched chain for both, with little effect of the ether bond"
+      },
+      "key": "a",
+      "hint": "Compare pairs of lipids that differ in only one feature, one column at a time.",
+      "explanation": "With the chain held constant, changing ester to ether raises the intact share from 4% to 98% and from 22% to 99% (Table 1). The leak barely changes, from 62% to 57% and from 15% to 12%. With the bond held constant, branching cuts the leak about fourfold. Branching does protect the ester a little, from 4% to 22%, probably by crowding the carbonyl carbon, but this effect is far smaller than that of the ether bond.",
+      "sources": [
+        "os_bio_22_2",
+        "os_org_18_3"
+      ]
+    },
+    {
+      "id": "cp.p.membranes_from_four_lipids.q2",
+      "topic": "functional_groups",
+      "subtopic": "Why ethers resist hydroxide",
+      "needs_passage": false,
+      "prompt": "Aqueous hydroxide splits esters but not simple ethers. What best explains the difference?",
+      "options": {
+        "a": "An ether has stronger hydrogen bonds to water, which shield its oxygen from hydroxide",
+        "b": "An ester has an oxygen that hydroxide can deprotonate, and an ether oxygen has no proton",
+        "c": "An ether has a lone pair on oxygen that repels hydroxide, and an ester oxygen has none",
+        "d": "An ester has an electrophilic C=O carbon that hydroxide can attack, and an ether has none"
+      },
+      "key": "d",
+      "hint": "Where does a nucleophile add in the first step of ester hydrolysis?",
+      "explanation": "Hydroxide adds to the partly positive carbonyl carbon of an ester and forms a tetrahedral intermediate, which then expels an alkoxide. An ether has no carbonyl group, and displacing an alkoxide directly from an sp³ carbon is very slow because alkoxides are poor leaving groups. Neither group has a proton on its oxygen. Both have lone pairs on oxygen.",
+      "sources": [
+        "os_org_18_3",
+        "os_org_21_6"
+      ]
+    },
+    {
+      "id": "cp.p.membranes_from_four_lipids.q3",
+      "topic": "carboxylic_acids",
+      "subtopic": "Products of ester hydrolysis in base",
+      "needs_passage": true,
+      "prompt": "Each of the four lipids went through the test with base on its own. Which finding about chains that have come off would fit Table 1?",
+      "options": {
+        "a": "Mostly carboxylate ions, from lipids 1 and 2",
+        "b": "Mostly carboxylate ions, from lipids 1 and 3",
+        "c": "Mostly uncharged carboxylic acids, from lipids 1 and 3",
+        "d": "Mostly alcohols, from lipids 2 and 4"
+      },
+      "key": "b",
+      "hint": "Which lipids lost chains, and which bond did they share? Which side of that bond keeps the C=O group?",
+      "explanation": "Only 4% of lipid 1 and 22% of lipid 3 kept both chains. Both lipids have ester bonds. Hydrolysis leaves an OH on glycerol and a carboxyl group on the released chain. At pH 12, well above its pKa of about 5, that group is deprotonated. Cleaving the ethers of lipids 2 and 4 would give alcohols, but nearly all those molecules stayed intact. Lipids 1 and 2 share the straight chain, not the linkage.",
+      "sources": [
+        "os_org_21_6",
+        "os_org_20_3"
+      ]
+    },
+    {
+      "id": "cp.p.membranes_from_four_lipids.q4",
+      "topic": "lipids",
+      "subtopic": "Fluidity as an explanation",
+      "needs_passage": true,
+      "prompt": "A reader proposes that lipids 1 and 2 leak more at 60 °C because their membranes are in a packed state while those of lipids 3 and 4 are fluid. What do the data say about this?",
+      "options": {
+        "a": "They support it, because lipids 1 and 2 have the higher transition temperatures",
+        "b": "They contradict it, because all four membranes are above their transition temperatures at 60 °C",
+        "c": "They support it, because lipids 3 and 4 remain fluid even below 0 °C",
+        "d": "They contradict it, because lipids 1 and 2 have almost the same transition temperature"
+      },
+      "key": "b",
+      "hint": "In which state is each membrane at the temperature of the leak test?",
+      "explanation": "The transitions of lipids 1 and 2 are at 41 and 44 °C, so at 60 °C their membranes are fluid, as are those of lipids 3 and 4. A difference between packed and fluid states therefore can't explain the leaks measured at 60 °C. Chains can still pack more or less closely within a fluid membrane, which is what the authors suggest. The higher transitions of lipids 1 and 2 would support the proposal only if the test had been done below them. That these two transitions are similar doesn't show which state the membranes were in.",
+      "sources": [
+        "os_bio_5_1",
+        "os_org_27_1"
+      ]
+    }
+  ]
+}

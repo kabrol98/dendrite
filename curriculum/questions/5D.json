@@ -403,7 +403,7 @@
       },
       "key": "b",
       "hint": "Check whether each carbon has a hydrogen to lose, then recall how far this reagent goes.",
-      "explanation": "This reagent takes a primary alcohol to the aldehyde and stops there. Tertiary alcohols don't normally react with oxidizing agents. Going on to the carboxylic acid takes different conditions, such as heating with KMnO₄ in basic solution.",
+      "explanation": "This reagent takes a primary alcohol to the aldehyde and stops there. Tertiary alcohols don't normally react with oxidizing agents. Going on to the carboxylic acid takes different conditions, such as oxidation with basic KMnO₄ followed by acidification.",
       "sources": [
         "os_org_17_7"
       ]
@@ -605,7 +605,7 @@
       },
       "key": "d",
       "hint": "The acid has two places to put a proton. What does that do to each partner in the reaction?",
-      "explanation": "Acid does make the OH easier to lose, by turning it into water. But cyanide is also a base, and in strong acid nearly all of it becomes HCN, which has no negative charge and attacks poorly. Bromide works because it is a very weak base and stays as Br⁻ in acid. Making the tosylate first gives a good leaving group without acid, and cyanide can then attack.",
+      "explanation": "Acid does make the OH easier to lose, by turning it into water. But cyanide is also a base, and in strong acid nearly all of it becomes HCN, which has no negative charge and attacks poorly. Bromide works because it is a very weak base and stays as Br⁻ in acid. Making the tosylate first gives a good leaving group without acid, and cyanide can then attack. HCN is also a very poisonous gas, so nobody should try this mixture.",
       "sources": [
         "os_org_11_3"
       ]
@@ -614,7 +614,7 @@
       "id": "5d.q.three_unlabeled_alcohols",
       "topic": "alcohols",
       "subtopic": "Oxidizing alcohols",
-      "prompt": "Three alcohols, X, Y and Z, are each warmed with excess CrO₃ in aqueous acid. X doesn't react. Y gives a product that isn't acidic. Z gives a product that bubbles when NaHCO₃ is added. What kinds of alcohol are they?",
+      "prompt": "Three alcohols, X, Y and Z, are each warmed with excess CrO₃ in aqueous acid. Each organic product is separated from the acidic mixture before testing. X doesn't react. Y gives a product that isn't acidic. Z gives a product that bubbles when NaHCO₃ is added. What kinds of alcohol are they?",
       "options": {
         "a": "X is tertiary, Y is primary and Z is secondary",
         "b": "X is primary, Y is secondary and Z is tertiary",
@@ -623,7 +623,7 @@
       },
       "key": "c",
       "hint": "Which kind of product would fizz with bicarbonate? Ask how many hydrogens its alcohol must have had on the carbon with the OH.",
-      "explanation": "Bubbles with NaHCO₃ show a carboxylic acid, and a primary alcohol can be oxidized that far. A secondary alcohol stops at a ketone, which isn't acidic. A tertiary alcohol has no hydrogen on the carbon that holds the OH, so it doesn't react. An aldehyde wouldn't be found here, because excess oxidant in water takes it on to the acid.",
+      "explanation": "Bubbles with NaHCO₃ show a carboxylic acid, and a primary alcohol can be oxidized that far. A secondary alcohol stops at a ketone, which is too weakly acidic to make bicarbonate fizz. A tertiary alcohol has no hydrogen on the carbon that holds the OH, so it doesn't react. An aldehyde wouldn't be found here, because excess oxidant in water takes it on to the acid.",
       "sources": [
         "os_org_17_7",
         "os_org_20_2"
@@ -1012,7 +1012,7 @@
       },
       "key": "d",
       "hint": "On its own, the amine just takes a proton from the acid. What would the acid need for substitution to occur?",
-      "explanation": "An amine turns a carboxylic acid into its carboxylate ion, which doesn't react further. DCC first bonds to the acid and replaces the OH with a group that leaves easily, so the amine can then substitute. DCC does contain nitrogen, but the amide's nitrogen comes from the amine.",
+      "explanation": "An amine turns a carboxylic acid into its carboxylate ion, which doesn't react further. DCC reacts with the acid to turn its OH into part of a better leaving group, so the amine can then substitute. DCC does contain nitrogen, but the amide's nitrogen comes from the amine.",
       "sources": [
         "os_org_21_3"
       ]
@@ -1030,7 +1030,7 @@
       },
       "key": "c",
       "hint": "The carboxyl group needs help from a second carbonyl at just the right distance.",
-      "explanation": "Losing CO₂ takes a second carbonyl whose carbon sits two positions from the carboxyl carbon, because the reaction goes through a ring and forms an enol. 3-Oxobutanoic acid has that arrangement. In 4-oxopentanoic acid the ketone is one carbon too far away.",
+      "explanation": "In a β-keto acid the second carbonyl is two positions from the carboxyl carbon. This allows CO₂ loss through a cyclic transition state that gives an enol. 3-Oxobutanoic acid has that arrangement. In 4-oxopentanoic acid the ketone is one carbon too far away.",
       "sources": [
         "os_org_22_7"
       ]
@@ -1130,7 +1130,7 @@
       "id": "5d.q.trapped_on_one_side",
       "topic": "carboxylic_acids",
       "subtopic": "Ionization and pH",
-      "prompt": "A drug is a carboxylic acid with a pKa of 4.5, and only its uncharged form crosses a membrane. The pH is 4.5 on one side and 6.5 on the other. When the uncharged form has the same concentration on both sides, how does the total drug on the pH 6.5 side compare with the other side?",
+      "prompt": "A drug is a carboxylic acid with a pKa of 4.5, and only its uncharged form crosses a membrane. The pH is 4.5 on one side and 6.5 on the other. When the uncharged form has the same concentration on both sides, how does the total drug concentration on the pH 6.5 side compare with the other side?",
       "options": {
         "a": "About the same",
         "b": "About 10 times as high",
@@ -1510,7 +1510,7 @@
       },
       "key": "b",
       "hint": "Write the two reactions one above the other. What cancels, and what do you do with their free energies?",
-      "explanation": "The transfer is the sum of the two reactions, so their free energies add: +21 + (−30.5) = −9.5 kJ/mol. The total is negative, so the coupled reaction is favorable. The enzyme isn't the reason. It speeds up the reaction, but it doesn't change ΔG°′.",
+      "explanation": "The transfer is the sum of the two reactions, so their free energies add: +21 + (−30.5) = −9.5 kJ/mol. The total is negative, so the coupled reaction is favorable under biochemical standard conditions. The enzyme isn't the reason. It speeds up the reaction, but it doesn't change ΔG°′.",
       "sources": [
         "os_org_29_1",
         "os_bio_6_4"
@@ -2398,7 +2398,7 @@
       },
       "key": "b",
       "hint": "What becomes of the C=O carbon in this reaction? Find that carbon in the amine.",
-      "explanation": "LiAlH₄ turns the C=O group of an amide into a CH₂ group, and the nitrogen stays attached. No carbon is lost, so the four-carbon chain in the amine must already have four carbons in the amide, counting the C=O carbon. The nitrogen must also carry its ethyl group from the start. Counting the C=O carbon as extra leads to the five-carbon amide, which would give a five-carbon chain.",
+      "explanation": "LiAlH₄ turns the C=O group of an amide into a CH₂ group, and the nitrogen stays attached. Among these choices, the four-carbon acyl group becomes butyl and the ethyl group stays on nitrogen. An unlisted alternative, N-butylacetamide, would give the same amine. Counting the C=O carbon as extra leads to the five-carbon amide, which would give a five-carbon chain.",
       "sources": [
         "os_org_21_7"
       ]
@@ -2811,7 +2811,7 @@
       "id": "5d.q.color_of_an_ion",
       "topic": "phenols_and_quinones",
       "subtopic": "Ionization and pH",
-      "prompt": "p-Nitrophenol has a pKa of 7.2. Its ion is yellow, and the uncharged form has no color. At pH 12 a sample absorbs 1.1 units of blue light. The same amount at pH 6.2 should absorb about how much?",
+      "prompt": "p-Nitrophenol has a pKa of 7.2. Its ion is yellow, and the uncharged form has no color. At pH 12 the absorbance in blue light is 1.1. What is it at pH 6.2 with the same total concentration and path length?",
       "options": {
         "a": "0.01 units",
         "b": "0.10 units",
@@ -3024,7 +3024,7 @@
       },
       "key": "a",
       "hint": "What is the hybridization of each nitrogen? How does the share of s character affect how tightly electrons are held?",
-      "explanation": "An sp² orbital has more s character than an sp³ orbital, so its electrons stay closer to the nucleus and are less ready to bond to a proton. Pyridine's lone pair is in an sp² orbital, and piperidine's is in an sp³ orbital. Pyridine stays aromatic when it takes a proton, because the lone pair it uses isn't one of the six π electrons. That argument fits pyrrole, not pyridine.",
+      "explanation": "An sp² orbital has more s character than an sp³ orbital, so its electrons stay closer to the nucleus and are less ready to bond to a proton. Pyridine's lone pair is in an sp² orbital, and piperidine's is in an sp³ orbital. Pyridine stays aromatic when it takes a proton, because the lone pair it uses isn't one of the six π electrons. Protonating pyrrole’s nitrogen would disrupt its aromatic π system.",
       "sources": [
         "os_org_24_9"
       ]

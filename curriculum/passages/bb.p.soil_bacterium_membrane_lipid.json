@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.soil_bacterium_membrane_lipid",
+  "section": "BB",
+  "title": "A ring-shaped lipid in a bacterial membrane",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_bio_5_1",
+      "title": "Biology 2e, 5.1 Components and Structure",
+      "url": "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
+    },
+    {
+      "id": "os_org_27_5",
+      "title": "Organic Chemistry, 27.5 Terpenoids",
+      "url": "https://openstax.org/books/organic-chemistry/pages/27-5-terpenoids"
+    },
+    {
+      "id": "os_org_27_7",
+      "title": "Organic Chemistry, 27.7 Biosynthesis of Steroids",
+      "url": "https://openstax.org/books/organic-chemistry/pages/27-7-biosynthesis-of-steroids"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Most bacteria make no sterols. A harmless soil bacterium was found to hold another lipid, T, in its membrane. T is a flat molecule of five fused hydrocarbon rings. Researchers asked how the cells make T and what it does."
+    },
+    {
+      "kind": "text",
+      "text": "Terpenoids are built from isopentenyl diphosphate, which has five carbons. The researchers fed growing cells a form of this unit in which one of the five carbons was the heavy isotope ¹³C. The cells could make no units of their own, so every unit carried one heavy atom. Each molecule of T then held six heavy atoms. A second lipid from the same cells, V, held eight. Both lipids are built only from these units, and no carbons are lost."
+    },
+    {
+      "kind": "text",
+      "text": "T was made in the same amounts with and without O₂. A mutant that lacks one enzyme, C, made no T at all. It contained large amounts of squalene, an open-chain hydrocarbon, while normal cells contained almost none. V was present as usual."
+    },
+    {
+      "kind": "text",
+      "text": "To test the membrane, the researchers filled cells with a dye, washed them and measured how much dye leaked out in ten minutes at several temperatures (Figure 1). Some mutant cells had been grown with cholesterol, which they took up into the membrane but did not change chemically. The amount of T in normal cells was highest in cells grown at 45 °C."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Dye that leaked from cells in ten minutes",
+      "style": "line",
+      "x": {
+        "label": "Temperature",
+        "unit": "°C",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Dye leaked",
+        "unit": "%",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Normal",
+          "points": [
+            {
+              "x": 15,
+              "y": 3
+            },
+            {
+              "x": 25,
+              "y": 4
+            },
+            {
+              "x": 35,
+              "y": 6
+            },
+            {
+              "x": 45,
+              "y": 10
+            }
+          ]
+        },
+        {
+          "name": "Mutant",
+          "points": [
+            {
+              "x": 15,
+              "y": 3
+            },
+            {
+              "x": 25,
+              "y": 8
+            },
+            {
+              "x": 35,
+              "y": 22
+            },
+            {
+              "x": 45,
+              "y": 50
+            }
+          ]
+        },
+        {
+          "name": "Mutant with cholesterol",
+          "points": [
+            {
+              "x": 15,
+              "y": 3
+            },
+            {
+              "x": 25,
+              "y": 4
+            },
+            {
+              "x": 35,
+              "y": 7
+            },
+            {
+              "x": 45,
+              "y": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "All three kinds of cell grew equally fast at 15 °C. At 45 °C, the mutant grew only when cholesterol was present. Squalene added to normal cells did not change the leak at any temperature, although it reached the membrane. Both kinds of cell held the same phospholipids in the same proportions."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.soil_bacterium_membrane_lipid.q1",
+      "topic": "steroids_and_terpenes",
+      "subtopic": "Counting five-carbon units",
+      "needs_passage": true,
+      "prompt": "How many carbons does V contain, and from which building blocks could it form directly?",
+      "options": {
+        "a": "8, from a 5-carbon unit that gains three carbons",
+        "b": "30, from two 15-carbon chains",
+        "c": "40, from two 20-carbon chains",
+        "d": "40, from two 15-carbon chains and a 5-carbon unit"
+      },
+      "key": "c",
+      "hint": "Each heavy atom stands for one five-carbon unit.",
+      "explanation": "Each unit carried one heavy atom, so eight heavy atoms mean eight units, or 8 × 5 = 40 carbons. Two 20-carbon chains joined together give 40. Two 15-carbon chains give only 30, which fits T with its six heavy atoms. Two 15-carbon chains and one more unit make 35. The heavy atoms count units, not all of the carbons.",
+      "sources": [
+        "os_org_27_5"
+      ]
+    },
+    {
+      "id": "bb.p.soil_bacterium_membrane_lipid.q2",
+      "topic": "steroids_and_terpenes",
+      "subtopic": "Oxygen and ring closure",
+      "needs_passage": true,
+      "prompt": "Yeast cells can't make sterols without O₂. Which difference between the pathways best fits the finding that this bacterium makes T without O₂?",
+      "options": {
+        "a": "Yeast makes isopentenyl diphosphate only when O₂ is present",
+        "b": "Enzyme C closes the rings of squalene itself, without first adding an oxygen atom",
+        "c": "The bacterium takes the oxygen atom for its rings from water, not from O₂",
+        "d": "Enzyme C joins two 15-carbon chains, a step for which yeast needs O₂"
+      },
+      "key": "b",
+      "hint": "At which step does the sterol pathway use O₂, and on which molecule?",
+      "explanation": "In the sterol pathway, squalene first gains an oxygen atom from O₂, and the rings close only after that. The mutant without enzyme C piles up squalene, so C acts on squalene, after the chains have been joined. T is a hydrocarbon that forms equally well without O₂. All of this fits an enzyme that closes the rings of squalene directly. No oxygen atom is needed in these rings, so none has to come from water.",
+      "sources": [
+        "os_org_27_7"
+      ]
+    },
+    {
+      "id": "bb.p.soil_bacterium_membrane_lipid.q3",
+      "topic": "plasma_membrane",
+      "subtopic": "Ring-shaped lipids and membranes",
+      "needs_passage": true,
+      "prompt": "What does the result with cholesterol show about why the mutant membrane leaks?",
+      "options": {
+        "a": "The leak comes from extra squalene, which cholesterol turns into T",
+        "b": "The leak comes from a change in phospholipids, which cholesterol reverses",
+        "c": "The leak comes from the loss of enzyme C itself, which cholesterol replaces as an enzyme",
+        "d": "The leak comes from the lack of a flat ring molecule, not from extra squalene alone"
+      },
+      "key": "d",
+      "hint": "What was still missing in these cells, and what was still present?",
+      "explanation": "Mutant cells with cholesterol still lacked enzyme C and T, and nothing suggests that their squalene was gone. Yet the leak at 45 °C fell from 50% to 13%, close to the normal 10%. A different flat, ring-shaped lipid can therefore do most of the work of T. Cells did not change the cholesterol chemically, so it did not become T. Squalene added to normal cells caused no extra leak, and the phospholipids were the same in both kinds of cell.",
+      "sources": [
+        "os_bio_5_1"
+      ]
+    },
+    {
+      "id": "bb.p.soil_bacterium_membrane_lipid.q4",
+      "topic": "plasma_membrane",
+      "subtopic": "Temperature and membrane leaks",
+      "needs_passage": true,
+      "prompt": "Which statement about the effect of T on the leak do the data support?",
+      "options": {
+        "a": "T matters more as the temperature rises",
+        "b": "T matters only at the lowest temperature",
+        "c": "T matters equally at every temperature",
+        "d": "T matters more as the temperature falls"
+      },
+      "key": "a",
+      "hint": "Compare the two cell types at each temperature. Where is the gap widest?",
+      "explanation": "The normal and mutant cells leak the same 3% at 15 °C. In Figure 1, the gap grows to 4 points at 25 °C, 16 at 35 °C and 40 at 45 °C. Heat makes lipids move more, and a stiff, flat molecule among the tails limits this. At 15 °C the tails already move little, so the lack of T hardly shows. That also fits the growth results, since the mutant grew normally at 15 °C.",
+      "sources": [
+        "os_bio_5_1"
+      ]
+    }
+  ]
+}

@@ -524,7 +524,7 @@
       },
       "key": "d",
       "hint": "Which steps does a chemical synapse need, and which of these results don't fit those steps?",
-      "explanation": "Gap junctions join the two cells directly, so current passes almost at once and, in some of these synapses, in both directions. A chemical synapse needs calcium to release its vesicles, has a delay of about a millisecond, and signals one way. Those features don't match, whether the transmitter excites or inhibits.",
+      "explanation": "Gap junctions join the two cells directly, so current passes almost at once and, in some of these synapses, in both directions. A chemical synapse needs calcium to trigger transmitter release from vesicles, has a delay of about a millisecond, and signals one way. Those features don't match, whether the transmitter excites or inhibits.",
       "sources": [
         "os_bio_35_2"
       ]
@@ -1115,7 +1115,7 @@
       },
       "key": "c",
       "hint": "What is the log of a 100-fold ratio? Then ask which value of n makes the voltage fit.",
-      "explanation": "For a 100-fold ratio, log Q = −2, so E = 0.118 V/n. A reading of 0.039 V gives n = 3, so each ion takes up three electrons and has a charge of +3. An ion with a charge of +1 would give 0.118 V, and one with +2 would give 0.059 V.",
+      "explanation": "For the spontaneous reaction, Q is the dilute concentration divided by the concentrated one, so log Q = log(1/100) = −2, so E = 0.118 V/n. A reading of 0.039 V gives n = 3, so each ion takes up three electrons and has a charge of +3. An ion with a charge of +1 would give 0.118 V, and one with +2 would give 0.059 V.",
       "sources": [
         "os_chem_17_4"
       ]
@@ -1464,7 +1464,7 @@
       },
       "key": "c",
       "hint": "Which hormones have receptors inside the cell at all?",
-      "explanation": "Thyroid hormone receptors sit in the nucleus on DNA before the hormone arrives, and binding of the hormone then switches on transcription. Insulin, glucagon and epinephrine can't cross the membrane by themselves, so their receptors are on the cell surface, and the glow would be there.",
+      "explanation": "Thyroid hormone receptors can already be bound to DNA. Cells convert thyroxine (T₄) to T₃, the main ligand that activates these receptors. Insulin, glucagon and epinephrine can't cross the membrane by themselves, so their receptors are on the cell surface, and the glow would be there.",
       "sources": [
         "os_ap_17_2"
       ]
@@ -1519,7 +1519,7 @@
       },
       "key": "d",
       "hint": "What rise would you expect if each hormone simply did its own work? Compare that with the result.",
-      "explanation": "If the two effects simply added up, the rise would be 25 units. A rise of 70 is much larger, so the hormones amplify each other, which is a synergistic effect. In a permissive effect, one hormone is needed so that another can act, but here each hormone works on its own.",
+      "explanation": "If the two effects simply added up, the rise would be 25 units. A rise of 70 is much larger, so the hormones amplify each other, which is a synergistic effect. In a permissive effect, one hormone enables another to have its full effect. Here the key evidence for synergy is that 70 exceeds the sum of 25.",
       "sources": [
         "os_ap_17_2"
       ]
@@ -2036,7 +2036,7 @@
       "id": "3a.q.keep_the_gland_small",
       "topic": "endocrine_system",
       "subtopic": "Hormone feedback",
-      "prompt": "A drug stops the thyroid from attaching iodine to its hormones. After some weeks, the gland has grown large. Which treatment, given along with the drug, would best keep the gland from growing?",
+      "prompt": "A drug stops the thyroid from attaching iodine to tyrosines in thyroglobulin. After some weeks, the gland has grown large. Which treatment, given along with the drug, would best keep the gland from growing?",
       "options": {
         "a": "Tablets of thyroid hormone",
         "b": "Tablets with extra iodide",

@@ -227,7 +227,9 @@
               "glucose phosphate isomerase",
               "phosphohexose isomerase",
               "phosphoglucoisomerase",
-              "hexose phosphate isomerase"
+              "hexose phosphate isomerase",
+              "PGI",
+              "GPI"
             ],
             "asked": true
           },
@@ -682,7 +684,7 @@
         {
           "id": "path.electron_transport.complex_iii",
           "place": 3,
-          "event": "Electrons pass to cytochrome c, and protons are pumped.",
+          "event": "Electrons pass to two molecules of cytochrome c, one each, and protons are pumped.",
           "substrates": ["ubiquinol", "cytochrome c (oxidized)"],
           "products": ["ubiquinone", "cytochrome c (reduced)"],
           "enzyme": {
@@ -725,7 +727,7 @@
         {
           "id": "path.electron_transport.complex_iv",
           "place": 5,
-          "event": "O₂ takes the electrons at the end of the chain, and protons are pumped.",
+          "event": "O₂ takes four electrons at the end of the chain, one from each of four cytochrome c, and protons are pumped.",
           "substrates": ["cytochrome c (reduced)", "O₂"],
           "products": ["cytochrome c (oxidized)", "water"],
           "enzyme": {"name": "complex IV", "accepted": ["complex IV", "complex 4", "cytochrome c oxidase", "cytochrome oxidase"], "asked": true},
@@ -779,7 +781,7 @@
           "location": "mitochondrial matrix",
           "activators": ["acetyl-CoA"],
           "inhibitors": [],
-          "note": "Acetyl-CoA from fat switches this step on, but its carbons do not become glucose.",
+          "note": "Acetyl-CoA from fat switches this step on, but it cannot yield net glucose in humans.",
           "sources": ["os_29_8_o", "lt_gng", "wiki_gng", "wiki_pc"]
         },
         {
@@ -1274,7 +1276,7 @@
       "id": "path.fatty_acid_synthesis",
       "topic": "fat_and_protein_metabolism",
       "name": "Fatty acid synthesis",
-      "summary": "Each round adds two carbons and uses 2 NADPH, until the chain has 16 carbons (palmitate). That takes 7 rounds, with 7 ATP and 14 NADPH. Acyl carrier protein holds the chain while it grows.",
+      "summary": "Each round adds two carbons and uses 2 NADPH, until the chain has 16 carbons (palmitate). Starting with 8 acetyl-CoA in the cytosol, that takes 7 rounds, with 7 ATP and 14 NADPH. Making them from citrate costs 8 more ATP. Acyl carrier protein holds the chain while it grows.",
       "steps": [
         {
           "id": "path.fatty_acid_synthesis.citrate_export",
@@ -1889,7 +1891,7 @@
         {
           "id": "path.action_potential.rest",
           "place": 5,
-          "event": "K⁺ channels close, and the voltage goes back to its resting value.",
+          "event": "Voltage-gated K⁺ channels close, and the voltage goes back to its resting value.",
           "substrates": [],
           "products": [],
           "enzyme": null,

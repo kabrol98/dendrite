@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "cp.p.pod_launch",
+  "section": "CP",
+  "title": "Seeds thrown from drying pods",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_phys_3_4",
+      "title": "College Physics 2e, 3.4 Projectile Motion",
+      "url": "https://openstax.org/books/college-physics-2e/pages/3-4-projectile-motion"
+    },
+    {
+      "id": "os_phys_4_3",
+      "title": "College Physics 2e, 4.3 Newton’s Second Law of Motion: Concept of a System",
+      "url": "https://openstax.org/books/college-physics-2e/pages/4-3-newtons-second-law-of-motion-concept-of-a-system"
+    },
+    {
+      "id": "os_phys_5_2",
+      "title": "College Physics 2e, 5.2 Drag Forces",
+      "url": "https://openstax.org/books/college-physics-2e/pages/5-2-drag-forces"
+    },
+    {
+      "id": "os_phys_7_2",
+      "title": "College Physics 2e, 7.2 Kinetic Energy and the Work-Energy Theorem",
+      "url": "https://openstax.org/books/college-physics-2e/pages/7-2-kinetic-energy-and-the-work-energy-theorem"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "The pods of some shrubs split open as they dry, and the twisting halves throw the seeds outward. A group compared three species, A, B and C. Ripe pods were clamped at the edge of a tray whose surface was level with the pod, so that a seed landed at the height from which it left. A high-speed camera filmed each launch from the side."
+    },
+    {
+      "kind": "text",
+      "text": "The first ten frames after release gave the horizontal and vertical components of the launch velocity. The seeds of all three species are smooth spheres 4 mm across, but those of species B contain a large air space and weigh less. The range is the horizontal distance from the pod to the point of landing. Table 1 gives the means for 30 seeds of each species. Seeds of any one species varied little."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Launch of seeds from three species, in still air",
+      "columns": [
+        "Species",
+        "Seed mass (mg)",
+        "Horizontal velocity (m/s)",
+        "Vertical velocity (m/s)",
+        "Range (m)"
+      ],
+      "rows": [
+        [
+          "A",
+          "50",
+          "6.0",
+          "4.0",
+          "3.9"
+        ],
+        [
+          "B",
+          "20",
+          "8.0",
+          "3.0",
+          "3.1"
+        ],
+        [
+          "C",
+          "50",
+          "3.0",
+          "8.0",
+          "3.4"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "The group then worked out how far each kind of seed would have gone with no air resistance, taking g as 10 m/s². They compared these distances with the ranges they had measured, and suggested that drag accounts for the whole of the gap. At a given speed, the drag on a sphere in still air depends on its diameter and on the smoothness of its surface, and not on its mass."
+    },
+    {
+      "kind": "text",
+      "text": "One member of the group was not convinced. The camera recorded 1,000 frames per second, and the clamp hid the pod for the first few millimeters of flight. If the software had overestimated the launch speed of some seeds, the calculated distances would be too large even if drag had no effect. To decide between the two explanations, the group planned to put the clamp, tray and camera in a long chamber from which 95% of the air could be pumped. Trials showed that pods still split normally there, and that launch velocities read from the film did not change."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cp.p.pod_launch.q1",
+      "topic": "motion",
+      "subtopic": "Projectile motion",
+      "needs_passage": true,
+      "prompt": "If air resistance were absent, how would the ranges of the three species in Table 1 compare?",
+      "options": {
+        "a": "All three would be equal",
+        "b": "A would go farthest, and B and C would tie",
+        "c": "C would go farthest, then A, then B",
+        "d": "B would go farthest, then A, then C"
+      },
+      "key": "a",
+      "hint": "What sets the time in the air, and what sets the distance covered in that time?",
+      "explanation": "Time in the air is twice the vertical velocity divided by g: 0.8 s for A, 0.6 s for B and 1.6 s for C. Multiplying by the horizontal velocity gives 4.8 m each time. Ranking by horizontal velocity alone puts B first, and ranking by time in the air alone puts C first, but the range depends on both.",
+      "sources": [
+        "os_phys_3_4"
+      ]
+    },
+    {
+      "id": "cp.p.pod_launch.q2",
+      "topic": "motion",
+      "subtopic": "Vertical motion under gravity",
+      "needs_passage": true,
+      "prompt": "Ignoring air resistance, how high above the tray would a seed of species C rise?",
+      "options": {
+        "a": "1.6 m",
+        "b": "3.2 m",
+        "c": "3.7 m",
+        "d": "6.4 m"
+      },
+      "key": "b",
+      "hint": "Which part of the launch velocity is zero at the top of the path?",
+      "explanation": "Only the vertical velocity matters: h = v² ÷ 2g = 64 ÷ 20 = 3.2 m. Using the full launch speed, for which v² = 73 m²/s², gives 3.7 m, but the seed is still moving sideways at the top. Leaving out the factor of 2 gives 6.4 m.",
+      "sources": [
+        "os_phys_3_4"
+      ]
+    },
+    {
+      "id": "cp.p.pod_launch.q3",
+      "topic": "forces",
+      "subtopic": "Drag and mass",
+      "needs_passage": true,
+      "prompt": "Suppose drag is the whole explanation. Why does species B fall short of its calculated distance by more than species C does?",
+      "options": {
+        "a": "The same drag acts for a longer time on a seed that stays up longer",
+        "b": "A greater drag at launch acts on a seed that is moving faster",
+        "c": "A greater drag at launch acts on a seed that contains an air space",
+        "d": "The same drag at launch slows a seed of smaller mass more quickly"
+      },
+      "key": "d",
+      "hint": "Compare the launch speeds of B and C, not just one component of each.",
+      "explanation": "B leaves at √(8² + 3²) m/s and C at √(3² + 8²) m/s, so their speeds are equal. Their diameters and surfaces also match, so the drag at launch is the same. B has less than half the mass, and a = F ÷ m, so it loses speed faster. B is in the air for less time than C, which would make its loss smaller, not larger.",
+      "sources": [
+        "os_phys_4_3",
+        "os_phys_5_2"
+      ]
+    },
+    {
+      "id": "cp.p.pod_launch.q4",
+      "topic": "mechanical_energy",
+      "subtopic": "Kinetic energy at launch",
+      "needs_passage": true,
+      "prompt": "How does the kinetic energy of a species C seed at launch compare with that of a species B seed?",
+      "options": {
+        "a": "It is the same",
+        "b": "It is 7.1 times as large",
+        "c": "It is 2.5 times as large",
+        "d": "It is 0.4 times as large"
+      },
+      "key": "c",
+      "hint": "Kinetic energy depends on mass and on speed. Is either the same for both?",
+      "explanation": "Both seeds leave with v² = 73 m²/s², so the energies differ only through mass: 50 mg ÷ 20 mg = 2.5. The value 7.1 is the ratio of the squared vertical velocities, (8 ÷ 3)². Kinetic energy depends on the whole speed, not on one component.",
+      "sources": [
+        "os_phys_7_2"
+      ]
+    },
+    {
+      "id": "cp.p.pod_launch.q5",
+      "topic": "motion",
+      "subtopic": "Testing two explanations",
+      "needs_passage": true,
+      "prompt": "Which result in the chamber would support the unconvinced member's explanation over the group's?",
+      "options": {
+        "a": "Species B now has a range of about 4.8 m",
+        "b": "Species B still has a range of about 3.1 m",
+        "c": "Species B now has a range of about 1.6 m",
+        "d": "Species A and B now have equal ranges, both above 4.5 m"
+      },
+      "key": "b",
+      "hint": "If the camera were wrong about launch speed, what would removing the air do to the range?",
+      "explanation": "If drag caused the gap, removing 95% of the air should bring every range close to the calculated 4.8 m. If instead the real launch speeds are lower than the software reports, and drag has no effect, pumping out the air changes nothing and B again lands near 3.1 m. Equal ranges near 4.8 m are what the group's explanation predicts.",
+      "sources": [
+        "os_phys_5_2"
+      ]
+    }
+  ]
+}

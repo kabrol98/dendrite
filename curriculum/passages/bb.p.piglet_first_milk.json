@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "content_status": "source-checked",
+  "id": "bb.p.piglet_first_milk",
+  "section": "BB",
+  "title": "Antibodies from first milk in newborn piglets",
+  "data": "invented",
+  "sources": [
+    {
+      "id": "os_ap_21_4",
+      "title": "Anatomy and Physiology 2e, 21.4 The Adaptive Immune Response: B-lymphocytes and Antibodies",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-4-the-adaptive-immune-response-b-lymphocytes-and-antibodies"
+    },
+    {
+      "id": "os_ap_4_2",
+      "title": "Anatomy and Physiology 2e, 4.2 Epithelial Tissue",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-2-epithelial-tissue"
+    },
+    {
+      "id": "os_bio_42_2",
+      "title": "Biology 2e, 42.2 Adaptive Immune Response",
+      "url": "https://openstax.org/books/biology-2e/pages/42-2-adaptive-immune-response"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "In pigs, antibodies do not cross the placenta. Piglets are born with almost none in their blood and get them from colostrum, the first milk. Researchers fed newborn piglets a single equal dose of colostrum at different ages. Until then, the piglets had received only sugar water. The dose also held a large sugar polymer that is not normally found in milk, and that no known receptor binds. A day later, both substances were measured in the blood (Figure 1)."
+    },
+    {
+      "kind": "chart",
+      "label": "Figure 1",
+      "caption": "Amount in the blood one day after a single feed",
+      "style": "line",
+      "x": {
+        "label": "Age at feeding",
+        "unit": "h",
+        "scale": "linear"
+      },
+      "y": {
+        "label": "Amount in blood",
+        "unit": "% of value at 0 h",
+        "scale": "linear"
+      },
+      "series": [
+        {
+          "name": "Antibody",
+          "points": [
+            {
+              "x": 0,
+              "y": 100
+            },
+            {
+              "x": 6,
+              "y": 88
+            },
+            {
+              "x": 12,
+              "y": 58
+            },
+            {
+              "x": 18,
+              "y": 30
+            },
+            {
+              "x": 24,
+              "y": 8
+            },
+            {
+              "x": 36,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "name": "Sugar polymer",
+          "points": [
+            {
+              "x": 0,
+              "y": 100
+            },
+            {
+              "x": 6,
+              "y": 90
+            },
+            {
+              "x": 12,
+              "y": 60
+            },
+            {
+              "x": 18,
+              "y": 28
+            },
+            {
+              "x": 24,
+              "y": 10
+            },
+            {
+              "x": 36,
+              "y": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "In a second study, some sows were injected with K, a harmless protein from a plant, before they gave birth. Their colostrum was rich in antibodies to K. Colostrum from other sows had none. Piglets were fed one kind of colostrum soon after birth. Some of them were injected with K on day 7. Antibodies to K in their blood were then followed (Table 1). K was never found in colostrum. The injected sows had last received K three weeks before they gave birth, and each litter was split among the groups so that differences between litters would matter less."
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "caption": "Antibodies to K in the blood of piglets (units/mL)",
+      "columns": [
+        "Colostrum",
+        "K injected on day 7",
+        "Day 2",
+        "Day 16",
+        "Day 30"
+      ],
+      "rows": [
+        [
+          "With antibodies to K",
+          "No",
+          "80",
+          "40",
+          "20"
+        ],
+        [
+          "With antibodies to K",
+          "Yes",
+          "80",
+          "40",
+          "21"
+        ],
+        [
+          "Without antibodies to K",
+          "Yes",
+          "0",
+          "25",
+          "60"
+        ]
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "All groups grew equally well. After the same injection of another protein, L, all three groups made the same amount of antibody to L. None of the sows had ever met L. The piglets were housed with sows of their own group and weaned at four weeks. Sows continue to release antibodies into their milk, mostly of the IgA class, until weaning."
+    }
+  ],
+  "questions": [
+    {
+      "id": "bb.p.piglet_first_milk.q1",
+      "topic": "epithelial_and_connective_tissue",
+      "subtopic": "Transport across a young epithelium",
+      "needs_passage": true,
+      "prompt": "What do the two lines in Figure 1 suggest about the change in the gut during the first day and a half?",
+      "options": {
+        "a": "It loses a receptor that is specific for antibodies",
+        "b": "It begins to digest antibodies but not other large molecules",
+        "c": "It begins to send antibodies from the blood back to the gut",
+        "d": "It stops taking up large molecules in general"
+      },
+      "key": "d",
+      "hint": "Why did the researchers add a second substance that no receptor binds?",
+      "explanation": "Uptake of the antibody and of the sugar polymer fell together and reached zero at the same age. No known receptor binds the polymer, so the loss of an antibody receptor can't explain why its uptake stopped. A general loss of uptake explains both lines. Digesting the antibody alone, or moving it back to the gut, would leave the line for the polymer high.",
+      "sources": [
+        "os_ap_4_2"
+      ]
+    },
+    {
+      "id": "bb.p.piglet_first_milk.q2",
+      "topic": "immune_system",
+      "subtopic": "Antibodies from the mother",
+      "needs_passage": true,
+      "prompt": "How did antibodies from colostrum affect the rise in antibodies to K after the injection?",
+      "options": {
+        "a": "They almost completely prevented it",
+        "b": "They had no clear effect on it",
+        "c": "They added to it, giving the highest level on day 30",
+        "d": "They delayed it, but it was as large by day 30"
+      },
+      "key": "a",
+      "hint": "Which two rows differ only in whether K was injected?",
+      "explanation": "Among piglets that got antibodies from colostrum, those injected with K had 21 units/mL on day 30 in Table 1 and those not injected had 20. So the injection added almost nothing. Without such antibodies, the same injection gave 60. The high early values in the second row can look like a strong response, but the first row shows the same values with no injection.",
+      "sources": [
+        "os_ap_21_4"
+      ]
+    },
+    {
+      "id": "bb.p.piglet_first_milk.q3",
+      "topic": "immune_system",
+      "subtopic": "How long passive protection lasts",
+      "needs_passage": true,
+      "prompt": "If the same trend continues, what level of antibodies to K is expected on day 58 in piglets that were never injected with K, in units/mL?",
+      "options": {
+        "a": "2.5",
+        "b": "5",
+        "c": "10",
+        "d": "15"
+      },
+      "key": "b",
+      "hint": "How does the level change over each 14 days?",
+      "explanation": "The level halves every 14 days: 80 on day 2, 40 on day 16 and 20 on day 30. It should be 10 on day 44 and 5 on day 58. The piglets have no B cells making this antibody, so the amount from the sow is only broken down and diluted as they grow. A steady loss of 20 units would already have reached zero, but the first two steps, of 40 and then 20 units, show that the loss is not steady.",
+      "sources": [
+        "os_ap_21_4"
+      ]
+    },
+    {
+      "id": "bb.p.piglet_first_milk.q4",
+      "topic": "immune_system",
+      "subtopic": "Specific effects of antibodies",
+      "needs_passage": true,
+      "prompt": "Which explanation of the results with K does the response to L argue against?",
+      "options": {
+        "a": "The piglets had met K in colostrum and had become tolerant to it",
+        "b": "Antibodies from the sow covered K before the piglets' B cells could bind it",
+        "c": "Colostrum from the injected sows weakened the immune system in general",
+        "d": "Antibodies from the sow made phagocytes clear K before B cells met it"
+      },
+      "key": "c",
+      "hint": "What do the three groups have in common when the protein is L?",
+      "explanation": "All three groups made the same amount of antibody to L, so their B cells and helper T cells could respond. A general weakness would have lowered the response to L too. The fault is therefore specific to K. Antibodies that cover K or speed up its removal would act on K alone, so the result with L leaves them open. So would tolerance to K, which is made unlikely by another fact: no K was found in colostrum.",
+      "sources": [
+        "os_bio_42_2"
+      ]
+    },
+    {
+      "id": "bb.p.piglet_first_milk.q5",
+      "topic": "immune_system",
+      "subtopic": "IgA on body surfaces",
+      "needs_passage": false,
+      "prompt": "A young mammal can no longer absorb antibodies from milk. How can the IgA in milk still protect it?",
+      "options": {
+        "a": "By making B cells in the gut wall form memory cells for the same microbes",
+        "b": "By binding microbes in the gut and keeping them from the epithelium",
+        "c": "By turning into IgG in the gut, which can then enter the blood",
+        "d": "By entering infected gut cells and marking them for cytotoxic T cells"
+      },
+      "key": "b",
+      "hint": "Where does IgA normally do its work?",
+      "explanation": "IgA works on body surfaces such as the lining of the gut. There it binds microbes and keeps them from attaching to or crossing the epithelium, so it does not have to reach the blood. One class of antibody can't turn into another in the gut, because class switching happens in B cells. Receiving antibodies does not by itself create memory cells. Infected cells are marked by viral peptides on MHC class I, not by IgA inside them.",
+      "sources": [
+        "os_ap_21_4"
+      ]
+    }
+  ]
+}

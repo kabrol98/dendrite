@@ -205,7 +205,7 @@
       "id": "1a.q.backbone_nitrogen",
       "topic": "amino_acids",
       "subtopic": "Peptide bonds",
-      "prompt": "In a peptide at pH 5, the side-chain nitrogen of lysine carries a proton and a positive charge, but the backbone nitrogens don't. What accounts for the difference?",
+      "prompt": "In a peptide at pH 5, the side-chain nitrogen of lysine carries a proton and a positive charge, but the nitrogens in peptide bonds carry no positive charge. What accounts for the difference?",
       "options": {
         "a": "A backbone nitrogen has no lone pair left after the bond forms",
         "b": "A backbone nitrogen is held in the protein's interior, away from water",
@@ -270,7 +270,7 @@
       },
       "key": "d",
       "hint": "Decide which level of structure must have survived for the shape to return.",
-      "explanation": "Acid can disrupt the weak attractions that hold a protein's shape but leaves the amino acid sequence intact. Since nothing else was added, the intact chain was able to refold by itself. If peptide bonds had broken, there would be no simple way to rebuild the same sequence. A completely unfolded chain has no working active site left, which is why activity was lost.",
+      "explanation": "Here the acid appears to have disrupted the weak attractions that hold the protein’s shape without breaking peptide bonds. Since nothing else was added, the intact chain was able to refold by itself. If peptide bonds had broken, there would be no simple way to rebuild the same sequence. A completely unfolded chain has no working active site left, which is why activity was lost.",
       "sources": [
         "os_org_26_9",
         "os_bio_3_4"
@@ -822,7 +822,7 @@
       },
       "key": "b",
       "hint": "Is water being used to split the substrate, or is it something else here?",
-      "explanation": "Lyases remove a small molecule such as water from a substrate, or add one to it. A hydrolase does something different with water: it uses water to split a bond and give two products. An isomerase rearranges a molecule without adding or removing any atoms, and an oxidoreductase would move electrons to or from another substance.",
+      "explanation": "This lyase eliminates water to form a double bond. A hydrolase uses water to break a bond. An isomerase rearranges a molecule without adding or removing any atoms, and an oxidoreductase would move electrons to or from another substance.",
       "sources": [
         "os_org_26_10"
       ]
@@ -1061,7 +1061,7 @@
       },
       "key": "d",
       "hint": "Mark the blocked step. What happens to the B that would have gone that way?",
-      "explanation": "With B → C inhibited, the cell stops spending B on X. B is still made at the same rate, so it builds up, and the enzymes toward D and Y, which had room to spare, use more of it. X acts directly on only one enzyme, but both branches draw on the same supply, so the other branch feels the effect. X would lower Y only if it blocked the step before the fork.",
+      "explanation": "With B → C inhibited, the cell stops spending B on X. B is still made at the same rate, so it builds up, and the enzymes toward D and Y, which had room to spare, use more of it. X acts directly on only one enzyme, but both branches draw on the same supply, so the other branch feels the effect. Blocking the step before the fork would reduce the supply of B to both branches.",
       "sources": [
         "os_bio_6_5"
       ]

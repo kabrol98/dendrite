@@ -130,8 +130,8 @@ private struct SessionEnd: View {
             if extra > 0 {
                 Text("\(extra) right \(extra == 1 ? "answer isn’t" : "answers aren’t") in the score, because you had gone over \(extra == 1 ? "that card" : "those cards") today.").foregroundStyle(Color.quiet)
             }
-            if !missed.isEmpty {
-                Text("The \(missed.count == 1 ? "one" : "\(missed.count)") you missed will come back in your daily review.")
+            if let text = model.missesText {
+                Text(text)
                 VStack(alignment: .leading, spacing: 0) {
                     ForEach(missed.prefix(RecallSession.listed)) { card in
                         Label { StudyText(card.summary) } icon: { Image(systemName: "arrow.counterclockwise").foregroundStyle(Color.sideChain) }.padding(.vertical, 10)
@@ -141,7 +141,7 @@ private struct SessionEnd: View {
                 }
             }
             Flow {
-                if model.retryCount > 0 { Button("Retry \(model.retryCount) missed") { model.retryMissed() }.buttonStyle(.primary) }
+                if model.retryCount > 0 { Button(model.retryTitle) { model.retryMissed() }.buttonStyle(.primary) }
                 if model.retryCount > 0 { done.buttonStyle(.quiet) } else { done.buttonStyle(.primary) }
                 if !missed.isEmpty, model.scope == .topic, let id = model.round.topicID {
                     Button("Ask your tutor") { model.close(); navigation.askTutor(about: id) }.buttonStyle(.quiet)
@@ -151,7 +151,7 @@ private struct SessionEnd: View {
         .fixedSize(horizontal: false, vertical: true)
         .card().frame(maxWidth: 780).frame(maxWidth: .infinity)
         .ignoresTapsAtFirst(true)
-        .keys((model.retryCount > 0 ? KeyAction.go("Retry \(model.retryCount) missed") { model.retryMissed() } : KeyAction.go("Done", leave)) + [.escape("Done", leave)])
+        .keys((model.retryCount > 0 ? KeyAction.go(model.retryTitle) { model.retryMissed() } : KeyAction.go("Done", leave)) + [.escape("Done", leave)])
     }
 
     private func leave() { model.close(); navigation.back() }

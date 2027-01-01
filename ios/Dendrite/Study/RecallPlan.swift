@@ -226,7 +226,7 @@ final class RecallPlan {
         guard let offer else { return Today(title: title, line: Self.unreadableNote) }
         guard offer.count > 0 else {
             let more = moreCount == 0 ? nil : offer.waiting.isEmpty ? "Learn \(moreCount) more today" : "Review \(moreCount) more"
-            return Today(title: "You’re done for today", line: pauseReason ?? nextDue ?? "Nothing else is due.", note: waitingNote, more: more)
+            return Today(title: "No review left today", line: pauseReason ?? nextDue ?? "Nothing else is due.", note: waitingNote, more: more)
         }
         let minutes = "about \(max(1, (offer.seconds + 30) / 60)) min", (due, new) = (offer.due.count, offer.new.count)
         let count = if isStarted { "\(offer.count) left" }
@@ -269,10 +269,10 @@ final class RecallPlan {
         case .recent: "At your recent pace of about \(forecast.minutesPerDay) min a day"
         case .restarting: "If you pick this up again at about \(forecast.minutesPerDay) min a day"
         }
-        guard !forecast.meetsAll else { return "\(pace), you’ll likely meet every core card before the last two weeks." }
+        guard !forecast.meetsAll else { return "\(pace), you’ll likely meet every core card by two weeks before your MCAT." }
         let isWeak = plan.map { schedule?.hasWeakCardsLeft($0.order) == true } ?? false
         let first = (isWeak ? "topics that need work, mixed with " : "") + (plan?.watchesLessons == true ? "lessons you’ve logged, then some from every exam section" : "some from every exam section")
-        return "\(pace), you’d meet about \(likelyMet(forecast)) of \(forecast.total) core cards before the last two weeks. The most useful come first: \(first).\(isWeak ? " This number may rise as those topics improve." : "")"
+        return "\(pace), you’d meet about \(likelyMet(forecast)) of \(forecast.total) core cards by two weeks before your MCAT. The most useful come first: \(first).\(isWeak ? " This number may rise as those topics improve." : "")"
     }
 
     /// Rounded to tens, but never to fewer than she has met, and never to all.
@@ -292,7 +292,7 @@ final class RecallPlan {
         if offer.plan.pause != .finalWeeks, let forecast, !forecast.meetsAll {
             // Counts what the estimate counts, not every card that is left.
             let more = likelyMet(forecast) - (schedule?.results.core.correct ?? 0) - (offer.new.count - offer.added)
-            return more > 0 ? "\(new), and about \(more) more before the last two weeks." : new + "."
+            return more > 0 ? "\(new), and about \(more) more by two weeks before your MCAT." : new + "."
         }
         return offer.plan.pause == .finalWeeks ? "\(new). \(offer.later) won’t come up before the MCAT unless you ask for more." : "\(new), and \(offer.later) for later."
     }
