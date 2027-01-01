@@ -259,8 +259,8 @@
       "id": "1d.positive_standard_forward",
       "topic": "concentration_and_free_energy",
       "kind": "reveal",
-      "prompt": "How can a reaction with a positive ΔG°' still run forward in a cell?",
-      "answer": "If its products are kept scarce or its reactants plentiful, RT ln Q is negative enough to make ΔG negative. Later enzymes often do this by using up the product.",
+      "prompt": "In a cell, which one tells you whether a reaction can run forward, ΔG or ΔG°', and why?",
+      "answer": "ΔG, because it depends on the actual concentrations. ΔG°' is for fixed standard conditions.",
       "explanation": "ΔG°' assumes pH 7 and every other solute at 1 M, which is far from the conditions in a cell.",
       "sources": ["os_16-4-free-energy", "os_29-1-an-overview-of-metabolism-and-biochemical-energy", "os_6-2-potential-kinetic-free-and-activation-energy", "lt_16.02"]
     },
@@ -983,10 +983,10 @@
       "id": "1d.fat_cannot_become_glucose",
       "topic": "gluconeogenesis",
       "kind": "reveal",
-      "prompt": "Which part of a stored fat can humans turn into glucose, and which part can they not?",
-      "answer": "Glycerol can become glucose. Even-chain fatty acids, which are the usual kind, cannot: they give only acetyl-CoA, and humans cannot turn that into glucose.",
-      "explanation": "Odd-chain fatty acids are a small exception. Their last three carbons enter the citric acid cycle and can be used to make glucose.",
-      "sources": ["os_29-8-carbohydrate-biosynthesis-gluconeogenesis", "os_24-3-lipid-metabolism", "os_17-9-the-endocrine-pancreas", "os_29-3-catabolism-of-triacylglycerols-b-oxidation", "wp_Gluconeogenesis"],
+      "prompt": "Which part of a stored fat can the liver turn into glucose?",
+      "answer": "The glycerol. Most of the fatty acids cannot be used this way.",
+      "explanation": "Fat cells release glycerol into the blood, and the liver takes it up.",
+      "sources": ["os_29-8-carbohydrate-biosynthesis-gluconeogenesis", "os_17-9-the-endocrine-pancreas", "os_29-3-catabolism-of-triacylglycerols-b-oxidation", "wp_Gluconeogenesis"],
       "core": true
     },
     {
@@ -1024,8 +1024,8 @@
       "id": "1d.g6pd_deficiency",
       "topic": "pentose_phosphate_pathway",
       "kind": "reveal",
-      "prompt": "Why does G6PD deficiency put red blood cells at risk?",
-      "answer": "G6PD controls the supply of NADPH, which keeps glutathione in its reduced, protective form. With too little of it, oxidants damage hemoglobin and other proteins.",
+      "prompt": "Which cells does G6PD deficiency harm most, and what does the harm?",
+      "answer": "Red blood cells. Oxidants damage their hemoglobin and other proteins.",
       "explanation": "Certain foods and medicines can trigger the damage, so people with the deficiency avoid them.",
       "sources": ["os_12-7-catalysis", "wp_Glucose-6-phosphate_dehydrogenase_deficiency"]
     },
@@ -1045,7 +1045,7 @@
       "kind": "reveal",
       "prompt": "Why can one glucose give different amounts of ATP in different tissues?",
       "answer": "NADH from glycolysis cannot easily enter mitochondria, so its electrons are handed to NAD⁺ or FAD inside. When FAD takes them, less ATP is made.",
-      "explanation": "The malate-aspartate shuttle hands them to NAD⁺. The glycerol phosphate shuttle hands them to FAD, so they skip Complex I.",
+      "explanation": "The malate-aspartate shuttle hands them to NAD⁺. The glycerol phosphate shuttle hands them to FAD.",
       "sources": ["os_7-4-oxidative-phosphorylation", "wp_Malate-aspartate_shuttle", "wp_Glycerol_phosphate_shuttle"]
     },
     {
@@ -1288,9 +1288,9 @@
       "id": "1d.cycle_needs_oxygen",
       "topic": "citric_acid_cycle",
       "kind": "reveal",
-      "prompt": "The citric acid cycle does not use O₂ itself. Why does it stop without oxygen?",
-      "answer": "Without oxygen the electron transport chain cannot turn NADH and FADH₂ back into NAD⁺ and FAD. The cycle runs out of electron acceptors.",
-      "explanation": "Glycolysis avoids this problem by using fermentation to regenerate NAD⁺.",
+      "prompt": "How are the NADH and FADH₂ made in the citric acid cycle turned back into NAD⁺ and FAD?",
+      "answer": "They pass their electrons to the electron transport chain, which hands them on to oxygen.",
+      "explanation": "Glycolysis has a second way to get its NAD⁺ back: fermentation, which needs no oxygen.",
       "sources": ["os_29-7-the-citric-acid-cycle", "os_24-2-carbohydrate-metabolism"],
       "core": true
     },
@@ -1484,7 +1484,7 @@
       "prompt": "Beta-oxidation of a fatty acid with an odd number of carbons ends with acetyl-CoA and which three-carbon molecule?",
       "answer": "Propionyl-CoA",
       "accepted_answers": ["Propionyl-CoA", "propionyl coa", "propionyl coenzyme a", "propionyl-coenzyme a", "propionylcoa"],
-      "explanation": "It is then converted to succinyl-CoA, which is part of the citric acid cycle.",
+      "explanation": "Most fatty acids have an even number of carbons and give only acetyl-CoA.",
       "sources": ["os_29-3-catabolism-of-triacylglycerols-b-oxidation", "wp_Beta_oxidation", "wp_Propionyl-CoA"]
     },
     {
@@ -1788,9 +1788,9 @@
       "id": "1d.uncoupler_effect",
       "topic": "respiration_control",
       "kind": "reveal",
-      "prompt": "What does an uncoupler such as dinitrophenol do to the inner mitochondrial membrane, and how does that affect ATP production?",
-      "answer": "It makes the membrane leaky to protons. They can cross without going through ATP synthase, so less ATP is made.",
-      "explanation": "ATP synthase depends on the proton gradient, and the leak weakens it.",
+      "prompt": "What does an uncoupler such as dinitrophenol do to the inner mitochondrial membrane?",
+      "answer": "It makes the membrane leaky to protons.",
+      "explanation": "Dinitrophenol was used for weight loss until 1938.",
       "sources": ["os_7-4-oxidative-phosphorylation"],
       "core": true
     },
@@ -1829,7 +1829,7 @@
       "kind": "reveal",
       "prompt": "How does the body's main source of blood glucose change from a meal, to an overnight fast, to days of starvation?",
       "answer": "After a meal: absorbed glucose. Overnight: first liver glycogen, with gluconeogenesis starting. In starvation: gluconeogenesis, while ketone bodies meet much of the brain's energy need.",
-      "explanation": "Using ketone bodies helps spare the body's protein.",
+      "explanation": "The liver makes the ketone bodies from fat.",
       "sources": ["os_24-5-metabolic-states-of-the-body"],
       "core": true
     },

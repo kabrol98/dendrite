@@ -122,6 +122,33 @@ The cards rechecked:
 - **9B:** `9b.suburbanization`
 - **10A:** `10a.false_consciousness`
 
+### Cards that gave away a question
+
+**Waiting for a recheck by a second model.** All cards were compared with all questions in `curriculum/questions`, first by a script that looks for shared words, then by reading the closest pairs. 46 cards repeated a question or stated its answer in the same scenario. They now teach the general fact, under the same ID. The prompt or answer changed in 30; the others, marked *, changed only in the explanation. Every new text has a quote from the private library.
+
+- **1B:** `1b.finding_the_start`*, `1b.instant_error_correction`, `1b.mismatch_vs_excision`, `1b.nucleoside_vs_nucleotide`*
+- **1C:** `1c.carrier_frequency`, `1c.somatic_vs_germline`
+- **1D:** `1d.cycle_needs_oxygen`, `1d.fasting_fuel_timeline`*, `1d.fat_cannot_become_glucose`, `1d.g6pd_deficiency`, `1d.odd_chain_product`*, `1d.positive_standard_forward`, `1d.uncoupler_effect`, `1d.why_30_or_32`*
+- **2A:** `2a.primary_vs_secondary`*
+- **2B:** `2b.envelope_origin`*
+- **2C:** `2c.oocyte_pauses`*
+- **3A:** `3a.reciprocal_inhibition`*
+- **3B:** `3b.glomerulus_filter`*
+- **4A:** `4a.seesaw_balance`
+- **4B:** `4b.continuity_scaling`, `4b.same_temperature_speeds`
+- **4C:** `4c.magnetic_force_no_work`, `4c.parallel_motion_force`
+- **4D:** `4d.decibel_ratio`, `4d.double_slit_condition`*, `4d.nmr_deshielding`
+- **4E:** `4e.ionization_jump`, `4e.iron_ion_configuration`, `4e.mass_defect`, `4e.zeff_across_period`
+- **5A:** `5a.hydration_shell`, `5a.neutral_ph_temperature`, `5a.weak_acid_equivalence`
+- **5B:** `5b.double_bond_rotation`, `5b.size_and_boiling_point`*
+- **5C:** `5c.how_to_resolve`
+- **5D:** `5d.alcohol_boiling_point`*, `5d.phenol_vs_alcohol_acidity`, `5d.pyridine_vs_pyrrole_basicity`, `5d.reduced_quinone`
+- **6A:** `6a.afterimage_theory`, `6a.sense_labels`*
+- **9A:** `9a.manifest_vs_latent`*, `9a.social_constructionism`
+- **10A:** `10a.health_vs_healthcare_disparity`*
+
+The comparison is by shared words, so a card that says the same thing in quite different words can have been missed. These pairs were read and left, because the card states a general fact that the question applies: `2a.fluidity_buffer`, `5e.why_heat_speeds_reactions`, `1d.fermentation_purpose`, `1d.atp_per_fadh2`, `1d.succinate_electron_path` and `1a.folding_helpers`.
+
 ## The first cards in 1A and 1D
 
 | | 1A | 1D | Total |
@@ -215,7 +242,6 @@ Here the card follows a second source or another OpenStax section, because the t
 | Card | Textbook passage | Card |
 |---|---|---|
 | `1a.sigmoidal_curve` | Says the last of hemoglobin's four oxygens is harder to bind | Each oxygen bound makes the rest easier to bind |
-| `1d.odd_chain_product` | Has propionyl-CoA becoming succinate | It becomes succinyl-CoA |
 | `1d.high_energy_bond_misconception` | Two Biology 2e pages (3.1 and 7.1) credit the energy to bonds breaking | Breaking a bond takes energy; the whole reaction releases it |
 | `1a.noncompetitive_effect`, `1a.identify_noncompetitive` | Says the inhibitor keeps substrate from binding | It binds with or without substrate, and Km doesn't change |
 | `1a.allosteric_shift` | Says activators strengthen substrate binding and inhibitors weaken it | Either can change binding, speed or both |
@@ -225,10 +251,9 @@ Here the card follows a second source or another OpenStax section, because the t
 | `1d.gluconeogenesis_precursors` | Says the starting materials all have three carbons | Some amino acids enter through the citric acid cycle |
 | `1d.cellulose_indigestible` | Says human enzymes can't break beta(1->4) links | True of cellulose; lactase does cut the one in lactose |
 | `1d.liver_vs_muscle_glycogen` | Biology 2e 37.3 has glucagon breaking down glycogen in muscle as well as liver | Glucagon acts on the liver, as Anatomy and Physiology 24.5 says |
-| `1d.fat_cannot_become_glucose` | Doesn't mention that odd-chain fatty acids are an exception | States the exception |
+| `1d.fat_cannot_become_glucose` | Doesn't mention that odd-chain fatty acids are an exception | Says most fatty acids, not all |
 | `1a.competitive_effect` | Doesn't mention Km | Km rises |
 | `1a.inactive_precursor_name` | Uses only "proenzyme" | "Zymogen", with "proenzyme" also accepted |
-| `1d.g6pd_deficiency` | Unclear about which form of glutathione protects the cell | The reduced form |
 | `1d.capillary_lipase` | Unclear about where the enzyme sits | On capillary walls |
 | `1a.folding_helpers` | Uses "chaperonins" as another word for chaperones | Chaperonins are one family, so not accepted |
 | `1a.kinase_metal` | Says magnesium neutralizes ATP's negative charge | Shields part of it |
@@ -354,7 +379,6 @@ The library doesn't cover the main point of these cards well enough, so they res
 - `6b.fluid_vs_crystallized`: when fluid ability starts to decline depends on the test and the study, so the card says "on average".
 - `6b.depressant_transmitter`: alcohol also acts on other receptors.
 - `6c.fast_and_slow_stress`: "within seconds" is general knowledge, not a quoted claim.
-- `6a.sense_labels`: the example of pressing on a closed eye is general knowledge.
 - `3b.heart_cell_junctions` and `3a.electrical_synapse_channels`: different questions with the same answer.
 
 Not covered: Broca's and Wernicke's areas have no card here, because they fit the behavior categories better.
@@ -405,7 +429,7 @@ Each has two outside sources that agree. The quotes were on the live pages on 20
 - `4c.right_hand_rule_direction`: depends on picturing the page. A drawing would be better.
 - `4d.alcohol_ir_band`: accepts both "hydroxyl" and "alcohol".
 - `5a.strong_acids_list`: some lists have seven. The explanation mentions chloric acid.
-- `4e.iron_ion_configuration`, `5a.ksp_from_solubility`: typed formulas, which can be written in many ways.
+- `5a.ksp_from_solubility`: a typed formula, which can be written in many ways.
 
 ## Core cards for 5B, 5C, 5D and 5E
 

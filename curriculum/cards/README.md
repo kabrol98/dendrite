@@ -44,7 +44,7 @@ Each card:
 5. Don't put AAMC text in the repo. The outline is a checklist, and any line-by-line mapping stays private.
 6. Record the section ID and exact supporting quote in the private evidence file. Never put a quote in this repo. Wikipedia or LibreTexts can only be a second source. Some LibreTexts pages include summaries and learning goals labeled as written by an AI model; don't count those as support.
 7. State conventions and conditions, such as pH, standard state or ATP yield.
-8. Don't put the answer in the prompt, or make two cards ask the same thing.
+8. Don't put the answer in the prompt, or make two cards ask the same thing. Don't repeat a question in [`../questions`](../questions) either, or state its answer in the same scenario. A general fact that a question applies is fine.
 9. Stay at MCAT depth. Add cards until the topic is covered, then stop.
 
 ## Writing cards
@@ -98,6 +98,13 @@ Each category is its own file, so writers can work at the same time without conf
 
 4. Have someone other than the writer answer every prompt without seeing the answers and open every source. Add the results to `review.md`.
 5. After merging, run the checks over all files together. They catch repeated prompts and IDs across categories, but not two cards that ask the same thing in different words. Compare the answers by reading.
+
+## Changing a card that has shipped
+
+Answers are stored under the card's ID, and the card keeps its due date.
+
+- **Same ID** if anyone who knew the old answer also knows the new one: clearer wording, another number in the same calculation, or a narrower question about the same fact.
+- **New ID** if it asks for something else. Delete the old card and never reuse its ID.
 
 ## Size
 

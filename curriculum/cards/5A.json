@@ -170,12 +170,11 @@
       "id": "5a.neutral_ph_temperature",
       "topic": "ph_and_water",
       "kind": "reveal",
-      "prompt": "Why is the pH of pure water below 7 at 100 °C, even though the water is still neutral?",
-      "answer": "Water ionizes more when hot, so H₃O⁺ and OH⁻ both rise by the same amount.",
-      "explanation": "Neutral means equal H₃O⁺ and OH⁻, not a pH of 7. At 100 °C Kw is about 5.6 × 10⁻¹³, so neutral pH is about 6.1.",
+      "prompt": "What happens to the pH of pure water as it is heated, and why?",
+      "answer": "It falls, because hot water ionizes more, which raises the H₃O⁺ concentration.",
+      "explanation": "At 100 °C, Kw is about 5.6 × 10⁻¹³ and the pH is about 6.1.",
       "sources": [
-        "os_14-1-bronsted-lowry-acids-and-bases",
-        "os_14-2-ph-and-poh"
+        "os_14-1-bronsted-lowry-acids-and-bases"
       ]
     },
     {
@@ -315,9 +314,9 @@
       "id": "5a.hydration_shell",
       "topic": "ions_in_water",
       "kind": "reveal",
-      "prompt": "Which end of a water molecule faces a dissolved cation, and which end faces an anion?",
-      "answer": "The oxygen end faces a cation. The hydrogen end faces an anion.",
-      "explanation": "Water's oxygen is partly negative and its hydrogens are partly positive. These ion-dipole attractions form a hydration shell around each ion.",
+      "prompt": "Which end of a water molecule faces a dissolved cation, and why?",
+      "answer": "The oxygen end, because it has a partial negative charge.",
+      "explanation": "This ion-dipole attraction holds a shell of water around the ion, called a hydration shell.",
       "sources": [
         "os_11-2-electrolytes"
       ],
@@ -540,9 +539,9 @@
       "id": "5a.weak_acid_equivalence",
       "topic": "titration",
       "kind": "reveal",
-      "prompt": "A weak acid is titrated with a strong base at 25 °C. Is the pH at the equivalence point above, at or below 7, and why?",
-      "answer": "Above 7, because the solution now holds the acid's conjugate base, which is a weak base.",
-      "explanation": "For a strong acid with a strong base it is 7, because only water and a neutral salt are left. For a weak base with a strong acid it is below 7.",
+      "prompt": "A weak acid is titrated with a strong base. At the equivalence point, what has become of the acid?",
+      "answer": "Almost all of it is now its conjugate base, because the added base has taken its protons.",
+      "explanation": "The equivalence point comes when the moles of base added equal the moles of acid at the start.",
       "sources": [
         "os_14-7-acid-base-titrations"
       ],
