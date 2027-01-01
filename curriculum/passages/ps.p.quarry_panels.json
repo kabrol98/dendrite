@@ -151,14 +151,14 @@
       "needs_passage": false,
       "prompt": "A panel of three mild supporters and three mild opponents has a mean rating of 0 before a discussion and 0 after it. What can't be concluded from these two means?",
       "options": {
-        "a": "Whether the panel as a whole came to favor the plan",
+        "a": "Whether the final mean favored the plan",
         "b": "Whether the individual members changed their ratings",
         "c": "Whether the panel's average was neutral at the start",
         "d": "Whether the panel's average position changed"
       },
       "key": "b",
       "hint": "What could happen on both sides of zero without moving the average?",
-      "explanation": "If each supporter moved up two points and each opponent moved down two, the mean would stay at 0 although every member had become more extreme. So the means say nothing certain about individuals. They do show that the average was neutral at the start and didn't change, which also means that the panel as a whole didn't come to favor the plan.",
+      "explanation": "If each supporter moved up two points and each opponent moved down two, the mean would stay at zero even though everyone changed. The same means could result if nobody moved. Both averages were neutral. Neither reveals how a majority voted.",
       "sources": [
         "os_psy_12_4"
       ]

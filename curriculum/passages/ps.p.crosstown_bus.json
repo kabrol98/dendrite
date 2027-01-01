@@ -154,7 +154,7 @@
       },
       "key": "b",
       "hint": "Compare the long-term residents of the two districts with each other.",
-      "explanation": "Long-term residents improved by 2 points in both districts, so those in Eastgate gained nothing extra after the bus opened. The extra fall among all residents must therefore come mostly from the newcomers, who replaced about a quarter of the population and mostly had higher incomes. A change across the region would also show up in Millrow, and the hours didn't change until year 7.",
+      "explanation": "Long-term residents improved by 2 points in each district. Eastgate's larger overall fall coincided with turnover and higher-income arrivals. A change in who lived there fits the pattern best, but the data cannot separate arrivals, departures and changes in appointment use. Hours changed only in year 7.",
       "sources": [
         "os_soc_20_2"
       ]
@@ -173,7 +173,7 @@
       },
       "key": "d",
       "hint": "Two things were changed during the study. After which one did long-term residents miss far fewer appointments?",
-      "explanation": "The bus made the journey short and cheap, yet long-term residents of Eastgate improved no more than those of Millrow. When evening appointments began, missed appointments among long-term residents of Millrow fell from 26% to 17%, while Eastgate's barely moved. Distance often limits care, but here daytime hours mattered more. If residents cared little about their health, a change of hours would not be expected to help so much.",
+      "explanation": "Distance often limits care, but long-term residents improved equally through year 6 despite Eastgate's much faster trip. After Millrow got evening appointments, its rate fell from 26% to 17%, while Eastgate's went from 28% to 27%. That points most strongly to scheduling. Most long-term residents of Eastgate called the bus cheap, but the study did not test a change in fares. If residents cared little about their health, new hours would not be expected to help so much.",
       "sources": [
         "os_psy_16_5"
       ]
@@ -181,20 +181,21 @@
     {
       "id": "ps.p.crosstown_bus.q4",
       "topic": "health_inequality",
-      "subtopic": "Who benefits from a new service",
+      "subtopic": "Testing who a service helps",
       "needs_passage": true,
-      "prompt": "The city can pay for one more measure. Based on the study, which would most reduce missed appointments among people who already live in Eastgate?",
+      "prompt": "Which comparison would best test whether the bus helped long-term Eastgate residents without cars more than those with cars during its first year?",
       "options": {
-        "a": "More frequent buses from Eastgate to the hospital",
-        "b": "A second bus that connects Eastgate with Millrow",
-        "c": "Evening appointments for residents of Eastgate",
-        "d": "Free travel on the bus for residents of Eastgate"
+        "a": "How much each group's rate of missed appointments changed from year 6 to year 7",
+        "b": "How each group's rate of missed appointments compared with the other's in year 4",
+        "c": "How much each group's rate of missed appointments changed from year 3 to year 4",
+        "d": "How each group's rate of missed appointments compared with the other's in year 3"
       },
       "key": "c",
-      "hint": "What had Eastgate's long-term residents already received, and what had they not?",
-      "explanation": "Long-term residents of Eastgate already had a fast, cheap bus and still missed 27% of their appointments. More buses or free travel would add to something that hadn't helped them much. Evening appointments were followed by a large fall among similar residents of Millrow, and Eastgate hadn't been offered them. This assumes that Eastgate's residents would respond as Millrow's did.",
+      "hint": "When did the bus start running, and how could the two groups already have differed?",
+      "explanation": "The bus opened at the start of year 4, so its first effects would appear as a change from year 3 to year 4. Comparing that change for residents without cars and with cars shows whether one group gained more. A comparison within a single year can't separate the effect of the bus from a difference that was already there. Years 6 and 7 both came well after the bus opened.",
       "sources": [
-        "os_psy_16_5"
+        "os_psy_16_5",
+        "os_psy_2_3"
       ]
     }
   ]

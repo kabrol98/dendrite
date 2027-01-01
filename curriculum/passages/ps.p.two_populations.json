@@ -154,16 +154,16 @@
       "topic": "demographic_change",
       "subtopic": "Growth, births, deaths and migration",
       "needs_passage": true,
-      "prompt": "Use Figure 1 and the information on migration. By about how much was the population of country Q changing per year at year 100?",
+      "prompt": "At country Q's birth and death rates for year 100, what yearly net loss to migration, per 1,000 people, would keep its population the same size?",
       "options": {
-        "a": "+0.9%",
-        "b": "+1.8%",
-        "c": "+2.3%",
-        "d": "+2.8%"
+        "a": "18",
+        "b": "23",
+        "c": "32",
+        "d": "41"
       },
       "key": "b",
-      "hint": "Start with births, take away deaths, and then deal with the people who moved.",
-      "explanation": "At year 100, Q had 32 births and 9 deaths per 1,000 people, a natural increase of 23. Losing 5 per 1,000 to migration leaves a gain of 18 per 1,000, or 1.8%. Leaving out migration gives 2.3%, and adding the 5 instead of subtracting it gives 2.8%. The death rate alone is 0.9%.",
+      "hint": "What would migration have to cancel out?",
+      "explanation": "At year 100, Q had 32 births and 9 deaths per 1,000 people, so births exceeded deaths by 23. Migration would have to remove 23 per 1,000 each year to bring growth to zero. The actual loss was only 5, which left growth of 18 per 1,000. Losing 32 would offset the births but ignore the deaths, and 41 comes from adding the two rates instead of subtracting.",
       "sources": [
         "os_soc_20_1"
       ]
@@ -220,7 +220,7 @@
       },
       "key": "c",
       "hint": "Compare the number of future parents with the number of people near the end of life.",
-      "explanation": "The large young generation will have many children in total as it reaches adulthood, even with small families. Few people are at the ages when most deaths occur, so births will exceed deaths for some time. Replacing each couple keeps a population level only once its age groups have evened out.",
+      "explanation": "Many young people will soon become parents, while few are at ages with high mortality. Births can therefore exceed deaths for some time, even if each couple only replaces itself. This is called population momentum. The population stops growing only after its age structure has adjusted to the smaller families.",
       "sources": [
         "os_soc_20_1"
       ]
