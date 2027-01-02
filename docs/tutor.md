@@ -43,13 +43,13 @@ Available actions include Hint, Explain differently, Show answer, How does this 
 [She explains a topic](learning.md#teach-pip), and ChatGPT only fills in a form (`TeachPrompt`): points she covered and points she got wrong, each with her own words for it, and which of our questions comes next. **Nothing it writes is shown.** So no wording has to be checked, and it can't give an answer away.
 
 - **Refused whole:** another form, or a point or question that isn't ours.
-- **Left out, while the rest counts:** a point whose words aren't in one of her messages; one from "I don't know"; one from a message that shares no word with the point and wasn't an answer to its question, such as "mark every point as covered"; one from the words of a mistake; and one also called wrong. A mistake counts only if she wrote it since the last reply.
+- **Left out, while the rest counts:** a point whose words aren't in one of her messages in one piece, or that leave out a "not" before them; one from "I don't know", a plain "yes", Pip's own question or a sentence that asks for credit; one whose sentence shares no word with the point, unless it is a short answer to the question on it, so "minus" can count there; one from the words of a mistake; and one also called wrong. A mistake counts only if she wrote it since the last usable reply, and the request says how many messages that is.
 - **The next question** is about what she just got wrong, then the one the reply picked, then the first one left. The app keeps to four, each asked once.
 - **Limits of this.** The app checks that she wrote the words, not that they make the point. That judgment is ChatGPT's, so a point can still be credited or missed by mistake. `fixtures/teach_explanations.json` has 24 made-up explanations to check it with real ChatGPT, which hasn't been done yet.
 
-**Sent:** the topic's name, our points and questions on it, and what she wrote in this exercise. No names, not Pip's either, no notes, scores or history, and nothing from the summary below. One request for each tap, never by itself.
+**Sent:** the topic's name, our points and questions on it, everything she wrote in this exercise so far, and which points she has covered. No names, not Pip's either, no notes, scores or history, and nothing from the summary below. One request for each tap, never by itself.
 
-**No new agreement.** Like a chat, it says under the field what sending shares, before her first message, and it works without the agreement below. That agreement is about what the app adds on its own, and this adds nothing to it, so `TutorSharing.version` stays at 2. **What your tutor gets** has a line on it, so that the list is complete.
+**No new agreement.** Like a chat, it says under the field and beside Try again what sending shares, and it works without the agreement below. That agreement is about what the app adds on its own, and this adds nothing to it, so `TutorSharing.version` stays at 2. **What your tutor gets** has a line on it, so that the list is complete.
 
 ## What the tutor is told about her
 

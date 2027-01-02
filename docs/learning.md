@@ -131,8 +131,8 @@ She explains a topic to Pip, who asks about what she left out, up to four times.
 - **Who decides.** ChatGPT only says which points her words make, which they contradict, and which question fits next. [The app checks that](tutor.md#teach-pip). Every question and every right version is ours.
 - **Something wrong.** Pip never agrees with it. Pip quotes it and asks about that point next, or says that it will be checked at the end. Only something she says later puts it right.
 - **No reply** costs her nothing. She can try again, go to the next question, change what she wrote or see the points. Nothing is asked again by itself.
-- **Stopping** works at any time once she has written something. Leaving keeps her place, on the iPad and in backups (`teach.open`), one for each topic.
-- **Her words** are kept only until she sees the points. Then they are deleted, and if that can't be saved, it isn't over. An entry this version can't read costs no other.
+- **Stopping** works at any time, also before she writes anything, and sends nothing. The app asks first if that would throw away something she hasn't sent. Leaving keeps her place, on the iPad and in backups (`teach.open`), one for each topic.
+- **Her words** are kept only until she sees the points. Then they are deleted from the iPad, and if that can't be saved, it isn't over. A backup made before can still have them. A message that can't be saved isn't sent. Nothing opens while her place can't be read, and a place from a newer version stays as it is.
 
 ## Guided lessons
 

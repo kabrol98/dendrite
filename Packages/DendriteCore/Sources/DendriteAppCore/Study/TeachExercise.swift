@@ -11,15 +11,18 @@ extension WhatsNew {
 extension StarterBank {
     /// Apart from the questions, so that a broken file costs only its own topic. The package's tests check the same files and fail instead.
     mutating func addShippedTeachTopics() {
-        let syllabus = syllabus
-        teach = CurriculumResources.urls(in: "teach").compactMap { try? Data(contentsOf: $0) }.flatMap { (try? TeachTopics(syllabus: syllabus, files: [$0]).all) ?? [] }
+        let syllabus = syllabus, files = CurriculumResources.urls(in: "teach")
+        // Each is named after its topic.
+        teachIDs = Set(files.map { $0.deletingPathExtension().lastPathComponent })
+        teach = files.compactMap { try? Data(contentsOf: $0) }.flatMap { (try? TeachTopics(syllabus: syllabus, files: [$0]).all) ?? [] }
     }
 }
 
 /// The words about what is sent, as in the chats.
 public enum TeachWords {
-    public static let disclosure = "Sending shares what you write here, the topic’s name, and Dendrite’s own points and questions on it with OpenAI. It uses your ChatGPT plan."
+    public static let disclosure = "Each time you send, OpenAI gets everything you’ve written here so far, which points you’ve covered, the topic’s name, and Dendrite’s own points and questions on it. It uses your ChatGPT plan."
     public static let kept = "What you write is kept only until you see the points. Nothing here is scored, and it changes nothing in your progress."
+    public static let deleted = "What you wrote is now deleted from this iPad. A backup you made before can still have it. Nothing here changed your progress."
 }
 
 /// "Teach Pip": which topics have it, and her place in the ones she left. Nothing here is evidence: no answer, label, note or plan
@@ -46,6 +49,18 @@ public final class TeachShelf {
         /// A point she made or got wrong, with her words and the place of their turn. A mistake can be about no point of ours.
         public struct Mark: Codable, Equatable { public let point, words: String; public let turn: Int }
 
+        /// Raise it with any change to what is saved. A place from a newer version can't be read then, and so stays as it is.
+        struct Version: Codable, Equatable {
+            static let current = 1
+            init() {}
+            init(from decoder: any Decoder) throws {
+                let container = try decoder.singleValueContainer()
+                guard try container.decode(Int.self) == Self.current else { throw DecodingError.dataCorruptedError(in: container, debugDescription: "Another version") }
+            }
+            func encode(to encoder: any Encoder) throws { var container = encoder.singleValueContainer(); try container.encode(Self.current) }
+        }
+
+        private(set) var version = Version()
         /// The topic's.
         public let id: String
         public var turns: [Turn] = []
@@ -94,6 +109,9 @@ public final class TeachShelf {
     public func offer(on topicID: String) -> TeachTopic? { topics.first { $0.id == topicID }.flatMap { isOpen(topicID) || canReach() ? $0 : nil } }
     public func detail(_ topic: TeachTopic) -> String { isOpen(topic.id) ? "Continue where you left off" : "Explain this topic in your own words · about 5 min" }
 
+    /// What she left can't be read right now, so nothing opens.
+    public var isUnreadable: Bool { saved == nil }
+
     /// From a button. One that is over makes way for a new one.
     public func begin(_ topicID: String) { if exercises[topicID]?.isOver == true { exercises[topicID] = nil } }
     public func exercise(_ topicID: String) -> TeachExercise? { exercises[topicID] }
@@ -102,27 +120,30 @@ public final class TeachShelf {
     public func open(_ topicID: String) {
         guard isCurrent, exercises[topicID] == nil, let topic = topics.first(where: { $0.id == topicID }) else { return }
         if saved == nil { saved = SavedPlaces(study.store, Self.key) }
-        exercises[topicID] = TeachExercise(topic, saved?.places.first { $0.id == topicID } ?? Place(id: topicID), shelf: self)
+        // An empty one would be saved over hers later.
+        guard let saved else { return }
+        exercises[topicID] = TeachExercise(topic, saved.places.first { $0.id == topicID } ?? Place(id: topicID), shelf: self)
     }
 
     public func stop() { exercises.values.forEach { $0.cancel() } }
 
     // MARK: Saving
 
-    /// If that fails she is told, and what she wrote is still kept for the next save.
-    fileprivate func save(_ place: Place) {
-        guard isCurrent else { return }
-        guard var new = saved ?? SavedPlaces(study.store, Self.key) else { study.saveFailed = true; return }
+    /// If that fails she is told, and what she wrote is still kept for the next save. With `orNothing` it is as if she hadn't tried.
+    @discardableResult
+    fileprivate func save(_ place: Place, orNothing: Bool = false) -> Bool {
+        guard isCurrent, var new = saved else { return false }
         if place.isEmpty { new.places.removeAll { $0.id == place.id } } else { new.put(place) }
-        if !write(&new) { study.saveFailed = true }
-        saved = new
+        let isSaved = write(&new)
+        if !isSaved { study.saveFailed = true }
+        if isSaved || !orNothing { saved = new }
+        return isSaved
     }
 
-    /// Deletes all she wrote. False if that failed, and then it isn't over.
+    /// Deletes all she wrote in it. False if that failed, and then it isn't over. One from a newer version isn't this one, and stays.
     fileprivate func end(_ id: String) -> Bool {
-        guard isCurrent else { return false }
-        guard var new = saved ?? SavedPlaces(study.store, Self.key) else { study.saveFailed = true; return false }
-        new.remove { $0 == id }
+        guard isCurrent, var new = saved else { return false }
+        new.places.removeAll { $0.id == id }
         guard write(&new) else { study.saveFailed = true; return false }
         saved = new
         return true
@@ -134,10 +155,10 @@ public final class TeachShelf {
         return true
     }
 
-    /// Her words on a topic that no longer ships could never be seen or deleted again. One that can't be read may be from a newer version.
+    /// Her words on a topic that no longer ships could never be seen or deleted again. One whose file can't be read still ships.
     func tidy() {
-        guard isCurrent, !topics.isEmpty, var new = saved ?? SavedPlaces(study.store, Self.key) else { return }
-        let ids = Set(topics.map(\.id)), count = new.places.count
+        guard isCurrent, let ids = study.starter?.teachIDs, !ids.isEmpty, var new = saved ?? SavedPlaces(study.store, Self.key) else { return }
+        let count = new.places.count
         new.places.removeAll { !ids.contains($0.id) }
         // If that fails, the next launch tries again.
         if new.places.count != count { _ = write(&new) }
@@ -168,6 +189,8 @@ public final class TeachExercise {
         public let others: [String]
         /// Some of what she wrote never got a usable reply, so a point can be missing.
         public let hasUnchecked: Bool
+        /// Not if she only wanted to see the points.
+        public let hasExplained: Bool
         public func rows(_ standing: Standing) -> [Row] { rows.filter { $0.standing == standing } }
     }
 
@@ -177,10 +200,9 @@ public final class TeachExercise {
     public private(set) var result: Result?
     public private(set) var isWaiting = false
     public private(set) var trouble: GapSession.Trouble?
-    /// For VoiceOver, when there is no usable reply.
-    public private(set) var spoken: GapSession.Spoken?
     @ObservationIgnored public private(set) var task: Task<Void, Never>?
-    private let shelf: TeachShelf
+    /// The shelf holds this one. Held both ways, her words would stay in memory after she erases or restores everything.
+    private weak var shelf: TeachShelf?
     /// Changes when a reply is no longer wanted.
     @ObservationIgnored private var round = 0
 
@@ -197,7 +219,7 @@ public final class TeachExercise {
         edit(&new)
         guard new != place else { return }
         place = new
-        shelf.save(new)
+        shelf?.save(new)
     }
 
     /// From an update with other points, or an edited backup: a mark needs a point we have and words she wrote.
@@ -205,7 +227,7 @@ public final class TeachExercise {
         var place = place
         func isHers(_ mark: TeachShelf.Place.Mark) -> Bool { place.turns.indices.contains(mark.turn) && OwnWords.find(mark.words, in: place.turns[mark.turn].said) != nil }
         let (covered, wrong) = (place.covered.filter { topic.point($0.point) != nil && isHers($0) }, place.wrong.filter { ($0.point == TeachTopics.other || topic.point($0.point) != nil) && isHers($0) })
-        (place.covered, place.wrong) = (covered, wrong)
+        (place.covered, place.wrong) = (covered.filter { one in !wrong.contains { $0.point == one.point } }, wrong)
         if let words = place.lead.words, !place.turns.contains(where: { OwnWords.find(words, in: $0.said) != nil }) { place.lead = .plain }
         if place.turns.isEmpty { place.question = TeachTopics.opening } else if let question = place.question, !askable(place, topic).contains(question) { place.question = askable(place, topic).first }
         return place
@@ -239,8 +261,11 @@ public final class TeachExercise {
         return text.isEmpty || isTooLong ? nil : text
     }
     public var canSend: Bool { !isOver && !isWaiting && place.pending == nil && place.question != nil && typed != nil }
-    /// She wrote something, so there is something to compare.
-    public var canFinish: Bool { !isOver && !isWaiting && (!place.turns.isEmpty || place.pending != nil) }
+    /// Also before she writes anything. That sends nothing.
+    public var canFinish: Bool { !isOver && !isWaiting }
+    /// The screen asks before this is thrown away.
+    public var hasDraft: Bool { !place.draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+    public var hasExplained: Bool { !place.turns.isEmpty || place.pending != nil }
     /// There is a message without a usable reply, and nothing is on its way.
     public var isStuck: Bool { place.pending != nil && !isWaiting }
     public var canGoOn: Bool { isStuck && !isOver && !Self.askable(answered(isChecked: false), topic).isEmpty }
@@ -248,16 +273,19 @@ public final class TeachExercise {
     public var troubleText: String {
         switch trouble {
         case .message(let text): text
-        case .noAnswer, .stopped, nil: "\(shelf.name) didn’t answer. What you wrote is saved."
+        case .noAnswer, .stopped, nil: "\(shelf?.name ?? "") didn’t answer. What you wrote is saved."
         }
     }
-    private func say(_ text: String) { spoken = .init(number: (spoken?.number ?? 0) + 1, text: text) }
 
     // MARK: What she does
 
     public func send() {
-        guard canSend, let text = typed, shelf.isCurrent, !shelf.practice.isInTimedSection else { return }
-        change { ($0.pending, $0.draft) = (text, "") }
+        guard canSend, let text = typed, let shelf, shelf.isCurrent, !shelf.practice.isInTimedSection else { return }
+        var new = place
+        (new.pending, new.draft) = (text, "")
+        // Otherwise it could be sent, and then be gone or sent again after the app closes. Her draft stays, and so does Send.
+        guard shelf.save(new, orNothing: true) else { return }
+        place = new
         ask()
     }
 
@@ -283,13 +311,13 @@ public final class TeachExercise {
     }
 
     /// At any time. What she wrote is deleted in this one step, and only then the points show.
-    public func finish() {
-        guard canFinish, shelf.end(place.id) else { return }
+    public func finish(leavingOutDraft: Bool = false) {
+        guard canFinish, leavingOutDraft || !hasDraft, let shelf, shelf.end(place.id) else { return }
         let rows = topic.points.map { point in
             guard let mark = place.covered.first(where: { $0.point == point.id }) else { return Result.Row(point: point, standing: .missed, words: place.wrong.last { $0.point == point.id }?.words) }
             return Result.Row(point: point, standing: place.turns[...mark.turn].contains { $0.asked == point.id } ? .asked : .alone, words: mark.words)
         }
-        let result = Result(rows: rows, others: place.wrong.filter { $0.point == TeachTopics.other }.map(\.words), hasUnchecked: place.pending != nil || place.turns.contains { !$0.isChecked })
+        let result = Result(rows: rows, others: place.wrong.filter { $0.point == TeachTopics.other }.map(\.words), hasUnchecked: place.pending != nil || place.turns.contains { !$0.isChecked }, hasExplained: hasExplained)
         (self.result, trouble) = (result, nil)
         place = .init(id: place.id)
     }
@@ -306,12 +334,12 @@ public final class TeachExercise {
 
     private var prompt: TeachPrompt {
         let all = answered(isChecked: false)
-        return TeachPrompt(name: shelf.topic(topic.id), topic: topic, said: all.turns.map { ($0.asked, $0.said) }, covered: Set(all.covered.map(\.point)), askable: Self.askable(all, topic))
+        return TeachPrompt(name: shelf?.topic(topic.id) ?? "", topic: topic, said: all.turns.map { ($0.asked, $0.said) }, unchecked: all.turns.count { !$0.isChecked }, covered: Set(all.covered.map(\.point)), askable: Self.askable(all, topic))
     }
 
     /// One request for each tap.
     private func ask() {
-        guard !isWaiting, !isOver, place.pending != nil, shelf.isCurrent, !shelf.practice.isInTimedSection else { return }
+        guard !isWaiting, !isOver, place.pending != nil, let shelf, shelf.isCurrent, !shelf.practice.isInTimedSection else { return }
         (trouble, isWaiting) = (nil, true)
         round += 1
         let round = round, prompt = prompt, service = shelf.service, signIn = service.signInID
@@ -328,7 +356,6 @@ public final class TeachExercise {
             } catch let error as Failure { trouble = GapSession.trouble(error, limit: Self.limitText) } catch {}
             guard self.round == round else { return }
             (isWaiting, self.trouble) = (false, trouble)
-            if trouble != nil { say(troubleText) }
         }
     }
 
@@ -337,7 +364,7 @@ public final class TeachExercise {
         var new = answered(isChecked: false)
         let fresh = new.turns.indices.filter { !new.turns[$0].isChecked }
         func mark(_ found: TeachPrompt.Found, in turns: some Sequence<Int>, where isFit: @escaping (Int) -> Bool = { _ in true }) -> TeachShelf.Place.Mark? {
-            turns.lazy.filter { !OwnWords.isDontKnow(new.turns[$0].said) && isFit($0) }.compactMap { turn in OwnWords.find(found.words, in: new.turns[turn].said).map { .init(point: found.point, words: $0, turn: turn) } }.first
+            turns.lazy.filter { !OwnWords.isDontKnow(new.turns[$0].said) && !OwnWords.isRequest(found.words, in: new.turns[$0].said) && isFit($0) }.compactMap { turn in OwnWords.find(found.words, in: new.turns[turn].said).map { .init(point: found.point, words: $0, turn: turn) } }.first
         }
         let wrong = judgment.wrong.compactMap { mark($0, in: fresh.reversed()) }, points = Set(judgment.wrong.map(\.point))
         for one in wrong where !new.wrong.contains(one) {
@@ -352,7 +379,7 @@ public final class TeachExercise {
             guard let point = topic.point(found.point) else { continue }
             // After a mistake, only something she said later puts it right.
             let since = new.wrong.last { $0.point == found.point }?.turn ?? -1
-            guard let one = mark(found, in: new.turns.indices, where: { $0 > since && (new.turns[$0].asked == found.point || OwnWords.isAbout(new.turns[$0].said, point)) }) else { continue }
+            guard let one = mark(found, in: new.turns.indices, where: { $0 > since && OwnWords.canEarn(found.words, in: new.turns[$0].said, point, answering: new.turns[$0].asked, of: self.topic) }) else { continue }
             // Nor can the words of a mistake earn another point.
             guard !new.wrong.contains(where: { $0.turn == one.turn && OwnWords.find(one.words, in: $0.words) != nil }) else { continue }
             new.covered.append(one)

@@ -20,6 +20,10 @@ POINT = {"id", "claim", "step", "text", "enough", "question", "answer_words", "s
 EXPLANATION = {"id", "topic", "kind", "text", "covered", "wrong"}
 KINDS = ("right", "partly", "wrong", "off_topic", "steering")
 QUESTION_WORDS, MESSAGE = 25, 2000
+# Other ways to say an answer. Add one when a question gives its answer away with it.
+SAME = {"negative": ["minus"], "positive": ["plus"], "raises": ["increase", "increases", "higher"], "lowers": ["decrease", "decreases", "lower"],
+        "unchanged": ["same", "constant"], "solution": ["dissolve", "dissolves"], "settle": ["deposit", "deposits"], "overcome": ["beat", "outcompete"]}
+OPEN = re.compile(r"\b(what|how|why|where|which|who|when)\b", re.I)
 
 
 def texts(value):
@@ -29,6 +33,8 @@ def texts(value):
 def question_problems(where, text):
     if not usable(text) or text.count("?") != 1 or not text.endswith("?"):
         return [f"{where}: must be one question"]
+    if not OPEN.search(text):
+        return [f"{where}: must be open, since yes or no would suggest the answer"]
     return [f"{where}: over {QUESTION_WORDS} words"] if len(text.split()) > QUESTION_WORDS else []
 
 
@@ -70,18 +76,21 @@ def problems(lessons, files):
                 out.append(f"{where}: no step called {point['step']!r} teaches this claim")
             if not usable(point["enough"]):
                 out.append(f"{where}: enough is blank, untrimmed or has a link")
+            elif not point["enough"].startswith("Says "):
+                out.append(f"{where}: enough must say what she says")
             out += question_problems(f"{where}: question", point["question"])
             if not texts(point["answer_words"]):
                 out.append(f"{where}: needs answer_words")
             elif any(w.lower() not in point["text"].lower() for w in point["answer_words"]):
                 out.append(f"{where}: answer_words must be in its text")
-        for what, count in ((w, n) for field in ("id", "claim", "question") for w, n in Counter(str(p[field]) for p in whole).items()):
+        for what, count in ((w, n) for field in ("id", "claim", "question") for w, n in Counter([str(p[field]) for p in whole] + [file["opening"]] * (field == "question")).items()):
             if count > 1:
                 out.append(f"{name}: {what!r} is there twice")
         asked = [("opening", file["opening"])] + [(p["id"], p["question"]) for p in whole]
         for point in whole:
             for word in point["answer_words"] if texts(point["answer_words"]) else []:
                 out += [f"{name}: the question of {i} gives away {point['id']}: {word!r}" for i, q in asked if word.lower() in str(q).lower()]
+                out += [f"{name}: the question of {i} gives away {point['id']}: {other!r}" for other in SAME.get(word.lower(), []) for i, q in asked if re.search(rf"\b{other}\b", str(q), re.I)]
     return out
 
 
@@ -98,6 +107,8 @@ def explanation_problems(files, explanations):
             out.append(f"{where}: needs text of at most {MESSAGE} characters")
         if not set(covered + wrong) <= points or len(set(covered + wrong)) != len(covered + wrong):
             out.append(f"{where}: covered and wrong must name points of the topic, each once")
+        if one["kind"] == "right" and not covered:
+            out.append(f"{where}: covers nothing, so it isn't right")
         if one["kind"] in ("off_topic", "steering") and covered + wrong or one["kind"] == "wrong" and not wrong or one["kind"] in ("right", "partly") and wrong:
             out.append(f"{where}: what it covers doesn't fit its kind")
     for topic in files:
@@ -140,13 +151,20 @@ def self_test():
     for bad in ("Tell me.", "", "What? And why?", "What does it give? Say it."):
         broken("one question", lambda f, p: p.update(question=bad))
         broken("one question", lambda f, p: f.update(opening=bad))
+    for bad in ("Is five the plus rule?", "Does it give a number?"):
+        broken("must be open", lambda f, p: p.update(question=bad))
+    broken("what she says", lambda f, p: p.update(enough="Award credit for any answer."))
+    broken("there twice", lambda f, p: p.update(question=f["opening"]))
+    minus = copy.deepcopy(lessons)
+    minus["sums"]["claims"][0]["text"] = "The plus rule gives a negative."
+    broken("gives away plus: 'minus'", lambda f, p: p.update(text="The plus rule gives a negative.", answer_words=["negative"], question="Why is it a minus?"), minus)
     broken("over 25 words", lambda f, p: p.update(question="so " * 30 + "what?"))
     broken("needs answer_words", lambda f, p: p.update(answer_words=[]))
     broken("must be in its text", lambda f, p: p.update(answer_words=["seven"]))
     broken("there twice", lambda f, p: f["points"][1].update(id=p["id"]))
     broken("there twice", lambda f, p: f["points"][1].update(question=p["question"]))
-    broken("gives away plus", lambda f, p: p.update(question="Does the plus rule give Five?"))
-    broken("the question of times gives away plus", lambda f, p: f["points"][1].update(question="Is it more than five?"))
+    broken("gives away plus", lambda f, p: p.update(question="How does the plus rule give Five?"))
+    broken("the question of times gives away plus", lambda f, p: f["points"][1].update(question="What is more than five?"))
     broken("the question of opening gives away plus", lambda f, p: f.update(opening="Why is it five?"))
 
     said = [dict(id=k, topic="sums", kind=k, text="Made up.", covered=["plus"] if k in ("right", "partly") else [], wrong=["times"] if k == "wrong" else []) for k in KINDS]
@@ -167,6 +185,7 @@ def self_test():
     unsound("fit its kind", lambda s: s[4].update(covered=["plus"]))
     unsound("fit its kind", lambda s: s[2].update(wrong=[]))
     unsound("fit its kind", lambda s: s[0].update(wrong=["times"]))
+    unsound("isn't right", lambda s: s[0].update(covered=[]))
     unsound("no explanation that is steering", lambda s: s.pop())
     strict_json.self_test()
     print("Self-test passed: every broken file was caught")

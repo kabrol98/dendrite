@@ -86,7 +86,7 @@ public enum TutorSharingWords {
         ("From \(notebook)", memory),
         ("What you ask about", "The topic or lesson, or the question with your answer and its explanation. In the two lessons with a chat, also up to three notes on what you studied."),
         ("What you missed, when you work on a gap", "The questions and cards you missed on that topic, your answers, why you missed it on practice exams, and Dendrite’s own notes on it."),
-        ("What you explain to your made-up student", "What you write there, the topic’s name, and Dendrite’s own points and questions on it. Nothing from your notes or your progress."),
+        ("What you explain to your made-up student", "What you write there, which points you’ve covered, the topic’s name, and Dendrite’s own points and questions on it. Nothing from your notes or your progress."),
         ("Your conversation", "What you and your tutor write, screenshots you attach, and your tutor’s style."),
     ] }
     public static let never = "other notes the app makes, such as from a score report or a practice exam, exam scores and score reports, exam names, dates and notes, drawings, or your tutor’s name, unless you write them in a note or a message yourself. Checking a drawing asks you separately."

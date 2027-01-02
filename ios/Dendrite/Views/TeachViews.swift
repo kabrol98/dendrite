@@ -23,7 +23,8 @@ struct TeachPage: View {
     @Environment(Navigation.self) private var navigation
     @Environment(Connectivity.self) private var network
     @AccessibilityFocusState private var focus: Spot?
-    private enum Spot { case question, result }
+    @State private var confirmsLeaving = false
+    private enum Spot { case question, trouble, result }
 
     private var exercise: TeachExercise? { shelf.exercise(topicID) }
     private var canReach: Bool { account.connection == .signedIn(plan: true) && !network.isOffline }
@@ -48,9 +49,18 @@ struct TeachPage: View {
                 // VoiceOver reads the new question from there.
                 focus = isOver ? .result : .question
             }
+            // Below a long answer the message and its buttons would be off the screen. VoiceOver reads it from there.
+            .onChange(of: exercise?.isStuck == true) { _, isStuck in
+                guard isStuck else { return }
+                withAnimation { scroll.scrollTo("teach-stuck", anchor: .top) }
+                focus = .trouble
+            }
         }
         .onAppear { shelf.open(topicID) }
-        .onChange(of: exercise?.spoken) { _, spoken in if let spoken { AccessibilityNotification.Announcement(spoken.text).post() } }
+        .alert("Leave out what you haven’t sent?", isPresented: $confirmsLeaving) {
+            Button("See the points", role: .destructive) { exercise?.finish(leavingOutDraft: true) }
+            Button("Keep writing", role: .cancel) {}
+        } message: { Text("It hasn’t been checked, and it’s deleted when you see the points.") }
         .keys(keys, shown: shown)
     }
 
@@ -59,10 +69,23 @@ struct TeachPage: View {
         let back = KeyAction.escape("Back") { navigation.back() }
         guard let exercise, !exercise.isOver else { return KeyAction.go("Done") { navigation.back() } + [back] }
         if exercise.isWaiting { return [.escape("Cancel") { exercise.cancel() }] }
-        return (exercise.place.question == nil && exercise.canFinish ? KeyAction.go("See how it went") { exercise.finish() } : []) + [back]
+        return (exercise.place.question == nil && exercise.canFinish ? KeyAction.go("See how it went") { finish(exercise) } : []) + [back]
+    }
+
+    private func finish(_ exercise: TeachExercise) {
+        if exercise.hasDraft { confirmsLeaving = true } else { exercise.finish() }
     }
 
     @ViewBuilder private var none: some View {
+        if shelf.isUnreadable {
+            Text("Your place can’t be read right now").font(.display(28)).accessibilityAddTraits(.isHeader)
+            Text("Nothing you wrote before was changed.")
+            Button("Try again") { shelf.open(topicID) }.buttonStyle(.primary)
+            Button("Done") { navigation.back() }.buttonStyle(.quiet)
+        } else { nothing }
+    }
+
+    @ViewBuilder private var nothing: some View {
         Text("Nothing to explain here right now").font(.display(28)).accessibilityAddTraits(.isHeader)
         Button("Done") { navigation.back() }.buttonStyle(.primary)
     }
@@ -93,10 +116,11 @@ struct TeachPage: View {
                     connect
                     if exercise.canGoOn { Button("Next question") { exercise.goOn() } }
                     Button("Edit what you wrote") { exercise.cancel() }
-                    Button("See the points") { exercise.finish() }
-                }
+                    Button("See the points") { finish(exercise) }
+                } note: { if canReach { disclosure } }
+                .id("teach-stuck")
             } else if place.question == nil {
-                Button("See how it went") { exercise.finish() }.buttonStyle(.primary)
+                Button("See how it went") { finish(exercise) }.buttonStyle(.primary)
             } else {
                 answer(exercise)
             }
@@ -105,16 +129,18 @@ struct TeachPage: View {
     }
 
     @ViewBuilder private func answer(_ exercise: TeachExercise) -> some View {
-        if !canReach { help(unreachable) { connect } }
+        if !canReach { help(unreachable) { connect } note: {} }
         VStack(alignment: .leading, spacing: 10) {
             GapField(placeholder: "Explain it to \(shelf.name)", text: Binding { exercise.draft } set: { exercise.draft = $0 }, canSend: canReach && exercise.canSend, id: "teach-draft") { exercise.send() }
-            Group {
-                Text("Type, or tap the microphone on the keyboard. “I don’t know” is fine too.")
-                Text(account.mode == .mock ? "Demo mode. Nothing leaves this iPad." : TeachWords.disclosure).accessibilityIdentifier("teach-disclosure")
-            }
-            .font(.footnote).foregroundStyle(Color.quiet)
+            Text("Type, or tap the microphone on the keyboard. “I don’t know” is fine too.").font(.footnote).foregroundStyle(Color.quiet)
+            disclosure
         }
-        if exercise.canFinish { Button("Stop and see the points") { exercise.finish() }.buttonStyle(.quiet) }
+        Button(exercise.hasExplained ? "Stop and see the points" : "Just see the points") { finish(exercise) }.buttonStyle(.quiet)
+    }
+
+    /// Beside everything that sends.
+    private var disclosure: some View {
+        Text(account.mode == .mock ? "Demo mode. Nothing leaves this iPad." : TeachWords.disclosure).font(.footnote).foregroundStyle(Color.quiet).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("teach-disclosure")
     }
 
     private var unreachable: String {
@@ -126,10 +152,11 @@ struct TeachPage: View {
         if !canReach, !network.isOffline { Button(account.connection == .signedIn(plan: false) ? "Allow plan use" : "Connect ChatGPT") { navigation.sheet = .profile } }
     }
 
-    private func help(_ text: String, @ViewBuilder _ buttons: () -> some View) -> some View {
+    private func help(_ text: String, @ViewBuilder _ buttons: () -> some View, @ViewBuilder note: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(text).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("teach-trouble")
+            Text(text).fixedSize(horizontal: false, vertical: true).accessibilityFocused($focus, equals: .trouble).accessibilityIdentifier("teach-trouble")
             Flow { buttons() }.buttonStyle(.quiet)
+            note()
         }
         .padding(17).frame(maxWidth: .infinity, alignment: .leading).background(Color(hex: 0xF8EFE3), in: .rect(cornerRadius: 16))
     }
@@ -140,8 +167,8 @@ struct TeachPage: View {
     @ViewBuilder private func end(_ result: TeachExercise.Result) -> some View {
         let isAll = result.rows(.missed).isEmpty
         VStack(alignment: .leading, spacing: 8) {
-            Text(isAll ? "You covered every point" : "Here’s how it went").font(.display(34, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader).accessibilityFocused($focus, equals: .result).accessibilityIdentifier("teach-result")
-            Text("Thanks for explaining this to \(shelf.name). What you wrote is deleted now, and nothing here changed your progress.")
+            Text(!result.hasExplained ? "Here are the points" : isAll ? "You covered every point" : "Here’s how it went").font(.display(34, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader).accessibilityFocused($focus, equals: .result).accessibilityIdentifier("teach-result")
+            Text(result.hasExplained ? "Thanks for explaining this to \(shelf.name). \(TeachWords.deleted)" : "Read them, then try explaining them another time. Nothing here changed your progress.")
             if result.hasUnchecked { Text("Some of what you wrote wasn’t checked, so you may have covered more than this says.") }
         }
         ForEach(Array(result.others.enumerated()), id: \.offset) { _, words in
@@ -155,7 +182,7 @@ struct TeachPage: View {
             let rows = result.rows(standing)
             if !rows.isEmpty {
                 VStack(alignment: .leading, spacing: 14) {
-                    Text(title(standing)).font(.display(25)).accessibilityAddTraits(.isHeader)
+                    Text(result.hasExplained ? title(standing) : "The points").font(.display(25)).accessibilityAddTraits(.isHeader)
                     ForEach(rows) { row in point(row) }
                 }
             }
