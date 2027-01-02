@@ -32,7 +32,7 @@ public struct MixUpNotebook: Codable, Hashable, Sendable {
         public let result: Result
     }
 
-    /// What a note is about. A question on the same point has the same idea, or else the same subtopic.
+    /// What a note is about. A question on the same point has the same idea. If either has none, the same subtopic will do.
     public struct Point: Codable, Hashable, Sendable {
         /// A broad topic.
         public var topicID: String
@@ -77,7 +77,7 @@ public struct MixUpNotebook: Codable, Hashable, Sendable {
     /// The one suggestion of a day. `entryID` is `nil` once she said not today.
     private struct Offer: Codable, Hashable { let at: StudyMoment; var entryID: String? }
     /// Her last yes, until the session can't take it back any more.
-    private struct Yes: Codable, Hashable { let sessionID, entryID: String; let before: Entry? }
+    private struct Yes: Codable, Hashable { let sessionID, entryID: String; var before: Entry? }
 
     public private(set) var version = currentVersion
     public private(set) var entries: [Entry] = []
@@ -112,6 +112,7 @@ public struct MixUpNotebook: Codable, Hashable, Sendable {
             if author == .student || entries[index].author != .student { (entries[index].sentence, entries[index].author) = (sentence, author) }
             (entries[index].source, entries[index].made, entries[index].answer) = (author, now, answer ?? entries[index].answer)
             if entries[index].state != .open { open(index, at: now) }
+            if author == .student, yes?.entryID == entries[index].id { yes?.before = entries[index] }
             return entries[index]
         }
         let entry = Entry(id: id, point: point, sentence: sentence, author: author, source: author, itemID: itemID, answer: answer, made: now, opened: now)
@@ -127,7 +128,7 @@ public struct MixUpNotebook: Codable, Hashable, Sendable {
         if let entry = add(id, sentence, by: .tutor, on: point, itemID: itemID, answer: answer, at: now) { yes = Yes(sessionID: sessionID, entryID: entry.id, before: before) }
     }
 
-    /// She took that yes back in the same session, so it is as if she had never said it.
+    /// She took that yes back in the same session, so it is as if she had never said it. What she changed herself since then stays.
     public mutating func takeBack(in sessionID: String) {
         guard let yes, yes.sessionID == sessionID else { return }
         self.yes = nil
@@ -138,10 +139,27 @@ public struct MixUpNotebook: Codable, Hashable, Sendable {
     /// What she confirmed in a session, if it is still there.
     public func confirmed(in sessionID: String) -> Entry? { yes.flatMap { $0.sessionID == sessionID ? entry($0.entryID) : nil } }
 
-    public mutating func correct(_ id: String, to sentence: String, on point: Point) {
+    /// Her own change. On another point, what she answered on the old one shows nothing, so the note starts over.
+    public mutating func correct(_ id: String, to sentence: String, on point: Point, at now: StudyMoment) {
         guard let index = entries.firstIndex(where: { $0.id == id }), let sentence = Self.clean(sentence) else { return }
-        if entries[index].sentence != sentence { (entries[index].sentence, entries[index].author) = (sentence, .student) }
-        entries[index].point = point
+        let old = entries[index]
+        func change(_ entry: inout Entry) {
+            if old.sentence != sentence { (entry.sentence, entry.author) = (sentence, .student) }
+            guard old.point != point else { return }
+            entry.point = point
+            guard entry.state == .sortedOut || !entry.tries.isEmpty else { return }
+            (entry.tries, entry.opened, entry.sortedOut) = ([], now, nil)
+            if entry.state == .sortedOut { entry.state = .open }
+        }
+        change(&entries[index])
+        guard entries[index] != old else { return }
+        // Taking her yes back must not undo this.
+        if yes?.entryID == id {
+            var before = yes?.before ?? entries[index]
+            change(&before)
+            yes?.before = before
+        }
+        if old.state != .open, entries[index].state == .open { makeRoom(for: id) }
     }
 
     public mutating func delete(_ id: String) {
@@ -177,7 +195,7 @@ public struct MixUpNotebook: Codable, Hashable, Sendable {
 
     // MARK: Coming back
 
-    /// A question she hasn't seen for a note: on the same idea, then the same subtopic, then only the same topic.
+    /// A question she hasn't seen for a note: on the same idea, or the same subtopic if an idea isn't known, then only the same topic.
     public func question(for entry: Entry, in bank: QuestionBank, idea: (String) -> String?) -> (question: BankQuestion, isSamePoint: Bool)? {
         let seen = Set(bank.record.uses.map(\.questionID))
         let found = bank.unused.enumerated().filter { $0.element.topicID == entry.point.topicID && $0.element.id != entry.itemID && !seen.contains($0.element.id) }
@@ -186,9 +204,9 @@ public struct MixUpNotebook: Codable, Hashable, Sendable {
         return found.map { ($0.question, $0.rank < 2) }
     }
 
-    /// 0 for the same idea, 1 for the same subtopic, and 2 for the same topic only.
+    /// 0 for the same idea, 1 for the same subtopic when either has no idea, and 2 for the same topic only.
     private static func rank(_ question: BankQuestion, _ point: Point, _ idea: (String) -> String?) -> Int {
-        if let id = point.ideaID, idea(question.id) == id { return 0 }
+        if let noted = point.ideaID, let asked = idea(question.id) { return noted == asked ? 0 : 2 }
         return point.subtopic.map { $0.caseInsensitiveCompare(question.content.subtopic) == .orderedSame } == true ? 1 : 2
     }
 
@@ -215,7 +233,7 @@ public struct MixUpNotebook: Codable, Hashable, Sendable {
             for use in firsts where entry.state == .open {
                 guard use.used.millisecondsSince1970 > entry.anchor.millisecondsSince1970, use.used.days(since: entry.anchor) >= entry.wait, !entry.tries.contains(where: { $0.questionID == use.questionID }),
                       use.questionID != entry.itemID, let question = bank.question(use.questionID), question.passageID == nil, question.topicID == entry.point.topicID,
-                      let result = bank.result(of: use), result == .right || result == .wrong else { continue }
+                      !bank.hadHelp(use), let result = bank.result(of: use), result == .right || result == .wrong else { continue }
                 if Self.rank(question, entry.point, idea) < 2 {
                     entry.tries.append(Try(questionID: question.id, at: use.used, result: result == .right ? .right : .missed))
                     if result == .right { (entry.state, entry.sortedOut) = (.sortedOut, use.used) }

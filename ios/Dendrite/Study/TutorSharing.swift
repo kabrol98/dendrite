@@ -59,12 +59,12 @@ final class TutorSharing {
         return true
     }
 
-    /// As it is at this moment, so that a note she changed or deleted is right in the very next request. `nil` if there is nothing.
+    /// As it is at this moment, so that a note she changed, deleted or just sorted out is right in the very next request. `nil` if there is nothing.
     /// `topic` is the name of what she is working on.
     func memory(on topic: String?) -> TutorMemory? {
         guard study.generation == generation else { return nil }
         let last = TutorOutlook.lastTopic(study, practice).map { (topic: practice.name(of: $0.id), at: $0.at) }
-        let memory = TutorMemory(notebook: gaps.notebook.notebook, labels: gaps.labels, last: last, on: topic, at: study.now(), name: practice.name)
+        let memory = TutorMemory(notebook: gaps.notebook.current, labels: gaps.labels, last: last, on: topic, at: study.now(), name: practice.name)
         return memory.isEmpty ? nil : memory
     }
 }

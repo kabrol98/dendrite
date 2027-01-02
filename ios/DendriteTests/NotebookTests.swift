@@ -113,6 +113,18 @@ import UIKit
         #expect(app.notebook.notebook.entries.isEmpty && session.place.isGuessWrong)
     }
 
+    @Test func whatSheChangedStaysWhenSheTakesHerYesBack() async throws {
+        let app = try await launch(), session = try await atGuess(app)
+        tutor.script = [.hang]
+        session.confirmGuess()
+        session.cancel()
+        var draft = app.notebook.draft(changing: try #require(app.notebook.notebook.entries.first))
+        draft.sentence = "I count the ten twice."
+        #expect(app.notebook.save(draft))
+        session.rejectGuess()
+        #expect(app.notebook.notebook.entries.map(\.sentence) == ["I count the ten twice."] && session.place.isGuessWrong)
+    }
+
     @Test func aDeletedNoteStaysDeletedThroughTheNextSession() async throws {
         let app = try await launch(), session = try await atGuess(app)
         session.confirmGuess()
@@ -171,6 +183,30 @@ import UIKit
         #expect(!app.notebook.chooseToday())
         clock.advance(days: 1)
         #expect(app.notebook.chooseToday())
+    }
+
+    /// The app keeps running all week, so the old question is still there.
+    @Test func aMissedNoteBringsANewQuestionWhenItReturns() async throws {
+        let app = try await launch(), entry = try write(app, subtopic: "Even sums")
+        clock.advance(days: 3)
+        #expect(app.notebook.chooseToday())
+        app.notebook.open(entry.id)
+        let first = try #require(app.notebook.comeback?.run.question?.id)
+        try answer(app, right: false)
+        app.notebook.open(entry.id)
+        #expect(app.notebook.comeback?.run.question?.id == first && app.notebook.comeback?.run.answer != nil, "her answer stays that day")
+        clock.advance(days: 7)
+        #expect(app.notebook.chooseToday() && app.notebook.today?.isDone == false)
+        app.notebook.open(entry.id)
+        let run = try #require(app.notebook.comeback).run
+        #expect(run.answer == nil && run.question != nil && run.question?.id != first)
+    }
+
+    @Test func aNoteSortedOutInPracticeIsNotChosenToday() async throws {
+        let app = try await launch(), entry = try write(app, subtopic: "Even sums")
+        clock.advance(days: 3)
+        try practice(app, [true, true, true, true, true])
+        #expect(!app.notebook.chooseToday() && app.notebook.notebook.entry(entry.id)?.state == .sortedOut)
     }
 
     @Test func aQuestionOnTheTopicOnlyIsPractice() async throws {

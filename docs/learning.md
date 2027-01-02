@@ -58,20 +58,20 @@ One weak topic at a time: find the mix-up, fix it, then answer new questions wit
 
 **Where notes come from.**
 
-- [Work on a gap](#working-on-a-gap): the tutor's guess, only when she says yes. If she stops the reply and then says "Not quite", the note goes again. After "Not quite" nothing is saved, and the last page offers **Write your own note**.
+- [Work on a gap](#working-on-a-gap): the tutor's guess, only when she says yes. If she stops the reply or leaves, and then says "Not quite", the note goes again, unless she changed it herself: her changes stay. After "Not quite" nothing is saved, and the last page offers **Write your own note**.
 - Her own, with a topic and, if she likes, the part of it. Without a part, only practice on the topic can come back.
 - Not guided lessons, yet. Each has one `mix_up` line, but its questions don't say which wrong choice shows that mix-up, so the app would have to guess. Marking those choices needs the same check the lessons had. `Author.lesson` is ready for it.
 
-Notes on the same question or card are joined, and wording she changed stays. Deleting a note also keeps its question or card from bringing one back, until she writes one on it herself. At most 12 are open. One more moves the note that has been open longest to **Older notes**: kept, not asked about, and she can open it again.
+Notes on the same question or card are joined, and wording she changed stays. Deleting a note also keeps its question or card from bringing one back, until she writes one on it herself. If she moves a note to another topic or idea, its answers no longer count, and one that was sorted out opens again. New wording alone changes neither. At most 12 are open. One more moves the note that has been open longest to **Older notes**: kept, not asked about, and she can open it again.
 
-**Coming back.** An open note comes back after 3 days, then 7 days after the next try, then 14. One note a day at most, the one due longest first, with its reason, and **Not today** hides it until tomorrow. It is one question she hasn't seen: on the same idea (`curriculum/ideas/`) as the question or card, then in the same subtopic.
+**Coming back.** An open note comes back after 3 days, then 7 days after the next try, then 14. One note a day at most, the one due longest first, with its reason, and **Not today** hides it until tomorrow. It is one question she hasn't seen: on the same idea (`curriculum/ideas/`) as the question or card. If the note or the question has no idea, the same subtopic will do.
 
 | Her answer | The note |
 |---|---|
 | Right, without help, on a new question on the same point | Sorted out, with the day. "You got this right in a new question." She can open it again |
 | Wrong | Stays open and comes back later |
 | On the same topic only, because nothing closer is left | Practice. Stays open and comes back later |
-| With a hint, after seeing the answer that day, or to a question she had seen | Nothing changes |
+| Right or wrong with a hint, after seeing the answer that day, or to a question she had seen | Nothing changes |
 
 The same counts in a study session, a timed section that has ended or the new questions after work on a gap, once the note is due. Practice on the topic counts only when it was asked for the note. The answers are ordinary ones, with the usual reviews and [labels](#stronger-and-weaker-topics). The notebook is worked out from them again each time, so a crash loses nothing. Hiding a question takes its answer out, and the note opens again. If a question is withdrawn, its note and what was sorted out stay.
 

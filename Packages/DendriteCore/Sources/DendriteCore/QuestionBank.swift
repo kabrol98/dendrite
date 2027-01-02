@@ -360,6 +360,9 @@ public struct QuestionBank: Sendable {
         return optionID != question.content.keyID ? .wrong : use.wasHinted ? .helped : afterSeeing.contains(use) ? .seen : .right
     }
 
+    /// Whether she had a hint, or had seen the answer that day.
+    public func hadHelp(_ use: QuestionUse) -> Bool { use.wasHinted || afterSeeing.contains(use) }
+
     /// Whether an answer counts at all. A second one on the same day never does, nor a right one she had seen that day.
     public func counts(_ use: QuestionUse) -> Bool { result(of: use).map { $0 != .seen } == true && spent[use.questionID]?.contains(use) == true }
 

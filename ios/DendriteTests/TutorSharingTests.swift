@@ -251,6 +251,19 @@ import UIKit
 
     // MARK: How long it holds
 
+    /// Also right after a launch, before anything has looked at what each question tests.
+    @Test(arguments: [true, false]) func aNoteSortedOutInPracticeIsSoInTheNextRequest(_ hasLoaded: Bool) async throws {
+        let app = try launch(), sentence = "I lose count of even sums."
+        #expect(app.gaps.sharing.agree())
+        #expect(app.gaps.notebook.save(NoteDraft(sentence: sentence, point: .init(topicID: "enzymes", subtopic: "Even sums"))))
+        if hasLoaded { await app.gaps.notebook.update() }
+        clock.advance(days: 3)
+        #expect(app.gaps.sharing.memory(on: nil)?.open_mix_ups?.map(\.mix_up) == [sentence])
+        try practice(app, "enzymes", [true, true, true, true, true])
+        let sent = try await ask(topicChat(app)).instructions
+        #expect(sent.contains(sentence) && sent.contains("sorted_out_lately") && !sent.contains("open_mix_ups"))
+    }
+
     @Test func theScreenComesOnceForEachSignInAndWhenSomethingIsAdded() throws {
         var sharing = try launch().gaps.sharing
         #expect(sharing.isUnanswered && !sharing.isOn)

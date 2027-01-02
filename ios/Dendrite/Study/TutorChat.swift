@@ -137,6 +137,8 @@ class TutorChat {
             do {
                 // Something could keep changing, so this ends too.
                 for _ in 0..<10 where answer.status != .complete {
+                    // What a question tests must be known, or an answer she just gave isn't taken in.
+                    if isSharing { await sharing?.gaps.notebook.update() }
                     let prompt = ChatPrompt(instructions: instructions, turns: history + [.init(isStudent: true, text: question)], jpeg: image)
                     do {
                         try await service.reply(to: prompt) { [self] in

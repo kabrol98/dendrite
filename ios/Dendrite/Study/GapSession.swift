@@ -417,6 +417,7 @@ final class GapSession {
             do {
                 // So that what is sent is what the iPad holds now.
                 await gaps?.load()
+                await gaps?.notebook.update()
                 // Something could keep changing, so this ends too.
                 while tries < 2, versions < 10 {
                     guard self.round == round, isCurrent else { return }

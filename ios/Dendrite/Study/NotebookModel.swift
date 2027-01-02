@@ -122,7 +122,7 @@ final class NotebookModel {
     func save(_ draft: NoteDraft) -> Bool {
         guard canSave(draft), let point = draft.point else { return false }
         return change {
-            if let id = draft.entryID { $0.correct(id, to: draft.sentence, on: point) } else {
+            if let id = draft.entryID { $0.correct(id, to: draft.sentence, on: point, at: study.now()) } else {
                 $0.add(UUID().uuidString, draft.sentence, by: .student, on: point, itemID: draft.itemID, answer: draft.answer, at: study.now())
             }
         }
@@ -147,15 +147,27 @@ final class NotebookModel {
         refresh()
     }
 
-    func refresh() {
+    func refresh() { change(isHers: false, takeIn) }
+
+    private func takeIn(_ notebook: inout MixUpNotebook) {
         guard hasLoaded, !notebook.entries.isEmpty, !practice.isUnreadable, !practice.isInTimedSection else { return }
-        change(isHers: false) { $0.update(from: practice.bank, idea: idea, at: study.now()) }
+        notebook.update(from: practice.bank, idea: idea, at: study.now())
+    }
+
+    /// With every answer so far, also those not taken in yet. It saves nothing, so a screen can read it while it draws.
+    var current: MixUpNotebook {
+        var current = notebook
+        takeIn(&current)
+        return current
     }
 
     /// For the day's plan. Whether a note comes back today.
     func chooseToday() -> Bool {
         guard hasLoaded, !practice.isUnreadable else { return false }
-        change(isHers: false) { $0.chooseToday(from: practice.bank, idea: idea, at: study.now()) }
+        change(isHers: false) {
+            takeIn(&$0)
+            $0.chooseToday(from: practice.bank, idea: idea, at: study.now())
+        }
         return today != nil
     }
 
@@ -164,6 +176,13 @@ final class NotebookModel {
         return notebook.today(at: now).map { Today(entry: $0, isDone: $0.tried(onDayOf: now) != nil) }
     }
     func notToday() { change { $0.notToday(at: study.now()) } }
+
+    /// For its page. Her answer stays on screen when she returns to it, until the note is offered again.
+    func open(_ entryID: String) {
+        refresh()
+        let isOffered = today.map { $0.entry.id == entryID && !$0.isDone } == true
+        if let comeback, comeback.entryID == entryID, comeback.run.answer != nil, !isOffered { comeback.run.showedAnswers() } else { start(entryID) }
+    }
 
     /// Asks a question for the note that comes back today. It is an ordinary answer, so there is no place to save.
     func start(_ entryID: String) {
