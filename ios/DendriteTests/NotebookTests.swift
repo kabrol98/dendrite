@@ -386,29 +386,19 @@ import UIKit
 
     // MARK: On screen
 
-    private struct Seen { let (label, frame, isButton): (String, CGRect, Bool) }
+    private typealias Seen = ScreenReader.Element
 
     /// What VoiceOver reaches on a page at this width and text size.
-    private func read(_ view: some View, _ width: CGFloat, _ type: DynamicTypeSize, _ navigation: Navigation = Navigation()) throws -> [Seen] {
-        typealias Switch = @convention(c) (Bool) -> Void
-        if let library = dlopen("/usr/lib/libAccessibility.dylib", RTLD_NOW), let symbol = dlsym(library, "_AXSSetAutomationEnabled") { unsafeBitCast(symbol, to: Switch.self)(true) }
+    private func read(_ view: some View, _ width: CGFloat, _ type: DynamicTypeSize, _ navigation: Navigation = Navigation()) async throws -> [Seen] {
+        try await ScreenReader.turnOn()
         let window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
         defer { window.isHidden = true }
         window.frame = CGRect(x: 0, y: 0, width: width, height: 6000)
         window.rootViewController = UIHostingController(rootView: view.environment(navigation).environment(Connectivity()).dynamicTypeSize(type))
         window.makeKeyAndVisible()
-        for _ in 0..<6 { window.layoutIfNeeded(); RunLoop.main.run(until: .now + 0.05) }
-        var (found, seen): ([Seen], Set<ObjectIdentifier>) = ([], [])
-        func visit(_ object: NSObject, _ depth: Int) {
-            guard depth < 80, seen.insert(ObjectIdentifier(object)).inserted else { return }
-            if object.isAccessibilityElement { found.append(Seen(label: object.accessibilityLabel ?? "", frame: window.convert(object.accessibilityFrame, from: nil), isButton: object.accessibilityTraits.contains(.button))) }
-            let count = object.accessibilityElementCount()
-            if count != NSNotFound, count > 0 { for index in 0..<count { (object.accessibilityElement(at: index) as? NSObject).map { visit($0, depth + 1) } } }
-            for child in object.accessibilityElements ?? [] { (child as? NSObject).map { visit($0, depth + 1) } }
-            if let view = object as? UIView { view.subviews.forEach { visit($0, depth + 1) } }
-        }
-        visit(window, 0)
-        return found
+        func layOut() { window.layoutIfNeeded(); RunLoop.main.run(until: .now + 0.05) }
+        for _ in 0..<6 { layOut() }
+        return ScreenReader.settled(window)
     }
 
     private func expect(_ seen: [Seen], buttons: [String], inside width: CGFloat) {
@@ -419,21 +409,21 @@ import UIKit
     @Test(arguments: [CGFloat(375), 744, 1133], [DynamicTypeSize.large, .accessibility5]) func everyPageFitsAndNamesItsButtons(_ width: CGFloat, _ type: DynamicTypeSize) async throws {
         let app = try await launch(cards: true)
         let open = try write(app, "You took competitive inhibition for noncompetitive inhibition.", subtopic: "Even sums")
-        let page = try read(NotebookPage(ways: ways(app)), width, type, { let navigation = Navigation(); navigation.openNotebook(open.id); return navigation }())
+        let page = try await read(NotebookPage(ways: ways(app)), width, type, { let navigation = Navigation(); navigation.openNotebook(open.id); return navigation }())
         expect(page, buttons: ["Add a note", "Edit the note: You took", "Delete the note: You took"], inside: width)
         #expect(page.contains { $0.label.contains("You wrote this on December 30.") && $0.label.contains("Open. A new question can check it from January 2.") })
         clock.advance(days: 3)
         let week = week(app)
         await week.update()
         let home = TutorHome(catalog: app.models.catalog, guided: app.models.guided, lessons: app.models.lessons, gaps: app.gaps, outlook: outlook(app, week), account: Harness().app())
-        expect(try read(home, width, type), buttons: ["Biology", "Chemistry"], inside: width)
-        expect(try read(WeekCard(week: week, gaps: app.gaps), width, type), buttons: ["One question to look back", "Skip one question to look back", "Open Sage’s notebook"], inside: width)
-        #expect(try read(ComebackPage(gaps: app.gaps, entryID: open.id), width, type).contains { $0.label.hasPrefix("You noted a mix-up in how enzymes work") })
+        expect(try await read(home, width, type), buttons: ["Biology", "Chemistry"], inside: width)
+        expect(try await read(WeekCard(week: week, gaps: app.gaps), width, type), buttons: ["One question to look back", "Skip one question to look back", "Open Sage’s notebook"], inside: width)
+        #expect(try await read(ComebackPage(gaps: app.gaps, entryID: open.id), width, type).contains { $0.label.hasPrefix("You noted a mix-up in how enzymes work") })
         try answer(app, right: true)
         #expect(app.notebook.notebook.entry(open.id)?.state == .sortedOut)
-        expect(try read(NotebookPage(ways: ways(app)), width, type, { let navigation = Navigation(); navigation.openNotebook(open.id); return navigation }()), buttons: ["Open again: You took"], inside: width)
+        expect(try await read(NotebookPage(ways: ways(app)), width, type, { let navigation = Navigation(); navigation.openNotebook(open.id); return navigation }()), buttons: ["Open again: You took"], inside: width)
         // The buttons of a navigation bar have the system's own size.
-        let sheet = try read(NoteSheet(notebook: app.notebook, catalog: app.models.catalog, draft: app.notebook.draft(changing: open)), width, type)
+        let sheet = try await read(NoteSheet(notebook: app.notebook, catalog: app.models.catalog, draft: app.notebook.draft(changing: open)), width, type)
         expect(sheet, buttons: ["How enzymes work"], inside: width)
         #expect(["Cancel", "Save"].allSatisfy { name in sheet.contains { $0.isButton && $0.label == name } })
     }

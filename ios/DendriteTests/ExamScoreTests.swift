@@ -99,27 +99,19 @@ import UIKit
     }
     private func views<View: UIView>(_ type: View.Type, in view: UIView) -> [View] { ((view as? View).map { [$0] } ?? []) + view.subviews.flatMap { views(type, in: $0) } }
 
-    private struct Control { let (label, frame, isButton): (String, CGRect, Bool) }
-    /// Everything VoiceOver can reach, with its frame in the window. SwiftUI only builds this tree while something asks for it.
-    private func controls(in window: UIWindow) -> [Control] {
-        typealias Switch = @convention(c) (Bool) -> Void
-        if let library = dlopen("/usr/lib/libAccessibility.dylib", RTLD_NOW), let symbol = dlsym(library, "_AXSSetAutomationEnabled") { unsafeBitCast(symbol, to: Switch.self)(true) }
+    private typealias Control = ScreenReader.Element
+    /// Everything VoiceOver can reach, and every text field, with its frame in the window.
+    private func controls(in window: UIWindow) async throws -> [Control] {
+        try await ScreenReader.turnOn()
         update(window)
-        var (found, seen): ([Control], Set<ObjectIdentifier>) = ([], [])
-        func visit(_ object: NSObject, _ depth: Int) {
-            guard depth < 80, seen.insert(ObjectIdentifier(object)).inserted else { return }
-            if object.isAccessibilityElement || object is UITextField {
+        return ScreenReader.settled(window) { window in
+            ScreenReader.objects(in: window).filter { $0.isAccessibilityElement || $0 is UITextField }.map { object in
+                let element = ScreenReader.element(object, in: window)
                 // Late in a long run, a text field's accessibility frame can be empty, though the field itself isn't.
-                let frame = (object as? UITextField).map { $0.convert($0.bounds, to: window) } ?? window.convert(object.accessibilityFrame, from: nil)
-                found.append(Control(label: object.accessibilityLabel ?? "", frame: frame, isButton: object.accessibilityTraits.contains(.button)))
+                guard let field = object as? UITextField else { return element }
+                return Control(label: element.label, frame: field.convert(field.bounds, to: window), isButton: element.isButton)
             }
-            let count = object.accessibilityElementCount()
-            if count != NSNotFound, count > 0 { for index in 0..<count { (object.accessibilityElement(at: index) as? NSObject).map { visit($0, depth + 1) } } }
-            for child in object.accessibilityElements ?? [] { (child as? NSObject).map { visit($0, depth + 1) } }
-            if let view = object as? UIView { view.subviews.forEach { visit($0, depth + 1) } }
         }
-        visit(window, 0)
-        return found
     }
     private func expectInside(_ controls: [Control], _ width: CGFloat) {
         for control in controls {
@@ -128,7 +120,7 @@ import UIKit
     }
 
     /// Each control by itself, since what is cut off doesn't make the page wider.
-    @Test(arguments: [CGFloat(375), 820, 1180], [DynamicTypeSize.large, .accessibility5]) func everyControlOnTheCardIsInside(_ width: CGFloat, _ type: DynamicTypeSize) throws {
+    @Test(arguments: [CGFloat(375), 820, 1180], [DynamicTypeSize.large, .accessibility5]) func everyControlOnTheCardIsInside(_ width: CGFloat, _ type: DynamicTypeSize) async throws {
         let models = ScreenModels(study: try study(), account: Harness().app()), plan = models.exams
         try practice(models, [true, false, false, false, false])
         try add(plan, "A practice exam with quite a long name", "2026-12-10", [124, 126, 120, 128])
@@ -137,7 +129,7 @@ import UIKit
         let card = PracticeExamsCard(plan: plan, strengths: models.strengths, sessions: models.practice, timed: models.timed).environment(Navigation())
         let window = try window(CGSize(width: width, height: 6000), card.frame(maxHeight: .infinity, alignment: .top).dynamicTypeSize(type))
         defer { window.isHidden = true }
-        let shown = controls(in: window), buttons = shown.filter(\.isButton)
+        let shown = try await controls(in: window), buttons = shown.filter(\.isButton)
         for label in ["Bio/Biochem topic", "Change scores for A practice exam", "Change scores for Second exam", "Add scores from Without scores", "All practice exams"] {
             #expect(buttons.contains { $0.label.contains(label) && $0.frame.height >= 44 }, "\(label) in \(buttons.map(\.label))")
         }
@@ -145,7 +137,7 @@ import UIKit
         expectInside(shown, width)
     }
 
-    @Test(arguments: [CGFloat(375), 700], [DynamicTypeSize.large, .accessibility5]) func everyFieldOfTheSheetIsInside(_ width: CGFloat, _ type: DynamicTypeSize) throws {
+    @Test(arguments: [CGFloat(375), 700], [DynamicTypeSize.large, .accessibility5]) func everyFieldOfTheSheetIsInside(_ width: CGFloat, _ type: DynamicTypeSize) async throws {
         let plan = try plan(), id = try add(plan, "Trial", "2026-12-30", [124])
         var draft = try #require(plan.scores.result(id).map(ScoreDraft.init))
         (draft[.cars], draft[right: .organicChemistry], draft[total: .organicChemistry]) = ("999", "100", "100")
@@ -154,8 +146,8 @@ import UIKit
         defer { window.isHidden = true }
         let fields = ExamSection.allCases.map { "\($0.title) score" } + ReportSubject.allCases.flatMap { ["\($0.title), number right", "\($0.title), number of questions"] }
         // A slow computer can need longer to lay out the first sheet.
-        var shown = controls(in: window)
-        for _ in 0..<40 where views(UITextField.self, in: window).count < fields.count { shown = controls(in: window) }
+        var shown = try await controls(in: window)
+        for _ in 0..<40 where views(UITextField.self, in: window).count < fields.count { shown = try await controls(in: window) }
         let found = views(UITextField.self, in: window), seen = "\(found.map { "\($0.accessibilityLabel ?? "no name") \($0.convert($0.bounds, to: window))" })"
         #expect(found.count == fields.count && found.allSatisfy { $0.bounds.width >= 60 && $0.bounds.height >= 20 }, "\(seen)")
         // Late in a long run on GitHub, the fields had no names, though everything else had. A plain field that surely has one tells whether that is iOS or the sheet.
@@ -163,7 +155,7 @@ import UIKit
         if !named {
             let plain = try self.window(CGSize(width: width, height: 400), Form { TextField("", text: .constant("")).accessibilityLabel("Plain field") })
             defer { plain.isHidden = true }
-            let isNaming = controls(in: plain).contains { $0.label == "Plain field" }
+            let isNaming = try await controls(in: plain).contains { $0.label == "Plain field" }
             print("Fields without their names. A plain field has \(isNaming ? "its name" : "none either"). \(seen)")
             #expect(!isNaming, "\(seen)")
         }
@@ -180,14 +172,14 @@ import UIKit
         #expect(ReportImport(plan, try ReportPDF.read(fixture.data())).save())
     }
 
-    @Test(arguments: [CGFloat(375), 820, 1180], [DynamicTypeSize.large, .accessibility5]) func everyControlOfTheReportsIsInside(_ width: CGFloat, _ type: DynamicTypeSize) throws {
+    @Test(arguments: [CGFloat(375), 820, 1180], [DynamicTypeSize.large, .accessibility5]) func everyControlOfTheReportsIsInside(_ width: CGFloat, _ type: DynamicTypeSize) async throws {
         let models = ScreenModels(study: try study(), account: Harness().app()), plan = models.exams
         try imported(plan) { ($0.name, $0.taken, $0.ago) = ("Trial 2", "11/22/26", 41); $0.areas[0].1 = 12; $0.areas[1].1 = 13 }
         try imported(plan)
         let card = PracticeExamsCard(plan: plan, strengths: models.strengths, sessions: models.practice, timed: models.timed).environment(Navigation())
         let window = try window(CGSize(width: width, height: 9000), card.frame(maxHeight: .infinity, alignment: .top).dynamicTypeSize(type))
         defer { window.isHidden = true }
-        let shown = controls(in: window)
+        let shown = try await controls(in: window)
         for label in ["Import a report", "Everything in the report on Trial 3"] { #expect(shown.contains { $0.label == label && $0.isButton && $0.frame.height >= 44 }, "\(label)") }
         #expect(shown.contains { $0.label == "Foundational concept 1, Proteins, genes and metabolism. 17 of 30 right, 57%. Was 12 of 30 (40%) on Trial 2, Nov 22." })
         #expect(shown.contains { $0.label == "Foundational concept 10, Inequality. 3 of 4 right, 75%." }, "too few to compare")
@@ -195,14 +187,14 @@ import UIKit
         expectInside(shown, width)
     }
 
-    @Test(arguments: [CGFloat(375), 700], [DynamicTypeSize.large, .accessibility5]) func everyFieldOfAReportIsNamedAndInside(_ width: CGFloat, _ type: DynamicTypeSize) throws {
+    @Test(arguments: [CGFloat(375), 700], [DynamicTypeSize.large, .accessibility5]) func everyFieldOfAReportIsNamedAndInside(_ width: CGFloat, _ type: DynamicTypeSize) async throws {
         let model = ReportImport(try plan(), try ReportPDF.read(ReportFixture().data()))
         let window = try window(CGSize(width: width, height: 20_000), ReportReviewSheet(model: model).environment(Navigation()).dynamicTypeSize(type))
         defer { window.isHidden = true }
         // A name, 4 scores, the total, 4 sections, 10 areas, 7 subjects, 7 skills, 5 levels and 4 kinds with two fields each, and 6 numbers.
         let count = 6 + 37 * 2 + 6
-        var shown = controls(in: window)
-        for _ in 0..<40 where views(UITextField.self, in: window).count < count { shown = controls(in: window) }
+        var shown = try await controls(in: window)
+        for _ in 0..<40 where views(UITextField.self, in: window).count < count { shown = try await controls(in: window) }
         let found = views(UITextField.self, in: window)
         #expect(found.count == count && found.allSatisfy { $0.bounds.width >= 60 && $0.bounds.height >= 20 }, "\(found.count)")
         let names = ["Name of the exam", "Psych/Soc score", "Total score", "5. Chemistry of living systems, number right", "Psychology and sociology, number of questions", "Changed from wrong to right"]
@@ -210,7 +202,7 @@ import UIKit
             // As in `everyFieldOfTheSheetIsInside`.
             let plain = try self.window(CGSize(width: width, height: 400), Form { TextField("", text: .constant("")).accessibilityLabel("Plain field") })
             defer { plain.isHidden = true }
-            #expect(!controls(in: plain).contains { $0.label == "Plain field" }, "\(Set(names).subtracting(shown.map(\.label)))")
+            #expect(try await !controls(in: plain).contains { $0.label == "Plain field" }, "\(Set(names).subtracting(shown.map(\.label)))")
         }
         for label in ["Cancel", "Save", "Worked out from the total and the other three. It isn’t in the file.", "The file shows these numbers right only in pictures, so they couldn’t be read. A row without one isn’t saved."] { #expect(shown.contains { $0.label.contains(label) }, "\(label)") }
         expectInside(shown.filter { !$0.label.contains("scroll bar") }, width)

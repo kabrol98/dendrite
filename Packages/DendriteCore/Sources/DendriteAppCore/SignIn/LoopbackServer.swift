@@ -94,8 +94,9 @@ public final class LoopbackServer {
         afterSend?()
     }
 
-    /// Sends a GET to a port on this iPad. Returns the status, or nil if nothing answered in time.
-    public static func get(port: UInt16, target: String, timeout: Duration = .seconds(3)) async -> Int? {
+    /// Sends a GET to a port on this iPad. Returns the status, or nil if the connection failed or nothing answered in time.
+    /// Without a `timeout` it waits until the connection answers or fails.
+    public static func get(port: UInt16, target: String, timeout: Duration? = .seconds(3)) async -> Int? {
         let connection = NWConnection(host: .ipv4(.loopback), port: NWEndpoint.Port(rawValue: port)!, using: .tcp)
         defer { connection.cancel() }
         return await withCheckedContinuation { continuation in
@@ -115,6 +116,7 @@ public final class LoopbackServer {
                 }
             }
             connection.start(queue: .main)
+            guard let timeout else { return }
             Task { @MainActor in
                 try? await Task.sleep(for: timeout)
                 answer.finish(nil)

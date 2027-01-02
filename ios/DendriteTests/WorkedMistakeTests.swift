@@ -79,8 +79,7 @@ import UIKit
     /// From the tour or What's new, on a page where it is further down than the screen shows.
     @Test(arguments: [CGSize(width: 820, height: 1180), CGSize(width: 1180, height: 820)], [DynamicTypeSize.large, .accessibility5])
     func itsButtonIsInViewFromWhatsNew(_ size: CGSize, _ type: DynamicTypeSize) async throws {
-        typealias Switch = @convention(c) (Bool) -> Void
-        if let library = dlopen("/usr/lib/libAccessibility.dylib", RTLD_NOW), let symbol = dlsym(library, "_AXSSetAutomationEnabled") { unsafeBitCast(symbol, to: Switch.self)(true) }
+        try await ScreenReader.turnOn()
         let app = try await launch(), navigation = Navigation(), window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
         defer { window.isHidden = true }
         app.models.finishTours()
@@ -94,37 +93,23 @@ import UIKit
         #expect(!navigation.wantsMistake)
         for _ in 0..<5 { window.layoutIfNeeded(); try await Task.sleep(for: .milliseconds(50)) }
         func scrolls(_ view: UIView) -> [UIScrollView] { ((view as? UIScrollView).map { [$0] } ?? []) + view.subviews.flatMap(scrolls) }
-        let page = try #require(scrolls(window).first { $0.bounds.width > size.width * 0.9 }), button = try #require(controls(in: window).first { $0.isButton && $0.label.hasPrefix(app.shelf.title) })
+        let page = try #require(scrolls(window).first { $0.bounds.width > size.width * 0.9 }), button = try #require(ScreenReader.settled(window).first { $0.isButton && $0.label.hasPrefix(app.shelf.title) })
         #expect(page.convert(page.bounds, to: window).insetBy(dx: -1, dy: -1).contains(button.frame), "\(button.frame)")
     }
 
-    private struct Control { let (label, frame, isButton): (String, CGRect, Bool) }
+    private typealias Control = ScreenReader.Element
 
     /// What VoiceOver reaches on the page, which is given the height it needs.
-    private func controls(_ app: App, _ id: String, _ width: CGFloat) throws -> [Control] {
-        typealias Switch = @convention(c) (Bool) -> Void
-        if let library = dlopen("/usr/lib/libAccessibility.dylib", RTLD_NOW), let symbol = dlsym(library, "_AXSSetAutomationEnabled") { unsafeBitCast(symbol, to: Switch.self)(true) }
+    private func controls(_ app: App, _ id: String, _ width: CGFloat) async throws -> [Control] {
+        try await ScreenReader.turnOn()
         let window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
         defer { window.isHidden = true }
         window.frame = CGRect(x: 0, y: 0, width: width, height: 12_000)
         window.rootViewController = UIHostingController(rootView: WorkedMistakePage(gaps: app.models.gaps, mistakeID: id).environment(Navigation()).environment(Connectivity()).dynamicTypeSize(.accessibility5))
         window.makeKeyAndVisible()
-        for _ in 0..<6 { window.layoutIfNeeded(); RunLoop.main.run(until: .now + 0.05) }
-        return controls(in: window)
-    }
-
-    private func controls(in window: UIWindow) -> [Control] {
-        var (found, seen): ([Control], Set<ObjectIdentifier>) = ([], [])
-        func visit(_ object: NSObject, _ depth: Int) {
-            guard depth < 80, seen.insert(ObjectIdentifier(object)).inserted else { return }
-            if object.isAccessibilityElement { found.append(Control(label: object.accessibilityLabel ?? "", frame: window.convert(object.accessibilityFrame, from: nil), isButton: object.accessibilityTraits.contains(.button))) }
-            let count = object.accessibilityElementCount()
-            if count != NSNotFound, count > 0 { for index in 0..<count { (object.accessibilityElement(at: index) as? NSObject).map { visit($0, depth + 1) } } }
-            for child in object.accessibilityElements ?? [] { (child as? NSObject).map { visit($0, depth + 1) } }
-            if let view = object as? UIView { view.subviews.forEach { visit($0, depth + 1) } }
-        }
-        visit(window, 0)
-        return found
+        func layOut() { window.layoutIfNeeded(); RunLoop.main.run(until: .now + 0.05) }
+        for _ in 0..<6 { layOut() }
+        return ScreenReader.settled(window)
     }
 
     /// Each button is there by name, large enough, inside the page and clear of the others.
@@ -145,24 +130,24 @@ import UIKit
         let app = try await launch(shipped: [mistake])
         #expect(app.notebook.save(NoteDraft(sentence: "I mix these up.", point: .init(topicID: mistake.topicID, subtopic: content.subtopic, ideaID: mistake.ideaID))))
         let steps = mistake.steps.enumerated().map { "Step \($0 + 1). \($1)" }
-        var page = try controls(app, mistake.id, width)
+        var page = try await controls(app, mistake.id, width)
         expect(page, steps, width)
         #expect(!page.contains { $0.label == "See what went wrong" })
         let exercise = try #require(app.shelf.exercise)
         exercise.pick(mistake.wrongStep)
-        page = try controls(app, mistake.id, width)
+        page = try await controls(app, mistake.id, width)
         expect(page, steps + ["See what went wrong"], width)
         #expect(page.contains { $0.label == "Your explanation, optional" && $0.frame.height >= 44 })
         exercise.write("The change is the wrong way round.")
         exercise.compare()
-        expect(try controls(app, mistake.id, width), ["Try a new question"], width)
+        expect(try await controls(app, mistake.id, width), ["Try a new question"], width)
         exercise.askQuestion()
-        expect(try controls(app, mistake.id, width), content.options.map(\.text) + ["Check"], width)
+        expect(try await controls(app, mistake.id, width), content.options.map(\.text) + ["Check"], width)
         exercise.run.pick(content.keyID)
         exercise.run.check()
-        expect(try controls(app, mistake.id, width), ["Looks wrong"], width)
+        expect(try await controls(app, mistake.id, width), ["Looks wrong"], width)
         exercise.finish()
-        expect(try controls(app, mistake.id, width), ["Done", "Open notebook"], width)
+        expect(try await controls(app, mistake.id, width), ["Done", "Open notebook"], width)
     }
 }
 
