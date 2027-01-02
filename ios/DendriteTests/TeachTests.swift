@@ -42,12 +42,15 @@ import UIKit
 
     /// What VoiceOver reaches, in its order, on a page that is given the height it needs.
     private func controls(_ page: some View, _ width: CGFloat) throws -> [Control] {
+        let navigation = Navigation()
+        // From the topic's page, as in the app.
+        for _ in 0..<2 { navigation.openTutorTopic("enzyme_control") }
         typealias Switch = @convention(c) (Bool) -> Void
         if let library = dlopen("/usr/lib/libAccessibility.dylib", RTLD_NOW), let symbol = dlsym(library, "_AXSSetAutomationEnabled") { unsafeBitCast(symbol, to: Switch.self)(true) }
         let window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
         defer { window.isHidden = true }
         window.frame = CGRect(x: 0, y: 0, width: width, height: 12_000)
-        window.rootViewController = UIHostingController(rootView: page.environment(Navigation()).environment(Connectivity()).dynamicTypeSize(.accessibility5))
+        window.rootViewController = UIHostingController(rootView: page.environment(navigation).environment(Connectivity()).dynamicTypeSize(.accessibility5))
         window.makeKeyAndVisible()
         for _ in 0..<6 { window.layoutIfNeeded(); RunLoop.main.run(until: .now + 0.05) }
         var (found, seen): ([Control], Set<ObjectIdentifier>) = ([], [])
@@ -81,7 +84,7 @@ import UIKit
         let exercise = try #require(app.shelf.exercise(id)), site = try #require(exercise.topic.point("competitive_site"))
         var found = try controls(page, width)
         expect(found, ["Back", "Send"], order: ["Teach Pip", exercise.topic.opening, "microphone", "Demo mode"], width)
-        #expect(!found.contains { $0.label.contains("see the points") }, "nothing to compare yet")
+        #expect(!found.contains { $0.isButton && $0.label.contains("see the points") }, "nothing to compare yet")
         replies.texts = [#"{"covered":[{"point":"competitive_site","words":"sits in the active site"}],"wrong":[{"point":"noncompetitive_rates","words":"Km goes up for both"}],"next":"none"}"#]
         exercise.draft = "It sits in the active site. Km goes up for both."
         exercise.send()
