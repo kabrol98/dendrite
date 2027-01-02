@@ -113,20 +113,20 @@
       ]
     },
     {
-      "id": "ps.p.drinks_before_lunch.q2",
+      "id": "ps.p.drinks_before_lunch.q5",
       "topic": "motivation",
       "subtopic": "Signals that end a meal",
       "needs_passage": true,
-      "prompt": "People ate less pasta after the larger drinks. Which signal do the results count against as the reason, and why?",
+      "prompt": "Some drinks had 400 mL more volume than others, and some had 300 kcal more energy. Which of these differences cut the amount of pasta more, and how did that difference affect the fall in ghrelin?",
       "options": {
-        "a": "Ghrelin, because it fell less after the larger of the drinks",
-        "b": "Stretch of the stomach, because both volumes cut pasta equally",
-        "c": "Stretch of the stomach, because the larger drinks held more energy",
-        "d": "Ghrelin, because it fell equally after small and large drinks"
+        "a": "The energy, and it left the fall in ghrelin unchanged",
+        "b": "The energy, and it made the fall in ghrelin larger",
+        "c": "The volume, and it made the fall in ghrelin larger",
+        "d": "The volume, and it left the fall in ghrelin unchanged"
       },
       "key": "d",
-      "hint": "Compare two drinks with the same energy but different volumes.",
-      "explanation": "With the energy held constant, 600 mL cut the pasta eaten by 120 kcal compared with 200 mL. The fall in ghrelin was the same for both volumes (10% or 30%, depending on energy), so ghrelin can't explain that difference. A larger drink does stretch the wall of the stomach more, and stretch receptors signal fullness, so stretch remains a likely reason. Volume and energy were varied separately, so the larger drinks did not hold more energy.",
+      "hint": "Change one property of the drink at a time, and compare the rows.",
+      "explanation": "The extra volume cut pasta by 120 kcal, from 900 to 780 and from 800 to 680. The extra energy cut it by 100 kcal, from 900 to 800 and from 780 to 680. The fall in ghrelin was the same for both volumes, and it grew only with energy, from 10% to 30%. So the larger effect on the meal came without any change in ghrelin. That fits a signal from the stretched stomach.",
       "sources": [
         "os_anat_23_4",
         "os_bio_34_4"
@@ -136,7 +136,7 @@
       "id": "ps.p.drinks_before_lunch.q3",
       "topic": "motivation",
       "subtopic": "Drive and incentive",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "Which theory of motivation best accounts for the difference between the two offers made after lunch?",
       "options": {
         "a": "Incentive theory, because an appealing food drew people to eat",

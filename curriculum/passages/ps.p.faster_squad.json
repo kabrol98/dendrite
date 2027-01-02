@@ -87,7 +87,7 @@
       "id": "ps.p.faster_squad.q1",
       "topic": "self_concept",
       "subtopic": "Self-concept and actual performance",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "Over the six months, how did those who moved compare with those who stayed?",
       "options": {
         "a": "They improved less and came to rate their own swimming lower",
@@ -103,20 +103,20 @@
       ]
     },
     {
-      "id": "ps.p.faster_squad.q2",
+      "id": "ps.p.faster_squad.q5",
       "topic": "self_concept",
       "subtopic": "Comparing with others or with oneself",
       "needs_passage": true,
-      "prompt": "Why did the cards most plausibly keep swimming self-concept close to where it had been before the move?",
+      "prompt": "Suppose that all of the swimmers who moved had received the cards, and had responded like those who did. What would their mean swimming self-concept have been after six months?",
       "options": {
-        "a": "They gave swimmers their own past as a standard to compare with",
-        "b": "They told swimmers that the coaches were pleased with their efforts",
-        "c": "They showed swimmers that their squadmates were improving slowly",
-        "d": "They helped swimmers to become faster than the others who had moved"
+        "a": "24",
+        "b": "30",
+        "c": "36",
+        "d": "37"
       },
-      "key": "a",
-      "hint": "What was printed on a card, and what did most swimmers otherwise use to judge themselves?",
-      "explanation": "Most swimmers judged themselves by the others in their squad, and after the move those others were faster. The cards showed only a swimmer’s own past times, and these were getting better. That offers a different comparison, with oneself over time. Swimmers with cards were no faster (67.5 seconds in both halves), and the cards said nothing about squadmates or about what the coaches thought.",
+      "key": "c",
+      "hint": "The mean in Table 1 mixes two halves. Which half had the cards?",
+      "explanation": "The mean of 30 in Table 1 combines the half with cards, at 36, and the half without, at 24. If everyone had responded like the first half, the mean would have been 36. That is almost the starting value of 37, but not quite. The cards showed swimmers only their own past times, which offered a standard other than the faster people around them. Chance decided who received a card, so it is reasonable to expect a similar response in the other half.",
       "sources": [
         "os_soc_6_1"
       ]
@@ -141,22 +141,22 @@
       ]
     },
     {
-      "id": "ps.p.faster_squad.q4",
+      "id": "ps.p.faster_squad.q6",
       "topic": "self_concept",
-      "subtopic": "Self-concept in separate domains",
+      "subtopic": "Comparing with others or with oneself",
       "needs_passage": true,
-      "prompt": "What does the whole of Table 1 suggest about how people see themselves?",
+      "prompt": "Given how most swimmers said they judged themselves, what is the most likely reason that the swimmers who stayed rated their own swimming slightly higher after six months?",
       "options": {
-        "a": "A lower view of one’s ability in one area is made up for by a higher view in another",
-        "b": "A lower view of one’s ability in one area soon lowers how one values oneself overall",
-        "c": "A view of one’s ability in any area is fixed by the early teens and seldom changes",
-        "d": "A view of one’s ability in one area can change while views in other areas do not"
+        "a": "Their own times for 100 meters had improved since the start",
+        "b": "Their coaches had given more attention to those who remained",
+        "c": "Their times had moved closer to those of the faster squad",
+        "d": "Some of the fastest members of their squads had moved away"
       },
       "key": "d",
-      "hint": "Compare the swimming row with the two rows below it.",
-      "explanation": "Swimming self-concept moved in both groups, down by 7 and up by 2, while schoolwork self-concept stayed at 33 and general self-esteem at 29. So these views can change separately, at least over six months. A drop that spread would have lowered the general score, and making up for it would have raised the schoolwork score. Nothing was fixed, since the swimming scores did change.",
+      "hint": "What did 80% of these swimmers look at when they judged themselves?",
+      "explanation": "Most of these swimmers compared themselves with the others in their squad. The 40 who left had been among the fastest in their squads, so those who stayed now stood higher among the people around them. Their times did improve, from 72.0 to 70.0 seconds, but few swimmers mentioned the clock. Those who moved improved more and still rated themselves lower. The coaches and training hours were the same for everyone, and nobody mentioned comparing themselves with the faster squad.",
       "sources": [
-        "os_psy_11_5"
+        "os_soc_6_1"
       ]
     }
   ]

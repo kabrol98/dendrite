@@ -146,7 +146,7 @@
       "id": "ps.p.dot_grids.q3",
       "topic": "perception",
       "subtopic": "Top-down processing",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "What do the results of the second session suggest about the effect of expectation on people's answers?",
       "options": {
         "a": "It mattered only when spacing strongly favored rows",
@@ -163,20 +163,20 @@
       ]
     },
     {
-      "id": "ps.p.dot_grids.q4",
+      "id": "ps.p.dot_grids.q5",
       "topic": "perception",
-      "subtopic": "Separating perception from reporting",
+      "subtopic": "Gestalt grouping by similarity",
       "needs_passage": true,
-      "prompt": "Which addition to the second session would best answer the reviewer?",
+      "prompt": "At which gap within a row did matching the shapes in each row change the share of “columns” answers by the most percentage points?",
       "options": {
-        "a": "A timed search that is faster for people who see the grid as rows",
-        "b": "A group told that the trees in the orchards were planted in columns",
-        "c": "A larger number of plain grids shown at every one of the spacings",
-        "d": "A rating by each person of how sure they feel about every answer"
+        "a": "10 mm",
+        "b": "12 mm",
+        "c": "14 mm",
+        "d": "16 mm"
       },
-      "key": "a",
-      "hint": "Could two people see the same thing and still give different answers?",
-      "explanation": "The reviewer's point is that people told about rows may simply have said “rows” more often. A timed search has right answers and a speed that depends on how the grid is actually grouped, so a change in speed would be hard to explain as a choice of words. More grids, ratings of confidence or a story about columns would still leave only people's own descriptions, which the story could influence.",
+      "key": "c",
+      "hint": "Measure the vertical distance between the two lines at each gap.",
+      "explanation": "The lines are 15 points apart at 10 mm (25% and 10%), 25 at 12 mm (50% and 25%), 30 at 14 mm (80% and 50%) and 15 at 16 mm (95% and 80%). It is tempting to choose 12 mm, where the spacing itself favors neither arrangement. But there the answers could fall only from 50%. At 14 mm, shape pulled toward rows strongly enough to cancel spacing that favored columns.",
       "sources": [
         "os_psy_5_6"
       ]
