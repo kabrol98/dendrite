@@ -74,7 +74,13 @@ final class MemoryStore: SecretStore, @unchecked Sendable {
             edit(&items)
             callback.percentEncodedQuery = Encoding.form(items.map { ($0.name, $0.value ?? "") })
             callbacks.append(callback.url!)
-            Task { _ = await LoopbackServer.get(port: UInt16(callback.port!), target: callback.path + "?" + callback.percentEncodedQuery!, timeout: .seconds(120)) }
+            let sheet = opened.count
+            Task {
+                // No time limit: other tests can hold the main thread, which this needs too, for minutes. A callback that gave up
+                // would leave the sign-in waiting forever, so one that fails closes the sheet.
+                let status = await LoopbackServer.get(port: UInt16(callback.port!), target: callback.path + "?" + callback.percentEncodedQuery!, timeout: nil)
+                if status == nil, sheet == opened.count { onEnd() }
+            }
         }
         return true
     }
