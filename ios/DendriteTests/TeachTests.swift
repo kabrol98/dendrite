@@ -51,7 +51,8 @@ import UIKit
         window.frame = CGRect(x: 0, y: 0, width: width, height: 12_000)
         window.rootViewController = UIHostingController(rootView: page.environment(navigation).environment(Connectivity()).dynamicTypeSize(.accessibility5))
         window.makeKeyAndVisible()
-        for _ in 0..<6 { window.layoutIfNeeded(); RunLoop.main.run(until: .now + 0.05) }
+        func layOut() { window.layoutIfNeeded(); RunLoop.main.run(until: .now + 0.05) }
+        for _ in 0..<6 { layOut() }
         return ScreenReader.settled(window)
     }
 
