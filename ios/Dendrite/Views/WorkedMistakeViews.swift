@@ -67,6 +67,10 @@ struct WorkedMistakePage: View {
                 .fixedSize(horizontal: false, vertical: true).card().frame(maxWidth: 820).frame(maxWidth: .infinity)
                 .ignoresTapsAtFirst(moment)
             }
+            // The first pick opens the box and the button under the steps, which may be off the screen.
+            .onChange(of: exercise?.place.picked) { old, new in
+                if old == nil, new != nil { withAnimation { scroll.scrollTo("worked-explanation", anchor: UnitPoint(x: 0.5, y: 0.94)) } }
+            }
             .onChange(of: moment) {
                 isWriting = false
                 scroll.scrollTo("top", anchor: .top)
