@@ -49,7 +49,7 @@ extension NotebookModel {
     /// What the app's own notes are worked out from, besides the answers themselves.
     struct NoticedBasis: Equatable {
         let answers, cards, lessons, ideas: Int
-        let mistakes: MistakeLog, reports: ExamReports, notebook: MixUpNotebook, removed: [String: StudyMoment], day: LocalDay
+        let mistakes: MistakeLog, reports: ExamReports, notebook: MixUpNotebook, removed: [String: NotebookChoices.Dismissal], day: LocalDay
     }
     struct Noticed {
         var notes: [NoticedNote] = []
@@ -59,10 +59,12 @@ extension NotebookModel {
     /// She can put it back while it is on screen.
     struct Removal: Equatable {
         fileprivate enum Undo: Equatable {
-            /// `wasDeleted` and `removed` are as they were before.
-            case entry(MixUpNotebook.Entry, wasDeleted: Bool, noteID: String?, removed: StudyMoment?)
-            case noticed(String, removed: StudyMoment?, wording: String?)
+            /// `removed` is as it was before.
+            case entry(MixUpNotebook.Deleted, noteID: String?, removed: NotebookChoices.Dismissal?)
+            case noticed(String, removed: NotebookChoices.Dismissal?, wording: String?)
         }
+        /// The session that could still take her yes to it back.
+        var sessionID: String? { if case .entry(let deleted, _, _) = undo { deleted.sessionID } else { nil } }
         let noteID: String
         fileprivate let undo: Undo
         static let text = "Removed. It won’t come back from the same answers."
@@ -85,22 +87,29 @@ extension NotebookModel {
 
     /// Worked out again whenever something it rests on changes. Nothing of it is saved.
     private var found: Noticed {
-        let reports = gaps.strengths.exams.reports, now = study.now()
-        guard hasLoaded, !isUnreadable, !practice.isUnreadable, study.schedule != nil, !gaps.strengths.exams.mistakes.isUnreadable, let strengths = gaps.labels, let syllabus = gaps.strengths.syllabus else { return Noticed() }
+        guard canNotice else { return Noticed() }
         let basis = NoticedBasis(
-            answers: practice.changes, cards: study.changes, lessons: gaps.guided.lessons.count, ideas: gaps.ideas.count, mistakes: gaps.strengths.exams.mistakes.log, reports: reports.reports,
-            notebook: notebook, removed: choices.removed, day: now.localDay)
+            answers: practice.changes, cards: study.changes, lessons: gaps.guided.lessons.count, ideas: gaps.ideas.count, mistakes: gaps.strengths.exams.mistakes.log, reports: gaps.strengths.exams.reports.reports,
+            notebook: notebook, removed: choices.removed, day: study.now().localDay)
         if let latest, latest.basis == basis { return latest.found }
+        guard let record else { return Noticed() }
+        var found = Noticed(notes: record.notes(beside: notebook, removed: choices.removed))
+        for topic in record.standings { found.lessons[topic.id] = record.lastLesson(on: topic.id) }
+        latest = (basis, found)
+        return found
+    }
+
+    private var canNotice: Bool { hasLoaded && !isUnreadable && !practice.isUnreadable && study.schedule != nil && !gaps.strengths.exams.mistakes.isUnreadable }
+
+    /// `nil` while something it needs can't be read.
+    var record: NoticedRecord? {
+        guard canNotice, let strengths = gaps.labels, let syllabus = gaps.strengths.syllabus else { return nil }
         let ends = Dictionary(gaps.guided.lessons.compactMap { lesson in lesson.questions.last.map { ($0.id, lesson.topicID) } }) { first, _ in first }
         var lessons: [String: StudyMoment] = [:]
         for entry in study.history.entries { if case .attempt(let attempt) = entry.observation.body, let topicID = ends[attempt.itemID] { lessons[topicID] = entry.observation.occurred } }
-        let record = NoticedRecord(
-            bank: practice.bank, cards: study.schedule, history: study.history, discussed: study.discussed, strengths: strengths, mistakes: basis.mistakes, reports: basis.reports, syllabus: syllabus,
-            idea: idea, lessons: lessons, now: now)
-        var found = Noticed(notes: record.notes(beside: notebook, removed: choices.removed))
-        for topic in strengths.standings { found.lessons[topic.id] = record.lastLesson(on: topic.id) }
-        latest = (basis, found)
-        return found
+        return NoticedRecord(
+            bank: practice.bank, cards: study.schedule, history: study.history, discussed: study.discussed, strengths: strengths, mistakes: gaps.strengths.exams.mistakes.log,
+            reports: gaps.strengths.exams.reports.reports, syllabus: syllabus, idea: idea, lessons: lessons, now: study.now())
     }
 
     /// Mix-ups she hasn't said anything about, as the tutor may be told. Each says "may".
@@ -220,28 +229,30 @@ extension NotebookModel {
         case .entry(let entry): delete(entry)
         case .noticed:
             let old = Removal(noteID: note.id, undo: .noticed(note.id, removed: choices.removed[note.id], wording: choices.wordings[note.id]))
-            if decide({ $1.remove(note.id, at: study.now()) }) { removal = old }
+            let covers = record?.evidence(for: note.id)
+            if decide({ $1.remove(note.id, covers: covers) }) { removal = old }
         }
     }
 
     /// A guess about the same idea goes with it.
     func delete(_ entry: MixUpNotebook.Entry) {
         let noteID = (entry.point.ideaID ?? entry.itemID.flatMap(idea)).map(NoticedNote.ideaNote)
-        let old = Removal(noteID: entry.id, undo: .entry(entry, wasDeleted: entry.itemID.map(notebook.deletedItemIDs.contains) ?? false, noteID: noteID, removed: noteID.flatMap { choices.removed[$0] }))
+        let removed = noteID.flatMap { choices.removed[$0] }, covers = noteID.flatMap { record?.evidence(for: $0) }
+        var deleted: MixUpNotebook.Deleted?
         let isDone = decide {
-            $0.delete(entry.id)
-            if let noteID { $1.remove(noteID, at: study.now()) }
+            deleted = $0.delete(entry.id)
+            if let noteID { $1.remove(noteID, covers: covers, itemID: entry.itemID) }
         }
-        if isDone { removal = old }
+        if isDone, let deleted { removal = Removal(noteID: entry.id, undo: .entry(deleted, noteID: noteID, removed: removed)) }
     }
 
     func undoRemoval() {
         guard let removal else { return }
         let isDone = switch removal.undo {
         case .noticed(let id, let removed, let wording): decide { $1.putBack(id, removed: removed, wording: wording) }
-        case .entry(let entry, let wasDeleted, let noteID, let removed):
+        case .entry(let deleted, let noteID, let removed):
             decide {
-                $0.putBack(entry, wasDeleted: wasDeleted)
+                $0.putBack(deleted)
                 if let noteID { $1.putBack(noteID, removed: removed, wording: $1.wordings[noteID]) }
             }
         }
@@ -271,9 +282,11 @@ extension NotebookModel {
     /// A guess to say yes or no to, or else cards she keeps forgetting. Not the same one two days in a row if there is another.
     func chooseSuggestion() {
         let now = study.now()
-        guard !choices.isChosen(at: now) else { return }
+        // One of hers that she put off or deleted was today's.
+        guard !choices.isChosen(at: now), !notebook.hasOffered(at: now) else { return }
         let open = notes.open, candidates = open.filter { $0.state == .maybe } + open.filter { if case .forgotten = $0.noticed?.kind { !cardsToday($0).isEmpty } else { false } }
-        decide(isHers: false) { $1.choose((candidates.first { $0.id != choices.lastSuggested } ?? candidates.first)?.id, at: now) }
+        let note = candidates.first { $0.id != choices.lastSuggested } ?? candidates.first
+        decide(isHers: false) { $1.choose(note?.id, cards: note.map(cardsToday) ?? [], at: now) }
     }
 
     private func cardsToday(_ note: NotebookNote) -> [String] {
@@ -285,12 +298,13 @@ extension NotebookModel {
         let now = study.now()
         guard let id = choices.today(at: now) else { return nil }
         if let note = notes.all.first(where: { $0.id == id }) {
-            let cards = cardsToday(note), answered = Set((study.schedule?.record.reviews ?? []).filter { now.days(since: $0.moment) == 0 }.map(\.cardID))
-            return Suggestion(note: note, isDone: !cards.isEmpty && answered.isSuperset(of: cards), cards: cards)
+            // Those of this morning: once she recalls one, it may not be among the forgotten ones any more.
+            let chosen = choices.cards(at: now), cards = chosen.filter { study.schedule?.card($0) != nil && study.schedule?.has(.known, $0) != true }, answered = Set((study.schedule?.record.reviews ?? []).filter { now.days(since: $0.moment) == 0 }.map(\.cardID))
+            return Suggestion(note: note, isDone: !chosen.isEmpty && answered.isSuperset(of: cards), cards: cards)
         }
         // She said yes, so it is a note of hers now. After "Not me" there is nothing to show.
         return notes.open.first { note in note.entry?.point.ideaID.map(NoticedNote.ideaNote) == id }.map { Suggestion(note: $0, isDone: true, cards: []) }
     }
 
-    func noSuggestionToday() { decide { $1.choose(nil, at: study.now()) } }
+    func noSuggestionToday() { decide { $0.notToday(at: study.now()); $1.choose(nil, at: study.now()) } }
 }

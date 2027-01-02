@@ -36,9 +36,9 @@ extension StudyIdeas {
     private typealias App = (study: StudyModel, models: ScreenModels, notebook: NotebookModel)
 
     /// Opening the same name again is a relaunch.
-    private func launch(_ name: String = "live") async throws -> App {
+    private func launch(_ name: String = "live", _ starter: StarterBank? = nil) async throws -> App {
         let study = try StudyModel(
-            store: SQLiteStudyStore(path: folder.appending(path: name + ".sqlite").path(percentEncoded: false)), deck: StudyModel.bundledDeck(), starter: .demo(), factCards: CardLibrary.bundled(nil), now: { [clock] in clock.now })
+            store: SQLiteStudyStore(path: folder.appending(path: name + ".sqlite").path(percentEncoded: false)), deck: StudyModel.bundledDeck(), starter: starter ?? .demo(), factCards: CardLibrary.bundled(nil), now: { [clock] in clock.now })
         let models = ScreenModels(study: study, account: Harness().app())
         models.gaps.ideas = try StudyIdeas.demo(study) { "Thinks \($0) sums are larger" }
         await models.gaps.notebook.update()
@@ -123,6 +123,57 @@ extension StudyIdeas {
         #expect(app.notebook.notebook.entries == [entry] && !ids(app).contains("idea:enzymes.odd"))
     }
 
+    /// The app before this only kept the question whose note she deleted. The guess on its idea has that question and another.
+    @Test func aNoteDeletedBeforeTheUpdateStaysAway() async throws {
+        var app = try await launch()
+        try practice(app)
+        let guess = try note(app, "idea:enzymes.odd"), item = try #require(guess.noticed?.itemIDs.first)
+        #expect(guess.noticed?.itemIDs.count == 2)
+        var old = MixUpNotebook()
+        old.confirm("n", "I mix these up.", on: .init(topicID: "enzymes", ideaID: "enzymes.odd"), itemID: item, answer: nil, in: "s", at: clock.now)
+        old.delete("n")
+        try app.study.store.saveSetting(NotebookModel.key, JSONEncoder().encode(old))
+        app = try await launch()
+        #expect(app.notebook.notebook.deletedItemIDs == [item] && !ids(app).contains(guess.id) && !app.notebook.guesses.contains { $0.id == guess.id })
+        #expect(ids(app).contains("idea:enzymes.even"), "the other idea stays")
+        app = try await launch()
+        #expect(!ids(app).contains(guess.id))
+    }
+
+    @Test func aCorrectedClockBringsNothingBack() async throws {
+        clock.advance(days: 20)
+        var app = try await launch()
+        try practice(app)
+        for id in ids(app) { app.notebook.remove(try note(app, id)) }
+        #expect(ids(app).isEmpty)
+        clock.advance(days: -15)
+        app = try await launch()
+        app.notebook.refresh()
+        #expect(ids(app).isEmpty)
+        clock.advance(days: 1)
+        app = try await launch()
+        #expect(ids(app).isEmpty)
+    }
+
+    /// Yes in a session, Delete, Undo, and then "Not quite" in that session.
+    @Test func undoneAYesCanStillBeTakenBack() async throws {
+        let app = try await launch()
+        try practice(app)
+        let question = try #require(app.models.practice.bank.record.uses.last), item = MissedItem(id: question.questionID, isCard: false, prompt: "P", explanation: "E")
+        app.notebook.confirmed("You add the wrong pair.", on: item, topicID: "enzymes", in: "s")
+        let entry = try #require(app.notebook.confirmed(in: "s"))
+        app.notebook.delete(entry)
+        app.notebook.undoRemoval()
+        #expect(app.notebook.confirmed(in: "s")?.id == entry.id)
+        app.notebook.takeBack(in: "s")
+        #expect(app.notebook.notebook.entries.isEmpty)
+        // Taken back first, there is nothing to put back.
+        app.notebook.confirmed("You add the wrong pair.", on: item, topicID: "enzymes", in: "s2")
+        app.notebook.delete(try #require(app.notebook.confirmed(in: "s2")))
+        app.notebook.takeBack(in: "s2")
+        #expect(app.notebook.removal == nil)
+    }
+
     @Test func herWordsReplaceTheApps() async throws {
         let app = try await launch()
         try practice(app)
@@ -178,6 +229,28 @@ extension StudyIdeas {
         #expect(navigation.screen == .session && app.models.session.round.cards == [card])
     }
 
+    /// "I know this already" takes a card out of the note, and the note away with the last one.
+    @Test func aCardSheKnowsIsNotOffered() async throws {
+        let app = try await launch(), card = try forget(app)
+        #expect(ids(app).contains("cards:enzymes"))
+        #expect(app.study.setMark(.known, card, true))
+        #expect(!ids(app).contains("cards:enzymes"))
+    }
+
+    @Test func aTimedSectionIsOfferedOnlyIfOneIsLeft() async throws {
+        let app = try await launch(), exam = LoggedExam(id: "e", name: "Made-up exam", day: clock.now.localDay)
+        for id in ["a", "b"] { try app.study.store.saveMistake(ExamMistake(id: id, examID: exam.id, section: .cars, topicID: nil, reason: .ranOutOfTime, logged: clock.now), on: exam) }
+        var few = try StarterBank.demo(), many = try StarterBank.fullDemo()
+        few.addShippedPassages()
+        many.passages = few.passages
+        few.passages = Array(few.passages.prefix(1))
+        for (starter, isLeft) in [(few, false), (many, true)] {
+            let again = try await launch("live", starter), timed = again.models.timed
+            #expect(timed.isOffered && timed.sectionsLeft().isEmpty != isLeft)
+            #expect(try ways(again, "exam:ran_out_of_time").contains { $0.title == "Do a timed section" } == isLeft)
+        }
+    }
+
     @Test func aLowAreaAsksAQuestionOnEachOfItsTopics() async throws {
         let app = try await launch()
         let exam = LoggedExam(id: "e", name: "Made-up exam", day: clock.now.localDay)
@@ -220,6 +293,45 @@ extension StudyIdeas {
         // A note of hers that is due goes first.
         clock.advance(days: 3)
         #expect(app.notebook.chooseToday() && app.notebook.today != nil && app.notebook.suggestion == nil)
+    }
+
+    /// Six, each recalled the day before, so that today's answers sort them out.
+    @Test func recallingTodaysCardsIsEnough() async throws {
+        let app = try await launch(), session = app.models.session
+        let cards = Array(try #require(app.study.schedule).topicCards("enzymes", .facts).filter { $0.fact?.typedItem != nil }.prefix(6))
+        try #require(cards.count == 6)
+        func recall(_ cards: [RecallCard], isRight: Bool) {
+            session.start(topicID: "enzymes", cards: cards)
+            for card in cards {
+                if isRight { session.text = card.fact!.typedItem!.acceptedAnswers[0]; session.check() } else { session.reveal() }
+                session.next()
+            }
+        }
+        for _ in 0..<3 { recall(cards, isRight: false); clock.advance(days: 1) }
+        recall(cards, isRight: true)
+        clock.advance(days: 1)
+        #expect(app.notebook.chooseToday())
+        let today = try #require(app.notebook.suggestion)
+        try #require(today.note.id == "cards:enzymes" && today.cards.count == 5)
+        recall(today.cards.compactMap { app.study.schedule?.card($0) }, isRight: true)
+        #expect(app.notebook.suggestion?.isDone == true && app.notebook.suggestion?.cards == today.cards)
+        let again = try await launch()
+        #expect(again.notebook.suggestion?.isDone == true)
+    }
+
+    /// "Not today" on a note of hers holds for the whole day, also when the week is made again.
+    @Test func notTodayIsForTheAppsOwnNotesToo() async throws {
+        let app = try await launch()
+        try practice(app)
+        app.notebook.confirm(try note(app, "idea:enzymes.odd"))
+        clock.advance(days: 3)
+        #expect(app.notebook.chooseToday() && app.notebook.today != nil)
+        app.notebook.notToday()
+        #expect(!app.notebook.chooseToday() && app.notebook.suggestion == nil)
+        let again = try await launch()
+        #expect(!again.notebook.chooseToday())
+        clock.advance(days: 1)
+        #expect(app.notebook.chooseToday())
     }
 
     @Test func yourWeekShowsIt() async throws {
@@ -346,16 +458,40 @@ extension StudyIdeas {
         #expect(feature.title(app.notebook.title) == "Ivy’s notebook" && TutorSharingWords.rows(app.notebook.title)[0].title == "From Ivy’s notebook")
     }
 
+    /// To a lesson and back: the same filter, the same open note and the same open lists.
+    @Test func sheComesBackToTheNotebookAsItWas() async throws {
+        let app = try await launch(), navigation = Navigation(), ways = app.models.ways
+        try practice(app)
+        navigation.openNotebook("topic:enzymes")
+        func page() throws -> [Seen] { try read(NotebookPage(ways: ways), 744, .large, navigation) }
+        #expect(try page().contains { $0.label.hasPrefix("Delete the note: This topic") })
+        navigation.notebook.section = .bioBiochem
+        navigation.notebook.noteID = "idea:enzymes.odd"
+        navigation.notebook.othersShown = ["idea:enzymes.odd"]
+        let left = navigation.notebook
+        navigation.open(try #require(app.models.guided.lesson(on: "enzymes")))
+        navigation.back()
+        #expect(navigation.screen == .notebook("topic:enzymes") && navigation.notebook == left && left.isAtNote)
+        let seen = try page()
+        #expect(seen.contains { $0.label.hasPrefix("Not me: ") } && seen.contains { $0.label.hasPrefix("Take the lesson") } && !seen.contains { $0.label.hasPrefix("Delete the note") })
+        // Opened again from Progress, it is as she left it, from the top. Opened for a note, it shows that one among all.
+        navigation.destination = .progress
+        navigation.openNotebook()
+        #expect(navigation.notebook.section == .bioBiochem && navigation.notebook.noteID == "idea:enzymes.odd" && !navigation.notebook.isAtNote)
+        navigation.openNotebook("topic:enzymes")
+        #expect(navigation.notebook.section == nil && navigation.notebook.noteID == "topic:enzymes" && navigation.notebook.isAtNote)
+    }
+
     private struct Seen { let (label, frame, isButton): (String, CGRect, Bool) }
 
     /// What VoiceOver reaches on a page at this width and text size.
-    private func read(_ view: some View, _ width: CGFloat, _ type: DynamicTypeSize) throws -> [Seen] {
+    private func read(_ view: some View, _ width: CGFloat, _ type: DynamicTypeSize, _ navigation: Navigation = Navigation()) throws -> [Seen] {
         typealias Switch = @convention(c) (Bool) -> Void
         if let library = dlopen("/usr/lib/libAccessibility.dylib", RTLD_NOW), let symbol = dlsym(library, "_AXSSetAutomationEnabled") { unsafeBitCast(symbol, to: Switch.self)(true) }
         let window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
         defer { window.isHidden = true }
         window.frame = CGRect(x: 0, y: 0, width: width, height: 9000)
-        window.rootViewController = UIHostingController(rootView: view.environment(Navigation()).environment(Connectivity()).environment(\.horizontalSizeClass, width < 600 ? .compact : .regular).dynamicTypeSize(type))
+        window.rootViewController = UIHostingController(rootView: view.environment(navigation).environment(Connectivity()).environment(\.horizontalSizeClass, width < 600 ? .compact : .regular).dynamicTypeSize(type))
         window.makeKeyAndVisible()
         for _ in 0..<6 { window.layoutIfNeeded(); RunLoop.main.run(until: .now + 0.05) }
         var (found, seen): ([Seen], Set<ObjectIdentifier>) = ([], [])
@@ -377,16 +513,17 @@ extension StudyIdeas {
     }
 
     @Test(arguments: [CGFloat(375), 744, 1133], [DynamicTypeSize.large, .accessibility5]) func everyScreenFitsAndNamesItsButtons(_ width: CGFloat, _ type: DynamicTypeSize) async throws {
+        func at(_ noteID: String) -> Navigation { let navigation = Navigation(); navigation.openNotebook(noteID); return navigation }
         let app = try await launch(), ways = app.models.ways
         #expect(try read(NotebookCard(ways: ways), width, type).contains { $0.label == NotebookCard.empty })
         try practice(app)
         let card = try read(NotebookCard(ways: ways), width, type)
         expect(card, buttons: ["Open notebook", "Add a note"], inside: width)
         #expect(card.contains { $0.label == "Biology and biochemistry: 3 noticed" } && card.contains { $0.label == "Chemistry and physics: nothing noted" } && card.contains { $0.label == "Sage’s notebook" })
-        let maybe = try read(NotebookPage(ways: ways, noteID: "idea:enzymes.odd"), width, type)
+        let maybe = try read(NotebookPage(ways: ways), width, type, at("idea:enzymes.odd"))
         expect(maybe, buttons: ["Back to", "Yes, that’s me: You may", "Not me: You may", "Edit the note: You may"], inside: width)
         #expect(!maybe.contains { $0.label.hasPrefix("Delete") }, "Not me does that")
-        expect(try read(NotebookPage(ways: ways, noteID: "topic:enzymes"), width, type), buttons: ["Take the lesson", "Other ways", "Edit the note", "Delete the note"], inside: width)
+        expect(try read(NotebookPage(ways: ways), width, type, at("topic:enzymes")), buttons: ["Take the lesson", "Other ways", "Edit the note", "Delete the note"], inside: width)
         expect(try read(NotebookLine(notebook: app.notebook, topicID: "enzymes"), width, type), buttons: ["Open notebook"], inside: width)
         #expect(try read(NotebookLine(notebook: app.notebook, topicID: "circuits"), width, type).isEmpty)
         clock.advance(days: 1)

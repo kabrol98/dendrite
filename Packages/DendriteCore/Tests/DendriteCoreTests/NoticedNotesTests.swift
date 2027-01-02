@@ -8,18 +8,20 @@ import Testing
         var evidence = TopicStrengthTests.Evidence()
         var ideas: [String: String] = [:]
         var notebook = MixUpNotebook()
-        var removed: [String: StudyMoment] = [:]
+        var choices = NotebookChoices()
         var reports = ExamReports()
         var lessons: [String: StudyMoment] = [:]
 
-        func notes(_ now: StudyMoment = noon(28)) throws -> [NoticedNote] {
+        func notes(_ now: StudyMoment = noon(28)) throws -> [NoticedNote] { try record(now).notes(beside: notebook, removed: choices.removed) }
+        /// "Not me" or Delete, with what is there now.
+        mutating func remove(_ id: String) throws { choices.remove(id, covers: try record().evidence(for: id)) }
+        func record(_ now: StudyMoment = noon(28)) throws -> NoticedRecord {
             var snapshot = evidence.bank
             snapshot.questions = evidence.questions
             let library = try evidence.library()
             return NoticedRecord(
                 bank: QuestionBank(snapshot, discussed: evidence.discussed), cards: CardSchedule(cards: RecallCards(library: library), record: evidence.facts), history: StudyHistory(evidence.observations),
-                discussed: evidence.discussed, strengths: try evidence.strengths(), mistakes: evidence.mistakes, reports: reports, syllabus: library.syllabus, idea: { ideas[$0] }, lessons: lessons, now: now
-            ).notes(beside: notebook, removed: removed)
+                discussed: evidence.discussed, strengths: try evidence.strengths(), mistakes: evidence.mistakes, reports: reports, syllabus: library.syllabus, idea: { ideas[$0] }, lessons: lessons, now: now)
         }
         func ids(_ now: StudyMoment = noon(28)) throws -> [String] { try notes(now).map(\.id) }
         func guesses() throws -> [String] { try ids().filter { $0.hasPrefix("idea:") } }
@@ -74,7 +76,7 @@ import Testing
     @Test func notMeHoldsForTheSameAnswersOnly() throws {
         var desk = desk()
         desk.evidence.session(noon(1), wrong: ["q1", "q2"])
-        desk.removed["idea:i"] = noon(2)
+        try desk.remove("idea:i")
         #expect(try desk.guesses().isEmpty)
         desk.evidence.session(noon(3), wrong: ["q1"])
         #expect(try desk.guesses().isEmpty, "one new miss isn't two")
@@ -117,7 +119,7 @@ import Testing
     @Test func aRemovedFactNeedsNewMisses() throws {
         var desk = Desk()
         for day in [1, 3, 5] { desk.evidence.card("t1", wrong, noon(day)) }
-        desk.removed["cards:enzymes"] = noon(6)
+        try desk.remove("cards:enzymes")
         for day in [7, 9] { desk.evidence.card("t1", wrong, noon(day)) }
         #expect(try desk.note("cards:enzymes") == nil)
         desk.evidence.card("t1", wrong, noon(11))
@@ -143,7 +145,7 @@ import Testing
     @Test func aRemovedTopicNeedsTwoMissesOrAnExamMistake() throws {
         var desk = Desk()
         desk.evidence.session(noon(1), wrong: q(1...5))
-        desk.removed["topic:enzymes"] = noon(2)
+        try desk.remove("topic:enzymes")
         desk.evidence.session(noon(3), wrong: ["q6"])
         #expect(try desk.ids().isEmpty)
         var exam = desk
@@ -158,7 +160,7 @@ import Testing
         var desk = desk()
         desk.evidence.session(noon(1), wrong: q(1...5))
         let before = try desk.evidence.strengths().standings
-        desk.removed = ["topic:enzymes": noon(2), "idea:i": noon(2)]
+        for id in ["topic:enzymes", "idea:i"] { try desk.remove(id) }
         desk.notebook.add("n", "Mine.", by: .student, on: point, itemID: nil, at: noon(2))
         _ = try desk.notes()
         #expect(try desk.evidence.strengths().standings == before)
@@ -178,14 +180,15 @@ import Testing
         #expect(try desk.ids() == ["area:1"], "never a note about one topic")
         desk.evidence.session(noon(3), wrong: ["q1"])
         #expect(try desk.note("area:1")?.state == .working)
-        desk.removed["area:1"] = noon(4)
+        try desk.remove("area:1")
         #expect(try desk.ids().isEmpty)
         var later = report("b", imported: 6)
         desk.reports.save(later)
         #expect(try desk.ids() == ["area:1"])
-        later.imported = noon(4).localDay
+        try desk.remove("area:1")
+        later.imported = noon(20).localDay
         desk.reports.save(later)
-        #expect(try desk.ids().isEmpty)
+        #expect(try desk.ids().isEmpty, "the same report again is nothing new")
     }
 
     /// The questions ask about topics nobody knows anything about, until there are none.
@@ -211,7 +214,7 @@ import Testing
         desk.evidence.bank.passageSessions["p"] = noon(3)
         #expect(try desk.notes().map(\.state) == [.working])
         var removed = desk
-        removed.removed["exam:\(MistakeReason.ranOutOfTime.rawValue)"] = noon(4)
+        try removed.remove("exam:\(MistakeReason.ranOutOfTime.rawValue)")
         #expect(try removed.ids().isEmpty)
         desk.evidence.mistake(nil, exam: 8, .reasoningSlip, logged: noon(9))
         #expect(try desk.ids().isEmpty, "the later one went differently")
@@ -226,10 +229,10 @@ import Testing
         #expect(choices.wordings == ["topic:a": "Mine."])
         choices.choose("idea:i", at: noon(2))
         #expect(choices.today(at: noon(2, 5)) == "idea:i" && !choices.isChosen(at: noon(3)) && choices.today(at: noon(3)) == nil)
-        choices.remove("topic:a", at: noon(9))
-        #expect(choices.wordings.isEmpty && choices.removed == ["topic:a": noon(9)])
-        choices.correct(at: noon(5))
-        #expect(choices.removed == ["topic:a": noon(5)], "the clock was ahead")
+        choices.choose("cards:a", cards: ["t1", "t2"], at: noon(3))
+        #expect(choices.cards(at: noon(3, 5)) == ["t1", "t2"] && choices.cards(at: noon(4)).isEmpty)
+        choices.remove("topic:a", covers: ["x"])
+        #expect(choices.wordings.isEmpty && choices.removed["topic:a"]?.covers == ["x"])
         #expect(try JSONDecoder().decode(NotebookChoices.self, from: JSONEncoder().encode(choices)) == choices)
         choices.putBack("topic:a", removed: nil, wording: "Mine.")
         #expect(choices.removed.isEmpty && choices.wordings == ["topic:a": "Mine."])
@@ -239,9 +242,93 @@ import Testing
         var notebook = MixUpNotebook()
         notebook.add("n", "Mine.", by: .student, on: point, itemID: "q1", at: noon(1))
         let before = notebook
-        notebook.delete("n")
-        notebook.putBack(before.entries[0], wasDeleted: false)
+        let deleted = notebook.delete("n")!
+        notebook.putBack(deleted)
         #expect(notebook.entries == before.entries && notebook.deletedItemIDs == before.deletedItemIDs)
+    }
+
+    /// As if she had never deleted it: the session it came from can still take her yes back.
+    @Test func puttingBackKeepsTheYesOfItsSession() {
+        var notebook = MixUpNotebook()
+        notebook.confirm("n", "Mine.", on: point, itemID: "q1", answer: nil, in: "s", at: noon(1))
+        let before = notebook, deleted = notebook.delete("n")!
+        #expect(deleted.sessionID == "s")
+        notebook.putBack(deleted)
+        #expect(notebook == before && notebook.confirmed(in: "s")?.id == "n")
+        notebook.takeBack(in: "s")
+        #expect(notebook.entries.isEmpty)
+    }
+
+    // MARK: Dismissed for good
+
+    /// An earlier version only keeps which question the deleted note was about.
+    @Test func aNoteDeletedInAnEarlierVersionStaysAway() throws {
+        var desk = desk()
+        desk.evidence.session(noon(1), wrong: ["q1", "q2"])
+        desk.notebook.add("n", "Mine.", by: .tutor, on: point, itemID: "q1", at: noon(1, 5))
+        desk.notebook.delete("n")
+        #expect(try desk.guesses() == ["idea:i"], "nothing says so yet")
+        func settle() throws { desk.choices.settle(desk.notebook.deletedItemIDs, with: try desk.record()) }
+        #expect(!desk.choices.isSettled(desk.notebook.deletedItemIDs) { desk.ideas[$0] })
+        try settle()
+        #expect(try desk.guesses().isEmpty && desk.choices.isSettled(desk.notebook.deletedItemIDs) { desk.ideas[$0] })
+        desk.evidence.session(noon(3), wrong: ["q3"])
+        try settle()
+        #expect(try desk.guesses().isEmpty)
+        desk.evidence.session(noon(4), wrong: ["q4"])
+        try settle()
+        #expect(try desk.note("idea:i")?.itemIDs == ["q3", "q4"], "it covers only what there was")
+        // Without its idea nobody can say what it was about yet.
+        desk.notebook.add("m", "Mine.", by: .tutor, on: .init(topicID: "enzymes"), itemID: "q8", at: noon(5))
+        desk.notebook.delete("m")
+        #expect(desk.choices.isSettled(desk.notebook.deletedItemIDs) { desk.ideas[$0] })
+        desk.ideas["q8"] = "other"
+        #expect(!desk.choices.isSettled(desk.notebook.deletedItemIDs) { desk.ideas[$0] })
+    }
+
+    /// The clock was days ahead while she answered and said "Not me", and then it was set right.
+    @Test func noClockBringsADismissedNoteBack() throws {
+        var desk = desk()
+        desk.evidence.session(noon(9), wrong: q(1...5))
+        for day in [7, 8, 9] { desk.evidence.card("t2", wrong, noon(day)) }
+        for id in ["r1", "r2"] { desk.evidence.mistakes.save(ExamMistake(id: id, examID: "e", section: .cars, topicID: nil, reason: .misread, logged: noon(9)), on: LoggedExam(id: "e", name: "E", day: noon(1).localDay)) }
+        let all = try desk.ids(noon(9))
+        #expect(all.count == 4)
+        for id in all { try desk.remove(id) }
+        #expect(try desk.ids(noon(9)).isEmpty && desk.ids(noon(4)).isEmpty)
+        // New answers still do, although they are dated before the dismissal.
+        desk.evidence.session(noon(4), wrong: ["q6", "q7"])
+        #expect(try desk.ids(noon(5)) == ["topic:enzymes"])
+    }
+
+    /// A question she hid, dismissed along with the rest, and brought back.
+    @Test func aHiddenAnswerIsCoveredToo() throws {
+        var desk = desk()
+        desk.evidence.session(noon(1), wrong: ["q1", "q2", "q3"])
+        desk.evidence.bank.flags["q3"] = noon(1)
+        try desk.remove("idea:i")
+        desk.evidence.bank.flags = [:]
+        desk.evidence.session(noon(3), wrong: ["q4"])
+        #expect(try desk.guesses().isEmpty)
+    }
+
+    /// Dismissing the video leaves the topic where `toWorkOn` has it.
+    @Test func dismissingTheVideoKeepsTheTopic() throws {
+        var desk = Desk()
+        desk.evidence.session(noon(1), wrong: ["q1"])
+        desk.evidence.session(noon(3), wrong: ["q2"])
+        #expect(try desk.ids() == ["topic:enzymes"] && desk.evidence.strengths().toWorkOn.first?.rewatch != nil)
+        desk.evidence.dismissed = ["enzymes": noon(4).localDay]
+        #expect(try desk.evidence.strengths().toWorkOn.map(\.id) == ["enzymes"] && desk.ids() == ["topic:enzymes"])
+    }
+
+    @Test func aCardSheKnowsIsNotForgotten() throws {
+        var desk = Desk()
+        for day in [1, 3, 5] { for card in ["t1", "t2"] { desk.evidence.card(card, wrong, noon(day)) } }
+        desk.evidence.facts.marks[.known] = ["t1": noon(6)]
+        #expect(try desk.note("cards:enzymes")?.kind == .forgotten(cards: ["t2"]))
+        desk.evidence.facts.marks[.known]?["t2"] = noon(6)
+        #expect(try desk.note("cards:enzymes") == nil)
     }
 
     // MARK: Wording

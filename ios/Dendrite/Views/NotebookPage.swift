@@ -4,16 +4,13 @@ import SwiftUI
 /// The whole notebook, in Progress. One note is open at a time, with why it is there and what to do about it.
 struct NotebookPage: View {
     let ways: NotebookWays
-    /// The note to open first.
-    var noteID: String?
     @Environment(Navigation.self) private var navigation
-    @State private var section: NotebookSection?
-    @State private var open: String?
-    @State private var showsMore = false
 
     private var notebook: NotebookModel { ways.notebook }
+    private var section: NotebookSection? { navigation.notebook.section }
 
     var body: some View {
+        @Bindable var navigation = navigation
         ScrollViewReader { scroll in
             Page {
                 PageTitle(title: notebook.title, detail: "What to come back to, and ways to work on it.")
@@ -25,16 +22,18 @@ struct NotebookPage: View {
                     if !all.isEmpty { filters(all) }
                     NotebookRemoved(notebook: notebook)
                     RewatchNotice(model: ways.strengths)
-                    toWorkOn(notes, all, overview)
+                    toWorkOn(notes, all, overview, $navigation.notebook.showsMore)
                     folded("Sorted out", "You got these right again.", notes.sortedOut, overview)
                     folded("Older notes", "Set aside to make room for newer ones.", notes.older, overview)
                     Button("Add a note", systemImage: "plus") { navigation.sheet = .note(NoteDraft()) }.buttonStyle(.quiet)
                 }
             }
             .onAppear {
-                (notebook.removal, open) = (nil, open ?? noteID)
+                notebook.removal = nil
                 ways.strengths.appeared()
-                if let noteID { show(noteID, scroll) }
+                if navigation.notebook.isAtNote, let id = navigation.notebook.noteID { show(id, scroll) }
+                // From here on, whatever she opens leads back to the same place.
+                navigation.notebook.isAtNote = true
             }
         }
         // Removing a note, or another filter, moves the next one's buttons under the finger.
@@ -45,23 +44,23 @@ struct NotebookPage: View {
 
     /// Once the page has its size. A note past the first ten is under "More notes".
     private func show(_ id: String, _ scroll: ScrollViewProxy) {
-        if let place = notebook.notes.open.firstIndex(where: { $0.id == id }), place >= NotebookModel.mostListed { showsMore = true }
+        if let place = notebook.notes.open.firstIndex(where: { $0.id == id }), place >= NotebookModel.mostListed, section == nil { navigation.notebook.showsMore = true }
         Task { scroll.scrollTo(id, anchor: .top) }
     }
 
     private func filters(_ notes: NotebookModel.Notes) -> some View {
         Flow {
             filter("All", "All notes", nil)
-            ForEach(NotebookSection.allCases.filter { !notes.in($0).isEmpty || $0 != .exams }) { filter($0.title, $0.spokenTitle, $0) }
+            ForEach(NotebookSection.allCases.filter { !notes.in($0).isEmpty || $0 != .exams || $0 == section }) { filter($0.title, $0.spokenTitle, $0) }
         }
         .accessibilityElement(children: .contain).accessibilityLabel("Show notes on")
     }
 
     private func filter(_ title: String, _ spoken: String, _ value: NotebookSection?) -> some View {
-        Button(title) { section = value }.buttonStyle(.quiet(selected: section == value)).accessibilityLabel(spoken).accessibilityAddTraits(section == value ? .isSelected : [])
+        Button(title) { navigation.notebook.section = value }.buttonStyle(.quiet(selected: section == value)).accessibilityLabel(spoken).accessibilityAddTraits(section == value ? .isSelected : [])
     }
 
-    private func toWorkOn(_ notes: NotebookModel.Notes, _ all: NotebookModel.Notes, _ overview: TopicStrengthModel.Overview?) -> some View {
+    private func toWorkOn(_ notes: NotebookModel.Notes, _ all: NotebookModel.Notes, _ overview: TopicStrengthModel.Overview?, _ showsMore: Binding<Bool>) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text("To work on").font(.display(25)).accessibilityAddTraits(.isHeader)
             if notes.open.isEmpty {
@@ -77,7 +76,7 @@ struct NotebookPage: View {
             let more = Array(notes.open.dropFirst(NotebookModel.mostListed))
             if !more.isEmpty {
                 Color.line.frame(height: 1)
-                DisclosureGroup("\(more.count) more \(more.count == 1 ? "note" : "notes")", isExpanded: $showsMore) { rows(more, overview) }.tint(.ink).frame(minHeight: 44)
+                DisclosureGroup("\(more.count) more \(more.count == 1 ? "note" : "notes")", isExpanded: showsMore) { rows(more, overview) }.tint(.ink).frame(minHeight: 44)
             }
         }
         .fixedSize(horizontal: false, vertical: true)
@@ -101,7 +100,7 @@ struct NotebookPage: View {
     private func rows(_ notes: [NotebookNote], _ overview: TopicStrengthModel.Overview?) -> some View {
         let all = (overview?.labeled.values.flatMap { $0 } ?? []) + (overview?.unlabeled.flatMap(\.rows) ?? []), byID = Dictionary(all.map { ($0.id, $0) }) { first, _ in first }
         return RowStack(items: notes) { note in
-            NoteRow(ways: ways, note: note, rows: byID, isOpen: open == note.id) { withAnimation(.snappy) { open = open == note.id ? nil : note.id } }.id(note.id)
+            NoteRow(ways: ways, note: note, rows: byID, isOpen: navigation.notebook.noteID == note.id) { withAnimation(.snappy) { navigation.notebook.noteID = navigation.notebook.noteID == note.id ? nil : note.id } }.id(note.id)
         }
     }
 }
@@ -145,7 +144,6 @@ private struct NoteRow: View {
     let isOpen: Bool
     let toggle: () -> Void
     @Environment(Navigation.self) private var navigation
-    @State private var showsOthers = false
 
     private var notebook: NotebookModel { ways.notebook }
 
@@ -218,9 +216,13 @@ private struct NoteRow: View {
         }
     }
 
+    private var showsOthers: Binding<Bool> {
+        Binding { navigation.notebook.othersShown.contains(note.id) } set: { if $0 { navigation.notebook.othersShown.insert(note.id) } else { navigation.notebook.othersShown.remove(note.id) } }
+    }
+
     @ViewBuilder private func others(_ others: [NotebookWays.Way]) -> some View {
         if !others.isEmpty {
-            DisclosureGroup(isExpanded: $showsOthers) {
+            DisclosureGroup(isExpanded: showsOthers) {
                 RowStack(items: others) { way in
                     Button { ways.follow(way, navigation) } label: {
                         HStack(spacing: 12) {

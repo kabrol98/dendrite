@@ -419,7 +419,7 @@ import UIKit
     @Test(arguments: [CGFloat(375), 744, 1133], [DynamicTypeSize.large, .accessibility5]) func everyPageFitsAndNamesItsButtons(_ width: CGFloat, _ type: DynamicTypeSize) async throws {
         let app = try await launch(cards: true)
         let open = try write(app, "You took competitive inhibition for noncompetitive inhibition.", subtopic: "Even sums")
-        let page = try read(NotebookPage(ways: ways(app), noteID: open.id), width, type)
+        let page = try read(NotebookPage(ways: ways(app)), width, type, { let navigation = Navigation(); navigation.openNotebook(open.id); return navigation }())
         expect(page, buttons: ["Add a note", "Edit the note: You took", "Delete the note: You took"], inside: width)
         #expect(page.contains { $0.label.contains("You wrote this on December 30.") && $0.label.contains("Open. A new question can check it from January 2.") })
         clock.advance(days: 3)
@@ -431,7 +431,7 @@ import UIKit
         #expect(try read(ComebackPage(gaps: app.gaps, entryID: open.id), width, type).contains { $0.label.hasPrefix("You noted a mix-up in how enzymes work") })
         try answer(app, right: true)
         #expect(app.notebook.notebook.entry(open.id)?.state == .sortedOut)
-        expect(try read(NotebookPage(ways: ways(app), noteID: open.id), width, type), buttons: ["Open again: You took"], inside: width)
+        expect(try read(NotebookPage(ways: ways(app)), width, type, { let navigation = Navigation(); navigation.openNotebook(open.id); return navigation }()), buttons: ["Open again: You took"], inside: width)
         // The buttons of a navigation bar have the system's own size.
         let sheet = try read(NoteSheet(notebook: app.notebook, catalog: app.models.catalog, draft: app.notebook.draft(changing: open)), width, type)
         expect(sheet, buttons: ["How enzymes work"], inside: width)

@@ -47,6 +47,23 @@ final class Navigation {
         case notebook(String? = nil), comeback(String)
     }
 
+    struct NotebookPlace: Equatable {
+        /// `nil` for all notes.
+        var section: NotebookSection?
+        /// The open note.
+        var noteID: String?
+        var showsMore = false
+        /// Notes whose other ways are open.
+        var othersShown: Set<String> = []
+        /// It opens at the top, unless it was opened for a note or she is on her way back to one.
+        var isAtNote = false
+
+        mutating func arrive(at noteID: String?) {
+            isAtNote = noteID != nil
+            if let noteID { (self.noteID, section) = (noteID, nil) }
+        }
+    }
+
     private struct Place { let tab: Destination; var screen: Screen? }
     private var places = [Place(tab: .today)] { didSet { moves += 1 } }
     /// Counts every time a screen is opened, even the one that is already showing.
@@ -66,6 +83,8 @@ final class Navigation {
     var recallSearch = ""
     var tutorSearch = ""
     var sheet: Sheet?
+    /// How she left the notebook, kept while the app is open.
+    var notebook = NotebookPlace()
     /// With the name she gave the tutor.
     var notebookTitle = "Your tutor’s notebook"
     /// The search field takes the cursor, and turns this off.
@@ -142,6 +161,7 @@ final class Navigation {
     /// It is part of Progress. From the question for a note that was opened there, it leads back instead of opening a second one.
     func openNotebook(_ noteID: String? = nil) {
         if case .comeback = screen, places.count > 1, case .notebook = places[places.count - 2].screen { back() } else { open(.notebook(noteID), in: .progress) }
+        notebook.arrive(at: noteID)
     }
     func openComeback(_ entryID: String) { open(.comeback(entryID), in: destination) }
 

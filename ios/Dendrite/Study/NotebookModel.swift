@@ -117,7 +117,11 @@ final class NotebookModel {
     func confirmed(_ guess: String, on item: MissedItem, topicID: String, in sessionID: String) {
         change { $0.confirm(UUID().uuidString, Self.sentence(guess), on: point(item, topicID), itemID: item.id, answer: item.chosen, in: sessionID, at: study.now()) }
     }
-    func takeBack(in sessionID: String) { change { $0.takeBack(in: sessionID) } }
+    func takeBack(in sessionID: String) {
+        change { $0.takeBack(in: sessionID) }
+        // Nor can it be put back then.
+        if removal?.sessionID == sessionID { removal = nil }
+    }
     func confirmed(in sessionID: String) -> MixUpNotebook.Entry? { notebook.confirmed(in: sessionID) }
 
     /// Once she said yes it isn't a guess any more: "It sounds like you counted…" becomes "You counted…".
@@ -178,7 +182,7 @@ final class NotebookModel {
     func refresh() {
         decide(isHers: false) {
             takeIn(&$0)
-            $1.correct(at: study.now())
+            if !$1.isSettled($0.deletedItemIDs, idea: idea), let record { $1.settle($0.deletedItemIDs, with: record) }
         }
     }
 
