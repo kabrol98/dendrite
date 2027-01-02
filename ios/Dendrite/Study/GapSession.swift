@@ -18,6 +18,10 @@ final class QuestionRun {
     private let practice: PracticeModel
     /// Runs when the place changes.
     @ObservationIgnored var onMove: () -> Void = {}
+    /// What is saved together with an answer, and when its question was first on screen, if that was before now.
+    @ObservationIgnored var saving: () -> (shown: StudyMoment?, settings: [SettingChange]) = { (nil, []) }
+    /// Runs once an answer is saved.
+    @ObservationIgnored var onAnswer: () -> Void = {}
 
     init(_ sessionID: String, _ ids: [String], at index: Int = 0, practice: PracticeModel) {
         (self.sessionID, self.ids, self.index, self.practice) = (sessionID, ids, index, practice)
@@ -48,8 +52,11 @@ final class QuestionRun {
     }
 
     func check() {
-        guard answer == nil, let picked, let question, practice.save(picked, to: question, in: sessionID) else { return }
+        guard answer == nil, let picked, let question else { return }
+        let more = saving()
+        guard practice.save(picked, to: question, in: sessionID, shown: more.shown, with: more.settings) else { return }
         (self.picked, note) = (nil, nil)
+        onAnswer()
     }
 
     /// The explanation of a checked one is on screen, perhaps since an earlier day.

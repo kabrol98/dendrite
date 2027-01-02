@@ -53,9 +53,9 @@ public protocol StudyStore: MistakeStore, PassageStore {
     /// cannot be shown and graded.
     @discardableResult
     func addGeneratedQuestions(_ questions: [SessionQuestion], topicID: String) throws -> [BankQuestion]
-    /// Inserts or updates a session, together with one question's use and one flag when given. All of it is saved or none.
+    /// Inserts or updates a session, together with one question's use, one flag and settings when given. All of it is saved or none.
     /// The use and the flag can be a passage question's, which is then kept with the passages.
-    func saveSession(_ session: PracticeSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?) throws
+    func saveSession(_ session: PracticeSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?, with settings: [SettingChange]) throws
     /// Inserts a session together with all the questions it will ask, or nothing.
     func startSession(_ session: PracticeSession, uses: [QuestionUse]) throws
     /// Hides a question, or brings it back when `flagged` is `nil`.
@@ -73,6 +73,7 @@ public protocol StudyStore: MistakeStore, PassageStore {
 
 extension StudyStore {
     public func saveSession(_ session: PracticeSession, use: QuestionUse?) throws { try saveSession(session, use: use, hiding: nil) }
+    public func saveSession(_ session: PracticeSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?) throws { try saveSession(session, use: use, hiding: flag, with: []) }
     public func append(_ observations: [StudyObservation]) throws { try append(observations, with: nil) }
     public func append(_ review: FactReview) throws { try append(review, with: nil) }
     public func setClaimed(_ isClaimed: Bool, _ reviewID: String) throws { try setClaimed(isClaimed, reviewID, with: nil) }
@@ -288,7 +289,7 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
         return new
     }
 
-    public func saveSession(_ session: PracticeSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?) throws {
+    public func saveSession(_ session: PracticeSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?, with settings: [SettingChange]) throws {
         try lock.withLock {
             for id in [use?.questionID, flag?.questionID].compactMap({ $0 }) where Passage.id(ofQuestion: id) == nil && !questionBank.questions.contains(where: { $0.id == id }) {
                 throw StudyStoreError.unknownQuestion(id)
@@ -297,6 +298,7 @@ public final class InMemoryStudyStore: StudyStore, @unchecked Sendable {
             questionBank.save(session, use: usesPassage ? nil : use, hiding: hidesPassage ? nil : flag)
             if usesPassage, let use { passageRecord.save(use) }
             if hidesPassage, let flag { passageRecord.flags[flag.questionID] = flag.at }
+            for change in settings { self.settings[change.key] = change.value }
         }
     }
 

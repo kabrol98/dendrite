@@ -39,9 +39,9 @@ extension StarterBank {
     init() throws { try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true) }
     deinit { try? FileManager.default.removeItem(at: folder) }
 
-    private func starter(_ hasMistakes: Bool = true) throws -> StarterBank {
+    private func starter(_ hasMistakes: Bool = true, _ shipped: [WorkedMistake] = []) throws -> StarterBank {
         var bank = try StarterBank.demo()
-        if hasMistakes {
+        if !shipped.isEmpty { bank.worked = shipped } else if hasMistakes {
             let ideas = ["odd", "even"].map { ["id": $0, "name": "The \($0) idea", "mix_up": "Thinks \($0) sums are larger"] }
             bank.worked = try StarterBank.demoMistakes(StudyIdea.named(in: [MockProvider.json(["topics": ["enzymes": ideas]])]))
         }
@@ -49,17 +49,17 @@ extension StarterBank {
     }
 
     /// Opening the same name again is a relaunch.
-    private func launch(_ name: String = "live", hasMistakes: Bool = true) async throws -> App {
+    private func launch(_ name: String = "live", hasMistakes: Bool = true, shipped: [WorkedMistake] = [], store: (any StudyStore)? = nil) async throws -> App {
         let study = try StudyModel(
-            store: SQLiteStudyStore(path: folder.appending(path: name + ".sqlite").path(percentEncoded: false)), deck: StudyModel.bundledDeck(), starter: starter(hasMistakes), factCards: CardLibrary.bundled(nil), now: { [clock] in clock.now })
+            store: store ?? SQLiteStudyStore(path: folder.appending(path: name + ".sqlite").path(percentEncoded: false)), deck: StudyModel.bundledDeck(), starter: starter(hasMistakes, shipped), factCards: CardLibrary.bundled(nil), now: { [clock] in clock.now })
         let models = ScreenModels(study: study, account: Harness().app())
         models.gaps.ideas = try StudyIdeas.demo(study) { "Thinks \($0) sums are larger" }
         await models.gaps.notebook.update()
         return (study, models, models.gaps.worked, models.gaps.notebook)
     }
 
-    private func open(_ app: App, _ id: String) throws -> WorkedMistakeExercise {
-        app.shelf.open(id)
+    private func open(_ app: App, _ id: String, for noteID: String? = nil) throws -> WorkedMistakeExercise {
+        app.shelf.open(id, for: noteID)
         return try #require(app.shelf.exercise)
     }
 
@@ -72,7 +72,6 @@ extension StarterBank {
         exercise.askQuestion()
         exercise.run.pick(right ? content.keyID : content.options.first { $0.id != content.keyID }!.id)
         exercise.run.check()
-        exercise.answered()
         app.notebook.refresh()
         exercise.finish()
         return exercise
@@ -88,6 +87,27 @@ extension StarterBank {
         return app.models.ways.ways(try note(app, id), Dictionary(rows.map { ($0.id, $0) }) { first, _ in first })
     }
     private func text(_ app: App, _ key: String) throws -> String { String(decoding: try app.study.store.setting(key) ?? Data(), as: UTF8.self) }
+
+    /// Up to the new question, with something said on the way.
+    private func ask(_ app: App, _ id: String, saying words: String = "kumquat", for noteID: String? = nil) throws -> WorkedMistakeExercise {
+        let exercise = try open(app, id, for: noteID)
+        exercise.pick(exercise.mistake.wrongStep)
+        exercise.write(words)
+        exercise.compare()
+        exercise.askQuestion()
+        return exercise
+    }
+    private func place(_ id: String, _ words: String = "kumquat", _ step: WorkedMistakeShelf.Place.Step = .question) -> WorkedMistakeShelf.Place {
+        WorkedMistakeShelf.Place(id: id, compared: clock.now, step: step, picked: 1, words: words)
+    }
+    private func save(_ app: App, _ places: [WorkedMistakeShelf.Place]) throws { try app.study.store.saveSetting(WorkedMistakeShelf.key, JSONEncoder().encode(places)) }
+    /// Into an app of its own, which then starts again.
+    private func restore(_ app: App, into name: String) async throws -> App {
+        let file = folder.appending(path: "backup-" + name)
+        try #require(app.study.store as? SQLiteStudyStore).writeBackup(to: file)
+        try await launch(name).study.restore(StudyBackup(reading: file, in: folder))
+        return try await launch(name)
+    }
 
     // MARK: The steps
 
@@ -129,7 +149,6 @@ extension StarterBank {
         #expect(app.models.practice.bank.record.uses.isEmpty && app.study.history.entries.count == before)
         exercise.run.pick("b")
         exercise.run.check()
-        exercise.answered()
         let uses = app.models.practice.bank.record.uses
         #expect(uses.map(\.questionID) == [odd] && uses.map(\.optionID) == ["b"] && app.models.practice.bank.result(of: uses[0]) == .right && app.study.history.entries.count == before)
         #expect(app.models.gaps.standing("enzymes")?.answers == Tally(correct: 1, total: 1))
@@ -181,6 +200,72 @@ extension StarterBank {
         #expect(again.shelf.offer(on: "enzymes") == nil)
     }
 
+    // MARK: Her words go with the answer
+
+    @Test func theAnswerAndThePlaceAreSavedTogether() async throws {
+        let store = FailingStore(), app = try await launch(store: store), exercise = try ask(app, odd)
+        store.settingsToFail = [WorkedMistakeShelf.key]
+        exercise.run.pick("b")
+        exercise.run.check()
+        #expect(exercise.run.answer == nil && app.models.practice.bank.record.uses.isEmpty, "not without removing her words")
+        #expect(try store.bank().uses.isEmpty && text(app, WorkedMistakeShelf.key).contains("kumquat") && exercise.place.words == "kumquat")
+        store.settingsToFail = []
+        exercise.run.pick("b")
+        exercise.run.check()
+        // At once, before any page looks.
+        #expect(try store.bank().uses.map(\.optionID) == ["b"] && store.setting(WorkedMistakeShelf.key) == nil)
+        #expect(exercise.place.words.isEmpty, "nor in memory")
+    }
+
+    @Test func wordsLeftBehindAnAnswerAreRemovedAtLaunch() async throws {
+        let app = try await launch()
+        try finish(app, odd)
+        try save(app, [place(odd), place(even, "carry", .compare)])
+        let again = try await launch(), saved = try text(again, WorkedMistakeShelf.key)
+        #expect(!saved.contains("kumquat") && saved.contains("carry"))
+    }
+
+    // MARK: What can't be read
+
+    @Test func oneUnreadablePlaceCostsNoOther() async throws {
+        let app = try await launch(), good = String(decoding: try JSONEncoder().encode(place(even, "carry", .compare)), as: UTF8.self)
+        try app.study.store.saveSetting(WorkedMistakeShelf.key, Data("[{\"id\":\"\(odd)\",\"step\":\"draw\",\"words\":\"newer\"},\(good),7]".utf8))
+        let again = try await launch()
+        #expect(try open(again, even).place.words == "carry")
+        try ask(again, even).finish()
+        #expect(try text(again, WorkedMistakeShelf.key).contains("newer"), "kept as it is")
+        try finish(again, even)
+        let left = try #require(JSONSerialization.jsonObject(with: Data(text(again, WorkedMistakeShelf.key).utf8)) as? [Any])
+        #expect(left.count == 2 && (left[0] as? [String: String])?["step"] == "draw" && left[1] as? Int == 7)
+        try finish(again, odd)
+        #expect(try !text(again, WorkedMistakeShelf.key).contains("newer"), "gone with its own answer")
+    }
+
+    @Test func aDamagedListIsKeptApart() async throws {
+        let app = try await launch()
+        try app.study.store.saveSetting(WorkedMistakeShelf.key, Data("{broken".utf8))
+        let again = try await launch()
+        #expect(try text(again, WorkedMistakeShelf.key) == "{broken", "only looking changes nothing")
+        try open(again, odd).pick(0)
+        #expect(try text(again, NotebookModel.keptKey(1, WorkedMistakeShelf.key)) == "{broken")
+        #expect(try open(await launch(), odd).place.picked == 0)
+    }
+
+    @Test func nothingIsSavedOverAListThatCouldNotBeLoaded() async throws {
+        let store = FailingStore(), app = try await launch(store: store)
+        try save(app, [place(even, "carry", .compare)])
+        store.failsToReadSettings = true
+        let shelf = WorkedMistakeShelf(study: app.study, practice: app.models.practice)
+        shelf.open(odd)
+        try #require(shelf.exercise).pick(0)
+        #expect(app.study.saveFailed)
+        store.failsToReadSettings = false
+        #expect(try text(app, WorkedMistakeShelf.key).contains("carry"))
+        shelf.exercise?.pick(1)
+        let saved = try text(app, WorkedMistakeShelf.key)
+        #expect(saved.contains("carry") && saved.contains(odd))
+    }
+
     // MARK: Where it is offered
 
     @Test func thereIsNoButtonWithoutAProblem() async throws {
@@ -200,7 +285,7 @@ extension StarterBank {
         #expect(ways.prefix(2).map(\.title) == ["Fix Pip’s mistake", "Try a new question"])
         let navigation = Navigation()
         app.models.ways.follow(ways[0], navigation)
-        #expect(navigation.screen == .workedMistake(odd))
+        #expect(navigation.screen == .workedMistake(odd, noteID: id))
         navigation.openNotebook(id)
         #expect(navigation.screen == .notebook(id) && navigation.destination == .progress)
     }
@@ -250,6 +335,55 @@ extension StarterBank {
         #expect(result.state == (isRight ? .sortedOut : .working) && result.entry?.tries.map(\.result) == [isRight ? .right : .missed])
     }
 
+    /// It can wait for days after the explanation, and the app can close meanwhile.
+    @Test(arguments: [true, false]) func aQuestionSeenBeforeTheNoteWasDueDoesNotSortItOut(_ isSeen: Bool) async throws {
+        let app = try await launch(), id = try addNote(app), exercise = try open(app, odd)
+        exercise.pick(1)
+        exercise.compare()
+        if isSeen { exercise.askQuestion() }
+        clock.advance(days: 3)
+        let again = try await launch(), second = try open(again, odd)
+        #expect(second.place.step == (isSeen ? .question : .compare))
+        second.askQuestion()
+        second.run.pick("b")
+        second.run.check()
+        again.notebook.refresh()
+        #expect(try note(again, id).state == (isSeen ? .working : .sortedOut) && note(again, id).entry?.tries.isEmpty == isSeen)
+        #expect(try note(await launch(), id).state == (isSeen ? .working : .sortedOut))
+    }
+
+    /// When it comes back in a review.
+    @Test func aDoneProblemsQuestionInAReviewIsNotWorkOnANewerNote() async throws {
+        let app = try await launch()
+        try finish(app, odd)
+        clock.advance(days: 8)
+        let id = try addNote(app)
+        clock.advance(minutes: 5)
+        try app.study.store.saveSession(PracticeSession(id: "review", topicID: "enzymes", length: .freestyle, started: clock.now), use: QuestionUse(sessionID: "review", questionID: odd, used: clock.now))
+        let again = try await launch()
+        #expect(again.models.practice.bank.record.uses.count == 2)
+        #expect(try note(again, id).state == .noticed)
+    }
+
+    @Test func theResultNamesTheNoteSheStartedFrom() async throws {
+        let app = try await launch(), first = try addNote(app), second = try addNote(app)
+        clock.advance(days: 3)
+        let navigation = Navigation()
+        app.models.ways.follow(try #require(ways(app, first).first), navigation)
+        #expect(navigation.screen == .workedMistake(odd, noteID: first))
+        _ = try ask(app, odd, for: first)
+        let again = try await launch(), exercise = try open(again, odd)
+        #expect(exercise.entry(in: again.notebook.notebook)?.id == first, "after a relaunch too")
+        exercise.run.pick("b")
+        exercise.run.check()
+        again.notebook.refresh()
+        #expect(exercise.entry(in: again.notebook.notebook)?.id == first)
+        again.shelf.open(odd, for: second)
+        #expect(exercise.entry(in: again.notebook.notebook)?.id == first, "it is over")
+        again.notebook.delete(try #require(again.notebook.notebook.entry(first)))
+        #expect(exercise.entry(in: again.notebook.notebook)?.id == second, "the other once that one is gone")
+    }
+
     @Test func hidingTheQuestionTakesItsAnswerOut() async throws {
         let app = try await launch(), id = try addNote(app)
         clock.advance(days: 3)
@@ -261,7 +395,6 @@ extension StarterBank {
         #expect(!exercise.isOver, "not before she answers")
         exercise.run.pick("b")
         exercise.run.check()
-        exercise.answered()
         app.notebook.refresh()
         #expect(try note(app, id).state == .sortedOut)
         exercise.hide()
@@ -316,20 +449,56 @@ extension StarterBank {
         #expect(try open(after, even).place.picked == 2 && after.shelf.offer(onIdea: "enzymes.odd") == nil)
     }
 
-    /// Not in what the tutor gets, nor in a shared progress file.
-    @Test func neitherTheNameNorHerWordsAreSent() async throws {
+    @Test func aBackupFromBeforeThisStillWorks() async throws {
+        let old = try await launch("old", hasMistakes: false), id = try addNote(old)
+        #expect(try old.study.store.bank().questions.allSatisfy { !$0.isFromWorkedMistake })
+        let after = try await restore(old, into: "new")
+        #expect(after.study.preferences.studentName == "Pip" && after.shelf.offer(onIdea: "enzymes.odd")?.id == odd)
+        #expect(try note(after, id).state == .noticed)
+        try finish(after, odd)
+        #expect(after.models.practice.bank.record.uses.map(\.questionID) == [odd])
+    }
+
+    @Test func aBackupThatNamesARemovedProblemKeepsTheOthers() async throws {
         let app = try await launch()
-        app.study.update { $0.renameStudent("Zebulon") }
+        try save(app, [place("wm.enzymes.gone"), place(even, "carry", .compare)])
+        let after = try await restore(app, into: "new"), saved = try text(after, WorkedMistakeShelf.key)
+        #expect(!saved.contains("kumquat") && saved.contains("carry"), "nobody could go on with it")
+        after.shelf.open("wm.enzymes.gone")
+        #expect(try after.shelf.exercise == nil && open(after, even).place.words == "carry")
+    }
+
+    /// From a version that saved the answer first and removed her words after it.
+    @Test func aBackupInterruptedAtCompletionIsDone() async throws {
+        let app = try await launch()
+        try finish(app, odd)
+        try save(app, [place(odd)])
+        let after = try await restore(app, into: "new")
+        #expect(try after.study.store.setting(WorkedMistakeShelf.key) == nil && after.shelf.offer(onIdea: "enzymes.odd") == nil)
+        #expect(after.models.practice.bank.record.uses.map(\.questionID) == [odd])
+    }
+
+    /// Not in what the tutor gets, nor in a shared progress file.
+    @Test func neitherTheNameNorHerPickNorHerWordsAreSent() async throws {
+        let app = try await launch()
         _ = try addNote(app)
-        let exercise = try open(app, odd)
-        exercise.pick(1)
+        func sent() throws -> [String] {
+            let share = try #require(ShareRecords(study: app.study, sessions: app.models.practice, plan: app.models.plan, exams: app.models.exams)), encoder = JSONEncoder()
+            encoder.outputFormatting = .sortedKeys
+            return [app.models.chat(on: "enzymes").instructions, String(describing: app.models.gaps.sharing.memory(on: "Enzymes")), String(decoding: try encoder.encode(SharedProgress(share)), as: UTF8.self)]
+        }
+        let before = try sent(), exercise = try open(app, odd)
+        app.study.update { $0.renameStudent("Zebulon") }
+        exercise.pick(0)
         exercise.write("kumquat")
-        exercise.compare()
         #expect(try text(app, WorkedMistakeShelf.key).contains("kumquat") && text(app, "preferences").contains("Zebulon"))
-        let chat = app.models.chat(on: "enzymes")
-        let share = try #require(ShareRecords(study: app.study, sessions: app.models.practice, plan: app.models.plan, exams: app.models.exams))
-        let shared = String(decoding: try JSONEncoder().encode(SharedProgress(share)), as: UTF8.self)
-        for text in [chat.instructions, String(describing: app.models.gaps.sharing.memory(on: "Enzymes") as Any), shared] { #expect(!text.contains("Zebulon") && !text.contains("kumquat")) }
+        #expect(try sent() == before, "the step she picked isn't there either")
+        exercise.compare()
+        exercise.askQuestion()
+        for text in try sent() { #expect(!text.contains("Zebulon") && !text.contains("kumquat")) }
+        exercise.run.pick("b")
+        exercise.run.check()
+        for text in try sent() { #expect(!text.contains("Zebulon") && !text.contains("kumquat")) }
     }
 
     // MARK: On screen
@@ -364,6 +533,69 @@ extension StarterBank {
         exercise.finish()
         update()
         #expect(widest(window) <= size.width && exercise.isOver)
+    }
+
+    private struct Control { let (label, frame, isButton): (String, CGRect, Bool) }
+
+    /// What VoiceOver reaches on the page, which is given the height it needs.
+    private func controls(_ app: App, _ id: String, _ width: CGFloat) throws -> [Control] {
+        typealias Switch = @convention(c) (Bool) -> Void
+        if let library = dlopen("/usr/lib/libAccessibility.dylib", RTLD_NOW), let symbol = dlsym(library, "_AXSSetAutomationEnabled") { unsafeBitCast(symbol, to: Switch.self)(true) }
+        let window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
+        defer { window.isHidden = true }
+        window.frame = CGRect(x: 0, y: 0, width: width, height: 12_000)
+        window.rootViewController = UIHostingController(rootView: WorkedMistakePage(gaps: app.models.gaps, mistakeID: id).environment(Navigation()).environment(Connectivity()).dynamicTypeSize(.accessibility5))
+        window.makeKeyAndVisible()
+        for _ in 0..<6 { window.layoutIfNeeded(); RunLoop.main.run(until: .now + 0.05) }
+        var (found, seen): ([Control], Set<ObjectIdentifier>) = ([], [])
+        func visit(_ object: NSObject, _ depth: Int) {
+            guard depth < 80, seen.insert(ObjectIdentifier(object)).inserted else { return }
+            if object.isAccessibilityElement { found.append(Control(label: object.accessibilityLabel ?? "", frame: window.convert(object.accessibilityFrame, from: nil), isButton: object.accessibilityTraits.contains(.button))) }
+            let count = object.accessibilityElementCount()
+            if count != NSNotFound, count > 0 { for index in 0..<count { (object.accessibilityElement(at: index) as? NSObject).map { visit($0, depth + 1) } } }
+            for child in object.accessibilityElements ?? [] { (child as? NSObject).map { visit($0, depth + 1) } }
+            if let view = object as? UIView { view.subviews.forEach { visit($0, depth + 1) } }
+        }
+        visit(window, 0)
+        return found
+    }
+
+    /// Each button is there by name, large enough, inside the page and clear of the others.
+    private func expect(_ controls: [Control], _ names: [String], _ width: CGFloat) {
+        let buttons = controls.filter(\.isButton)
+        for name in names { #expect(buttons.contains { $0.label == name && $0.frame.height >= 44 && $0.frame.width >= 44 }, "\(name) in \(buttons.map(\.label))") }
+        for control in controls { #expect(!control.label.isEmpty && control.frame.minX >= -0.5 && control.frame.maxX <= width + 0.5 && control.frame.maxY <= 12_000, "\(control.label) \(control.frame)") }
+        for (index, one) in buttons.enumerated() { for other in buttons[(index + 1)...] { #expect(!one.frame.insetBy(dx: 1, dy: 1).intersects(other.frame), "\(one.label) \(one.frame) and \(other.label) \(other.frame)") } }
+    }
+
+    /// The longest chemistry problem in the app, at the largest text.
+    @Test(arguments: [CGFloat(375), 744, 1180]) func theLongestChemistryProblemFits(_ width: CGFloat) async throws {
+        func length(_ mistake: WorkedMistake) -> Int {
+            ([mistake.problem, mistake.why, mistake.question.content.prompt] + mistake.steps + mistake.fixedSteps + mistake.question.content.options.map(\.text)).map(\.count).reduce(0, +)
+        }
+        let bank = try #require(StarterBank.standard()), chemistry = Set(bank.syllabus.topics.filter { $0.categoryID.hasPrefix("5") }.map(\.id))
+        let mistake = try #require(bank.worked.filter { chemistry.contains($0.topicID) }.max { length($0) < length($1) }), content = mistake.question.content
+        let app = try await launch(shipped: [mistake])
+        #expect(app.notebook.save(NoteDraft(sentence: "I mix these up.", point: .init(topicID: mistake.topicID, subtopic: content.subtopic, ideaID: mistake.ideaID))))
+        let steps = mistake.steps.enumerated().map { "Step \($0 + 1). \($1)" }
+        var page = try controls(app, mistake.id, width)
+        expect(page, steps, width)
+        #expect(!page.contains { $0.label == "See what went wrong" })
+        let exercise = try #require(app.shelf.exercise)
+        exercise.pick(mistake.wrongStep)
+        page = try controls(app, mistake.id, width)
+        expect(page, steps + ["See what went wrong"], width)
+        #expect(page.contains { $0.label == "Your explanation, optional" && $0.frame.height >= 44 })
+        exercise.write("The change is the wrong way round.")
+        exercise.compare()
+        expect(try controls(app, mistake.id, width), ["Try a new question"], width)
+        exercise.askQuestion()
+        expect(try controls(app, mistake.id, width), content.options.map(\.text) + ["Check"], width)
+        exercise.run.pick(content.keyID)
+        exercise.run.check()
+        expect(try controls(app, mistake.id, width), ["Looks wrong"], width)
+        exercise.finish()
+        expect(try controls(app, mistake.id, width), ["Done", "Open notebook"], width)
     }
 
     @Test func whatsNewTellsOfIt() {

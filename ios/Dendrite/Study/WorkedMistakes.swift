@@ -40,35 +40,69 @@ extension StarterBank {
 /// bank. Nothing here sends anything.
 @MainActor @Observable
 final class WorkedMistakeShelf {
-    /// What is saved of an unfinished one. It is removed when she answers the question.
+    /// What is saved of an unfinished one. It is removed together with saving her answer to the question.
     struct Place: Codable, Equatable {
         enum Step: String, Codable { case find, compare, question }
         let id: String
-        /// When she saw the right version.
-        var compared: StudyMoment?
+        /// When she saw the right version, and when she first saw the new question.
+        var compared, asked: StudyMoment?
         var step = Step.find
         /// The step she tapped.
         var picked: Int?
         /// Her explanation so far, so that leaving doesn't lose it. Not an answer: nothing grades, counts or sends it.
         var words = ""
+        /// The note she started from, if any.
+        var noteID: String?
+    }
+
+    /// All that is saved, as a list. An entry this version can't read stays in it as it is.
+    private struct Saved {
+        struct Unread { let id: String?, json: Data }
+        /// The latest first.
+        var places: [Place] = []
+        var unread: [Unread] = []
+        /// It isn't a list at all. It gets a place of its own before anything is saved over it, as with the notebook.
+        var damaged: Data?
+
+        init(_ data: Data?) {
+            guard let data else { return }
+            guard let list = try? JSONSerialization.jsonObject(with: data) as? [Any] else { damaged = data; return }
+            for entry in list {
+                guard let json = try? JSONSerialization.data(withJSONObject: entry, options: .fragmentsAllowed) else { continue }
+                if let place = try? JSONDecoder().decode(Place.self, from: json) { places.append(place) } else { unread.append(Unread(id: (entry as? [String: Any])?["id"] as? String, json: json)) }
+            }
+        }
+
+        mutating func remove(_ isGone: (String) -> Bool) {
+            places.removeAll { isGone($0.id) }
+            unread.removeAll { $0.id.map(isGone) ?? false }
+        }
+
+        func data() throws -> Data? {
+            let entries = try places.map { try JSONEncoder().encode($0) } + unread.map(\.json)
+            return entries.isEmpty ? nil : Data("[".utf8) + entries.joined(separator: Data(",".utf8)) + Data("]".utf8)
+        }
     }
 
     static let key = "worked.open"
     static let maximumWords = 1_000
-    /// Starts the ID of the session its answer is stored under, so never change it.
-    private static let sessionPrefix = "worked."
     private let study: StudyModel
     private let practice: PracticeModel
     private let generation: Int
-    /// The latest first. One whose question she has answered since, or that no longer ships, stays out of sight and goes with the next change.
-    private var places: [Place]
+    /// `nil` while nobody knows what is saved. Then nothing is saved over it.
+    private var saved: Saved?
     /// On screen, also once it is over.
     private(set) var exercise: WorkedMistakeExercise?
 
     init(study: StudyModel, practice: PracticeModel) {
         (self.study, self.practice, generation) = (study, practice, study.generation)
-        places = study.load(Self.key) ?? []
+        saved = read()
+        tidy()
     }
+
+    /// Nothing saved is an empty list. `nil` only if it couldn't be read.
+    private func read() -> Saved? { do { return Saved(try study.store.setting(Self.key)) } catch { return nil } }
+    private var places: [Place] { saved?.places ?? [] }
 
     fileprivate var now: StudyMoment { study.now() }
     var name: String { study.preferences.studentName }
@@ -92,36 +126,87 @@ final class WorkedMistakeShelf {
         places.contains { $0.id == mistake.id } ? "Continue where you left off" : "Find the step that goes wrong · about 3 min"
     }
 
-    /// Whether she has read the right version of one on the same idea since the note was opened, or answered its question.
+    /// Whether she has read the right version of one on the same idea since the note was opened, or answered its question there. When the
+    /// question comes back in a review, that isn't work on the note.
     func hasWorked(on entry: MixUpNotebook.Entry) -> Bool {
         guard let ideaID = entry.point.ideaID else { return false }
         let ids = Set(all.filter { $0.ideaID == ideaID }.map(\.id))
         guard !ids.isEmpty else { return false }
         func isSince(_ moment: StudyMoment) -> Bool { moment.millisecondsSince1970 >= entry.opened.millisecondsSince1970 }
-        return places.contains { ids.contains($0.id) && $0.compared.map(isSince) == true } || practice.bank.record.uses.contains { ids.contains($0.questionID) && isSince($0.used) }
+        return places.contains { ids.contains($0.id) && $0.compared.map(isSince) == true }
+            || practice.bank.record.uses.contains { ids.contains($0.questionID) && $0.optionID != nil && PracticeSession.isWorkedID($0.sessionID) && isSince($0.used) }
     }
 
     // MARK: Her place
 
     /// For its page. One that is over stays on screen when she returns to it.
-    func open(_ id: String) {
-        guard study.generation == generation, exercise?.mistake.id != id, !practice.isInTimedSection else { exercise?.run.showedAnswers(); return }
+    func open(_ id: String, for noteID: String? = nil) {
+        guard study.generation == generation, exercise?.mistake.id != id, !practice.isInTimedSection else {
+            if exercise?.mistake.id == id { exercise?.start(from: noteID) }
+            exercise?.run.showedAnswers()
+            return
+        }
         guard let mistake = fresh.first(where: { $0.id == id }) else { exercise = nil; return }
+        if saved == nil { saved = read() }
         var place = places.first { $0.id == id } ?? Place(id: id)
         // From an update with fewer steps, or an edited backup.
         if let picked = place.picked, !mistake.steps.indices.contains(picked) { (place.picked, place.step) = (nil, .find) }
         if place.picked == nil { place.step = .find }
-        exercise = WorkedMistakeExercise(mistake, place, run: QuestionRun("\(Self.sessionPrefix)\(id).\(UUID().uuidString)", [id], practice: practice), shelf: self)
+        exercise = WorkedMistakeExercise(mistake, place, run: QuestionRun(PracticeSession.newWorkedID("\(id).\(UUID().uuidString)"), [id], practice: practice), shelf: self)
+        exercise?.start(from: noteID)
     }
 
-    fileprivate func save(_ place: Place) { save([place] + places.filter { $0.id != place.id }) }
-    fileprivate func remove(_ id: String) { if places.contains(where: { $0.id == id }) { save(places.filter { $0.id != id }) } }
+    fileprivate func isSaved(_ id: String) -> Bool { places.contains { $0.id == id } }
 
-    private func save(_ new: [Place]) {
+    fileprivate func save(_ place: Place) { change { $0.places = [place] + $0.places.filter { $0.id != place.id } } }
+
+    private func change(_ edit: (inout Saved) -> Void) {
         guard study.generation == generation else { return }
-        let fresh = Set(fresh.map(\.id))
-        places = practice.isUnreadable ? new : new.filter { fresh.contains($0.id) }
-        study.save(Self.key, places.isEmpty ? nil : places)
+        guard var new = saved ?? read() else { study.saveFailed = true; return }
+        edit(&new)
+        clear(&new)
+        do {
+            try study.store.saveSettings(changes(to: new))
+            new.damaged = nil
+        } catch { study.saveFailed = true }
+        saved = new
+    }
+
+    private func changes(to new: Saved) throws -> [SettingChange] {
+        guard let damaged = new.damaged else { return [(Self.key, try new.data())] }
+        guard let free = try (1...9).map({ NotebookModel.keptKey($0, Self.key) }).first(where: { try study.store.setting($0) == nil }) else { throw CocoaError(.fileWriteUnknown) }
+        return [(free, damaged), (Self.key, try new.data())]
+    }
+
+    /// Takes out those whose question she has answered, and those that no longer ship. One that can't be read may be from a newer version
+    /// with more of them, so it goes only once it is answered.
+    private func clear(_ saved: inout Saved) {
+        guard !practice.isUnreadable, !all.isEmpty else { return }
+        let fresh = Set(fresh.map(\.id)), done = Set(all.map(\.id)).subtracting(fresh)
+        saved.places.removeAll { !fresh.contains($0.id) }
+        saved.remove(done.contains)
+    }
+
+    /// An answer and what is saved here can part ways, as in a backup that was edited. Her words never outlast the answer.
+    func tidy() {
+        guard study.generation == generation, var new = saved ?? read() else { return }
+        let count = new.places.count + new.unread.count
+        clear(&new)
+        saved = new
+        guard new.places.count + new.unread.count != count else { return }
+        // If that fails, the next launch tries again.
+        try? study.store.saveSettings(changes(to: new))
+    }
+
+    /// What is saved once this one is answered. `nil` if that isn't known.
+    fileprivate func removing(_ id: String) -> (settings: [SettingChange], then: () -> Void)? {
+        guard study.generation == generation, var new = saved else { return nil }
+        new.remove { $0 == id }
+        guard let settings = try? changes(to: new) else { return nil }
+        return (settings, { [weak self] in
+            new.damaged = nil
+            self?.saved = new
+        })
     }
 }
 
@@ -137,6 +222,17 @@ final class WorkedMistakeExercise {
 
     fileprivate init(_ mistake: WorkedMistake, _ place: WorkedMistakeShelf.Place, run: QuestionRun, shelf: WorkedMistakeShelf) {
         (self.mistake, self.place, self.run, self.shelf) = (mistake, place, run, shelf)
+        // Her words go in the same step that saves the answer, so that neither a crash nor a full iPad leaves them behind.
+        var then: (() -> Void)?
+        run.saving = { [weak self] in
+            let removal = shelf.removing(mistake.id)
+            then = removal?.then
+            return (self?.place.asked ?? self?.place.compared, removal?.settings ?? [])
+        }
+        run.onAnswer = { [weak self] in
+            then?()
+            self?.place.words = ""
+        }
     }
 
     private func change(_ edit: (inout WorkedMistakeShelf.Place) -> Void) {
@@ -153,10 +249,8 @@ final class WorkedMistakeExercise {
     var isPickRight: Bool { place.picked == mistake.wrongStep }
 
     func compare() { if place.step == .find, place.picked != nil { change { ($0.step, $0.compared) = (.compare, shelf.now) } } }
-    func askQuestion() { if place.step == .compare { change { $0.step = .question } } }
+    func askQuestion() { if place.step == .compare { change { ($0.step, $0.asked) = (.question, $0.asked ?? shelf.now) } } }
 
-    /// Her answer is saved, so nothing else has to be.
-    func answered() { if run.answer != nil { shelf.remove(mistake.id) } }
     func finish() {
         guard run.answer != nil else { return }
         _ = run.next()
@@ -168,4 +262,20 @@ final class WorkedMistakeExercise {
         isOver = true
     }
     var isHidden: Bool { run.question == nil }
+
+    // MARK: The note
+
+    /// She came to it from a note. Once it is answered, the one it was for stays. Only looking at it saves nothing yet.
+    fileprivate func start(from noteID: String?) {
+        guard let noteID, run.answer == nil, !isHidden else { return }
+        if shelf.isSaved(mistake.id) { change { $0.noteID = noteID } } else { place.noteID = noteID }
+    }
+
+    /// The note to show once it is over: the one she started from while it is still about this, or else one that the answer sorted out or
+    /// left open, or any open one on the same idea.
+    func entry(in notebook: MixUpNotebook) -> MixUpNotebook.Entry? {
+        func isTried(_ entry: MixUpNotebook.Entry) -> Bool { entry.tries.contains { $0.questionID == mistake.id } }
+        func isAbout(_ entry: MixUpNotebook.Entry) -> Bool { entry.point.ideaID == mistake.ideaID && (entry.state == .open || isTried(entry)) }
+        return place.noteID.flatMap { notebook.entry($0) }.flatMap { isAbout($0) ? $0 : nil } ?? notebook.entries.last(where: isTried) ?? notebook.entries.last(where: isAbout)
+    }
 }

@@ -15,6 +15,6 @@ For "Fix Pip's mistake": a made-up student's worked answer with one first wrong 
 - `fixed_steps` is the whole worked answer put right.
 - The app names the question's subtopic after the idea and makes its hint from the idea's mix-up. The hint only shows when the question comes back.
 - At least one source is on a site that `check_questions.py` trusts. Each says which claim it supports.
-- Answers are stored under the ID. A question that asks something else needs a new one.
+- Answers are stored under the ID. A question that asks something else needs a new one. Once released, its prompt, options, their order and the key must stay, or the reason goes in `curriculum/question_changes.json`.
 
 `python3 fixtures/check_worked_mistakes.py` checks the files. The app and DendriteCore apply the structural rules too (`WorkedMistakes.swift`).

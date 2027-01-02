@@ -12,7 +12,7 @@ from collections import Counter
 from pathlib import Path
 
 import strict_json
-from check_questions import BY_LETTER, LETTER_VERDICT, SUPPORTING, TRUSTED, fold, on, unpunctuated, usable
+from check_questions import BY_LETTER, LETTER_VERDICT, SUPPORTING, TRUSTED, change_problems, on, reasons, released, unpunctuated, usable
 
 root = Path(__file__).resolve().parents[1]
 RECORD = {"id", "topic", "idea", "problem", "steps", "wrong_step", "why", "fixed_steps", "question", "sources"}
@@ -24,12 +24,22 @@ def whole(value):
     return isinstance(value, int) and not isinstance(value, bool)
 
 
+def plain(text):
+    """To compare two texts: the same with other spaces, capitals or punctuation at the end is the same."""
+    return unpunctuated(re.sub(r"[.!?…]+\s*$", "", str(text).strip())).lower()
+
+
+def by_id(files):
+    """Their new questions, as check_questions.py compares them. Only those have answers stored under the ID."""
+    return {r["id"]: r["question"] for records in files.values() for r in records}
+
+
 def problems(syllabus, ideas, bank, files):
     """`files` maps a topic ID, taken from the file name, to its list. `ideas` holds full IDs, and `bank` the questions' prompts."""
     categories = {c["id"] for c in syllabus["categories"]}
     broad = {t["id"] for t in syllabus["topics"] if t["parent"] in categories}
     out, ids = [], Counter()
-    prompts = {fold(p).lower(): "the question bank" for p in bank}
+    prompts = {plain(p): "the question bank" for p in bank}
     for name, records in files.items():
         if name not in broad:
             out.append(f"{name}: file name must be a broad topic")
@@ -61,7 +71,7 @@ def problems(syllabus, ideas, bank, files):
                 out.append(f"{where}: needs 3 to 5 steps")
             if not whole(record["wrong_step"]) or not 1 <= record["wrong_step"] <= len(steps):
                 out.append(f"{where}: wrong_step must be one of the steps, counted from 1")
-            elif steps[record["wrong_step"] - 1] in fixed:
+            elif plain(steps[record["wrong_step"] - 1]) in map(plain, fixed):
                 out.append(f"{where}: the wrong step is still in fixed_steps")
             if not fixed:
                 out.append(f"{where}: needs fixed_steps")
@@ -85,7 +95,7 @@ def problems(syllabus, ideas, bank, files):
             elif len({s["url"] for s in sources}) != len(sources):
                 out.append(f"{where}: lists a page twice")
             for text in (record["problem"], question["prompt"]):
-                text = fold(text).lower()
+                text = plain(text)
                 if text in prompts:
                     out.append(f"{where}: same prompt as {prompts[text]}")
                 prompts[text] = record["id"]
@@ -145,6 +155,7 @@ def self_test(syllabus):
     for step in (0, 4, True, "2"):
         broken("counted from 1", lambda f, r: r.update(wrong_step=step))
     broken("still in fixed_steps", lambda f, r: r["fixed_steps"].append(r["steps"][1]))
+    broken("still in fixed_steps", lambda f, r: r["fixed_steps"].append(" 2 +  3 = 5"))
     broken("needs fixed_steps", lambda f, r: r.update(fixed_steps=[]))
     broken("needs 4 options", lambda f, r: r["question"]["options"].pop())
     for key in (4, -1, "b", True):
@@ -162,8 +173,23 @@ def self_test(syllabus):
     broken("a page twice", lambda f, r: r["sources"].append(r["sources"][0]))
     broken("same prompt as the question bank", lambda f, r: r["question"].update(prompt="in the  bank?"))
     broken("same prompt as wm.", lambda f, r: r.update(problem="what is 9 + 1 × 3?"))
+    broken("same prompt as the question bank", lambda f, r: r.update(problem="In the bank ?"))
+    broken("same prompt as wm.", lambda f, r: r.update(problem="What is  9 + 1 × 3"))
+    broken("same prompt as wm.", lambda f, r: r.update(problem=r["question"]["prompt"].replace("?", ".")))
+    assert plain("Is it −2.5?") != plain("Is it 2.5?") and plain("x′") != plain("x")
     broken("much longer", lambda f, r: r["question"]["options"].__setitem__(1, "11, because 5 × 2 comes first"), warnings)
     broken("over half have wrong step 2", lambda f, r: f[topic].extend([r] * 4), warnings)
+
+    # The files of a release: another order, key, option or prompt under the same ID would change what a stored answer meant.
+    old, first_id = by_id(good), first["id"]
+    assert change_problems(old, old, {}) == [] and change_problems({}, old, {}) == []
+    options = first["question"]["options"]
+    for change in (dict(key=0), dict(options=options[::-1]), dict(options=options[::-1], key=2), dict(options=["13", *options[1:]]), dict(prompt="What is 1 + 5 × 3?")):
+        new = copy.deepcopy(good)
+        new[topic][0]["question"].update(change)
+        assert "differ from the released" in change_problems(old, by_id(new), {})[0], change
+        assert change_problems(old, by_id(new), {first_id: "The key was wrong."}) == []
+    assert change_problems(old, by_id({topic: [dict(first, why="Times goes first."), second]}), {}) == []
     strict_json.self_test()
     print("Self-test passed: every broken file was caught")
 
@@ -180,6 +206,8 @@ if __name__ == "__main__":
     files = load("worked-mistakes")
     ideas = {f"{topic}.{idea['id']}" for f in load("ideas").values() for topic, found in f["topics"].items() for idea in found}
     found = problems(syllabus, ideas, [q["prompt"] for f in load("questions").values() for q in f["questions"]], files)
+    if not found:
+        found = change_problems(released("worked-mistakes", by_id), by_id(files), reasons(isWorked=True))
     if found:
         sys.exit("\n".join(found + [f"{len(found)} problems"]))
     for warning in warnings(files):

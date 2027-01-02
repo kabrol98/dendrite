@@ -45,8 +45,8 @@ final class Navigation {
         /// What the tutor remembers, and the question for one of those notes.
         /// `notebook` opens at a note, if it names one.
         case notebook(String? = nil), comeback(String)
-        /// The made-up student's worked answer to put right, by its ID.
-        case workedMistake(String)
+        /// The made-up student's worked answer to put right, by its ID, and the note she started it from.
+        case workedMistake(String, noteID: String? = nil)
     }
 
     struct NotebookPlace: Equatable {
@@ -167,7 +167,7 @@ final class Navigation {
         notebook.arrive(at: noteID)
     }
     func openComeback(_ entryID: String) { open(.comeback(entryID), in: destination) }
-    func open(_ mistake: WorkedMistake) { open(.workedMistake(mistake.id), in: destination) }
+    func open(_ mistake: WorkedMistake, for noteID: String? = nil) { open(.workedMistake(mistake.id, noteID: noteID), in: destination) }
 
     /// Where unfinished work goes on.
     func resume(_ work: OpenWork, gaps: GapModel, guided: GuidedLessonShelf) {

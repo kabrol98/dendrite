@@ -7,8 +7,8 @@ import Foundation
         enum Kind {
             /// The one new question that checks a mix-up.
             case check(MixUpNotebook.Entry)
-            /// The made-up student's answer with the same mix-up.
-            case workedMistake(WorkedMistake)
+            /// The made-up student's answer with the same mix-up, and the note it is for.
+            case workedMistake(WorkedMistake, noteID: String)
             case goOn(GapSession)
             case work(GapModel.Offer)
             case lesson(GuidedLesson), lessonWithChat(Lesson)
@@ -44,10 +44,10 @@ import Foundation
         switch note.source {
         case .entry(let entry):
             let check = notebook.canTry(entry) ? [Way(title: "Try a new question", detail: WeekModel.minutes(WeekPlanner.questionSeconds), kind: .check(entry), isBlocked: gaps.blocking != nil)] : []
-            return workedMistake(entry.point.ideaID) + check + lesson(note.topicID) + questions(row)
+            return workedMistake(entry.point.ideaID, note) + check + lesson(note.topicID) + questions(row)
         case .noticed(let noticed):
             switch noticed.kind {
-            case .maybe(let ideaID): return workedMistake(ideaID) + lesson(note.topicID) + questions(row)
+            case .maybe(let ideaID): return workedMistake(ideaID, note) + lesson(note.topicID) + questions(row)
             case .forgotten(let cards):
                 guard let topicID = note.topicID else { return [] }
                 return [Way(title: cards.count == 1 ? "Recall that card" : "Recall those cards", detail: TopicCatalog.items(cards.count, "card"), kind: .cards(cards, topicID))] + lesson(topicID)
@@ -67,9 +67,9 @@ import Foundation
         }
     }
 
-    private func workedMistake(_ ideaID: String?) -> [Way] {
+    private func workedMistake(_ ideaID: String?, _ note: NotebookNote) -> [Way] {
         guard let ideaID, let mistake = gaps.worked.offer(onIdea: ideaID) else { return [] }
-        return [Way(title: gaps.worked.title, detail: gaps.worked.detail(mistake), kind: .workedMistake(mistake))]
+        return [Way(title: gaps.worked.title, detail: gaps.worked.detail(mistake), kind: .workedMistake(mistake, noteID: note.id))]
     }
 
     private func lesson(_ topicID: String?) -> [Way] {
@@ -94,7 +94,7 @@ import Foundation
         guard !practice.isInTimedSection else { navigation.openTimed(); return }
         switch way.kind {
         case .check(let entry): navigation.openComeback(entry.id)
-        case .workedMistake(let mistake): navigation.open(mistake)
+        case .workedMistake(let mistake, let noteID): navigation.open(mistake, for: noteID)
         case .goOn(let session):
             gaps.clearNotice()
             navigation.continueGap(session, lesson: gaps.guided.lesson(on: session.topicID))

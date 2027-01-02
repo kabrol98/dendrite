@@ -47,6 +47,8 @@ struct StudentNameSection: View {
 struct WorkedMistakePage: View {
     let gaps: GapModel
     let mistakeID: String
+    /// The note she started from.
+    var noteID: String?
     @Environment(Navigation.self) private var navigation
     @FocusState private var isWriting: Bool
     @AccessibilityFocusState private var isAtTop: Bool
@@ -77,9 +79,9 @@ struct WorkedMistakePage: View {
                 isAtTop = true
             }
         }
-        .onAppear { shelf.open(mistakeID) }
+        .onAppear { shelf.open(mistakeID, for: noteID) }
         // A note on the same idea changes with the answer, before she reads on.
-        .onChange(of: exercise?.run.answer) { exercise?.answered(); notebook.refresh() }
+        .onChange(of: exercise?.run.answer) { notebook.refresh() }
         .task { await notebook.update() }
         .keys(keys + [.escape("Back") { navigation.back() }], shown: moment)
     }
@@ -194,17 +196,11 @@ struct WorkedMistakePage: View {
 
     // MARK: How it went
 
-    /// The note this answer was about: the one it sorted out or left open, or else an open one on the same idea.
-    private func entry(_ exercise: WorkedMistakeExercise) -> MixUpNotebook.Entry? {
-        let entries = notebook.notebook.entries
-        return entries.last { $0.tries.contains { $0.questionID == exercise.mistake.id } } ?? entries.last { $0.state == .open && $0.point.ideaID == exercise.mistake.ideaID }
-    }
-
     @ViewBuilder private func end(_ exercise: WorkedMistakeExercise) -> some View {
         Text(exercise.isHidden ? "That question is hidden" : exercise.run.isRight ? "You got it right, without help" : "This one comes back on a later day")
             .font(.display(34, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader).accessibilityFocused($isAtTop).accessibilityIdentifier("worked-result")
         if exercise.isHidden { Text("It’s left out of your results. You can bring it back from Hidden questions.") } else { Text("Thanks for helping \(shelf.name).") }
-        let entry = entry(exercise)
+        let entry = exercise.entry(in: notebook.notebook)
         if let entry {
             Text("Your note").eyebrow()
             StudyText(entry.sentence).font(.body.weight(.semibold))

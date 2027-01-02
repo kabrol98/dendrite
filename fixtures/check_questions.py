@@ -139,8 +139,8 @@ def by_id(files):
     return {q["id"]: q for f in files.values() for q in f["questions"]}
 
 
-def released():
-    """Every question that ever shipped, as the latest release with it had it."""
+def released(folder="questions", by_id=by_id):
+    """Every question that ever shipped in a folder of curriculum/, as the latest release with it had it."""
     def git(*command):
         return subprocess.run(["git", *command], cwd=root, check=True, capture_output=True).stdout
     tags = git("tag", "--list", "v*", "--sort=v:refname").decode().split()
@@ -149,9 +149,14 @@ def released():
     questions = {}
     for tag in tags:
         with tarfile.open(fileobj=io.BytesIO(git("archive", "--format=tar", tag, "curriculum"))) as archive:
-            files = {m.name: archive.extractfile(m).read() for m in archive if re.fullmatch(r"curriculum/questions/[^/]+\.json", m.name)}
+            files = {m.name: archive.extractfile(m).read() for m in archive if re.fullmatch(rf"curriculum/{folder}/[^/]+\.json", m.name)}
         questions.update(by_id({name: strict_json.parse(text) for name, text in files.items()}))
     return questions
+
+
+def reasons(isWorked=False):
+    """Why a released question changed. Those of worked mistakes, whose IDs start with `wm.`, are for check_worked_mistakes.py."""
+    return {i: r for i, r in strict_json.load(root / "curriculum/question_changes.json").items() if i.startswith("wm.") == isWorked}
 
 
 def change_problems(old, new, reasons):
@@ -249,7 +254,7 @@ if __name__ == "__main__":
     files = {p.stem: strict_json.load(p) for p in sorted((root / "curriculum/questions").glob("*.json"))}
     found = problems(syllabus, files)
     if not found:
-        found = change_problems(released(), by_id(files), strict_json.load(root / "curriculum/question_changes.json"))
+        found = change_problems(released(), by_id(files), reasons())
         print("\n".join(f"Warning: {w}" for w in warnings(files)), end="\n" if warnings(files) else "")
     if found:
         sys.exit("\n".join(found + [f"{len(found)} problems"]))

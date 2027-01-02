@@ -114,7 +114,8 @@ extension StudyIdea {
 extension QuestionBank {
     /// Worked mistakes whose question she hasn't answered, hidden or had in an exercise before.
     public func fresh(_ mistakes: [WorkedMistake]) -> [WorkedMistake] {
-        let used = Set(record.uses.lazy.filter { $0.questionID.hasPrefix(WorkedMistake.prefix) }.map(\.questionID))
+        // Also where what she did with it can't be read.
+        let used = record.unreadableUses.values.reduce(into: Set(record.uses.lazy.filter { $0.questionID.hasPrefix(WorkedMistake.prefix) }.map(\.questionID))) { $0.formUnion($1) }
         return mistakes.filter { question($0.id) != nil && !used.contains($0.id) }
     }
 }

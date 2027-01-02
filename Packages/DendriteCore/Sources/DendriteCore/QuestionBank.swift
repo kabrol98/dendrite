@@ -67,6 +67,12 @@ public struct PracticeSession: Hashable, Identifiable, Sendable {
     /// Every question answered right the first time in one of these comes back once, a week later.
     var isOnGaps: Bool { id.hasPrefix(Self.gapPrefix) }
 
+    /// Starts the ID of the session that holds the answer to a worked mistake's question. It is stored, so never change it. Such a
+    /// session starts when she first saw the question, which can be days before she answered it.
+    static let workedPrefix = "worked."
+    public static func newWorkedID(_ unique: String) -> String { workedPrefix + unique }
+    public static func isWorkedID(_ id: String) -> Bool { id.hasPrefix(workedPrefix) }
+
     /// Asks about more than one topic: the missed questions of every topic and nothing new, or a check-up.
     public var coversAllTopics: Bool { topicID == Self.allTopics || isCheckUp }
     public var isCheckUp: Bool { topicID == Self.checkUp }

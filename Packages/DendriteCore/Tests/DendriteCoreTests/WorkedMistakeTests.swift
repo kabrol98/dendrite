@@ -75,8 +75,8 @@ private let curriculum = URL(filePath: #filePath).deletingLastPathComponent().ap
 
     // MARK: In the bank
 
-    private func bank(_ uses: [QuestionUse] = [], flags: [String: StudyMoment] = [:]) throws -> QuestionBank {
-        QuestionBank(BankSnapshot(questions: [sum("1a.q.one", topic: "enzymes"), try #require(load().first).question], flags: flags, sessions: [session("s", topic: "enzymes")], uses: uses))
+    private func bank(_ uses: [QuestionUse] = [], flags: [String: StudyMoment] = [:], shown: StudyMoment? = nil) throws -> QuestionBank {
+        QuestionBank(BankSnapshot(questions: [sum("1a.q.one", topic: "enzymes"), try #require(load().first).question], flags: flags, sessions: [session("s", topic: "enzymes")] + (shown.map { [session("worked.x", topic: "enzymes", at: $0)] } ?? []), uses: uses))
     }
     private func answer(_ option: String?, _ at: StudyMoment, hinted: Bool = false, in id: String = "worked.x") -> QuestionUse {
         QuestionUse(sessionID: id, questionID: "wm.enzymes.sum", wasHinted: hinted, optionID: option, used: at)
@@ -105,6 +105,24 @@ private let curriculum = URL(filePath: #filePath).deletingLastPathComponent().ap
         #expect(try bank().fresh(mistakes) == mistakes)
         #expect(try bank([answer("a", noon(1))]).fresh(mistakes).isEmpty && bank(flags: ["wm.enzymes.sum": noon(1)]).fresh(mistakes).isEmpty)
         #expect(QuestionBank(BankSnapshot()).fresh(mistakes).isEmpty, "not in the bank")
+        var unreadable = BankSnapshot(questions: mistakes.map(\.question))
+        #expect(QuestionBank(unreadable).fresh(mistakes) == mistakes)
+        unreadable.unreadableUses = ["worked.x": ["wm.enzymes.sum"]]
+        #expect(QuestionBank(unreadable).fresh(mistakes).isEmpty, "she did something with it that can't be read")
+    }
+
+    /// Her words are removed by the same step that saves her answer.
+    @Test(arguments: StoreContractTests.Kind.allCases) func anAnswerAndSettingsAreSavedTogetherOrNotAtAll(_ kind: StoreContractTests.Kind) throws {
+        try StoreContractTests().withStore(kind) { store in
+            let words = Data("kumquat".utf8), worked = session("worked.x", topic: "enzymes")
+            try store.saveStarterQuestions([try #require(load().first).question])
+            try store.saveSetting("worked.open", words)
+            let stranger = QuestionUse(sessionID: "worked.x", questionID: "none", optionID: "b", used: noon(1))
+            #expect(throws: StudyStoreError.unknownQuestion("none")) { try store.saveSession(worked, use: stranger, hiding: nil, with: [("worked.open", nil), ("other", words)]) }
+            #expect(try store.setting("worked.open") == words && store.setting("other") == nil && store.bank().sessions.isEmpty)
+            try store.saveSession(worked, use: answer("b", noon(1)), hiding: nil, with: [("worked.open", nil), ("other", words)])
+            #expect(try store.setting("worked.open") == nil && store.setting("other") == words && store.bank().uses.map(\.optionID) == ["b"])
+        }
     }
 
     @Test func aFileThatStopsShippingKeepsItsAnswer() throws {
@@ -119,10 +137,10 @@ private let curriculum = URL(filePath: #filePath).deletingLastPathComponent().ap
 
     // MARK: Her note
 
-    private func note(openedOn day: Int, _ uses: [QuestionUse], at now: StudyMoment) throws -> MixUpNotebook.Entry {
+    private func note(openedOn day: Int, _ uses: [QuestionUse], shown: StudyMoment? = nil, at now: StudyMoment) throws -> MixUpNotebook.Entry {
         var notebook = MixUpNotebook()
         notebook.add("n", "I add first.", by: .student, on: .init(topicID: "enzymes", subtopic: "Order", ideaID: "enzymes.order"), at: noon(day))
-        notebook.update(from: try bank(uses), idea: { $0 == "wm.enzymes.sum" ? "enzymes.order" : nil }, at: now)
+        notebook.update(from: try bank(uses, shown: shown), idea: { $0 == "wm.enzymes.sum" ? "enzymes.order" : nil }, at: now)
         return try #require(notebook.entry("n"))
     }
 
@@ -133,5 +151,15 @@ private let curriculum = URL(filePath: #filePath).deletingLastPathComponent().ap
         let missed = try note(openedOn: 1, [answer("a", noon(4))], at: noon(4, 1))
         #expect(missed.state == .open && missed.tries.map(\.result) == [.missed] && missed.daysAway(at: noon(4, 1)) == 7)
         #expect(try note(openedOn: 1, [answer("b", noon(4), hinted: true)], at: noon(4, 1)).state == .open)
+    }
+
+    /// It can wait on screen or in a saved place for days, after the explanation.
+    @Test func aQuestionSheSawBeforeTheNoteWasDueDecidesNothing() throws {
+        for option in ["b", "a"] {
+            let early = try note(openedOn: 1, [answer(option, noon(4))], shown: noon(2), at: noon(4, 1))
+            #expect(early.state == .open && early.tries.isEmpty)
+        }
+        #expect(try note(openedOn: 1, [answer("b", noon(5))], shown: noon(4), at: noon(5, 1)).state == .sortedOut)
+        #expect(try note(openedOn: 3, [answer("b", noon(8))], shown: noon(1), at: noon(8, 1)).state == .open, "seen before the note was made")
     }
 }
