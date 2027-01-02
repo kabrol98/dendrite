@@ -231,6 +231,7 @@ extension StudyIdeas {
         #expect(app.models.week.plan?.days.first?.note == 60 && app.models.week.note == nil && app.models.week.suggestion?.note.state == .maybe)
         app.notebook.noSuggestionToday()
         #expect(!app.models.week.hasNote)
+        #expect(!app.notebook.chooseToday() && app.notebook.suggestion == nil, "nor does it choose again that day")
     }
 
     // MARK: Keeping it
