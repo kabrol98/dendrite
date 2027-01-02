@@ -141,11 +141,10 @@ struct WeekSuggestionRow: View {
 
     var body: some View {
         if let suggestion = week.suggestion {
-            let note = suggestion.note
             HStack(alignment: .top, spacing: 8) {
                 if suggestion.isDone {
-                    LinkRow(title: "From \(notebook.title)", detail: "Done", icon: "checkmark", color: .chosen) { navigation.openNotebook(note.id) }
-                } else if suggestion.cards.isEmpty {
+                    LinkRow(title: "From \(notebook.title)", detail: "Done", icon: "checkmark", color: .chosen) { navigation.openNotebook(suggestion.note?.id) }
+                } else if let note = suggestion.note, suggestion.cards.isEmpty {
                     HStack(alignment: .top, spacing: 15) {
                         IconTile(icon: "bookmark", color: .apricot)
                         VStack(alignment: .leading, spacing: 8) {
@@ -159,7 +158,7 @@ struct WeekSuggestionRow: View {
                         Spacer(minLength: 0)
                     }
                     .padding(.vertical, 10)
-                } else {
+                } else if let note = suggestion.note {
                     LinkRow(title: suggestion.cards.count == 1 ? "Recall a card you keep forgetting" : "Recall \(suggestion.cards.count) cards you keep forgetting", detail: "\(note.about) · From \(notebook.title)", icon: "bookmark", color: .lilac) {
                         week.openCards(suggestion.cards, on: note.topicID ?? "", navigation)
                     }

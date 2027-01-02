@@ -273,7 +273,8 @@ extension NotebookModel {
 
     /// What the app suggests today when no note of hers comes back.
     struct Suggestion {
-        let note: NotebookNote
+        /// `nil` once nothing of the note is left, because she put its last cards away.
+        let note: NotebookNote?
         let isDone: Bool
         /// The ones to recall. Empty for a guess.
         let cards: [String]
@@ -297,9 +298,12 @@ extension NotebookModel {
     var suggestion: Suggestion? {
         let now = study.now()
         guard let id = choices.today(at: now) else { return nil }
-        if let note = notes.all.first(where: { $0.id == id }) {
-            // Those of this morning: once she recalls one, it may not be among the forgotten ones any more.
-            let chosen = choices.cards(at: now), cards = chosen.filter { study.schedule?.card($0) != nil && study.schedule?.has(.known, $0) != true }, answered = Set((study.schedule?.record.reviews ?? []).filter { now.days(since: $0.moment) == 0 }.map(\.cardID))
+        // Those of this morning: once she recalls one, it may not be among the forgotten ones any more.
+        let chosen = choices.cards(at: now), note = notes.all.first { $0.id == id }
+        if let schedule = study.schedule, note != nil || !chosen.isEmpty && choices.removed[id] == nil {
+            // Recall passes over the ones she put away, so nothing waits for them.
+            let cards = chosen.filter { schedule.card($0) != nil && !schedule.has(.known, $0) && !schedule.has(.flagged, $0) }
+            let answered = Set(schedule.answers.filter { now.days(since: $0.moment) == 0 }.map(\.cardID))
             return Suggestion(note: note, isDone: !chosen.isEmpty && answered.isSuperset(of: cards), cards: cards)
         }
         // She said yes, so it is a note of hers now. After "Not me" there is nothing to show.

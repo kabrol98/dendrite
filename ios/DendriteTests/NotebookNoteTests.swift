@@ -280,15 +280,15 @@ extension StudyIdeas {
         var app = try await launch()
         try practice(app)
         #expect(app.notebook.chooseToday())
-        let first = try #require(app.notebook.suggestion).note
+        let first = try #require(app.notebook.suggestion?.note)
         #expect(first.state == .maybe && app.notebook.suggestion?.isDone == false)
         app = try await launch()
-        #expect(app.notebook.chooseToday() && app.notebook.suggestion?.note.id == first.id, "the same all day")
+        #expect(app.notebook.chooseToday() && app.notebook.suggestion?.note?.id == first.id, "the same all day")
         app.notebook.confirm(first)
         #expect(app.notebook.suggestion?.isDone == true)
         clock.advance(days: 1)
-        #expect(app.notebook.chooseToday() && app.notebook.suggestion?.note.id != first.id)
-        app.notebook.remove(try #require(app.notebook.suggestion).note)
+        #expect(app.notebook.chooseToday() && app.notebook.suggestion?.note?.id != first.id)
+        app.notebook.remove(try #require(app.notebook.suggestion?.note))
         #expect(app.notebook.suggestion == nil && !app.notebook.chooseToday(), "nothing else that day")
         // A note of hers that is due goes first.
         clock.advance(days: 3)
@@ -312,11 +312,47 @@ extension StudyIdeas {
         clock.advance(days: 1)
         #expect(app.notebook.chooseToday())
         let today = try #require(app.notebook.suggestion)
-        try #require(today.note.id == "cards:enzymes" && today.cards.count == 5)
+        try #require(today.note?.id == "cards:enzymes" && today.cards.count == 5)
         recall(today.cards.compactMap { app.study.schedule?.card($0) }, isRight: true)
         #expect(app.notebook.suggestion?.isDone == true && app.notebook.suggestion?.cards == today.cards)
         let again = try await launch()
         #expect(again.notebook.suggestion?.isDone == true)
+    }
+
+    /// Their answers are in the study history, apart from those of the other cards.
+    @Test func recallingTodaysStructuresIsEnough() async throws {
+        let app = try await launch(), topic = AminoAcidDeck.topicID, questions = try #require(app.study.deck.questions[.structure]).prefix(5)
+        func recall(isRight: Bool) { for question in questions { app.study.record(question.item.grade(isRight ? .answer(question.item.acceptedAnswers[0]) : .reveal), topicID: topic) } }
+        for _ in 0..<3 { recall(isRight: false); clock.advance(days: 1) }
+        #expect(app.notebook.chooseToday())
+        let today = try #require(app.notebook.suggestion)
+        try #require(today.note?.id == "cards:\(topic)" && today.cards.count == 5 && !today.isDone)
+        recall(isRight: true)
+        #expect(app.notebook.suggestion?.isDone == true)
+    }
+
+    /// "Looks wrong" on a card of today's. Recall passes over it, so it isn't waited for.
+    @Test func aCardShePutAwayIsNotWaitedFor() async throws {
+        let app = try await launch(), session = app.models.session
+        let cards = Array(try #require(app.study.schedule).topicCards("enzymes", .facts).filter { $0.fact?.typedItem != nil }.prefix(2))
+        for _ in 0..<3 {
+            session.start(topicID: "enzymes", cards: cards)
+            for _ in cards { session.reveal(); session.next() }
+            clock.advance(days: 1)
+        }
+        // A guess would go first.
+        app.notebook.remove(try note(app, "idea:enzymes.other"))
+        #expect(app.notebook.chooseToday())
+        #expect(Set(try #require(app.notebook.suggestion).cards) == Set(cards.map(\.id)))
+        #expect(app.study.setMark(.flagged, cards[0].id, true))
+        #expect(app.notebook.suggestion?.isDone == false && app.notebook.suggestion?.cards == [cards[1].id])
+        session.start(topicID: "enzymes", cards: [cards[1]])
+        session.reveal()
+        session.next()
+        #expect(app.notebook.suggestion?.isDone == true)
+        // With none left there is no note either, and it is still done.
+        #expect(app.study.setMark(.flagged, cards[1].id, true))
+        #expect(app.notebook.suggestion?.isDone == true && app.notebook.suggestion?.note == nil)
     }
 
     /// "Not today" on a note of hers holds for the whole day, also when the week is made again.
@@ -340,7 +376,7 @@ extension StudyIdeas {
         clock.advance(days: 1)
         app = try await launch()
         await app.models.week.update()
-        #expect(app.models.week.plan?.days.first?.note == 60 && app.models.week.note == nil && app.models.week.suggestion?.note.state == .maybe)
+        #expect(app.models.week.plan?.days.first?.note == 60 && app.models.week.note == nil && app.models.week.suggestion?.note?.state == .maybe)
         app.notebook.noSuggestionToday()
         #expect(!app.models.week.hasNote)
         #expect(!app.notebook.chooseToday() && app.notebook.suggestion == nil, "nor does it choose again that day")
