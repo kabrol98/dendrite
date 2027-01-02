@@ -152,16 +152,16 @@
       "topic": "acids_and_bases",
       "subtopic": "Accounting for added acid",
       "needs_passage": true,
-      "prompt": "Suppose that the titration at the end had found 12 mM HCO₃⁻ in the open vessel. What would this have shown about the HCl added to it?",
+      "prompt": "Suppose a repeat run started with 24 mM HCO₃⁻ in the open vessel. The lab recorded four 4.0 mM additions of HCl but measured 12 mM HCO₃⁻ at the end. How much of the recorded HCl would the net decrease in HCO₃⁻ fail to account for?",
       "options": {
-        "a": "Part of it had not reacted with HCO₃⁻",
-        "b": "All of it had reacted with HCO₃⁻",
-        "c": "Less had been added than the HCO₃⁻ used up",
-        "d": "None of it had reacted with HCO₃⁻"
+        "a": "0 mM",
+        "b": "4 mM",
+        "c": "12 mM",
+        "d": "16 mM"
       },
-      "key": "a",
+      "key": "b",
       "hint": "How much HCO₃⁻ was there at the start, and how much acid went in?",
-      "explanation": "The solution began with 24 mM HCO₃⁻ and received four portions of 4.0 mM HCl, 16 mM in all. If 12 mM HCO₃⁻ were left, only 12 mM of the acid would have reacted with it, and 4 mM would need another explanation. The value actually found was 8 mM in both vessels, which accounts for all 16 mM. That is why the group looked for the gap between the curves in the CO₂ and not in the acid.",
+      "explanation": "The recorded additions total 16 mM HCl. Each mole of H⁺ consumes one mole of HCO₃⁻ in the model. The measured decrease of 24 − 12 = 12 mM would leave 4 mM of added acid unaccounted for. The lab would need to check the measurements and assumptions. In the original run, the decrease from 24 to 8 mM accounts for all 16 mM.",
       "sources": [
         "os_chem_14_6",
         "os_chem_11_3"

@@ -201,16 +201,16 @@
       "topic": "chemical_equilibrium",
       "subtopic": "Judging the useful range of a sensor",
       "needs_passage": true,
-      "prompt": "Glucose in blood is usually between about 4 and 10 mM. What does Figure 1 suggest about how this boronic acid would respond in that range at pH 7.4?",
+      "prompt": "At pH 7.4, what does Figure 1 suggest about the fraction of this boronic acid bound to glucose over the range 4–10 mM glucose?",
       "options": {
-        "a": "Strongly, because its bound share would pass from under 20% to over 80%",
-        "b": "Strongly, because about half of it would be bound",
-        "c": "Weakly, because more than 95% of it would be bound throughout",
-        "d": "Weakly, because less than 5% of it would be bound"
+        "a": "It rises from below 20% to above 80%",
+        "b": "It stays near 50%",
+        "c": "It stays above 95%",
+        "d": "It stays below 5%"
       },
       "key": "d",
       "hint": "Check which line you are reading before you judge the height.",
-      "explanation": "The glucose line is at 2.4% bound at 5 mM and 4.8% at 10 mM. Hardly any of the boronic acid is bound in this range, so the signal would be small. Half-binding at 5 mM is read from the fructose line. Lowering the pKa, as the authors suggest, would turn more of the boronic acid into the anion at pH 7.4 and so raise the bound share at a given glucose concentration.",
+      "explanation": "Binding increases with glucose concentration. Even at 10 mM, the top of the range, only 4.8% is bound. The 50% value at 5 mM belongs to fructose. Lowering the pKa would increase the fraction of free boronic acid in the anionic form at pH 7.4. If that anion’s affinity for glucose stayed the same, the bound fraction would rise.",
       "sources": [
         "os_chem_13_3",
         "os_chem_15_3"

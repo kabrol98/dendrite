@@ -112,12 +112,12 @@
       "topic": "nernst_and_concentration_cells",
       "subtopic": "Direction and size of the potential",
       "needs_passage": true,
-      "prompt": "The demonstration with the resistor is repeated with 300 mM chloride in the sample compartment. Compared with the first demonstration, how does the potential between the wires start out?",
+      "prompt": "The demonstration is repeated with 300 mM chloride in the sample compartment. Just before the resistor is connected in each run, how does the sample wire’s potential relative to the reference wire compare with that in the original 10 mM run?",
       "options": {
-        "a": "In the opposite direction, and about half as large",
-        "b": "In the same direction, and about twice as large",
-        "c": "In the opposite direction, and about twice as large",
-        "d": "In the same direction, and about half as large"
+        "a": "It has the opposite sign, and is about half as large",
+        "b": "It has the same sign, and is about twice as large",
+        "c": "It has the opposite sign, and is about twice as large",
+        "d": "It has the same sign, and is about half as large"
       },
       "key": "a",
       "hint": "Find the two starting potentials on the line, and mind the sign.",
@@ -152,7 +152,7 @@
       "topic": "nernst_and_concentration_cells",
       "subtopic": "Testing for an unwanted salt",
       "needs_passage": true,
-      "prompt": "When the laboratory tests one more sodium salt in the same way as nitrate and bromide, the reading becomes 24 mV. If the wire responds only to chloride here, how did adding the salt change the chloride concentration?",
+      "prompt": "The laboratory adds another sodium salt to the 30 mM chloride solution. The reading changes from 31 to 24 mV. Assume the calibration in Figure 1 still applies. How did the chloride concentration change?",
       "options": {
         "a": "It didn't change",
         "b": "It rose by about 10 mM",
@@ -160,7 +160,7 @@
         "d": "It fell by about 10 mM"
       },
       "key": "b",
-      "hint": "What was the reading before any salt was added, and which way does the line slope?",
+      "hint": "Which way does the line slope, and what concentration goes with the new reading?",
       "explanation": "The test solution held 30 mM chloride and read 31 mV. A reading of 24 mV is lower, and the line in Figure 1 falls as chloride rises, so there is more chloride. On the logarithmic axis, 24 mV lies a little beyond 30 mM, at about 40 mM, a rise of about 10 mM. A rise of 100 mM would bring the reading below 0 mV. The salt may have contained some sodium chloride.",
       "sources": [
         "os_chem_17_4"
