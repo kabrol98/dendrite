@@ -246,6 +246,15 @@ import UIKit
         #expect(try exercise.isOver && exercise.isHidden && note(app, id).state == .working && app.shelf.offer(onIdea: "enzymes.odd") == nil)
     }
 
+    /// As the app loads them, with the real ideas. Without this no answer could sort out a note.
+    @Test func itsQuestionHasItsIdeaInTheApp() throws {
+        let urls = try #require(Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: "ideas")), library = try #require(CardLibrary.bundled(nil))
+        let ideas = try StudyIdea.named(in: urls.map { try Data(contentsOf: $0) }).filter { $0.topicID == "enzymes" }, worked = try StarterBank.demoMistakes(ideas)
+        let loaded = GapModel.bundled(library, try StarterBank.bundled().questions, worked)
+        #expect(worked.count == 2)
+        for mistake in worked { #expect(loaded.lazy.compactMap { $0.idea(for: mistake.id) }.first?.id == mistake.ideaID) }
+    }
+
     // MARK: The name
 
     @Test func theNameFollowsTheTutorsRules() async throws {
