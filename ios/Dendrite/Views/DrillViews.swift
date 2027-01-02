@@ -60,18 +60,6 @@ struct WorkedSteps: View {
     }
 }
 
-extension EquationDeck.Step.Kind {
-    var title: String {
-        switch self {
-        case .equation: "Equation"
-        case .rearrange: "Rearranged"
-        case .convert: "Converted"
-        case .substitute: "With the numbers"
-        case .result: "Result"
-        }
-    }
-}
-
 struct EquationPrompt: View {
     let equation: EquationDeck.Equation
     var body: some View {
@@ -114,22 +102,6 @@ struct OrderPrompt: View {
             Text(pathway.name).font(.title2.weight(.semibold)).accessibilityAddTraits(.isHeader).accessibilityIdentifier("pathway-name")
         }
         .fixedSize(horizontal: false, vertical: true)
-    }
-}
-
-/// Where a dragged step belongs. Steps differ in height, so it is worked out from those.
-enum StepOrder {
-    static let spacing = 10.0
-
-    static func middle(_ index: Int, _ heights: [Double]) -> Double { heights.prefix(index).reduce(0) { $0 + $1 + spacing } + heights[index] / 2 }
-
-    /// The place for the step at `index` when its middle is at `center`. It changes places with a step once it has passed that
-    /// one's middle, and after that the two don't swap back unless it returns.
-    static func place(_ index: Int, center: Double, _ heights: [Double]) -> Int {
-        var (index, heights) = (index, heights)
-        while index + 1 < heights.count, center > middle(index + 1, heights) { heights.swapAt(index, index + 1); index += 1 }
-        while index > 0, center < middle(index - 1, heights) { heights.swapAt(index, index - 1); index -= 1 }
-        return index
     }
 }
 
@@ -250,26 +222,6 @@ struct OrderRows: View {
     private func move(_ step: PathwayDeck.Step, to index: Int, _ count: Int) {
         withAnimation(motion) { model.moveStep(step.id, to: index) }
         AccessibilityNotification.Announcement("Now step \(index + 1) of \(count)").post()
-    }
-}
-
-extension PathwayDeck.Ordering {
-    /// Places, counting from 1, whose step can change places with the next.
-    static func swaps(in steps: [PathwayDeck.Step]) -> [Int] { steps.indices.dropLast().filter { steps[$0].place == steps[$0 + 1].place }.map { $0 + 1 } }
-    var swaps: [Int] { Self.swaps(in: solution) }
-}
-
-extension PathwayDeck.Step {
-    /// How a typed order names it.
-    var shortID: String { id.split(separator: ".").last.map(String.init) ?? id }
-}
-
-extension PathwayDeck.Question {
-    /// "Which enzyme does this?"
-    var asked: String {
-        if form == .enzyme { return "Which enzyme does this?" }
-        if step.activators.isEmpty { return "What slows this down?" }
-        return step.inhibitors.isEmpty ? "What speeds this up?" : "What speeds this up, and what slows it down?"
     }
 }
 

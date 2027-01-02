@@ -205,20 +205,6 @@ private struct SectionTile: View {
     }
 }
 
-extension ExamScores {
-    /// Everything a section's chart shows, for VoiceOver.
-    func spoken(_ section: ExamSection) -> String {
-        let points = points(section)
-        guard !points.isEmpty else { return "\(section.title). No score entered." }
-        return "\(section.title). " + points.map { "\($0.exam.name), \($0.exam.day.short): \($0.score)." }.joined(separator: " ") + (change(section).map { " \($0)." } ?? "")
-    }
-}
-
-extension LocalDay {
-    /// "Jan 2"
-    var short: String { noon.formatted(.dateTime.month(.abbreviated).day()) }
-}
-
 // MARK: Today
 
 /// One line below Today's suggestion, until she opens and fills it in, or closes it.

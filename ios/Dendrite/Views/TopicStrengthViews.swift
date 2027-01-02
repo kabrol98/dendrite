@@ -2,15 +2,6 @@ import DendriteCore
 import SwiftUI
 
 extension TopicStrength {
-    var title: String {
-        switch self {
-        case .notEnough: "Not enough yet"
-        case .needsWork: "Needs work"
-        case .gettingThere: "Getting there"
-        case .rightSoFar: "Right so far"
-        case .strong: "Strong"
-        }
-    }
     var color: Color {
         switch self {
         case .notEnough: .canvas
@@ -64,11 +55,7 @@ struct TopicStrengthCard: View {
         }
     }
 
-    static func empty(_ overview: TopicStrengthModel.Overview) -> String {
-        if overview.waiting > 0 { return "\(overview.waiting) \(overview.waiting == 1 ? "topic" : "topics") to work on, with nothing to practice right now. See all topics for details." }
-        if overview.labeled.isEmpty { return "Nothing yet. A topic gets a label after \(TopicStrengths.minimumAnswers) answers without help." }
-        return "Nothing stands out right now."
-    }
+    static func empty(_ overview: TopicStrengthModel.Overview) -> String { overview.emptyNote }
 
     private func fact(_ title: String, _ tally: Tally, _ unit: String = "") -> some View {
         HStack(alignment: .firstTextBaseline) {
