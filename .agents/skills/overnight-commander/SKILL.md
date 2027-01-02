@@ -13,7 +13,7 @@ Confirm these gates in one tight pass before kicking off the run:
 2. **Disk & machine headroom:** Check `df -h /`. Keep at least **20 GB free** before starting (run `scripts/prune-worktrees.sh --apply` if stale merged worktrees or `DerivedData` eat space). Keep the Mac awake (`caffeinate -dimsu`) if local builds or TestFlight uploads will run.
 3. **Headless upload readiness:** Check whether `ios/AppStoreConnect.local.env` and the `.p8` API key exist so `scripts/upload-testflight.sh` works even if macOS locks the screen. If only GUI Keychain upload is available, warn the user before they leave.
 4. **Scope ambitiously:** Previous overnight runs shipped far more than initial conservative estimates. Plan a prioritized backlog big enough to keep parallel lanes busy for the entire window, with clear cut-lines so whatever lands is clean and releasable.
-5. **Align on build & release policy:** Ship one cohesive staging/main train unless the user explicitly asks for multiple separate prototype builds (e.g. A/B/C). Block pushing to Deeya's TestFlight group only on real risks (bugs, regressions, data-loss risks, unfinished features) that need Karan's staging verification first.
+5. **Align on build & release policy:** Ship one cohesive staging/main train unless the user explicitly asks for multiple separate prototype builds (e.g. A/B/C). Block pushing to the student's TestFlight group only on real risks (bugs, regressions, data-loss risks, unfinished features) that need the owner's staging verification first.
 
 ## Concurrency & Delegation Discipline
 
@@ -38,5 +38,5 @@ Before disabling the schedule, deliver a concise rundown containing:
 
 - Merged PRs and current build/TestFlight status (distinguishing macOS unit tests, simulator tests, fake provider, and live provider).
 - What was *not* tested (physical iPad, Apple Pencil, VoiceOver, etc.) and any known bugs.
-- A short UI/UX playtest checklist for Karan (focus on flow, layout, and behavior—rely on dual-model verification for MCAT science accuracy).
+- A short UI/UX playtest checklist for the owner (focus on flow, layout, and behavior—rely on dual-model verification for MCAT science accuracy).
 - The smallest next decision needed from the user.
