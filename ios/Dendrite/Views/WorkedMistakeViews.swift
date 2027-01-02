@@ -5,13 +5,11 @@ import SwiftUI
 struct WorkedMistakeRow: View {
     let shelf: WorkedMistakeShelf
     let topicID: String
-    /// To scroll to.
-    static let id = "worked-mistake-row"
     @Environment(Navigation.self) private var navigation
 
     var body: some View {
         if let mistake = shelf.offer(on: topicID) {
-            LinkRow(title: shelf.title, detail: shelf.detail(mistake), icon: "wrench.and.screwdriver", color: .mint) { navigation.open(mistake) }.id(Self.id)
+            LinkRow(title: shelf.title, detail: shelf.detail(mistake), icon: "wrench.and.screwdriver", color: .mint) { navigation.open(mistake) }.id(TopicExercise.workedMistake)
         }
     }
 }

@@ -340,7 +340,7 @@ import Testing
 
     @Test func aButtonClosesTheSheetAndOpensThePlace() throws {
         let models = try launch([one]), navigation = Navigation()
-        func open(_ place: TourFeature.Place) { navigation.sheet = .whatsNew; navigation.open(place, models.practice, mistakeTopic: { nil }) }
+        func open(_ place: TourFeature.Place) { navigation.sheet = .whatsNew; navigation.open(place, models.practice, topicWith: { _ in nil }) }
         open(.topic("circuits", .solve))
         #expect(navigation.sheet == nil && navigation.screen == .topic("circuits", .solve))
         navigation.back()

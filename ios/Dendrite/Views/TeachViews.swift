@@ -9,7 +9,7 @@ struct TeachRow: View {
 
     var body: some View {
         if let topic = shelf.offer(on: topicID) {
-            LinkRow(title: shelf.title, detail: shelf.detail(topic), icon: "person.wave.2", color: .lilac) { navigation.openTeach(topicID, shelf) }
+            LinkRow(title: shelf.title, detail: shelf.detail(topic), icon: "person.wave.2", color: .lilac) { navigation.openTeach(topicID, shelf) }.id(TopicExercise.teach)
         }
     }
 }

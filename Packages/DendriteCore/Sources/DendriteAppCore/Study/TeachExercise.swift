@@ -4,7 +4,7 @@ import Observation
 
 extension WhatsNew {
     public static let teach = WhatsNew(id: "teach", items: [
-        TourFeature(id: "teach", title: "Teach Pip", text: "Explain a topic to a made-up student who asks about what you left out, then see what you covered and what you missed. It’s on three topics in Tutor, once ChatGPT is connected.", icon: "person.wave.2", place: .tab(.tutor)),
+        TourFeature(id: "teach", title: "Teach Pip", text: "Explain a topic to a made-up student who asks about what you left out, then see what you covered and what you missed. It’s on three topics in Tutor, once ChatGPT is connected.", icon: "person.wave.2", place: .exercise(.teach)),
     ])
 }
 
@@ -106,6 +106,10 @@ public final class TeachShelf {
 
     /// `nil` if the topic has none, and then no button shows. A new one needs her ChatGPT. One she left can still show its points without.
     public func offer(on topicID: String) -> TeachTopic? { topics.first { $0.id == topicID }.flatMap { isOpen(topicID) || canReach() ? $0 : nil } }
+    /// The one she left last, or else the first of these topics that has one, or else the first of all.
+    public func offer(preferring topicIDs: [String]) -> TeachTopic? {
+        ((saved?.places.map(\.id) ?? []) + topicIDs + topics.map(\.id)).lazy.compactMap { self.offer(on: $0) }.first
+    }
     public func detail(_ topic: TeachTopic) -> String { isOpen(topic.id) ? "Continue where you left off" : "Explain this topic in your own words · about 5 min" }
 
     /// What she left can't be read right now, so nothing opens.

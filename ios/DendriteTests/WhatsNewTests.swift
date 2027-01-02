@@ -73,7 +73,7 @@ import UIKit
         let height = try with.height - page().contentSize.height
         #expect(height > 40 && height < (type == .large ? 85 : size.width < 400 ? 300 : 130), "\(height)")
 
-        let list = WhatsNewList(items: models.whatsNew.all, model: models.whatsNew, sessions: models.practice, mistakeTopic: { nil }, navigation: navigation)
+        let list = WhatsNewList(items: models.whatsNew.all, model: models.whatsNew, sessions: models.practice, topicWith: { _ in nil }, navigation: navigation)
         window.rootViewController = UIHostingController(rootView: list.dynamicTypeSize(type))
         update(window)
         #expect(try page().contentSize.width <= size.width + 1)

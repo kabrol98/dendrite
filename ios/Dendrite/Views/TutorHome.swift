@@ -130,13 +130,13 @@ struct TutorTopicPage: View {
                     .card()
                 }
             }
-            .task(id: navigation.wantsMistake) {
-                guard navigation.wantsMistake else { return }
+            .task(id: navigation.wantedExercise) {
+                guard let wanted = navigation.wantedExercise else { return }
                 // The notes come in above it, so after them.
                 await gaps.notebook.update()
                 try? await Task.sleep(for: .milliseconds(100))
-                scroll.scrollTo(WorkedMistakeRow.id)
-                navigation.wantsMistake = false
+                scroll.scrollTo(wanted)
+                navigation.wantedExercise = nil
             }
         }
         .asksWhatToShare(gaps.sharing, account)

@@ -139,6 +139,27 @@ import UIKit
         }
     }
 
+    /// From the tour or What's new, on a page where it is further down than the screen shows.
+    @Test(arguments: [CGSize(width: 820, height: 1180), CGSize(width: 1180, height: 820)], [DynamicTypeSize.large, .accessibility5])
+    func itsButtonIsInViewFromWhatsNew(_ size: CGSize, _ type: DynamicTypeSize) async throws {
+        let app = try await launch(), navigation = Navigation(), window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
+        defer { window.isHidden = true }
+        showControls()
+        app.models.finishTours()
+        window.rootViewController = UIHostingController(rootView: RootView(study: app.study, account: app.account, navigation: navigation, models: app.models).dynamicTypeSize(type))
+        window.frame = CGRect(origin: .zero, size: size)
+        window.makeKeyAndVisible()
+        window.layoutIfNeeded()
+        navigation.open(try #require(WhatsNew.teach.items.first?.place), app.models.practice) { app.models.topic(with: $0) }
+        #expect(navigation.screen == .tutorTopic("alcohols"))
+        for _ in 0..<100 where navigation.wantedExercise != nil { try await Task.sleep(for: .milliseconds(50)) }
+        #expect(navigation.wantedExercise == nil)
+        for _ in 0..<5 { window.layoutIfNeeded(); try await Task.sleep(for: .milliseconds(50)) }
+        func scrolls(_ view: UIView) -> [UIScrollView] { ((view as? UIScrollView).map { [$0] } ?? []) + view.subviews.flatMap(scrolls) }
+        let page = try #require(scrolls(window).first { $0.bounds.width > size.width * 0.9 }), button = try #require(reached(window).first { $0.isButton && $0.label.hasPrefix(app.models.gaps.teach.title) })
+        #expect(page.convert(page.bounds, to: window).insetBy(dx: -1, dy: -1).contains(button.frame), "\(button.frame)")
+    }
+
     /// The real root view in both directions. Nothing is wider than the screen.
     @Test(arguments: [CGSize(width: 820, height: 1180), CGSize(width: 1180, height: 820)], [DynamicTypeSize.large, .accessibility5])
     func itFitsTheScreen(_ size: CGSize, _ type: DynamicTypeSize) async throws {

@@ -95,8 +95,8 @@ public final class Navigation {
     public var notebookTitle = "Your tutor’s notebook"
     /// The search field takes the cursor, and turns this off.
     public var wantsSearch = false
-    /// The topic's page brings "Fix Pip's mistake" into view, and turns this off.
-    public var wantsMistake = false
+    /// The topic's page brings the button for this one into view, and then clears it.
+    public var wantedExercise: TopicExercise?
 
     /// The topic search of the tutor while it is open, otherwise Recall's.
     public func openSearch() {
@@ -204,8 +204,8 @@ public final class Navigation {
     }
 
     /// From the tour or the notes on an update. A sheet makes way for the screen.
-    /// `mistakeTopic` is asked only for that place.
-    public func open(_ place: TourFeature.Place, _ sessions: PracticeModel, mistakeTopic: () -> String?) {
+    /// `topicWith` is asked only for an exercise.
+    public func open(_ place: TourFeature.Place, _ sessions: PracticeModel, topicWith: (TopicExercise) -> String?) {
         sheet = nil
         switch place {
         case .tab(let tab): destination = tab
@@ -220,9 +220,9 @@ public final class Navigation {
         case .topic(let id, let exercise):
             destination = .recall
             openTopic(id, exercise)
-        case .workedMistake:
+        case .exercise(let exercise):
             destination = .tutor
-            if let id = mistakeTopic() { openTutorTopic(id); wantsMistake = true }
+            if let id = topicWith(exercise) { openTutorTopic(id); wantedExercise = exercise }
         case .exams: sheet = .exams
         case .share: sheet = .share
         }

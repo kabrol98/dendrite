@@ -505,6 +505,32 @@ import Testing
         #expect(app.shelf.offer(on: topic) == nil)
     }
 
+    /// What's new opens a topic that has it: the one she left, or on what she works on, or the first. Without ChatGPT, the Tutor page.
+    @Test func whatsNewLeadsToATopicThatHasIt() async throws {
+        let app = try await launch(), shelf = app.models.gaps.teach, navigation = Navigation(), place = try #require(WhatsNew.teach.items.first?.place)
+        func lead() -> Navigation.Screen? {
+            (navigation.sheet, navigation.wantedExercise) = (.whatsNew, nil)
+            navigation.open(place, app.models.practice) { app.models.topic(with: $0) }
+            #expect(navigation.sheet == nil && navigation.destination == .tutor && navigation.wantedExercise == (navigation.screen == nil ? nil : .teach))
+            return navigation.screen
+        }
+        #expect(lead() == nil, "not connected")
+        shelf.canReach = { true }
+        #expect(lead() == .tutorTopic("alcohols"), "nothing studied yet")
+        #expect(app.models.gaps.notebook.save(NoteDraft(sentence: "I mix these up.", point: .init(topicID: "enzyme_control"))))
+        #expect(lead() == .tutorTopic("enzyme_control"), "the topic of a note")
+        app.models.catalog.opened("electrochemistry")
+        app.models.catalog.opened("enzymes")
+        #expect(lead() == .tutorTopic("electrochemistry"), "the topic she opened last that has it")
+        shelf.open("alcohols")
+        try #require(shelf.exercise("alcohols")).draft = "A strong base"
+        #expect(lead() == .tutorTopic("alcohols"), "the one she left")
+        shelf.canReach = { false }
+        #expect(lead() == .tutorTopic("alcohols"), "she can still see its points")
+        try #require(shelf.exercise("alcohols")).finish(leavingOutDraft: true)
+        #expect(lead() == nil)
+    }
+
     @Test func aNoteOnTheTopicHasItLast() async throws {
         let app = try await launch(), notebook = app.models.gaps.notebook
         await notebook.update()
