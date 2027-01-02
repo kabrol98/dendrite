@@ -3,8 +3,9 @@ import Foundation
 
 /// What the tutor is told about her besides what she is working on: mix-ups from the notebook, and how her topics are going. Built only
 /// from her own notes, the app's guesses at a mix-up, the topic labels and the topic of her latest answer. Every other note the app makes,
-/// such as one from a score report, stays on the iPad. So it can't hold a score, anything about an exam, a date, a
-/// drawing or a name, and `TutorSharingTests` checks that it doesn't. Only what she wrote in a note herself is sent as it is.
+/// such as one from a score report, stays on the iPad. So the app puts no score in it, nothing about an exam, no date,
+/// no drawing and no name, and `TutorSharingTests` checks that. A note she wrote or changed is sent word for word, whatever is in it, and
+/// What your tutor gets says so.
 struct TutorMemory: Encodable, Equatable {
     struct Note: Encodable, Equatable {
         let mix_up, topic, noted: String

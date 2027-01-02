@@ -445,6 +445,18 @@ import UIKit
         }
     }
 
+    /// Her own words are never filtered, so the page has to say that they go as they are.
+    @Test func whatSheWritesInANoteIsSentAndThePageSaysSo() async throws {
+        let app = try launch(), written = "I rushed on Mock Zzalpha on Dec 8."
+        await app.gaps.notebook.update()
+        #expect(app.gaps.notebook.save(NoteDraft(sentence: written, point: .init(topicID: "enzymes"))))
+        app.gaps.sharing.agree()
+        #expect(try await ask(topicChat(app)).instructions.contains(written))
+        #expect(TutorSharingWords.memory.contains("in your own words, so anything you put in one is sent too"))
+        #expect(TutorSharingWords.never.contains("unless you write them in a note or a message yourself"))
+        #expect(topicChat(app).disclosure.contains("in your own words if you wrote them"))
+    }
+
     /// The app's own guess goes along only as a guess, and after "Not me" not at all.
     @Test func aGuessSaysThatItIsUnconfirmed() async throws {
         let study = try StudyModel(
