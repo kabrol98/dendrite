@@ -5,28 +5,32 @@ set -eu
 
 DRY_RUN=1
 CLEAN_CACHES=0
+MIN_AGE_HOURS=24
 BASE_REF="origin/main"
 
 usage() {
     cat <<'EOF'
-Usage: scripts/prune-worktrees.sh [--dry-run | --apply] [--clean-caches] [--base <ref>]
+Usage: scripts/prune-worktrees.sh [--dry-run | --apply] [--clean-caches] [--min-age-hours <N>] [--base <ref>]
 
 Audits git worktrees and sibling per-worktree ios/DerivedData directories.
 
 Options:
-  --dry-run        (default) Print what would be pruned and why, without deleting anything.
-  --apply          Delete eligible clean, merged worktrees and orphaned ios/DerivedData dirs.
-  --clean-caches   Also audit (and with --apply, delete) gitignored ios/DerivedData and
-                   Packages/DendriteCore/.build dirs inside inactive kept worktrees.
-  --base <ref>     Ref to check merge ancestry against (default: origin/main).
-  -h, --help       Show this help message.
+  --dry-run             (default) Print what would be pruned and why, without deleting anything.
+  --apply               Delete eligible clean, merged worktrees and orphaned ios/DerivedData dirs.
+  --clean-caches        Also audit (and with --apply, delete) gitignored ios/DerivedData and
+                        Packages/DendriteCore/.build dirs inside inactive kept worktrees.
+  --min-age-hours <N>   Skip any worktree created or touched within the last N hours (default: 24).
+                        Prevents pruning freshly created agent worktrees before their first edit.
+  --base <ref>          Ref to check merge ancestry against (default: origin/main).
+  -h, --help            Show this help message.
 
 Safety guarantees (always enforced):
   - Never touches the current worktree or the main checkout.
   - Never touches the 'main' branch or locked worktrees.
   - Never touches any worktree with staged, unstaged, or untracked changes.
   - Never touches any worktree whose branch/HEAD is not merged into <ref>.
-  - With --clean-caches, skips any worktree referenced by an active xcodebuild/swift process.
+  - Never touches any worktree newer than --min-age-hours (default 24h) or referenced by an active process.
+  - Do not run --apply while other agents are actively working in sibling worktrees.
   - For unregistered sibling directories, only removes ios/DerivedData build caches.
 EOF
 }
@@ -41,6 +45,14 @@ while [ "$#" -gt 0 ]; do
         ;;
     --clean-caches)
         CLEAN_CACHES=1
+        ;;
+    --min-age-hours)
+        shift
+        if [ "$#" -eq 0 ] || ! printf '%s' "$1" | grep -Eq '^[0-9]+$'; then
+            echo "Error: --min-age-hours requires a non-negative integer." >&2
+            exit 2
+        fi
+        MIN_AGE_HOURS="$1"
         ;;
     --base)
         shift
@@ -119,7 +131,39 @@ ORPHAN_DD_KB=0
 CACHE_DIR_COUNT=0
 CACHE_DIR_KB=0
 KEPT_COUNT=0
-ACTIVE_BUILD_PS="$(ps -ax -o args= 2>/dev/null | grep -E 'xcodebuild|swift-(build|test|frontend)|swiftpm-testing-helper' || true)"
+NOW_EPOCH="$(date +%s)"
+MIN_AGE_SECS=$((MIN_AGE_HOURS * 3600))
+ACTIVE_ALL_PS="$(ps -ax -o args= 2>/dev/null || true)"
+ACTIVE_BUILD_PS="$(printf '%s\n' "$ACTIVE_ALL_PS" | grep -E 'xcodebuild|swift-(build|test|frontend)|swiftpm-testing-helper' || true)"
+
+mtime_epoch() {
+    [ -e "$1" ] || { echo 0; return 0; }
+    stat -f %m "$1" 2>/dev/null || stat -c %Y "$1" 2>/dev/null || echo 0
+}
+
+is_worktree_recent() {
+    [ "$MIN_AGE_SECS" -gt 0 ] || return 1
+    wt_r="$1"
+    latest=0
+    for probe in "$wt_r" "$wt_r/.git"; do
+        t="$(mtime_epoch "$probe")"
+        [ "$t" -gt "$latest" ] && latest="$t"
+    done
+    if [ -f "$wt_r/.git" ]; then
+        gitdir="$(sed -n 's/^gitdir: //p' "$wt_r/.git" 2>/dev/null | head -n 1)"
+        if [ -n "$gitdir" ]; then
+            for probe in "$gitdir" "$gitdir/HEAD" "$gitdir/index"; do
+                t="$(mtime_epoch "$probe")"
+                [ "$t" -gt "$latest" ] && latest="$t"
+            done
+        fi
+    fi
+    [ "$latest" -gt 0 ] && [ $((NOW_EPOCH - latest)) -lt "$MIN_AGE_SECS" ]
+}
+
+is_worktree_active() {
+    printf '%s\n' "$ACTIVE_ALL_PS" | grep -Fq "$1"
+}
 
 is_worktree_building() {
     printf '%s\n' "$ACTIVE_BUILD_PS" | grep -Fq "$1"
@@ -130,8 +174,8 @@ audit_kept_caches() {
     [ "$CLEAN_CACHES" = 1 ] || return 0
     [ "$wt_c" != "$MAIN_WORKTREE" ] || return 0
     [ "$wt_c" != "$CURRENT_WORKTREE" ] || return 0
-    if is_worktree_building "$wt_c"; then
-        echo "[SKIP active build cache] $wt_c (active xcodebuild/swift process)"
+    if is_worktree_recent "$wt_c" || is_worktree_active "$wt_c" || is_worktree_building "$wt_c"; then
+        echo "[SKIP active/recent build cache] $wt_c"
         return 0
     fi
     for cache_dir in "$wt_c/ios/DerivedData" "$wt_c/Packages/DendriteCore/.build"; do
@@ -214,6 +258,13 @@ process_worktree() {
         return 0
     fi
     if [ -n "$status_out" ]; then
+        KEPT_COUNT=$((KEPT_COUNT + 1))
+        audit_kept_caches "$wt_path"
+        return 0
+    fi
+
+    # Never prune a worktree that is younger than MIN_AGE_HOURS or referenced by an active process.
+    if is_worktree_recent "$wt_path" || is_worktree_active "$wt_path"; then
         KEPT_COUNT=$((KEPT_COUNT + 1))
         audit_kept_caches "$wt_path"
         return 0

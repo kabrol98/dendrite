@@ -26,6 +26,7 @@ Audit of the first 48-hour commander thread showed high throughput (41 PRs, 317 
 - **Never bypass `ios/test.sh`:** Raw `xcodebuild test` runs without the build semaphore and parallelization width cap (`TEST_RUNNER_SWT_EXPERIMENTAL_MAXIMUM_PARALLELIZATION_WIDTH=8`) starve `@MainActor` tests and can cause 40 GB swap spikes.
 - **Keep unit tests deterministic:** Never put tight wall-clock millisecond assertions (`< 20 ms`) inside unit tests that run on loaded machines or CI VMs; put latency measurements in `ios/measure.sh`.
 - **Keep running logs bounded:** Keep `private/commander-handoff.md` as a `<200`-line current-state dashboard and archive older entries to dated files so context stays fast to load.
+- **Prune worktrees only between runs:** Never run `scripts/prune-worktrees.sh --apply` while sibling agents are working. Always keep its default `--min-age-hours 24` guard so freshly created worktrees sitting at `origin/main` before their first edit are never pruned.
 
 ## 4. SwiftUI / iPadOS Pre-Review Gate
 
