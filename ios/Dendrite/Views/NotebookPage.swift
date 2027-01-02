@@ -11,35 +11,45 @@ struct NotebookPage: View {
 
     var body: some View {
         @Bindable var navigation = navigation
-        ScrollViewReader { scroll in
-            Page {
-                PageTitle(title: notebook.title, detail: "What to come back to, and ways to work on it.")
-                if notebook.isUnreadable {
-                    VStack(alignment: .leading, spacing: 12) { NotebookUnread(notebook: notebook) }.card()
-                } else {
-                    // Each goes through her answers, so once per update.
-                    let all = notebook.notes, notes = all.in(section), overview = ways.strengths.overview
-                    if !all.isEmpty { filters(all) }
-                    NotebookRemoved(notebook: notebook)
-                    RewatchNotice(model: ways.strengths)
-                    toWorkOn(notes, all, overview, $navigation.notebook.showsMore)
-                    folded("Sorted out", "You got these right again.", notes.sortedOut, overview)
-                    folded("Older notes", "Set aside to make room for newer ones.", notes.older, overview)
-                    Button("Add a note", systemImage: "plus") { navigation.sheet = .note(NoteDraft()) }.buttonStyle(.quiet)
+        VStack(spacing: 0) {
+            ScrollViewReader { scroll in
+                Page {
+                    PageTitle(title: notebook.title, detail: "What to come back to, and ways to work on it.")
+                    if notebook.isUnreadable {
+                        VStack(alignment: .leading, spacing: 12) { NotebookUnread(notebook: notebook) }.card()
+                    } else {
+                        // Each goes through her answers, so once per update.
+                        let all = notebook.notes, notes = all.in(section), overview = ways.strengths.overview
+                        if !all.isEmpty { filters(all) }
+                        RewatchNotice(model: ways.strengths)
+                        toWorkOn(notes, all, overview, $navigation.notebook.showsMore)
+                        folded("Sorted out", "You got these right again.", notes.sortedOut, overview)
+                        folded("Older notes", "Set aside to make room for newer ones.", notes.older, overview)
+                        Button("Add a note", systemImage: "plus") { navigation.sheet = .note(NoteDraft()) }.buttonStyle(.quiet)
+                    }
+                }
+                .onAppear {
+                    notebook.removal = nil
+                    ways.strengths.appeared()
+                    if navigation.notebook.isAtNote, let id = navigation.notebook.noteID { show(id, scroll) }
+                    // From here on, whatever she opens leads back to the same place.
+                    navigation.notebook.isAtNote = true
                 }
             }
-            .onAppear {
-                notebook.removal = nil
-                ways.strengths.appeared()
-                if navigation.notebook.isAtNote, let id = navigation.notebook.noteID { show(id, scroll) }
-                // From here on, whatever she opens leads back to the same place.
-                navigation.notebook.isAtNote = true
-            }
+            // Under the page, not on it: wherever she has scrolled to, it's in view and covers nothing.
+            NotebookRemoved(notebook: notebook)
         }
         // Removing a note, or another filter, moves the next one's buttons under the finger.
         .ignoresTapsAtFirst(notebook.removal).ignoresTapsAtFirst(section).ignoresTapsAtFirst(ways.strengths.notice)
         .task { await notebook.update() }
-        .onChange(of: notebook.removal) { _, removal in if removal != nil { AccessibilityNotification.Announcement(NotebookModel.Removal.text).post() } }
+        .onChange(of: notebook.removal) { _, removal in if removal != nil { AccessibilityNotification.Announcement(Self.announcement).post() } }
+    }
+
+    /// The button she tapped is gone, and what VoiceOver says about the next one would cut this off.
+    static var announcement: AttributedString {
+        var text = AttributedString(NotebookModel.Removal.text + " Undo is below the notes.")
+        text.accessibilitySpeechAnnouncementPriority = .high
+        return text
     }
 
     /// Once the page has its size. A note past the first ten is under "More notes".
@@ -105,15 +115,22 @@ struct NotebookPage: View {
     }
 }
 
-/// "Removed", and the way to put it back.
+/// "Removed", and the way to put it back. It stays until she closes it or leaves the page.
 struct NotebookRemoved: View {
     let notebook: NotebookModel
     var body: some View {
         if notebook.removal != nil {
-            Flow {
-                Label(NotebookModel.Removal.text, systemImage: "info.circle").foregroundStyle(Color.sideChain).frame(minHeight: 44)
-                Button("Undo", systemImage: "arrow.uturn.backward") { notebook.undoRemoval() }.buttonStyle(.quiet).accessibilityLabel("Undo removing the note")
+            HStack(alignment: .top, spacing: 8) {
+                Flow {
+                    Label(NotebookModel.Removal.text, systemImage: "info.circle").foregroundStyle(Color.sideChain).frame(minHeight: 44)
+                    Button("Undo", systemImage: "arrow.uturn.backward") { notebook.undoRemoval() }.buttonStyle(.quiet).accessibilityLabel("Undo removing the note")
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                Button { notebook.removal = nil } label: { Image(systemName: "xmark").font(.body.weight(.semibold)).frame(minWidth: 48, minHeight: 48).contentShape(.rect) }
+                    .buttonStyle(.plain).hoverEffect().accessibilityLabel("Close this message")
             }
+            .frame(maxWidth: 1120).padding(.horizontal, 18).padding(.vertical, 8).frame(maxWidth: .infinity)
+            .background(Color.paper).overlay(alignment: .top) { Color.line.frame(height: 1) }
             .accessibilityElement(children: .contain).accessibilityIdentifier("note-removed")
         }
     }

@@ -130,6 +130,14 @@ struct TutorTopicPage: View {
                     .card()
                 }
             }
+            .task(id: navigation.wantsMistake) {
+                guard navigation.wantsMistake else { return }
+                // The notes come in above it, so after them.
+                await gaps.notebook.update()
+                try? await Task.sleep(for: .milliseconds(100))
+                scroll.scrollTo(WorkedMistakeRow.id)
+                navigation.wantsMistake = false
+            }
         }
         .asksWhatToShare(gaps.sharing, account)
         .onAppear { catalog.opened(chat.topicID) }

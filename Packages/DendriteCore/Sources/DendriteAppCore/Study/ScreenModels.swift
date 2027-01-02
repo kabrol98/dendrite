@@ -38,6 +38,12 @@ import Foundation
         guard let update = whatsNew.tourOfUpdate else { return }
         tour.show(update) { [whatsNew] in whatsNew.markSeen() }
     }
+    /// Where the tour and What's new lead for "Fix Pip's mistake": by what she last answered, then
+    /// the topics she opened last, then those in her notebook.
+    public var topicWithMistake: String? {
+        let last = [TutorOutlook.lastTopic(study, practice)?.id].compactMap { $0 }
+        return gaps.worked.offer(preferring: last + catalog.recents + gaps.notebook.notes.open.compactMap(\.topicID))?.topicID
+    }
     /// Answers that can't be read are still answers.
     private var hasStudied: Bool { !study.history.entries.isEmpty || study.schedule?.record.reviews.isEmpty != true || !practice.bank.record.uses.isEmpty }
     /// Restoring from the tour's first step.

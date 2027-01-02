@@ -566,6 +566,39 @@ import Testing
         #expect(try ways(again, id).isEmpty)
     }
 
+    /// What's new opens a topic that has one: the one she left, or on what she works on, or the first. Then the Tutor page, once all are done.
+    @Test func whatsNewLeadsToATopicThatHasOne() async throws {
+        let topics = ["circuits", "forces"], idea = ["id": "sums", "name": "The idea", "mix_up": "Thinks sums are larger"]
+        let named = StudyIdea.named(in: [MockProvider.json(["topics": Dictionary(uniqueKeysWithValues: topics.map { ($0, [idea]) })])])
+        let shipped = try StarterBank.demoMistakes(named), app = try await launch(shipped: shipped), navigation = Navigation()
+        let place = try #require(WhatsNew.workedMistakes.items.first?.place), first = try #require(app.shelf.offer(preferring: [])), other = try #require(shipped.first { $0.id != first.id })
+        #expect(Set(shipped.map(\.topicID)) == Set(topics))
+        func lead() -> Navigation.Screen? {
+            (navigation.sheet, navigation.wantsMistake) = (.whatsNew, false)
+            navigation.open(place, app.models.practice) { app.models.topicWithMistake }
+            #expect(navigation.sheet == nil && navigation.destination == .tutor && navigation.wantsMistake == (navigation.screen != nil))
+            return navigation.screen
+        }
+        #expect(lead() == .tutorTopic(first.topicID), "nothing studied yet")
+        #expect(app.notebook.save(NoteDraft(sentence: "I mix these up.", point: .init(topicID: other.topicID))))
+        #expect(lead() == .tutorTopic(other.topicID), "the topic of a note")
+        app.models.catalog.opened(first.topicID)
+        #expect(lead() == .tutorTopic(first.topicID), "a topic she opened goes before it")
+        app.models.catalog.opened(other.topicID)
+        app.models.catalog.opened("enzymes")
+        #expect(lead() == .tutorTopic(other.topicID), "the topic she opened last that has one")
+        navigation.back()
+        #expect(navigation.screen == nil && navigation.destination == .tutor)
+        try open(app, first.id).pick(0)
+        #expect(lead() == .tutorTopic(first.topicID), "the one she left")
+        try finish(app, first.id)
+        #expect(lead() == .tutorTopic(other.topicID))
+        try finish(app, other.id)
+        #expect(lead() == nil, "all done")
+        let without = try await launch("none", hasMistakes: false)
+        #expect(without.models.topicWithMistake == nil)
+    }
+
     /// In the notebook's tour for someone who updates, and on the card for someone new.
     @Test func theTutorialTellsOfItOnce() throws {
         let tour = try #require(Tour.notebook(WhatsNew.released.flatMap(\.forNew))), features = tour.steps.map { $0.features.filter { $0.id == "worked-mistakes" }.count }

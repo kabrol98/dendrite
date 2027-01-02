@@ -1,4 +1,4 @@
-# Handoff, 2027-01-01
+# Handoff, 2027-01-02
 
 For the agent continuing Dendrite on another Mac. This file is public: keep personal details, dates of travel, account details and signing IDs out of it. The owner will supply those in chat.
 
@@ -9,7 +9,7 @@ For the agent continuing Dendrite on another Mac. This file is public: keep pers
 | Area | State | Read |
 |---|---|---|
 | ChatGPT sign-in | Works live on the owner's iPad (Pro) and the student's iPad (Plus). | [Results](tasks/000-results.md), [contract](tasks/000-contract.md) |
-| Student app, version 0.6.1 | Today, Tutor, Recall and Progress work. The student's iPad still has 0.1.3; the owner tests newer versions through TestFlight. | [App](../ios/README.md), [design notes](design/README.md) |
+| Student app, version 0.6.3 | Today, Tutor, Recall and Progress work. The student's iPad has 0.6.1 (18). 0.6.3 (20) is built and not uploaded. | [App](../ios/README.md), [design notes](design/README.md) |
 | Core logic and storage | Used by the app; tested on macOS and in the simulator | [Package](../Packages/DendriteCore) |
 | Amino acid deck | 20 structures and 40 code cards. Fact-checked, but stays "pending human review" until the student has used it. | [Deck](../curriculum/amino_acids.json), [drawings](../curriculum/amino_acid_structures.json), [review sheet](../curriculum/amino_acids_review.md) |
 | Functional group deck | 35 groups, 27 of them core, and 15 molecules, with drawings. Two models agreed with every key without seeing it, but it stays "pending human review". In Recall: name, draw, and find the groups in a molecule. Tried in the simulator only. | [Review sheet and answer rule](../curriculum/functional_groups_review.md), [deck](../curriculum/functional_groups.json) |
@@ -29,15 +29,16 @@ For the agent continuing Dendrite on another Mac. This file is public: keep pers
 | Recall and Tutor by topic | One daily review joins facts, amino acids and functional groups. Any topic can be practiced on its own, and has its own saved tutor chat. Tried in the simulator, with the fake tutor only. | [Rules](learning.md#one-daily-review) |
 | Guided lessons | 139 lessons of 5 to 10 minutes, one for every broad topic but Functional groups, with 40 pictures. Source-checked by two models, not by a person. Tried in the simulator only. | [Rules](learning.md#guided-lessons), [format](../curriculum/lessons_guide.md) |
 | Working on a gap | Finds a weak topic, helps fix the mix-up with the tutor, a lesson or alone, then asks new questions. Tried with real ChatGPT in 160 made-up conversations, with no serious problem found, and in the simulator with the fake tutor. | [Rules](learning.md#working-on-a-gap), [tutor](tutor.md#working-on-a-gap) |
-| What the tutor remembers | A notebook in Progress. It holds mix-ups she confirmed or wrote, and what the app notices: likely mix-ups, cards she keeps forgetting, weak topics, low areas of a score report and how she takes exams. Her mix-ups come back as one new question after 3 days or more. Once she agrees, the tutor gets a short summary of it with every chat and gap session. Tried in the simulator with the fake tutor only, so how real ChatGPT uses it isn’t known. | [Rules](learning.md#what-the-tutor-remembers), [what is sent](tutor.md#what-the-tutor-is-told-about-her) |
+| What the tutor remembers | A notebook, the first card in Progress since 0.6.3. It holds mix-ups she confirmed or wrote, and what the app notices: likely mix-ups, cards she keeps forgetting, weak topics, low areas of a score report and how she takes exams. Her mix-ups come back as one new question after 3 days or more. Once she agrees, the tutor gets a short summary of it with every chat and gap session. Tried in the simulator with the fake tutor only, so how real ChatGPT uses it isn’t known. | [Rules](learning.md#what-the-tutor-remembers), [what is sent](tutor.md#what-the-tutor-is-told-about-her) |
+| Fix Pip's mistake | New in 0.6.3. Ten worked problems, each on its own topic, where a made-up student goes wrong at one step. She finds it, then answers a new question alone. On a topic's page in Tutor and on notebook notes. Offline. Tried in the simulator only. | [Rules](learning.md#fix-pips-mistake), [format](../curriculum/worked-mistakes/README.md) |
 | Teach Pip | She explains one of three topics to a made-up student, and sees which points she covered. ChatGPT only judges, in a fixed form. Tried in the simulator with the fake tutor only, so how well real ChatGPT judges isn’t known. | [Rules](learning.md#teach-pip), [tutor](tutor.md#teach-pip) |
 | Question top-ups | Off until the student turns them on. Adds source-checked questions made in three ChatGPT requests. One live run made 50 questions: every key was right, but 18 needed edits, so a person should review them first. | [Top-ups](tasks/007-question-top-ups.md), [generator](tasks/002-study-sessions.md) |
-| Feature tour | Six short steps on a new install, after an update and after a restore: settings, then what the app can do. Tried in the simulator only. | [Rules](../ios/README.md#feature-tour) |
+| Feature tour | Six short steps on a new install and after a restore: settings, then what the app can do. Someone who updates from before the notebook gets four steps on what is new, once, and not right after the six. Tried in the simulator only. | [Rules](../ios/README.md#feature-tour) |
 | Hardware keyboard | Every main flow works with keys. Tried in the simulator only, on iPadOS 27. | [Shortcuts](../ios/README.md#hardware-keyboard) |
 | What’s new | One line on Today after an update, leading to what was added. Also in Profile. Tried in the simulator only. | [Rules](../ios/README.md#whats-new) |
 | Sharing progress | The student can share a summary and a data file by hand. Nothing is sent without her tap. Tried in the simulator only. | [What’s in them](../ios/README.md#sharing-progress) |
 | Backup export and import | Saving and restoring work on an iPad. Restoring after a reinstall has only been tried in the simulator, and restoring under another bundle ID is untested. | [Stored data](../ios/README.md#stored-data) |
-| TestFlight | Uploads work; the newest is 0.6.1 (18). The student is invited and hasn't moved to it yet. [Version numbers](tasks/001-release.md#version-numbers) go up only for what reaches her. | [Task](tasks/001-release.md) |
+| TestFlight | Uploads work; the newest there is 0.6.1 (18), which the student uses. 0.6.3 (20) is built from `35f548c`, the same code as `main` at #60, and **not uploaded**. Updating to it from 0.6.1 was rehearsed on a simulator with made-up data, and no loss was found. [Version numbers](tasks/001-release.md#version-numbers) go up only for what reaches her. | [Task](tasks/001-release.md) |
 | CI | Runs the tests and an unsigned Release build on every pull request | [Workflow](../.github/workflows/tests.yml) |
 
 `ios/` is the student app. It grew out of the sign-in test app and keeps that code in `SignIn/`. `spikes/loopback/` is the earlier callback test, kept only for repeating it on another iPad.
@@ -48,7 +49,7 @@ Done on both iPads. [The results](tasks/000-results.md) list what is still unkno
 
 ## Next work
 
-1. **Move the student to TestFlight.** It installs beside the test build, so her history moves with a backup. It needs the student's iPad, which is available only for a short time.
+1. **Decide on the next upload.** 0.6.3 (20) is ready, but it was built before the fixes to what its rehearsal found: Undo in the notebook, a second tour after a restore, where What's new leads for Fix Pip's mistake, and the teaching style at a new text size. Uploading needs the owner's approval.
 2. **Test** with VoiceOver, a keyboard case and iPadOS 17.
 
 ## Decisions already made
