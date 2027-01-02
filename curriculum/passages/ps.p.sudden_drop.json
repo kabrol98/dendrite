@@ -76,58 +76,58 @@
   ],
   "questions": [
     {
-      "id": "ps.p.sudden_drop.q1",
+      "id": "ps.p.sudden_drop.q5",
       "topic": "emotion",
-      "subtopic": "Theories of emotion",
+      "subtopic": "Order of bodily changes and feeling",
       "needs_passage": true,
-      "prompt": "The researchers compared groups 1 and 3. Which theory does the difference between these two groups support most directly?",
+      "prompt": "Allow for the time that it takes to press a button. In what order did three events begin in group 1 after the drop?",
       "options": {
-        "a": "The James-Lange theory, in which bodily arousal produces the emotion",
-        "b": "Lazarus's theory, in which appraisal of an event shapes the emotion",
-        "c": "The facial feedback hypothesis, in which expression affects the emotion",
-        "d": "The Cannon-Bard theory, in which arousal and emotion occur together"
+        "a": "Brow movement, feeling of fear, rise in heart rate",
+        "b": "Rise in heart rate, brow movement, feeling of fear",
+        "c": "Brow movement, rise in heart rate, feeling of fear",
+        "d": "Feeling of fear, brow movement, rise in heart rate"
       },
-      "key": "b",
-      "hint": "Which measures were alike in the two groups, which was not, and what had they been told?",
-      "explanation": "The drop was the same, and both the rise in heart rate (22 and 21) and the timing of the brow were alike. Fear was not: 7.0 and 3.4. What differed was what the event meant to people, because group 3 knew that it was a routine test. That fits the idea that appraisal shapes emotion. If fear came from the heart alone, it should have been similar in both groups. The Cannon-Bard theory is about the timing of arousal and emotion, and doesn't say why the same drop should feel less frightening.",
+      "key": "a",
+      "hint": "Put a time next to each event, and correct the one that depended on the thumb.",
+      "explanation": "The brow moved at 0.4 seconds. The button was pressed at 1.0, and pressing takes about 0.3, so fear began at about 0.7. Heart rate began to climb only at about 2 seconds. In the James-Lange theory, bodily changes come first and the emotion follows. A faster heart came too late for that here, but the brow movement did come before the feeling.",
       "sources": [
         "os_psy_10_4"
       ]
     },
     {
-      "id": "ps.p.sudden_drop.q2",
+      "id": "ps.p.sudden_drop.q6",
       "topic": "emotion",
       "subtopic": "Evidence about arousal and emotion",
       "needs_passage": true,
-      "prompt": "One version of two-factor theory predicts that when people label an event in the same way, stronger arousal produces stronger emotion. If heart rate measures arousal, which result counts against this prediction?",
+      "prompt": "How did the responses of groups 2 and 3 differ from those of group 1?",
       "options": {
-        "a": "Fear was as strong in group 2 as it was in group 1",
-        "b": "The brow moved equally early in all three groups",
-        "c": "Fear was weaker in group 3 than it was in group 1",
-        "d": "Heart rate rose as much in group 3 as in group 1"
+        "a": "Group 2 had a smaller rise in heart rate and less fear, and so did group 3",
+        "b": "Group 2 had a smaller rise in heart rate only, and group 3 less fear only",
+        "c": "Group 2 had a smaller rise in heart rate and less fear, and group 3 less fear only",
+        "d": "Group 2 had a smaller rise in heart rate only, and group 3 a smaller rise and less fear"
       },
-      "key": "a",
-      "hint": "Find two groups that were told the same thing. Did arousal and fear differ in the same way?",
-      "explanation": "Groups 1 and 2 received no warning, so they may have interpreted the drop alike. Heart rate rose by 22 beats per minute in group 1 and only 4 in group 2, yet both groups rated fear at 7.0. Group 3 received a different message. This comparison cannot rule out a role for arousal. Heart rate still rose in group 2, and breathing and sweating were not measured.",
+      "key": "b",
+      "hint": "Compare the last two columns of Table 1, and ignore differences of 1 beat.",
+      "explanation": "In group 2, heart rate rose by only 4, not 22, but fear was 7.0 in both groups. In group 3, heart rate rose by 21, almost as much as in group 1, but fear was 3.4. So heart rate and fear came apart in both directions. What people had been told about the drop, which shapes how they appraise it, mattered more for fear than the speed of the heart. That favors Lazarus’s theory over a simple link between arousal and emotion.",
       "sources": [
         "os_psy_10_4"
       ]
     },
     {
-      "id": "ps.p.sudden_drop.q3",
+      "id": "ps.p.sudden_drop.q7",
       "topic": "emotion",
-      "subtopic": "Testing the James-Lange theory",
+      "subtopic": "How large the effects were",
       "needs_passage": true,
-      "prompt": "Someone claims that the study rules out every version of the idea that bodily changes come first and produce the feeling of fear. Which result best shows that this claim goes too far?",
+      "prompt": "By about what proportion did the compound reduce the rise in heart rate, and by about what proportion did the message reduce fear?",
       "options": {
-        "a": "The heart sped up before people reported fear",
-        "b": "Fear was reported later by people told of the drop",
-        "c": "Fear was weaker when the heart rose by less",
-        "d": "The brow moved before people reported fear"
+        "a": "By four fifths for heart rate, and by half for fear",
+        "b": "By half for heart rate, and by a quarter for fear",
+        "c": "By four fifths for heart rate, and by a quarter for fear",
+        "d": "By half for heart rate, and by four fifths for fear"
       },
-      "key": "d",
-      "hint": "Put the brow, the button and the heart in order of time.",
-      "explanation": "The brow moved at 0.4 seconds, before the button was pressed at 1.0 seconds or later. Pressing a button takes time, and if it took 0.3 seconds, as it did after a light, fear began at about 0.7 seconds. That is an estimate, but it leaves room for a change in the face to have come first and contributed to the feeling. Where its timing is known, in groups 1 and 3, the heart sped up only after the button was pressed. Fear was also as strong in group 2, where the heart rose by less.",
+      "key": "a",
+      "hint": "Divide each reduction by the value in group 1.",
+      "explanation": "The compound cut the rise in heart rate from 22 to 4, and 18 ÷ 22 is about four fifths. The message cut fear from 7.0 to 3.4, and 3.6 ÷ 7.0 is about half. So a large change in the heart’s response left the feeling as it was, while a few words about the drop changed the feeling a good deal.",
       "sources": [
         "os_psy_10_4"
       ]
@@ -136,7 +136,7 @@
       "id": "ps.p.sudden_drop.q4",
       "topic": "emotion",
       "subtopic": "Separating warning from reassurance",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "The message to group 3 did two things. It said when the drop would come, and it said that the drop was routine. Which extra group would best show which part lowered fear?",
       "options": {
         "a": "One told nothing before a drop that is twice as large",

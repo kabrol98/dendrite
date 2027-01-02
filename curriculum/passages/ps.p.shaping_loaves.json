@@ -97,41 +97,41 @@
       ]
     },
     {
-      "id": "ps.p.shaping_loaves.q2",
+      "id": "ps.p.shaping_loaves.q5",
       "topic": "observational_learning",
       "subtopic": "Judging one's own learning",
       "needs_passage": true,
-      "prompt": "How well did people who watched one of the two films alone predict their scores a week later?",
+      "prompt": "How did people who watched one of the two films without beeps do a week later, compared with the scores that they had expected?",
       "options": {
-        "a": "Both groups guessed too high, and the expert group was farther from its score",
-        "b": "Both groups guessed too low, and the beginner group was farther from its score",
-        "c": "The expert group guessed a little too high, and the beginner group far too low",
-        "d": "The expert group guessed far too high, and the beginner group a little too low"
+        "a": "The expert group was 6 points below, and the beginner group 18 points above",
+        "b": "The expert group was 6 points below, and the beginner group 2 points above",
+        "c": "The expert group was 18 points below, and the beginner group 6 points below",
+        "d": "The expert group was 18 points below, and the beginner group 6 points above"
       },
       "key": "d",
-      "hint": "Set each expected score beside the score a week later, not the score on the same day.",
-      "explanation": "People who had watched the expert expected 78 but scored 60, which is 18 points too high. People who had watched the beginner expected 62 and scored 68, which is 6 points too low. Against the scores on the same day (72 and 64), the first group looks only slightly too hopeful, but the question they answered was about a week later. Watching an easy, flawless performance went with more confidence but less lasting skill.",
+      "hint": "Use the scores from the same time that the predictions were about.",
+      "explanation": "The expert group expected 78 and scored 60 a week later, 18 points below. The beginner group expected 62 and scored 68, 6 points above. Using the scores from the same day by mistake gives 72 and 64, which are 6 below and 2 above. Watching someone do a task smoothly can make it look easier than it is.",
       "sources": [
         "os_psy_6_4"
       ]
     },
     {
-      "id": "ps.p.shaping_loaves.q3",
+      "id": "ps.p.shaping_loaves.q6",
       "topic": "observational_learning",
-      "subtopic": "Alternative explanations for a training effect",
+      "subtopic": "Attention in observational learning",
       "needs_passage": true,
-      "prompt": "The researchers want to conclude that seeing mistakes corrected is what made the beginner film useful a week later. Which fact about the study most weakens this conclusion?",
+      "prompt": "How did people who counted beeps during the expert film do, compared with people who only read instructions?",
       "options": {
-        "a": "The people who watched the beginner expected to get lower scores",
-        "b": "The people who watched the beginner were better at finding faults",
-        "c": "The beginner film spent more time on each loaf, on average",
-        "d": "The judges did not know which kind of training anyone had received"
+        "a": "Worse on loaves, but better at finding faults",
+        "b": "Better on the same day, but worse a week later",
+        "c": "Better on loaves, but worse at finding faults",
+        "d": "About the same on all three measures"
       },
-      "key": "c",
-      "hint": "Look for a second way in which the two films differed.",
-      "explanation": "The expert shaped nine loaves in 12 minutes and the beginner only five, so the films differed in pace as well as in mistakes. More time per loaf could have helped people remember, with or without mistakes, although part of that time may have gone into the corrections. A slow film of an expert would help to test this. Being better at finding faults fits the researchers' idea, and judges who don't know the training make the result more trustworthy.",
+      "key": "d",
+      "hint": "Compare the last two rows of Table 1, one column at a time.",
+      "explanation": "The two groups were within 1 point of each other throughout: 51 and 50 on the same day, 46 and 45 a week later, and 4 faults found in both. People who watched the same film without counting scored 72 and 60. Learning by watching depends on attention to the model. When attention went to the beeps, the film was worth no more than a page of instructions.",
       "sources": [
-        "os_psy_2_3"
+        "os_psy_6_4"
       ]
     },
     {

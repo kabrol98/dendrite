@@ -83,20 +83,20 @@
   ],
   "questions": [
     {
-      "id": "ps.p.switch_panel.q1",
+      "id": "ps.p.switch_panel.q5",
       "topic": "language",
       "subtopic": "Word order and meaning",
       "needs_passage": true,
-      "prompt": "Across the four forms of instruction, what best predicts how often people made errors?",
+      "prompt": "Someone who learned the language as an adult hears, “Before you press green, press white.” Going by Table 1, how likely is a wrong response?",
       "options": {
-        "a": "Whether the sentence begins with the word “before” or “after”",
-        "b": "Whether the steps are named in the order in which they must be done",
-        "c": "Whether the switch that is pressed first is named in a main clause",
-        "d": "Whether the sentence uses the word “before” or the word “after”"
+        "a": "4%",
+        "b": "8%",
+        "c": "12%",
+        "d": "30%"
       },
-      "key": "b",
-      "hint": "Sort the four forms in Table 1 into those with few errors and those with many. What does each pair share?",
-      "explanation": "The two forms with few errors name red first, and the two with many errors name blue first, while red always has to be pressed first. Each pair contains one sentence with “before” and one with “after,” and one that begins with that word and one that does not, so neither of these can be the reason. The main clause doesn't work either: red is in the main clause in one sentence of each pair.",
+      "key": "d",
+      "hint": "Which switch has to be pressed first, and which one is named first?",
+      "explanation": "White has to be pressed first, but green is named first, so the steps are heard in reverse. For people who learned the language as adults, errors on such sentences were 30%. The same word, “before,” gave only 8% when the steps were named in the order in which they had to be done. So the word alone doesn’t settle it. The figure of 12% belongs to people who had spoken the language since birth.",
       "sources": [
         "os_psy_7_2"
       ]
@@ -121,20 +121,20 @@
       ]
     },
     {
-      "id": "ps.p.switch_panel.q3",
+      "id": "ps.p.switch_panel.q6",
       "topic": "language",
       "subtopic": "Holding a sentence in mind",
       "needs_passage": true,
-      "prompt": "Taken together, what do the two new tasks in the second session suggest about errors with reversed steps?",
+      "prompt": "Among people who had spoken the language since birth, holding six digits in mind raised errors on reversed steps above their level in the first session. By how many percentage points did it do so?",
       "options": {
-        "a": "They arise when people have to remember the sentence while they reorder it",
-        "b": "They arise when people mix up the names of the switches in a sentence",
-        "c": "They arise because people are unsure what “before” and “after” mean",
-        "d": "They arise because the first part of a spoken sentence is hard to hear"
+        "a": "8",
+        "b": "13",
+        "c": "20",
+        "d": "21"
       },
-      "key": "a",
-      "hint": "How did each new task change the gap between the two kinds of instruction?",
-      "explanation": "Six extra digits doubled the errors with reversed steps (12% to 25%), and a sentence that stayed in view almost removed them (5%). Steps named in order were hardly affected. So the trouble seems to lie in holding the words while working out the order. Everyone could explain “before” and “after.” Digits would not make the recording harder to hear, and people pressed the switches that had been named, only in the wrong order.",
+      "key": "b",
+      "hint": "The level to compare with is in Table 1, in the same column and for the same form of sentence.",
+      "explanation": "Errors on reversed steps were 12% in the first session and 25% with six digits in mind, a rise of 13 points. The figure of 21 compares reversed steps with steps in order, and 20 compares the two tasks of the second session. The digits had no effect when the steps were in order, and errors nearly vanished when the sentence stayed on a screen. Reordering a sentence seems to need room in working memory, where it has to be held.",
       "sources": [
         "os_psy_8_1",
         "wiki_sentence_processing"

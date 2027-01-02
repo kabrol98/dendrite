@@ -125,59 +125,59 @@
   ],
   "questions": [
     {
-      "id": "ps.p.standing_still.q1",
+      "id": "ps.p.standing_still.q6",
       "topic": "other_senses",
       "subtopic": "Sources of balance",
       "needs_passage": true,
-      "prompt": "Which group had lost the function of the balance organs, and which had reduced feeling in the feet and ankles?",
+      "prompt": "Which description fits groups X, Y and Z, in that order?",
       "options": {
-        "a": "Group Z the balance organs, and group Y the feeling in the feet",
-        "b": "Group X the balance organs, and group Z the feeling in the feet",
-        "c": "Group Y the balance organs, and group X the feeling in the feet",
-        "d": "Group Y the balance organs, and group Z the feeling in the feet"
+        "a": "Reduced feeling in the feet, loss of the balance organs, no difficulty",
+        "b": "Loss of the balance organs, no difficulty, reduced feeling in the feet",
+        "c": "No difficulty, reduced feeling in the feet, loss of the balance organs",
+        "d": "No difficulty, loss of the balance organs, reduced feeling in the feet"
       },
       "key": "d",
-      "hint": "For each setup, list the sources of information that are left. Who does worst when only one is left?",
-      "explanation": "On foam with the eyes closed, vision is gone and signals from the feet are poor, so people must rely on the inner ear. Group Y swayed by far the most there (6.0 cm/s). With the eyes closed on the firm floor, the feet become important, and group Z did worst (2.7 cm/s). Foam also made little difference to group Z. Group X was the steadiest in all four setups, which fits people with no difficulty.",
+      "hint": "For each group, find the conditions that raised sway the most.",
+      "explanation": "Group Y managed until both vision and good signals from the feet were missing, and then its sway jumped to 6.0 cm/s. That is expected when the third source, the balance organs, doesn’t work. Group Z swayed about as much on firm floor as on foam (1.4 and 1.6 with open eyes, 2.7 and 2.8 with closed eyes). Spoiling the signals from the feet costs little if there was little feeling to spoil. Group X swayed least nearly everywhere, and no single loss upset it much.",
       "sources": [
         "os_anat_14_1",
         "os_anat_16_5"
       ]
     },
     {
-      "id": "ps.p.standing_still.q2",
+      "id": "ps.p.standing_still.q7",
       "topic": "other_senses",
       "subtopic": "Position sense",
       "needs_passage": true,
-      "prompt": "Compared with the firm floor, how did the foam affect group Z, and what best explains it?",
+      "prompt": "With closed eyes, which group’s sway changed the least between the firm floor and the foam, and what is the best explanation?",
       "options": {
-        "a": "It changed little, because it disturbs signals that group Z could hardly use",
-        "b": "It raised sway a lot, because the inner ear of group Z could not make up for it",
-        "c": "It raised sway a lot, because group Z relied on its feet more than others did",
-        "d": "It changed little, because vision made up for it in both of the foam setups"
+        "a": "Group Z, which got little help from its feet on either surface",
+        "b": "Group Y, which got little help from its feet on either surface",
+        "c": "Group X, whose balance organs made up for the loss",
+        "d": "Group Y, whose balance organs made up for the loss"
       },
       "key": "a",
-      "hint": "Compare foam with firm floor for group Z, once with the eyes open and once with them closed.",
-      "explanation": "Foam raised sway in group Z by only 0.2 cm/s with the eyes open and 0.1 cm/s with them closed. Foam works by making signals from the feet and ankles unreliable. If those signals are already weak, there is little left to lose. Vision can't be the reason, because the difference was just as small when the eyes were closed.",
+      "hint": "Subtract the two bars with closed eyes in each group.",
+      "explanation": "With closed eyes, sway rose by 0.1 cm/s in group Z (2.7 to 2.8), 1.2 in group X (1.3 to 2.5) and 4.5 in group Y (1.5 to 6.0). Foam spoils the signals from the feet and ankles, so it makes little difference to people who have little feeling there. Group X does have working balance organs, and they helped it, but its sway still nearly doubled.",
       "sources": [
         "os_anat_14_1"
       ]
     },
     {
-      "id": "ps.p.standing_still.q3",
+      "id": "ps.p.standing_still.q8",
       "topic": "perception",
       "subtopic": "Weighing the senses against each other",
       "needs_passage": true,
-      "prompt": "What do the results with the moving picture suggest about group Y?",
+      "prompt": "On the firm floor with open eyes, by how much did the moving picture raise sway in group X?",
       "options": {
-        "a": "It gave equal weight to all three of the sources",
-        "b": "It had lost position sense in the feet and ankles",
-        "c": "It gave more weight to vision than group X did",
-        "d": "It gave less weight to vision than group X did"
+        "a": "0.1 cm/s",
+        "b": "0.3 cm/s",
+        "c": "0.6 cm/s",
+        "d": "2.4 cm/s"
       },
       "key": "c",
-      "hint": "The floor was still. Which source reported movement?",
-      "explanation": "The floor was firm and still, so only vision signaled movement. Group Y swayed much more with the picture than group X did (4.0 and 1.6 cm/s), so its posture followed vision more closely. Its feet still gave useful signals: with the eyes closed on the firm floor, it swayed at only 1.5 cm/s. People who lose one source of information often come to lean more on the others.",
+      "hint": "Which bar in Figure 1 shows the same floor and the same eyes, without the picture?",
+      "explanation": "On the firm floor with open eyes, group X swayed at 1.0 cm/s in Figure 1 and at 1.6 with the moving picture, a rise of 0.6. Comparing with the bar for closed eyes gives 0.3, and comparing with the foam gives 0.1. The figure of 2.4 is the difference between groups X and Y during the picture. Nothing moved except the picture, so even in this group, vision pulled the body off balance when it disagreed with the other senses.",
       "sources": [
         "os_anat_16_5",
         "wiki_sense_of_balance"
@@ -187,7 +187,7 @@
       "id": "ps.p.standing_still.q4",
       "topic": "other_senses",
       "subtopic": "Touch as information for balance",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "How did the fingertip on the rail most likely make people steadier?",
       "options": {
         "a": "Touch and arm position told them how the body was moving",
@@ -203,20 +203,20 @@
       ]
     },
     {
-      "id": "ps.p.standing_still.q5",
+      "id": "ps.p.standing_still.q9",
       "topic": "other_senses",
       "subtopic": "Signals from the feet",
       "needs_passage": true,
-      "prompt": "Which comparison best shows that group Y could use signals from its feet when it had no vision?",
+      "prompt": "Standing on the foam with closed eyes was hard for group Y. Which single change went with the lowest sway for this group?",
       "options": {
-        "a": "Group Y with open and with closed eyes, on firm floor",
-        "b": "Group Y on firm floor and on foam, with closed eyes",
-        "c": "Groups Y and Z on foam, with closed eyes",
-        "d": "Groups X and Y on firm floor, with open eyes"
+        "a": "Touching the loose rail",
+        "b": "Opening the eyes",
+        "c": "Touching the fixed rail",
+        "d": "Standing on the firm floor"
       },
-      "key": "b",
-      "hint": "Which factors could affect sway besides signals from the feet?",
-      "explanation": "With the eyes closed, group Y swayed at 1.5 cm/s on the firm floor and 6.0 cm/s on foam. Vision was missing both times, and the only change was that foam made the signals from the feet unreliable. So those signals had been keeping the group steady. Opening and closing the eyes on one floor tests vision instead. Comparing two groups mixes in other differences between them.",
+      "key": "d",
+      "hint": "Each change alters one thing. Find the sway that went with it.",
+      "explanation": "Group Y swayed at 6.0 cm/s on foam with closed eyes. On the firm floor, still with closed eyes, sway was 1.5. With open eyes on the foam it was 1.9, and with a fingertip on the fixed rail 2.0. The loose rail didn’t help at all. So clear signals from the feet and ankles did slightly more for this group than sight or touch. Each of these sources could largely stand in for what was missing.",
       "sources": [
         "os_anat_14_1"
       ]
