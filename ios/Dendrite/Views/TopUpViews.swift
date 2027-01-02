@@ -46,8 +46,3 @@ struct GeneratedNote: View {
             .font(.footnote).foregroundStyle(Color.quiet)
     }
 }
-
-extension BankQuestion.Origin {
-    /// Follows a question's other labels. Empty for the ones that ship with the app.
-    var label: String { self == .generated ? " · Made with ChatGPT" : "" }
-}

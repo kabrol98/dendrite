@@ -392,15 +392,3 @@ struct NextExamCard: View {
         return [plan.countdown(to: next.day), total == 0 ? nil : "\(done) of \(total) goal\(total == 1 ? "" : "s") done"].compactMap { $0 }.joined(separator: " · ")
     }
 }
-
-extension LocalDay {
-    /// Noon here on this day, for date pickers.
-    var noon: Date {
-        let parts = description.split(separator: "-").compactMap { Int($0) }
-        return Calendar(identifier: .gregorian).date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2], hour: 12)) ?? .now
-    }
-    /// "Saturday"
-    var weekday: String { noon.formatted(.dateTime.weekday(.wide)) }
-    /// "Saturday, January 2"
-    var withWeekday: String { noon.formatted(.dateTime.weekday(.wide).month(.wide).day()) }
-}

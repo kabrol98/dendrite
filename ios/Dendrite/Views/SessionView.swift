@@ -165,35 +165,6 @@ private struct SessionEnd: View {
     }
 }
 
-extension RecallCard {
-    /// Names the card once it has been answered.
-    var summary: String {
-        switch kind {
-        case .fact(let card): card.prompt
-        case .aminoAcid(let question): question.summary
-        case .sideChain(let acid): "Draw \(acid.name.lowercased())"
-        case .group(let group): "\(group.name.capitalizedFirst): \(ChemicalText.typeset(group.recognize))"
-        case .groupDrawing(let group): "Draw \(group.name.lowercasedFirst)"
-        case .molecule(let molecule): "Groups in \(molecule.name.lowercasedFirst)"
-        case .equation(let equation, let form): "\(equation.name): \(form == .solve ? "a problem" : "the equation")"
-        case .pathwayOrder(let pathway): "Steps of \(pathway.name.lowercasedFirst)"
-        case .pathwayStep(let question): (question.form == .enzyme ? "Enzyme: " : "Controls: ") + (question.step.reaction ?? question.step.event)
-        }
-    }
-}
-
-private extension AminoAcidDeck.Question {
-    /// What was asked, with the first accepted answer.
-    var summary: String {
-        let answer = item.acceptedAnswers.first ?? ""
-        return switch prompt {
-        case .structure: "Structure of \(answer.lowercased())"
-        case .code(let code): "\(code): \(answer)"
-        case .name(let name): "\(name): \(answer)"
-        }
-    }
-}
-
 struct ActionButton: View {
     let action: RecallAction
 

@@ -1,0 +1,243 @@
+import DendriteCore
+import DendriteStoreSQLite
+import Foundation
+import Testing
+@testable import DendriteAppCore
+
+/// Who sees the notes on an update, and where they lead. Real database files, each test in its own folder.
+@MainActor final class WhatsNewTests {
+    let clock = StudyClock()
+    let folder = URL.temporaryDirectory.appending(path: UUID().uuidString)
+    private let one = WhatsNew(id: "one", items: [TourFeature(id: "a", title: "A", text: "A.", icon: "leaf")])
+    private let two = WhatsNew(id: "two", items: [TourFeature(id: "b", title: "B", text: "B.", icon: "leaf")])
+
+    init() throws { try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true) }
+    deinit { try? FileManager.default.removeItem(at: folder) }
+
+    private func study(_ name: String = "study") throws -> StudyModel {
+        try StudyModel(store: SQLiteStudyStore(path: folder.appending(path: name).path(percentEncoded: false)), deck: StudyModel.bundledDeck(), starter: .demo(), now: { [clock] in clock.now })
+    }
+    /// The screens' models on the same file, as after a relaunch, with these sets in the app.
+    private func launch(_ sets: [WhatsNew], _ name: String = "study") throws -> ScreenModels { try models(study(name), sets) }
+    private func models(_ study: StudyModel, _ sets: [WhatsNew]) -> ScreenModels {
+        let models = ScreenModels(study: study, account: Harness().app())
+        models.whatsNew = WhatsNewModel(study: study, tour: models.tour, sets: sets)
+        return models
+    }
+    private func ids(_ models: ScreenModels) -> [String] { models.whatsNew.isOffered ? models.whatsNew.unseen.map(\.id) : [] }
+    /// The app before it had any notes, used and with its tour finished.
+    private func use(_ name: String = "study") throws -> StudyModel {
+        let study = try study(name), tour = TourModel(study: study) { true }
+        study.logLesson("Cell cycle")
+        tour.finish()
+        return study
+    }
+
+    // MARK: Who sees them
+
+    /// The tour leaves these out, so they come after it, in words for someone new.
+    @Test func aNewInstallSeesWhatTheTourLeavesOut() throws {
+        let first = try launch([one])
+        #expect(ids(first).isEmpty && first.tour.isShowing)
+        first.practice.study.logLesson("Cell cycle")
+        first.tour.finish()
+        #expect(ids(first) == ["a"] && first.whatsNew.isForNew)
+        let second = try launch([one])
+        #expect(ids(second) == ["a"] && second.whatsNew.isForNew, "until she opens or closes it")
+        second.whatsNew.markSeen()
+        #expect(try ids(launch([one])).isEmpty)
+        let updated = try launch([one, two])
+        #expect(ids(updated) == ["b"] && !updated.whatsNew.isForNew, "the next update's set")
+    }
+
+    @Test func closingTheAppDuringTheFirstTourChangesNothing() throws {
+        let first = try launch([one])
+        first.tour.next()
+        let second = try launch([one])
+        #expect(ids(second).isEmpty)
+        second.tour.finish()
+        #expect(ids(second) == ["a"] && second.whatsNew.isForNew)
+    }
+
+    /// News about what the tour covers means nothing to someone new.
+    @Test func someoneNewReadsOnlyWhatMakesSenseToThem() throws {
+        let models = try launch(WhatsNew.released)
+        models.tour.finish()
+        let items = models.whatsNew.unseen, toured = Set(Tour.features.steps.flatMap(\.features).map(\.id))
+        #expect(Set(items.map(\.id)).isSuperset(of: ["week", "check-up", "passages", "timed", "gaps", "drawings"]) && toured.isDisjoint(with: items.map(\.id)))
+        for item in items { #expect(!["up from", "sooner", "new in", " now "].contains { "\(item.title) \(item.text)".lowercased().contains($0) }, "\(item.id)") }
+        #expect(models.whatsNew.all.count == WhatsNew.released.flatMap(\.items).count, "Profile has everything")
+    }
+
+    /// From a version without a tour, where she only looked around or set something.
+    @Test func whoeverOpenedAnEarlierVersionIsNotNew() throws {
+        try study("set").setExamDay(clock.now.localDay.adding(days: 90))
+        _ = try study("opened")
+        for name in ["set", "opened"] {
+            let models = try launch([one], name)
+            models.tour.finish()
+            #expect(ids(models) == ["a"] && !models.whatsNew.isForNew, "\(name)")
+        }
+    }
+
+    /// Installed with the version before this one, which told her nothing.
+    @Test func anInstallOfAnEarlierVersionSeesOnlyWhatWasAddedSince() throws {
+        let study = try use()
+        study.save(WhatsNewModel.key, ["seen": [], "installed": ["one"]])
+        let models = try launch([one, two])
+        #expect(ids(models) == ["b"] && !models.whatsNew.isForNew)
+    }
+
+    @Test func anUpdateShowsThemUntilTheyAreOpenedOrClosed() throws {
+        _ = try use()
+        for _ in 0..<2 { #expect(try ids(launch([one])) == ["a"]) }
+        let models = try launch([one])
+        models.whatsNew.markSeen()
+        #expect(ids(models).isEmpty)
+        #expect(try ids(launch([one])).isEmpty)
+    }
+
+    /// From a version that had no tour.
+    @Test func theTourComesFirst() throws {
+        try study().logLesson("Cell cycle")
+        let models = try launch([one])
+        #expect(models.tour.isShowing && ids(models).isEmpty)
+        models.tour.stepAside()
+        #expect(ids(models).isEmpty, "she is looking around from the tour")
+        models.tour.comeBack()
+        models.tour.finish()
+        #expect(ids(models) == ["a"])
+        models.tour.replay()
+        #expect(ids(models).isEmpty)
+    }
+
+    @Test func skippedBuildsAreOnOnePageNewestFirst() throws {
+        _ = try use()
+        let models = try launch([one, two])
+        #expect(ids(models) == ["b", "a"])
+        models.whatsNew.markSeen()
+        #expect(try ids(launch([one, two])).isEmpty && ids(launch([two, one])).isEmpty)
+    }
+
+    // MARK: Saved values
+
+    @Test func aDamagedValueShowsThemOnceMore() throws {
+        let study = try use()
+        try study.store.saveSetting(WhatsNewModel.key, Data("not JSON".utf8))
+        let models = try launch([one])
+        #expect(ids(models) == ["a"])
+        models.whatsNew.markSeen()
+        #expect(try ids(launch([one])).isEmpty)
+    }
+
+    @Test func aSetFromANewerVersionStaysSeen() throws {
+        try use().save(WhatsNewModel.key, WhatsNewRecord(seen: ["two"]))
+        try launch([one]).whatsNew.markSeen()
+        #expect(try ids(launch([one, two])).isEmpty)
+    }
+
+    @Test func erasingKeepsWhatSheHasSeen() throws {
+        let study = try use()
+        models(study, [one]).whatsNew.markSeen()
+        study.eraseEverything()
+        #expect(try ids(models(study, [one])).isEmpty && ids(launch([one])).isEmpty)
+        #expect(try ids(launch([one, two])) == ["b"])
+    }
+
+    // MARK: Restoring
+
+    private func restore(_ old: StudyModel, into study: StudyModel) async throws {
+        let model = BackupModel(study: old, folder: folder.appending(path: "work"))
+        await model.prepare()
+        let file = folder.appending(path: UUID().uuidString)
+        try FileManager.default.copyItem(at: #require(model.document).url, to: file)
+        let other = BackupModel(study: study, folder: folder.appending(path: "work"))
+        await other.open(.success(file))
+        try #require(other.pending != nil, "\(other.notice ?? "")")
+        other.restore()
+    }
+
+    /// The usual move to another iPad: a new install, then the old backup.
+    @Test func anOldBackupShowsTheTourAndThenThem() async throws {
+        let old = try use("old"), before = try launch([one], "new"), study = before.practice.study
+        try await restore(old, into: study)
+        // The screens of before can't write to the restored data.
+        before.whatsNew.markSeen()
+        let after = models(study, [one])
+        #expect(after.tour.isShowing && ids(after).isEmpty)
+        after.tour.finish()
+        #expect(ids(after) == ["a"])
+    }
+
+    /// From an iPad where she was new and hadn't opened them yet.
+    @Test func aRestoredInstallIsNotNew() async throws {
+        let old = try launch([one], "old"), study = try study("new")
+        old.tour.finish()
+        #expect(ids(old) == ["a"])
+        try await restore(old.practice.study, into: study)
+        let after = models(study, [one, two])
+        after.tour.finish()
+        #expect(ids(after) == ["b"] && !after.whatsNew.isForNew)
+    }
+
+    /// Read in Profile on the new install, which came with it.
+    @Test func whatWasReadInProfileStaysReadAfterARestore() async throws {
+        let old = try use("old"), before = try launch([one], "new"), study = before.practice.study
+        before.whatsNew.markSeen()
+        #expect(ids(before).isEmpty)
+        try await restore(old, into: study)
+        let after = models(study, [one])
+        after.tour.finish()
+        #expect(ids(after).isEmpty)
+    }
+
+    @Test func restoringDoesNotRepeatWhatWasSeenOnEitherSide() async throws {
+        let old = try use("old"), new = try use("new")
+        models(old, [one]).whatsNew.markSeen()
+        models(new, [two]).whatsNew.markSeen()
+        try await restore(old, into: new)
+        let after = models(new, [one, two])
+        after.tour.finish()
+        #expect(after.whatsNew.unseen.isEmpty)
+    }
+
+    // MARK: The notes
+
+    @Test func everySetIsPlainAndHasItsOwnID() {
+        let sets = WhatsNew.released, items = sets.flatMap(\.items)
+        #expect(Set(sets.map(\.id)).count == sets.count && Set(items.map(\.id)).count == items.count)
+        for text in items.map(\.text) { #expect(text.hasSuffix(".") && text.count { ".?!".contains($0) } <= 2 && !text.contains("!"), "\(text)") }
+    }
+
+    /// What the notes say about the content, and that each topic has what its button picks.
+    @Test func theContentIsThere() throws {
+        let library = try #require(CardLibrary.bundled(nil)), syllabus = library.syllabus
+        let study = try StudyModel(
+            store: InMemoryStudyStore(), deck: StudyModel.bundledDeck(), groups: StudyModel.bundledGroups(), factCards: library,
+            equations: StudyModel.bundledEquations(syllabus), pathways: StudyModel.bundledPathways(syllabus), now: { [clock] in clock.now })
+        let schedule = try #require(study.schedule)
+        for item in WhatsNew.released.flatMap(\.items) {
+            guard case .topic(let id, let exercise) = item.place else { continue }
+            #expect(schedule.exercises(topicID: id).contains(exercise), "\(item.id)")
+            let name = try #require(syllabus.topics.first { $0.id == id }?.name)
+            if item.text.contains("This opens") { #expect(item.text.contains("This opens \(name),")) }
+        }
+        let counts = Dictionary(grouping: try StarterBank.bundled().questions, by: \.topicID).mapValues(\.count)
+        #expect(counts.values.count { (14...16).contains($0) } > counts.count * 9 / 10)
+    }
+
+    @Test func aButtonClosesTheSheetAndOpensThePlace() throws {
+        let models = try launch([one]), navigation = Navigation()
+        func open(_ place: TourFeature.Place) { navigation.sheet = .whatsNew; navigation.open(place, models.practice) }
+        open(.topic("circuits", .solve))
+        #expect(navigation.sheet == nil && navigation.screen == .topic("circuits", .solve))
+        navigation.back()
+        #expect(navigation.destination == .recall && navigation.screen == nil)
+        open(.tab(.progress))
+        #expect(navigation.sheet == nil && navigation.destination == .progress)
+        open(.week)
+        #expect(navigation.sheet == nil && navigation.screen == .week && navigation.backTitle == "Today")
+        open(.exams)
+        #expect(navigation.sheet == .exams)
+    }
+}

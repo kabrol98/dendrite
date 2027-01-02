@@ -173,29 +173,6 @@ struct GapShared: View {
     }
 }
 
-/// The words about sharing. Change them together with `GapPrompt`.
-enum GapDisclosure {
-    static let never = "scores, dates, other topics, your exam notes, drawings or the name you gave your tutor."
-    static let when = "It goes to OpenAI through your ChatGPT plan, and only after you tap Share and start."
-
-    static func rows(_ material: GapMaterial) -> [(title: String, detail: String)] {
-        [
-            ("The topic", material.topic),
-            ("What you missed on it", "\(material.count), with the answers you gave"),
-            material.examReasons.isEmpty ? nil : ("Why you missed it on a practice exam", material.examReasons.map { "“\($0)”" }.joined(separator: ", ")),
-            ("Dendrite’s own notes on this topic", material.lesson == nil ? "The checked answers and explanations" : "The checked lesson, answers and explanations"),
-            ("This conversation", "What you type here, and the style you chose for your tutor"),
-        ].compactMap { $0 }
-    }
-}
-
-/// What the sheet shows, fixed when it opens: only what was recorded as gone over.
-struct GapShown: Identifiable {
-    let material: GapMaterial
-    let request: ChatPrompt
-    let id = UUID()
-}
-
 /// Every item in full, and then the first request word for word.
 struct GapSharedSheet: View {
     let material: GapMaterial
@@ -252,9 +229,5 @@ struct GapSharedSheet: View {
     private func line(_ title: String, _ text: String) -> some View { Text("\(Text(title + ":").bold()) \(Text(verbatim: text.keepingFormulasTogether))").font(.subheadline) }
 
     /// The instructions, the messages and the form of the reply. The request adds only the model's name.
-    static func exact(_ request: ChatPrompt) -> String {
-        let messages = request.turns.map { "\($0.isStudent ? "You" : "Tutor"): \($0.text)" }
-        let form = request.format.map { ["Form of the reply (\($0.name)):\n" + String(decoding: $0.schema, as: UTF8.self)] } ?? []
-        return ([request.instructions] + messages + form).joined(separator: "\n\n")
-    }
+    static func exact(_ request: ChatPrompt) -> String { GapDisclosure.exact(request) }
 }
