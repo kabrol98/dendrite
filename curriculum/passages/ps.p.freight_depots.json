@@ -7,11 +7,6 @@
   "data": "invented",
   "sources": [
     {
-      "id": "os_psy_2_3",
-      "title": "Psychology 2e, 2.3 Analyzing Findings",
-      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
-    },
-    {
       "id": "os_soc_11_3",
       "title": "Introduction to Sociology 3e, 11.3 Prejudice, Discrimination, and Racism",
       "url": "https://openstax.org/books/introduction-sociology-3e/pages/11-3-prejudice-discrimination-and-racism"
@@ -191,41 +186,41 @@
       ]
     },
     {
-      "id": "ps.p.freight_depots.q3",
+      "id": "ps.p.freight_depots.q6",
       "topic": "spatial_inequality",
-      "subtopic": "Power over where hazards go",
+      "subtopic": "Which sites were chosen",
       "needs_passage": true,
-      "prompt": "Which explanation for the location of the depots do the planning files support best?",
+      "prompt": "Suppose that the 20 depots had been spread over the proposed sites without regard to the income of the district. About how many would have been built in high-income districts?",
       "options": {
-        "a": "Residents of low-income districts wanted depots because of the jobs",
-        "b": "Engineers judged sites in low-income districts to be more suitable",
-        "c": "Districts differed in their power to learn about a plan and oppose it",
-        "d": "Land in low-income districts cost the companies much less to buy"
+        "a": "0",
+        "b": "9",
+        "c": "10",
+        "d": "11"
       },
-      "key": "c",
-      "hint": "Cross out each explanation that the files say was equal across sites.",
-      "explanation": "Engineers rated sites equally suitable and prices were similar. Yet 0 of 20 high-income sites and 20 of 24 low-income sites were used. Residents of wealthy districts had lawyers and seats on the board. Few residents of poorer districts even knew of the plans before work began. The files give no evidence that demand for jobs drove the choice.",
+      "key": "b",
+      "hint": "What share of all the proposed sites lay in high-income districts?",
+      "explanation": "There were 44 proposed sites, and 20 of them were in high-income districts. A choice that ignored income would have put about 20 × 20 ÷ 44, or 9, of the depots there. None was built there. The engineers had rated every site as equally suitable, and land cost about the same, so neither accounts for the difference. An even split of 10 would ignore that more of the sites were in low-income districts, whose expected share is 11.",
       "sources": [
         "os_soc_20_3"
       ]
     },
     {
-      "id": "ps.p.freight_depots.q4",
-      "topic": "spatial_inequality",
-      "subtopic": "Ruling out other explanations",
+      "id": "ps.p.freight_depots.q7",
+      "topic": "health_inequality",
+      "subtopic": "Separating income from exposure",
       "needs_passage": true,
-      "prompt": "In Table 1, emergency visits for asthma were more common in depot districts than in matched ones. Which explanation other than the depots does the study leave open?",
+      "prompt": "In Table 1, compare the difference between the matched districts and all other districts with the difference between the depot and matched districts. What is true of the first difference?",
       "options": {
-        "a": "The air may have been just as polluted in the matched districts",
-        "b": "Asthma may already have been more common in the depot districts",
-        "c": "Adults in the depot districts may have been more likely to smoke",
-        "d": "The depot districts may have had lower incomes in year 8"
+        "a": "It is smaller for asthma visits but larger for fine particles",
+        "b": "It is larger for asthma visits but smaller for fine particles",
+        "c": "It is larger both for asthma visits and for fine particles",
+        "d": "It is smaller both for asthma visits and for fine particles"
       },
       "key": "b",
-      "hint": "For each explanation, look for a measurement that deals with it, and note the year in which it was made.",
-      "explanation": "Air and health were measured only in year 24, long after the depots opened in years 10 to 12. So the districts could have differed in asthma beforehand. They did not differ in income in year 8, because they had been matched on it. Smoking was equally common in both sets. The air was not equally polluted: fine particles were at 16 µg/m³ in depot districts and 11 in matched ones.",
+      "hint": "Subtract along each row, one pair of districts at a time.",
+      "explanation": "From all other districts to the matched ones, asthma visits rise by 9 (11 to 20) and particles by only 2 (9 to 11). From matched to depot districts, visits rise by 6 (20 to 26) and particles by 5 (11 to 16). So the largest step in asthma goes with a small step in particles. Other conditions that go with low income, such as poor housing, may matter a good deal for asthma, whatever the depots add.",
       "sources": [
-        "os_psy_2_3"
+        "os_soc_19_3"
       ]
     },
     {
