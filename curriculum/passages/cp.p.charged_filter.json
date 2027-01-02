@@ -120,20 +120,20 @@
       ]
     },
     {
-      "id": "cp.p.charged_filter.q2",
+      "id": "cp.p.charged_filter.q5",
       "topic": "electrostatics",
-      "subtopic": "Sign of the charge",
+      "subtopic": "Charge on fibers and on particles",
       "needs_passage": true,
-      "prompt": "What do the results for charged particles, set beside Figure 1, suggest about the fibers of an untreated mat?",
+      "prompt": "For particles 0.3 µm across, which change cut the percentage that got through by the larger factor, and how do the two factors compare?",
       "options": {
-        "a": "All are positive, and hold negative particles best",
-        "b": "All are negative, and hold positive particles best",
-        "c": "Some regions are positive and others are negative",
-        "d": "They carry no charge until charged particles arrive"
+        "a": "Charging the particles, by 16 against 5 for charging the fibers",
+        "b": "Charging the fibers, by 5 against 2 for charging the particles",
+        "c": "Charging the particles, by 5 against 2 for charging the fibers",
+        "d": "Charging the fibers, by 16 against 5 for charging the particles"
       },
-      "key": "c",
-      "hint": "What would happen to one of the two kinds of particle if every fiber had the same sign?",
-      "explanation": "The same share of positive and negative particles got through, and both did so less often than neutral ones (2%). If all fibers had one sign, they would repel particles of that sign, and more of those should have got through. Equal capture suggests that each kind of particle finds regions of the opposite sign. The effect of alcohol on neutral particles shows that the fibers were charged beforehand.",
+      "key": "d",
+      "hint": "Each change needs its own pair of results, with everything else the same.",
+      "explanation": "For neutral particles of 0.3 µm, 32% passed the mat without charge and 2% passed the charged mat, a factor of 16. With charged fibers, giving each particle one elementary charge lowered this from 2% to 0.4%, a factor of 5. The factors of 5 and 2 for the fibers belong to particles of 0.1 and 3 µm. Charged fibers can pull in neutral particles by separating the charge inside them, so the particles needn't carry a charge.",
       "sources": [
         "os_phys_18_4"
       ]
@@ -142,7 +142,7 @@
       "id": "cp.p.charged_filter.q3",
       "topic": "electrostatics",
       "subtopic": "Ruling out another cause",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "A critic says that alcohol lets more particles through because it opens wider gaps between the fibers. Which result tests this best, and what does it suggest?",
       "options": {
         "a": "The pressure drops of treated and untreated disks, which suggest that the gaps did not widen",

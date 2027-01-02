@@ -28,9 +28,12 @@ final class PassageModel: QuestionAnswering {
         let passage: Passage
         /// Every passage that fits was used before.
         let isRepeat: Bool
+        /// Set when she used the passage before an update put these in it. Only they are asked.
+        var added: [Passage.Question] = []
     }
 
-    struct Topic: Identifiable { let id, name: String; let unused, total: Int }
+    /// `added` counts new questions in passages used before.
+    struct Topic: Identifiable { let id, name: String; let unused, total, added: Int }
 
     /// `scroll` is how far down the passage is, from 0 to 1.
     private struct Place: Codable, Equatable { let session, question: String; let scroll: Double }
@@ -83,6 +86,8 @@ final class PassageModel: QuestionAnswering {
     var summary: String {
         if let openPassage { return "Continue “\(openPassage.title)”" }
         let count = unusedCount(Filter())
+        let added = addedCount(Filter())
+        if count == 0, added > 0 { return "\(added) new \(added == 1 ? "question" : "questions") in passages you’ve used" }
         return count == 0 ? "You’ve used them all. You can repeat one." : "A short study with its questions · \(count) new"
     }
 
@@ -119,6 +124,12 @@ final class PassageModel: QuestionAnswering {
         return Tally(correct: counted.count { result($0.use) == .right }, total: counted.count)
     }
     var uncounted: Int { answered.count - score.total }
+    /// Questions of this sitting that an update has withdrawn. Like hidden ones, they are left out of every result. The answers stay saved.
+    var withdrawn: [QuestionUse] {
+        guard let session, let passage else { return [] }
+        let current = Set(passage.questions.map(\.id))
+        return record.uses(in: session.id).filter { !current.contains($0.questionID) }
+    }
     /// How many come back in study sessions, and the day all of them can. One left after opening its hint does too.
     var comingBack: (count: Int, from: LocalDay)? {
         let now = study.now(), here = Set(questions.map(\.id)), days = practice.bank.reviews(at: now).filter { here.contains($0.question.id) }.map(\.daysAway)
@@ -135,16 +146,24 @@ final class PassageModel: QuestionAnswering {
 
     func unusedCount(_ filter: Filter) -> Int { record.unused(pool(filter)).count }
 
+    /// Passages used before an update put new questions in them. With a topic, only those whose new questions ask about it.
+    private func updated(_ filter: Filter) -> [(passage: Passage, new: [Passage.Question])] {
+        record.updated(pool(filter)).filter { filter.topicID == nil || $0.new.contains { $0.topicID == filter.topicID } }
+    }
+    /// How many such questions fit.
+    func addedCount(_ filter: Filter) -> Int { updated(filter).reduce(0) { $0 + $1.new.count { filter.topicID == nil || $0.topicID == filter.topicID } } }
+
     /// The topics of a section's passages, by name.
     func topics(in section: String) -> [Topic] {
         let pool = pool(Filter(section: section)), unused = Set(record.unused(pool).map(\.id))
+        let added = Dictionary(grouping: record.updated(pool).flatMap(\.new), by: \.topicID).mapValues(\.count)
         let holders = Dictionary(grouping: pool.flatMap { passage in Set(passage.questions.map(\.topicID)).map { (topic: $0, passage: passage.id) } }, by: \.topic)
-        return holders.map { id, all in Topic(id: id, name: practice.name(of: id), unused: all.count { unused.contains($0.passage) }, total: all.count) }
+        return holders.map { id, all in Topic(id: id, name: practice.name(of: id), unused: all.count { unused.contains($0.passage) }, total: all.count, added: added[id] ?? 0) }
             .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
 
     /// A passage never used comes first: for a topic the one with most questions on it, otherwise from the section used least.
-    /// When none is left, the one used longest ago.
+    /// Then the one with most questions that an update added, and only those are asked. When none is left, the one used longest ago.
     func offer(_ filter: Filter) -> Offer? {
         let pool = pool(filter), unused = record.unused(pool)
         if let topicID = filter.topicID, let best = unused.enumerated().max(by: { a, b in
@@ -156,18 +175,25 @@ final class PassageModel: QuestionAnswering {
             let section = unused.map(\.section).min { counts[$0, default: 0] < counts[$1, default: 0] }
             return unused.first { $0.section == section }.map { Offer(passage: $0, isRepeat: false) }
         }
+        if let best = updated(filter).max(by: { $0.new.count < $1.new.count }) { return Offer(passage: best.passage, isRepeat: false, added: best.new) }
         var last: [String: Int] = [:]
         for (index, use) in record.uses.enumerated() { Passage.id(ofQuestion: use.questionID).map { last[$0] = index } }
         let held = Set(record.heldQuestionIDs.compactMap(Passage.id(ofQuestion:)))
-        return pool.filter { !held.contains($0.id) }.min { last[$0.id, default: -1] < last[$1.id, default: -1] }.map { Offer(passage: $0, isRepeat: true) }
+        let used = record.usedQuestionIDs
+        return pool.filter { !held.contains($0.id) && visible($0).contains { used.contains($0.id) } }.min { last[$0.id, default: -1] < last[$1.id, default: -1] }.map { Offer(passage: $0, isRepeat: true) }
     }
 
     // MARK: Answering
 
     /// Opening a passage uses it up, answered or not, so a timed section can never show it.
     func start() {
-        guard screen == .choosing, let passage = offer(filter)?.passage else { return }
-        let new = PassageSession(id: UUID().uuidString, kind: .practice, section: passage.section, started: study.now()), uses = new.reserve([passage])
+        guard screen == .choosing, let offer = offer(filter) else { return }
+        let passage = offer.passage
+        let new = PassageSession(id: UUID().uuidString, kind: .practice, section: passage.section, started: study.now())
+        // A repeat leaves out what an update added, which would otherwise be used up while she asked for another topic.
+        let used = offer.isRepeat ? record.usedQuestionIDs : []
+        let asked = offer.isRepeat ? passage.questions.filter { used.contains($0.id) } : offer.added.isEmpty ? passage.questions : offer.added
+        let uses = new.reserve([], questionIDs: asked.map(\.id))
         guard write({ try study.store.startPassages(new, reserving: uses) }, then: { $0.save(new, uses: uses) }) else { return }
         (session, self.passage, questionID, picked, notice, scroll) = (new, passage, nil, nil, nil, 0)
         (questionID, screen) = (nextQuestion?.id, .question)
@@ -219,7 +245,8 @@ final class PassageModel: QuestionAnswering {
         showedAnswers()
         if answered.isEmpty, id == nil {
             closeResults()
-            notice = .init(text: "You didn’t answer any questions, so there are no results. The passage still counts as used.")
+            let gone = record.uses(in: ended.id).contains { $0.optionID != nil }
+            notice = .init(text: "\(gone ? "Every question you answered is hidden or no longer in the app" : "You didn’t answer any questions"), so there are no results. The passage still counts as used.")
         }
         return true
     }
@@ -351,5 +378,5 @@ extension StudyModel {
     func passage(_ id: String) -> Passage? { starter?.passages.first { $0.id == id } }
 
     /// The question bank with what was answered in passages, so a missed question comes back and counts like any other.
-    func bankSnapshot() throws -> BankSnapshot { try store.bank().including(starter?.passages ?? [], store.passages()) }
+    func bankSnapshot() throws -> BankSnapshot { try store.bank().including(starter?.passages ?? [], store.passages(), released: starter?.released ?? [:]) }
 }

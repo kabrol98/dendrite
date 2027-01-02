@@ -30,11 +30,6 @@
       "id": "wiki_misattribution_of_arousal",
       "title": "Misattribution of arousal, Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Misattribution_of_arousal"
-    },
-    {
-      "id": "os_psy_2_3",
-      "title": "Analyzing Findings, Psychology 2e",
-      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
     }
   ],
   "blocks": [
@@ -121,60 +116,60 @@
   ],
   "questions": [
     {
-      "id": "ps.p.kitchen_scraps.q1",
+      "id": "ps.p.kitchen_scraps.q6",
       "topic": "attitudes",
       "subtopic": "When attitudes predict behavior",
       "needs_passage": true,
-      "prompt": "According to the first study, in which case would knowing a new tenant's attitude help the most in predicting how much they collect?",
+      "prompt": "Which single change went with the largest rise in correlation in Table 1?",
       "options": {
-        "a": "The attitude is to the environment, and the bin is on their floor",
-        "b": "The attitude is to collecting scraps, and the bin is on their floor",
-        "c": "The attitude is to collecting scraps, and the bin is in the yard",
-        "d": "The attitude is to the environment, and the bin is in the yard"
+        "a": "From the general to the specific attitude, with a bin in the yard",
+        "b": "From a bin in the yard to one on every floor, for the specific attitude",
+        "c": "From the general to the specific attitude, with a bin on every floor",
+        "d": "From a bin in the yard to one on every floor, for the general attitude"
       },
-      "key": "b",
-      "hint": "Look for the strongest correlation. What do its row and column have in common?",
-      "explanation": "The closest match, 0.60, was for the specific attitude when a bin was on every floor. An attitude predicts an act better when it is about that very act and when little else stands in the way. A bin in the yard takes more effort, so even people in favor may not use it, and the correlation fell to 0.25. General concern for the environment predicted little in either case.",
+      "key": "c",
+      "hint": "Each change is a step along one row or down one column of the table.",
+      "explanation": "With a bin on every floor, going from concern for the environment to the attitude to collecting scraps raised the correlation from 0.15 to 0.60, by 0.45. With a bin in the yard, the same step added 0.20. Moving the bin added 0.35 for the specific attitude and 0.10 for the general one. Attitudes tend to predict behavior best when they are about that very behavior and when the behavior is easy to carry out. Here the first of these counted for a little more.",
       "sources": [
         "os_psy_12_3",
         "wiki_theory_of_planned_behavior"
       ]
     },
     {
-      "id": "ps.p.kitchen_scraps.q2",
+      "id": "ps.p.kitchen_scraps.q7",
       "topic": "attitudes",
-      "subtopic": "Dissonance and small rewards",
+      "subtopic": "Payment, choice and attitude change",
       "needs_passage": true,
-      "prompt": "Which group's rating ended up farthest from what people had expected, and what best explains it?",
+      "prompt": "In which group did people end the month with a clearly less favorable rating than they had expected to give?",
       "options": {
-        "a": "Required, large payment: they took the large sum as a sign that the task was worthwhile",
-        "b": "Required, small payment: they resented getting so little for something they had to do",
-        "c": "Free to refuse, large payment: they felt well paid for putting up with the smell",
-        "d": "Free to refuse, small payment: they lacked a strong outside reason for agreeing"
+        "a": "Required to take part, large payment",
+        "b": "Free to refuse, small payment",
+        "c": "Required to take part, small payment",
+        "d": "Free to refuse, large payment"
       },
-      "key": "d",
-      "hint": "Everyone had expected about 4. Compare each bar with that.",
-      "explanation": "People with a free choice and a small payment gave 6.1, about 2 points above what they had expected. The other groups ended within 1 point of 4. People in this group had chosen to do something unpleasant for almost nothing, and those thoughts clash, which causes discomfort. Seeing the tub more kindly reduces the clash. A large payment or a requirement is a ready reason, so it leaves less to explain. The required group with a small payment did give a lower rating, but by less than 1 point.",
+      "key": "c",
+      "hint": "Find the average rating that people expected, then compare each bar with it.",
+      "explanation": "All four groups expected a rating of about 4. People who were required to take part for a small payment gave 3.2. The large payment left both groups close to 4, at 4.0 and 4.1. People who were free to refuse and got the small payment went the other way, to 6.1. They had little outside reason for agreeing, so by dissonance theory they could ease their discomfort by liking the task more. People who have no choice don’t need such a reason.",
       "sources": [
         "os_psy_12_3",
         "wiki_forced_compliance_theory"
       ]
     },
     {
-      "id": "ps.p.kitchen_scraps.q3",
+      "id": "ps.p.kitchen_scraps.q8",
       "topic": "attitudes",
-      "subtopic": "Choice and dissonance",
+      "subtopic": "Payment, choice and attitude change",
       "needs_passage": true,
-      "prompt": "What do the groups that were required to keep a tub add to the second study?",
+      "prompt": "Consider the effect on ratings of a small payment compared with a large one. How did this effect in people who were required to keep a tub compare with the effect in people who were free to refuse?",
       "options": {
-        "a": "They show that a small payment raises ratings only if people could refuse",
-        "b": "They show that the size of the payment makes no difference to ratings at all",
-        "c": "They show that a large payment raises ratings only if people could refuse",
-        "d": "They show that a small payment raises ratings whether or not people could refuse"
+        "a": "It went in the same direction, but was larger",
+        "b": "It went in the opposite direction, and was larger",
+        "c": "It went in the opposite direction, and was smaller",
+        "d": "It went in the same direction, but was smaller"
       },
-      "key": "a",
-      "hint": "For each way of asking, compare the small payment with the large one.",
-      "explanation": "With a free choice, the small payment went with higher ratings than the large one (6.1 and 4.0). When the tub was required, the order was reversed (3.2 and 4.1). So a small payment doesn't make a smelly tub seem pleasant in itself. Someone who was required to keep a tub already has an explanation for doing so, and has little dissonance to reduce.",
+      "key": "c",
+      "hint": "Subtract the two bars within each way of asking, and keep the sign.",
+      "explanation": "Among people who were free to refuse, the small payment went with a higher rating than the large one (6.1 and 4.0), a difference of 2.1. Among those who were required, it went with a lower rating (3.2 and 4.1), a difference of 0.9 the other way. Here, being required to keep a tub gives people an outside reason for doing it, which may leave less dissonance to reduce. They may then simply like the task better when it pays better.",
       "sources": [
         "os_psy_12_3",
         "wiki_cognitive_dissonance"
@@ -201,22 +196,23 @@
       ]
     },
     {
-      "id": "ps.p.kitchen_scraps.q5",
+      "id": "ps.p.kitchen_scraps.q9",
       "topic": "attitudes",
-      "subtopic": "What a correlation does not show",
+      "subtopic": "When attitudes predict behavior",
       "needs_passage": true,
-      "prompt": "From Table 1 alone, a reader concludes that tenants with a bin on every floor collected more scraps than tenants with a bin in the yard. Why is this conclusion not justified?",
+      "prompt": "Which matched the weight of scraps more closely: concern for the environment where there was a bin on every floor, or the attitude to collecting scraps where the bin was in the yard?",
       "options": {
-        "a": "The tenants had chosen for themselves which of the two kinds of bin to have",
-        "b": "The tenants had answered the questions after the scraps had been weighed",
-        "c": "The table shows that the match was closer for tenants who had a bin in the yard",
-        "d": "The table shows how well attitudes matched weights, not how heavy the scraps were"
+        "a": "Concern for the environment, by 0.10",
+        "b": "The attitude to collecting, by 0.10",
+        "c": "Concern for the environment, by 0.20",
+        "d": "The attitude to collecting, by 0.20"
       },
-      "key": "d",
-      "hint": "What do the numbers in Table 1 measure?",
-      "explanation": "A correlation describes how closely two measures go together, not how large either one is. With a bin on every floor, people who favored collecting scraps collected more than people who did not, but the average could have been high or low. The larger numbers in that column make the conclusion tempting. The bins were assigned by chance, and the questions came first.",
+      "key": "b",
+      "hint": "The two correlations lie in different rows and different columns of Table 1.",
+      "explanation": "The attitude to collecting scraps had a correlation of 0.25 with a bin in the yard. Concern for the environment had 0.15 with a bin on every floor. So the more specific attitude was the slightly better guide, even where acting on it took more effort. Both were weak next to the 0.60 for the specific attitude with a bin on every floor. A correlation shows how well answers matched weights, and not which building collected more.",
       "sources": [
-        "os_psy_2_3"
+        "os_psy_12_3",
+        "wiki_theory_of_planned_behavior"
       ]
     }
   ]

@@ -101,7 +101,7 @@
       "id": "ps.p.telling_coworkers.q2",
       "topic": "social_structure_of_interaction",
       "subtopic": "Master status",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "Which concept describes the change in how coworkers saw the accountant?",
       "options": {
         "a": "Role strain, because the different demands of her job had become hard to meet together",
@@ -117,39 +117,39 @@
       ]
     },
     {
-      "id": "ps.p.telling_coworkers.q3",
+      "id": "ps.p.telling_coworkers.q5",
       "topic": "health_inequality",
       "subtopic": "Stigma as a barrier to health support",
       "needs_passage": true,
-      "prompt": "Judging by the survey and the rules in the region, how could stigma lead to worse health even for people who are never treated unfairly?",
+      "prompt": "Suppose that the people who had told nobody at work needed adjusted shifts as often as the others had received them. About how many of them were going without a change that they needed?",
       "options": {
-        "a": "Stigma makes employers refuse to adjust the shifts of people who ask for it",
-        "b": "Fear of stigma keeps some people from taking their medicine while at work",
-        "c": "Stigma makes people more likely to take jobs in which they can’t sleep enough",
-        "d": "Fear of stigma keeps some people from asking for shifts that let them sleep"
+        "a": "18",
+        "b": "46",
+        "c": "74",
+        "d": "92"
       },
-      "key": "d",
-      "hint": "What must a person do to have shifts changed, and who in Table 1 has done it?",
-      "explanation": "Sleep loss can bring on seizures, and adjusted shifts protect sleep, but only for people who report the condition. Of those who kept it private, 74% feared unfair treatment and none had adjusted shifts, while 46% of those who had told did. So the expectation of stigma can block access to support. Hiding medicine is also plausible, but the survey and the rules say nothing about it. Employers must grant the change when it’s needed, and the two groups had similar jobs.",
+      "key": "b",
+      "hint": "How large was this group, and what share of the other group had adjusted shifts?",
+      "explanation": "Of the people who had told others, 46% had adjusted shifts. The same share of the 100 who had told nobody is 46 people, and none of them had the change, because an employee has to report the condition in order to ask for it. The figure of 92 is the number who did have adjusted shifts, 46% of 200. In this way, fear of stigma can cost people sleep, and so raise the risk of seizures, even if nobody has treated them badly. The real need in the second group is unknown.",
       "sources": [
         "os_soc_19_1"
       ]
     },
     {
-      "id": "ps.p.telling_coworkers.q4",
+      "id": "ps.p.telling_coworkers.q6",
       "topic": "prejudice",
-      "subtopic": "Selection in a follow-up study",
+      "subtopic": "Combining groups in a follow-up study",
       "needs_passage": true,
-      "prompt": "Which possibility is the most serious problem for the researchers’ conclusion from the second survey?",
+      "prompt": "The researchers contacted the 100 people who had kept their condition private again one year later. About how many of the 100 were worried about unfair treatment at that point?",
       "options": {
-        "a": "People who told their coworkers may have had more seizures in the first year",
-        "b": "People may have told their coworkers after their workplace became friendlier",
-        "c": "People who did not tell their coworkers had become more worried by then",
-        "d": "People who told their coworkers had been less worried in the first survey"
+        "a": "35",
+        "b": "54",
+        "c": "58",
+        "d": "73"
       },
-      "key": "b",
-      "hint": "Who decided which people would tell? Then check each option against the numbers.",
-      "explanation": "People chose for themselves whether to tell. If some did so because a new manager or colleague made the workplace feel safer, the safer workplace could have lowered worry and also led them to tell. The numbers rule out two options: the groups began with nearly equal worry (75% and 73%), and worry among those who didn’t tell stayed at 73%. More seizures would be expected to raise worry, not to lower it.",
+      "key": "c",
+      "hint": "The two groups were not equally large, so count people and not percentages.",
+      "explanation": "Among the 40 people who had told others by then, 35% were worried, or 14 people. Among the 60 who had not, 73% were, or about 44. Together that is about 58, down from about 74. Averaging 35% and 73% gives 54, but the second group was larger. The whole fall came from people who had told others. That alone doesn’t show that telling reduced worry, since people may have told others after their workplace became friendlier.",
       "sources": [
         "os_psy_2_3"
       ]

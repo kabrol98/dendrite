@@ -144,7 +144,7 @@
       "id": "ps.p.crosstown_bus.q2",
       "topic": "spatial_inequality",
       "subtopic": "When residents change",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "What best explains the extra fall in missed appointments among all residents of Eastgate by year 6?",
       "options": {
         "a": "A change across the region that reached both districts",
@@ -179,20 +179,20 @@
       ]
     },
     {
-      "id": "ps.p.crosstown_bus.q4",
+      "id": "ps.p.crosstown_bus.q5",
       "topic": "health_inequality",
-      "subtopic": "Testing who a service helps",
+      "subtopic": "Finding the barrier to care",
       "needs_passage": true,
-      "prompt": "Which comparison would best test whether the bus helped long-term Eastgate residents without cars more than those with cars during its first year?",
+      "prompt": "From year 6 to year 7, by how many percentage points did missed appointments fall among long-term residents of Millrow, beyond the fall among long-term residents of Eastgate?",
       "options": {
-        "a": "How much each group's rate of missed appointments changed from year 6 to year 7",
-        "b": "How each group's rate of missed appointments compared with the other's in year 4",
-        "c": "How much each group's rate of missed appointments changed from year 3 to year 4",
-        "d": "How each group's rate of missed appointments compared with the other's in year 3"
+        "a": "1",
+        "b": "8",
+        "c": "9",
+        "d": "10"
       },
-      "key": "c",
-      "hint": "When did the bus start running, and how could the two groups already have differed?",
-      "explanation": "The bus opened at the start of year 4, so its first effects would appear as a change from year 3 to year 4. Comparing that change for residents without cars and with cars shows whether one group gained more. A comparison within a single year can't separate the effect of the bus from a difference that was already there. Years 6 and 7 both came well after the bus opened.",
+      "key": "b",
+      "hint": "Find the change in each district first, using only the long-term residents.",
+      "explanation": "Among long-term residents of Millrow, missed appointments fell from 26% to 17%, or 9 points. In Eastgate they fell from 28% to 27%, or 1 point, without evening appointments. The extra fall in Millrow is 9 − 1 = 8 points. Counting only Millrow’s own fall gives 9, and comparing the two districts in year 7 alone gives 10. Subtracting Eastgate’s change helps to remove whatever was happening in both districts.",
       "sources": [
         "os_psy_16_5",
         "os_psy_2_3"

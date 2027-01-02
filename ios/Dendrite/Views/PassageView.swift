@@ -24,6 +24,9 @@ struct PassageView: View {
 }
 
 private func passages(_ count: Int) -> String { "\(count) new \(count == 1 ? "passage" : "passages")" }
+private func newQuestions(_ count: Int) -> String { "\(count) new \(count == 1 ? "question" : "questions")" }
+/// What an update took away, under the results of a passage or a timed section.
+func withdrawnNote(_ count: Int) -> String { "\(count) \(count == 1 ? "question is" : "questions are") no longer in the app, so \(count == 1 ? "it’s" : "they’re") left out here. Your answers are kept." }
 
 private struct PassageChooser: View {
     @Bindable var model: PassageModel
@@ -39,9 +42,9 @@ private struct PassageChooser: View {
             VStack(alignment: .leading, spacing: 12) {
                 heading("Pick a section")
                 grid {
-                    button("Any section", passages(model.unusedCount(.init())), isSelected: model.filter.section == nil) { model.filter = .init() }
+                    button("Any section", left(.init()), isSelected: model.filter.section == nil) { model.filter = .init() }
                     ForEach(Self.sections, id: \.self) { section in
-                        button(section.title, passages(model.unusedCount(.init(section: section.rawValue))), isSelected: model.filter.section == section.rawValue) {
+                        button(section.title, left(.init(section: section.rawValue)), isSelected: model.filter.section == section.rawValue) {
                             model.filter = .init(section: section.rawValue)
                         }
                     }
@@ -51,7 +54,7 @@ private struct PassageChooser: View {
                     grid {
                         button("Any topic", "A passage from this section", isSelected: model.filter.topicID == nil) { model.filter.topicID = nil }
                         ForEach(model.topics(in: section)) { topic in
-                            button(topic.name, topic.unused == 0 ? "All used" : passages(topic.unused), isSelected: model.filter.topicID == topic.id) { model.filter.topicID = topic.id }
+                            button(topic.name, topic.unused > 0 ? passages(topic.unused) : topic.added > 0 ? newQuestions(topic.added) : "All used", isSelected: model.filter.topicID == topic.id) { model.filter.topicID = topic.id }
                         }
                     }
                     Text("A passage can also ask about other topics.").font(.subheadline).foregroundStyle(Color.quiet)
@@ -63,7 +66,12 @@ private struct PassageChooser: View {
         .safeAreaInset(edge: .bottom, spacing: 0) { bar }
     }
 
-    private static func startTitle(_ offer: PassageModel.Offer?) -> String { offer?.isRepeat == true ? "Repeat a passage" : "Start passage" }
+    private func left(_ filter: PassageModel.Filter) -> String {
+        let (unused, added) = (model.unusedCount(filter), model.addedCount(filter))
+        return unused == 0 && added > 0 ? newQuestions(added) : passages(unused)
+    }
+
+    private static func startTitle(_ offer: PassageModel.Offer?) -> String { offer?.isRepeat == true ? "Repeat a passage" : offer?.added.isEmpty == false ? "Start new questions" : "Start passage" }
 
     private var bar: some View {
         let offer = model.offer(model.filter)
@@ -82,7 +90,7 @@ private struct PassageChooser: View {
     }
 
     private func detail(_ offer: PassageModel.Offer?) -> some View {
-        Text(offer.map { $0.isRepeat ? "You’ve used all of these. This repeats the one from longest ago." : "\(visibleCount($0.passage)) questions · No time limit" } ?? "Every question here is hidden.")
+        Text(offer.map { $0.isRepeat ? "You’ve used all of these. This repeats the one from longest ago." : !$0.added.isEmpty ? "A passage you’ve used, with \(newQuestions($0.added.count)) from an update." : "\(visibleCount($0.passage)) questions · No time limit" } ?? "Every question here is hidden.")
             .font(.subheadline).foregroundStyle(Color.quiet)
     }
 
@@ -168,8 +176,9 @@ private struct PassageResults: View {
                 if let back = model.comingBack {
                     Text("\(back.count) \(back.count == 1 ? "question comes" : "questions come") back in Study session from \(back.from.friendly), with the passage.")
                 } else if !model.answered.isEmpty { Text("Nothing from this passage needs review.") }
+                if !model.withdrawn.isEmpty { Text(withdrawnNote(model.withdrawn.count)).accessibilityIdentifier("passage-withdrawn") }
                 if left > 0 { Text("You left \(left) \(left == 1 ? "question" : "questions") unanswered.") }
-                if model.answered.isEmpty, left == 0 { Text("Every question from this passage is hidden, so there are no results.") }
+                if model.answered.isEmpty, left == 0 { Text("Every question here is hidden or no longer in the app, so there are no results.") }
             }
             .fixedSize(horizontal: false, vertical: true)
             .card()

@@ -30,16 +30,6 @@
       "id": "os_org_19_10",
       "title": "Organic Chemistry: 19.10 Nucleophilic Addition of Alcohols: Acetal Formation",
       "url": "https://openstax.org/books/organic-chemistry/pages/19-10-nucleophilic-addition-of-alcohols-acetal-formation"
-    },
-    {
-      "id": "os_org_17_4",
-      "title": "Organic Chemistry: 17.4 Alcohols from Carbonyl Compounds: Reduction",
-      "url": "https://openstax.org/books/organic-chemistry/pages/17-4-alcohols-from-carbonyl-compounds-reduction"
-    },
-    {
-      "id": "os_org_5_8",
-      "title": "Organic Chemistry: 5.8 Racemic Mixtures and the Resolution of Enantiomers",
-      "url": "https://openstax.org/books/organic-chemistry/pages/5-8-racemic-mixtures-and-the-resolution-of-enantiomers"
     }
   ],
   "blocks": [
@@ -97,22 +87,22 @@
   ],
   "questions": [
     {
-      "id": "cp.p.two_oxidants_one_diol.q1",
-      "topic": "functional_groups",
-      "subtopic": "Identifying a cyclic ester",
+      "id": "cp.p.two_oxidants_one_diol.q6",
+      "topic": "stoichiometry",
+      "subtopic": "Accounting for the oxidant",
       "needs_passage": true,
-      "prompt": "What is compound L?",
+      "prompt": "In the reaction with reagent H, about what share of the oxidant broke down without oxidizing any of the compounds?",
       "options": {
-        "a": "A cyclic ester that joins carbon 1 to the oxygen on carbon 5",
-        "b": "An open chain with an aldehyde at carbon 1 and a ketone at carbon 5",
-        "c": "An open chain with a COOH group at carbon 1 and a ketone at carbon 5",
-        "d": "A cyclic ether that joins carbon 1 to carbon 5 through one oxygen"
+        "a": "6%",
+        "b": "8%",
+        "c": "10%",
+        "d": "14%"
       },
       "key": "a",
-      "hint": "Which group gives an acid and an alcohol when it is heated with base? Which structures have a mass of 114?",
-      "explanation": "Base and then acid turn L into a compound with a COOH and an OH group, which is how an ester behaves. Since L is a single molecule with nothing lost from the chain, the ester must close a ring, a lactone. Its mass of 114 fits the loss of four hydrogens. The open chain with an aldehyde and a ketone also has a mass of 114, but it would react with reagents that detect those groups. The cyclic ether would have a mass of 100.",
+      "hint": "How many equivalents does it take to make each product?",
+      "explanation": "Going from the diol (118 g/mol) to K (116 g/mol) removes two hydrogens and takes one equivalent. Going to L (114 g/mol) removes four and takes two. The products used 0.86 + 2 × 0.04 = 0.94 equivalents for each mole of diol, out of 1.0 added, so about 6% was lost. The 10% is the diol left over, which is larger because each L used up two equivalents.",
       "sources": [
-        "os_org_21_6",
+        "os_chem_4_4",
         "os_org_17_7"
       ]
     },
@@ -120,7 +110,7 @@
       "id": "cp.p.two_oxidants_one_diol.q2",
       "topic": "stoichiometry",
       "subtopic": "Counting equivalents of oxidant",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "Why was about half of the diol left after 1.0 equivalent of reagent N?",
       "options": {
         "a": "Each L takes one equivalent, but half of the oxidant was lost in a reaction with the solvent",
@@ -137,63 +127,62 @@
       ]
     },
     {
-      "id": "cp.p.two_oxidants_one_diol.q3",
+      "id": "cp.p.two_oxidants_one_diol.q7",
       "topic": "aldehydes_and_ketones",
-      "subtopic": "Why an aldehyde is oxidized further",
+      "subtopic": "Telling two products apart",
       "needs_passage": true,
-      "prompt": "1-Hexanol is treated with 2.0 equivalents of reagent N under the same dry, dilute conditions. What is the main product?",
+      "prompt": "A bottle holds either pure K or pure L. Which result of a test would identify it?",
       "options": {
-        "a": "Hexanoic acid",
-        "b": "A six-membered lactone",
-        "c": "Hexanal",
-        "d": "2-Hexanone"
+        "a": "It reacts with a reagent that detects ketones, so it is L",
+        "b": "It reacts with a reagent that detects ketones, so it is K",
+        "c": "It gives a COOH group after warm base and acid, so it is K",
+        "d": "It has the larger molar mass of the two, so it is L"
       },
-      "key": "c",
-      "hint": "In the diol, which compound loses the second pair of hydrogens? Can 1-hexanol form anything like it?",
-      "explanation": "The ring with an OH group that appeared on the way to L is a hemiacetal, made when the OH on carbon 5 adds to the new aldehyde. It still has a C–H and an OH on one carbon, so the reagent can oxidize it. 1-Hexanol has no second OH group, and in a dry solution its aldehyde can't form a hydrate either, so the oxidation stops at hexanal. Hexanoic acid would be expected with water present.",
+      "key": "b",
+      "hint": "What groups does the passage give each compound?",
+      "explanation": "K has a ketone and an OH group, so it reacts with reagents that detect ketones. L doesn't, although it has a C=O group, because that group is part of a cyclic ester. Warm base opens the ester, and acid then gives a COOH group, so that result would point to L. K is also the heavier of the two, 116 against 114 g/mol, because making L from the diol takes away two more hydrogens.",
       "sources": [
         "os_org_19_3",
-        "os_org_19_10"
+        "os_org_21_6"
       ]
     },
     {
-      "id": "cp.p.two_oxidants_one_diol.q4",
+      "id": "cp.p.two_oxidants_one_diol.q8",
       "topic": "alcohols",
-      "subtopic": "A tertiary alcohol as nucleophile",
+      "subtopic": "Selectivity and amount of oxidant",
       "needs_passage": true,
-      "prompt": "A related diol has a second CH₃ group on carbon 5, in place of the hydrogen. It is treated with 2.0 equivalents of reagent N. What is the most likely result?",
+      "prompt": "When the amount of reagent N was doubled, what happened to K as a share of the two products taken together?",
       "options": {
-        "a": "An open-chain hydroxy aldehyde forms, with a molar mass of 130 g/mol",
-        "b": "A lactone forms, with a molar mass of 128 g/mol",
-        "c": "No reaction takes place, and the diol keeps its molar mass of 132 g/mol",
-        "d": "An open-chain hydroxy ketone forms, with a molar mass of 130 g/mol"
+        "a": "It about halved",
+        "b": "It fell to nearly zero",
+        "c": "It stayed about the same",
+        "d": "It about doubled"
       },
-      "key": "b",
-      "hint": "What does the OH group on carbon 5 have to do in the formation of L? Does it have to be oxidized?",
-      "explanation": "The OH on carbon 5 is now tertiary, so it can't be oxidized. In making L it doesn't need to be. It only adds to the aldehyde at carbon 1 as a nucleophile, and it can still do that, which closes the ring for the second oxidation. The diol has a molar mass of 118 + 14 = 132, and the loss of four hydrogens gives 128. Stopping at the hydroxy aldehyde would be expected if the OH group could no longer reach the aldehyde.",
+      "key": "c",
+      "hint": "Leave the unreacted diol out of the comparison.",
+      "explanation": "With 1.0 equivalent of N there was 2% K and 48% L, so K was 2 of 50 parts, or 4%. With 2.0 equivalents there was 4% K and 93% L, so K was 4 of 97 parts, again about 4%. K doubled from 2 to 4 mol % of the starting diol. L nearly doubled from 48 to 93 mol %, so K’s share of the products changed very little between these two runs.",
+      "sources": [
+        "os_org_17_7"
+      ]
+    },
+    {
+      "id": "cp.p.two_oxidants_one_diol.q9",
+      "topic": "alcohols",
+      "subtopic": "Following one hydrogen",
+      "needs_passage": true,
+      "prompt": "The hydrogen on carbon 5 of the diol is replaced by deuterium. Assume that this doesn't change which product is the main one. With 1.0 equivalent of oxidant, which reagent gives a main product that still has the deuterium?",
+      "options": {
+        "a": "Neither reagent",
+        "b": "Reagent H only",
+        "c": "Both reagents",
+        "d": "Reagent N only"
+      },
+      "key": "d",
+      "hint": "Which carbon does each reagent oxidize to make its main product?",
+      "explanation": "Reagent H mainly gives K. Forming the ketone at C5 removes the deuterium from that carbon. Reagent N mainly gives L. It oxidizes C1 first to an aldehyde. The OH on C5 then attacks C1, closing a ring that includes C5 and its oxygen. A second oxidation at C1 gives the lactone. The C5–D bond stays intact.",
       "sources": [
         "os_org_17_7",
         "os_org_19_10"
-      ]
-    },
-    {
-      "id": "cp.p.two_oxidants_one_diol.q5",
-      "topic": "alcohols",
-      "subtopic": "Configuration through oxidation and reduction",
-      "needs_passage": true,
-      "prompt": "The diol used was a single enantiomer. Samples of K and L made from it are each reduced back to the diol with an achiral hydride reagent. What is obtained?",
-      "options": {
-        "a": "Racemic diol from K, and a single enantiomer from L",
-        "b": "A single enantiomer from K, and racemic diol from L",
-        "c": "Racemic diol from both K and L",
-        "d": "A single enantiomer from both K and L"
-      },
-      "key": "a",
-      "hint": "Which carbon is the chirality center? In which compound did it lose its hydrogen?",
-      "explanation": "Carbon 5 is the only chirality center. In K it has become the flat carbon of a ketone, and an achiral hydride reagent reaches both faces equally, which gives both enantiomers in equal amounts. In L carbon 5 kept its four groups, since only carbon 1 was oxidized. Reducing the ester breaks the bond between carbon 1 and the ring oxygen, so the configuration at carbon 5 survives.",
-      "sources": [
-        "os_org_17_4",
-        "os_org_5_8"
       ]
     }
   ]

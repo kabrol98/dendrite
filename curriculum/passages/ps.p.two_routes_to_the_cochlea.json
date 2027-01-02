@@ -155,20 +155,20 @@
   ],
   "questions": [
     {
-      "id": "ps.p.two_routes_to_the_cochlea.q1",
+      "id": "ps.p.two_routes_to_the_cochlea.q6",
       "topic": "hearing",
       "subtopic": "Types of hearing loss",
       "needs_passage": true,
-      "prompt": "Whose threshold at 500 Hz is clearly lower by bone conduction than by air conduction, and by how much?",
+      "prompt": "The hearing device turns sound into vibrations of the skull. Going by Figure 1, about what level at 250 Hz would the right ear of each person just detect by this route?",
       "options": {
-        "a": "Person 2, by about 35 dB",
-        "b": "Person 2, by about 5 dB",
-        "c": "Both people, by about 40 dB",
-        "d": "Person 1, by about 45 dB"
+        "a": "50 dB for Person 1 and 5 dB for Person 2",
+        "b": "5 dB for Person 1 and 40 dB for Person 2",
+        "c": "50 dB for Person 1 and 40 dB for Person 2",
+        "d": "5 dB for Person 1 and 5 dB for Person 2"
       },
       "key": "a",
-      "hint": "Read two values for each person at 500 Hz, and subtract.",
-      "explanation": "Person 2's threshold falls from 40 dB by air to 5 dB by bone, a difference of 35 dB. Bone conduction largely bypasses the outer and middle ear, so the fault probably lies there. This is not the usual result of years of loud noise, which tends to damage hair cells and raise both thresholds. Person 1's threshold is 45 dB by either route, which points to the cochlea or the nerve. The 5 dB is Person 2's bone threshold itself, not the difference.",
+      "hint": "Which of the two routes does the device use, and which lines show it?",
+      "explanation": "The device uses bone conduction. At 250 Hz, the bone threshold is 50 dB for Person 1 and 5 dB for Person 2. The air threshold of Person 2 is 40 dB, so the device avoids a problem in the outer or middle ear. That is a conductive loss. For Person 1 both routes give 50 dB, so the problem lies in the cochlea or beyond, and going around the middle ear doesn’t help. Their histories suggest the reverse, because trapped water blocks the ear canal and loud noise damages the cochlea.",
       "sources": [
         "os_psy_5_4",
         "os_phys_17_6"

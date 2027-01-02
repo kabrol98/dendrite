@@ -83,60 +83,60 @@
   ],
   "questions": [
     {
-      "id": "ps.p.ranger_station.q1",
+      "id": "ps.p.ranger_station.q5",
       "topic": "personality",
       "subtopic": "Traits and single actions",
       "needs_passage": true,
-      "prompt": "How did averaging over 12 free evenings change the match between scores and talking, and what best explains it?",
+      "prompt": "How did the match between extroversion scores and talking on a single free evening compare with the match for the average of 12 drills?",
       "options": {
-        "a": "It was looser, because rangers behaved differently from one evening to the next",
-        "b": "It was closer, because passing influences on single evenings tend to cancel out",
-        "c": "It was about the same, because a script set out who spoke and when",
-        "d": "It was closer, because rangers grew more extroverted as the season went on"
+        "a": "It was looser, at 0.07 against 0.25",
+        "b": "It was about the same, at 0.25 and 0.26",
+        "c": "It was about the same, at 0.04 and 0.07",
+        "d": "It was closer, at 0.25 against 0.07"
       },
-      "key": "b",
-      "hint": "What else, apart from a trait, can affect how much someone talks on one evening?",
-      "explanation": "In Table 1, the correlation rose from 0.25 for one evening to 0.60 for the average of 12. On any one evening, talking also depends on things such as tiredness, mood and who is around. Over many evenings, these ups and downs largely cancel, and a person's typical level shows more clearly. If everyone had grown more extroverted, that would not by itself make scores match behavior better. The script applied to drills, not to evenings.",
+      "key": "d",
+      "hint": "The two values lie in different rows and different columns of the table.",
+      "explanation": "The correlation was 0.25 for a single free evening and 0.07 for the average of 12 drills. Averaging usually brings out a trait, because passing influences on single occasions tend to cancel out. On free evenings it raised the correlation from 0.25 to 0.60. But it can’t bring out differences that hardly exist. In the drills, a script set out who spoke and when, so even one free evening said more about a ranger’s extroversion.",
       "sources": [
         "os_psy_11_7",
         "wiki_person_e2_80_93situation_debate"
       ]
     },
     {
-      "id": "ps.p.ranger_station.q2",
+      "id": "ps.p.ranger_station.q6",
       "topic": "personality",
       "subtopic": "Situations that limit traits",
       "needs_passage": true,
-      "prompt": "Why did averaging over 12 occasions do so little for the correlation in fire drills?",
+      "prompt": "The rangers differed in how much they talked on average. About how many times as wide was the range from the quietest to the most talkative ranger on free evenings as it was in the drills?",
       "options": {
-        "a": "The questionnaire measured something other than how much people talk",
-        "b": "The drills made outgoing rangers speak less than reserved ones did",
-        "c": "The drills were recorded too few times for an average to mean anything",
-        "d": "The script left little difference between rangers for a trait to explain"
+        "a": "3.5",
+        "b": "5",
+        "c": "9.5",
+        "d": "19"
       },
-      "key": "d",
-      "hint": "Compare how widely the rangers differed on evenings and in drills.",
-      "explanation": "Averages in drills fell between 4 and 6 minutes, compared with 2 to 21 minutes on evenings. The script set out who spoke and when, so the small differences that remained probably reflected assigned roles more than personality. Averaging cancels passing influences, but it can't remove the script. Twelve occasions were enough on evenings, and the same scores predicted talking well there. A correlation near 0 doesn't mean that the pattern was reversed.",
+      "key": "c",
+      "hint": "Find the width of each range before you compare them.",
+      "explanation": "On free evenings the averages ran from 2 to 21 minutes, a range of 19. In drills they ran from 4 to 6, a range of 2. So the first was 19 ÷ 2 = 9.5 times as wide. Comparing only the highest values gives 3.5. A situation with clear rules for everyone leaves little room for people to differ, so a trait such as extroversion has little to explain there.",
       "sources": [
         "os_psy_11_4",
         "wiki_situational_strength"
       ]
     },
     {
-      "id": "ps.p.ranger_station.q3",
+      "id": "ps.p.ranger_station.q7",
       "topic": "personality",
       "subtopic": "Reciprocal determinism",
       "needs_passage": true,
-      "prompt": "According to reciprocal determinism, people and their surroundings shape each other. Which finding best shows a ranger's own characteristics shaping the surroundings that the ranger experienced?",
+      "prompt": "What did the notes on free evenings show about the lounge?",
       "options": {
-        "a": "How many evenings high and low scorers spent in the lounge",
-        "b": "How many minutes rangers talked, on average, in the drills",
-        "c": "How scores changed in rangers with outgoing cabin partners",
-        "d": "How much rangers talked in the lounge and in other places"
+        "a": "High scorers went there more often, and only they talked more there",
+        "b": "High scorers went there more often, and everyone talked more there",
+        "c": "All rangers went there about equally often, and talked no more there",
+        "d": "All rangers went there about equally often, and talked more there"
       },
-      "key": "a",
-      "hint": "In each finding, ask what came first: something about the person, or something about the place.",
-      "explanation": "High scorers chose the lounge three times as often as low scorers (9 and 3 evenings), which fits people picking surroundings that suit them. The link with cabin partners runs the other way, from surroundings to person, because partners were assigned by lot. The script in drills also limited people from outside. That everyone talked more in the lounge doesn't show, by itself, which way the influence ran, and it held whatever a person's score was.",
+      "key": "b",
+      "hint": "Check two things: who chose the lounge, and where people talked more.",
+      "explanation": "Rangers in the top quarter for extroversion spent 9 of their 12 evenings in the lounge, and those in the bottom quarter spent 3. So people with different traits chose different surroundings. Everyone talked more in the lounge than elsewhere, whatever their score, so the surroundings in turn went with a change in behavior. Reciprocal determinism holds that people and their surroundings shape each other, and together these findings fit both directions.",
       "sources": [
         "os_psy_11_4"
       ]

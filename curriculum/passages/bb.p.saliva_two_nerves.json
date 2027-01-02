@@ -88,39 +88,39 @@
       ]
     },
     {
-      "id": "bb.p.saliva_two_nerves.q2",
+      "id": "bb.p.saliva_two_nerves.q7",
       "topic": "nervous_system",
       "subtopic": "Ganglia and the site of stimulation",
       "needs_passage": true,
-      "prompt": "Why did drug G stop the response to one nerve but not to the other?",
+      "prompt": "Drug G is given, and both nerves are then stimulated through the electrodes used in the study. What flow of saliva is expected, in µL/min?",
       "options": {
-        "a": "Only the sympathetic fibers release norepinephrine on the gland",
-        "b": "Only the parasympathetic electrode lay before the synapse in a ganglion",
-        "c": "Only the sympathetic pathway reaches the gland without a synapse",
-        "d": "Only the parasympathetic pathway has nicotinic receptors in its ganglia"
+        "a": "2",
+        "b": "10",
+        "c": "100",
+        "d": "120"
       },
       "key": "b",
-      "hint": "Trace each signal from its electrode to the gland. Which one still has to cross a ganglion?",
-      "explanation": "The parasympathetic nerve was stimulated near the brain stem. Its signal still had to cross a ganglion close to the gland, and drug G blocks that synapse. The sympathetic fibers were stimulated beyond their ganglion, so their signal never had to cross the synapse that drug G blocks. Ganglia of both divisions use nicotinic receptors, so the result comes from where the electrodes lay. Stimulating the sympathetic nerve before its ganglion should have shown a block too.",
+      "hint": "For each electrode, ask whether the signal still has a ganglion to cross.",
+      "explanation": "The parasympathetic electrode lay near the brain stem, before the ganglion, so drug G blocks that signal. The sympathetic electrode lay between the ganglion and the gland, so its signal never meets the blocked receptors. What is left is the sympathetic response alone, about 10 µL/min. Ganglia of both divisions use nicotinic receptors, so a flow of 2 would be expected if both nerves had been stimulated before their ganglia.",
       "sources": [
         "os_ap_15_1"
       ]
     },
     {
-      "id": "bb.p.saliva_two_nerves.q3",
+      "id": "bb.p.saliva_two_nerves.q6",
       "topic": "receptor_signaling",
       "subtopic": "Receptors and protein release",
       "needs_passage": true,
-      "prompt": "Which role of β-adrenergic receptors in this gland do the results with drug B support?",
+      "prompt": "With drug B present, about how much protein does the gland release per minute while the sympathetic fibers are stimulated?",
       "options": {
-        "a": "They carry most of the sympathetic signals for both protein and flow",
-        "b": "They carry most of the sympathetic signal for flow but little of that for protein",
-        "c": "They carry the parasympathetic signal for protein but not that for flow",
-        "d": "They carry most of the sympathetic signal for protein but little of that for flow"
+        "a": "2 µg/min",
+        "b": "18 µg/min",
+        "c": "108 µg/min",
+        "d": "120 µg/min"
       },
-      "key": "d",
-      "hint": "Compare sympathetic stimulation with and without drug B, one measure at a time.",
-      "explanation": "With drug B, sympathetic stimulation still gave 9 µL/min instead of 10, so flow hardly depends on β receptors. Protein fell from 12 to 2 mg/mL. The output of protein fell from 120 to 18 µg/min. Some other receptor, perhaps an α-adrenergic one, must cause the small flow. The parasympathetic nerve gave its usual flow and protein with drug B, so its signals don't use β receptors.",
+      "key": "b",
+      "hint": "The amount per minute depends on both the flow and the concentration. Did the drug change one of them or both?",
+      "explanation": "With drug B, the flow was 9 µL/min and the concentration was 2 mg/mL, which is the same as 2 µg/µL. The product is 18 µg/min. Without the drug it is 10 × 12 = 120 µg/min, so β receptors carry most of the signal for protein. Using the new flow with the old concentration gives 108, and 2 is only the concentration.",
       "sources": [
         "os_ap_15_1"
       ]

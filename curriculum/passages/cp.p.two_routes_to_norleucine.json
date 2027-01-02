@@ -108,20 +108,20 @@
       ]
     },
     {
-      "id": "cp.p.two_routes_to_norleucine.q2",
+      "id": "cp.p.two_routes_to_norleucine.q6",
       "topic": "amino_acid_synthesis",
-      "subtopic": "Carbon dioxide lost from a malonate",
+      "subtopic": "Tracing labels through a synthesis",
       "needs_passage": true,
-      "prompt": "In route B, where do the two ¹³C atoms of a diester molecule end up when it is turned into norleucine?",
+      "prompt": "How does the molar mass of the norleucine made by route B compare with that of the norleucine made by route A?",
       "options": {
-        "a": "One in the COOH group of norleucine and one in CO₂",
-        "b": "Both in CO₂, with none in norleucine",
-        "c": "One in the COOH group and one on the carbon that holds NH₂",
-        "d": "Both in norleucine, with none in CO₂"
+        "a": "It is 1 g/mol lower",
+        "b": "It is the same",
+        "c": "It is 1 g/mol higher",
+        "d": "It is 2 g/mol lower"
       },
       "key": "a",
-      "hint": "How many COOH groups does each molecule have after the esters are split? How many stay?",
-      "explanation": "Each alkylated diester has two labeled ester carbons on one central carbon. Splitting the esters gives two COOH groups, and one of them leaves as CO₂. The other stays as the COOH group of norleucine. One ¹³C atom of each pair is therefore lost. The central carbon, which ends up holding the NH₂ group, was not labeled, and the carbons don't change places.",
+      "hint": "For each route, which labeled atoms are still there at the end?",
+      "explanation": "Route A has two labeled atoms, one in the ammonium and one in the cyanide, and the product keeps both. Route B also starts with two, one in each ester group of the diester. There, one of the two COOH groups is lost as CO₂ and takes its label along. The product of route B therefore holds one heavy atom fewer and is 1 g/mol lighter. Counting both labels in the diester would make the two products equal.",
       "sources": [
         "os_org_26_3",
         "os_org_22_7"
@@ -147,30 +147,30 @@
       ]
     },
     {
-      "id": "cp.p.two_routes_to_norleucine.q4",
+      "id": "cp.p.two_routes_to_norleucine.q7",
       "topic": "amino_acid_synthesis",
-      "subtopic": "Finding the source of a missing label",
+      "subtopic": "Share of a label that is kept",
       "needs_passage": true,
-      "prompt": "In one batch from route B, some of the norleucine has a molar mass of 131 g/mol instead of the expected value. Which fault would explain this?",
+      "prompt": "About what share of the ¹³C atoms in the starting diester of route B ends up in norleucine?",
       "options": {
-        "a": "Some of the diester was never alkylated",
-        "b": "Some of the diester had ordinary carbon in one of its ester groups",
-        "c": "Some of the product was the mirror-image form",
-        "d": "Some of the 1-bromobutane had ordinary carbon in its chain"
+        "a": "32%",
+        "b": "50%",
+        "c": "60%",
+        "d": "63%"
       },
-      "key": "b",
-      "hint": "Which starting material brings the label into route B? Which part of it stays in the product?",
-      "explanation": "Norleucine from route B should carry one ¹³C, in its COOH group, and weigh 132 g/mol. If one of the two ester carbons of a diester molecule is ordinary carbon, that carbon may be the one that stays, and the product then weighs 131. The carbons of 1-bromobutane are ordinary in every run, so they can't be the fault. Mirror-image forms have the same mass. Diester that was never alkylated would give glycine, which is much lighter.",
+      "key": "a",
+      "hint": "Two things lower the share: the yields and the chemistry of the second step.",
+      "explanation": "The two steps of route B yield 70% and 90%, so 63% of the diester molecules become norleucine. Each diester molecule carries two ¹³C atoms, and one of them leaves as CO₂ even when everything works. The share kept is 0.63 ÷ 2, or about 32%. The 63% is the share of molecules and not of labeled atoms, 50% ignores the yields, and 60% is the overall yield of route A.",
       "sources": [
         "os_org_26_3",
-        "os_org_22_7"
+        "os_chem_4_4"
       ]
     },
     {
       "id": "cp.p.two_routes_to_norleucine.q5",
       "topic": "amino_acid_synthesis",
       "subtopic": "Choosing a route for a crowded side chain",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "The laboratory now wants an amino acid whose side chain is a tert-butyl group, C(CH₃)₃. Which route is the better choice?",
       "options": {
         "a": "Route B, because its new bonds form at the carbon of an aldehyde",

@@ -104,43 +104,41 @@
   ],
   "questions": [
     {
-      "id": "cp.p.one_group_at_a_time.q1",
-      "topic": "functional_groups",
-      "subtopic": "Charge of acids and amines with pH",
+      "id": "cp.p.one_group_at_a_time.q5",
+      "topic": "acids_and_bases",
+      "subtopic": "Charge and partition",
       "needs_passage": true,
-      "prompt": "The pH of the water is lowered from 7.4 to 5.4. What happens to log D of the COOH compound and of the NH₂ compound?",
+      "prompt": "At about what pH would log D of the NH₂ compound be 0.9?",
       "options": {
-        "a": "COOH rises to about 2.4, and NH₂ falls to about −2.9",
-        "b": "COOH rises to about 1.6, and NH₂ falls to about −2.9",
-        "c": "COOH rises to about 1.6, and NH₂ rises to about 1.1",
-        "d": "COOH falls to about −2.3, and NH₂ rises to about 1.1"
+        "a": "9.2",
+        "b": "9.7",
+        "c": "10.2",
+        "d": "11.2"
       },
-      "key": "b",
-      "hint": "Which form of each compound enters octanol? What does added H⁺ do to the share of that form?",
-      "explanation": "Only uncharged forms enter octanol. Adding H⁺ turns COO⁻ into uncharged COOH, so this compound moves toward its limit of 2.4. At pH 5.4 about one molecule in six is uncharged, and log D is about 1.6. It would reach 2.4 only if every molecule were uncharged. The amine is already almost all NH₃⁺ at pH 7.4, and lowering the pH by two units makes the uncharged share a hundred times smaller, so log D falls by 2, from −0.9 to −2.9.",
+      "key": "a",
+      "hint": "How far is this from the value for the uncharged form, and what must the uncharged share be?",
+      "explanation": "For the uncharged form alone the logarithm is 1.9. A log D of 0.9 is 1 unit lower, so only about one molecule in ten is uncharged. The pKa of the protonated form is 10.2, and the ratio of charged to uncharged is about ten at one unit below it, pH 9.2. At pH 10.2 half the molecules are uncharged and log D would be 1.6. At pH 11.2 it would be close to 1.9.",
       "sources": [
-        "os_org_20_3",
         "os_org_24_5"
       ]
     },
     {
-      "id": "cp.p.one_group_at_a_time.q2",
+      "id": "cp.p.one_group_at_a_time.q6",
       "topic": "intermolecular_forces",
-      "subtopic": "Hydrogen bonds lost on entering a membrane",
+      "subtopic": "Two measures of leaving water",
       "needs_passage": true,
-      "prompt": "Going from the OH compound to the CONH₂ compound changes D and the permeability by different factors. What best explains this?",
+      "prompt": "Going from the CH₃ compound to the OCH₃ compound, how do D and the permeability of the membrane change?",
       "options": {
-        "a": "Octanol can hydrogen-bond to the amide, but the inside of the membrane can't",
-        "b": "Octanol takes up the amide in its charged form, but the membrane takes up only the uncharged form",
-        "c": "The inside of the membrane can hydrogen-bond to the amide, but octanol can't",
-        "d": "The amide is much larger than the alcohol, which slows entry into octanol more than into the membrane"
+        "a": "Both fall by about a quarter",
+        "b": "Both fall about tenfold",
+        "c": "D falls tenfold, and the permeability by a quarter",
+        "d": "D falls by a quarter, and the permeability tenfold"
       },
-      "key": "a",
-      "hint": "Turn the difference in log D into a factor. Which drop is larger, and what can each medium offer to N–H and C=O groups?",
-      "explanation": "The difference in log D is 0.7, so D falls about fivefold, while permeability falls from 300 to 8, almost fortyfold (Table 1). Leaving water means giving up hydrogen bonds. Octanol has OH groups and dissolved water, so it replaces many of them. The hydrocarbon interior of the membrane offers none, and the amide, with two N–H bonds and a C=O group, loses more there than the alcohol does. If only the membrane could hydrogen-bond, D would fall more than the permeability. The amide carries no charge in this pH range, and its size is close to that of the alcohol.",
+      "key": "c",
+      "hint": "Table 1 lists a logarithm in one column and a plain number in the other.",
+      "explanation": "Log D falls from 3.6 to 2.6, which is a factor of 10 in D itself. The permeability falls only from 800 to 600, or by a quarter. So the two measures keep the same order but not the same size. An ether oxygen can accept hydrogen bonds from water, which keeps more of the compound in the water, but it has no hydrogen to donate. Reading the logarithm as if it were D would make its fall look like about a quarter.",
       "sources": [
         "os_org_2_12",
-        "os_bio_5_2",
         "os_chem_10_1"
       ]
     },
@@ -166,20 +164,20 @@
       ]
     },
     {
-      "id": "cp.p.one_group_at_a_time.q4",
+      "id": "cp.p.one_group_at_a_time.q7",
       "topic": "acids_and_bases",
       "subtopic": "Permeability of the uncharged form",
       "needs_passage": true,
-      "prompt": "The permeability in Table 1 counts all molecules of a compound, charged or not. What is the approximate permeability of the uncharged form of the COOH compound, in the same units? (10 raised to the power 2.7 is about 500.)",
+      "prompt": "Compare only the uncharged forms of the COOH and CONH₂ compounds. About how does the permeability of the first compare with that of the second? (10 raised to the power 0.3 is about 2.)",
       "options": {
-        "a": "0.001",
-        "b": "2.5",
-        "c": "250",
-        "d": "2,500"
+        "a": "3 times as high",
+        "b": "One-sixteenth as high",
+        "c": "One-third as high",
+        "d": "30 times as high"
       },
-      "key": "c",
-      "hint": "What share of the COOH compound is uncharged at pH 7.4? That share carries all of the traffic.",
-      "explanation": "At pH 7.4, 2.7 units above the pKa of 4.7, there are about 500 ionized molecules for each uncharged one. Only the uncharged one crosses, so the measured 0.5 is about 1/500 of the value for the uncharged form: 0.5 × 500 = 250. This is close to the 300 of the OH compound, which shows that charge, more than the COOH group itself, keeps the compound out. Dividing by 500 instead gives 0.001.",
+      "key": "d",
+      "hint": "What share of the COOH compound is uncharged in this buffer?",
+      "explanation": "The pH of 7.4 is 2.7 units above the pKa of 4.7, so only about 1 molecule in 500 of the COOH compound is uncharged. If only these cross, their permeability is 0.5 × 500 = 250. The amide is uncharged at this pH, and its value is 8, so the ratio is about 30. The values in Table 1, 0.5 and 8, suggest one-sixteenth, but that compares a compound that is almost all charged with one that isn't.",
       "sources": [
         "os_org_20_3",
         "os_bio_5_2"

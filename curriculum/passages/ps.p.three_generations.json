@@ -88,20 +88,20 @@
   ],
   "questions": [
     {
-      "id": "ps.p.three_generations.q1",
+      "id": "ps.p.three_generations.q5",
       "topic": "culture",
       "subtopic": "Assimilation and lasting identity",
       "needs_passage": true,
-      "prompt": "Which measure in Table 1 does not fit a picture of steady assimilation from one generation to the next?",
+      "prompt": "Which measure in Table 1 changed more between the first and second generations than between the second and third?",
       "options": {
-        "a": "The importance of island identity",
+        "a": "Speaking the island language at home",
         "b": "Having a partner from outside the group",
-        "c": "Living in the harbor district",
-        "d": "The language spoken at home"
+        "c": "Saying that island identity is important",
+        "d": "Living in the harbor district"
       },
       "key": "a",
-      "hint": "For each row, check whether the change keeps the same direction across all three generations.",
-      "explanation": "Speaking the island language and living in the harbor district both fall in each generation, and partners from outside the group become more common. Those are the changes that assimilation predicts. The share who say that island identity is important rises from 58% to 80% and then falls to 41%. It is highest among people who were born in the city.",
+      "hint": "Find the size of both steps in each row, whatever their direction.",
+      "explanation": "Use of the island language at home fell by 46 points and then by 38. The other measures changed more in the second step: living in the harbor district by 23 and then 37 points, having a partner from outside by 25 and then 29, and calling island identity important by 22 and then 39. So different sides of assimilation moved at different speeds. Identity even rose at first, while the other three moved steadily toward the city’s majority.",
       "sources": [
         "os_soc_11_4"
       ]
@@ -110,7 +110,7 @@
       "id": "ps.p.three_generations.q2",
       "topic": "identity_formation",
       "subtopic": "How others shape identity",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "What best explains the second generation's view of island identity?",
       "options": {
         "a": "Being treated as outsiders led them to embrace the identity",
@@ -126,39 +126,39 @@
       ]
     },
     {
-      "id": "ps.p.three_generations.q3",
+      "id": "ps.p.three_generations.q6",
       "topic": "demographics",
       "subtopic": "Generation, age and period",
       "needs_passage": true,
-      "prompt": "The second and third generations differ in age as well as in how important they say island identity is. What does the older survey suggest about this?",
+      "prompt": "Use the older survey to compare the second and third generations at the same median age. By how many percentage points did they differ in calling island identity important?",
       "options": {
-        "a": "Age is likely to be the reason, because the second generation felt less strongly at 26",
-        "b": "Age is unlikely to be the reason, because the second generation felt much the same at 26",
-        "c": "Age can't be examined, because the older survey included no one from the third generation",
-        "d": "Age is likely to be the reason, because the second generation felt more strongly at 26"
+        "a": "2",
+        "b": "17",
+        "c": "37",
+        "d": "39"
       },
-      "key": "b",
-      "hint": "Compare the two generations at the same age.",
-      "explanation": "At a median age of 26, 78% of the second generation valued island identity, close to the 80% at a median age of 52. In the third generation, only 41% did at a median age of 26. The older survey makes age alone an unlikely explanation, though groups with the same median can differ in their spread of ages.",
+      "key": "c",
+      "hint": "How old was the third generation in the recent survey, and when was the second generation that age?",
+      "explanation": "At a median age of 26, 78% of the second generation and 41% of the third called island identity important, a difference of 37 points. Table 1 compares them at 52 and 26, which gives 39. The second generation’s figure was nearly the same in both surveys, 78% and 80%. The gap remains at the same median age, so age alone doesn’t account for it. The two surveys were 26 years apart, though, so the effects of generation and of the time of the survey can’t be separated.",
       "sources": [
         "os_soc_13_1"
       ]
     },
     {
-      "id": "ps.p.three_generations.q4",
+      "id": "ps.p.three_generations.q7",
       "topic": "discrimination",
       "subtopic": "Reading residential patterns",
       "needs_passage": true,
-      "prompt": "Many second-generation adults lived in the harbor district. What do the interviews suggest about this pattern?",
+      "prompt": "According to the interviews, why did first-generation families live in the harbor district, and why did many second-generation adults still live there?",
       "options": {
-        "a": "It partly reflects a law that limited where island families could live",
-        "b": "It mostly reflects lower rents in the harbor district than elsewhere",
-        "c": "It partly reflects unequal treatment when they looked for homes",
-        "d": "It mostly reflects a wish to live close to members of their family"
+        "a": "The first because of lower rents, and the second after being turned away elsewhere",
+        "b": "The first after being turned away elsewhere, and the second to be near relatives",
+        "c": "The first to be near relatives, and the second because of lower rents",
+        "d": "The first to be near relatives, and the second after being turned away elsewhere"
       },
-      "key": "c",
-      "hint": "The same pattern can have different causes in different generations. What did this generation say?",
-      "explanation": "Most second-generation adults in the district said that landlords elsewhere had turned them away because of their family names. That is discrimination, so living there wasn't simply a preference. Living near relatives was the reason given by the first generation. The law in the passage forbade the practice and didn't limit where families could live. Rents in the district are never mentioned.",
+      "key": "d",
+      "hint": "The same pattern on a map can have different causes at different times.",
+      "explanation": "Most first-generation families chose the district in order to live near relatives. Most second-generation adults who still lived there had tried to rent elsewhere, and were turned away once landlords heard their names. That is discrimination in housing. It would be easy to assume that the migrants themselves faced it first and that their children stayed out of attachment. Nobody in the passage mentions rents. People who had managed to leave the district might tell a different story.",
       "sources": [
         "os_psy_12_5"
       ]

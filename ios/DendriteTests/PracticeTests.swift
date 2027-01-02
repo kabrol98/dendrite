@@ -411,7 +411,7 @@ import Testing
         let answered = try #require(model.current?.questionID)
         clock.advance(minutes: 5)
         model.hide(answered)
-        #expect(model.screen == .choosing && model.notice?.text == "Every question you answered is hidden, so there’s no report.")
+        #expect(model.screen == .choosing && model.notice?.text == "Every question you answered is hidden or no longer in the app, so there’s no report.")
         model.undoHide()
         #expect(model.screen == .choosing && model.lastReported != nil && model.notice == nil)
     }

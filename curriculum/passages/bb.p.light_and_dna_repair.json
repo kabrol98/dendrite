@@ -170,58 +170,58 @@
       ]
     },
     {
-      "id": "bb.p.light_and_dna_repair.q2",
+      "id": "bb.p.light_and_dna_repair.q8",
       "topic": "dna_repair",
       "subtopic": "Excision repair",
       "needs_passage": true,
-      "prompt": "What does each mutant strain lack?",
+      "prompt": "Mutant 1 was not included in the second experiment. If it had been, about what survival should it have shown on the plates kept in the light?",
       "options": {
-        "a": "Mutant 1 lacks photolyase, and mutant 2 lacks excision repair",
-        "b": "Both lack excision repair, and mutant 1 has a second fault as well",
-        "c": "Both lack photolyase, and mutant 2 has a second fault as well",
-        "d": "Mutant 1 lacks excision repair, and mutant 2 lacks photolyase"
-      },
-      "key": "a",
-      "hint": "Which strain gains nothing from light?",
-      "explanation": "Light makes no real difference to mutant 1, so it can't use light for repair and must lack photolyase. In the dark it survives as well as normal yeast, so its excision repair works. Mutant 2 does very badly in the dark, when photolyase can't act, but light raises its survival greatly. It has photolyase and lacks excision repair.",
-      "sources": [
-        "os_bio_14_6"
-      ]
-    },
-    {
-      "id": "bb.p.light_and_dna_repair.q3",
-      "topic": "dna_repair",
-      "subtopic": "Excision repair",
-      "needs_passage": true,
-      "prompt": "Cells that are not copying their chromosomes are given a radioactive building block of DNA for three hours just after 40 J/m² of UV. It enters the cells of all the strains equally well. Which sample's DNA should become most radioactive?",
-      "options": {
-        "a": "Mutant 2 in the dark",
-        "b": "Mutant 2 in the light",
-        "c": "Mutant 1 in the light",
-        "d": "Normal yeast in the light"
+        "a": "28%",
+        "b": "50%",
+        "c": "70%",
+        "d": "85%"
       },
       "key": "c",
-      "hint": "Which kind of repair adds new nucleotides, and which samples can do it? What else competes for the dimers?",
-      "explanation": "The label enters all the cells equally, but it gets into DNA only where new DNA is made. In these cells that means excision repair, which replaces the stretch that is cut out. Photolyase splits a dimer where it sits and adds nothing. Mutant 2 has no excision repair, so its DNA should gain almost no label in the dark or the light. Normal yeast has both systems, and in the light photolyase removes many of the dimers first. Mutant 1 has no photolyase, so more dimers are left for excision repair, and its DNA gains the most label.",
+      "hint": "Work out from the figure which repair system mutant 1 still has, and then find a sample that had to rely on the same system.",
+      "explanation": "In Figure 1, light makes no real difference to mutant 1, so it lacks photolyase. In the dark it survives as well as normal yeast, so its excision repair works. After six hours in water, normal yeast relying on excision repair alone, in the dark, reached 70%. Mutant 1 should do the same, with or without light. The value 50% leaves out the benefit of the wait, and 28% belongs to mutant 2.",
       "sources": [
         "os_bio_14_6"
       ]
     },
     {
-      "id": "bb.p.light_and_dna_repair.q4",
+      "id": "bb.p.light_and_dna_repair.q7",
+      "topic": "dna_repair",
+      "subtopic": "Sensitivity to UV",
+      "needs_passage": true,
+      "prompt": "In the dark, how many times as large a UV dose does mutant 1 need as mutant 2 for survival to fall to 10%?",
+      "options": {
+        "a": "4",
+        "b": "8",
+        "c": "50",
+        "d": "1,000"
+      },
+      "key": "a",
+      "hint": "Start from 10% on the vertical axis and read across to each line.",
+      "explanation": "In Figure 1, mutant 2 in the dark falls to 10% at 20 J/m², and mutant 1 in the dark reaches 10% at 80 J/m², so the ratio of doses is 4. The other answers compare survival at one dose instead of doses at one survival: 80% against 10% at 20 J/m² gives 8, 50% against 1% at 40 gives 50, and 10% against 0.01% at 80 gives 1,000.",
+      "sources": [
+        "os_bio_14_6"
+      ]
+    },
+    {
+      "id": "bb.p.light_and_dna_repair.q6",
       "topic": "dna_repair",
       "subtopic": "Light-driven repair",
       "needs_passage": true,
-      "prompt": "In the second experiment, why did light do so little for normal yeast?",
+      "prompt": "At 40 J/m² in the first experiment, by about what percentage did visible light lower the share of normal yeast cells that died?",
       "options": {
-        "a": "Few cells were still alive, because most had died during the six hours",
-        "b": "Few dimers were left, because excision repair had already removed them",
-        "c": "Few cells still had photolyase, because it breaks down in the dark",
-        "d": "Few dimers could still be split, because they change form with time"
+        "a": "29%",
+        "b": "35%",
+        "c": "70%",
+        "d": "85%"
       },
-      "key": "b",
-      "hint": "Compare normal yeast with mutant 2 after the same delay.",
-      "explanation": "Mutant 2 waited just as long and still gained greatly from light, from 1% to 28%. So after six hours photolyase still works and the dimers can still be split. What differs is that normal yeast has excision repair, which had six hours to remove dimers before any DNA was copied. Survival of normal yeast in the dark also rose, from 50% to 70%, as expected if more damage was repaired in time.",
+      "key": "c",
+      "hint": "Turn each survival value into the share that died, and then compare the two.",
+      "explanation": "Survival of normal yeast was 50% in the dark and 85% in the light, so 50% died in the dark and 15% in the light. The drop is 35 out of 50, or 70%. The answer 35% is the drop in percentage points, not compared with the deaths in the dark. The answer 85% is survival in the light. The same sum for mutant 2, whose deaths went from 99% to 70%, gives 29%.",
       "sources": [
         "os_bio_14_6"
       ]

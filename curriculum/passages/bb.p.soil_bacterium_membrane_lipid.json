@@ -149,7 +149,7 @@
       "id": "bb.p.soil_bacterium_membrane_lipid.q2",
       "topic": "steroids_and_terpenes",
       "subtopic": "Oxygen and ring closure",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "Yeast cells can't make sterols without O₂. Which difference between the pathways best fits the finding that this bacterium makes T without O₂?",
       "options": {
         "a": "Yeast makes isopentenyl diphosphate only when O₂ is present",
@@ -165,20 +165,20 @@
       ]
     },
     {
-      "id": "bb.p.soil_bacterium_membrane_lipid.q3",
+      "id": "bb.p.soil_bacterium_membrane_lipid.q5",
       "topic": "plasma_membrane",
       "subtopic": "Ring-shaped lipids and membranes",
       "needs_passage": true,
-      "prompt": "What does the result with cholesterol show about why the mutant membrane leaks?",
+      "prompt": "At 45 °C, mutant cells leak more dye than normal cells do. About what share of this extra leak did cholesterol prevent?",
       "options": {
-        "a": "The leak comes from extra squalene, which cholesterol turns into T",
-        "b": "The leak comes from a change in phospholipids, which cholesterol reverses",
-        "c": "The leak comes from the loss of enzyme C itself, which cholesterol replaces as an enzyme",
-        "d": "The leak comes from the lack of a flat ring molecule, not from extra squalene alone"
+        "a": "74%",
+        "b": "80%",
+        "c": "87%",
+        "d": "93%"
       },
       "key": "d",
-      "hint": "What was still missing in these cells, and what was still present?",
-      "explanation": "Mutant cells with cholesterol still lacked enzyme C and T, and nothing suggests that their squalene was gone. Yet the leak at 45 °C fell from 50% to 13%, close to the normal 10%. A different flat, ring-shaped lipid can therefore do most of the work of T. Cells did not change the cholesterol chemically, so it did not become T. Squalene added to normal cells caused no extra leak, and the phospholipids were the same in both kinds of cell.",
+      "hint": "First find how much of the mutant’s leak is extra, and then how much extra remains with cholesterol.",
+      "explanation": "In Figure 1 at 45 °C, the leak is 10% in normal cells and 50% in the mutant, so 40 points are extra. With cholesterol the mutant leaks 13%, and only 3 points remain. Cholesterol prevented 37 of the 40, or about 93%. So another flat ring molecule can do most of the work of T. Dividing 37 by the whole leak of 50 gives 74%, and dividing the extra 40 by 50 gives 80%. The answer 87% just takes 13 from 100.",
       "sources": [
         "os_bio_5_1"
       ]
