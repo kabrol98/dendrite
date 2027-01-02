@@ -184,29 +184,29 @@
       ]
     },
     {
-      "id": "ps.p.river_radios.q2",
+      "id": "ps.p.river_radios.q6",
       "topic": "culture",
-      "subtopic": "Material and nonmaterial culture",
+      "subtopic": "Cultural lag",
       "needs_passage": true,
-      "prompt": "Someone claims that a norm about sharing warnings can become common only after most pilots have radios. How do the results at port B bear on this claim?",
+      "prompt": "Take the share of pilots with a radio minus the share who hold the norm. What was the result for port B in year 8, and what does it mean?",
       "options": {
-        "a": "They support it, because the norm spread there only after most boats had radios",
-        "b": "They leave it open, because too few pilots there ever bought a radio to judge",
-        "c": "They support it, because the norm and the radios both became more common there",
-        "d": "They count against it, because the norm was common there before the radios were"
+        "a": "−55 points: the norm was ahead of the radios",
+        "b": "−20 points: the norm was ahead of the radios",
+        "c": "+20 points: the radios were ahead of the norm",
+        "d": "+65 points: the radios were ahead of the norm"
       },
-      "key": "d",
-      "hint": "The claim is about order. Which of the two lines for port B was high first?",
-      "explanation": "In year 0 no pilot at port B had a radio, yet 70% already held the norm. They had long shared warnings on a board at the dock. So the norm was common before the radios were, and radios can’t have been required for it. Both lines did rise later, but a shared rise doesn’t show that the radios had to come first. By year 16, 90% had a radio, so there were enough to judge.",
+      "key": "a",
+      "hint": "Read both lines for port B at year 8, and keep the order of the subtraction.",
+      "explanation": "In year 8 at port B, 20% of pilots had a radio and 75% held the norm, so the result is 20 − 75 = −55. The norm was common long before the tool, and pilots had shared news of near collisions on a board for decades. Cultural lag usually means that norms trail behind material culture, as at port A, where the result in year 8 was +65. The value for port B in year 12 was −20.",
       "sources": [
-        "os_soc_3_1"
+        "os_soc_21_3"
       ]
     },
     {
       "id": "ps.p.river_radios.q3",
       "topic": "culture",
       "subtopic": "Explaining cultural change",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "Which explanation fits best with the timing of the rise in the norm at port A between years 8 and 12?",
       "options": {
         "a": "Most of the boats at the port gained a radio in that period",

@@ -111,30 +111,32 @@
   ],
   "questions": [
     {
-      "id": "cp.p.rings_on_a_zinc_complex.q1",
+      "id": "cp.p.rings_on_a_zinc_complex.q6",
       "topic": "aromatic_heterocycles",
-      "subtopic": "Estimating binding from basicity",
+      "subtopic": "How strongly binding follows basicity",
       "needs_passage": true,
-      "prompt": "4-Chloropyridine is pyridine with a chlorine on atom 4. The pKa of its protonated form is 3.8. Which value of K is most likely for its binding to the zinc complex?",
+      "prompt": "Leave out pyrrole and 2,6-dimethylpyridine. Among the other four compounds, about how many times as large does K become for each rise of 1 unit in pKa?",
       "options": {
-        "a": "10 M⁻¹",
-        "b": "200 M⁻¹",
-        "c": "2,000 M⁻¹",
-        "d": "20,000 M⁻¹"
+        "a": "2 times",
+        "b": "5 times",
+        "c": "10 times",
+        "d": "33 times"
       },
-      "key": "c",
-      "hint": "Which compounds in Table 1 are changed at the same place on the ring? Between which two of them does this pKa lie?",
-      "explanation": "The chlorine lies opposite the nitrogen, where it can't touch the ring around the zinc, so the fair comparison is with the other pyridines that are unchanged beside the nitrogen. Among these K rises with pKa: 600 at 1.9, 6,000 at 5.2 and 12,000 at 6.0 (Table 1). A pKa of 3.8 should give a value between 600 and 6,000. A value of 10 would need crowding beside the nitrogen, as in 2,6-dimethylpyridine, and 20,000 would need a nitrogen about as basic as that of imidazole.",
+      "key": "a",
+      "hint": "Pick two compounds that are far apart in pKa and see how K differs over that distance.",
+      "explanation": "From pyridine to imidazole the pKa rises by 1.8 and K becomes 3.3 times as large. From 4-cyanopyridine to pyridine it rises by 3.3 and K becomes 10 times as large. Both fit a doubling for each unit, since 2 × 2 × 2 is already 8 after three units. One unit of pKa means a tenfold change in binding a proton, so binding to this zinc follows basicity, but much more weakly. The 33 is the change over the whole range.",
       "sources": [
         "os_org_24_9",
-        "os_org_16_4"
+        "os_org_16_4",
+        "os_chem_13_2",
+        "os_chem_13_4"
       ]
     },
     {
       "id": "cp.p.rings_on_a_zinc_complex.q2",
       "topic": "aromatic_heterocycles",
       "subtopic": "When basicity fails to predict binding",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "Which explanation best accounts for the value of K for 2,6-dimethylpyridine?",
       "options": {
         "a": "Its methyl groups attract one another, which folds the ring over its nitrogen",
@@ -151,23 +153,24 @@
       ]
     },
     {
-      "id": "cp.p.rings_on_a_zinc_complex.q3",
+      "id": "cp.p.rings_on_a_zinc_complex.q7",
       "topic": "aromatic_heterocycles",
-      "subtopic": "Two kinds of nitrogen in imidazole",
+      "subtopic": "Binding compared with basicity",
       "needs_passage": true,
-      "prompt": "The hydrogen on the nitrogen of imidazole is replaced by a CH₃ group. Which value of K would you expect?",
+      "prompt": "Suppose that K followed pKa, so that 2,6-dimethylpyridine fell between its two neighbors in order of pKa. By about what factor is its measured K lower than that?",
       "options": {
-        "a": "Close to that of 2,6-dimethylpyridine",
-        "b": "Close to that of pyridine",
-        "c": "Close to that of imidazole",
-        "d": "Close to that of pyrrole"
+        "a": "6",
+        "b": "60",
+        "c": "300",
+        "d": "1,500"
       },
-      "key": "c",
-      "hint": "Which of the two nitrogens is like the one in pyrrole, and which is like the one in pyridine?",
-      "explanation": "The nitrogen with the hydrogen is like that of pyrrole, for which no binding was detected: its lone pair belongs to the aromatic π system. The other nitrogen is like that of pyridine and binds through a lone pair in the plane of the ring. The CH₃ group leaves that lone pair free, so a value near the 20,000 M⁻¹ of imidazole is the best estimate, though it need not be exactly the same. A ring carbon lies between the two nitrogens, so the CH₃ group doesn't crowd the one that binds, as the two CH₃ groups of 2,6-dimethylpyridine do.",
+      "key": "d",
+      "hint": "Put the compounds in order of pKa first.",
+      "explanation": "The pKa of 6.7 lies between those of 4-methylpyridine (6.0) and imidazole (7.0), whose K values are 12,000 and 20,000. A value between these is 1,200 to 2,000 times the measured value of 10, and only 1,500 lies in that range. The pKa measures bonding to a proton, which is tiny, and it can't show how the two methyl groups beside the nitrogen crowd a broad zinc complex.",
       "sources": [
+        "os_org_24_9",
         "os_org_15_5",
-        "os_org_24_9"
+        "os_org_16_4"
       ]
     },
     {
@@ -191,20 +194,20 @@
       ]
     },
     {
-      "id": "cp.p.rings_on_a_zinc_complex.q5",
+      "id": "cp.p.rings_on_a_zinc_complex.q8",
       "topic": "aromatic_heterocycles",
-      "subtopic": "Competition between protons and a metal",
+      "subtopic": "Testing an explanation with one group",
       "needs_passage": true,
-      "prompt": "Suppose the zinc complex could be used in water, with the same values of K for the unprotonated rings. The pH is lowered from 9 to 4. Which compound would lose the smallest share of its binding?",
+      "prompt": "Suppose that 2-methylpyridine, whose protonated form has a pKa of 6.0, were found to bind the zinc complex with a K of 12,000 M⁻¹. What would this suggest about a single CH₃ group beside the nitrogen?",
       "options": {
-        "a": "Pyridine",
-        "b": "4-Cyanopyridine",
-        "c": "Imidazole",
-        "d": "4-Methylpyridine"
+        "a": "It hinders binding, but less than two do",
+        "b": "It doesn't noticeably hinder binding",
+        "c": "It hinders binding about as much as two do",
+        "d": "It strengthens binding beyond what the pKa predicts"
       },
       "key": "b",
-      "hint": "What competes with the zinc for the lone pair at low pH? Which ring is least affected by it?",
-      "explanation": "At low pH protons take up the lone pair that would bind the zinc. At pH 4 the protonated share is large for any ring with a pKa well above 4: about 94% for pyridine, 99% for 4-methylpyridine and 99.9% for imidazole. 4-Cyanopyridine, with a pKa of 1.9, stays more than 99% unprotonated and keeps almost all of its binding. It is still the weakest binder of the four at pH 9, but the question is about the share lost.",
+      "hint": "Look for a compound in the table that accepts a proton equally well.",
+      "explanation": "In this hypothetical result, 2-methylpyridine and 4-methylpyridine have the same pKa (6.0) and the same K (12,000 M⁻¹). Moving one methyl group next to the nitrogen therefore produces no detectable decrease in binding. The much lower K of 2,6-dimethylpyridine is consistent with crowding when both neighboring positions carry methyl groups.",
       "sources": [
         "os_org_24_9",
         "os_org_24_5"

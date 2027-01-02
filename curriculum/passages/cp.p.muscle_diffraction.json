@@ -59,20 +59,20 @@
   ],
   "questions": [
     {
-      "id": "cp.p.muscle_diffraction.q1",
+      "id": "cp.p.muscle_diffraction.q5",
       "topic": "light",
-      "subtopic": "Grating spacing and angle",
+      "subtopic": "Higher-order spots",
       "needs_passage": true,
-      "prompt": "At another length, the same relaxed fiber gives a first-order spot with sin θ = 0.24. What is the length of the fiber, as a percentage of its taut length?",
+      "prompt": "With the relaxed fiber at 120% of its taut length, what is sin θ for the second-order spot?",
       "options": {
-        "a": "80%",
-        "b": "115%",
-        "c": "125%",
-        "d": "140%"
+        "a": "0.13",
+        "b": "0.40",
+        "c": "0.50",
+        "d": "0.60"
       },
       "key": "c",
-      "hint": "The stripes act as the lines of a grating. Find their spacing first. Then compare it with the spacing in the taut fiber.",
-      "explanation": "For the first bright spot, d sin θ = λ, so d = 0.600 µm ÷ 0.24 = 2.5 µm. The taut fiber has sarcomeres of 2.0 µm, and the fiber's length changes in step with them, so this is 2.5 ÷ 2.0 = 125%. Dividing 0.24 by 0.30 gives 80%, but a smaller angle means a longer fiber. The answer must lie between 120%, where sin θ is 0.25, and 150%, where it is 0.20.",
+      "hint": "By how many wavelengths do the paths from neighboring stripes differ at this spot?",
+      "explanation": "Bright spots appear where d sin θ = mλ. For the second-order spot the paths from neighboring stripes differ by two wavelengths instead of one, so sin θ is twice the first-order value. Table 1 gives 0.25 at 120%, so the answer is 0.50. Checking with the sarcomere length, 2 × 0.60 µm ÷ 2.4 µm = 0.50. The values 0.60 and 0.40 belong to the fiber at 100% and 150%.",
       "sources": [
         "os_phys_27_3"
       ]
@@ -97,20 +97,20 @@
       ]
     },
     {
-      "id": "cp.p.muscle_diffraction.q3",
+      "id": "cp.p.muscle_diffraction.q6",
       "topic": "light",
-      "subtopic": "Wavelength and angle",
+      "subtopic": "From spot position to spacing",
       "needs_passage": true,
-      "prompt": "The laser is replaced by one with a wavelength of 450 nm in the solution. What is sin θ for the first-order spot when the fiber is at 150% of its taut length?",
+      "prompt": "Suppose that after the contractions half of the fiber's sarcomeres had the mean length found in the beam. What was the mean length of the other half?",
       "options": {
-        "a": "0.15",
-        "b": "0.20",
-        "c": "0.23",
-        "d": "0.27"
+        "a": "1.8 µm",
+        "b": "2.2 µm",
+        "c": "2.4 µm",
+        "d": "2.6 µm"
       },
-      "key": "a",
-      "hint": "The sarcomere length at this stretch doesn't depend on the laser. Put the new wavelength into the same relation.",
-      "explanation": "At 150% the sarcomeres are 3.0 µm long, whichever laser is used. Then sin θ = λ/d = 0.450 ÷ 3.0 = 0.15. A shorter wavelength gives a smaller angle. The value 0.20 is for the old laser, and 0.27 comes from scaling it in the wrong direction. At 100%, the new laser would give about 0.23.",
+      "key": "d",
+      "hint": "What stayed the same for the fiber as a whole while the spots moved?",
+      "explanation": "In the beam sin θ was 0.27, so the mean sarcomere length there was 0.60 µm ÷ 0.27, or about 2.2 µm. The hooks held the whole fiber at 120%, where the mean length is 2.4 µm, and the number of sarcomeres didn't change. If one half averaged 2.2 µm, the other half must have averaged 2.6 µm to keep the mean. A value of 2.4 µm for it would mean that the whole fiber had become shorter.",
       "sources": [
         "os_phys_27_3"
       ]

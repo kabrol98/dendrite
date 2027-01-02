@@ -79,22 +79,23 @@
   ],
   "questions": [
     {
-      "id": "bb.p.planthopper_pigment.q1",
+      "id": "bb.p.planthopper_pigment.q7",
       "topic": "mendelian_genetics",
       "subtopic": "Genes in a pathway",
       "needs_passage": true,
-      "prompt": "What is the genotype of the white 2 strain?",
+      "prompt": "F₁ insects from cross 2 are injected with the yellow compound while young. What color should they become, and why?",
       "options": {
-        "a": "AaBb",
-        "b": "aabb",
-        "c": "aaBB",
-        "d": "AAbb"
+        "a": "Brown, because white 2 gave them a working gene B",
+        "b": "Brown, because white 1 gave them a working gene B",
+        "c": "Yellow, because neither strain gave them a working gene B",
+        "d": "Yellow, because a single working gene B is not enough"
       },
       "key": "b",
-      "hint": "Which steps of the pathway still work after white 2 is given the yellow compound?",
-      "explanation": "White 2 turned yellow, not brown, when given the yellow compound, so it has no working enzyme B. It is white to begin with, so it also fails to make the yellow compound and has no working enzyme A. It must be aabb. White 1 turned brown after injection, so white 1 is aaBB. A strain that is AAbb would be yellow without any injection.",
+      "hint": "What did the injections show about enzyme B in each of the white strains?",
+      "explanation": "White 1 turned brown when injected, so it has working enzyme B and is aaBB. White 2 turned only yellow, so it has none and is aabb. The F₁ insects of cross 2 are aaBb. They can’t make the yellow compound themselves, but once it is supplied, the working B from white 1 lets them turn it brown. One copy is enough, because the F₁ insects of cross 1 also have just one and are brown.",
       "sources": [
-        "os_bio_12_3"
+        "os_bio_12_3",
+        "os_bio_12_2"
       ]
     },
     {
@@ -117,30 +118,29 @@
       ]
     },
     {
-      "id": "bb.p.planthopper_pigment.q3",
+      "id": "bb.p.planthopper_pigment.q6",
       "topic": "mendelian_genetics",
-      "subtopic": "Test cross",
+      "subtopic": "Gene interaction",
       "needs_passage": true,
-      "prompt": "The F₁ insects from cross 1 are crossed with white 2. What ratio of offspring is expected?",
+      "prompt": "F₁ insects from cross 1 are crossed with F₁ insects from cross 3. What ratio of offspring is expected?",
       "options": {
-        "a": "1 brown : 1 yellow : 2 white",
-        "b": "1 brown : 2 yellow : 1 white",
-        "c": "1 brown : 1 yellow : 1 white",
-        "d": "9 brown : 3 yellow : 4 white"
+        "a": "3 brown : 1 yellow : 4 white",
+        "b": "9 brown : 3 yellow : 4 white",
+        "c": "1 brown : 1 yellow : 2 white",
+        "d": "3 brown : 3 yellow : 2 white"
       },
-      "key": "a",
-      "hint": "Which alleles can each parent pass on?",
-      "explanation": "The F₁ insects are AaBb and make four kinds of gametes equally often. White 2 is aabb and passes on only a and b. The offspring are AaBb (brown), Aabb (yellow), aaBb (white) and aabb (white), one part each, which gives 1 : 1 : 2. The ratio 9 : 3 : 4 appears when both parents are AaBb.",
+      "key": "d",
+      "hint": "Write the genotype of each parent strain first, and then that of each F₁.",
+      "explanation": "White 1 is aaBB, white 2 is aabb and yellow is AAbb. The F₁ of cross 1 is AaBb and that of cross 3 is Aabb. Of their offspring, 3/4 have an A, and half of all offspring have a B. That gives 3/8 brown, 3/8 yellow and 1/4 white, or 3 : 3 : 2. The ratio 9 : 3 : 4 needs two AaBb parents. The ratios 1 : 1 : 2 and 3 : 1 : 4 come from crossing AaBb with aabb or with aaBb.",
       "sources": [
-        "os_bio_12_3",
-        "os_bio_12_2"
+        "os_bio_12_3"
       ]
     },
     {
       "id": "bb.p.planthopper_pigment.q4",
       "topic": "mendelian_genetics",
       "subtopic": "Gene interaction",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "Among the brown F₂ insects from cross 1, what fraction should have about half as much enzyme A activity as the brown strain?",
       "options": {
         "a": "1/4",

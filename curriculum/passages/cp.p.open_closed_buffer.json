@@ -110,20 +110,20 @@
   ],
   "questions": [
     {
-      "id": "cp.p.open_closed_buffer.q1",
+      "id": "cp.p.open_closed_buffer.q6",
       "topic": "acids_and_bases",
       "subtopic": "Buffers that exchange a gas",
       "needs_passage": true,
-      "prompt": "What was the concentration of dissolved CO₂ in the sealed vessel when its pH was 6.34?",
+      "prompt": "For which of the four portions of HCl did the pH fall most in each vessel?",
       "options": {
-        "a": "5.2 mM",
-        "b": "9.2 mM",
-        "c": "13.2 mM",
-        "d": "17.2 mM"
+        "a": "The first in both vessels",
+        "b": "The first in the open vessel, and the last in the sealed one",
+        "c": "The last in the open vessel, and the first in the sealed one",
+        "d": "The last in both vessels"
       },
-      "key": "b",
-      "hint": "How much HCl had been added by then? Where does the CO₂ made from bicarbonate go in this vessel?",
-      "explanation": "Figure 1 shows a pH of 6.34 in the sealed vessel after 8 mM HCl. Each H⁺ turned one HCO₃⁻ into CO₂, which couldn't leave, so 8 mM was added to the 1.2 mM already there: 9.2 mM. The other values are for 4, 12 and 16 mM HCl. As a check, 16 mM HCO₃⁻ over 9.2 mM CO₂ gives a pH a little above the pKa of 6.1.",
+      "key": "c",
+      "hint": "Compare the drop between neighboring points, one line at a time.",
+      "explanation": "In Figure 1 the pH of the open vessel falls by 0.08, 0.10, 0.12 and 0.18, so the last portion has the largest effect. In the sealed vessel it falls by 0.71, 0.35, 0.28 and 0.29, so the first has. The pH follows the ratio of HCO₃⁻ to CO₂. In the sealed vessel the first portion multiplies the small amount of CO₂ several times. In the open vessel CO₂ stays constant, and each portion takes a larger share of the HCO₃⁻ that is left.",
       "sources": [
         "os_chem_14_6"
       ]
@@ -148,23 +148,23 @@
       ]
     },
     {
-      "id": "cp.p.open_closed_buffer.q3",
+      "id": "cp.p.open_closed_buffer.q7",
       "topic": "acids_and_bases",
-      "subtopic": "The Henderson–Hasselbalch equation",
+      "subtopic": "Accounting for added acid",
       "needs_passage": true,
-      "prompt": "After the last portion of HCl, the gas entering the open vessel is replaced by one with one-fourth the partial pressure of CO₂. What is the pH once it is steady? (log 4 = 0.6)",
+      "prompt": "Suppose a repeat run started with 24 mM HCO₃⁻ in the open vessel. The lab recorded four 4.0 mM additions of HCl but measured 12 mM HCO₃⁻ at the end. How much of the recorded HCl would the net decrease in HCO₃⁻ fail to account for?",
       "options": {
-        "a": "6.3",
-        "b": "6.4",
-        "c": "7.5",
-        "d": "8.0"
+        "a": "0 mM",
+        "b": "4 mM",
+        "c": "12 mM",
+        "d": "16 mM"
       },
-      "key": "c",
-      "hint": "Start from the last reading for the open vessel. Which part of the buffer ratio changes, and in which direction?",
-      "explanation": "Dissolved CO₂ is proportional to its partial pressure, so it falls to one-fourth, 0.30 mM. Bicarbonate stays close to 8 mM. The ratio rises four times, which raises the pH by 0.6 from the last reading in Figure 1: 6.9 + 0.6 = 7.5. Subtracting gives 6.3. Starting from the sealed vessel gives 6.4, and starting from the pH before any HCl gives 8.0.",
+      "key": "b",
+      "hint": "How much HCO₃⁻ was there at the start, and how much acid went in?",
+      "explanation": "The recorded additions total 16 mM HCl. Each mole of H⁺ consumes one mole of HCO₃⁻ in the model. The measured decrease of 24 − 12 = 12 mM would leave 4 mM of added acid unaccounted for. The lab would need to check the measurements and assumptions. In the original run, the decrease from 24 to 8 mM accounts for all 16 mM.",
       "sources": [
-        "os_chem_11_3",
-        "os_chem_14_6"
+        "os_chem_14_6",
+        "os_chem_11_3"
       ]
     },
     {

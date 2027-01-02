@@ -102,6 +102,14 @@ extension StudyModel {
         public var isDone: Bool { wasFinished || done > 0 && done >= needed - missing }
         /// Nothing is left to answer, and nothing was.
         public var isClosed: Bool { !wasFinished && missing >= needed }
+
+        public init(done: Int, needed: Int, missing: Int = 0, wasFinished: Bool = false, isUnreadable: Bool = false) {
+            self.done = done
+            self.needed = needed
+            self.missing = missing
+            self.wasFinished = wasFinished
+            self.isUnreadable = isUnreadable
+        }
     }
 
     public func goalRecord() -> GoalRecord {
@@ -133,7 +141,9 @@ extension StudyModel {
             // Only questions that were new then or came later, so a review of missed ones doesn't complete two goals.
             let used = bank.used { $0.millisecondsSince1970 < check.since }
             let later = bank.record.questions.filter { $0.topicID == id && !$0.isRetired && !used.contains($0.id) }.map(\.id)
-            return questionState(items.union(later), bank, counts)
+            // Right answers to passage questions an update has withdrawn since keep counting.
+            let withdrawn = bank.answeredRight(where: counts).filter { bank.record.withdrawn[$0]?.topic == id && !used.contains($0) }
+            return questionState(items.union(later).union(withdrawn), bank, counts)
         case .dueCards:
             guard let facts = (record ?? goalRecord()).schedule else { return nil }
             var state = GoalState(right: facts.answeredRight(where: counts).intersection(items), open: [])

@@ -131,39 +131,39 @@
   ],
   "questions": [
     {
-      "id": "cp.p.isomerase_balance.q1",
-      "topic": "chemical_equilibrium",
-      "subtopic": "Equilibrium constant from composition",
+      "id": "cp.p.isomerase_balance.q6",
+      "topic": "reaction_kinetics",
+      "subtopic": "Approach to equilibrium",
       "needs_passage": true,
-      "prompt": "What is the equilibrium constant for S ⇌ P at 25 °C?",
+      "prompt": "A third solution has the same volume, buffer, temperature and total sugar phosphate as the first two, but 60% of the sugar phosphate is present as P at the start. It gets the same amount of enzyme. How long does it take to reach 75%?",
       "options": {
-        "a": "0.25",
-        "b": "0.80",
-        "c": "4.0",
-        "d": "20"
+        "a": "4 min",
+        "b": "6 min",
+        "c": "8 min",
+        "d": "12 min"
       },
-      "key": "c",
-      "hint": "At equilibrium, what percentage is P and what percentage is S?",
-      "explanation": "Both curves in Figure 1 level off at 80% P, which leaves 20% S. The equilibrium constant is [P]/[S] = 80/20 = 4.0. The value 0.25 is for the reverse reaction, and 0.80 is the share of P in the whole mixture, not its ratio to S.",
+      "key": "a",
+      "hint": "Does the mixture remember how it came to hold 60% P?",
+      "explanation": "The rates depend only on the enzyme and on the amounts of S and P present, not on how the mixture was made. In the run that started with S, the share of P passed 60% at 4 min and 75% at 8 min, so this step takes 4 min. The 8 min is counted from 0% P. The run that started with P never falls below 80%, so it doesn't show this interval directly.",
       "sources": [
         "os_chem_13_2"
       ]
     },
     {
-      "id": "cp.p.isomerase_balance.q2",
+      "id": "cp.p.isomerase_balance.q7",
       "topic": "chemical_equilibrium",
-      "subtopic": "Catalysts and equilibrium",
+      "subtopic": "Direction of change at two temperatures",
       "needs_passage": true,
-      "prompt": "The run that started with S is repeated with twice as much enzyme. What is the percentage of P after 3 minutes, and what is it at the end?",
+      "prompt": "A solution with 75% of its sugar phosphate present as P is divided in two. Enzyme is added to one part at 25 °C and to the other at 45 °C. How does the share of P change?",
       "options": {
-        "a": "18% after 3 minutes, and 20% at the end",
-        "b": "70% after 3 minutes, and 80% at the end",
-        "c": "70% after 3 minutes, and 90% at the end",
-        "d": "35% after 3 minutes, and 80% at the end"
+        "a": "It rises at both temperatures",
+        "b": "It rises at 25 °C and falls at 45 °C",
+        "c": "It falls at both temperatures",
+        "d": "It falls at 25 °C and rises at 45 °C"
       },
       "key": "b",
-      "hint": "How long did it take to reach each point with the original amount of enzyme? What does an enzyme leave unchanged?",
-      "explanation": "The rate in each direction is proportional to the enzyme, so twice as much halves the time to reach any composition. Figure 1 shows 70% at 6 minutes, which now comes at 3 minutes. An enzyme lowers the energy barrier in both directions but leaves the free energy difference between S and P unchanged, so the mixture still settles at 80% P.",
+      "hint": "Compare the starting mixture with the one at which each temperature settles.",
+      "explanation": "At 25 °C the mixture settles at 80% P, so a solution with 75% makes more P. At 45 °C it settles at 67% P, so the same solution has too much P, and some turns back into S. An enzyme speeds the approach to equilibrium from either side, but it doesn't set the direction. That depends on how the starting ratio compares with the equilibrium ratio at each temperature.",
       "sources": [
         "os_chem_13_3",
         "os_bio_6_5"

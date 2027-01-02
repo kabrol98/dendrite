@@ -100,39 +100,39 @@
       ]
     },
     {
-      "id": "ps.p.pooled_transcription.q2",
+      "id": "ps.p.pooled_transcription.q6",
       "topic": "social_influence",
       "subtopic": "Social loafing",
       "needs_passage": true,
-      "prompt": "Which factor best accounts for output on clear logs across all three kinds of scoring?",
+      "prompt": "On clear logs, pooled scoring lowered output compared with individual scoring. About what share of this loss disappeared when scoring was linked instead?",
       "options": {
-        "a": "How far members' arousal rose above its resting level",
-        "b": "How hard members said on the questionnaire that they had tried",
-        "c": "Whether members thought that an official would see their own total",
-        "d": "Whether members had reason to think that their own output mattered"
+        "a": "10%",
+        "b": "30%",
+        "c": "60%",
+        "d": "90%"
       },
       "key": "d",
-      "hint": "Output was high in two of the three conditions. What did those two share?",
-      "explanation": "Output was high with individual scoring (80) and linked scoring (78), and low with pooled scoring (60). In the first two, a person's own lines made a difference, either to their review or to whether the file could be used. An official saw individual totals only with individual scoring, so that can't explain 78 lines. Arousal was low with linked scoring, and reported effort was the same everywhere.",
+      "hint": "Find the size of the loss first, then how much of it linked scoring won back.",
+      "explanation": "Pooling lowered output from 80 to 60 lines, a loss of 20. Linked scoring gave 78, which won back 18 of the 20, or 90%. Linked members were as anonymous as pooled ones, but the file was useless if anyone left a gap. People tend to loaf less when their own part can’t be covered by others. The value 10% is the share of the loss that remained, and 30% compares the 18 lines with the 60 typed under pooled scoring.",
       "sources": [
         "os_psy_12_4"
       ]
     },
     {
-      "id": "ps.p.pooled_transcription.q3",
+      "id": "ps.p.pooled_transcription.q7",
       "topic": "social_influence",
       "subtopic": "Effects of arousal on performance",
       "needs_passage": true,
-      "prompt": "On faded logs, how did output and arousal under both pooled and linked scoring compare with individual scoring?",
+      "prompt": "When scoring was pooled and not individual, by what proportion did output change on each kind of log?",
       "options": {
-        "a": "Output was lower, and arousal was lower",
-        "b": "Output was higher, and arousal was lower",
-        "c": "Output was lower, and arousal was higher",
-        "d": "Output was higher, and arousal was higher"
+        "a": "It rose by a quarter on faded logs and fell by a third on clear ones",
+        "b": "It fell by a quarter on faded logs and by a quarter on clear ones",
+        "c": "It rose by a third on faded logs and fell by a quarter on clear ones",
+        "d": "It fell by a third on faded logs and rose by a quarter on clear ones"
       },
-      "key": "b",
-      "hint": "Compare each kind of shared scoring separately with individual scoring.",
-      "explanation": "On difficult logs, individual scoring gave 24 lines at 2.5 µS above baseline. Pooled and linked scoring gave 32 and 31 at 1.3 and 1.2 µS. Both shared formats had lower arousal and higher output than individual scoring, despite differing in whether each share was needed. Reported effort was constant.",
+      "key": "c",
+      "hint": "Divide each change by the output under individual scoring.",
+      "explanation": "On faded logs, output rose from 24 to 32, and 8 ÷ 24 is a third. On clear logs it fell from 80 to 60, and 20 ÷ 80 is a quarter. Arousal was lower under pooled scoring for both. Being judged raises arousal, which tends to get in the way of hard tasks and to help easy ones. Pooling may also let people loaf on an easy task.",
       "sources": [
         "os_psy_12_4"
       ]
@@ -157,20 +157,20 @@
       ]
     },
     {
-      "id": "ps.p.pooled_transcription.q5",
+      "id": "ps.p.pooled_transcription.q8",
       "topic": "social_influence",
-      "subtopic": "Effects of arousal on performance",
+      "subtopic": "Choosing a way to score shared work",
       "needs_passage": true,
-      "prompt": "New volunteers practice on faded logs until they read them as easily as clear ones. They are then tested on faded logs under all three kinds of scoring. Based on Table 1, which pattern of output is most likely?",
+      "prompt": "One person will spend 20 minutes on clear logs and 20 minutes on faded logs, with the same scoring for both. Going by Table 1, which would give more correct lines in all, individual or linked scoring?",
       "options": {
-        "a": "Individual and linked scoring about equal, and pooled scoring lower",
-        "b": "Individual scoring highest, and pooled and linked scoring about equal",
-        "c": "Pooled and linked scoring about equal, and individual scoring lower",
-        "d": "Pooled scoring highest, and individual and linked scoring about equal"
+        "a": "Linked scoring, by about 17 lines",
+        "b": "Linked scoring, by about 5 lines",
+        "c": "Individual scoring, by about 17 lines",
+        "d": "Individual scoring, by about 5 lines"
       },
-      "key": "a",
-      "hint": "After the practice, which rows of the table should these volunteers resemble?",
-      "explanation": "The two kinds of log differed in how easy they were to read. Once faded logs are easy, the pattern for clear logs should apply: 80 with individual, 78 with linked and 60 with pooled scoring. The pattern in which pooled and linked scoring match and individual scoring is lower belongs to logs that are still hard.",
+      "key": "b",
+      "hint": "Add the two kinds of log together for each kind of scoring.",
+      "explanation": "Individual scoring gives 80 + 24 = 104 lines, and linked scoring gives 78 + 31 = 109, or 5 more. Individual scoring is slightly ahead on clear logs, but it loses 7 lines on faded ones, where the higher arousal that goes with being judged may get in the way. The figure of 17 is how far linked scoring is ahead of pooled scoring, which gives 92.",
       "sources": [
         "os_psy_12_4"
       ]

@@ -360,9 +360,10 @@ struct ReportPage: View {
                 // After a review, what the week has next comes first.
                 let next = next
                 if report.items.isEmpty {
-                    Text("Every question from this session is hidden, so there are no results.").card()
+                    Text("Every question from this session is hidden or no longer in the app, so there are no results.").card()
                 } else {
                     if session.isCheckUp { CheckUpSummary(model: model, report: report) } else { summary(report, next) }
+                    if report.withdrawn > 0 { Text(withdrawnNote(report.withdrawn)).fixedSize(horizontal: false, vertical: true).card().accessibilityIdentifier("report-withdrawn") }
                     list("What went well", report.wentWell, empty: "Nothing was right without help this time.")
                     list("What didn’t", report.didNot, empty: "Nothing. Every answer was right without help.")
                 }

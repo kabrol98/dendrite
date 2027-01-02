@@ -20,11 +20,6 @@
       "id": "os_ap_20_2",
       "title": "Anatomy and Physiology 2e, 20.2 Blood Flow, Blood Pressure, and Resistance",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-2-blood-flow-blood-pressure-and-resistance"
-    },
-    {
-      "id": "os_ap_20_4",
-      "title": "Anatomy and Physiology 2e, 20.4 Homeostatic Regulation of the Vascular System",
-      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system"
     }
   ],
   "blocks": [
@@ -113,48 +108,48 @@
       ]
     },
     {
-      "id": "bb.p.seal_blood_flow_dive.q2",
+      "id": "bb.p.seal_blood_flow_dive.q8",
       "topic": "circulatory_system",
-      "subtopic": "Resistance and pressure",
+      "subtopic": "Sharing out the blood flow",
       "needs_passage": true,
-      "prompt": "What happened to the total resistance of the blood vessels during the dive?",
+      "prompt": "How did the resistance of the vessels that supply the heart muscle change from rest to dive?",
       "options": {
-        "a": "It rose fivefold",
-        "b": "It rose twofold",
-        "c": "It fell to one fifth",
+        "a": "It rose threefold",
+        "b": "It rose tenfold",
+        "c": "It rose fivefold",
         "d": "It did not change"
       },
       "key": "a",
-      "hint": "Which two quantities set the resistance, and which of them changed?",
-      "explanation": "Resistance is the pressure difference divided by the flow. Pressure stayed at 100 mmHg while total flow fell from 20 to 4 L/min, so resistance went from 5 to 25 mmHg per L/min, a fivefold rise. Steady pressure does not mean steady resistance. It means that the rise in resistance matched the fall in flow.",
+      "hint": "Arterial pressure is given in the text. What happened to the flow in this one organ?",
+      "explanation": "The pressure that drives the blood was 100 mmHg both times, while flow to the heart muscle fell from 1.5 to 0.5 L/min. One third of the flow at the same pressure means three times the resistance. It is tempting to expect the heart to be spared like the brain, whose flow stayed at 1.0 L/min, but a heart that beats slowly needs less O₂. Fivefold is the change for the whole body, and tenfold is the change for skeletal muscle.",
       "sources": [
         "os_ap_20_2"
       ]
     },
     {
-      "id": "bb.p.seal_blood_flow_dive.q3",
+      "id": "bb.p.seal_blood_flow_dive.q7",
       "topic": "circulatory_system",
-      "subtopic": "Sharing out the blood flow",
+      "subtopic": "Resistance and pressure",
       "needs_passage": true,
-      "prompt": "With the α-adrenergic blocker, what most likely made it hard for the seals to stay under water?",
+      "prompt": "In dives with the α-adrenergic blocker, suppose that each heartbeat pumped as much blood as in a normal dive. How did the total resistance of the blood vessels compare with its value at rest?",
       "options": {
-        "a": "The vessels of muscle constricted, so the muscles ran out of O₂",
-        "b": "The heart rate could not fall, so the heart used more O₂",
-        "c": "Flow to the brain fell, because its driving pressure dropped",
-        "d": "Flow to the brain fell, because its own vessels constricted"
+        "a": "It was about twice as high",
+        "b": "It was about five times as high",
+        "c": "It was about the same",
+        "d": "It was about half as high"
       },
-      "key": "c",
-      "hint": "What holds up arterial pressure in a normal dive, when the heart pumps so little?",
-      "explanation": "In a normal dive, sympathetic nerves narrow the vessels of the kidneys, muscles and other organs through α-adrenergic receptors. This keeps pressure at 100 mmHg, and the brain still gets its usual 1.0 L/min. With the blocker, those vessels stay wider and take a larger share of the small output. Pressure fell to 40 mmHg, probably too low to drive normal flow through the brain, although this flow wasn't measured with the drug. Heart rate still fell to 20, and vessels can't constrict through blocked receptors.",
+      "key": "a",
+      "hint": "Resistance is pressure divided by flow. Work out the flow from the heart rate.",
+      "explanation": "Heart rate was 20 beats per minute, as in a normal dive. If each beat pumped the same 200 mL, total flow was again 4 L/min. Pressure was 40 mmHg, so resistance was 40 ÷ 4 = 10 mmHg per L/min. At rest it is 100 ÷ 20 = 5, so it doubled. In a normal dive it reaches 25, five times the resting value.",
       "sources": [
-        "os_ap_20_4"
+        "os_ap_20_2"
       ]
     },
     {
       "id": "bb.p.seal_blood_flow_dive.q4",
       "topic": "circulatory_system",
       "subtopic": "Lactate after a dive",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "Why did arterial lactate peak after the dive and not during it?",
       "options": {
         "a": "Muscle began to make lactate only when the seal breathed again",
@@ -170,21 +165,22 @@
       ]
     },
     {
-      "id": "bb.p.seal_blood_flow_dive.q5",
-      "topic": "nervous_system",
-      "subtopic": "Autonomic control in a dive",
+      "id": "bb.p.seal_blood_flow_dive.q6",
+      "topic": "circulatory_system",
+      "subtopic": "Work of the heart",
       "needs_passage": true,
-      "prompt": "Which set of changes in autonomic signals accounts for a normal dive?",
+      "prompt": "The work that the heart does per minute is roughly arterial pressure times total flow. From rest to dive, how did blood flow to the heart muscle change per unit of this work?",
       "options": {
-        "a": "Fewer parasympathetic signals to the heart and more sympathetic signals to vessels",
-        "b": "More parasympathetic signals to the heart and fewer sympathetic signals to vessels",
-        "c": "More parasympathetic signals to the heart and more sympathetic signals to vessels",
-        "d": "Fewer sympathetic signals both to the heart and to vessels"
+        "a": "It fell by about four fifths",
+        "b": "It fell by about two thirds",
+        "c": "It rose by about two thirds",
+        "d": "It did not change"
       },
       "key": "c",
-      "hint": "What did each drug prevent?",
-      "explanation": "Blocking muscarinic receptors stopped the heart from slowing, so the slowing depends on acetylcholine from parasympathetic fibers. Blocking α-adrenergic receptors let the pressure fall, so the narrowing of vessels depends on norepinephrine from sympathetic fibers. Both divisions are therefore active at once, on different targets. Less sympathetic activity alone would not fit, because then the muscarinic blocker would have had little effect on heart rate.",
+      "hint": "Work out how much the heart’s work fell, and compare that with the fall in its own blood flow.",
+      "explanation": "Total flow fell from 20 to 4 L/min. Pressure was the same, so the work per minute also fell to one fifth. Flow to the heart muscle fell less, from 1.5 to 0.5 L/min, or to one third. One third divided by one fifth is 5/3, so flow per unit of work rose by about two thirds. Flow to the heart muscle alone fell by two thirds, and work alone fell by four fifths.",
       "sources": [
+        "os_ap_20_2",
         "os_ap_19_4"
       ]
     }

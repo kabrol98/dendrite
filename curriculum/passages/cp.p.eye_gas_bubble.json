@@ -153,21 +153,22 @@
       ]
     },
     {
-      "id": "cp.p.eye_gas_bubble.q2",
+      "id": "cp.p.eye_gas_bubble.q6",
       "topic": "gases",
-      "subtopic": "Diffusion into a bubble",
+      "subtopic": "Diffusion into and out of a bubble",
       "needs_passage": true,
-      "prompt": "Suppose the inflowing fluid and the fluid in the chamber had been stripped of all dissolved gas before the test. What would the volume of a gas H bubble have done?",
+      "prompt": "At about what time was gas entering the gas H bubble as fast as gas was leaving it?",
       "options": {
-        "a": "Risen to a higher peak, because gas H would have stayed inside",
-        "b": "Fallen slowly from 1.0 mL without first rising",
-        "c": "Stayed at 1.0 mL, because no dissolved gas would have been able to enter",
-        "d": "Fallen rapidly from 1.0 mL, as H dissolves readily"
+        "a": "1 day",
+        "b": "2 days",
+        "c": "4 days",
+        "d": "6 days"
       },
-      "key": "b",
-      "hint": "Which gases made the bubble grow in the real test, and where did they come from?",
-      "explanation": "The bubble grew because nitrogen, oxygen and carbon dioxide diffused in from the fluid, where their partial pressures were higher, faster than gas H left. With none of them in the fluid, nothing can enter, and the bubble can only lose gas. Gas H dissolves only a little, but it does dissolve, and the flowing fluid carries it away. So the bubble shrinks slowly from the start instead of holding its volume.",
+      "key": "d",
+      "hint": "What does the volume do when the two flows are equal?",
+      "explanation": "The pressure and temperature of the bubble are fixed, so its volume follows the total amount of gas in it. Equal flows in and out mean that the volume is neither rising nor falling, and in Figure 1 that happens at the top of the curve, 2.9 mL at about day 6. Before then more nitrogen, oxygen and carbon dioxide came in than gas H went out. After day 6 the bubble shrank, so more gas was leaving than entering.",
       "sources": [
+        "os_chem_9_2",
         "os_chem_9_4"
       ]
     },
@@ -213,7 +214,7 @@
       "id": "cp.p.eye_gas_bubble.q5",
       "topic": "gases",
       "subtopic": "Direction of diffusion",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "Air is about 79% nitrogen and 21% oxygen, with almost no carbon dioxide. At the start of the air test, which way did each gas have a net flow?",
       "options": {
         "a": "Nitrogen, oxygen and carbon dioxide all out of the bubble",

@@ -136,21 +136,22 @@
       ]
     },
     {
-      "id": "cp.p.leaf_acid_titration.q2",
+      "id": "cp.p.leaf_acid_titration.q6",
       "topic": "titration",
-      "subtopic": "Forms of a diprotic acid",
+      "subtopic": "Comparing two acids by titration",
       "needs_passage": true,
-      "prompt": "At which of these pH values is the largest share of the acid in the form HX⁻?",
+      "prompt": "An equal mass of a different pure acid, also with two COOH groups, is titrated in the same way. Its two steepest regions are centered on 16.0 and 32.0 mL. How does this acid compare with H₂X?",
       "options": {
-        "a": "2.9",
-        "b": "4.3",
-        "c": "5.2",
-        "d": "5.7"
+        "a": "Its molar mass is the same, but its groups are weaker acids",
+        "b": "Its molar mass is higher",
+        "c": "Its molar mass is lower",
+        "d": "Its molar mass is the same, but its groups are stronger acids"
       },
       "key": "b",
-      "hint": "When has one mole of OH⁻ been added per mole of H₂X?",
-      "explanation": "The first 20.0 mL of base turns nearly all of the H₂X into HX⁻, and Figure 1 shows a pH of 4.3 there. Before that, at pH 2.9, about half is still H₂X. Beyond it, HX⁻ is turned into X²⁻: about one-fourth is X²⁻ at pH 5.2, and about half at pH 5.7.",
+      "hint": "What does a smaller or larger volume say about the number of molecules in the sample?",
+      "explanation": "The steepest regions for H₂X were at 20.0 and 40.0 mL. The new acid needs less base for the same mass, so the sample holds fewer moles, and each mole has a larger mass: 1.60 mmol in 0.208 g is 130 g/mol, against 104 g/mol for H₂X. The equivalence volumes alone do not tell us which acid is stronger. For H₂X, estimate the first pKa from the pH halfway to the first equivalence point (10 mL) and the second from the pH halfway between the two equivalence points (30 mL).",
       "sources": [
+        "os_chem_4_5",
         "os_chem_14_7"
       ]
     },

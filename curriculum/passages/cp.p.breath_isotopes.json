@@ -125,40 +125,40 @@
   ],
   "questions": [
     {
-      "id": "cp.p.breath_isotopes.q1",
+      "id": "cp.p.breath_isotopes.q6",
       "topic": "magnetism",
-      "subtopic": "Mass and path in a magnetic field",
+      "subtopic": "Radius of a path in a magnetic field",
       "needs_passage": true,
-      "prompt": "At about what accelerating voltage would singly charged ions of mass 36 u reach the detector?",
+      "prompt": "In a second instrument with the same magnetic field, the slit accepts only ions whose path has a radius of 10 cm. What accelerating voltage brings ions of mass 44 u to the detector?",
       "options": {
-        "a": "3,700 V",
-        "b": "4,500 V",
-        "c": "5,000 V",
-        "d": "5,500 V"
+        "a": "1,125 V",
+        "b": "2,250 V",
+        "c": "9,000 V",
+        "d": "18,000 V"
       },
-      "key": "d",
-      "hint": "Compare the two masses and voltages given in the passage. What combination of them stays the same?",
-      "explanation": "The ions gain kinetic energy qV, so their momentum is √(2mqV). The radius of the path is this momentum divided by qB, so at a fixed field, radius and charge, mass times voltage must stay the same. The passage agrees: 44 × 4,500 = 45 × 4,400 = 198,000. For mass 36, the voltage is 198,000 ÷ 36 = 5,500 V. Scaling the voltage in direct proportion to the mass gives about 3,700 V.",
+      "key": "a",
+      "hint": "How does speed depend on radius here, and how does voltage depend on speed?",
+      "explanation": "The magnetic force supplies the centripetal force, so r = mv/qB. In the first instrument the radius is 20 cm, so half the radius needs half the speed. The voltage gives the ion its kinetic energy, qV = ½mv², so half the speed takes a quarter of the voltage: 4,500 ÷ 4 = 1,125 V. Halving the voltage would give 2,250 V, which forgets that kinetic energy depends on the square of the speed.",
       "sources": [
         "os_phys_22_5",
         "os_phys_22_11"
       ]
     },
     {
-      "id": "cp.p.breath_isotopes.q2",
-      "topic": "electrostatics",
-      "subtopic": "Kinetic energy from a voltage",
+      "id": "cp.p.breath_isotopes.q7",
+      "topic": "magnetism",
+      "subtopic": "Accelerating voltage and path",
       "needs_passage": true,
-      "prompt": "How much more kinetic energy does an ion of mass 44 u have on reaching the slit than an ion of mass 45 u, each at its own voltage?",
+      "prompt": "In the original instrument, with its 20 cm path, the supply develops a fault and holds the accelerating voltage at 4,350 V. How do the paths of the two kinds of ion now compare with the path that leads through the slit?",
       "options": {
-        "a": "0 eV",
-        "b": "1 eV",
-        "c": "50 eV",
-        "d": "100 eV"
+        "a": "Both are too gently curved",
+        "b": "Mass 44 is too tightly curved, and mass 45 too gently",
+        "c": "Both are too tightly curved",
+        "d": "Mass 44 is too gently curved, and mass 45 too tightly"
       },
-      "key": "d",
-      "hint": "Where does an ion gain its energy? Then ask whether the magnetic field can add to it or take any away.",
-      "explanation": "An ion that starts almost at rest gains kinetic energy equal to its charge times the voltage. With one unit of charge, that is 4,500 eV for mass 44 and 4,400 eV for mass 45, a difference of 100 eV. The magnetic force is always at a right angle to the velocity, so it does no work. An equal radius here means equal momentum, not equal energy.",
+      "key": "c",
+      "hint": "Compare this voltage with the one that each ion needs.",
+      "explanation": "Mass 44 needs 4,500 V and mass 45 needs 4,400 V to reach the slit. At 4,350 V both ions have less than that, so both move more slowly than they should. Since r = mv/qB, a lower speed gives a smaller radius, and both paths are too tight. A voltage between the two values would make mass 44 curve too tightly and mass 45 too gently.",
       "sources": [
         "os_phys_22_5",
         "os_phys_19_1"
@@ -185,22 +185,22 @@
       ]
     },
     {
-      "id": "cp.p.breath_isotopes.q4",
+      "id": "cp.p.breath_isotopes.q8",
       "topic": "nucleus_of_the_atom",
-      "subtopic": "Overlap in a mass spectrum",
+      "subtopic": "Correcting a tracer result",
       "needs_passage": true,
-      "prompt": "Before N₂O got into it, a cycling sample matched the group's mean ratio at 60 min. The N₂O⁺ ions then added a current equal to 10% of the CO₂⁺ current at mass 44. What ratio did the instrument report? (Count only nitrogen of mass 14 u and oxygen of mass 16 u.)",
+      "prompt": "Suppose that with ordinary glucose the ratio had risen by 0.20 percentage points in the cycling group over 120 min, and not at all in the resting group. About how much of the rise seen in the cycling group with enriched glucose could then be put down to a change in fuels?",
       "options": {
-        "a": "1.20%",
-        "b": "1.32%",
-        "c": "1.42%",
-        "d": "1.45%"
+        "a": "About a quarter",
+        "b": "All of it",
+        "c": "About a tenth",
+        "d": "About half"
       },
-      "key": "a",
-      "hint": "Add up the mass of N₂O. Which current does it join, and is that the top or the bottom of the fraction?",
-      "explanation": "N₂O has a mass of 14 + 14 + 16 = 44 u, so its ions reach the slit with ordinary CO₂. If CO₂⁺ gives 100 units of current at mass 44 and 1.32 at mass 45, the contaminant adds 10 units to the bottom of the fraction. The ratio falls to 1.32 ÷ 110, or 1.20%. A result of 1.45% would need the current at mass 45 to rise by a tenth instead.",
+      "key": "d",
+      "hint": "How far did the ratio for this group climb in Figure 1?",
+      "explanation": "With enriched glucose the cycling group's ratio rose from 1.10% to 1.50%, or 0.40 points. A rise of 0.20 points without any label would account for half of that. Comparing 0.20 with the gap between the two groups at 120 min, 0.22 points, makes it look like nearly all. The true control rose by only 0.02 points, so the researchers' conclusion stands.",
       "sources": [
-        "os_phys_22_11"
+        "os_bio_1_1"
       ]
     },
     {

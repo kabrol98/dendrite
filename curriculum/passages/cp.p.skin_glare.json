@@ -144,39 +144,39 @@
       ]
     },
     {
-      "id": "cp.p.skin_glare.q2",
+      "id": "cp.p.skin_glare.q6",
       "topic": "light",
       "subtopic": "Separating two sources of light",
       "needs_passage": true,
-      "prompt": "What did the layer of oil change about the light that returned from the skin?",
+      "prompt": "How many times as much light did the surface reflect after the oil was applied as before?",
       "options": {
-        "a": "It increased the surface reflection and reduced the scattered light",
-        "b": "It increased the surface reflection and left the scattered light as it was",
-        "c": "It increased the surface reflection and the scattered light equally",
-        "d": "It increased the scattered light and left the surface reflection as it was"
+        "a": "1.3 times",
+        "b": "1.5 times",
+        "c": "1.7 times",
+        "d": "2.0 times"
       },
-      "key": "b",
-      "hint": "At which angle does only one of the two parts reach the sensor?",
-      "explanation": "At 90° the camera filter blocks the polarized surface reflection, and only scattered light is recorded. Dry and oiled skin both gave 20 there, so the scattered part was the same. At 0° oiled skin gave 100 and dry skin 60. The difference of 40 is therefore extra surface reflection.",
+      "key": "d",
+      "hint": "What must be taken away from the brightness at 0° to leave the surface reflection?",
+      "explanation": "At 90° the surface reflection is blocked, and both dry and oiled skin read 20, which is half of the scattered light. That half is also in the readings at 0°, so the surface reflection is 60 − 20 = 40 for dry skin and 100 − 20 = 80 for oiled skin, a factor of 2.0. Dividing the readings at 0° directly gives 1.7, because the scattered light hasn't been removed.",
       "sources": [
         "os_phys_27_8"
       ]
     },
     {
-      "id": "cp.p.skin_glare.q3",
+      "id": "cp.p.skin_glare.q7",
       "topic": "light",
-      "subtopic": "Contrast",
+      "subtopic": "Comparing light from beneath the surface",
       "needs_passage": true,
-      "prompt": "Contrast can be described by the ratio of the brightness of the mole to that of dry skin. At which setting does this ratio differ most from 1, and why?",
+      "prompt": "The light that comes back from beneath the surface of the mole is what share of the light that comes back from beneath the surface of dry skin?",
       "options": {
-        "a": "90°, because light that is equal in both patches has been removed",
-        "b": "45°, because both patches send the sensor equal parts of each kind of light",
-        "c": "0°, because the difference between the two patches is greatest there",
-        "d": "No setting, because the two patches differ by 12 units at every angle"
+        "a": "40%",
+        "b": "60%",
+        "c": "70%",
+        "d": "80%"
       },
       "key": "a",
-      "hint": "Work out the ratio, not the difference, at each end of the range.",
-      "explanation": "At 0° the ratio is 48 ÷ 60 = 0.80, and at 90° it is 8 ÷ 20 = 0.40. Both patches have the same surface reflection, 40 units, which adds the same amount to each and pulls the ratio toward 1. Crossing the filters removes it. The difference is 12 units at all angles, but the ratio isn't constant.",
+      "hint": "At which setting does no surface reflection reach the sensor?",
+      "explanation": "Surface reflection keeps the polarization of the lamp's light, so it is blocked at 90°. There the mole reads 8 and dry skin 20, which is 40%. Each is half of the scattered light, so the ratio isn't affected by the filter. At 60°, 45° and 0° the ratios are 60%, 70% and 80%, because the same surface reflection is added to both patches and hides part of the difference.",
       "sources": [
         "os_phys_27_8"
       ]
@@ -185,7 +185,7 @@
       "id": "cp.p.skin_glare.q4",
       "topic": "light",
       "subtopic": "Role of the lamp filter",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "Suppose the filter were taken off the lamp, so that the skin was lit with unpolarized light. How would the brightness of dry skin change as the camera filter was turned?",
       "options": {
         "a": "It would still be highest at 0° and lowest at 90°",

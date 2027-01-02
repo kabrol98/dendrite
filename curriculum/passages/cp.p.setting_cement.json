@@ -100,20 +100,20 @@
   ],
   "questions": [
     {
-      "id": "cp.p.setting_cement.q1",
+      "id": "cp.p.setting_cement.q6",
       "topic": "stoichiometry",
-      "subtopic": "Reactant in excess",
+      "subtopic": "Water bound and water left over",
       "needs_passage": true,
-      "prompt": "How does the mass of water in the mixture compare with the mass needed to react with all of the powder?",
+      "prompt": "How much of the water mixed with the coarse powder had not reacted after 7 days?",
       "options": {
-        "a": "2.2 times as large",
-        "b": "6.7 times as large",
-        "c": "20 times as large",
-        "d": "60 times as large"
+        "a": "3.42 g",
+        "b": "3.46 g",
+        "c": "3.51 g",
+        "d": "3.56 g"
       },
-      "key": "c",
-      "hint": "How many moles of powder are in 9.30 g? How many of them react with each mole of water?",
-      "explanation": "The powder is 9.30 ÷ 310 = 0.030 mol. Three moles react with one mole of water, so 0.010 mol of water is needed, or 0.18 g. The mixture has 3.60 g, which is 20 times as much. Assuming one water for each Ca₃(PO₄)₂ gives 0.54 g and a ratio of 6.7. Turning the ratio upside down, with three waters for each, gives 2.2.",
+      "key": "b",
+      "hint": "What does the gain in dry mass tell you about the water?",
+      "explanation": "Water that reacts stays in the crystals when a sample is dried, so the gain in dry mass is the water taken up. For the coarse powder at 7 days this is 9.44 − 9.30 = 0.14 g, and 3.60 − 0.14 = 3.46 g was left over. The fine powder had taken up 0.18 g by then and left 3.42 g. Most of the water never reacts, and the space it fills becomes pores.",
       "sources": [
         "os_chem_4_3",
         "os_chem_4_4"
@@ -159,39 +159,39 @@
       ]
     },
     {
-      "id": "cp.p.setting_cement.q4",
+      "id": "cp.p.setting_cement.q7",
       "topic": "reaction_kinetics",
-      "subtopic": "Extent of reaction or elapsed time",
+      "subtopic": "Particle size and time to react",
       "needs_passage": true,
-      "prompt": "Which comparison in Table 1 best supports the view that strength depends on how much powder has reacted, and not on the age of the cement or the size of its particles?",
+      "prompt": "How long did the coarse powder take to react to the same extent as the fine powder had in 1 day?",
       "options": {
-        "a": "Fine at 1 day and fine at 7 days",
-        "b": "Coarse at 7 days and fine at 1 day",
-        "c": "Coarse at 1 day and fine at 7 days",
-        "d": "Coarse at 3 days and fine at 3 days"
+        "a": "Clearly longer than 7 days",
+        "b": "About 3 days",
+        "c": "About 7 days",
+        "d": "Between 1 and 3 days"
       },
-      "key": "b",
-      "hint": "Look for two samples in which the amount reacted is the same and the other two factors are not.",
-      "explanation": "Coarse at 7 days and fine at 1 day have the same dry mass, 9.44 g, so the same amount has reacted. Their strengths are almost equal, at 24 and 25 MPa, although both age and particle size differ. Coarse at 1 day and fine at 7 days also differ in age and particle size, but so does the amount reacted, and any of the three could explain 5 against 36 MPa. In the other two pairs, too, the amount reacted changes together with age or particle size.",
+      "key": "c",
+      "hint": "Which column shows how much powder has reacted?",
+      "explanation": "The dry mass shows the extent of reaction, because both portions began with 9.30 g of powder. The fine powder reached 9.44 g at 1 day, and the coarse powder reached 9.44 g at 7 days. Fine grinding exposes more surface to the water, so the same change takes less time. The strengths at those two times, 25 and 24 MPa, are also nearly equal, although one cement was seven times as old.",
       "sources": [
         "os_chem_12_2"
       ]
     },
     {
-      "id": "cp.p.setting_cement.q5",
+      "id": "cp.p.setting_cement.q8",
       "topic": "stoichiometry",
-      "subtopic": "Changing the reactant in excess",
+      "subtopic": "Extent of reaction and strength",
       "needs_passage": true,
-      "prompt": "The fine powder is mixed with 2.70 g of water instead of 3.60 g, and is packed without trapping air. Which result is most likely after 7 days?",
+      "prompt": "A larger sample is made from 18.60 g of powder with twice the usual water. Its dry mass is 18.78 g. If strength depends only on the share of powder that has reacted, what strength is expected?",
       "options": {
-        "a": "Dry mass 9.44 g and strength above 36 MPa",
-        "b": "Dry mass 9.48 g and strength below 36 MPa",
-        "c": "Dry mass 9.48 g and strength above 36 MPa",
-        "d": "Dry mass 9.44 g and strength below 36 MPa"
+        "a": "13 MPa",
+        "b": "24 MPa",
+        "c": "33 MPa",
+        "d": "36 MPa"
       },
-      "key": "c",
-      "hint": "Is there still enough water for all of the powder? What becomes of the rest?",
-      "explanation": "Complete reaction takes 0.18 g of water, and 2.70 g is 15 times as much, so water doesn't limit the reaction. If the fine powder again finishes within 7 days, the dry mass is again 9.48 g. Less water is left over, so fewer pores form, and the passage says that strength falls as the volume of pores rises. The cement should therefore be stronger than 36 MPa. A dry mass of 9.44 g would mean that part of the powder had not reacted.",
+      "key": "a",
+      "hint": "Scale the gain in mass to the amount of powder before you compare it with the table.",
+      "explanation": "The gain is 0.18 g for 18.60 g of powder, which is the same share as 0.09 g for 9.30 g. In Table 1 that is the coarse powder at 3 days, 9.39 g, with a strength of 13 MPa. About half of the powder has reacted. A gain of 0.18 g means complete reaction, and 36 MPa, only for a sample of the usual size.",
       "sources": [
         "os_chem_4_4"
       ]

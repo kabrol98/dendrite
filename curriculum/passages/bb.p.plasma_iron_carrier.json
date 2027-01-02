@@ -210,20 +210,20 @@
       ]
     },
     {
-      "id": "bb.p.plasma_iron_carrier.q4",
+      "id": "bb.p.plasma_iron_carrier.q6",
       "topic": "amino_acids",
       "subtopic": "Side chains and function",
       "needs_passage": true,
-      "prompt": "What does the glutamine variant suggest about the lysine in site 1?",
+      "prompt": "A carrier that can load both sites has the lysine in site 1 replaced with glutamine. If each site behaves as it did when tested alone, what share of all its sites should still hold iron after three minutes at pH 5.5 with the receptor?",
       "options": {
-        "a": "It is the point at which the receptor acts on the site",
-        "b": "It is one of the groups that bind the iron directly",
-        "c": "Its positive charge at low pH helps to hold the iron",
-        "d": "Its positive charge at low pH helps to open the site"
+        "a": "5%",
+        "b": "48%",
+        "c": "55%",
+        "d": "98%"
       },
-      "key": "d",
-      "hint": "Which charge can lysine take on at low pH that glutamine can't? What was lost along with it?",
-      "explanation": "Glutamine is about as polar as an uncharged lysine but can't gain a proton in this range. With glutamine in place, site 1 kept 96% of its iron at pH 5.5, not 10%. So the site no longer responds to acid, and the charge that lysine gains seems to drive release. If lysine held the iron, by its charge or directly, replacing it should have made the site lose iron more easily. The receptor has no effect on site 1, with lysine or glutamine there.",
+      "key": "b",
+      "hint": "Find the value for each site separately, and then take the average.",
+      "explanation": "With glutamine in place, site 1 keeps 96% of its iron, with or without the receptor. Site 2 is unchanged, and with the receptor it keeps none. The average is (96 + 0) ÷ 2 = 48%. Without the receptor, site 2 would keep all of its iron and the average would be 98%. The values 5% and 55% belong to the normal carrier, with and without the receptor.",
       "sources": [
         "os_bio_3_4"
       ]
@@ -232,7 +232,7 @@
       "id": "bb.p.plasma_iron_carrier.q5",
       "topic": "nonenzymatic_proteins",
       "subtopic": "Binding affinity",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "When does the empty carrier come off the receptor?",
       "options": {
         "a": "At the cell surface, because it is held weakly at pH 7.4",

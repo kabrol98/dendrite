@@ -166,39 +166,39 @@
   ],
   "questions": [
     {
-      "id": "ps.p.water_lessons.q1",
+      "id": "ps.p.water_lessons.q5",
       "topic": "socialization",
-      "subtopic": "Agents of socialization and their reach",
+      "subtopic": "What lessons and a task each taught",
       "needs_passage": true,
-      "prompt": "Judging by Figure 1 and Table 1, what did the lessons achieve when they were given without the task?",
+      "prompt": "Compare children who had the lessons and the task with children who had only the lessons. Which of their results in week 8 were clearly higher, by at least a tenth?",
       "options": {
-        "a": "They changed what children knew but not what they valued or how much water homes used",
-        "b": "They changed what children valued and cut water use at home by about a tenth",
-        "c": "They changed what children and adults valued but not how much water homes used",
-        "d": "They changed what children knew and valued but not how much water homes used"
+        "a": "Both knowledge and agreement with the duty",
+        "b": "Knowledge, but not agreement with the duty",
+        "c": "Agreement with the duty, but not knowledge",
+        "d": "Neither knowledge nor agreement with the duty"
       },
       "key": "d",
-      "hint": "Compare the second condition with the first, one measure at a time.",
-      "explanation": "With lessons only, children scored 8 rather than 4 on knowledge, and 72% rather than 41% felt a duty to save water. Adults’ views were about the same as without lessons (43% and 41%). Water use stayed between 149 and 151 L in both conditions, and such small ups and downs are no sign of an effect. A cut of a tenth would be about 15 L. The school had socialized the children, but there is no sign that the new norm had reached the rest of the household.",
+      "hint": "Use the last two columns of Table 1, and only the rows about children.",
+      "explanation": "The knowledge score was 8 in both conditions, and 73% and 72% of the children agreed that people have a duty to save water. So the task added almost nothing to what the lessons had done for children. What it changed was at home: more adults agreed with the duty (67% and 43%), and homes used less water. A program can work without making its first audience know or value anything more.",
       "sources": [
         "os_soc_5_3"
       ]
     },
     {
-      "id": "ps.p.water_lessons.q2",
+      "id": "ps.p.water_lessons.q6",
       "topic": "socialization",
       "subtopic": "Direction of socialization",
       "needs_passage": true,
-      "prompt": "Which description of socialization fits the homes in the third condition best?",
+      "prompt": "In week 8, how did adults and children in the third condition compare in agreeing that people have a duty to save water?",
       "options": {
-        "a": "Children acted as agents who passed a norm on to their parents",
-        "b": "Children gave up an old identity in order to take on a new one",
-        "c": "Parents acted as agents who passed a norm on to their children",
-        "d": "Parents prepared in advance for a role that they would take on later"
+        "a": "Adults agreed a little less often than children",
+        "b": "Adults agreed less than half as often as children",
+        "c": "Adults agreed a little more often than children",
+        "d": "Adults agreed more than twice as often as children"
       },
       "key": "a",
-      "hint": "Who checked on whom at home?",
-      "explanation": "Children were taught the norm at school, and adults in the same homes came to share it far more often than where there was no task (67%, compared with 43%). The father’s remark shows the child checking and the adult explaining. Influence is usually pictured as running from parent to child, but it can also run the other way. Preparing for a later role is anticipatory socialization, and giving up an identity is part of resocialization. Neither happened here.",
+      "hint": "Stay in one column of Table 1, and compare two rows.",
+      "explanation": "With the lessons and the task, 67% of adults and 73% of children agreed. With lessons only, the gap was much wider, at 43% and 72%. Before the lessons, about 40% of every group had agreed. So adults in the third condition came close to their children’s view, although only the children had been taught. In socialization, norms usually pass from parents to children, but here they seem to have passed the other way.",
       "sources": [
         "os_soc_5_3"
       ]
@@ -223,20 +223,20 @@
       ]
     },
     {
-      "id": "ps.p.water_lessons.q4",
+      "id": "ps.p.water_lessons.q7",
       "topic": "socialization",
       "subtopic": "Separating parts of a program",
       "needs_passage": true,
-      "prompt": "Someone claims that the third condition worked only because the children had been taught about water beforehand. Which added condition would test this claim most directly?",
+      "prompt": "Suppose that each person in a household of four used the mean amount for their condition in week 8. How much less water per day would the household use with the lessons and task than with lessons only?",
       "options": {
-        "a": "A leaflet about water for adults without any lessons at school",
-        "b": "The lessons and the task with younger children",
-        "c": "The weekly task at home without any lessons at school",
-        "d": "The weekly lessons at school for twice as many weeks"
+        "a": "88 L",
+        "b": "92 L",
+        "c": "96 L",
+        "d": "100 L"
       },
       "key": "c",
-      "hint": "Which parts did the third condition have, and which one does the claim say was needed?",
-      "explanation": "The study has neither part, lessons alone, and both parts together. It lacks the full task alone. If water use fell as much with only the meter, the chart and the weekly agreement, the lessons weren’t needed. If it didn’t fall, the claim would gain support. A leaflet leaves out the lessons but also replaces the task, so it wouldn’t show what the task can do alone. Longer lessons or younger children would change something that the claim isn’t about.",
+      "hint": "Choose the condition that differs only by the task, and mind the unit on the axis.",
+      "explanation": "In week 8, people used 151 L per day with lessons only and 127 L with lessons and the task. That is 24 L per person, or 96 L for four. Comparing with no lessons (149 L) gives 88, but that condition lacks both the lessons and the task. Comparing with the same homes before the lessons (150 L) gives 92, and it ignores any change that would have happened anyway. Schools were assigned by lot, so the difference can reasonably be put down to the task.",
       "sources": [
         "os_psy_2_3"
       ]

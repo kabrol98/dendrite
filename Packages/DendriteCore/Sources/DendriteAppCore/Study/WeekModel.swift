@@ -363,8 +363,24 @@ public final class WeekModel {
     /// some doesn't move the rest. Those she went over today aren't due any more.
     public func questionsFit(_ today: WeekDay) -> Bool {
         let held = sessions.bank.reviews(at: study.now()).filter(\.isHeld)
-        return today.fits(max(today.questions - held.count, dueQuestions), passages: max((today.passages ?? 0) - held.passages, duePassages))
+        var (questions, passages) = (today.questions - held.count, (today.passages ?? 0) - held.passages)
+        // An update can also have withdrawn some that the plan counted.
+        let record = sessions.bank.record
+        if questions > dueQuestions, !record.withdrawn.isEmpty || record.questions.contains(where: \.isRetired) {
+            let due = dueThisMorning
+            (questions, passages) = (min(questions, due.count), min(passages, due.passages))
+        }
+        return today.fits(max(questions, dueQuestions), passages: max(passages, duePassages))
     }
+    /// Goes through every answer, so it is worked out once for each change.
+    private var dueThisMorning: (count: Int, passages: Int) {
+        let now = study.now()
+        if let morning, morning.changes == sessions.changes, morning.day == now.localDay { return morning.due }
+        let due = sessions.bank.dueThisMorning(at: now)
+        morning = (sessions.changes, now.localDay, (due.count, due.passages))
+        return (due.count, due.passages)
+    }
+    @ObservationIgnored private var morning: (changes: Int, day: LocalDay, due: (count: Int, passages: Int))?
     /// Passages to read again for the questions due now.
     private var duePassages: Int { dueQuestions == 0 ? 0 : sessions.bank.reviews(at: study.now()).filter(\.isDue).passages }
 

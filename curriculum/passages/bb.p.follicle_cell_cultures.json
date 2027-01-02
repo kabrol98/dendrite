@@ -96,39 +96,39 @@
   ],
   "questions": [
     {
-      "id": "bb.p.follicle_cell_cultures.q1",
+      "id": "bb.p.follicle_cell_cultures.q6",
       "topic": "reproductive_system",
       "subtopic": "Two cell types make estrogen",
       "needs_passage": true,
-      "prompt": "What limits estradiol in dishes that hold both kinds of cell and LH alone?",
+      "prompt": "In the dishes with both kinds of cell, FSH was added as well as LH. Compared with LH alone, how did this change the total mass of the two steroids in the fluid?",
       "options": {
-        "a": "Little androstenedione is made from cholesterol",
-        "b": "Little estradiol is released by the theca cells",
-        "c": "Little androstenedione is turned into estradiol",
-        "d": "Little cholesterol is taken up by the theca cells"
+        "a": "It rose by about two thirds",
+        "b": "It hardly changed",
+        "c": "It fell by about two thirds",
+        "d": "It rose more than tenfold"
       },
-      "key": "c",
-      "hint": "Is the starting material for estradiol scarce in this dish?",
-      "explanation": "With LH alone, 57 ng of androstenedione was left in the fluid, so the starting material was plentiful. Only 3 ng of estradiol formed. Adding FSH raised estradiol to 40 ng while androstenedione fell to 18. So the step that turns one into the other was slow, and FSH speeds it up in granulosa cells. Theca cells made no estradiol in any dish.",
+      "key": "b",
+      "hint": "Add the two steroids together for each of these dishes before you compare them.",
+      "explanation": "With LH alone, the fluid held 57 + 3 = 60 ng of the two steroids. With both hormones it held 18 + 40 = 58 ng, almost the same. So FSH mainly changed how much androstenedione was turned into estradiol, not how much steroid appeared in all. Androstenedione alone did fall by about two thirds, and estradiol alone rose more than tenfold.",
       "sources": [
         "os_ap_27_2"
       ]
     },
     {
-      "id": "bb.p.follicle_cell_cultures.q2",
+      "id": "bb.p.follicle_cell_cultures.q7",
       "topic": "reproductive_system",
-      "subtopic": "What granulosa cells lack",
+      "subtopic": "Two cell types make estrogen",
       "needs_passage": true,
-      "prompt": "Granulosa cells were given cholesterol and FSH but made no estradiol. Which ability do the data show that they lack?",
+      "prompt": "Dishes with both kinds of cell are given FSH but no LH. If mixing the cells does not change how much androstenedione the theca cells make, about how much estradiol could form in a day at most?",
       "options": {
-        "a": "Responding to FSH",
-        "b": "Turning androstenedione into estradiol",
-        "c": "Taking up androstenedione from the fluid",
-        "d": "Turning cholesterol into androstenedione"
+        "a": "3 ng",
+        "b": "5 ng",
+        "c": "40 ng",
+        "d": "45 ng"
       },
-      "key": "d",
-      "hint": "Which added substance let these cells make estradiol?",
-      "explanation": "Every dish contained cholesterol, yet granulosa cells with FSH released no androstenedione and no estradiol. Once androstenedione was supplied, they made 45 ng of estradiol. They can therefore take it up and convert it, and FSH acts on them: in the dishes with both kinds of cell, adding FSH raised estradiol from 3 to 40 ng. What they can't do is make the androgen from cholesterol. Theca cells do that for them.",
+      "key": "b",
+      "hint": "Which cells supply the starting material, and how much do they release in this condition?",
+      "explanation": "The granulosa cells can turn 45 ng or more into estradiol when they have FSH, but they make no androstenedione. It has to come from the theca cells, which released only 5 ng with FSH and no LH. Estradiol weighs slightly less than androstenedione, so at most about 5 ng of it can form. The 45 ng needed androstenedione added to the dish, and the 40 ng needed LH. The 3 ng came from cells without FSH.",
       "sources": [
         "os_ap_27_2"
       ]
@@ -153,39 +153,39 @@
       ]
     },
     {
-      "id": "bb.p.follicle_cell_cultures.q4",
-      "topic": "reproductive_system",
-      "subtopic": "Follicles close to ovulation",
+      "id": "bb.p.follicle_cell_cultures.q8",
+      "topic": "endocrine_system",
+      "subtopic": "Size of hormone effects",
       "needs_passage": true,
-      "prompt": "What do the results predict for a large follicle when FSH is low but LH is present?",
+      "prompt": "By what factors did LH raise the androstenedione released by theca cells, and FSH raise the estradiol that granulosa cells made from added androstenedione?",
       "options": {
-        "a": "It can keep making estradiol, because LH now acts on both kinds of cell",
-        "b": "It stops making estradiol, because LH acts only on theca cells",
-        "c": "It stops making estradiol, because granulosa cells no longer respond to FSH",
-        "d": "It can keep making estradiol, because its theca cells now convert androgens"
+        "a": "LH 20-fold and FSH 15-fold",
+        "b": "LH 12-fold and FSH 9-fold",
+        "c": "LH 12-fold and FSH 15-fold",
+        "d": "LH 20-fold and FSH 9-fold"
       },
-      "key": "a",
-      "hint": "What new ability did these granulosa cells have?",
-      "explanation": "In the large follicles, granulosa cells bound LH, and LH alone let them turn added androstenedione into about 45 ng of estradiol. LH also makes theca cells release androstenedione. So LH can drive both steps even when FSH is low. In medium follicles, LH acts well only on theca cells, and little would form. The large-follicle cells still responded to FSH as well, and nothing suggests that theca cells gained the last step.",
+      "key": "c",
+      "hint": "Each factor needs a value from the same cells with no hormone. Where are those values given?",
+      "explanation": "Theca cells released 60 ng with LH and 5 ng with nothing added, which is 12-fold. Granulosa cells given androstenedione made 45 ng of estradiol with FSH and 3 ng without it, which is 15-fold. Dividing 60 by 3 or 45 by 5 compares one kind of cell with the baseline of the other.",
       "sources": [
         "os_ap_27_2"
       ]
     },
     {
-      "id": "bb.p.follicle_cell_cultures.q5",
+      "id": "bb.p.follicle_cell_cultures.q9",
       "topic": "reproductive_system",
-      "subtopic": "Checking that cells are pure",
+      "subtopic": "Follicles close to ovulation",
       "needs_passage": true,
-      "prompt": "A few theca cells might have stayed among the granulosa cells. Which result in Table 1 speaks most directly against a large number of them?",
+      "prompt": "Granulosa cells from the largest follicles were given FSH and androstenedione. How much estradiol did they make, compared with granulosa cells from medium follicles in the same conditions?",
       "options": {
-        "a": "Granulosa cells with FSH released no androstenedione",
-        "b": "Granulosa cells with FSH and androstenedione released estradiol",
-        "c": "Theca cells with FSH released no estradiol",
-        "d": "Granulosa cells with LH released no androstenedione"
+        "a": "About three times as much",
+        "b": "Almost none",
+        "c": "About one third as much",
+        "d": "About the same amount"
       },
       "key": "d",
-      "hint": "Under which condition would theca cells give themselves away most clearly?",
-      "explanation": "Theca cells release 60 ng of androstenedione with LH. If many of them were hidden among the granulosa cells, LH would have revealed them, but none was found. FSH is a weaker test, because theca cells release only 5 ng with it. Making estradiol is what granulosa cells do, so that result says nothing about theca cells. A result from a dish of theca cells says nothing about how pure the granulosa cells were.",
+      "hint": "Find the value for medium follicles in the table and the value for the largest follicles in the text.",
+      "explanation": "Granulosa cells from medium follicles made 45 ng with FSH and androstenedione. Those from the largest follicles made about 45 ng as well. Their new ability was to respond to LH in the same way, not to respond more strongly to FSH. It is tempting to expect more estradiol from a larger follicle, but that could come from its larger number of cells.",
       "sources": [
         "os_ap_27_2"
       ]

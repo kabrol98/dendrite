@@ -323,7 +323,7 @@ public final class PracticeModel: QuestionAnswering {
         (current, picked, runningSince, now) = (nil, nil, nil, moment)
         guard let report, report.items.isEmpty else { screen = .report; return true }
         let answered = bank.record.uses.contains { $0.sessionID == sessionID && $0.optionID != nil }
-        let text = (answered ? "Every question you answered is hidden, so there’s no report." : "You didn’t answer any questions, so there’s no report.")
+        let text = (answered ? "Every question you answered is hidden or no longer in the app, so there’s no report." : "You didn’t answer any questions, so there’s no report.")
             + (report.onlyHinted.isEmpty ? "" : " You opened a hint without answering, so that question comes back on a later day.")
         (session, screen, notice) = (nil, .choosing, Notice(text: text, hidden: id ?? notice?.hidden))
         return true

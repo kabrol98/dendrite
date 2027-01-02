@@ -409,6 +409,7 @@ private struct TimedResults: View {
             let score = model.score, left = model.unanswered.count
             Text("\(score.correct) of \(score.total) right").font(.display(34, relativeTo: .title)).accessibilityIdentifier("timed-score")
             Text(model.ranOutOfTime ? "Time ran out, so the section ended. Every answer you picked was kept." : "You used \(ClockText.words(model.session?.activeMilliseconds ?? 0)) of \(model.limit / 60_000) min.")
+            if model.withdrawn > 0 { Text(withdrawnNote(model.withdrawn)).accessibilityIdentifier("timed-withdrawn") }
             if left > 0 { Text(TimedSectionView.noAnswer(left)) }
             if let back = model.comingBack { Text("\(questions(back.count)) you got wrong \(back.count == 1 ? "comes" : "come") back in Study session\(back.now == back.count ? "" : back.now == 0 ? " from \(back.from.friendly)" : ", \(back.now) of them now and the rest from \(back.from.friendly)").") }
             Text(TimedSectionView.noScore).font(.subheadline).foregroundStyle(Color.quiet)

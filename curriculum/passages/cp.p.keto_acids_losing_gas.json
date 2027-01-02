@@ -79,40 +79,40 @@
   ],
   "questions": [
     {
-      "id": "cp.p.keto_acids_losing_gas.q1",
+      "id": "cp.p.keto_acids_losing_gas.q6",
       "topic": "aldehydes_and_ketones",
-      "subtopic": "Testing a mechanism with a blocked carbon",
+      "subtopic": "Testing a mechanism with added groups",
       "needs_passage": true,
-      "prompt": "Before this work, a colleague had suggested that a keto acid must first turn into its own enol, by losing a hydrogen from the carbon between the C=O and COOH groups. Which result argues most directly against this?",
+      "prompt": "What does putting two CH₃ groups on the carbon between the C=O and COOH groups do to the half-life?",
       "options": {
-        "a": "Keto acid 4 loses no CO₂, although it has one carbon between the groups",
-        "b": "Keto acid 1 loses CO₂ more slowly at pH 8 than in strong acid",
-        "c": "Keto acid 2 loses CO₂ almost as fast as keto acid 1 does",
-        "d": "Keto acid 3 loses no CO₂, although it has a ketone"
+        "a": "It lengthens it by a quarter in strong acid, and not at pH 8",
+        "b": "It shortens it by a quarter, both in strong acid and at pH 8",
+        "c": "It shortens it by a quarter at pH 8, and not in strong acid",
+        "d": "It lengthens it by a quarter, both in strong acid and at pH 8"
       },
-      "key": "c",
-      "hint": "Which of the compounds has no hydrogen on the carbon between the two groups?",
-      "explanation": "In keto acid 2 the carbon between the groups holds two CH₃ groups and no hydrogen, so that enol can't form. It still loses CO₂ with a half-life of 2.5 h, close to the 2 h of keto acid 1 (Table 1). Losing a hydrogen from that carbon is therefore not required. Keto acid 4 also has no hydrogen there, and its failure to react would fit the colleague's idea. Keto acid 3 and the effect of pH don't test this step.",
+      "key": "d",
+      "hint": "Which two rows of the table differ in only these groups?",
+      "explanation": "Keto acids 1 and 2 differ only in the two CH₃ groups. The half-life goes from 2 to 2.5 h in strong acid and from 120 to 150 h at pH 8, a quarter longer in each. The effect is small, although the CH₃ groups replace both hydrogens on that carbon. So the acid can't need to lose one of those hydrogens before CO₂ leaves, which fits the authors' ring of six atoms.",
       "sources": [
         "os_org_22_7",
         "os_org_22_1"
       ]
     },
     {
-      "id": "cp.p.keto_acids_losing_gas.q2",
+      "id": "cp.p.keto_acids_losing_gas.q7",
       "topic": "carboxylic_acids",
       "subtopic": "What decarboxylation requires",
       "needs_passage": true,
-      "prompt": "According to the proposal, why does keto acid 4 keep its CO₂?",
+      "prompt": "Equal numbers of moles of keto acids 1 and 3 are kept together in strong acid at 37 °C for 4 h. About what share of all the COOH groups present at the start has been lost as CO₂?",
       "options": {
-        "a": "Its COOH group is too far from the ketone oxygen to form a ring of six atoms",
-        "b": "Its ketone would have no hydrogen beside it to form an enol",
-        "c": "Its COOH group stays ionized even in strong acid",
-        "d": "Its first product would need a double bond that the rings don't allow"
+        "a": "38%",
+        "b": "50%",
+        "c": "75%",
+        "d": "88%"
       },
-      "key": "d",
-      "hint": "Where would the new double bond lie in the first product? What does the passage say about that carbon?",
-      "explanation": "The proposal needs a C=C bond between the ketone carbon and the carbon that held the COOH group. In keto acid 4 this carbon is the meeting point of the rings, where a double bond can't form, so the path is closed. The distance isn't the problem, because one carbon separates the groups, as in keto acid 2. Keto acid 2 also lacks a hydrogen on that carbon and still reacts. The passage says that the COOH groups were intact in strong acid.",
+      "key": "a",
+      "hint": "Treat the two acids one at a time, then combine them.",
+      "explanation": "Keto acid 1 has a half-life of 2 h in strong acid, so 4 h is two half-lives and 75% of it has reacted. Keto acid 3 has two carbons between its groups, so it can't form the ring of six atoms, and it lost nothing in 30 days. Together they have lost 75% of half the COOH groups, or about 38%. The 75% applies to keto acid 1 alone.",
       "sources": [
         "os_org_22_7"
       ]
@@ -141,7 +141,7 @@
       "id": "cp.p.keto_acids_losing_gas.q4",
       "topic": "aldehydes_and_ketones",
       "subtopic": "From enol to ketone in heavy water",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "Keto acid 2 loses CO₂ in D₂O. Assume that only the hydrogen of its COOH group is exchanged for deuterium before CO₂ leaves. Which ketone forms when the enol first turns into a ketone?",
       "options": {
         "a": "(CH₃)₂CD–CO–CH₃",
@@ -158,21 +158,22 @@
       ]
     },
     {
-      "id": "cp.p.keto_acids_losing_gas.q5",
+      "id": "cp.p.keto_acids_losing_gas.q8",
       "topic": "carboxylic_acids",
-      "subtopic": "The hydrogen that has to move",
+      "subtopic": "Which form loses CO₂",
       "needs_passage": true,
-      "prompt": "The methyl ester of keto acid 1, CH₃COCH₂COOCH₃, is kept at 37 °C under conditions in which the ester isn't hydrolyzed. According to the authors' proposal, what should happen over a day?",
+      "prompt": "At pH 8, which form of keto acid 1 gives off most of the CO₂?",
       "options": {
-        "a": "It keeps its CO₂, because its ketone oxygen is too far from the ester group",
-        "b": "It keeps its CO₂, because it has no hydrogen to pass to the ketone oxygen",
-        "c": "It loses CO₂ with a half-life near 120 h, because it reacts as the ionized form does",
-        "d": "It loses CO₂ with a half-life near 2 h, because it can't ionize at any pH"
+        "a": "The ionized form, by a factor of about 2",
+        "b": "The ionized form, by far",
+        "c": "The intact form, by far",
+        "d": "The intact form, by a factor of about 2"
       },
       "key": "b",
-      "hint": "Which atoms move as CO₂ leaves keto acid 1? Are they all present in the ester?",
-      "explanation": "In the proposed pathway, the COOH proton moves to the ketone oxygen as the bond to the COOH carbon breaks. The ester has OCH₃ in place of OH, so it lacks that proton even though the spacing is unchanged. A base can remove a proton from the CH₂ between the carbonyls, but that gives an enolate. It does not give the carboxylate studied at pH 8.",
+      "hint": "How rare is the intact form at this pH, and how much slower is the release than in strong acid?",
+      "explanation": "The pKa is 3.6, so at pH 8 only about 1 molecule in 25,000 is intact. If that form did all the work, the half-life would be about 25,000 times the 2 h in strong acid. It is 120 h, only 60 times as long, so the ionized form must lose CO₂ itself, though slowly. The proposal describes how the intact acid reacts, with a hydrogen that moves, and it doesn't show that no other path exists.",
       "sources": [
+        "os_org_20_3",
         "os_org_22_7"
       ]
     }
