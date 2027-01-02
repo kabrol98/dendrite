@@ -101,18 +101,18 @@
     {
       "id": "cp.p.membranes_from_four_lipids.q5",
       "topic": "lipids",
-      "subtopic": "Choosing a lipid from two properties",
+      "subtopic": "Finding a smaller effect in a comparison",
       "needs_passage": true,
-      "prompt": "A vesicle is needed whose chains are still packed at 37 °C and whose lipid survives a day at pH 12 and 25 °C. Which lipid should be used?",
+      "prompt": "Each of these would be a smaller effect of one structural feature. Which of them appears in Table 1?",
       "options": {
-        "a": "Lipid 2",
-        "b": "Lipid 1",
-        "c": "Lipid 3",
-        "d": "Lipid 4"
+        "a": "Branched chains helped ester lipids to survive base",
+        "b": "Branched chains made ester lipids break down faster in base",
+        "c": "Ether bonds made vesicles of branched lipids leak more",
+        "d": "Ether bonds lowered the transition temperature of straight lipids"
       },
       "key": "a",
-      "hint": "Each need rules out two of the four lipids.",
-      "explanation": "Chains stay packed below the transition temperature. At 37 °C this holds for lipids 1 and 2, with transitions at 41 and 44 °C, and not for the branched lipids 3 and 4, whose transitions lie below −20 °C. After a day in base, 98% of lipid 2 was intact but only 4% of lipid 1, whose ester bonds are split by hydroxide. Lipid 4 resists base as well and leaks least at 60 °C, but its membrane is fluid at 37 °C.",
+      "hint": "For each claim, choose the two lipids that differ in only that feature.",
+      "explanation": "After a day in base, 22% of the branched ester lipid was intact and only 4% of the straight one, so the branches gave some protection. It is small beside the effect of ether bonds, which left 98 to 99% intact. With branched chains, changing ester to ether bonds took the leak from 15% to 12%, a small fall. With straight chains the same change took the transition from 41 to 44 °C, a small rise.",
       "sources": [
         "os_bio_22_2",
         "os_org_18_3"

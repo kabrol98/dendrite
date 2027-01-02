@@ -129,38 +129,38 @@
     {
       "id": "cp.p.two_oxidants_one_diol.q7",
       "topic": "aldehydes_and_ketones",
-      "subtopic": "Oxidizing what is left",
+      "subtopic": "Telling two products apart",
       "needs_passage": true,
-      "prompt": "Compound K is isolated and treated with 1.0 equivalent of reagent N under the same dry, dilute conditions. Which description fits the main product?",
+      "prompt": "A bottle holds either pure K or pure L. Which result of a test would identify it?",
       "options": {
-        "a": "114 g/mol, and it doesn't react with reagents that detect aldehydes and ketones",
-        "b": "114 g/mol, and it reacts with reagents that detect aldehydes and ketones",
-        "c": "130 g/mol, and it reacts with reagents that detect aldehydes and ketones",
-        "d": "132 g/mol, and it doesn't react with reagents that detect aldehydes and ketones"
+        "a": "It reacts with a reagent that detects ketones, so it is L",
+        "b": "It reacts with a reagent that detects ketones, so it is K",
+        "c": "It gives a COOH group after warm base and acid, so it is K",
+        "d": "It has the larger molar mass of the two, so it is L"
       },
       "key": "b",
-      "hint": "Which carbon of K still carries an OH group?",
-      "explanation": "K has a ketone on carbon 5 and its OH group on carbon 1. Reagent N takes two hydrogens from the CH₂OH group and leaves an aldehyde, so the product has a molar mass of 114 g/mol and two C=O groups that can be detected. L has the same molar mass, but it is a cyclic ester, which needs the OH group on carbon 5 to close the ring, and K no longer has it. An acid of 130 g/mol would need water, and the solution is dry.",
+      "hint": "What groups does the passage give each compound?",
+      "explanation": "K has a ketone and an OH group, so it reacts with reagents that detect ketones. L doesn't, although it has a C=O group, because that group is part of a cyclic ester. Warm base opens the ester, and acid then gives a COOH group, so that result would point to L. K is also the heavier of the two, 116 against 114 g/mol, because making L from the diol takes away two more hydrogens.",
       "sources": [
         "os_org_19_3",
-        "os_org_17_7"
+        "os_org_21_6"
       ]
     },
     {
       "id": "cp.p.two_oxidants_one_diol.q8",
       "topic": "alcohols",
-      "subtopic": "Comparing the selectivity of two reagents",
+      "subtopic": "Selectivity and amount of oxidant",
       "needs_passage": true,
-      "prompt": "Compare the two runs with 1.0 equivalent of oxidant. Of the diol that reacted, what share ended up as the main product of each reagent?",
+      "prompt": "When the amount of reagent N was doubled, what happened to K as a share of the two products taken together?",
       "options": {
-        "a": "About 86% with H, and about 48% with N",
-        "b": "About 86% with H, and about 96% with N",
-        "c": "About 96% with H, and about 96% with N",
-        "d": "About 96% with H, and about 48% with N"
+        "a": "It about halved",
+        "b": "It fell to nearly zero",
+        "c": "It stayed about the same",
+        "d": "It about doubled"
       },
       "key": "c",
-      "hint": "The shares in the table are based on all of the diol, including what didn't react.",
-      "explanation": "With reagent H, 90% of the diol reacted and 86% became K, and 86 ÷ 90 is about 96%. With reagent N, 50% reacted and 48% became L, and 48 ÷ 50 is 96%. The two reagents are equally selective, but for different OH groups. Reagent N seems less effective only because each L takes two equivalents, which leaves half of the diol without any oxidant.",
+      "hint": "Leave the unreacted diol out of the comparison.",
+      "explanation": "With 1.0 equivalent of N there was 2% K and 48% L, so K was 2 of 50 parts, or 4%. With 2.0 equivalents there was 4% K and 93% L, so K was 4 of 97 parts, again about 4%. The amount of K doubled, but so did the amount of L, because twice as much diol reacted. The choice between the two OH groups didn't depend on how much reagent N was used.",
       "sources": [
         "os_org_17_7"
       ]
@@ -168,21 +168,21 @@
     {
       "id": "cp.p.two_oxidants_one_diol.q9",
       "topic": "alcohols",
-      "subtopic": "Keeping a stereocenter",
+      "subtopic": "Following one hydrogen",
       "needs_passage": true,
-      "prompt": "In which of these compounds is carbon 5 of the original diol still a stereocenter: K, L, and the short-lived compound seen with reagent N?",
+      "prompt": "The hydrogen on carbon 5 of the diol is replaced by deuterium. Assume that this doesn't change which product is the main one. With 1.0 equivalent of oxidant, which reagent gives a main product that still has the deuterium?",
       "options": {
-        "a": "K, L and the short-lived compound",
-        "b": "K and the short-lived compound",
-        "c": "K and L",
-        "d": "L and the short-lived compound"
+        "a": "Neither reagent",
+        "b": "Reagent H only",
+        "c": "Both reagents",
+        "d": "Reagent N only"
       },
       "key": "d",
-      "hint": "For each compound, how many different groups are attached to that carbon?",
-      "explanation": "K comes from oxidation of the secondary OH group, so carbon 5 is a C=O carbon with only three neighbors. In L that carbon keeps its hydrogen and its CH₃ group, and its oxygen forms part of the cyclic ester. The short-lived compound has a six-membered ring with an OH group on the carbon beside the ring oxygen: carbon 1 has become the hemiacetal carbon, and carbon 5 is unchanged. So both keep the stereocenter, and only K has lost it.",
+      "hint": "Which carbon does each reagent oxidize to make its main product?",
+      "explanation": "Reagent H gives mainly K. It oxidizes the secondary alcohol, and carbon 5 becomes the C=O carbon of a ketone, which has no room for a hydrogen or a deuterium. Reagent N gives mainly L. It oxidizes carbon 1, twice, and carbon 5 only contributes its oxygen to the ring, so its deuterium stays. Two hydrogens leave for each step of oxidation, one from oxygen and one from the carbon that is oxidized.",
       "sources": [
-        "os_org_19_10",
-        "os_org_21_6"
+        "os_org_17_7",
+        "os_org_19_10"
       ]
     }
   ]

@@ -112,20 +112,22 @@
   "questions": [
     {
       "id": "cp.p.rings_on_a_zinc_complex.q6",
-      "topic": "chemical_equilibrium",
-      "subtopic": "Two partners competing for a metal",
+      "topic": "aromatic_heterocycles",
+      "subtopic": "How strongly binding follows basicity",
       "needs_passage": true,
-      "prompt": "A solution at equilibrium holds 1.0 mM free 4-methylpyridine and 0.30 mM free imidazole. Which of the two is bound to more of the zinc complex, and by what ratio?",
+      "prompt": "Leave out pyrrole and 2,6-dimethylpyridine. Among the other four compounds, about how many times as large does K become for each rise of 1 unit in pKa?",
       "options": {
-        "a": "Imidazole, by 2 to 1",
-        "b": "4-Methylpyridine, by 2 to 1",
-        "c": "4-Methylpyridine, by 3.3 to 1",
-        "d": "Imidazole, by 1.7 to 1"
+        "a": "2 times",
+        "b": "5 times",
+        "c": "10 times",
+        "d": "33 times"
       },
-      "key": "b",
-      "hint": "Both compounds draw on the same supply of free complex.",
-      "explanation": "For each compound, the bound amount is K × [free compound] × [free complex], and the free complex is the same for both. For 4-methylpyridine K × concentration is 12,000 × 0.0010 = 12. For imidazole it is 20,000 × 0.00030 = 6. The ratio is 2 to 1 for 4-methylpyridine. Imidazole binds 1.7 times as tightly, but there is too little of it. The concentrations alone would give 3.3 to 1.",
+      "key": "a",
+      "hint": "Pick two compounds that are far apart in pKa and see how K differs over that distance.",
+      "explanation": "From pyridine to imidazole the pKa rises by 1.8 and K becomes 3.3 times as large. From 4-cyanopyridine to pyridine it rises by 3.3 and K becomes 10 times as large. Both fit a doubling for each unit, since 2 × 2 × 2 is already 8 after three units. One unit of pKa means a tenfold change in binding a proton, so binding to this zinc follows basicity, but much more weakly. The 33 is the change over the whole range.",
       "sources": [
+        "os_org_24_9",
+        "os_org_16_4",
         "os_chem_13_2",
         "os_chem_13_4"
       ]
@@ -155,7 +157,7 @@
       "topic": "aromatic_heterocycles",
       "subtopic": "Binding compared with basicity",
       "needs_passage": true,
-      "prompt": "Judge from the other compounds with the same kind of nitrogen. By about what factor is K for 2,6-dimethylpyridine lower than its pKa alone would suggest?",
+      "prompt": "Suppose that K followed pKa, so that 2,6-dimethylpyridine fell between its two neighbors in order of pKa. By about what factor is its measured K lower than that?",
       "options": {
         "a": "6",
         "b": "60",
@@ -163,8 +165,8 @@
         "d": "1,500"
       },
       "key": "d",
-      "hint": "Which two compounds have pKa values on either side of this one?",
-      "explanation": "The pKa of 6.7 lies between those of 4-methylpyridine (6.0) and imidazole (7.0), whose K values are 12,000 and 20,000. From its pKa alone, 2,6-dimethylpyridine should fall between them, at about 15,000. The measured value is 10, which is about 1,500 times lower. The pKa measures bonding to a proton, which is tiny, and it can't show how the two methyl groups beside the nitrogen crowd a broad zinc complex.",
+      "hint": "Put the compounds in order of pKa first.",
+      "explanation": "The pKa of 6.7 lies between those of 4-methylpyridine (6.0) and imidazole (7.0), whose K values are 12,000 and 20,000. A value between these is 1,200 to 2,000 times the measured value of 10, and only 1,500 lies in that range. The pKa measures bonding to a proton, which is tiny, and it can't show how the two methyl groups beside the nitrogen crowd a broad zinc complex.",
       "sources": [
         "os_org_24_9",
         "os_org_15_5",
@@ -194,18 +196,18 @@
     {
       "id": "cp.p.rings_on_a_zinc_complex.q8",
       "topic": "aromatic_heterocycles",
-      "subtopic": "Competition between protons and a metal",
+      "subtopic": "Testing an explanation with one group",
       "needs_passage": true,
-      "prompt": "Suppose the zinc complex could be used in water at pH 5.2, with the same K for the unprotonated form of each ring. Each compound is tested alone, at the same total concentration. Which would bind the most zinc complex?",
+      "prompt": "Suppose that 2-methylpyridine, whose protonated form has a pKa of 6.0, were found to bind the zinc complex with a K of 12,000 M⁻¹. What would this suggest about a single CH₃ group beside the nitrogen?",
       "options": {
-        "a": "Pyridine",
-        "b": "Imidazole",
-        "c": "4-Methylpyridine",
-        "d": "4-Cyanopyridine"
+        "a": "It hinders binding, but less than two do",
+        "b": "It doesn't noticeably hinder binding",
+        "c": "It hinders binding about as much as two do",
+        "d": "It strengthens binding beyond what the pKa predicts"
       },
-      "key": "a",
-      "hint": "For each compound, combine the share that is not protonated with its K.",
-      "explanation": "At pH 5.2 half of the pyridine is unprotonated, so its K of 6,000 acts like 3,000. For 4-methylpyridine, 0.8 units above the pH, about one in seven is unprotonated: 12,000 ÷ 7 is about 1,600. For imidazole about 1 in 64 is, which leaves about 300. Nearly all of the 4-cyanopyridine is unprotonated, but its K is only 600. The best partner at this pH is neither the tightest binder nor the weakest base.",
+      "key": "b",
+      "hint": "Look for a compound in the table that accepts a proton equally well.",
+      "explanation": "4-Methylpyridine has the same pKa, 6.0, and its CH₃ group is far from the zinc. Its K is 12,000 as well, so in this supposed result moving the group next to the nitrogen would have cost nothing. A crowded compound should bind less tightly than one with the same pKa, as 2,6-dimethylpyridine does with its K of 10. That would mean that crowding needs a CH₃ group on both sides. The result is invented for this question and isn't a measured one.",
       "sources": [
         "os_org_24_9",
         "os_org_24_5"

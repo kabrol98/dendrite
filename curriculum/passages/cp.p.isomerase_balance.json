@@ -135,7 +135,7 @@
       "topic": "reaction_kinetics",
       "subtopic": "Approach to equilibrium",
       "needs_passage": true,
-      "prompt": "A third solution at 25 °C has 60% of its sugar phosphate present as P at the start. It gets the same amount of enzyme. How long does it take to reach 75%?",
+      "prompt": "A third solution has the same volume, buffer, temperature and total sugar phosphate as the first two, but 60% of the sugar phosphate is present as P at the start. It gets the same amount of enzyme. How long does it take to reach 75%?",
       "options": {
         "a": "4 min",
         "b": "6 min",
@@ -144,7 +144,7 @@
       },
       "key": "a",
       "hint": "Does the mixture remember how it came to hold 60% P?",
-      "explanation": "The rates depend only on the enzyme and on the amounts of S and P present, not on how the mixture was made. In the run that started with S, the share of P passed 60% at 4 min and 75% at 8 min, so this step takes 4 min. The 8 min is counted from 0% P. The run that started with P can't be used, because it never falls below 80%.",
+      "explanation": "The rates depend only on the enzyme and on the amounts of S and P present, not on how the mixture was made. In the run that started with S, the share of P passed 60% at 4 min and 75% at 8 min, so this step takes 4 min. The 8 min is counted from 0% P. The run that started with P never falls below 80%, so it doesn't show this interval directly.",
       "sources": [
         "os_chem_13_2"
       ]

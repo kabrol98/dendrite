@@ -221,7 +221,7 @@
       "topic": "electronic_structure",
       "subtopic": "Ionized and neutral atoms",
       "needs_passage": true,
-      "prompt": "Suppose enough electrons were added to the flame to turn nearly all metal ions back into neutral atoms. About how many times as strong would the signal from potassium, sprayed alone, become?",
+      "prompt": "Assume that potassium's signal, corrected for background, is proportional to its neutral atoms. If enough electrons were added to the flame to turn nearly all metal ions back into neutral atoms, about how many times as strong would this signal become for potassium sprayed alone?",
       "options": {
         "a": "1.3 times",
         "b": "1.5 times",
@@ -229,8 +229,8 @@
         "d": "3.6 times"
       },
       "key": "c",
-      "hint": "Only neutral atoms give off the measured light. What share of them is neutral to begin with?",
-      "explanation": "The measured light comes from neutral atoms. In Table 1, 65% of potassium is ionized, so 35% is neutral, and going to nearly 100% makes the signal 1 ÷ 0.35 = 2.9 times as strong. Dividing by the ionized share, 0.65, gives 1.5. Lithium would gain least, 1 ÷ 0.80 = 1.3 times, because so little of it is ionized.",
+      "hint": "What share of the potassium is neutral before the electrons are added?",
+      "explanation": "In Table 1, 65% of potassium is ionized, so 35% is neutral, and going to nearly 100% makes the signal 1 ÷ 0.35 = 2.9 times as strong. Dividing by the ionized share, 0.65, gives 1.5. Lithium would gain least, 1 ÷ 0.80 = 1.3 times, because so little of it is ionized.",
       "sources": [
         "os_chem_6_2"
       ]

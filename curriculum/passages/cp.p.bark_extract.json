@@ -60,7 +60,7 @@
       "topic": "separations",
       "subtopic": "Ionization and partition",
       "needs_passage": true,
-      "prompt": "Assume that the uncharged form of each compound is 100 times as concentrated in ether as in water, and that ions stay in the water. If the second solution were a buffer at pH 12 instead, which compound would be shared about equally between it and the ether?",
+      "prompt": "Assume that the uncharged form of each compound is 100 times as concentrated in ether as in water, and that ions stay in the water. If the second solution were a buffer at pH 12 instead, which compound would have about the same total concentration in the buffer and in the ether after one equilibration?",
       "options": {
         "a": "Compound K",
         "b": "Compound L",
@@ -68,8 +68,8 @@
         "d": "Compound M"
       },
       "key": "a",
-      "hint": "How many ions per uncharged molecule in the water would balance what the ether holds?",
-      "explanation": "For equal shares, the water must hold about 100 ions for each uncharged molecule in it, because the ether holds 100 uncharged molecules. For an acid, that ratio needs a pH 2 units above the pKa. Compound K has a pKa of 10.0, so pH 12 fits. J, with a pKa of 4.5, would pass almost completely into the buffer. L had already left in the HCl, and M has no group that ionizes.",
+      "hint": "What ratio of ions to uncharged molecules in the water would match the concentration in the ether?",
+      "explanation": "The ether holds the uncharged form at 100 times its concentration in the water. For the total concentrations to match, the ions in the water must be about 100 times as concentrated as the uncharged form there. For an acid, that ratio needs a pH 2 units above the pKa. Compound K has a pKa of 10.0, so pH 12 fits. J, with a pKa of 4.5, would pass almost completely into the buffer. L had already left in the HCl, and M has no group that ionizes.",
       "sources": [
         "os_org_17_2",
         "os_chem_14_6"

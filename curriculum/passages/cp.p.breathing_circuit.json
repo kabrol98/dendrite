@@ -99,18 +99,18 @@
     {
       "id": "cp.p.breathing_circuit.q6",
       "topic": "stoichiometry",
-      "subtopic": "Amount absorbed and time",
+      "subtopic": "Time and amount absorbed",
       "needs_passage": true,
-      "prompt": "A patient who breathes out CO₂ at 0.0080 mol/min is put on a circuit with a canister of 3.0 mm granules. If the same share of the Ca(OH)₂ reacts as in the bench test, how long will the canister last?",
+      "prompt": "Before the rings were added, which size of granule had absorbed the most CO₂ when its canister was removed, and which the least?",
       "options": {
-        "a": "500 min",
-        "b": "650 min",
-        "c": "690 min",
-        "d": "875 min"
+        "a": "The most by 3.0 mm, and the least by 6.0 mm",
+        "b": "The most by 3.0 mm, and the least by 1.5 mm",
+        "c": "The most by 6.0 mm, and the least by 1.5 mm",
+        "d": "The most by 1.5 mm, and the least by 6.0 mm"
       },
-      "key": "d",
-      "hint": "How many moles of CO₂ did this canister take up on the bench?",
-      "explanation": "On the bench the canister of 3.0 mm granules lasted 700 min at 0.010 mol/min, so it took up 7.0 mol of CO₂. At 0.0080 mol/min the same amount lasts 7.0 ÷ 0.0080 = 875 min. The values 500 and 690 min come from the 6.0 and 1.5 mm granules, and 650 min from the 6.0 mm granules with rings.",
+      "key": "a",
+      "hint": "CO₂ was added at a fixed rate. What does that say about the time each canister lasted?",
+      "explanation": "CO₂ went into the circuit at 0.010 mol/min, and nearly all of it was absorbed until breakthrough, so the amount absorbed follows the time. The 3.0 mm granules lasted 700 min and took up 7.0 mol, the 1.5 mm granules 5.5 mol and the 6.0 mm granules 4.0 mol. The smallest granules have the most surface per gram, but they stuck together in damp clumps, and the solid inside the clumps didn't react.",
       "sources": [
         "os_chem_4_3"
       ]

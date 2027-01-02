@@ -107,7 +107,7 @@
       "topic": "sugar_tautomerism",
       "subtopic": "Rate for each open-chain molecule",
       "needs_passage": true,
-      "prompt": "Suppose that only open-chain molecules react with the peptide. Which of the sugars tested reacts fastest for each open-chain molecule present?",
+      "prompt": "Assume that the runs were alike except for the sugar, with equal total concentrations. Which of the sugars tested reacts fastest for each open-chain molecule present?",
       "options": {
         "a": "Glucose",
         "b": "Galactose",
@@ -123,42 +123,42 @@
     },
     {
       "id": "cp.p.sugar_peptide.q7",
-      "topic": "sugar_tautomerism",
-      "subtopic": "Reversible and lasting products",
+      "topic": "aldehydes_and_ketones",
+      "subtopic": "Two sugars competing for one amine",
       "needs_passage": true,
-      "prompt": "At one point 40% of the peptide is present as product 1, 30% as product 2 and 30% unchanged. The free glucose is removed, and the sample is left for a long time. Ignoring any change of one product into the other, what share of the peptide still carries a sugar?",
+      "prompt": "The peptide is mixed with equal concentrations of glucose and ribose. Assume that the rates in Table 1 were also measured at equal concentrations. While little of the peptide has reacted, how does the amount that has taken up ribose compare with the amount that has taken up glucose?",
       "options": {
-        "a": "30%",
-        "b": "40%",
-        "c": "60%",
-        "d": "70%"
+        "a": "About 5 times as much",
+        "b": "About 10 times as much",
+        "c": "About 14 times as much",
+        "d": "About 25 times as much"
       },
-      "key": "a",
-      "hint": "What does each product do once the free glucose is gone?",
-      "explanation": "When free glucose was removed, product 1 came apart into peptide and glucose, so that 40% returns to unchanged peptide. Product 2 doesn't come apart, so 30% still carries a sugar. Product 1 has a C=N bond, and water can reverse its formation. In product 2 the double bond has moved to a C=O group at carbon 2, which leaves a C–N single bond that water doesn't split under these conditions.",
+      "key": "c",
+      "hint": "Which column already combines how much of a sugar is open with how fast it reacts?",
+      "explanation": "Early on, the amount of each product is proportional to its rate. Table 1 gives ribose a rate of 14 relative to glucose, so about 14 times as much peptide has taken up ribose. The open-chain shares, 0.05% and 0.002%, differ by a factor of 25. That factor would be right only if every open-chain molecule reacted equally fast, and the measured rates already show that they don't. The factors 5 and 10 are the rate and the share for galactose.",
       "sources": [
-        "os_org_22_1",
-        "os_org_19_8"
+        "os_org_19_8",
+        "os_org_22_1"
       ]
     },
     {
       "id": "cp.p.sugar_peptide.q8",
       "topic": "aldehydes_and_ketones",
-      "subtopic": "Counting amines by mass",
+      "subtopic": "Where a sugar can attach",
       "needs_passage": true,
-      "prompt": "The same peptide is made without its acetyl group and kept with excess glucose. By how much does the mass exceed that of this new peptide once every amine carries one glucose?",
+      "prompt": "The same peptide is made with alanine in place of its lysine, and it is kept with excess glucose for several days. What should be found?",
       "options": {
-        "a": "162 Da",
-        "b": "324 Da",
-        "c": "360 Da",
-        "d": "486 Da"
+        "a": "Product 1 only, attached to the N-terminus",
+        "b": "Neither product, because no amine is left to react",
+        "c": "Product 2 only, attached to the backbone",
+        "d": "Both products, now attached to the N-terminus"
       },
       "key": "b",
-      "hint": "Count the amines first, then follow what leaves when each one reacts.",
-      "explanation": "With the acetyl group gone, the N-terminus is a free amine, and the single lysine side chain is another, so two glucose molecules can attach. Each adds its 180 Da and loses a water molecule, 18 Da, when the C=N bond forms. The rise is 2 × 162 = 324 Da. Leaving out the water gives 360 Da, and 162 Da is the change for the blocked peptide. The step from product 1 to product 2 doesn't change the mass.",
+      "hint": "List every amine that the original peptide has.",
+      "explanation": "Glucose attaches by forming a C=N bond with an amine. In this peptide the N-terminus is blocked by an acetyl group, so the lysine side chain is its only amine, and alanine has none in its side chain. Nothing is left that could react. In an ordinary peptide the free N-terminus could still take up glucose, which makes that answer tempting. The nitrogens of the backbone are amides, whose lone pairs are shared with C=O groups.",
       "sources": [
-        "os_org_24_6",
-        "os_org_19_8"
+        "os_org_19_8",
+        "os_org_24_6"
       ]
     },
     {

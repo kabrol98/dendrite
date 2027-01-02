@@ -110,21 +110,21 @@
     {
       "id": "cp.p.sweat_chloride.q6",
       "topic": "nernst_and_concentration_cells",
-      "subtopic": "End point of a concentration cell",
+      "subtopic": "Direction and size of the potential",
       "needs_passage": true,
-      "prompt": "In the demonstration with the resistor, assume that the compartments have equal volumes and that no chloride passes through the salt bridge. What chloride concentration does the sample compartment approach as the current dies away?",
+      "prompt": "The demonstration with the resistor is repeated with 300 mM chloride in the sample compartment. Compared with the first demonstration, how does the potential between the wires start out?",
       "options": {
-        "a": "32 mM",
-        "b": "55 mM",
-        "c": "90 mM",
-        "d": "100 mM"
+        "a": "In the opposite direction, and about half as large",
+        "b": "In the same direction, and about twice as large",
+        "c": "In the opposite direction, and about twice as large",
+        "d": "In the same direction, and about half as large"
       },
-      "key": "b",
-      "hint": "What has to be true of the two compartments when there is no potential left between the wires?",
-      "explanation": "The cell runs until the two chloride concentrations are equal. AgCl is reduced at the wire in the dilute compartment, which releases chloride there, and silver is oxidized in the other, which takes up the same amount. The total stays the same, so each ends at (10 + 100) ÷ 2 = 55 mM. The value 32 mM is the midpoint on the logarithmic axis of Figure 1, but it is amounts of chloride that are shared.",
+      "key": "a",
+      "hint": "Find the two starting potentials on the line, and mind the sign.",
+      "explanation": "The first demonstration had 10 mM chloride in the sample compartment, and the line in Figure 1 gives 59 mV there. At 300 mM it gives −28 mV, about half as large and with the opposite sign. The sign turns where the sample matches the reference, at 100 mM. The size depends on the ratio of the two concentrations: 300 mM is only 3 times the reference, while 10 mM is one-tenth of it.",
       "sources": [
-        "os_chem_17_2",
-        "os_chem_17_4"
+        "os_chem_17_4",
+        "os_chem_17_2"
       ]
     },
     {
@@ -150,18 +150,18 @@
     {
       "id": "cp.p.sweat_chloride.q8",
       "topic": "nernst_and_concentration_cells",
-      "subtopic": "Role of the reference",
+      "subtopic": "Testing for an unwanted salt",
       "needs_passage": true,
-      "prompt": "One day the reference compartment is filled by mistake with 10 mM chloride. A sample that really contains 3 mM chloride is measured at 25 °C and read from Figure 1. What concentration is reported?",
+      "prompt": "When the laboratory tests one more sodium salt in the same way as nitrate and bromide, the reading becomes 24 mV. If the wire responds only to chloride here, how did adding the salt change the chloride concentration?",
       "options": {
-        "a": "0.3 mM",
-        "b": "3 mM",
-        "c": "10 mM",
-        "d": "30 mM"
+        "a": "It didn't change",
+        "b": "It rose by about 10 mM",
+        "c": "It rose by about 100 mM",
+        "d": "It fell by about 10 mM"
       },
-      "key": "d",
-      "hint": "What does the potential of this kind of cell depend on?",
-      "explanation": "The potential depends on the ratio of the two chloride concentrations. With the wrong reference the ratio is 10 to 3. The line in Figure 1 was made with 100 mM in the reference, and there the same ratio, and the same reading of about 31 mV, belongs to 30 mM. Every result that day is ten times too high, because the reference is ten times too dilute.",
+      "key": "b",
+      "hint": "What was the reading before any salt was added, and which way does the line slope?",
+      "explanation": "The test solution held 30 mM chloride and read 31 mV. A reading of 24 mV is lower, and the line in Figure 1 falls as chloride rises, so there is more chloride. On the logarithmic axis, 24 mV lies a little beyond 30 mM, at about 40 mM, a rise of about 10 mM. A rise of 100 mM would bring the reading below 0 mV. The salt may have contained some sodium chloride.",
       "sources": [
         "os_chem_17_4"
       ]

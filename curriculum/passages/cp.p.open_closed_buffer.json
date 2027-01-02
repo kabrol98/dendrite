@@ -114,16 +114,16 @@
       "topic": "acids_and_bases",
       "subtopic": "Buffers that exchange a gas",
       "needs_passage": true,
-      "prompt": "In a new run, the gas stream to the open vessel is stopped after the second portion of HCl and the vessel is sealed with no gas space. The last two portions are then added. About what is the final pH?",
+      "prompt": "For which of the four portions of HCl did the pH fall most in each vessel?",
       "options": {
-        "a": "5.8",
-        "b": "6.0",
-        "c": "6.3",
-        "d": "6.9"
+        "a": "The first in both vessels",
+        "b": "The first in the open vessel, and the last in the sealed one",
+        "c": "The last in the open vessel, and the first in the sealed one",
+        "d": "The last in both vessels"
       },
-      "key": "b",
-      "hint": "Work out both members of the buffer pair at the moment of sealing, then at the end.",
-      "explanation": "After two portions, 8 mM of acid has left 16 mM HCO₃⁻, and the gas stream has kept dissolved CO₂ at 1.2 mM. The next 8 mM turns HCO₃⁻ into CO₂ that can't escape, which gives 8 mM HCO₃⁻ and 9.2 mM CO₂. Their ratio is a little under 1, so the pH is just below 6.1, or about 6.0. The vessel sealed throughout reached 5.77 because it also kept the CO₂ from the first two portions.",
+      "key": "c",
+      "hint": "Compare the drop between neighboring points, one line at a time.",
+      "explanation": "In Figure 1 the pH of the open vessel falls by 0.08, 0.10, 0.12 and 0.18, so the last portion has the largest effect. In the sealed vessel it falls by 0.71, 0.35, 0.28 and 0.29, so the first has. The pH follows the ratio of HCO₃⁻ to CO₂. In the sealed vessel the first portion multiplies the small amount of CO₂ several times. In the open vessel CO₂ stays constant, and each portion takes a larger share of the HCO₃⁻ that is left.",
       "sources": [
         "os_chem_14_6"
       ]
@@ -150,21 +150,21 @@
     {
       "id": "cp.p.open_closed_buffer.q7",
       "topic": "acids_and_bases",
-      "subtopic": "The Henderson–Hasselbalch equation",
+      "subtopic": "Accounting for added acid",
       "needs_passage": true,
-      "prompt": "After the second portion of HCl, the gas entering the open vessel is replaced by one with twice the partial pressure of CO₂. What is the pH once it is steady? (log 2 = 0.3)",
+      "prompt": "Suppose that the titration at the end had found 12 mM HCO₃⁻ in the open vessel. What would this have shown about the HCl added to it?",
       "options": {
-        "a": "6.9",
-        "b": "7.1",
-        "c": "7.5",
-        "d": "7.7"
+        "a": "Part of it had not reacted with HCO₃⁻",
+        "b": "All of it had reacted with HCO₃⁻",
+        "c": "Less had been added than the HCO₃⁻ used up",
+        "d": "None of it had reacted with HCO₃⁻"
       },
       "key": "a",
-      "hint": "Start from the pH that the open vessel had reached at that point.",
-      "explanation": "After the second portion, 8 mM HCl in all, the open vessel reads 7.22 in Figure 1. Twice the partial pressure of CO₂ doubles the dissolved CO₂, and HCO₃⁻ hardly changes, so the ratio halves and the pH falls by 0.3 to about 6.9. Starting from the 7.40 at the beginning gives 7.1. Adding 0.3 instead of subtracting it gives 7.5, which would fit a gas with half as much CO₂.",
+      "hint": "How much HCO₃⁻ was there at the start, and how much acid went in?",
+      "explanation": "The solution began with 24 mM HCO₃⁻ and received four portions of 4.0 mM HCl, 16 mM in all. If 12 mM HCO₃⁻ were left, only 12 mM of the acid would have reacted with it, and 4 mM would need another explanation. The value actually found was 8 mM in both vessels, which accounts for all 16 mM. That is why the group looked for the gap between the curves in the CO₂ and not in the acid.",
       "sources": [
-        "os_chem_11_3",
-        "os_chem_14_6"
+        "os_chem_14_6",
+        "os_chem_11_3"
       ]
     },
     {

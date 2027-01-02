@@ -143,12 +143,12 @@
       "needs_passage": true,
       "prompt": "Assume that, with the ring-shaped molecule in excess, each K⁺ is always inside a ring. According to the model, how does the effective radius of K⁺ with its ring compare with that of Li⁺?",
       "options": {
-        "a": "About 0.9 times as large",
-        "b": "About 1.1 times as large",
-        "c": "About 0.5 times as large",
+        "a": "About 0.5 times as large",
+        "b": "About 0.9 times as large",
+        "c": "About 1.1 times as large",
         "d": "About 1.7 times as large"
       },
-      "key": "a",
+      "key": "b",
       "hint": "Both ions carry the same charge. What does that leave to set the speed?",
       "explanation": "The two ions feel the same electric force, so in the model speed × radius is the same for both. With the ring K⁺ drifts at 45 µm/s and Li⁺ at 40 µm/s, so the radius of K⁺ with its ring is 40 ÷ 45, or about 0.9 times that of Li⁺. The water that Li⁺ holds makes it as bulky as an ion inside the ring. The 1.7 compares K⁺ with its ring to K⁺ without it, 75 ÷ 45.",
       "sources": [
@@ -158,18 +158,18 @@
     {
       "id": "cp.p.ion_drift.q7",
       "topic": "ions_in_water",
-      "subtopic": "Correcting for a second cause",
+      "subtopic": "Weighing two explanations",
       "needs_passage": true,
-      "prompt": "Suppose that an ion that never pairs with sulfate drifts 0.80 times as fast in the sulfate solution as in the chloride solution. If a pair has no net charge, what share of its time does a Mg²⁺ ion then spend in pairs in the sulfate solution?",
+      "prompt": "Suppose that Li⁺, which hardly pairs with sulfate, drifts at 24 µm/s in the sulfate solution and 40 µm/s in the chloride solution. How would its slowing compare with that of Mg²⁺, as a fraction of the speed in chloride, and which explanation would that favor?",
       "options": {
-        "a": "25%",
-        "b": "40%",
-        "c": "52%",
-        "d": "60%"
+        "a": "The same fraction, which favors a general slowing",
+        "b": "The same fraction, which favors ion pairs",
+        "c": "A smaller fraction, which favors a general slowing",
+        "d": "A smaller fraction, which favors ion pairs"
       },
       "key": "a",
-      "hint": "How fast would a Mg²⁺ ion that is never paired move in the sulfate solution?",
-      "explanation": "The ion that never pairs shows that the sulfate solution itself slows every ion to 0.80 of its speed. Unpaired Mg²⁺ would then move at 0.80 × 50 = 40 µm/s. Its measured average is 30 µm/s, so it is free for 30 ÷ 40 = 75% of the time and paired for 25%. The 40% would be right if the solution itself slowed nothing, which is the possibility that the authors could not exclude.",
+      "hint": "What part of its speed in chloride does each ion keep in sulfate?",
+      "explanation": "Li⁺ would keep 24 ÷ 40 = 0.60 of its speed, and Mg²⁺ kept 30 ÷ 50, which is also 0.60. An ion that hardly pairs would be slowed just as much as Mg²⁺, which is what a general effect of the sulfate solution predicts. Ion pairs should have slowed Mg²⁺ by a larger fraction than Li⁺. The losses in µm/s, 16 and 20, differ only because Li⁺ is slower to begin with.",
       "sources": [
         "os_chem_11_4",
         "os_chem_10_2"

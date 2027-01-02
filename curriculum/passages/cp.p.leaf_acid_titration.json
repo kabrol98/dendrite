@@ -138,19 +138,20 @@
     {
       "id": "cp.p.leaf_acid_titration.q6",
       "topic": "titration",
-      "subtopic": "Indicator range and endpoint",
+      "subtopic": "Comparing two acids by titration",
       "needs_passage": true,
-      "prompt": "If bromothymol blue had been used in the second sample, its color would have begun to change before the second endpoint. By about how much NaOH?",
+      "prompt": "An equal mass of a different pure acid, also with two COOH groups, is titrated in the same way. Its two steepest regions are centered on 16.0 and 32.0 mL. How does this acid compare with H₂X?",
       "options": {
-        "a": "1 mL",
-        "b": "3 mL",
-        "c": "7 mL",
-        "d": "13 mL"
+        "a": "Its molar mass is the same, but its groups are weaker acids",
+        "b": "Its molar mass is higher",
+        "c": "Its molar mass is lower",
+        "d": "Its molar mass is the same, but its groups are stronger acids"
       },
-      "key": "c",
-      "hint": "At what volume does the curve enter the range of this indicator?",
-      "explanation": "Bromothymol blue starts to change at pH 6.0. In Figure 1 the pH is 5.7 at 30 mL and 6.2 at 35 mL, so it passes 6.0 at about 33 mL. The second endpoint is at 40.0 mL, so the change would begin about 7 mL early. The curve is nearly flat there because HX⁻ and X²⁻ act as a buffer, and the color would drift slowly instead of switching at one drop.",
+      "key": "b",
+      "hint": "What does a smaller or larger volume say about the number of molecules in the sample?",
+      "explanation": "The steepest regions for H₂X were at 20.0 and 40.0 mL. The new acid needs less base for the same mass, so the sample holds fewer moles, and each mole has a larger mass: 1.60 mmol in 0.208 g is 130 g/mol, against 104 g/mol for H₂X. The volumes say nothing about how strong the groups are. That shows in the pH halfway to each of these regions.",
       "sources": [
+        "os_chem_4_5",
         "os_chem_14_7"
       ]
     },

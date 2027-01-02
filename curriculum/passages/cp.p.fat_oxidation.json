@@ -231,7 +231,7 @@
       "topic": "phenols_and_quinones",
       "subtopic": "Supply of radicals and length of protection",
       "needs_passage": true,
-      "prompt": "The run with phenol Y is repeated with the same amount of Y, but with radicals supplied twice as fast. On the chemists' assumptions, at about what time should rapid uptake begin?",
+      "prompt": "The run with phenol Y is repeated with the same amount of Y, but with radicals supplied twice as fast. Assume that each molecule of Y stops a fixed number of radicals. At about what time should rapid uptake begin?",
       "options": {
         "a": "3 h",
         "b": "4 h",
@@ -239,8 +239,8 @@
         "d": "12 h"
       },
       "key": "a",
-      "hint": "What does the first assumption say about how fast Y is used up?",
-      "explanation": "Phenol Y is assumed to be used up at a rate set only by the supply of radicals, so twice the supply uses it up in half the time. In Figure 1, uptake with phenol Y stays slow until about 6 h and then climbs by 8 mmol/L in 2 h, so 0.10 mM lasts about 6 h. With radicals supplied twice as fast it should last about 3 h. What sets this time is the number of radicals to be stopped.",
+      "hint": "How long did this amount of Y last in the first run?",
+      "explanation": "If each molecule of Y stops a fixed number of radicals, twice the supply uses it up in half the time. In Figure 1, uptake with phenol Y stays slow until about 6 h and then climbs by 8 mmol/L in 2 h, so 0.10 mM lasts about 6 h. With radicals supplied twice as fast it should last about 3 h. What sets this time is the number of radicals to be stopped.",
       "sources": [
         "os_org_17_9"
       ]

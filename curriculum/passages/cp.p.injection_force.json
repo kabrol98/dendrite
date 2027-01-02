@@ -191,7 +191,7 @@
       "topic": "fluids",
       "subtopic": "Flow rate and force",
       "needs_passage": true,
-      "prompt": "The flow rate is cut to half of the tested value. Assume that the viscosities in Table 1 still hold. Which is the most concentrated of the four antibody solutions that needle A can then deliver within the group's limit?",
+      "prompt": "The flow rate is cut to half of the tested value. Assume that the viscosities in Table 1 and the friction of the stopper don't change. Which is the most concentrated of the four antibody solutions that needle A can then deliver within the group's limit?",
       "options": {
         "a": "50 mg/mL",
         "b": "100 mg/mL",
@@ -200,7 +200,7 @@
       },
       "key": "c",
       "hint": "Which part of the plunger force depends on the flow rate, and which part doesn't?",
-      "explanation": "For needle A the force at the tested flow rate is 2 N of stopper friction plus 1 N for each mPa·s. In laminar flow the second part falls by half at half the flow rate, while the friction stays. At 150 mg/mL this gives 2 + 6 = 8 N, and at 200 mg/mL 2 + 15 = 17 N, which is above the limit of 12 N. At the full flow rate 150 mg/mL would need 14 N, so only 100 mg/mL would do.",
+      "explanation": "For needle A the force at the tested flow rate is 2 N of stopper friction plus 1 N for each mPa·s. In laminar flow the second part falls by half at half the flow rate, while the friction stays. At 150 mg/mL this gives 2 + 6 = 8 N, and at 200 mg/mL 2 + 15 = 17 N, which is above the limit of 12 N. Halving the friction as well would give 16 N for 200 mg/mL, which is still too much.",
       "sources": [
         "os_phys_12_4",
         "os_phys_11_3"
