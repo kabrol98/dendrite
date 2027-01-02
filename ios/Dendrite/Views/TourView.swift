@@ -155,7 +155,7 @@ struct TourView: View {
         case .features(let features):
             RowStack(items: features.filter { $0.place != .practice || sessions.hasQuestions }) { feature in
                 if let place = feature.place {
-                    LinkRow(title: feature.title, detail: feature.text, icon: feature.icon, color: .sage) { open(place, navigation) }
+                    LinkRow(title: feature.title(navigation.notebookTitle), detail: feature.text, icon: feature.icon, color: .sage) { open(place, navigation) }
                 } else {
                     FeatureNote(feature: feature)
                 }

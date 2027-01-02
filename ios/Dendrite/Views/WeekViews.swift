@@ -17,15 +17,20 @@ struct WeekCard: View {
                     SectionFirst()
                 } else if let plan = week.plan, let day = plan.days.first {
                     let today = week.today(day)
-                    if today.rows.isEmpty, week.note == nil { Text(plan.items.isEmpty && day.rest == nil && !today.hasExtra && today.due == 0 ? week.emptyWeek : week.emptyText(day)).foregroundStyle(Color.quiet).padding(.vertical, 4) }
+                    if today.rows.isEmpty, !week.hasNote { Text(plan.items.isEmpty && day.rest == nil && !today.hasExtra && today.due == 0 ? week.emptyWeek : week.emptyText(day)).foregroundStyle(Color.quiet).padding(.vertical, 4) }
                     WeekNoteRow(week: week, gaps: gaps)
-                    if week.note != nil, !today.rows.isEmpty { Color.line.frame(height: 1) }
+                    WeekSuggestionRow(week: week)
+                    if week.hasNote, !today.rows.isEmpty { Color.line.frame(height: 1) }
                     RowStack(items: today.rows) { row in WeekItemRow(week: week, row: row) }
                     WeekExtras(week: week, today: today)
                 } else {
                     Text("Working out your week…").foregroundStyle(Color.quiet).padding(.vertical, 4)
                 }
-                Button("See all 7 days", systemImage: "calendar") { navigation.openWeek() }.buttonStyle(.quiet).padding(.top, 4)
+                Flow {
+                    Button("See all 7 days", systemImage: "calendar") { navigation.openWeek() }
+                    Button("Open notebook", systemImage: "bookmark") { navigation.openNotebook() }.accessibilityLabel("Open \(gaps.notebook.title)")
+                }
+                .buttonStyle(.quiet).padding(.top, 4)
             }
             .fixedSize(horizontal: false, vertical: true)
             .card()
@@ -260,16 +265,17 @@ struct WeekPage: View {
                 // What she started goes before them.
                 if !isStarted { due(today) }
             }
-            if week.note != nil {
+            if week.hasNote {
                 Color.line.frame(height: 1)
                 WeekNoteRow(week: week, gaps: week.gaps)
+                WeekSuggestionRow(week: week)
             }
             // The rows say it all when there is nothing else.
             if !today.rows.isEmpty {
                 if day.rest == nil { Color.line.frame(height: 1) }
                 RowStack(items: today.rows) { row in WeekItemRow(week: week, row: row) }
                 if isStarted { due(today) }
-            } else if day.rest != nil || today.due == 0 && !today.hasExtra && week.note == nil {
+            } else if day.rest != nil || today.due == 0 && !today.hasExtra && !week.hasNote {
                 if day.rest == nil { Color.line.frame(height: 1) }
                 Text(week.emptyText(day)).foregroundStyle(Color.quiet).padding(.vertical, 6)
             }

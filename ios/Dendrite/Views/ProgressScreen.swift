@@ -6,8 +6,7 @@ struct ProgressScreen: View {
     let plan: RecallPlan
     let sessions: PracticeModel
     let strengths: TopicStrengthModel
-    let gaps: GapModel
-    let guided: GuidedLessonShelf
+    let ways: NotebookWays
     let exams: ExamPlanModel
     let timed: TimedSectionModel
     @Environment(Navigation.self) private var navigation
@@ -17,7 +16,8 @@ struct ProgressScreen: View {
     var body: some View {
         Page {
             Text("Progress").font(.display(44, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader)
-            TopicStrengthCard(model: strengths, gaps: gaps, guided: guided)
+            NotebookCard(ways: ways)
+            TopicStrengthCard(model: strengths)
             PracticeExamsCard(plan: exams, strengths: strengths, sessions: sessions, timed: timed)
             Columns { lessons } trailing: { recall }
             Columns { drawings } trailing: { upcoming }

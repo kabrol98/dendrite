@@ -26,11 +26,11 @@ struct TopicsScreen: View {
 
     var body: some View {
         Page {
-            BackButton()
-                .accessibilityLabel("Back to Progress")
-            ViewThatFits(in: .horizontal) {
-                HStack { title; Spacer(minLength: 16); addButton }
-                VStack(alignment: .leading, spacing: 14) { title; addButton }
+            BackRow {
+                ViewThatFits(in: .horizontal) {
+                    HStack { title; Spacer(minLength: 16); addButton }
+                    VStack(alignment: .leading, spacing: 14) { title; addButton }
+                }
             }
             Columns(ratio: 1.2) { connections } trailing: { topics }
         }

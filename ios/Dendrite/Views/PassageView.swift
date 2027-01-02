@@ -127,8 +127,7 @@ private struct PassagePage: View {
                 PassageBar {
                     ViewThatFits(in: .horizontal) {
                         HStack(spacing: 16) { BackButton(); title.fixedSize(); Spacer(minLength: 0); stop }
-                        VStack(alignment: .leading, spacing: 8) { HStack { BackButton(); Spacer(minLength: 0); stop }; title }
-                        VStack(alignment: .leading, spacing: 8) { BackButton(); stop; title }
+                        VStack(alignment: .leading, spacing: 8) { HStack(spacing: 14) { BackButton(); title; Spacer(minLength: 0) }; stop }
                     }
                     QuestionNotice(model: model)
                 }

@@ -68,7 +68,7 @@ class TutorChat {
     /// The end of `disclosure`.
     var sharedWithEveryMessage: String {
         isSharing
-            ? "your tutor’s style, any screenshot you attach and what your tutor remembers: your open mix-ups and those sorted out lately, how your topics are going and what you last worked on"
+            ? "your tutor’s style, any screenshot you attach and what your tutor remembers: your open mix-ups and those sorted out lately, guesses you haven’t said yes to, how your topics are going and what you last worked on"
             : "your tutor’s name and style, and any screenshot you attach"
     }
     /// Whether notes from the study history are sent too.

@@ -25,43 +25,8 @@ struct OutlookCard: View {
     }
 }
 
-/// The latest open notes, on the Tutor page.
-struct NotebookCard: View {
-    let notebook: NotebookModel
-    @Environment(Navigation.self) private var navigation
-
-    var body: some View {
-        let open = notebook.notebook.entries(.open)
-        VStack(alignment: .leading, spacing: 12) {
-            Text(verbatim: notebook.title).font(.display(25)).accessibilityAddTraits(.isHeader)
-            if notebook.isUnreadable {
-                NotebookUnread(notebook: notebook)
-            } else {
-                if open.isEmpty {
-                    Text(notebook.notebook.entries.isEmpty ? "Nothing yet. When your tutor guesses what you mixed up and you say yes, it’s noted here. You can also write a note yourself." : "Nothing is open right now.").foregroundStyle(Color.quiet)
-                }
-                RowStack(items: Array(open.prefix(3))) { entry in
-                    VStack(alignment: .leading, spacing: 3) {
-                        StudyText(entry.sentence).font(.body.weight(.semibold))
-                        Text(verbatim: "\(notebook.topic(entry)) · \(NotebookModel.origin(entry))").font(.subheadline).foregroundStyle(Color.quiet)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 10).accessibilityElement(children: .combine)
-                }
-                Flow {
-                    if !notebook.notebook.entries.isEmpty { Button("See all notes") { navigation.openNotebook() } }
-                    Button("Add a note", systemImage: "plus") { navigation.sheet = .note(NoteDraft()) }
-                }
-                .buttonStyle(.quiet)
-            }
-        }
-        .fixedSize(horizontal: false, vertical: true)
-        .card()
-        .accessibilityElement(children: .contain).accessibilityIdentifier("notebook-card")
-    }
-}
-
 /// Saved by a newer version, or damaged.
-private struct NotebookUnread: View {
+struct NotebookUnread: View {
     let notebook: NotebookModel
     @State private var confirms = false
     var body: some View {
@@ -72,71 +37,6 @@ private struct NotebookUnread: View {
                     Button("Start a new notebook") { notebook.startOver() }
                 } message: { Text("The old one stays on this iPad and in your backups.") }
         }
-    }
-}
-
-/// Every note, open ones first.
-struct NotebookPage: View {
-    let notebook: NotebookModel
-    @Environment(Navigation.self) private var navigation
-
-    var body: some View {
-        Page {
-            PageTitle(title: notebook.title, detail: "Mix-ups you and your tutor noted, so you can come back to them.")
-            if notebook.isUnreadable {
-                VStack(alignment: .leading, spacing: 12) { NotebookUnread(notebook: notebook) }.card()
-            } else {
-                Button("Add a note", systemImage: "plus") { navigation.sheet = .note(NoteDraft()) }.buttonStyle(.quiet)
-                section("Open", .open, empty: "Nothing is open right now.")
-                section("Sorted out", .sortedOut)
-                section("Older notes", .setAside)
-            }
-        }
-        // Deleting one moves the next one's buttons under the finger.
-        .ignoresTapsAtFirst(notebook.notebook.entries.map(\.id))
-        .task { await notebook.update() }
-    }
-
-    @ViewBuilder private func section(_ title: String, _ state: MixUpNotebook.State, empty: String? = nil) -> some View {
-        let entries = notebook.notebook.entries(state)
-        if !entries.isEmpty || empty != nil {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(title).font(.display(25)).accessibilityAddTraits(.isHeader)
-                if entries.isEmpty, let empty { Text(empty).foregroundStyle(Color.quiet) }
-                RowStack(items: entries) { NoteRow(notebook: notebook, entry: $0) }
-            }
-            .fixedSize(horizontal: false, vertical: true)
-            .card()
-            .accessibilityElement(children: .contain)
-        }
-    }
-}
-
-private struct NoteRow: View {
-    let notebook: NotebookModel
-    let entry: MixUpNotebook.Entry
-    @Environment(Navigation.self) private var navigation
-    @State private var confirmsDelete = false
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            VStack(alignment: .leading, spacing: 4) {
-                StudyText(entry.sentence).font(.body.weight(.semibold))
-                Text(verbatim: "\(notebook.topic(entry)) · \(NotebookModel.origin(entry))").font(.subheadline).foregroundStyle(Color.quiet)
-                Label(notebook.state(entry), systemImage: entry.state == .sortedOut ? "checkmark.circle" : entry.state == .open ? "bookmark" : "archivebox").font(.subheadline)
-            }
-            .accessibilityElement(children: .combine)
-            Flow {
-                Button("Change") { navigation.sheet = .note(notebook.draft(changing: entry)) }.accessibilityLabel("Change the note: \(entry.sentence)")
-                if entry.state != .open { Button("Open again") { notebook.reopen(entry) }.accessibilityLabel("Open again: \(entry.sentence)") }
-                Button("Delete") { confirmsDelete = true }.accessibilityLabel("Delete the note: \(entry.sentence)")
-                    .confirmationDialog("Delete this note?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-                        Button("Delete", role: .destructive) { notebook.delete(entry) }
-                    } message: { Text("Your tutor won’t note this one again.") }
-            }
-            .buttonStyle(.quiet)
-        }
-        .padding(.vertical, 12).frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
@@ -166,7 +66,7 @@ struct NoteSheet: View {
                         Text("That’s \(draft.sentence.count) characters. Shorten it to \(MixUpNotebook.maximumSentence) to save it.").foregroundStyle(Color.sideChain)
                     }
                 }
-                Section {
+                if original.noticedID == nil { Section {
                     NavigationLink {
                         NoteTopicPicker(catalog: catalog, topicID: draft.point?.topicID) { if $0 != draft.point?.topicID { draft.point = .init(topicID: $0) } }
                     } label: {
@@ -174,13 +74,13 @@ struct NoteSheet: View {
                             .foregroundStyle(draft.point == nil ? Color.quiet : Color.ink).frame(minHeight: 44)
                     }
                     .accessibilityIdentifier("note-topic")
-                } header: { Text("Topic") }
+                } header: { Text("Topic") } }
                 if let topicID = draft.point?.topicID {
                     let ideas = notebook.ideas(on: topicID)
                     if !ideas.isEmpty { parts(ideas, of: topicID) }
                 }
             }
-            .navigationTitle(original.entryID == nil ? "New note" : "Change note").navigationBarTitleDisplayMode(.inline)
+            .navigationTitle(original.entryID == nil && original.noticedID == nil ? "New note" : "Change note").navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel", action: leave).confirmationDialog("Leave without saving?", isPresented: $confirmsDiscard, titleVisibility: .visible) {
@@ -312,7 +212,7 @@ struct ComebackPage: View {
         Flow {
             Button("Done") { navigation.back() }.buttonStyle(.primary)
             if let entry, entry.state == .sortedOut { Button("Keep it open") { notebook.reopen(entry) }.buttonStyle(.quiet) }
-            Button("See your notes") { navigation.openNotebook() }.buttonStyle(.quiet)
+            Button("Open notebook") { navigation.openNotebook(entryID) }.buttonStyle(.quiet)
         }
     }
 }

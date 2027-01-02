@@ -10,10 +10,10 @@ struct WhatsNew: Identifiable, Equatable {
 
 extension WhatsNew {
     /// The sets that are shown, oldest first. To show the next one, add it at the end.
-    static let released = [drillsAndChecks, weekAndPassages, examScores, scoreReports, tutorMemory]
+    static let released = [drillsAndChecks, weekAndPassages, examScores, scoreReports, tutorMemory, notebook]
 
     /// Changes to what the tour covers. They are news only to someone who knew it before.
-    private static let changes: Set<String> = ["questions", "weak-first", "more-passages"]
+    private static let changes: Set<String> = ["questions", "weak-first", "more-passages", "notebook-moved"]
     /// What to show someone new.
     var forNew: [TourFeature] { items.filter { !Self.changes.contains($0.id) } }
 
@@ -45,8 +45,13 @@ extension WhatsNew {
     ])
 
     static let tutorMemory = WhatsNew(id: "tutor-memory", items: [
-        TourFeature(id: "tutor-memory", title: "Your tutor’s notebook", text: "When your tutor guesses a mix-up and you say yes, it’s noted on the Tutor page, and a new question comes back to it after a few days. You can change or delete a note, or write your own.", icon: "bookmark", place: .tab(.tutor)),
+        TourFeature(id: "tutor-memory", title: TourFeature.notebookName, text: "When your tutor guesses a mix-up and you say yes, it’s noted in Progress, and a new question comes back to it after a few days. You can change or delete a note, or write your own.", icon: "bookmark", place: .tab(.progress)),
         TourFeature(id: "tutor-knows", title: "A tutor that knows where you are", text: "With ChatGPT connected, your tutor can use your notes and how your topics are going, in chats and when you work on a topic. It asks you once, and you can turn it off in Profile.", icon: "text.bubble", place: .tab(.tutor)),
+    ])
+
+    static let notebook = WhatsNew(id: "notebook", items: [
+        TourFeature(id: "notebook-moved", title: "The notebook is in Progress now", text: "It’s the first card there, and topics to work on are part of it. It also lists facts you keep forgetting, low areas on a score report and how you take exams.", icon: "bookmark", place: .tab(.progress)),
+        TourFeature(id: "notebook-guesses", title: "Maybe notes", text: "When you miss the same idea more than once, the notebook guesses what you mix up. Say yes to keep a guess, or Not me to drop it.", icon: "questionmark.bubble", place: .tab(.progress)),
     ])
 }
 

@@ -29,6 +29,8 @@ import UIKit
         return (study, models, gaps, gaps.notebook)
     }
 
+    private func ways(_ app: App) -> NotebookWays { NotebookWays(gaps: app.gaps, week: week(app), passages: app.models.passages, timed: app.models.timed) }
+
     private func week(_ app: App) -> WeekModel {
         WeekModel(study: app.study, exams: app.models.exams, sessions: app.models.practice, recall: app.models.plan, guided: app.models.guided, session: app.models.session, gaps: app.gaps)
     }
@@ -284,8 +286,10 @@ import UIKit
         var outlook = outlook(app, week)
         let navigation = Navigation()
         #expect(outlook.ahead == "Your next practice exam, Trial one, is in 7 days, on January 9." && outlook.lastWorkedOn == "You last worked on how enzymes work on December 30.")
+        // Her note comes back on Today, not here.
+        #expect(week.note?.entry.id == entry.id)
         outlook.follow(try #require(outlook.pick), navigation)
-        #expect(navigation.screen == .comeback(entry.id))
+        #expect(navigation.screen != .comeback(entry.id) && navigation.screen != nil)
         // Unfinished work goes first.
         app.models.practice.start("transcription", .five)
         app.models.openWork.opened(.practice)
@@ -415,19 +419,19 @@ import UIKit
     @Test(arguments: [CGFloat(375), 744, 1133], [DynamicTypeSize.large, .accessibility5]) func everyPageFitsAndNamesItsButtons(_ width: CGFloat, _ type: DynamicTypeSize) async throws {
         let app = try await launch(cards: true)
         let open = try write(app, "You took competitive inhibition for noncompetitive inhibition.", subtopic: "Even sums")
-        let page = try read(NotebookPage(notebook: app.notebook), width, type)
-        expect(page, buttons: ["Add a note", "Change the note: You took", "Delete the note: You took"], inside: width)
+        let page = try read(NotebookPage(ways: ways(app), noteID: open.id), width, type)
+        expect(page, buttons: ["Add a note", "Edit the note: You took", "Delete the note: You took"], inside: width)
         #expect(page.contains { $0.label.contains("You wrote this on December 30.") && $0.label.contains("Open. A new question can check it from January 2.") })
         clock.advance(days: 3)
         let week = week(app)
         await week.update()
         let home = TutorHome(catalog: app.models.catalog, guided: app.models.guided, lessons: app.models.lessons, gaps: app.gaps, outlook: outlook(app, week), account: Harness().app())
-        expect(try read(home, width, type), buttons: ["Try one question", "See all notes", "Add a note"], inside: width)
-        expect(try read(WeekCard(week: week, gaps: app.gaps), width, type), buttons: ["One question to look back", "Skip one question to look back"], inside: width)
+        expect(try read(home, width, type), buttons: ["Biology", "Chemistry"], inside: width)
+        expect(try read(WeekCard(week: week, gaps: app.gaps), width, type), buttons: ["One question to look back", "Skip one question to look back", "Open Sage’s notebook"], inside: width)
         #expect(try read(ComebackPage(gaps: app.gaps, entryID: open.id), width, type).contains { $0.label.hasPrefix("You noted a mix-up in how enzymes work") })
         try answer(app, right: true)
         #expect(app.notebook.notebook.entry(open.id)?.state == .sortedOut)
-        expect(try read(NotebookPage(notebook: app.notebook), width, type), buttons: ["Open again: You took"], inside: width)
+        expect(try read(NotebookPage(ways: ways(app), noteID: open.id), width, type), buttons: ["Open again: You took"], inside: width)
         // The buttons of a navigation bar have the system's own size.
         let sheet = try read(NoteSheet(notebook: app.notebook, catalog: app.models.catalog, draft: app.notebook.draft(changing: open)), width, type)
         expect(sheet, buttons: ["How enzymes work"], inside: width)

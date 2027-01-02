@@ -15,7 +15,7 @@ final class TutorSharing {
     }
 
     static let key = "tutor.sharing"
-    nonisolated static let version = 1
+    nonisolated static let version = 2
     private let study: StudyModel
     private let practice: PracticeModel
     private let service: any TutorService
@@ -64,7 +64,7 @@ final class TutorSharing {
     func memory(on topic: String?) -> TutorMemory? {
         guard study.generation == generation else { return nil }
         let last = TutorOutlook.lastTopic(study, practice).map { (topic: practice.name(of: $0.id), at: $0.at) }
-        let memory = TutorMemory(notebook: gaps.notebook.current, labels: gaps.labels, last: last, on: topic, at: study.now(), name: practice.name)
+        let memory = TutorMemory(notebook: gaps.notebook.current, guesses: gaps.notebook.guesses.map { .init(mix_up: $0.sentence, topic: $0.about) }, labels: gaps.labels, last: last, on: topic, at: study.now(), name: practice.name)
         return memory.isEmpty ? nil : memory
     }
 }

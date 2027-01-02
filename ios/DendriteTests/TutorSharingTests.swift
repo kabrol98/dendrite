@@ -33,7 +33,7 @@ import UIKit
 
     private typealias App = (study: StudyModel, models: ScreenModels, gaps: GapModel)
 
-    private static func starter() throws -> StarterBank { try StarterBank(files: [StarterBank.demoFile("1A", ["enzymes": 8]), StarterBank.demoFile("1B", ["transcription": 5])]) }
+    private static func starter() throws -> StarterBank { try StarterBank(files: [StarterBank.demoFile("1A", ["enzymes": 8]), StarterBank.demoFile("1B", ["transcription": 5]), StarterBank.demoFile("2A", ["organelles": 1])]) }
 
     /// Opening the same name again is a relaunch.
     private func launch(_ name: String = "live", service: (any TutorService)? = nil) throws -> App {
@@ -414,12 +414,20 @@ import UIKit
         try fixture.data().write(to: file)
         #expect(ReportImport(exams, try ReportFile.read(file)).save())
         #expect(exams.reports.reports.reports.contains { $0.exam.name == "Zzreport" && $0.total == 496 })
+        let low = ExamReport(exam: LoggedExam(id: "low", name: "Zzreport", day: clock.now.localDay), printed: .init(name: nil, day: nil), imported: clock.now.localDay, counts: [.area(2): .init(right: 2, total: 20)])
+        #expect(exams.reports.save(low, ExamResult(exam: low.exam), with: exams.scores))
         try app.study.store.saveMistake(
             ExamMistake(id: "m", examID: exam.id, section: .bioBiochem, topicID: "enzymes", reason: .reasoningSlip, note: "Zzprivate", logged: clock.now),
             on: LoggedExam(id: exam.id, name: "Zzexam", day: LocalDay("2027-01-02")!))
+        for id in ["r1", "r2"] { try app.study.store.saveMistake(ExamMistake(id: id, examID: exam.id, section: .cars, topicID: nil, reason: .ranOutOfTime, logged: clock.now), on: LoggedExam(id: exam.id, name: "Zzexam", day: LocalDay("2027-01-02")!)) }
         app.study.save("ink.lesson.zz", Data("Zzdrawing".utf8))
 
-        let after = try launch()
+        let after = try launch(), notebook = after.gaps.notebook
+        await notebook.update()
+        // Notes from the report, the exam and the label, two of them in her own words. All of them stay here.
+        let area = try #require(notebook.notes.open.first { $0.id.hasPrefix("area:") }), habit = try #require(notebook.notes.open.first { $0.id.hasPrefix("exam:") }), weak = try #require(notebook.notes.open.first { $0.id.hasPrefix("topic:") })
+        #expect(notebook.why(area)[0].contains("Zzreport") && notebook.why(habit)[0].contains("Zzexam"))
+        for note in [area, weak] { #expect(notebook.save({ var draft = notebook.draft(changing: note); draft.sentence = "Zzreworded \(note.id)"; return draft }())) }
         after.gaps.sharing.agree()
         for chat in [topicChat(after), TutorModel(study: after.study, service: tutor, sharing: after.gaps.sharing)] as [TutorChat] { _ = try await ask(chat, "How am I doing?") }
         let session = try await start(after.gaps)
@@ -430,11 +438,35 @@ import UIKit
         #expect(tutor.prompts.count == 5 && tutor.prompts.allSatisfy { $0.instructions.contains("coding strand") })
         for prompt in tutor.prompts {
             let body = String(decoding: try Prompt.chat(prompt).body(model: "m"), as: UTF8.self), words = Set(body.split { !$0.isLetter && !$0.isNumber }.map { $0.lowercased() })
-            for mark in ["zzexam", "zzreport", "496", "121", "124", "126", "foundational", "zzivy", "zzprivate", "zzdrawing", "131", "129", "127", "130", "517", "737", "797", "2026", "2027", "december", "january", "march", "percent", "accuracy"] {
+            for mark in ["zzreworded", "ran", "lowest", "zzexam", "zzreport", "496", "121", "124", "126", "foundational", "zzivy", "zzprivate", "zzdrawing", "131", "129", "127", "130", "517", "737", "797", "2026", "2027", "december", "january", "march", "percent", "accuracy"] {
                 #expect(!words.contains(mark), "\(mark) in a request")
             }
             #expect(prompt.jpeg == nil && !body.contains("80%") && !body.contains("20%") && !body.contains("1 of 5") && !body.contains("4 of 5"))
         }
+    }
+
+    /// The app's own guess goes along only as a guess, and after "Not me" not at all.
+    @Test func aGuessSaysThatItIsUnconfirmed() async throws {
+        let study = try StudyModel(
+            store: SQLiteStudyStore(path: folder.appending(path: "guess.sqlite").path(percentEncoded: false)), deck: StudyModel.bundledDeck(), starter: Self.starter(), factCards: CardLibrary.bundled(nil), now: { [clock] in clock.now })
+        let models = ScreenModels(study: study, account: Harness().app())
+        let app: App = (study, models, GapModel(study: study, practice: models.practice, strengths: models.strengths, guided: models.guided, service: tutor))
+        app.gaps.ideas = try StudyIdeas.demo(study) { "Thinks \($0) sums are zzguessed" }
+        await app.gaps.notebook.update()
+        app.gaps.sharing.agree()
+        #expect(try await !ask(topicChat(app)).instructions.contains("nconfirmed"))
+        try practice(app, "enzymes", [true, false, false, false, false])
+        clock.advance(minutes: 5)
+        let guesses = app.gaps.notebook.guesses
+        #expect(guesses.count == 2)
+        var text = try await ask(topicChat(app)).instructions
+        #expect(text.contains("unconfirmed_mix_ups") && text.contains("The student has not said they are right") && text.contains("You may think odd sums are zzguessed.") && text.contains("You may think even sums are zzguessed.") && !text.contains("open_mix_ups"))
+        app.gaps.notebook.remove(guesses[0])
+        app.gaps.notebook.confirm(guesses[1])
+        text = try await ask(topicChat(app)).instructions
+        #expect(!text.contains("nconfirmed") && !text.contains("You may") && text.contains("open_mix_ups") && text.components(separatedBy: "zzguessed").count == 2)
+        app.gaps.turnOffSharing()
+        #expect(try await !ask(topicChat(app)).instructions.contains("zzguessed"))
     }
 
     // MARK: On screen
@@ -443,9 +475,9 @@ import UIKit
         try studied(try launch())
         let app = try launch(), scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         // What the code can send, and the screen has to name.
-        let words = TutorSharingWords.rows.map { $0.title + " " + $0.detail }.joined(separator: " ").lowercased()
-        for shared in ["mix-ups", "sorted out", "topics are going", "last worked on", "your answer", "explanation", "practice exams", "screenshots", "style", "notes on what you studied"] { #expect(words.contains(shared), "\(shared)") }
-        for kept in ["scores", "reports", "names", "dates", "notes", "drawings", "tutor’s name"] { #expect(TutorSharingWords.never.contains(kept)) }
+        let words = TutorSharingWords.rows("Sage’s notebook").map { $0.title + " " + $0.detail }.joined(separator: " ").lowercased()
+        for shared in ["mix-ups", "guesses", "sorted out", "topics are going", "last worked on", "your answer", "explanation", "practice exams", "screenshots", "style", "notes on what you studied"] { #expect(words.contains(shared), "\(shared)") }
+        for kept in ["other notes the app makes", "scores", "reports", "names", "dates", "notes", "drawings", "tutor’s name"] { #expect(TutorSharingWords.never.contains(kept)) }
         for (width, type) in [(744.0, DynamicTypeSize.large), (1133, .large), (744, .accessibility5)] {
             for isOn in [false, true] {
                 if isOn { app.gaps.sharing.agree() } else { app.gaps.turnOffSharing() }
