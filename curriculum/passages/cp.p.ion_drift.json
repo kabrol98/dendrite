@@ -137,39 +137,39 @@
       ]
     },
     {
-      "id": "cp.p.ion_drift.q4",
+      "id": "cp.p.ion_drift.q6",
       "topic": "intermolecular_forces",
       "subtopic": "Ion–dipole attraction in a ring",
       "needs_passage": true,
-      "prompt": "Which conclusion about the ring-shaped molecule is best supported by the first of the two further experiments?",
+      "prompt": "Assume that, with the ring-shaped molecule in excess, each K⁺ is always inside a ring. According to the model, how does the effective radius of K⁺ with its ring compare with that of Li⁺?",
       "options": {
-        "a": "It binds K⁺ through its oxygen atoms, and the ion moves together with the bulky ring",
-        "b": "It takes up the charge of K⁺, so that the field no longer pulls on the ion",
-        "c": "It binds both ions through its oxygen atoms, and each ion meets more drag as a result",
-        "d": "It makes the solution more viscous, which matters most for the ion that moves fastest"
+        "a": "About 0.9 times as large",
+        "b": "About 1.1 times as large",
+        "c": "About 0.5 times as large",
+        "d": "About 1.7 times as large"
       },
       "key": "a",
-      "hint": "What would each idea predict for Li⁺, and for the speed of a particle without charge?",
-      "explanation": "Only K⁺ slowed, so the effect is specific to that ion. The partly negative ether oxygens attract a cation that fits the ring, and the larger unit meets more drag. If the ring bound Li⁺ as well, that ion would also have slowed, but it stayed at 40 µm/s. A more viscous solution would slow both ions by the same percentage. If the charge were lost, K⁺ would stop instead of moving at 45 µm/s.",
+      "hint": "Both ions carry the same charge. What does that leave to set the speed?",
+      "explanation": "The two ions feel the same electric force, so in the model speed × radius is the same for both. With the ring K⁺ drifts at 45 µm/s and Li⁺ at 40 µm/s, so the radius of K⁺ with its ring is 40 ÷ 45, or about 0.9 times that of Li⁺. The water that Li⁺ holds makes it as bulky as an ion inside the ring. The 1.7 compares K⁺ with its ring to K⁺ without it, 75 ÷ 45.",
       "sources": [
         "os_chem_11_2"
       ]
     },
     {
-      "id": "cp.p.ion_drift.q5",
+      "id": "cp.p.ion_drift.q7",
       "topic": "ions_in_water",
-      "subtopic": "Testing for ion pairs",
+      "subtopic": "Correcting for a second cause",
       "needs_passage": true,
-      "prompt": "Which added measurement would best separate the authors' suggestion from the second possibility they mention?",
+      "prompt": "Suppose that an ion that never pairs with sulfate drifts 0.80 times as fast in the sulfate solution as in the chloride solution. If a pair has no net charge, what share of its time does a Mg²⁺ ion then spend in pairs in the sulfate solution?",
       "options": {
-        "a": "The speed of Mg²⁺ in the same two solutions at twice the field strength",
-        "b": "The speed of an uncharged dye, in the same two solutions and the same field",
-        "c": "The speed of Mg²⁺ in a sodium sulfate solution that is twice as concentrated",
-        "d": "The speed of an ion that hardly pairs with sulfate, in the same two solutions"
+        "a": "25%",
+        "b": "40%",
+        "c": "52%",
+        "d": "60%"
       },
-      "key": "d",
-      "hint": "For each measurement, work out what both ideas predict. Look for one where the predictions differ.",
-      "explanation": "If the sulfate solution slows everything, an ion that doesn't pair would be slower there too. If pairing is the cause, that ion would keep its speed. Doubling the field doubles both speeds under either idea. More sulfate would mean more pairs and also a more viscous solution, so both ideas predict a slower ion. An uncharged dye doesn't drift in the field at all, so it tells nothing.",
+      "key": "a",
+      "hint": "How fast would a Mg²⁺ ion that is never paired move in the sulfate solution?",
+      "explanation": "The ion that never pairs shows that the sulfate solution itself slows every ion to 0.80 of its speed. Unpaired Mg²⁺ would then move at 0.80 × 50 = 40 µm/s. Its measured average is 30 µm/s, so it is free for 30 ÷ 40 = 75% of the time and paired for 25%. The 40% would be right if the solution itself slowed nothing, which is the possibility that the authors could not exclude.",
       "sources": [
         "os_chem_11_4",
         "os_chem_10_2"

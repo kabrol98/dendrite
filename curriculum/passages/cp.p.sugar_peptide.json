@@ -103,60 +103,62 @@
       ]
     },
     {
-      "id": "cp.p.sugar_peptide.q2",
-      "topic": "aldehydes_and_ketones",
-      "subtopic": "Imines from amines and aldehydes",
+      "id": "cp.p.sugar_peptide.q6",
+      "topic": "sugar_tautomerism",
+      "subtopic": "Rate for each open-chain molecule",
       "needs_passage": true,
-      "prompt": "The peptide is mixed with ribose, which has a mass of 150 Da, in place of glucose. What mass is expected for the product that corresponds to product 2?",
+      "prompt": "Suppose that only open-chain molecules react with the peptide. Which of the sugars tested reacts fastest for each open-chain molecule present?",
       "options": {
-        "a": "1,314 Da",
-        "b": "1,332 Da",
-        "c": "1,348 Da",
-        "d": "1,350 Da"
+        "a": "Glucose",
+        "b": "Galactose",
+        "c": "Galactose and ribose, equally",
+        "d": "Ribose"
       },
-      "key": "b",
-      "hint": "What small molecule is lost when the C=N bond forms? Does the change from product 1 to product 2 alter the mass?",
-      "explanation": "Forming the C=N bond joins the peptide and the sugar and releases water: 1,200 + 150 − 18 = 1,332 Da. Product 2 has the same mass as product 1, so this is the answer for both. Losing a second water would give 1,314 Da, and simply adding the masses gives 1,350 Da.",
+      "key": "a",
+      "hint": "The rate in the table depends on two things: how many open-chain molecules there are, and how fast each one reacts.",
+      "explanation": "Divide each relative rate by the open-chain share in Table 1. Glucose gives 1.0 ÷ 0.002 = 500, galactose 5 ÷ 0.02 = 250 and ribose 14 ÷ 0.05 = 280. Glucose comes out ahead, although it is the slowest of the three overall. It reacts slowly as a whole because so few of its molecules are open at any moment. Ribose has the highest overall rate because it has the most open-chain molecules.",
       "sources": [
+        "os_org_25_5"
+      ]
+    },
+    {
+      "id": "cp.p.sugar_peptide.q7",
+      "topic": "sugar_tautomerism",
+      "subtopic": "Reversible and lasting products",
+      "needs_passage": true,
+      "prompt": "At one point 40% of the peptide is present as product 1, 30% as product 2 and 30% unchanged. The free glucose is removed, and the sample is left for a long time. Ignoring any change of one product into the other, what share of the peptide still carries a sugar?",
+      "options": {
+        "a": "30%",
+        "b": "40%",
+        "c": "60%",
+        "d": "70%"
+      },
+      "key": "a",
+      "hint": "What does each product do once the free glucose is gone?",
+      "explanation": "When free glucose was removed, product 1 came apart into peptide and glucose, so that 40% returns to unchanged peptide. Product 2 doesn't come apart, so 30% still carries a sugar. Product 1 has a C=N bond, and water can reverse its formation. In product 2 the double bond has moved to a C=O group at carbon 2, which leaves a C–N single bond that water doesn't split under these conditions.",
+      "sources": [
+        "os_org_22_1",
         "os_org_19_8"
       ]
     },
     {
-      "id": "cp.p.sugar_peptide.q3",
-      "topic": "sugar_tautomerism",
-      "subtopic": "Moving a hydrogen and a double bond",
-      "needs_passage": true,
-      "prompt": "Which change turns product 1 into product 2?",
-      "options": {
-        "a": "Reduction, as when an imine turns into an amine",
-        "b": "Oxidation, as when a secondary alcohol turns into a ketone",
-        "c": "Addition of water, as when an aldehyde turns into a hydrate",
-        "d": "Isomerization, as when an aldose turns into a ketose"
-      },
-      "key": "d",
-      "hint": "Compare the masses of the two products, and then the bonds at carbons 1 and 2.",
-      "explanation": "The masses are identical, so nothing was added or lost overall. The C=N bond at carbon 1 becomes C–N while the C–OH at carbon 2 becomes C=O. Hydrogens have shifted from one place to another through an enol-like intermediate, as they do between an aldose and a ketose. Looking at carbon 2 alone suggests oxidation and looking at carbon 1 alone suggests reduction, but each would change the mass by two hydrogens.",
-      "sources": [
-        "os_org_22_1"
-      ]
-    },
-    {
-      "id": "cp.p.sugar_peptide.q4",
+      "id": "cp.p.sugar_peptide.q8",
       "topic": "aldehydes_and_ketones",
-      "subtopic": "Reducing an imine",
+      "subtopic": "Counting amines by mass",
       "needs_passage": true,
-      "prompt": "Sodium borohydride is added after a few hours, when most of the peptide is product 1, and is given time to react fully. The free sugar is then removed. How does the mass of most of the peptide material compare with that of the original peptide?",
+      "prompt": "The same peptide is made without its acetyl group and kept with excess glucose. By how much does the mass exceed that of this new peptide once every amine carries one glucose?",
       "options": {
-        "a": "Higher by 162 Da",
-        "b": "Higher by 180 Da",
-        "c": "Higher by 164 Da",
-        "d": "Higher by 182 Da"
+        "a": "162 Da",
+        "b": "324 Da",
+        "c": "360 Da",
+        "d": "486 Da"
       },
-      "key": "c",
-      "hint": "What was lost when product 1 formed? What does borohydride add to the bond at carbon 1?",
-      "explanation": "Joining the peptide and glucose with loss of water adds 180 − 18 = 162 Da and gives product 1. Borohydride reduces its –CH=N– to –CH₂–NH–, which adds two hydrogens, for 164 Da in all. This amine linkage survives when the free sugar is removed. Without borohydride, product 1 would react with water and give back the original peptide.",
+      "key": "b",
+      "hint": "Count the amines first, then follow what leaves when each one reacts.",
+      "explanation": "With the acetyl group gone, the N-terminus is a free amine, and the single lysine side chain is another, so two glucose molecules can attach. Each adds its 180 Da and loses a water molecule, 18 Da, when the C=N bond forms. The rise is 2 × 162 = 324 Da. Leaving out the water gives 360 Da, and 162 Da is the change for the blocked peptide. The step from product 1 to product 2 doesn't change the mass.",
       "sources": [
-        "os_org_24_6"
+        "os_org_24_6",
+        "os_org_19_8"
       ]
     },
     {

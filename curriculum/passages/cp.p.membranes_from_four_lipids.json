@@ -99,20 +99,20 @@
   ],
   "questions": [
     {
-      "id": "cp.p.membranes_from_four_lipids.q1",
+      "id": "cp.p.membranes_from_four_lipids.q5",
       "topic": "lipids",
-      "subtopic": "Separating two structural effects",
+      "subtopic": "Choosing a lipid from two properties",
       "needs_passage": true,
-      "prompt": "Which feature of the lipids is mainly responsible for resistance to base, and which for a slow leak at 60 °C?",
+      "prompt": "A vesicle is needed whose chains are still packed at 37 °C and whose lipid survives a day at pH 12 and 25 °C. Which lipid should be used?",
       "options": {
-        "a": "The ether bond for base, and the branched chain for the leak",
-        "b": "The branched chain for base, and the ether bond for the leak",
-        "c": "The ether bond for both, with little effect of the branched chain",
-        "d": "The branched chain for both, with little effect of the ether bond"
+        "a": "Lipid 2",
+        "b": "Lipid 1",
+        "c": "Lipid 3",
+        "d": "Lipid 4"
       },
       "key": "a",
-      "hint": "Compare pairs of lipids that differ in only one feature, one column at a time.",
-      "explanation": "With the chain held constant, changing ester to ether raises the intact share from 4% to 98% and from 22% to 99% (Table 1). The leak barely changes, from 62% to 57% and from 15% to 12%. With the bond held constant, branching cuts the leak about fourfold. Branching does protect the ester a little, from 4% to 22%, probably by crowding the carbonyl carbon, but this effect is far smaller than that of the ether bond.",
+      "hint": "Each need rules out two of the four lipids.",
+      "explanation": "Chains stay packed below the transition temperature. At 37 °C this holds for lipids 1 and 2, with transitions at 41 and 44 °C, and not for the branched lipids 3 and 4, whose transitions lie below −20 °C. After a day in base, 98% of lipid 2 was intact but only 4% of lipid 1, whose ester bonds are split by hydroxide. Lipid 4 resists base as well and leaks least at 60 °C, but its membrane is fluid at 37 °C.",
       "sources": [
         "os_bio_22_2",
         "os_org_18_3"

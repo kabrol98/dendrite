@@ -111,7 +111,7 @@
       "id": "cp.p.ion_rings.q1",
       "topic": "periodic_table",
       "subtopic": "Comparing ions of different charge",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "Which pair of ions in Table 1 best shows the effect of charge, apart from the effect of size?",
       "options": {
         "a": "Cs⁺ and Ba²⁺",
@@ -127,20 +127,20 @@
       ]
     },
     {
-      "id": "cp.p.ion_rings.q2",
+      "id": "cp.p.ion_rings.q6",
       "topic": "electrostatics",
-      "subtopic": "Losing water to enter a ring",
+      "subtopic": "Solvent and the order of binding",
       "needs_passage": true,
-      "prompt": "For which ion does changing from water to the dry solvent multiply K by the largest factor, and why?",
+      "prompt": "Rank the five singly charged ions by K, first in water and then in the dry solvent. What happens to the order?",
       "options": {
-        "a": "K⁺, because it is attracted to the ring's oxygen atoms most strongly",
-        "b": "Cs⁺, because water holds it least strongly of the ions measured in both",
-        "c": "Li⁺, because water holds it most strongly of the ions measured in both",
-        "d": "Rb⁺, because it fits the hole of the ring most closely"
+        "a": "Na⁺ and Cs⁺ trade places",
+        "b": "Li⁺ moves ahead of Na⁺",
+        "c": "It stays the same",
+        "d": "K⁺ and Rb⁺ trade places"
       },
       "key": "c",
-      "hint": "Divide one K by the other for each ion, and compare the order with another column.",
-      "explanation": "The factors are 1,000 for Li⁺, 750 for Na⁺, 500 for K⁺, 333 for Rb⁺ and 200 for Cs⁺. They follow the hydration energies. An ion that attracts water strongly pays the most to lose it, so it gains the most when there is no water to lose. Of these five ions, Rb⁺ has the largest K in both solvents and the largest rise in K, but not the largest factor. Ba²⁺ is held more tightly in water, but wasn't measured in the dry solvent.",
+      "hint": "Write down both orders from the table before you compare them.",
+      "explanation": "In both columns of Table 1 the order is Rb⁺, K⁺, Cs⁺, Na⁺, Li⁺. The dry solvent raises K for every ion, and most for the small ions that water holds most strongly: 1,000-fold for Li⁺ and 200-fold for Cs⁺. That narrows the differences but doesn't reverse any of them. Without competition from water, fit to the hole still decides the order.",
       "sources": [
         "os_chem_11_2"
       ]

@@ -136,20 +136,20 @@
       ]
     },
     {
-      "id": "cp.p.leaf_acid_titration.q2",
+      "id": "cp.p.leaf_acid_titration.q6",
       "topic": "titration",
-      "subtopic": "Forms of a diprotic acid",
+      "subtopic": "Indicator range and endpoint",
       "needs_passage": true,
-      "prompt": "At which of these pH values is the largest share of the acid in the form HX⁻?",
+      "prompt": "If bromothymol blue had been used in the second sample, its color would have begun to change before the second endpoint. By about how much NaOH?",
       "options": {
-        "a": "2.9",
-        "b": "4.3",
-        "c": "5.2",
-        "d": "5.7"
+        "a": "1 mL",
+        "b": "3 mL",
+        "c": "7 mL",
+        "d": "13 mL"
       },
-      "key": "b",
-      "hint": "When has one mole of OH⁻ been added per mole of H₂X?",
-      "explanation": "The first 20.0 mL of base turns nearly all of the H₂X into HX⁻, and Figure 1 shows a pH of 4.3 there. Before that, at pH 2.9, about half is still H₂X. Beyond it, HX⁻ is turned into X²⁻: about one-fourth is X²⁻ at pH 5.2, and about half at pH 5.7.",
+      "key": "c",
+      "hint": "At what volume does the curve enter the range of this indicator?",
+      "explanation": "Bromothymol blue starts to change at pH 6.0. In Figure 1 the pH is 5.7 at 30 mL and 6.2 at 35 mL, so it passes 6.0 at about 33 mL. The second endpoint is at 40.0 mL, so the change would begin about 7 mL early. The curve is nearly flat there because HX⁻ and X²⁻ act as a buffer, and the color would drift slowly instead of switching at one drop.",
       "sources": [
         "os_chem_14_7"
       ]

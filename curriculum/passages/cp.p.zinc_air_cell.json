@@ -87,7 +87,7 @@
       "id": "cp.p.zinc_air_cell.q1",
       "topic": "electrochemistry",
       "subtopic": "Standard cell potential",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "What is the standard cell potential for the reaction that powers the hearing aid?",
       "options": {
         "a": "0.85 V",
@@ -103,58 +103,58 @@
       ]
     },
     {
-      "id": "cp.p.zinc_air_cell.q2",
+      "id": "cp.p.zinc_air_cell.q6",
       "topic": "electrochemistry",
       "subtopic": "Charge and running time",
       "needs_passage": true,
-      "prompt": "If all the zinc can react, for about how long can a cell run at 10 mA? (F is about 96,500 C/mol, and 1 h is 3,600 s.)",
+      "prompt": "Assume that a fresh cell with four holes can use all of its zinc. About how long would a cell stored for four weeks in ordinary dry air then run at 10 mA? (F is about 96,500 C/mol, and 1 h is 3,600 s.)",
       "options": {
-        "a": "27 h",
-        "b": "54 h",
-        "c": "107 h",
-        "d": "540 h"
+        "a": "15 h",
+        "b": "30 h",
+        "c": "47 h",
+        "d": "54 h"
       },
       "key": "b",
-      "hint": "How many moles of electrons does the zinc give up?",
-      "explanation": "The cell holds 0.65 ÷ 65 = 0.010 mol of zinc, and each atom gives up 2 electrons, so the charge is 0.020 × 96,500 = 1,930 C. At 0.010 C/s this lasts 193,000 s, or about 54 h. Counting one electron per zinc atom gives 27 h, and counting four gives 107 h.",
+      "hint": "Find the charge in a fresh cell first. How many electrons does each zinc atom give?",
+      "explanation": "The cell holds 0.65 g ÷ 65 g/mol = 0.010 mol of zinc, and each atom gives two electrons, so the charge is 0.020 × 96,500 = 1,930 C. At 0.010 A this lasts 193,000 s, or about 54 h. After four weeks in dry air the cell gave 55% of this, about 30 h. Storage in moist air, at 88%, would leave about 47 h. Counting one electron for each zinc atom gives 15 h.",
       "sources": [
         "os_chem_17_7"
       ]
     },
     {
-      "id": "cp.p.zinc_air_cell.q3",
+      "id": "cp.p.zinc_air_cell.q7",
       "topic": "stoichiometry",
-      "subtopic": "Mass change in an open cell",
+      "subtopic": "Air needed by a cell",
       "needs_passage": true,
-      "prompt": "Assume that no water or carbon dioxide passes through the holes. How does the mass of a cell change as all of its zinc reacts?",
+      "prompt": "What volume of air has to supply oxygen for all of the zinc in one cell to react? (Take air as 20% oxygen by volume, and 25 L as the volume of one mole of gas.)",
       "options": {
-        "a": "It rises by 0.32 g",
-        "b": "It falls by 0.65 g",
-        "c": "It does not change",
-        "d": "It rises by 0.16 g"
+        "a": "125 mL",
+        "b": "250 mL",
+        "c": "625 mL",
+        "d": "1,250 mL"
       },
-      "key": "d",
-      "hint": "Add the two half-reactions. What enters the case, and does anything leave?",
-      "explanation": "The overall reaction is 2Zn + O₂ → 2ZnO. The 0.010 mol of zinc takes up 0.0050 mol of O₂, which weighs 0.0050 × 32 = 0.16 g, and the zinc oxide stays in the case. Using one O₂ for each zinc gives 0.32 g. The mass would stay the same only in a sealed cell that held both of its reactants from the start.",
+      "key": "c",
+      "hint": "Match the electrons in the two half-reactions to get moles of oxygen.",
+      "explanation": "The cell holds 0.65 g ÷ 65 g/mol = 0.010 mol of zinc. Each zinc atom gives two electrons and each O₂ takes four, so 0.0050 mol of O₂ is needed. That fills 0.0050 × 25 L = 125 mL as pure oxygen, or 625 mL as air with 20% oxygen. Using one O₂ for each zinc atom would double this to 1,250 mL.",
       "sources": [
         "os_chem_17_5"
       ]
     },
     {
-      "id": "cp.p.zinc_air_cell.q4",
+      "id": "cp.p.zinc_air_cell.q8",
       "topic": "electrochemistry",
-      "subtopic": "Choosing a comparison",
+      "subtopic": "Comparing two remedies",
       "needs_passage": true,
-      "prompt": "The group argued that one hole gives a low voltage at 10 mA because oxygen enters too slowly, and not because of something else about the one-hole case. Which comparison in Table 1 tests this best, and what does it show?",
+      "prompt": "For a cell with one hole in air, the voltage falls when 10 mA is drawn. Which change brings back more of that lost voltage: three more holes, or pure oxygen around the cell?",
       "options": {
-        "a": "One hole in air with four holes in air, which goes against the group",
-        "b": "One hole in air with one hole in oxygen, which goes against the group",
-        "c": "One hole in air with one hole in oxygen, which supports the group",
-        "d": "Four holes in air with four holes in nitrogen, which supports the group"
+        "a": "Pure oxygen, by about twice as much",
+        "b": "Neither brings back as much as half of it",
+        "c": "Three more holes, by about twice as much",
+        "d": "Both bring back about three-quarters of it"
       },
-      "key": "c",
-      "hint": "How many things should differ between the two rows you choose?",
-      "explanation": "Only the gas differs between the two rows with one hole. Changing air to pure oxygen raised the voltage at 10 mA from 0.85 to 1.26 V, close to the value for four holes in air, so the case itself isn't at fault. Comparing one hole with four changes the case as well. The nitrogen row shows that the cell needs oxygen, but says nothing about one hole.",
+      "key": "d",
+      "hint": "For each cell, compare the two voltage columns.",
+      "explanation": "With one hole in air the voltage falls from 1.40 to 0.85 V, a loss of 0.55 V. With four holes the loss is 0.12 V, and with one hole in pure oxygen it is 0.15 V. So the changes bring back 0.43 and 0.40 V, each about three-quarters of the loss. Both let oxygen reach the sheet faster, which fits the idea that the supply of oxygen limits the one-hole cell.",
       "sources": [
         "os_chem_12_2"
       ]

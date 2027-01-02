@@ -149,20 +149,20 @@
       ]
     },
     {
-      "id": "cp.p.injection_force.q2",
+      "id": "cp.p.injection_force.q6",
       "topic": "fluids",
-      "subtopic": "Flow resistance and tube radius",
+      "subtopic": "Viscosity, force and time",
       "needs_passage": true,
-      "prompt": "A third needle has the same length as needle A but an inner radius of 0.20 mm. What plunger force would it need for a sugar solution of 16 mPa·s at the same flow rate?",
+      "prompt": "Needle A is used at the tested flow rate. Of the four antibody solutions in Table 1, the most concentrated one that keeps the force within the group's limit is chosen. How long does one dose take to inject?",
       "options": {
-        "a": "1 N",
-        "b": "3 N",
-        "c": "6 N",
-        "d": "10 N"
+        "a": "7.5 s",
+        "b": "10 s",
+        "c": "15 s",
+        "d": "30 s"
       },
-      "key": "b",
-      "hint": "Split needle A's force into two parts. Which part depends on the needle's radius, and how strongly?",
-      "explanation": "For needle A, the line gives 2 N of stopper friction plus 1 N for each mPa·s, so 16 N is due to viscosity. At a fixed flow rate the pressure needed falls with the fourth power of the radius. Doubling the radius cuts 16 N to 1 N, and the 2 N of friction stays, giving 3 N. Using the square of the radius gives 6 N, and 1 N forgets the friction.",
+      "key": "c",
+      "hint": "First find the viscosity at which this needle reaches the limit.",
+      "explanation": "In Figure 1 needle A reaches the 12 N limit at 10 mPa·s. Table 1 gives 5 mPa·s at 100 mg/mL and 12 mPa·s at 150 mg/mL, so 100 mg/mL is the strongest solution that qualifies. A dose of 150 mg then fills 1.5 mL, which takes 1.5 ÷ 0.10 = 15 s. The 10 s belongs to 150 mg/mL, which needs 14 N with this needle and is within the limit only with needle B.",
       "sources": [
         "os_phys_12_4"
       ]
@@ -187,23 +187,23 @@
       ]
     },
     {
-      "id": "cp.p.injection_force.q4",
+      "id": "cp.p.injection_force.q7",
       "topic": "fluids",
-      "subtopic": "Pressure, force and area",
+      "subtopic": "Flow rate and force",
       "needs_passage": true,
-      "prompt": "A wider syringe has a stopper area of 0.66 cm² and the same stopper friction. What plunger force would it need to push a 10 mPa·s sugar solution through needle A at 0.10 mL/s?",
+      "prompt": "The flow rate is cut to half of the tested value. Assume that the viscosities in Table 1 still hold. Which is the most concentrated of the four antibody solutions that needle A can then deliver within the group's limit?",
       "options": {
-        "a": "7 N",
-        "b": "12 N",
-        "c": "22 N",
-        "d": "24 N"
+        "a": "50 mg/mL",
+        "b": "100 mg/mL",
+        "c": "150 mg/mL",
+        "d": "200 mg/mL"
       },
       "key": "c",
-      "hint": "First decide whether the pressure in the liquid has to change. Then apply it to the new area.",
-      "explanation": "The needle, viscosity and flow rate are as before, so the liquid needs the same pressure. The stopper's area has doubled from 0.33 cm², so the viscous part of the force doubles from 10 to 20 N. With 2 N of friction, the total is 22 N. Doubling the whole 12 N gives 24 N, and halving the viscous part gives 7 N.",
+      "hint": "Which part of the plunger force depends on the flow rate, and which part doesn't?",
+      "explanation": "For needle A the force at the tested flow rate is 2 N of stopper friction plus 1 N for each mPa·s. In laminar flow the second part falls by half at half the flow rate, while the friction stays. At 150 mg/mL this gives 2 + 6 = 8 N, and at 200 mg/mL 2 + 15 = 17 N, which is above the limit of 12 N. At the full flow rate 150 mg/mL would need 14 N, so only 100 mg/mL would do.",
       "sources": [
-        "os_phys_11_3",
-        "os_phys_12_4"
+        "os_phys_12_4",
+        "os_phys_11_3"
       ]
     },
     {

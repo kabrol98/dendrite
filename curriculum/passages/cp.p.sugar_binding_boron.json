@@ -158,20 +158,20 @@
   ],
   "questions": [
     {
-      "id": "cp.p.sugar_binding_boron.q1",
+      "id": "cp.p.sugar_binding_boron.q6",
       "topic": "chemical_equilibrium",
-      "subtopic": "Equilibrium constant from half-binding",
+      "subtopic": "Reading a binding curve",
       "needs_passage": true,
-      "prompt": "What is the apparent K for glucose at pH 7.4?",
+      "prompt": "One solution contains 200 mM glucose and another 200 mM fructose, both at pH 7.4 with the same small amount of boronic acid. About how many times as much boronic acid stays unbound with glucose as with fructose?",
       "options": {
-        "a": "0.005 M⁻¹",
-        "b": "0.2 M⁻¹",
-        "c": "5 M⁻¹",
-        "d": "200 M⁻¹"
+        "a": "2 times",
+        "b": "20 times",
+        "c": "40 times",
+        "d": "100 times"
       },
-      "key": "c",
-      "hint": "At what concentration is half of the boronic acid bound? What does K equal at that point?",
-      "explanation": "When half is bound, [bound] = [unbound], so K = 1 ÷ [sugar]. For glucose Figure 1 reaches 50% at 200 mM, or 0.200 M, which gives K = 5 M⁻¹. Leaving the concentration in millimolar gives 0.005, which has the unit mM⁻¹. The value of 200 M⁻¹ belongs to fructose, which reaches 50% at 5 mM.",
+      "key": "b",
+      "hint": "Figure 1 shows the bound share. What share is left in each solution?",
+      "explanation": "At 200 mM, glucose binds 50.0% of the boronic acid and fructose 97.6%. The unbound shares are 50.0% and 2.4%, so about 20 times as much is left with glucose. The bound shares differ by a factor of only 2. The constants K differ by a factor of 40, since fructose reaches half-binding at 5 mM and glucose at 200 mM, but the unbound share doesn't follow K directly.",
       "sources": [
         "os_chem_13_2"
       ]
@@ -197,23 +197,24 @@
       ]
     },
     {
-      "id": "cp.p.sugar_binding_boron.q3",
+      "id": "cp.p.sugar_binding_boron.q7",
       "topic": "chemical_equilibrium",
       "subtopic": "Coupled equilibria and pH",
       "needs_passage": true,
-      "prompt": "Fructose is added to a solution of the boronic acid at pH 7.4 that contains no buffer. What happens to the pH?",
+      "prompt": "Assume that glucose binds the anion equally well at any pH. If the buffer were at pH 8.8, about what glucose concentration would bind half of the boronic acid? (10 raised to the power 1.4 is about 25.)",
       "options": {
-        "a": "It falls, because the OH groups of the sugar are much stronger acids than boronic acids",
-        "b": "It falls, because removing RB(OH)₃⁻ makes more RB(OH)₂ ionize",
-        "c": "It rises, because each sugar that binds releases two molecules of water",
-        "d": "It stays at 7.4, because both free forms of the boronic acid bind the sugar equally well"
+        "a": "15 mM",
+        "b": "100 mM",
+        "c": "200 mM",
+        "d": "2,600 mM"
       },
-      "key": "b",
-      "hint": "Which of the two forms does the sugar use up? How does the first equilibrium respond?",
-      "explanation": "Fructose binds the anion, which lowers [RB(OH)₃⁻]. The equilibrium RB(OH)₂ + H₂O ⇌ RB(OH)₃⁻ + H⁺ then shifts to the right and releases H⁺, so the pH falls. The pH would stay the same if both free forms bound the sugar equally well, but the passage says that the uncharged acid hardly binds. Water is the solvent, so two more molecules change nothing. This is why the measurements in the passage needed a strong buffer.",
+      "key": "a",
+      "hint": "How does the share of free boronic acid that is in the anionic form change?",
+      "explanation": "Only the anion binds. At pH 7.4, 1.4 units below the pKa of 8.8, about 1 in 26 of the free molecules is the anion. At pH 8.8 it is 1 in 2, which is 13 times as many. The apparent K rises 13-fold, and the glucose needed for half-binding falls from 200 mM to 200 ÷ 13, or about 15 mM. Multiplying by 13 instead gives 2,600 mM, as if a higher pH weakened the binding.",
       "sources": [
+        "os_chem_15_3",
         "os_chem_13_3",
-        "os_chem_15_3"
+        "os_org_20_3"
       ]
     },
     {
@@ -237,23 +238,23 @@
       ]
     },
     {
-      "id": "cp.p.sugar_binding_boron.q5",
+      "id": "cp.p.sugar_binding_boron.q8",
       "topic": "chemical_equilibrium",
-      "subtopic": "Predicting a response at another pH",
+      "subtopic": "Charge before and after binding",
       "needs_passage": true,
-      "prompt": "The gel is placed in a buffer at pH 10.8 and glucose is added. Compared with its response at pH 7.4, how will it respond?",
+      "prompt": "The gel is moved from a sugar-free buffer at pH 7.4 to the same buffer with 200 mM glucose. If its boron behaves as in Figure 1, about how many times as much of the boron is charged afterward? (10 raised to the power 1.4 is about 25.)",
       "options": {
-        "a": "It will swell little, because the sugar can't bind boron that already carries OH⁻",
-        "b": "It will swell much more, because far more of its boron can bind glucose",
-        "c": "It will shrink, because binding glucose removes OH⁻ and its charge from the boron",
-        "d": "It will swell little, because nearly all of its boron is already charged"
+        "a": "2 times",
+        "b": "5 times",
+        "c": "14 times",
+        "d": "26 times"
       },
-      "key": "d",
-      "hint": "What makes the gel swell? How much of that is there before any glucose is added at pH 10.8?",
-      "explanation": "The gel swells when it gains fixed charge. At pH 10.8, two units above the pKa of 8.8, about 99% of the boron is already RB(OH)₃⁻. Glucose does bind this anion well, but the product has the same single charge, so the total hardly changes. The idea of much more swelling counts the bound sugar instead of the charge. At pH 7.4 only about 4% is charged without sugar, which leaves room for a large increase.",
+      "key": "c",
+      "hint": "Some boron carries a charge even without sugar. How much?",
+      "explanation": "Without sugar only the anion is charged. At pH 7.4, 1.4 units below the pKa of 8.8, that is about 1 in 26, or 4%. With 200 mM glucose half of the boron is bound and charged, and about 4% of the other half is anion, so about 52% is charged. That is roughly 14 times as much, and the repulsion between these charges swells the gel. A factor of 26 would mean that all of the boron had become charged.",
       "sources": [
         "os_org_20_3",
-        "os_chem_13_3"
+        "os_chem_13_2"
       ]
     }
   ]
