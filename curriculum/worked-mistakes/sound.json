@@ -21,15 +21,15 @@
       "f = 340 ÷ 3.4 = 100 Hz."
     ],
     "question": {
-      "prompt": "Two thin tubes stand in the same room, and both have the same lowest resonant frequency. One is open at both ends and is 60 cm long. The other is closed at one end. How long is the second tube? Assume that each wave ends exactly at the open ends.",
+      "prompt": "A tube is closed at one end and open at the other. At one resonance, the only air displacement nodes are at the closed end and 40 cm from it. How long is the tube? Ignore end effects.",
       "options": [
-        "15 cm",
-        "30 cm",
+        "20 cm",
         "60 cm",
-        "120 cm"
+        "80 cm",
+        "40 cm"
       ],
       "key": 1,
-      "explanation": "The same frequency at the same speed of sound means the same wavelength. The tube with two open ends holds half a wavelength, so the wavelength is 2 × 60 = 120 cm. The tube with one closed end holds a quarter of a wavelength, which is 120 ÷ 4 = 30 cm."
+      "explanation": "The two nodes are half a wavelength apart, so λ = 2 × 40 = 80 cm. The open end is the next antinode, a quarter wavelength or 20 cm beyond the second node. The tube is 40 + 20 = 60 cm long."
     },
     "sources": [
       {
