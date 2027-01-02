@@ -1,0 +1,39 @@
+[
+  {
+    "id": "wm.aldehydes_and_ketones.which_carbon_attacks",
+    "topic": "aldehydes_and_ketones",
+    "idea": "aldehydes_and_ketones.aldol",
+    "problem": "3-Methylbutanal, (CH₃)₂CHCH₂CHO, is stirred with cold, dilute NaOH. Two molecules join in an aldol reaction. What is the product, before any water is lost?",
+    "steps": [
+      "Hydroxide takes an H⁺ from the CH₂ group next to the C=O of one molecule. This makes an enolate.",
+      "The enolate attacks the second molecule. The new bond joins the C=O carbon of the enolate to the C=O carbon of the second molecule.",
+      "The second molecule's oxygen becomes an OH group. The product is (CH₃)₂CHCH₂–CH(OH)–CO–CH₂CH(CH₃)₂.",
+      "So the product is a ketone, with an OH group on the carbon right beside its C=O."
+    ],
+    "wrong_step": 2,
+    "why": "A C=O carbon is short of electrons, so it gets attacked. It doesn't do the attacking. The enolate attacks through its α carbon, the one that lost H⁺, because that carbon shares the negative charge. So the new bond joins the α carbon of one molecule to the C=O carbon of the other.",
+    "fixed_steps": [
+      "Hydroxide takes an H⁺ from the CH₂ group next to the C=O of one molecule. This makes an enolate.",
+      "The enolate attacks the second molecule. The new bond joins the α carbon of the enolate to the C=O carbon of the second molecule.",
+      "The second molecule's oxygen becomes an OH group. The product is (CH₃)₂CHCH₂–CH(OH)–CH(CHO)–CH(CH₃)₂.",
+      "So the product is still an aldehyde. The old α carbon sits between the CHO carbon and the carbon with the OH group."
+    ],
+    "question": {
+      "prompt": "Some butanal has the heavy carbon ¹³C in its CHO group and nowhere else. With cold, dilute NaOH, two of its molecules join to give CH₃CH₂CH₂–CH(OH)–CH(CH₂CH₃)–CHO. Number the product's main chain, starting with the CHO carbon as carbon 1. Which carbons are ¹³C?",
+      "options": [
+        "Carbons 1 and 2",
+        "Carbons 1 and 3",
+        "Carbons 2 and 3",
+        "Carbons 2 and 4"
+      ],
+      "key": 1,
+      "explanation": "One molecule becomes the enolate and attacks through its α carbon. Its own CHO group isn't changed, so that ¹³C is carbon 1, and its α carbon is carbon 2. The other molecule is attacked at its CHO carbon, which becomes the CH(OH) carbon. That is carbon 3. The two heavy carbons end up with an ordinary carbon between them."
+    },
+    "sources": [
+      {
+        "url": "https://openstax.org/books/organic-chemistry/pages/23-1-carbonyl-condensations-the-aldol-reaction",
+        "claim": "In an aldol reaction, base makes an enolate, and its α carbon bonds to the C=O carbon of a second molecule. This gives a β-hydroxy aldehyde or ketone, where the two oxygens have a 1,3 relationship."
+      }
+    ]
+  }
+]

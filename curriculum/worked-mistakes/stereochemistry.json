@@ -1,0 +1,39 @@
+[
+  {
+    "id": "wm.stereochemistry.ranking_by_size",
+    "topic": "stereochemistry",
+    "idea": "stereochemistry.r_and_s",
+    "problem": "Is carbon 2 of this compound R or S? HOCH₂–CH(OH)–C(CH₃)₃. Carbon 2 is the one in the middle. Seen with its H pointing away from you, the groups OH, C(CH₃)₃ and CH₂OH run clockwise, in that order.",
+    "steps": [
+      "Carbon 2 holds four different groups: OH, CH₂OH, C(CH₃)₃ and H. So it is a chirality center, and H ranks last.",
+      "Oxygen has the highest atomic number of the four atoms bonded to carbon 2, so OH ranks first.",
+      "CH₂OH and C(CH₃)₃ are both bonded to carbon 2 through a carbon. C(CH₃)₃ is bigger and heavier, so it ranks second, and CH₂OH ranks third.",
+      "Going OH, then C(CH₃)₃, then CH₂OH is clockwise, so carbon 2 is R."
+    ],
+    "wrong_step": 3,
+    "why": "Size and total mass don't count. When two groups start with the same atom, compare the atoms bonded to it. In CH₂OH, that carbon holds O, H and H. In C(CH₃)₃, it holds C, C and C. Compare the highest atom of each set first: O beats C, so CH₂OH ranks above C(CH₃)₃.",
+    "fixed_steps": [
+      "Carbon 2 holds four different groups: OH, CH₂OH, C(CH₃)₃ and H. So it is a chirality center, and H ranks last.",
+      "Oxygen has the highest atomic number of the four atoms bonded to carbon 2, so OH ranks first.",
+      "CH₂OH and C(CH₃)₃ are both bonded to carbon 2 through a carbon. Those carbons hold O, H, H and C, C, C. O beats C, so CH₂OH ranks second, and C(CH₃)₃ ranks third.",
+      "Going OH, then C(CH₃)₃, then CH₂OH is clockwise, so going OH, then CH₂OH, then C(CH₃)₃ is counterclockwise. Carbon 2 is S."
+    ],
+    "question": {
+      "prompt": "Four groups are bonded to the same chirality center. Which one ranks highest when you assign R or S?",
+      "options": [
+        "–C₆H₅",
+        "–CH₂CH₂I",
+        "–C≡N",
+        "–CH₂F"
+      ],
+      "key": 3,
+      "explanation": "All four are bonded through a carbon, so compare what that carbon holds. In CH₂F it holds F, H and H. In C≡N it counts as holding N, N and N, because a triple bond counts three times. In C₆H₅ it counts as C, C and C, and in CH₂CH₂I it holds C, H and H. F has the highest atomic number, so CH₂F wins at the first difference. Iodine is heavier, but it is one atom farther out, so it never gets compared."
+    },
+    "sources": [
+      {
+        "url": "https://openstax.org/books/organic-chemistry/pages/5-5-sequence-rules-for-specifying-configuration",
+        "claim": "Groups are ranked by the atomic number of the first atom, then by the next atoms out until the first difference. Atoms in multiple bonds count as that many single bonds. With the lowest group pointing away, 1 to 2 to 3 is clockwise for R and counterclockwise for S."
+      }
+    ]
+  }
+]

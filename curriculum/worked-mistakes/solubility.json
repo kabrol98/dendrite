@@ -1,0 +1,43 @@
+[
+  {
+    "id": "wm.solubility.numbers_from_the_bottles",
+    "topic": "solubility",
+    "idea": "solubility.precipitation",
+    "problem": "You mix 50 mL of 4.0 × 10⁻³ M M²⁺ with 150 mL of 8.0 × 10⁻³ M X⁻. The salt MX₂ has Ksp = 5.0 × 10⁻⁸. Does solid MX₂ form? Assume that the volumes add up and that the ions don't react with water.",
+    "steps": [
+      "MX₂ gives one M²⁺ and two X⁻, so Q = [M²⁺][X⁻]².",
+      "The concentrations to use are [M²⁺] = 4.0 × 10⁻³ M and [X⁻] = 8.0 × 10⁻³ M.",
+      "Q = (4.0 × 10⁻³)(8.0 × 10⁻³)² = 2.6 × 10⁻⁷.",
+      "Q is larger than Ksp, so solid MX₂ forms."
+    ],
+    "wrong_step": 2,
+    "why": "Those are the concentrations before mixing. The mixture has a volume of 200 mL, so each ion is more spread out. M²⁺ went from 50 mL to 200 mL, so its concentration is one fourth of what it was. X⁻ went from 150 mL to 200 mL, so its concentration is three fourths of what it was.",
+    "fixed_steps": [
+      "MX₂ gives one M²⁺ and two X⁻, so Q = [M²⁺][X⁻]².",
+      "The mixture's volume is 200 mL. So [M²⁺] = 4.0 × 10⁻³ × 50/200 = 1.0 × 10⁻³ M, and [X⁻] = 8.0 × 10⁻³ × 150/200 = 6.0 × 10⁻³ M.",
+      "Q = (1.0 × 10⁻³)(6.0 × 10⁻³)² = 3.6 × 10⁻⁸.",
+      "Q is smaller than Ksp, so no solid forms."
+    ],
+    "question": {
+      "prompt": "A clear solution saturated with the salt MX₂ is poured off its solid. It is then mixed with an equal volume of pure water at the same temperature. The ions don't react with water. Just after mixing, how large is Q for MX₂?",
+      "options": [
+        "One eighth of Ksp",
+        "One fourth of Ksp",
+        "One half of Ksp",
+        "Equal to Ksp"
+      ],
+      "key": 0,
+      "explanation": "In the saturated solution, [M²⁺][X⁻]² equals Ksp. Doubling the volume halves both concentrations. Q contains [M²⁺] once and [X⁻] squared, so it becomes ½ × (½)² = ⅛ of Ksp. Ksp itself doesn't change. The solution is no longer saturated, so no solid forms."
+    },
+    "sources": [
+      {
+        "url": "https://openstax.org/books/chemistry-2e/pages/15-1-precipitation-and-dissolution",
+        "claim": "Ksp is the product of the ion concentrations in a saturated solution, each raised to its coefficient. Mixing two solutions dilutes the ions. A solid forms if Q is larger than Ksp, and none forms if Q is smaller."
+      },
+      {
+        "url": "https://openstax.org/books/chemistry-2e/pages/3-3-molarity",
+        "claim": "Dilution leaves the moles of solute the same, so C₁V₁ = C₂V₂."
+      }
+    ]
+  }
+]

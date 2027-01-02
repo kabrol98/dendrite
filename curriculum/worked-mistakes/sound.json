@@ -1,0 +1,41 @@
+[
+  {
+    "id": "wm.sound.wrong_pattern_in_a_tube",
+    "topic": "sound",
+    "idea": "sound.standing_waves",
+    "problem": "A tube 0.85 m long is closed at one end and open at the other. Sound travels at 340 m/s in the air inside. What is the lowest frequency at which the air resonates? Assume that the wave ends exactly at the open end.",
+    "steps": [
+      "At the closed end, the air can't move back and forth, so there is a node.",
+      "At the open end, the air moves the most, so there is an antinode.",
+      "Since f = v/λ, the lowest frequency goes with the longest wave that fits this pattern.",
+      "The longest wave that fits has half a wavelength in the tube, so λ = 2 × 0.85 = 1.7 m.",
+      "f = 340 ÷ 1.7 = 200 Hz."
+    ],
+    "wrong_step": 4,
+    "why": "Half a wavelength runs from one node to the next, or from one antinode to the next. That fits a tube with two ends of the same kind. This tube has a node at one end and an antinode at the other, and the shortest distance between those is a quarter of a wavelength. So the tube holds λ/4, and λ is 4 times its length.",
+    "fixed_steps": [
+      "At the closed end, the air can't move back and forth, so there is a node.",
+      "At the open end, the air moves the most, so there is an antinode.",
+      "Since f = v/λ, the lowest frequency goes with the longest wave that fits this pattern.",
+      "The longest wave that fits has a quarter of a wavelength in the tube, so λ = 4 × 0.85 = 3.4 m.",
+      "f = 340 ÷ 3.4 = 100 Hz."
+    ],
+    "question": {
+      "prompt": "Two thin tubes stand in the same room, and both have the same lowest resonant frequency. One is open at both ends and is 60 cm long. The other is closed at one end. How long is the second tube? Assume that each wave ends exactly at the open ends.",
+      "options": [
+        "15 cm",
+        "30 cm",
+        "60 cm",
+        "120 cm"
+      ],
+      "key": 1,
+      "explanation": "The same frequency at the same speed of sound means the same wavelength. The tube with two open ends holds half a wavelength, so the wavelength is 2 × 60 = 120 cm. The tube with one closed end holds a quarter of a wavelength, which is 120 ÷ 4 = 30 cm."
+    },
+    "sources": [
+      {
+        "url": "https://openstax.org/books/college-physics-2e/pages/17-5-sound-interference-and-resonance-standing-waves-in-air-columns",
+        "claim": "In a tube closed at one end, the lowest resonance has a node at the closed end and an antinode at the open end, so λ = 4L. In a tube open at both ends, f₁ = v/2L."
+      }
+    ]
+  }
+]
