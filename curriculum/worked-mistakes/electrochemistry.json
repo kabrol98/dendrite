@@ -1,0 +1,45 @@
+[
+  {
+    "id": "wm.electrochemistry.multiplied_potentials",
+    "topic": "electrochemistry",
+    "idea": "electrochemistry.cell_potential",
+    "problem": "A galvanic cell is made from Al³⁺ + 3e⁻ → Al, with E° = −1.66 V, and Ni²⁺ + 2e⁻ → Ni, with E° = −0.26 V. What is its standard cell potential?",
+    "steps": [
+      "Ni²⁺ has the higher E°, so nickel ions are reduced at the cathode, and aluminum is oxidized at the anode.",
+      "Each Al gives up 3 electrons, and each Ni²⁺ takes 2. To match at 6 electrons, the reaction is 2Al + 3Ni²⁺ → 2Al³⁺ + 3Ni.",
+      "Turned around as an oxidation, the aluminum half-reaction has a potential of +1.66 V.",
+      "I multiplied the half-reactions by 2 and 3, so I multiply their potentials too. That gives 2 × 1.66 = 3.32 V for aluminum and 3 × (−0.26) = −0.78 V for nickel.",
+      "The cell potential is 3.32 − 0.78 = 2.54 V."
+    ],
+    "wrong_step": 4,
+    "why": "Potential is energy per unit charge. Doubling a half-reaction doubles both the free energy change and the charge transferred. Their ratio stays the same, so the potential stays the same.",
+    "fixed_steps": [
+      "Ni²⁺ has the higher E°, so nickel ions are reduced at the cathode, and aluminum is oxidized at the anode.",
+      "Each Al gives up 3 electrons, and each Ni²⁺ takes 2. To match at 6 electrons, the reaction is 2Al + 3Ni²⁺ → 2Al³⁺ + 3Ni.",
+      "Turned around as an oxidation, the aluminum half-reaction has a potential of +1.66 V.",
+      "The potentials stay as they are, +1.66 V for aluminum and −0.26 V for nickel, whatever I multiplied the half-reactions by.",
+      "The cell potential is 1.66 − 0.26 = 1.40 V."
+    ],
+    "question": {
+      "prompt": "The reaction in a galvanic cell is X + 2Y⁺ → X²⁺ + 2Y. A student writes the same reaction as 2X + 4Y⁺ → 2X²⁺ + 4Y. How do E° and ΔG°, per mole of the reaction as written, compare with those for the first equation?",
+      "options": [
+        "E° stays the same, and ΔG° doubles",
+        "E° doubles, and ΔG° stays the same",
+        "E° and ΔG° both double",
+        "E° and ΔG° both stay the same"
+      ],
+      "key": 0,
+      "explanation": "ΔG° = −nFE°. Doubling the equation doubles n, the moles of electrons, from 2 to 4. It also doubles the free energy released. E° is the energy for each unit of charge, so it doesn't change. It is the same cell, however its equation is written."
+    },
+    "sources": [
+      {
+        "url": "https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials",
+        "claim": "E° for a cell is E° of the cathode minus E° of the anode, taken straight from the table of reduction potentials. The table gives −1.662 V for Al³⁺/Al and about −0.26 V for Ni²⁺/Ni."
+      },
+      {
+        "url": "https://openstax.org/books/chemistry-2e/pages/17-4-potential-free-energy-and-equilibrium",
+        "claim": "ΔG° = −nFE°, where n is the moles of electrons transferred. Potential is the work for each unit of charge."
+      }
+    ]
+  }
+]

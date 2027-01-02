@@ -244,10 +244,15 @@ public struct MixUpNotebook: Codable, Hashable, Sendable {
     public static func sessionID(for entryID: String, _ unique: String) -> String { "\(sessionPrefix)\(entryID).\(unique)" }
 
     /// Reads the saved answers, so an answer counts wherever it was given and a crash loses nothing. Doing it again changes nothing.
-    /// Only the first answer to a question she had not seen counts, without help, once the note was due.
+    /// Only the first answer to a question she had not seen counts, without help, once the note was due. A worked mistake's question can
+    /// wait for days with its explanation already read, so the note must have been due when she first saw it. If that can't be
+    /// read, the answer decides nothing.
     public mutating func update(from bank: QuestionBank, idea: (String) -> String?, at now: StudyMoment) {
         var seen = Set<String>()
-        let firsts = bank.record.uses.sorted { $0.used.millisecondsSince1970 < $1.used.millisecondsSince1970 }.filter { seen.insert($0.questionID).inserted }
+        // A worked mistake's question is first asked in its own session. A later review is never the first, even if the clock was set back.
+        let firsts = bank.record.uses.filter { !$0.questionID.hasPrefix(WorkedMistake.prefix) || PracticeSession.isWorkedID($0.sessionID) }.sorted { $0.used.millisecondsSince1970 < $1.used.millisecondsSince1970 }.filter { seen.insert($0.questionID).inserted }
+        let shown = Dictionary(bank.record.sessions.filter { PracticeSession.isWorkedID($0.id) }.map { ($0.id, $0.started) }) { first, _ in first }
+        func isDue(_ entry: Entry, at moment: StudyMoment) -> Bool { moment.millisecondsSince1970 > entry.anchor.millisecondsSince1970 && moment.days(since: entry.anchor) >= entry.wait }
         for index in entries.indices where entries[index].state != .setAside {
             var entry = entries[index]
             // "Looks wrong" leaves an answer out of everything. A withdrawn question's answer stays.
@@ -262,7 +267,7 @@ public struct MixUpNotebook: Codable, Hashable, Sendable {
                 for place in entry.tries.indices where now.days(since: entry.tries[place].at) < 0 { entry.tries[place].at = now }
             }
             for use in firsts where entry.state == .open {
-                guard use.used.millisecondsSince1970 > entry.anchor.millisecondsSince1970, use.used.days(since: entry.anchor) >= entry.wait, !entry.tries.contains(where: { $0.questionID == use.questionID }),
+                guard isDue(entry, at: use.used), let first = PracticeSession.isWorkedID(use.sessionID) ? shown[use.sessionID] : use.used, isDue(entry, at: first), !entry.tries.contains(where: { $0.questionID == use.questionID }),
                       use.questionID != entry.itemID, let question = bank.question(use.questionID), question.passageID == nil, question.topicID == entry.point.topicID,
                       !bank.hadHelp(use), let result = bank.result(of: use), result == .right || result == .wrong else { continue }
                 if Self.rank(question, entry.point, idea) < 2 {

@@ -1,0 +1,39 @@
+[
+  {
+    "id": "wm.carboxylic_acids.one_carbon_too_many",
+    "topic": "carboxylic_acids",
+    "idea": "carboxylic_acids.making_acids",
+    "problem": "Plan a way to make heptanoic acid, CH₃(CH₂)₅CO₂H, from a bromide with a straight chain, using NaCN and then hot aqueous acid. Which bromide should you start with?",
+    "steps": [
+      "Hot aqueous acid turns a nitrile, R–CN, into a carboxylic acid, R–CO₂H. So I need a nitrile.",
+      "Cyanide can make the nitrile. It attacks a primary bromide by SN2 and takes the place of Br.",
+      "Heptanoic acid has seven carbons, so the bromide needs seven too. That is 1-bromoheptane, CH₃(CH₂)₆Br.",
+      "So I treat 1-bromoheptane with NaCN, and then heat the product in aqueous acid."
+    ],
+    "wrong_step": 3,
+    "why": "Cyanide brings a carbon of its own, and that carbon becomes the carbon of CO₂H. So the acid has one more carbon than the bromide. Starting from 1-bromoheptane would give octanoic acid, which has eight.",
+    "fixed_steps": [
+      "Hot aqueous acid turns a nitrile, R–CN, into a carboxylic acid, R–CO₂H. So I need a nitrile.",
+      "Cyanide can make the nitrile. It attacks a primary bromide by SN2 and takes the place of Br.",
+      "Heptanoic acid has seven carbons, and one of them comes from cyanide. So the bromide needs six. That is 1-bromohexane, CH₃(CH₂)₅Br.",
+      "So I treat 1-bromohexane with NaCN, which gives CH₃(CH₂)₅CN. Heating that in aqueous acid gives CH₃(CH₂)₅CO₂H."
+    ],
+    "question": {
+      "prompt": "A bromide with the formula C₆H₁₁Br has one ring and no double bonds. It is treated with magnesium in dry ether, then with CO₂, and finally with aqueous acid. What is the formula of the main product?",
+      "options": [
+        "C₆H₁₀O₂",
+        "C₆H₁₂O",
+        "C₇H₁₂O₂",
+        "C₇H₁₄O"
+      ],
+      "key": 2,
+      "explanation": "Magnesium turns the bromide into a Grignard reagent, C₆H₁₁MgBr. Its carbon attacks the carbon of CO₂, and acid then supplies H⁺. The product is C₆H₁₁–CO₂H, which is C₇H₁₂O₂. The carbon of CO₂ stays in the acid, so the product has one more carbon than the bromide."
+    },
+    "sources": [
+      {
+        "url": "https://openstax.org/books/organic-chemistry/pages/20-5-preparing-carboxylic-acids",
+        "claim": "Cyanide displaces a primary halide by SN2, and hydrolysis of the nitrile with hot aqueous acid gives an acid with one more carbon than the halide. A Grignard reagent adds to CO₂, and acid then gives a carboxylic acid."
+      }
+    ]
+  }
+]

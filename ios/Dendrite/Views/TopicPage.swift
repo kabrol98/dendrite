@@ -192,7 +192,7 @@ struct PracticeQuestionsRow: View {
     var hasLine = false
     @Environment(Navigation.self) private var navigation
 
-    private var count: Int { practice.bank.questions.count { $0.topicID == topicID && !$0.isRetired && $0.passageID == nil } }
+    private var count: Int { practice.bank.questions.count { $0.topicID == topicID && !$0.isRetired && $0.passageID == nil && !$0.isFromWorkedMistake } }
 
     var body: some View {
         if let open = practice.session, open.ended == nil {

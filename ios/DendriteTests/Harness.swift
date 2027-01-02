@@ -339,8 +339,9 @@ final class FailingStore: StudyStore, @unchecked Sendable {
     }
     func saveStarterQuestions(_ questions: [BankQuestion]) throws { store.saveStarterQuestions(questions) }
     func addGeneratedQuestions(_ questions: [SessionQuestion], topicID: String) throws -> [BankQuestion] { try store.addGeneratedQuestions(questions, topicID: topicID) }
-    func saveSession(_ session: PracticeSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?) throws {
-        try store.saveSession(session, use: use, hiding: flag)
+    func saveSession(_ session: PracticeSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?, with settings: [SettingChange]) throws {
+        if settings.contains(where: { failsToSaveSettings || settingsToFail.contains($0.key) }) { throw CocoaError(.fileWriteOutOfSpace) }
+        try store.saveSession(session, use: use, hiding: flag, with: settings)
     }
     func startSession(_ session: PracticeSession, uses: [QuestionUse]) throws {
         if failsToStartSessions { throw CocoaError(.fileWriteOutOfSpace) }
@@ -414,6 +415,6 @@ extension StudyIdeas {
             "questions": Dictionary(uniqueKeysWithValues: tagged.map { ($0.id, "\($0.topicID).\(Int($0.id.split(separator: "_").last!)!.isMultiple(of: 2) ? "even" : "odd")") }),
             "cards": Dictionary(uniqueKeysWithValues: cards.map { ($0.id, "\(broad($0.topicID)).other") }),
         ]
-        return [try StudyIdeas(library: library, questions: questions, files: [MockProvider.json(file)])]
+        return [try StudyIdeas(library: library, questions: questions, files: [MockProvider.json(file)], worked: study.starter?.worked ?? [])]
     }
 }

@@ -124,7 +124,7 @@ extension NotebookModel {
             let state: NotebookNote.State = switch entry.state {
             case .sortedOut: .sortedOut
             case .setAside: .older
-            case .open: entry.hasTried || found.lessons[entry.point.topicID].map({ $0.millisecondsSince1970 > entry.opened.millisecondsSince1970 }) == true ? .working : .noticed
+            case .open: entry.hasTried || gaps.worked.hasWorked(on: entry) || found.lessons[entry.point.topicID].map({ $0.millisecondsSince1970 > entry.opened.millisecondsSince1970 }) == true ? .working : .noticed
             }
             return NotebookNote(id: entry.id, sentence: entry.sentence, state: state, about: topic(entry), topicID: entry.point.topicID, section: section(entry.point.topicID), source: .entry(entry))
         }

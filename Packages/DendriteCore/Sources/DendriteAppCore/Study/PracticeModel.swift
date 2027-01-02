@@ -423,12 +423,13 @@ public final class PracticeModel: QuestionAnswering {
     }
 
     /// Saves an answer given outside the session page. Its session is never open, so it can't get in the way of one that is.
-    public func save(_ optionID: String, to question: BankQuestion, in sessionID: String) -> Bool {
+    /// `shown` is when she first saw the question, if that was before now. The settings are saved with the answer, or neither.
+    public func save(_ optionID: String, to question: BankQuestion, in sessionID: String, shown: StudyMoment? = nil, with settings: [SettingChange] = []) -> Bool {
         let moment = study.now()
-        var session = bank.record.sessions.first { $0.id == sessionID } ?? PracticeSession(id: sessionID, topicID: question.topicID, length: .freestyle, started: moment)
+        var session = bank.record.sessions.first { $0.id == sessionID } ?? PracticeSession(id: sessionID, topicID: question.topicID, length: .freestyle, started: shown.map { $0.millisecondsSince1970 < moment.millisecondsSince1970 ? $0 : moment } ?? moment)
         session.ended = moment
         let use = QuestionUse(sessionID: sessionID, questionID: question.id, optionID: optionID, used: moment)
-        return write({ try study.store.saveSession(session, use: use, hiding: nil) }, then: { $0.save(session, use: use) })
+        return write({ try study.store.saveSession(session, use: use, hiding: nil, with: settings) }, then: { $0.save(session, use: use) })
     }
 
     /// The session in progress, by name.

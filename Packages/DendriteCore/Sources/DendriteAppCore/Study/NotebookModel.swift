@@ -196,6 +196,7 @@ public final class NotebookModel {
             await gaps.load()
             hasLoaded = true
         }
+        gaps.worked.tidy()
         refresh()
     }
 

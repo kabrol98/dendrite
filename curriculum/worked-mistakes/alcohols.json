@@ -1,0 +1,49 @@
+[
+  {
+    "id": "wm.alcohols.counting_the_flips",
+    "topic": "alcohols",
+    "idea": "alcohols.configuration",
+    "problem": "(S)-2-Pentanol is treated with tosyl chloride (TsCl) and pyridine, then with sodium acetate, which reacts by SN2, and finally with warm aqueous NaOH. Is the 2-pentanol at the end R or S? At every stage, the groups on carbon 2 rank in the same order: the oxygen group, propyl, methyl, H. So each flip of carbon 2 switches R and S.",
+    "steps": [
+      "TsCl turns the OH into OTs. A new group is now on carbon 2, so the carbon flips, and the tosylate is R.",
+      "Acetate attacks carbon 2 from the back as OTs leaves. This SN2 step flips the carbon, so the ester is S.",
+      "Hydroxide splits the ester by attacking its C=O carbon. The bond from carbon 2 to oxygen doesn't break, so there is no flip. The product is (S)-2-pentanol, the same as at the start."
+    ],
+    "wrong_step": 1,
+    "why": "The alcohol's oxygen attacks sulfur in TsCl. Chloride leaves and pyridine takes the O–H proton. The bond from carbon 2 to oxygen stays intact, so carbon 2 keeps its arrangement. Only the later SN2 attack at carbon 2 flips it.",
+    "fixed_steps": [
+      "The alcohol's oxygen attacks sulfur in TsCl. The C–O bond stays intact, so the tosylate is S.",
+      "Acetate attacks carbon 2 from the back as OTs leaves. This SN2 step flips the carbon, so the ester is R.",
+      "Hydroxide splits the ester by attacking its C=O carbon. The bond from carbon 2 to oxygen doesn't break, so there is no flip. The product is (R)-2-pentanol, the mirror image of the alcohol at the start."
+    ],
+    "question": {
+      "prompt": "(R)-2-Hexanol has ¹⁸O in its OH group. NaH, then CH₃I, converts it to an ether. Does the ether contain ¹⁸O, and what is the configuration at carbon 2?",
+      "options": [
+        "No, and it is R",
+        "Yes, and it is S",
+        "Yes, and it is R",
+        "No, and it is S"
+      ],
+      "key": 2,
+      "explanation": "NaH removes the OH proton. The labeled oxygen attacks the methyl carbon of CH₃I and stays bonded to carbon 2. Carbon 2 keeps its arrangement and the same priority order, so it stays R."
+    },
+    "sources": [
+      {
+        "url": "https://openstax.org/books/organic-chemistry/pages/17-6-reactions-of-alcohols",
+        "claim": "Making a tosylate breaks only the O–H bond, so the chirality center keeps its configuration. SN2 attack on the tosylate inverts it. PBr₃ turns a secondary alcohol into a bromide by SN2."
+      },
+      {
+        "url": "https://openstax.org/books/organic-chemistry/pages/21-6-chemistry-of-esters",
+        "claim": "Hydroxide splits an ester by adding to its C=O carbon, after which the alkoxide leaves."
+      },
+      {
+        "url": "https://openstax.org/books/organic-chemistry/pages/21-4-chemistry-of-acid-halides",
+        "claim": "An alcohol reacts with an acid chloride at the C=O carbon to give an ester, often with pyridine present."
+      },
+      {
+        "url": "https://openstax.org/books/organic-chemistry/pages/18-2-preparing-ethers",
+        "claim": "An alkoxide, made from an alcohol with NaH, attacks a primary alkyl halide by SN2 to give an ether."
+      }
+    ]
+  }
+]

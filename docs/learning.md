@@ -109,6 +109,19 @@ The same counts in a study session, a timed section that has ended or the new qu
 
 **At the top of the Tutor page** are her next practice exam or the MCAT, the topic she last worked on, and one thing to pick up: what she left unfinished since yesterday, then the first thing in today's plan that isn't done, then the daily review.
 
+### Fix Pip's mistake
+
+A made-up student, Pip, has worked a problem and gone wrong at one step. She finds the first wrong step, says why if she likes, sees the answer put right, and then answers a new question on the same idea alone. About 3 minutes, offline. The problems are in `curriculum/worked-mistakes/`, each on one idea.
+
+- **Where.** On a note whose idea has a problem she hasn't done, suggested before the other ways. On a **Maybe** it is a second button beside Yes and Not me. Also in "Practice this topic" on a topic's page in Tutor. Without a problem to do there is no button.
+- **What counts.** Only the new question, as an ordinary answer in the same store, with the usual reviews and [labels](#stronger-and-weaker-topics). The step she taps and what she says are never graded, sent or saved as an answer.
+- **The right version can't be skipped.** The new question opens from it.
+- **The note** is "Working on it" once she has seen the right version since the note was made. The question can sort the note out by the same rule as any other new question on that idea: right, without help, and only once the note is due. The note must have been due when she first saw the question, which is saved apart from her answer: one that waited on screen or in a saved place for days comes too soon after the explanation, so the note stays open. Meeting the question again in a later review is not work on a newer note. The result names the note she started from while it is still about this idea.
+- **Seeing the right version holds nothing back**, like a lesson. It isn't a question she missed, and the new one is about another situation. The new question follows the usual rule for an answer she has seen that day.
+- **Each is done once.** Until then its question is offered nowhere else and isn't in any count of new questions or a timed section. Afterwards it is an ordinary question, due again by the usual rule.
+- **Leaving keeps her place** and her words, on the iPad and in backups, and the same button goes on from there. Several can be open. The words are deleted in the same write that saves her answer, and any left behind by an older version go at the next launch. A place for a problem that no longer ships goes too. A place this version can't read stays as it is until its question is answered, and costs no other.
+- **The name** is set in Profile: Pip, or any other. It is in backups and never sent to ChatGPT.
+
 ## Guided lessons
 
 Every topic but Functional groups has one, on its pages in Tutor and Recall. It has a few steps that each teach one idea and ask about it, then two or three questions on her own. Everything in it is on the iPad and works offline and signed out. Taking one sends nothing, and the notes an ordinary tutor chat gets leave its answers out. If she later works on a gap with the tutor, the last questions she missed are shared like any other missed question, with her answer and the right one, and only once she has agreed to [what the tutor gets](tutor.md#what-the-tutor-is-told-about-her).

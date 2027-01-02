@@ -46,7 +46,8 @@ import UIKit
         try practice(app)
         navigation.openNotebook("topic:enzymes")
         func page() throws -> [Seen] { try read(NotebookPage(ways: ways), 744, .large, navigation) }
-        #expect(try page().contains { $0.label.hasPrefix("Delete the note: This topic") })
+        let first = try page()
+        #expect(first.contains { $0.label.hasPrefix("Delete the note: This topic") }, "\(first.map(\.label))")
         navigation.notebook.section = .bioBiochem
         navigation.notebook.noteID = "idea:enzymes.odd"
         navigation.notebook.othersShown = ["idea:enzymes.odd"]
@@ -55,7 +56,7 @@ import UIKit
         navigation.back()
         #expect(navigation.screen == .notebook("topic:enzymes") && navigation.notebook == left && left.isAtNote)
         let seen = try page()
-        #expect(seen.contains { $0.label.hasPrefix("Not me: ") } && seen.contains { $0.label.hasPrefix("Take the lesson") } && !seen.contains { $0.label.hasPrefix("Delete the note") })
+        #expect(seen.contains { $0.label.hasPrefix("Not me: ") } && seen.contains { $0.label.hasPrefix("Take the lesson") } && !seen.contains { $0.label.hasPrefix("Delete the note") }, "\(seen.map(\.label))")
         // Opened again from Progress, it is as she left it, from the top. Opened for a note, it shows that one among all.
         navigation.destination = .progress
         navigation.openNotebook()
@@ -64,10 +65,11 @@ import UIKit
         #expect(navigation.notebook.section == nil && navigation.notebook.noteID == "topic:enzymes" && navigation.notebook.isAtNote)
     }
 
-    private struct Seen { let (label, frame, isButton): (String, CGRect, Bool) }
+    private struct Seen: Equatable { let (label, frame, isButton): (String, CGRect, Bool) }
 
-    /// What VoiceOver reaches on a page at this width and text size.
-    private func read(_ view: some View, _ width: CGFloat, _ type: DynamicTypeSize, _ navigation: Navigation = Navigation()) throws -> [Seen] {
+    /// What VoiceOver reaches on a page at this width and text size, once there is something and it stays the same. On a slow machine that
+    /// can take seconds. A page that should be empty is read once.
+    private func read(_ view: some View, _ width: CGFloat, _ type: DynamicTypeSize, _ navigation: Navigation = Navigation(), isEmpty: Bool = false) throws -> [Seen] {
         typealias Switch = @convention(c) (Bool) -> Void
         if let library = dlopen("/usr/lib/libAccessibility.dylib", RTLD_NOW), let symbol = dlsym(library, "_AXSSetAutomationEnabled") { unsafeBitCast(symbol, to: Switch.self)(true) }
         let window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
@@ -75,7 +77,20 @@ import UIKit
         window.frame = CGRect(x: 0, y: 0, width: width, height: 9000)
         window.rootViewController = UIHostingController(rootView: view.environment(navigation).environment(Connectivity()).environment(\.horizontalSizeClass, width < 600 ? .compact : .regular).dynamicTypeSize(type))
         window.makeKeyAndVisible()
-        for _ in 0..<6 { window.layoutIfNeeded(); RunLoop.main.run(until: .now + 0.05) }
+        func layOut() { window.layoutIfNeeded(); RunLoop.main.run(until: .now + 0.05) }
+        for _ in 0..<6 { layOut() }
+        var found = elements(window)
+        let limit = Date.now + 5
+        while !isEmpty, .now < limit {
+            let last = found
+            layOut()
+            found = elements(window)
+            if !found.isEmpty, found == last { break }
+        }
+        return found
+    }
+
+    private func elements(_ window: UIWindow) -> [Seen] {
         var (found, seen): ([Seen], Set<ObjectIdentifier>) = ([], [])
         func visit(_ object: NSObject, _ depth: Int) {
             guard depth < 80, seen.insert(ObjectIdentifier(object)).inserted else { return }
@@ -107,7 +122,7 @@ import UIKit
         #expect(!maybe.contains { $0.label.hasPrefix("Delete") }, "Not me does that")
         expect(try read(NotebookPage(ways: ways), width, type, at("topic:enzymes")), buttons: ["Take the lesson", "Other ways", "Edit the note", "Delete the note"], inside: width)
         expect(try read(NotebookLine(notebook: app.notebook, topicID: "enzymes"), width, type), buttons: ["Open notebook"], inside: width)
-        #expect(try read(NotebookLine(notebook: app.notebook, topicID: "circuits"), width, type).isEmpty)
+        #expect(try read(NotebookLine(notebook: app.notebook, topicID: "circuits"), width, type, isEmpty: true).isEmpty)
         clock.advance(days: 1)
         await app.models.week.update()
         expect(try read(WeekCard(week: app.models.week, gaps: app.models.gaps), width, type), buttons: ["Yes, that’s me", "Not me", "Skip the note from Sage’s notebook", "Open Sage’s notebook"], inside: width)

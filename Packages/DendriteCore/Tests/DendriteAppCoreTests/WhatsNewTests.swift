@@ -145,7 +145,7 @@ import Testing
         let models = try launch(WhatsNew.released)
         #expect(shown(models) == ["notebook", "tutor", "share", "more"])
         let steps = models.tour.tour.steps
-        #expect(steps.last?.features.map(\.id) == ["notebook-notices", "notebook-guesses", "score-reports"])
+        #expect(steps.last?.features.map(\.id) == ["worked-mistakes", "notebook-notices", "notebook-guesses", "score-reports"])
         let text = steps.flatMap { [$0.title, $0.text] + $0.features.flatMap { [$0.title, $0.text] } }.joined(separator: " ").lowercased()
         for word in ["moved", " now", "tutor page", "no longer"] { #expect(!text.contains(word), "\(word)") }
         #expect(steps[0].text.contains("Progress"))
@@ -156,14 +156,14 @@ import Testing
 
     /// From 0.6.2, where the notebook was on the Tutor page. Whether she had updated to that or installed it.
     @Test(arguments: [true, false]) func whoeverKnewTheFirstNotebookHearsOfTheMove(_ wasInstalled: Bool) throws {
-        let study = try use(), before = WhatsNew.released.dropLast().map(\.id)
+        let study = try use(), before = WhatsNew.released.dropLast(2).map(\.id)
         study.save(WhatsNewModel.key, ["seen": before, "installed": wasInstalled ? before : []])
         let models = try launch(WhatsNew.released)
         #expect(shown(models).isEmpty, "the tour doesn't open again")
-        #expect(ids(models) == ["notebook-moved", "notebook-notices", "notebook-guesses"] && !models.whatsNew.isForNew)
+        #expect(ids(models) == ["worked-mistakes", "notebook-moved", "notebook-notices", "notebook-guesses"] && !models.whatsNew.isForNew)
         models.whatsNew.markSeen()
         let after = try launch(WhatsNew.released)
-        #expect(ids(after).isEmpty && after.whatsNew.all.first?.id == "notebook-moved")
+        #expect(ids(after).isEmpty && after.whatsNew.all.contains { $0.id == WhatsNew.movedID })
     }
 
     @Test func skippingTheUpdatesTourOrOpeningItsLastPageIsEnough() throws {
@@ -183,7 +183,7 @@ import Testing
 
     /// She installed the version before, and never opened the card with what it came with.
     @Test func whoeverLeftTheCardAloneStillGetsIt() throws {
-        let before = WhatsNew.released.dropLast(2)
+        let before = WhatsNew.released.dropLast(3)
         try launch(Array(before)).tour.finish()
         let models = try launch(WhatsNew.released)
         #expect(models.whatsNew.isForNew && shown(models) == ["notebook", "tutor", "share", "more"])

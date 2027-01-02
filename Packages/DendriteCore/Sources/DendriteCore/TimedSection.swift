@@ -24,7 +24,7 @@ public struct SectionPool: Sendable {
         let topics = Set(syllabus.topics.filter { categories.contains($0.categoryID) }.map(\.id))
         // One that was only shown may still be on screen in an open study session.
         let used = bank.record.unreadableUses.values.reduce(into: record.usedQuestionIDs.union(bank.record.uses.map(\.questionID)).union(taken)) { $0.formUnion($1) }
-        questions = bank.questions.filter { $0.origin == .starter && $0.passageID == nil && topics.contains($0.topicID) && !used.contains($0.id) }
+        questions = bank.questions.filter { $0.origin == .starter && $0.passageID == nil && !$0.isFromWorkedMistake && topics.contains($0.topicID) && !used.contains($0.id) }
     }
 
     /// How many more sections of this length can be made.

@@ -123,11 +123,12 @@ extension SQLiteStudyStore {
             ])
     }
 
-    public func saveSession(_ session: PracticeSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?) throws {
+    public func saveSession(_ session: PracticeSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?, with settings: [SettingChange]) throws {
         try database.write { db in
             try Self.save(db, session)
             if let flag { try Self.setFlag(db, flag.questionID, flag.at) }
             if let use { try Self.save(db, use) }
+            for setting in settings { try Self.save(setting, db) }
         }
     }
 

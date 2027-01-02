@@ -15,7 +15,7 @@ public struct WhatsNew: Identifiable, Equatable, Sendable {
 
 extension WhatsNew {
     /// The sets that are shown, oldest first. To show the next one, add it at the end.
-    public static let released = [drillsAndChecks, weekAndPassages, examScores, scoreReports, tutorMemory, notebook]
+    public static let released = [drillsAndChecks, weekAndPassages, examScores, scoreReports, tutorMemory, notebook, workedMistakes]
 
     /// Changes to what the tour covers. They are news only to someone who knew it before.
     private static let changes: Set<String> = ["questions", "weak-first", "more-passages", movedID]

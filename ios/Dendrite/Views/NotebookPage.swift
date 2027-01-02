@@ -169,7 +169,11 @@ private struct NoteRow: View {
         let ways = ways.ways(note, rows)
         return VStack(alignment: .leading, spacing: 14) {
             why
-            if note.state == .maybe { guess; others(ways) } else {
+            if note.state == .maybe {
+                guess
+                // She can find out by putting someone else's answer right, without saying yes first.
+                if let first = ways.first, case .workedMistake = first.kind { main(first, isQuiet: true); others(Array(ways.dropFirst()), isRest: true) } else { others(ways) }
+            } else {
                 if let first = ways.first { main(first) }
                 others(Array(ways.dropFirst()))
             }
@@ -209,9 +213,11 @@ private struct NoteRow: View {
         }
     }
 
-    private func main(_ way: NotebookWays.Way) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Button(way.title) { ways.follow(way, navigation) }.buttonStyle(.primary).disabled(way.isBlocked).accessibilityHint(way.detail)
+    private func main(_ way: NotebookWays.Way, isQuiet: Bool = false) -> some View {
+        let button = Button(way.title) { ways.follow(way, navigation) }.disabled(way.isBlocked).accessibilityHint(way.detail)
+        return VStack(alignment: .leading, spacing: 6) {
+            // Beside "Yes" there is one main button already.
+            if isQuiet { button.buttonStyle(.quiet) } else { button.buttonStyle(.primary) }
             Text(way.detail).font(.subheadline).foregroundStyle(Color.quiet).accessibilityHidden(true)
         }
     }
@@ -220,7 +226,7 @@ private struct NoteRow: View {
         Binding { navigation.notebook.othersShown.contains(note.id) } set: { if $0 { navigation.notebook.othersShown.insert(note.id) } else { navigation.notebook.othersShown.remove(note.id) } }
     }
 
-    @ViewBuilder private func others(_ others: [NotebookWays.Way]) -> some View {
+    @ViewBuilder private func others(_ others: [NotebookWays.Way], isRest: Bool = false) -> some View {
         if !others.isEmpty {
             DisclosureGroup(isExpanded: showsOthers) {
                 RowStack(items: others) { way in
@@ -238,7 +244,7 @@ private struct NoteRow: View {
                     }
                     .buttonStyle(.plain).hoverEffect().disabled(way.isBlocked).opacity(way.isBlocked ? 0.5 : 1)
                 }
-            } label: { Text(note.state == .maybe ? "Ways to work on it" : "Other ways").font(.body.weight(.medium)).frame(minHeight: 44) }
+            } label: { Text(note.state == .maybe && !isRest ? "Ways to work on it" : "Other ways").font(.body.weight(.medium)).frame(minHeight: 44) }
             .tint(.ink)
         }
     }
