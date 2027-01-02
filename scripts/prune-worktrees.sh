@@ -4,25 +4,29 @@
 set -eu
 
 DRY_RUN=1
+CLEAN_CACHES=0
 BASE_REF="origin/main"
 
 usage() {
     cat <<'EOF'
-Usage: scripts/prune-worktrees.sh [--dry-run | --apply] [--base <ref>]
+Usage: scripts/prune-worktrees.sh [--dry-run | --apply] [--clean-caches] [--base <ref>]
 
 Audits git worktrees and sibling per-worktree ios/DerivedData directories.
 
 Options:
-  --dry-run      (default) Print what would be pruned and why, without deleting anything.
-  --apply        Delete eligible clean, merged worktrees and orphaned ios/DerivedData dirs.
-  --base <ref>   Ref to check merge ancestry against (default: origin/main).
-  -h, --help     Show this help message.
+  --dry-run        (default) Print what would be pruned and why, without deleting anything.
+  --apply          Delete eligible clean, merged worktrees and orphaned ios/DerivedData dirs.
+  --clean-caches   Also audit (and with --apply, delete) gitignored ios/DerivedData and
+                   Packages/DendriteCore/.build dirs inside inactive kept worktrees.
+  --base <ref>     Ref to check merge ancestry against (default: origin/main).
+  -h, --help       Show this help message.
 
 Safety guarantees (always enforced):
   - Never touches the current worktree or the main checkout.
   - Never touches the 'main' branch or locked worktrees.
   - Never touches any worktree with staged, unstaged, or untracked changes.
   - Never touches any worktree whose branch/HEAD is not merged into <ref>.
+  - With --clean-caches, skips any worktree referenced by an active xcodebuild/swift process.
   - For unregistered sibling directories, only removes ios/DerivedData build caches.
 EOF
 }
@@ -34,6 +38,9 @@ while [ "$#" -gt 0 ]; do
         ;;
     --apply)
         DRY_RUN=0
+        ;;
+    --clean-caches)
+        CLEAN_CACHES=1
         ;;
     --base)
         shift
@@ -109,7 +116,38 @@ PRUNE_WT_KB=0
 PRUNE_META_COUNT=0
 ORPHAN_DD_COUNT=0
 ORPHAN_DD_KB=0
+CACHE_DIR_COUNT=0
+CACHE_DIR_KB=0
 KEPT_COUNT=0
+ACTIVE_BUILD_PS="$(ps -ax -o args= 2>/dev/null | grep -E 'xcodebuild|swift-(build|test|frontend)|swiftpm-testing-helper' || true)"
+
+is_worktree_building() {
+    printf '%s\n' "$ACTIVE_BUILD_PS" | grep -Fq "$1"
+}
+
+audit_kept_caches() {
+    wt_c="$1"
+    [ "$CLEAN_CACHES" = 1 ] || return 0
+    [ "$wt_c" != "$MAIN_WORKTREE" ] || return 0
+    [ "$wt_c" != "$CURRENT_WORKTREE" ] || return 0
+    if is_worktree_building "$wt_c"; then
+        echo "[SKIP active build cache] $wt_c (active xcodebuild/swift process)"
+        return 0
+    fi
+    for cache_dir in "$wt_c/ios/DerivedData" "$wt_c/Packages/DendriteCore/.build"; do
+        if [ -d "$cache_dir" ]; then
+            c_kb="$(size_kb "$cache_dir")"
+            CACHE_DIR_COUNT=$((CACHE_DIR_COUNT + 1))
+            CACHE_DIR_KB=$((CACHE_DIR_KB + c_kb))
+            if [ "$DRY_RUN" = 1 ]; then
+                echo "[WOULD CLEAN cache] $cache_dir ($(format_kb "$c_kb"))"
+            else
+                echo "[CLEAN cache] $cache_dir ($(format_kb "$c_kb"))"
+                rm -rf "$cache_dir"
+            fi
+        fi
+    done
+}
 
 if [ "$DRY_RUN" = 1 ]; then
     echo "Mode: DRY RUN (pass --apply to delete eligible items)"
@@ -154,6 +192,7 @@ process_worktree() {
 
     if [ "$wt_locked" = 1 ]; then
         KEPT_COUNT=$((KEPT_COUNT + 1))
+        audit_kept_caches "$wt_path"
         return 0
     fi
 
@@ -171,10 +210,12 @@ process_worktree() {
     # Never touch a worktree with uncommitted changes or unreadable status.
     if ! status_out="$(git -C "$wt_path" status --porcelain --untracked-files=normal 2>/dev/null)"; then
         KEPT_COUNT=$((KEPT_COUNT + 1))
+        audit_kept_caches "$wt_path"
         return 0
     fi
     if [ -n "$status_out" ]; then
         KEPT_COUNT=$((KEPT_COUNT + 1))
+        audit_kept_caches "$wt_path"
         return 0
     fi
 
@@ -196,6 +237,7 @@ process_worktree() {
 
     if [ "$merged" != 1 ]; then
         KEPT_COUNT=$((KEPT_COUNT + 1))
+        audit_kept_caches "$wt_path"
         return 0
     fi
 
@@ -297,13 +339,16 @@ if [ "$PRUNE_META_COUNT" -gt 0 ] && [ "$DRY_RUN" = 0 ]; then
     git worktree prune
 fi
 
-TOTAL_KB=$((PRUNE_WT_KB + ORPHAN_DD_KB))
+TOTAL_KB=$((PRUNE_WT_KB + ORPHAN_DD_KB + CACHE_DIR_KB))
 echo ""
 echo "Summary:"
 echo "  Kept/protected worktrees:      $KEPT_COUNT"
 echo "  Eligible merged worktrees:     $PRUNE_WT_COUNT ($(format_kb "$PRUNE_WT_KB"))"
 echo "  Stale worktree metadata:       $PRUNE_META_COUNT"
 echo "  Orphaned ios/DerivedData dirs: $ORPHAN_DD_COUNT ($(format_kb "$ORPHAN_DD_KB"))"
+if [ "$CLEAN_CACHES" = 1 ]; then
+    echo "  Inactive build caches:         $CACHE_DIR_COUNT ($(format_kb "$CACHE_DIR_KB"))"
+fi
 if [ "$DRY_RUN" = 1 ]; then
     echo "  Total reclaimable space:       $(format_kb "$TOTAL_KB") (dry run; nothing deleted)"
 else
