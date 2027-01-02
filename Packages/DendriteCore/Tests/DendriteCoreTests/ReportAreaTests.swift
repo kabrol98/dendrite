@@ -151,10 +151,8 @@ private func reports(_ all: ExamReport...) -> ExamReports { all.reduce(into: Exa
         #expect(count(questions(all)) == 5)
         #expect(count(questions(inWeak + others.prefix(6))) == 5, "also when most topics are in weak areas")
 
-        // Six topics in one section, four of them weak. All are asked, as without a report, but only three go first.
-        let category = Dictionary(uniqueKeysWithValues: syllabus.categories.map { ($0.id, $0.section) })
-        let inSection = { (topic: String) in category[self.category(topic)] == category[self.category(inWeak[0])] }
-        let six = Array(inWeak.filter(inSection).prefix(4) + others.filter(inSection).prefix(2)), asked = questions(six)
+        // Six topics in one section, four of them in categories of a weak area. All are asked, as without a report, but only three go first.
+        let weakFour = ["5A", "5B", "5C", "5D"].compactMap { id in all.first { category($0) == id } }, six = weakFour + all.filter { category($0) == "4A" }.prefix(2), asked = questions(six)
         try #require(six.count == 6)
         #expect(Set(asked) == Set(six) && count(asked.prefix(5)) == 3)
     }
