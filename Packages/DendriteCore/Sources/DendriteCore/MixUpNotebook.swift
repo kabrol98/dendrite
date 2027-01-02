@@ -122,9 +122,8 @@ public struct MixUpNotebook: Codable, Hashable, Sendable {
 
     /// The tutor's guess, when she said yes to it.
     public mutating func confirm(_ id: String, _ sentence: String, on point: Point, itemID: String, answer: String?, in sessionID: String, at now: StudyMoment) {
-        // The same yes sent again.
-        if yes?.sessionID == sessionID, yes.flatMap({ entry($0.entryID) }) != nil { return }
-        let before = entry(about: itemID)
+        // A second guess in the same session, once it started over.
+        let before = yes.flatMap { $0.sessionID == sessionID && entry($0.entryID)?.itemID == itemID ? $0 : nil }.map(\.before) ?? entry(about: itemID)
         if let entry = add(id, sentence, by: .tutor, on: point, itemID: itemID, answer: answer, at: now) { yes = Yes(sessionID: sessionID, entryID: entry.id, before: before) }
     }
 

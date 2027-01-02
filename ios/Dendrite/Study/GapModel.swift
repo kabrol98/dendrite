@@ -62,6 +62,9 @@ final class GapModel {
     /// What "See exactly what's sent" shows while it is open.
     @ObservationIgnored private var onSheet: GapMaterial?
 
+    /// What the tutor remembers. A yes in a session goes there.
+    @ObservationIgnored private(set) lazy var notebook = NotebookModel(study: study, practice: practice, gaps: self)
+
     init(study: StudyModel, practice: PracticeModel, strengths: TopicStrengthModel, guided: GuidedLessonShelf, service: any TutorService) {
         (self.study, self.practice, self.strengths, self.guided, self.service) = (study, practice, strengths, guided, service)
         generation = study.generation

@@ -30,6 +30,7 @@ Available actions include Hint, Explain differently, Show answer, How does this 
 - **Refused:** a reply in another form, over a limit by more than a quarter, with markup or a link, that repeats a question, or that gives a score ("8 out of 10") or claims mastery ("You fully understand this"). The app asks once more, then says that the tutor didn't answer. **Try again** is always offered, also after a usage limit, and never happens by itself.
 - **Facts** come from the checked notes. If they don't settle a claim, also one of hers, the tutor says so. Questions written by ChatGPT are never among them. Each idea names the note it rests on, and the app shows that text beside it, word for word.
 - **No tutor** during the new questions.
+- **Her yes** to the guess is what puts it in [the notebook](learning.md#what-the-tutor-remembers), without "It sounds like". A guess alone is never kept.
 
 **Sent, only after Share and start:** the topic, the questions and cards she missed on it with her answers ([equations and pathways](tasks/008-equations-pathways.md#working-on-a-gap) too), why she missed it on practice exams, Dendrite's own notes on them, the tutor's style, and this conversation. **Never sent:** scores, dates, other topics, exam names and notes, drawings, the tutor's name. What she missed is fixed when she starts, so nothing is added later.
 

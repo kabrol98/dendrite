@@ -52,6 +52,33 @@ One weak topic at a time: find the mix-up, fix it, then answer new questions wit
 
 **Saved** at every step, as the setting `gaps.open`, so it continues after a relaunch or a restored backup. After an update, what she goes over alone has the new words of an equation or pathway, at the same place. A conversation with the tutor stays as it was until the next request, which [starts over](tutor.md#working-on-a-gap) if the words changed. Only one can be open, and none can start or ask questions while a study session is open. During a timed section it waits: nothing starts or is sent, and what she had just asked goes out when she is back on its page. If a study session is waiting for an answer to something she is going over, the page says to finish that session first instead of showing the answer.
 
+## What the tutor remembers
+
+**What I remember** on the Tutor page is a notebook of mix-ups, open ones first. The rules are `MixUpNotebook` in DendriteCore, which knows no screens. No model reads or writes it: the app copies a sentence in only after she agreed to it.
+
+**Where notes come from.**
+
+- [Work on a gap](#working-on-a-gap): the tutor's guess, only when she says yes. If she stops the reply and then says "Not quite", the note goes again. After "Not quite" nothing is saved, and the last page offers **Write your own note**.
+- Her own, with a topic and, if she likes, the part of it. Without a part, only practice on the topic can come back.
+- Not guided lessons, yet. Each has one `mix_up` line, but its questions don't say which wrong choice shows that mix-up, so the app would have to guess. Marking those choices needs the same check the lessons had. `Author.lesson` is ready for it.
+
+Notes on the same question or card are joined, and wording she changed stays. Deleting a note also keeps its question or card from bringing one back, until she writes one on it herself. At most 12 are open. One more moves the note that has been open longest to **Older notes**: kept, not asked about, and she can open it again.
+
+**Coming back.** An open note comes back after 3 days, then 7 days after the next try, then 14. One note a day at most, the one due longest first, with its reason, and **Not today** hides it until tomorrow. It is one question she hasn't seen: on the same idea (`curriculum/ideas/`) as the question or card, then in the same subtopic.
+
+| Her answer | The note |
+|---|---|
+| Right, without help, on a new question on the same point | Sorted out, with the day. "You got this right in a new question." She can open it again |
+| Wrong | Stays open and comes back later |
+| On the same topic only, because nothing closer is left | Practice. Stays open and comes back later |
+| With a hint, after seeing the answer that day, or to a question she had seen | Nothing changes |
+
+The same counts in a study session, a timed section that has ended or the new questions after work on a gap, once the note is due. Practice on the topic counts only when it was asked for the note. The answers are ordinary ones, with the usual reviews and [labels](#stronger-and-weaker-topics). The notebook is worked out from them again each time, so a crash loses nothing. Hiding a question takes its answer out, and the note opens again. If a question is withdrawn, its note and what was sorted out stay.
+
+**In Your week** it takes one minute of today's 30, set aside before the other items, and only if the daily review and the questions due again leave it. It isn't one of the day's two items.
+
+**At the top of the Tutor page** are her next practice exam or the MCAT, the topic she last worked on, and one thing to pick up: what she left unfinished since yesterday, then the note that comes back today, then the first thing in today's plan that isn't done, then the daily review.
+
 ## Guided lessons
 
 Every topic but Functional groups has one, on its pages in Tutor and Recall. It has a few steps that each teach one idea and ask about it, then two or three questions on her own. Everything in it is on the iPad and works offline and signed out. Taking one sends nothing, and the notes an ordinary tutor chat gets leave its answers out. If she later works on a gap with the tutor, the last questions she missed are shared like any other missed question, with her answer and the right one, and only after [Share and start](tutor.md#working-on-a-gap).

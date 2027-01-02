@@ -579,7 +579,7 @@ private struct OwnWordsCard: View {
 // MARK: New questions
 
 /// One new question, graded by Dendrite. There is no hint and no tutor here.
-private struct RunCard: View {
+struct RunCard: View {
     let run: QuestionRun
     let title: String
     let aside: String
@@ -654,7 +654,7 @@ private struct GapEnd: View {
     var body: some View {
         let back = session.comingBack, showsBack = back != .init(now: 0, tomorrow: 0, later: 0, cards: 0, inAWeek: 0)
         Group {
-            if isWide, showsBack { ColumnLayout(ratio: 1.1, spacing: 22) { result; comingBack(back) } } else { VStack(spacing: 22) { result; if showsBack { comingBack(back) } } }
+            if isWide, showsBack { ColumnLayout(ratio: 1.1, spacing: 22) { VStack(spacing: 22) { result; note }; comingBack(back) } } else { VStack(spacing: 22) { result; note; if showsBack { comingBack(back) } } }
         }
         .ignoresTapsAtFirst(true)
     }
@@ -676,6 +676,26 @@ private struct GapEnd: View {
         }
         .fixedSize(horizontal: false, vertical: true)
         .card()
+    }
+
+    /// What went into the notebook. After "Not quite" nothing did, and she can write it herself.
+    @ViewBuilder private var note: some View {
+        let notebook = gaps.notebook
+        if let entry = notebook.confirmed(in: session.place.id) {
+            VStack(alignment: .leading, spacing: 10) {
+                Label("Noted in What I remember", systemImage: "bookmark").font(.body.weight(.semibold)).accessibilityAddTraits(.isHeader)
+                StudyText(entry.sentence)
+                Button("See your notes") { navigation.openNotebook() }.buttonStyle(.quiet)
+            }
+            .fixedSize(horizontal: false, vertical: true).card().accessibilityElement(children: .contain).accessibilityIdentifier("gap-noted")
+        } else if session.place.isGuessWrong, !session.material.missed.isEmpty, !notebook.isUnreadable, notebook.notebook.entry(about: session.first.id) == nil {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Want to remember what it was?").font(.body.weight(.semibold)).accessibilityAddTraits(.isHeader)
+                Text("Your tutor’s guess wasn’t right, so it wasn’t noted. You can write it yourself.").foregroundStyle(Color.quiet)
+                Button("Write your own note") { navigation.sheet = .note(notebook.draft(after: session)) }.buttonStyle(.quiet)
+            }
+            .fixedSize(horizontal: false, vertical: true).card()
+        }
     }
 
     private func comingBack(_ back: GapSession.ComingBack) -> some View {

@@ -549,9 +549,19 @@ final class GapSession {
         }
     }
 
-    func confirmGuess() { if place.guess != nil, place.pending == nil { ask(.ideas(.yes)) } }
+    /// Only now is the guess more than the tutor's own, so it goes into the notebook.
+    func confirmGuess() {
+        guard let guess = place.guess, !place.isGuessWrong, place.pending == nil else { return }
+        ask(.ideas(.yes))
+        if place.pending != nil { gaps?.notebook.confirmed(guess, on: first, topicID: topicID, in: place.id) }
+    }
     /// Asked once. Whatever she says next, the session goes on.
-    func rejectGuess() { if place.guess != nil, place.pending == nil { change { $0.isGuessWrong = true } } }
+    func rejectGuess() {
+        guard place.guess != nil, place.pending == nil else { return }
+        change { $0.isGuessWrong = true }
+        // She can have said yes first, and then stopped the reply.
+        gaps?.notebook.takeBack(in: place.id)
+    }
     func isNotSure() { if place.isGuessWrong, place.pending == nil { ask(.ideas(.unsure)) } }
 
     func showAnotherWay() { if idea != nil, !work.showsAnotherWay { change { $0.work[$0.idea].showsAnotherWay = true } } }

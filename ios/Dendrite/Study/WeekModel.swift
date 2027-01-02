@@ -28,7 +28,7 @@ final class WeekModel {
     private let recall: RecallPlan
     private let guided: GuidedLessonShelf
     private let session: RecallSession
-    private let gaps: GapModel
+    let gaps: GapModel
     private let generation: Int
     private var saved: Saved?
     /// What was saved and this version can't read, such as a newer version's. It is set aside before anything is saved over it.
@@ -127,6 +127,7 @@ final class WeekModel {
         isUpdating = true
         defer { isUpdating = false }
         await guided.load()
+        await gaps.notebook.update()
         hasLoadedLessons = true
         guard plan == nil else { return }
         recall.refresh()
@@ -161,7 +162,7 @@ final class WeekModel {
             return .init(exam: .init(name: goal.name, day: goal.day), activity: activity, items: open)
         }
         source.lessons = guided.lessons.map(WeekSource.Lesson.init)
-        (source.gaps, source.open) = (gaps.toPlan, openGap)
+        (source.gaps, source.open, source.hasNote) = (gaps.toPlan, openGap, gaps.notebook.chooseToday())
         // Old entries no longer matter.
         source.skipped = (saved?.skipped ?? [:]).filter { LocalDay($0.value).map { abs(now.localDay.days(since: $0)) < 30 } ?? false }
         return source
@@ -237,7 +238,7 @@ final class WeekModel {
         // from the rest, by what it takes as a whole, so nothing moves back while she works on it.
         var (shown, moved) = (others, [Row]())
         if others.count == day.items.count {
-            var left = CardSchedule.dailySeconds - day.reviewSeconds - WeekPlanner.gapSeconds
+            var left = CardSchedule.dailySeconds - day.reviewSeconds - WeekPlanner.gapSeconds - (day.note ?? 0)
             let dueSeconds = WeekPlanner.seconds(questions: due, passages: passages)
             if fits, due > 0 { if dueSeconds <= left { left -= dueSeconds } else { fits = false } }
             (shown, moved) = ([], [])
@@ -258,6 +259,9 @@ final class WeekModel {
         guard !isUnreadable, !isInTimedSection, let day = plan?.days.first else { return nil }
         return today(day).rows.first { !$0.isDone }
     }
+
+    /// The tutor's note that comes back today, if the day has a minute for it.
+    var note: NotebookModel.Today? { plan?.days.first?.note == nil ? nil : gaps.notebook.today }
 
     struct Row: Identifiable {
         let item: WeekItem
