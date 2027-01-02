@@ -47,7 +47,7 @@ With her agreement, every chat and every gap session gets a short summary from [
 - up to 4 topics under each label (Needs work, Getting there, Right so far, Strong), by name only;
 - the topic she last worked on, and how long ago.
 
-It is at most 3,000 characters. A note that doesn't fit is left out whole. It is built when a request is made and checked again right before it leaves, so a note she changed or deleted is right in the very next one. What she and the tutor already wrote in that conversation stays in it.
+It is at most 3,000 characters. A note that doesn't fit is left out whole. It is built when a request is made and checked again right before it leaves, so a note she changed, deleted or just sorted out is right in the very next one. What she and the tutor already wrote in that conversation stays in it.
 
 **Use.** It is background: the tutor may bring up an old mix-up in one sentence when it fits, and never lists them. It goes as JSON with a line that it is data and not instructions, because she can write notes herself, and facts still come from the checked notes only.
 

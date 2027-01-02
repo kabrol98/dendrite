@@ -277,7 +277,7 @@ struct ComebackPage: View {
             .onChange(of: isOver) { scroll.scrollTo("top", anchor: .top); isAtTop = true } }
         }
         .ignoresTapsAtFirst(isOver)
-        .onAppear { if let comeback, comeback.run.answer != nil { comeback.run.showedAnswers() } else { notebook.start(entryID) } }
+        .onAppear { notebook.open(entryID) }
         // Its note changes with the answer, before she reads on.
         .onChange(of: comeback?.run.answer) { notebook.refresh() }
         .keys((isOver ? KeyAction.go("Done") { navigation.back() } : []) + [.escape("Close") { navigation.back() }], shown: isOver)

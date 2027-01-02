@@ -53,7 +53,7 @@ private let wording = "You counted the ten as the first step."
         #expect(notebook.entries.count == 1 && entry.id == "n" && entry.sentence == "You swapped the two." && entry.answer == "Option c" && entry.made == noon(2))
         #expect(entry.opened == noon(1), "it stays as old as it is")
         // Her own wording outlasts the tutor's.
-        notebook.correct("n", to: "I start one too late.", on: entry.point)
+        notebook.correct("n", to: "I start one too late.", on: entry.point, at: noon(2))
         notebook.confirm("m", wording, on: .init(topicID: "t"), itemID: "q1", answer: nil, in: "gaps.3", at: noon(3))
         entry = try #require(notebook.entries.first)
         #expect(entry.sentence == "I start one too late." && entry.author == .student && entry.source == .tutor && entry.answer == "Option c")
@@ -89,11 +89,64 @@ private let wording = "You counted the ten as the first step."
         #expect(notebook.entries == before)
     }
 
+    @Test func whatSheChangedHerselfOutlastsATakenBackYes() throws {
+        // A new note, reworded or moved.
+        for (sentence, point) in [("I start one too late.", MixUpNotebook.Point(topicID: "t", subtopic: "Adding")), (wording, .init(topicID: "u"))] {
+            var notebook = notebook()
+            notebook.correct("n", to: sentence, on: point, at: noon(1, 1))
+            let hers = notebook.entries
+            notebook.takeBack(in: "gaps.1")
+            #expect(notebook.entries == hers)
+        }
+        // Saving without a change is none.
+        var notebook = notebook()
+        notebook.correct("n", to: wording, on: notebook.entries[0].point, at: noon(1, 1))
+        notebook.takeBack(in: "gaps.1")
+        #expect(notebook.entries.isEmpty)
+        // On an older note the yes goes and her change stays.
+        notebook = self.notebook()
+        notebook.confirm("m", "You swapped the two.", on: .init(topicID: "t"), itemID: "q1", answer: "Option c", in: "gaps.2", at: noon(2))
+        notebook.correct("n", to: "You swapped the two.", on: .init(topicID: "u"), at: noon(2, 1))
+        var twice = notebook
+        notebook.takeBack(in: "gaps.2")
+        let entry = try #require(notebook.entry("n"))
+        #expect(entry.sentence == wording && entry.point.topicID == "u" && entry.answer == "Option b" && entry.made == noon(1))
+        // She starts over and says yes once more in between.
+        twice.confirm("o", "You lost the ten.", on: .init(topicID: "t"), itemID: "q1", answer: "Option c", in: "gaps.2", at: noon(2, 2))
+        twice.takeBack(in: "gaps.2")
+        #expect(twice.entries == notebook.entries)
+        // One she writes on the same question is hers too.
+        notebook = self.notebook()
+        add(&notebook, "x", item: "q1", noon(1, 1))
+        notebook.takeBack(in: "gaps.1")
+        #expect(notebook.entries.map(\.sentence) == ["Note x."])
+    }
+
+    @Test func movingANoteClearsItsAnswersAndNewWordingDoesNot() throws {
+        var sorted = notebook(idea: "t.carry"), desk = desk()
+        desk.ideas = ["q2": "t.carry", "q3": "t.round"]
+        desk.answer("q2", right: true, noon(4))
+        desk.answer("q3", right: true, noon(5))
+        desk.update(&sorted, noon(5))
+        let point = sorted.entries[0].point
+        #expect(sorted.entry("n")?.state == .sortedOut)
+        var reworded = sorted
+        reworded.correct("n", to: "I start one too late.", on: point, at: noon(6))
+        #expect(reworded.entry("n")?.sortedOut == noon(4) && reworded.entry("n")?.tries.count == 1 && reworded.entry("n")?.sentence == "I start one too late.")
+        for other in [MixUpNotebook.Point(topicID: "t", subtopic: "Adding", ideaID: "t.round"), .init(topicID: "u")] {
+            var moved = sorted
+            moved.correct("n", to: wording, on: other, at: noon(6))
+            desk.update(&moved, noon(6))
+            let entry = try #require(moved.entry("n"))
+            #expect(entry.state == .open && entry.sortedOut == nil && entry.tries.isEmpty && entry.point == other && entry.nextDay(at: noon(6)) == LocalDay("2026-12-09"))
+        }
+    }
+
     @Test func emptyAndVeryLongTextIsRefused() {
         var notebook = MixUpNotebook()
         for text in ["", " \n ", String(repeating: "a", count: 401)] { #expect(notebook.add("n", text, by: .student, on: .init(topicID: "t"), at: noon(1)) == nil) }
         #expect(notebook.add("n", " One\n  line ", by: .student, on: .init(topicID: "t"), at: noon(1))?.sentence == "One line")
-        notebook.correct("n", to: " ", on: .init(topicID: "t"))
+        notebook.correct("n", to: " ", on: .init(topicID: "t"), at: noon(1))
         #expect(notebook.entry("n")?.sentence == "One line")
     }
 
@@ -155,8 +208,10 @@ private let wording = "You counted the ten as the first step."
         }
         check("too early") { $0.answer("q2", right: true, noon(3)) }
         check("with a hint") { $0.answer("q2", right: true, noon(5), hint: true) }
-        check("wrong with a hint counts for nothing either way") { $0.answer("q2", right: true, noon(5), hint: true); $0.answer("q2", right: true, noon(7)) }
+        check("wrong with a hint") { $0.answer("q2", right: false, noon(5), hint: true) }
+        check("with a hint, then again without") { $0.answer("q2", right: false, noon(5), hint: true); $0.answer("q2", right: true, noon(7)) }
         check("after seeing it that day") { $0.discussed.add(["q2"], at: noon(5)); $0.answer("q2", right: true, noon(5, 1)) }
+        check("wrong after seeing it that day") { $0.discussed.add(["q2"], at: noon(5)); $0.answer("q2", right: false, noon(5, 1)) }
         check("seen before") { $0.answer("q2", right: false, noon(1, 1)); $0.answer("q2", right: true, noon(6)) }
         check("shown before") { $0.uses = [QuestionUse(sessionID: "x", questionID: "q2", used: noon(2))]; $0.answer("q2", right: true, noon(6)) }
         check("the question it came from") { $0.answer("q1", right: true, noon(6)) }
@@ -172,6 +227,25 @@ private let wording = "You counted the ten as the first step."
         #expect(notebook.question(for: notebook.entries[0], in: desk.bank, idea: { desk.ideas[$0] })?.question.id == "q2")
         desk.update(&notebook, noon(4))
         #expect(notebook.entry("n")?.state == .sortedOut)
+    }
+
+    @Test func anotherIdeaInTheSameSubtopicShowsNothing() throws {
+        var notebook = notebook(idea: "t.carry"), desk = desk()
+        let before = notebook
+        desk.ideas = ["q2": "t.round", "q3": "t.round", "q4": "t.round"]
+        #expect(notebook.question(for: notebook.entries[0], in: desk.bank, idea: { desk.ideas[$0] })?.isSamePoint == false)
+        desk.answer("q2", right: true, noon(4))
+        desk.update(&notebook, noon(4))
+        #expect(notebook == before)
+        // The subtopic decides when the question's idea isn't known, or the note's.
+        desk.ideas["q3"] = nil
+        #expect(notebook.question(for: notebook.entries[0], in: desk.bank, idea: { desk.ideas[$0] })?.question.id == "q3")
+        desk.answer("q3", right: true, noon(5))
+        desk.update(&notebook, noon(5))
+        #expect(notebook.entry("n")?.state == .sortedOut)
+        notebook = self.notebook()
+        desk.update(&notebook, noon(5))
+        #expect(notebook.entry("n")?.sortedOut == noon(4))
     }
 
     @Test func aTopicAloneIsPracticeAndNeverCrossesItOff() throws {
