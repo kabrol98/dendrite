@@ -13,7 +13,8 @@ extension WhatsNew {
     static let released = [drillsAndChecks, weekAndPassages, examScores, scoreReports, tutorMemory, notebook]
 
     /// Changes to what the tour covers. They are news only to someone who knew it before.
-    private static let changes: Set<String> = ["questions", "weak-first", "more-passages", "notebook-moved"]
+    private static let changes: Set<String> = ["questions", "weak-first", "more-passages", movedID]
+    static let movedID = "notebook-moved"
     /// What to show someone new.
     var forNew: [TourFeature] { items.filter { !Self.changes.contains($0.id) } }
 
@@ -50,7 +51,8 @@ extension WhatsNew {
     ])
 
     static let notebook = WhatsNew(id: "notebook", items: [
-        TourFeature(id: "notebook-moved", title: "The notebook is in Progress now", text: "It’s the first card there, and topics to work on are part of it. It also lists facts you keep forgetting, low areas on a score report and how you take exams.", icon: "bookmark", place: .tab(.progress)),
+        TourFeature(id: movedID, title: "The notebook is in Progress now", text: "It moved from the Tutor page, and it’s the first card in Progress.", icon: "bookmark", place: .tab(.progress)),
+        TourFeature(id: "notebook-notices", title: "What to work on, in one place", text: "The notebook also lists topics to work on, facts you keep forgetting, low areas on a score report and how you take exams. Open a note for a way to work on it.", icon: "list.bullet", place: .tab(.progress)),
         TourFeature(id: "notebook-guesses", title: "Maybe notes", text: "When you miss the same idea more than once, the notebook guesses what you mix up. Say yes to keep a guess, or Not me to drop it.", icon: "questionmark.bubble", place: .tab(.progress)),
     ])
 }
@@ -64,6 +66,8 @@ struct WhatsNewRecord: Codable, Equatable {
     /// Set on a new install, so that what it came with is shown after the tour, which leaves most of it out. Missing in what
     /// earlier versions saved, and taken out by a restore.
     var isNew: Bool?
+    /// Changes she never saw the old way of, by the item. Profile leaves them out too.
+    var passedBy: Set<String>?
 }
 
 /// Which sets Today still offers, once the tour is out of the way: those she hasn't opened or closed that an update added, or that
@@ -89,13 +93,20 @@ final class WhatsNewModel {
     }
 
     /// Everything, for Profile. The newest comes first.
-    var all: [TourFeature] { sets.reversed().flatMap(\.items) }
+    var all: [TourFeature] { sets.reversed().flatMap(\.items).filter { !isPassedBy($0) } }
+
+    /// The notebook moved only for someone who has seen the notes on it from before the move. Coming from an older version, she finds
+    /// both sets at once, and the notebook has always been where it is.
+    private func isPassedBy(_ item: TourFeature) -> Bool {
+        guard item.id == WhatsNew.movedID, let record else { return false }
+        return record.passedBy?.contains(item.id) == true || !record.seen.contains(WhatsNew.tutorMemory.id)
+    }
     /// What Today's card opens, all on one page.
     var unseen: [TourFeature] {
         guard let record else { return [] }
         return sets.reversed().filter { !record.seen.contains($0.id) }.flatMap { set in
             !record.installed.contains(set.id) ? set.items : record.isNew == true ? set.forNew : []
-        }
+        }.filter { !isPassedBy($0) }
     }
     /// She never saw the app without some of them, so they aren't called an update.
     var isForNew: Bool { record.map { record in record.isNew == true && sets.contains { record.installed.contains($0.id) && !record.seen.contains($0.id) } } ?? false }
@@ -106,7 +117,12 @@ final class WhatsNewModel {
     /// Opening the notes or closing the card. Also for what the app came with, or an older backup would offer it after a restore.
     func markSeen() {
         let ids = sets.map(\.id)
-        if let record, !record.seen.isSuperset(of: ids) { save { $0.seen.formUnion(ids) } }
+        guard let record, !record.seen.isSuperset(of: ids) else { return }
+        let passed = Set(sets.flatMap(\.items).filter(isPassedBy).map(\.id))
+        save {
+            if !passed.isEmpty { $0.passedBy = ($0.passedBy ?? []).union(passed) }
+            $0.seen.formUnion(ids)
+        }
     }
 
     /// The notebook's tour, for someone who knew the app before it. Everything else she hasn't seen is its last step.
