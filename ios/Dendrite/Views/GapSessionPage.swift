@@ -689,9 +689,9 @@ private struct GapEnd: View {
         let notebook = gaps.notebook
         if let entry = notebook.confirmed(in: session.place.id) {
             VStack(alignment: .leading, spacing: 10) {
-                Label("Noted in the notebook", systemImage: "bookmark").font(.body.weight(.semibold)).accessibilityAddTraits(.isHeader)
+                Label("Noted in \(notebook.title)", systemImage: "bookmark").font(.body.weight(.semibold)).accessibilityAddTraits(.isHeader)
                 StudyText(entry.sentence)
-                Button("See your notes") { navigation.openNotebook() }.buttonStyle(.quiet)
+                Button("Open notebook") { navigation.openNotebook(entry.id) }.buttonStyle(.quiet)
             }
             .fixedSize(horizontal: false, vertical: true).card().accessibilityElement(children: .contain).accessibilityIdentifier("gap-noted")
         } else if session.place.isGuessWrong, !session.material.missed.isEmpty, !notebook.isUnreadable, notebook.notebook.entry(about: session.first.id) == nil {

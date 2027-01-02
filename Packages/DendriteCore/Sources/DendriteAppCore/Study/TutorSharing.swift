@@ -21,7 +21,7 @@ public final class TutorSharing {
     }
 
     public static let key = "tutor.sharing"
-    public nonisolated static let version = 1
+    public nonisolated static let version = 2
     private let study: StudyModel
     private let practice: PracticeModel
     private let service: any TutorService
@@ -70,7 +70,7 @@ public final class TutorSharing {
     public func memory(on topic: String?) -> TutorMemory? {
         guard study.generation == generation else { return nil }
         let last = TutorOutlook.lastTopic(study, practice).map { (topic: practice.name(of: $0.id), at: $0.at) }
-        let memory = TutorMemory(notebook: gaps.notebook.current, labels: gaps.labels, last: last, on: topic, at: study.now(), name: practice.name)
+        let memory = TutorMemory(notebook: gaps.notebook.current, guesses: gaps.notebook.guesses.map { .init(mix_up: $0.sentence, topic: $0.about) }, labels: gaps.labels, last: last, on: topic, at: study.now(), name: practice.name)
         return memory.isEmpty ? nil : memory
     }
 }
@@ -80,14 +80,15 @@ public final class TutorSharing {
 public enum TutorSharingWords {
     public static let title = "What your tutor gets"
     public static let intro = "Your tutor can help more if it knows where you are. If you agree, Dendrite sends this to ChatGPT, along with what you write."
-    public static let memory = "Your open mix-ups and those sorted out lately, each with its topic and day. How your topics are going, by name, and what you last worked on."
-    public static let rows: [(title: String, detail: String)] = [
-        ("What your tutor remembers", memory),
+    public static let memory = "Your open mix-ups and those sorted out lately, each with its topic and day, and up to three guesses you haven’t said yes to, marked as guesses. How your topics are going, by name, and what you last worked on. Notes you wrote or changed go in your own words, so anything you put in one is sent too."
+    /// `notebook` is its name.
+    public static func rows(_ notebook: String) -> [(title: String, detail: String)] { [
+        ("From \(notebook)", memory),
         ("What you ask about", "The topic or lesson, or the question with your answer and its explanation. In the two lessons with a chat, also up to three notes on what you studied."),
         ("What you missed, when you work on a gap", "The questions and cards you missed on that topic, your answers, why you missed it on practice exams, and Dendrite’s own notes on it."),
         ("Your conversation", "What you and your tutor write, screenshots you attach, and your tutor’s style."),
-    ]
-    public static let never = "exam scores and score reports, exam names, dates and notes, drawings, or your tutor’s name. Checking a drawing asks you separately."
+    ] }
+    public static let never = "other notes the app makes, such as from a score report or a practice exam, exam scores and score reports, exam names, dates and notes, drawings, or your tutor’s name, unless you write them in a note or a message yourself. Checking a drawing asks you separately."
     public static let when = "It goes to OpenAI through your ChatGPT plan, and only when you use your tutor. You agree once. That holds until you turn it off in Profile, disconnect ChatGPT or sign in again. If you change or delete a note, the next message has it that way."
     public static let without = "Without this, you can still chat, and your notes stay on this iPad. Working on a gap then goes on without your tutor."
 }

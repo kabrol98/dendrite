@@ -46,6 +46,7 @@ struct RootView: View {
             }
         }
         .onAppear { if timed.screen != .running, !isLocked { models.showUpdate() } }
+        .onChange(of: study.preferences.tutorName, initial: true) { navigation.notebookTitle = models.gaps.notebook.title }
         // Opening a screen from the tour, or from a sheet over it, makes way for that screen.
         .onChange(of: navigation.moves) {
             tour.stepAside()
@@ -283,7 +284,7 @@ struct RootView: View {
         case .gapStart(let id): GapStartPage(gaps: models.gaps, guided: models.guided, account: account, topicID: id).id(id)
         case .gap: if let session = models.gaps.session { GapSessionPage(study: study, gaps: models.gaps, guided: models.guided, account: account, session: session).id(session.place.id) }
         case .gapCheck(let id): GapCheckPage(gaps: models.gaps, topicID: id).id(id)
-        case .notebook: NotebookPage(notebook: models.gaps.notebook)
+        case .notebook: NotebookPage(ways: models.ways)
         case .comeback(let id): ComebackPage(gaps: models.gaps, entryID: id).id(id)
         }
     }
@@ -296,7 +297,7 @@ struct RootView: View {
             catalog: models.catalog, guided: models.guided, lessons: models.lessons, gaps: models.gaps,
             outlook: TutorOutlook(study: study, exams: exams, practice: practice, plan: models.plan, openWork: models.openWork, week: models.week, guided: models.guided, gaps: models.gaps), account: account)
         case .recall: RecallHome(study: study, plan: models.plan, review: models.review, session: models.session, catalog: models.catalog)
-        case .progress: ProgressScreen(study: study, plan: models.plan, sessions: practice, strengths: models.strengths, gaps: models.gaps, guided: models.guided, exams: exams, timed: timed)
+        case .progress: ProgressScreen(study: study, plan: models.plan, sessions: practice, strengths: models.strengths, ways: models.ways, exams: exams, timed: timed)
         }
     }
 }

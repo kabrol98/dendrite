@@ -148,23 +148,6 @@ import UIKit
         WeekModel(study: study, exams: models.exams, sessions: models.practice, recall: models.plan, guided: models.guided, session: models.session, gaps: gaps)
     }
 
-    /// Ideas for the demo's sums, by whether the number is odd, and one for every card.
-    private func ideas(_ study: StudyModel) throws -> [StudyIdeas] {
-        let library = try #require(study.factCards), questions = try #require(study.starter).questions
-        let parents = Dictionary(uniqueKeysWithValues: library.syllabus.topics.map { ($0.id, $0) })
-        func broad(_ id: String) -> String { parents[id]?.parentID.map(broad) ?? id }
-        func isHere(_ id: String) -> Bool { parents[broad(id)]?.categoryID == "1A" }
-        let tagged = questions.filter { isHere($0.topicID) }, cards = library.cards.filter { isHere($0.topicID) }
-        let topics = Set(tagged.map(\.topicID) + cards.map { broad($0.topicID) })
-        let file: [String: Any] = [
-            "schema_version": 1, "category": "1A",
-            "topics": Dictionary(uniqueKeysWithValues: topics.map { ($0, ["odd", "even", "other"].map { ["id": $0, "name": "The \($0) idea", "mix_up": "Made-up \($0) mix-up."] }) }),
-            "questions": Dictionary(uniqueKeysWithValues: tagged.map { ($0.id, "\($0.topicID).\(Int($0.id.split(separator: "_").last!)!.isMultiple(of: 2) ? "even" : "odd")") }),
-            "cards": Dictionary(uniqueKeysWithValues: cards.map { ($0.id, "\(broad($0.topicID)).other") }),
-        ]
-        return [try StudyIdeas(library: library, questions: questions, files: [MockProvider.json(file)])]
-    }
-
     private enum Box: CaseIterable { case guess, instead, answer, side }
 
     // MARK: On screen

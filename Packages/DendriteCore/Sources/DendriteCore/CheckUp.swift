@@ -45,6 +45,21 @@ public enum CheckUp {
         return chosen
     }
 
+    /// One question on each topic without a label in a foundational concept, to find out which of them need work. The categories take
+    /// turns, and topics closest to a label go first.
+    public static func questions(in area: Int, _ strengths: TopicStrengths, _ bank: QuestionBank, at now: StudyMoment) -> [BankQuestion] {
+        var found = Dictionary(bank.reviews(at: now).filter { $0.isDue && $0.question.passageID == nil }.map { ($0.question.topicID, $0.question) }) { first, _ in first }
+        found.merge(Dictionary(bank.unused.map { ($0.topicID, $0) }) { first, _ in first }) { $1 }
+        let topics = strengths.standings.enumerated().filter { _, standing in standing.strength == .notEnough && found[standing.id] != nil && ReportAreas.number(standing.topic.categoryID) == area }
+            .sorted { (-$0.element.answers.total, $0.offset) < (-$1.element.answers.total, $1.offset) }.map(\.element)
+        var turns: [String: Int] = [:]
+        let inTurn = topics.map { topic in
+            defer { turns[topic.topic.categoryID, default: 0] += 1 }
+            return (topic: topic, turn: turns[topic.topic.categoryID] ?? 0)
+        }
+        return inTurn.enumerated().sorted { ($0.element.turn, $0.offset) < ($1.element.turn, $1.offset) }.prefix(length).compactMap { found[$0.element.topic.id] }
+    }
+
     /// The first area from a report with a topic to ask about. `questions` always includes one of its topics.
     public static func area(_ areas: ReportAreas, _ strengths: TopicStrengths, _ bank: QuestionBank, at now: StudyMoment) -> ReportAreas.Area? {
         guard !areas.weakest.isEmpty else { return nil }

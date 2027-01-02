@@ -44,8 +44,8 @@ public final class GapModel {
 
     private let study: StudyModel
     private let practice: PracticeModel
-    private let strengths: TopicStrengthModel
-    private let guided: GuidedLessonShelf
+    public let strengths: TopicStrengthModel
+    public let guided: GuidedLessonShelf
     private let service: any TutorService
     private let generation: Int
     /// The unfinished one. At most one topic at a time.
@@ -136,7 +136,11 @@ public final class GapModel {
     public nonisolated static func bundled(_ library: CardLibrary, _ questions: [BankQuestion]) -> [StudyIdeas] {
         let files = CurriculumResources.urls(in: "ideas")
         return files.compactMap { file in
-            (try? Data(contentsOf: file)).flatMap { try? StudyIdeas(library: library, questions: questions, files: [$0]) }
+            guard var data = try? Data(contentsOf: file) else { return nil }
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-demo"), let demo = DemoIdeas.file(data, questions) { data = demo }
+            #endif
+            return try? StudyIdeas(library: library, questions: questions, files: [data])
         }
     }
 
@@ -303,13 +307,13 @@ public enum GapDisclosure {
     public static let when = "It goes to OpenAI through your ChatGPT plan. The first time, your tutor starts only after you agree to what it gets."
     public static let agreed = "It goes to OpenAI through your ChatGPT plan, as you agreed. You can turn that off in Profile."
 
-    public static func rows(_ material: GapMaterial) -> [(title: String, detail: String)] {
+    public static func rows(_ material: GapMaterial, _ notebook: String = "Your tutor’s notebook") -> [(title: String, detail: String)] {
         [
             ("The topic", material.topic),
             ("What you missed on it", "\(material.count), with the answers you gave"),
             material.examReasons.isEmpty ? nil : ("Why you missed it on a practice exam", material.examReasons.map { "“\($0)”" }.joined(separator: ", ")),
             ("Dendrite’s own notes on this topic", material.lesson == nil ? "The checked answers and explanations" : "The checked lesson, answers and explanations"),
-            ("What your tutor remembers", TutorSharingWords.memory),
+            ("From \(notebook)", TutorSharingWords.memory),
             ("This conversation", "What you type here, and the style you chose for your tutor"),
         ].compactMap { $0 }
     }

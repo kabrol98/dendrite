@@ -22,8 +22,7 @@ struct GapStartPage: View {
     var body: some View {
         let standing = gaps.standing(topicID)
         Page {
-            VStack(alignment: .leading, spacing: 12) {
-                BackButton()
+            BackRow { VStack(alignment: .leading, spacing: 12) {
                 Text(standing?.topic.name ?? "").font(.display(40, relativeTo: .largeTitle)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
                 if let offer = gaps.offer(on: topicID) {
                     Flow {
@@ -31,7 +30,7 @@ struct GapStartPage: View {
                         Text(offer.evidence).foregroundStyle(Color.quiet).fixedSize(horizontal: false, vertical: true)
                     }
                 }
-            }
+            } }
             if let material {
                 Columns {
                     plan(material)
@@ -154,11 +153,12 @@ struct GapShared: View {
     /// A study session is open, and it can ask one of these.
     var isBlocked = false
     let showAll: () -> Void
+    @Environment(Navigation.self) private var navigation
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("What ChatGPT will see").font(.display(25)).accessibilityAddTraits(.isHeader)
-            ForEach(GapDisclosure.rows(material), id: \.title) { row in
+            ForEach(GapDisclosure.rows(material, navigation.notebookTitle), id: \.title) { row in
                 VStack(alignment: .leading, spacing: 2) {
                     Text(row.title).font(.subheadline.weight(.semibold))
                     Text(row.detail).font(.subheadline).foregroundStyle(Color.quiet)
@@ -185,6 +185,7 @@ struct GapSharedSheet: View {
     private var request: ChatPrompt { shown.request }
     @Environment(\.dismiss) private var dismiss
 
+    @Environment(Navigation.self) private var navigation: Navigation?
     var body: some View {
         NavigationStack {
             Page {
@@ -220,7 +221,7 @@ struct GapSharedSheet: View {
                     }
                     .fixedSize(horizontal: false, vertical: true).card()
                 }
-                if let memory = shown.memory { TutorMemoryCard(memory: memory) }
+                if let memory = shown.memory { TutorMemoryCard(memory: memory, notebook: navigation?.notebookTitle ?? "your tutor’s notebook") }
                 VStack(alignment: .leading, spacing: 10) {
                     Text("The first request, word for word").eyebrow()
                     Text(verbatim: Self.exact(request)).font(.footnote.monospaced()).textSelection(.enabled).accessibilityIdentifier("exact-request")

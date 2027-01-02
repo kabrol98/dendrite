@@ -264,6 +264,10 @@ public final class WeekModel {
     /// The tutor's note that comes back today, if the day has a minute for it.
     public var note: NotebookModel.Today? { plan?.days.first?.note == nil ? nil : gaps.notebook.today }
 
+    /// Otherwise a note the app made itself, which asks for a word or a minute.
+    public var suggestion: NotebookModel.Suggestion? { plan?.days.first?.note == nil || note != nil ? nil : gaps.notebook.suggestion }
+    public var hasNote: Bool { note != nil || suggestion != nil }
+
     public struct Row: Identifiable {
         public let item: WeekItem
         public let title: String
@@ -496,6 +500,14 @@ public final class WeekModel {
                 goal: goals.first { if case .aminoAcids(let goal) = $0.place { goal.recall == exercise } else { false } }?.open ?? []))
         }
         if session.isPaused { navigation.openSession(id) } else { navigation.openTopic(id, exercise) }
+    }
+
+    /// Exactly these cards, from a note.
+    public func openCards(_ ids: [String], on topicID: String, _ navigation: Navigation) {
+        guard study.generation == generation, !returnsToSection(navigation) else { return }
+        session.refresh()
+        if !(session.isPaused && session.round.topicID == topicID && Set(session.round.cards) == Set(ids)) { session.start(topicID: topicID, cards: ids.compactMap { study.schedule?.card($0) }) }
+        if session.isPaused { navigation.openSession(topicID) } else { navigation.openTopic(topicID) }
     }
 
     // MARK: Skipping and swapping

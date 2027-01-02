@@ -42,17 +42,17 @@ import UIKit
 
     // MARK: On screen
 
-    /// Progress draws the card, and a topic to work on makes it taller.
-    @Test func progressShowsTheTopics() throws {
+    /// Progress draws both cards, and a topic to work on makes the notebook's taller.
+    @Test func progressShowsTheTopics() async throws {
         let models = try launch(cards: true).models
-        func height(_ strengths: TopicStrengthModel?) -> CGFloat {
-            let screen = VStack { if let strengths { TopicStrengthCard(model: strengths, gaps: models.gaps, guided: models.guided) } }.fixedSize(horizontal: false, vertical: true).environment(Navigation())
-            return UIHostingController(rootView: screen).sizeThatFits(in: CGSize(width: 700, height: 10_000)).height
+        await models.gaps.notebook.update()
+        func height(_ view: some View) -> CGFloat {
+            UIHostingController(rootView: view.fixedSize(horizontal: false, vertical: true).environment(Navigation())).sizeThatFits(in: CGSize(width: 700, height: 10_000)).height
         }
-        let empty = height(models.strengths)
-        #expect(empty > 200)
+        let empty = height(NotebookCard(ways: models.ways))
+        #expect(height(TopicStrengthCard(model: models.strengths)) > 200)
         try session(models, "enzymes", [false, false, false, false, false])
-        #expect(height(models.strengths) > empty + 46)
+        #expect(height(NotebookCard(ways: models.ways)) > empty + 46 && height(TopicStrengthCard(model: models.strengths)) > 200)
     }
 
     @Test func theFullListSaysWhyPracticeIsOff() throws {

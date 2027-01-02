@@ -18,10 +18,11 @@ struct LessonPage: View {
     var body: some View {
         ScrollViewReader { scroll in
             Page {
-                BackButton()
-                ViewThatFits(in: .horizontal) {
-                    HStack { title; Spacer(); controls.fixedSize(horizontal: true, vertical: false) }
-                    VStack(alignment: .leading, spacing: 12) { title; controls }
+                BackRow {
+                    ViewThatFits(in: .horizontal) {
+                        HStack { title; Spacer(); controls.fixedSize(horizontal: true, vertical: false) }
+                        VStack(alignment: .leading, spacing: 12) { title; controls }
+                    }
                 }
                 Columns(ratio: 1.3) { lesson.ignoresTapsAtFirst(tutor.progress).keys(tutor.questionKeys, shown: tutor.progress.answers) } trailing: { scratchpad }
                 Conversation(study: study, account: account, tutor: tutor, connect: { navigation.sheet = .profile }) { withAnimation { scroll.scrollTo(Conversation.composerID, anchor: .bottom) } }

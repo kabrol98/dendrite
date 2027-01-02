@@ -43,7 +43,25 @@ public final class Navigation {
         /// Work on her gaps in one topic: before it starts, the open session, and a few questions to see whether there is a gap.
         case gapStart(String), gap, gapCheck(String)
         /// What the tutor remembers, and the question for one of those notes.
-        case notebook, comeback(String)
+        /// `notebook` opens at a note, if it names one.
+        case notebook(String? = nil), comeback(String)
+    }
+
+    public struct NotebookPlace: Equatable {
+        /// `nil` for all notes.
+        public var section: NotebookSection?
+        /// The open note.
+        public var noteID: String?
+        public var showsMore = false
+        /// Notes whose other ways are open.
+        public var othersShown: Set<String> = []
+        /// It opens at the top, unless it was opened for a note or she is on her way back to one.
+        public var isAtNote = false
+
+        public mutating func arrive(at noteID: String?) {
+            isAtNote = noteID != nil
+            if let noteID { (self.noteID, section) = (noteID, nil) }
+        }
     }
 
     private struct Place { let tab: Destination; var screen: Screen? }
@@ -67,6 +85,10 @@ public final class Navigation {
     public var recallSearch = ""
     public var tutorSearch = ""
     public var sheet: Sheet?
+    /// How she left the notebook, kept while the app is open.
+    public var notebook = NotebookPlace()
+    /// With the name she gave the tutor.
+    public var notebookTitle = "Your tutor’s notebook"
     /// The search field takes the cursor, and turns this off.
     public var wantsSearch = false
 
@@ -94,7 +116,7 @@ public final class Navigation {
         case .timed: "Timed section"
         case .week: "Your week"
         case .connections: "Topic connections"
-        case .notebook: "Notebook"
+        case .notebook: notebookTitle
         case .lesson(let lesson): lesson.title
         case .topic, .tutorTopic, .review, .session, .guidedLesson, .gapStart, .gap, .gapCheck, .comeback: "Back"
         }
@@ -138,8 +160,12 @@ public final class Navigation {
         open(session.place.step == .lesson ? lesson.map { .guidedLesson($0.id) } ?? .gap : .gap, in: .tutor)
     }
 
-    public func openNotebook() { open(.notebook, in: .tutor) }
-    public func openComeback(_ entryID: String) { open(.comeback(entryID), in: .tutor) }
+    /// It is part of Progress. From the question for a note that was opened there, it leads back instead of opening a second one.
+    public func openNotebook(_ noteID: String? = nil) {
+        if case .comeback = screen, places.count > 1, case .notebook = places[places.count - 2].screen { back() } else { open(.notebook(noteID), in: .progress) }
+        notebook.arrive(at: noteID)
+    }
+    public func openComeback(_ entryID: String) { open(.comeback(entryID), in: destination) }
 
     /// Where unfinished work goes on.
     public func resume(_ work: OpenWork, gaps: GapModel, guided: GuidedLessonShelf) {

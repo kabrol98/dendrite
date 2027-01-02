@@ -153,14 +153,6 @@ public extension TopicStrength {
     }
 }
 
-public extension TopicStrengthModel.Overview {
-    var emptyNote: String {
-        if waiting > 0 { return "\(waiting) \(waiting == 1 ? "topic" : "topics") to work on, with nothing to practice right now. See all topics for details." }
-        if labeled.isEmpty { return "Nothing yet. A topic gets a label after \(TopicStrengths.minimumAnswers) answers without help." }
-        return "Nothing stands out right now."
-    }
-}
-
 public extension ExamScores {
     /// Everything a section's chart shows, for VoiceOver.
     func spoken(_ section: ExamSection) -> String {

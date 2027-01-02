@@ -66,7 +66,7 @@ public struct ReportAreas: Hashable, Sendable {
     }
 
     /// The foundational concept of a category, such as 10 for "10A".
-    static func number(_ categoryID: String) -> Int? { Int(categoryID.prefix { $0.isNumber }) }
+    public static func number(_ categoryID: String) -> Int? { Int(categoryID.prefix { $0.isNumber }) }
 
     /// How early a category's topics come, from 0, or `nil` when no report points at it.
     func rank(_ categoryID: String) -> Int? { Self.number(categoryID).flatMap { number in weakest.firstIndex { $0.number == number } } }

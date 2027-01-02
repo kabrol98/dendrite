@@ -65,8 +65,7 @@ private struct PracticeChooser: View {
         Page {
             // The keyboard leaves little room in landscape, so while typing the results come right below the search.
             if !isSearching {
-                BackButton()
-                Title("Study session")
+                BackRow { Title("Study session") }
                 QuestionNotice(model: model)
                 TopUpNote(model: topUps)
                 if let passages, passages.hasPassages {

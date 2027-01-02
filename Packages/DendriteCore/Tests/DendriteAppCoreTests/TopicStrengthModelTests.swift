@@ -68,7 +68,6 @@ import Testing
         let overview = try #require(try launch().models.strengths.overview)
         #expect(overview.toWorkOn.isEmpty && overview.labeled.isEmpty && overview.covered == Tally(correct: 0, total: 140))
         #expect(overview.unlabeled.flatMap(\.rows).count == 140 && overview.sessionQuestions.total == 0)
-        #expect(overview.emptyNote.contains("after 5 answers"))
     }
 
     @Test func sessionAnswersCountInProgressAndSurviveARelaunch() throws {

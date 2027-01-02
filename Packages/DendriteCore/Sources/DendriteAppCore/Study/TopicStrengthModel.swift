@@ -78,12 +78,12 @@ public final class TopicStrengthModel {
 
     private let study: StudyModel
     private let sessions: PracticeModel
-    private let exams: ExamPlanModel
+    public let exams: ExamPlanModel
     public private(set) var notice: Notice?
     /// The day each topic's suggestion was last dismissed, as `yyyy-MM-dd`.
     private var dismissed: [String: String]
     private static let dismissedKey = "topics.rewatchDismissed"
-    @ObservationIgnored private lazy var syllabus = study.starter?.syllabus ?? study.factCards?.syllabus ?? CardLibrary.bundledSyllabus()
+    @ObservationIgnored public private(set) lazy var syllabus = study.starter?.syllabus ?? study.factCards?.syllabus ?? CardLibrary.bundledSyllabus()
 
     public init(study: StudyModel, sessions: PracticeModel, exams: ExamPlanModel) {
         (self.study, self.sessions, self.exams) = (study, sessions, exams)

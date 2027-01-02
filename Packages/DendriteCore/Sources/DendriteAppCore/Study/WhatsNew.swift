@@ -15,10 +15,11 @@ public struct WhatsNew: Identifiable, Equatable, Sendable {
 
 extension WhatsNew {
     /// The sets that are shown, oldest first. To show the next one, add it at the end.
-    public static let released = [drillsAndChecks, weekAndPassages, examScores, scoreReports, tutorMemory]
+    public static let released = [drillsAndChecks, weekAndPassages, examScores, scoreReports, tutorMemory, notebook]
 
     /// Changes to what the tour covers. They are news only to someone who knew it before.
-    private static let changes: Set<String> = ["questions", "weak-first", "more-passages"]
+    private static let changes: Set<String> = ["questions", "weak-first", "more-passages", movedID]
+    public static let movedID = "notebook-moved"
     /// What to show someone new.
     public var forNew: [TourFeature] { items.filter { !Self.changes.contains($0.id) } }
 
@@ -50,8 +51,14 @@ extension WhatsNew {
     ])
 
     public static let tutorMemory = WhatsNew(id: "tutor-memory", items: [
-        TourFeature(id: "tutor-memory", title: "Your tutor’s notebook", text: "When your tutor guesses a mix-up and you say yes, it’s noted on the Tutor page, and a new question comes back to it after a few days. You can change or delete a note, or write your own.", icon: "bookmark", place: .tab(.tutor)),
+        TourFeature(id: "tutor-memory", title: TourFeature.notebookName, text: "When your tutor guesses a mix-up and you say yes, it’s noted in Progress, and a new question comes back to it after a few days. You can change or delete a note, or write your own.", icon: "bookmark", place: .tab(.progress)),
         TourFeature(id: "tutor-knows", title: "A tutor that knows where you are", text: "With ChatGPT connected, your tutor can use your notes and how your topics are going, in chats and when you work on a topic. It asks you once, and you can turn it off in Profile.", icon: "text.bubble", place: .tab(.tutor)),
+    ])
+
+    public static let notebook = WhatsNew(id: "notebook", items: [
+        TourFeature(id: movedID, title: "The notebook is in Progress now", text: "It moved from the Tutor page, and it’s the first card in Progress.", icon: "bookmark", place: .tab(.progress)),
+        TourFeature(id: "notebook-notices", title: "What to work on, in one place", text: "The notebook also lists topics to work on, facts you keep forgetting, low areas on a score report and how you take exams. Open a note for a way to work on it.", icon: "list.bullet", place: .tab(.progress)),
+        TourFeature(id: "notebook-guesses", title: "Maybe notes", text: "When you miss the same idea more than once, the notebook guesses what you mix up. Say yes to keep a guess, or Not me to drop it.", icon: "questionmark.bubble", place: .tab(.progress)),
     ])
 }
 
@@ -64,11 +71,14 @@ public struct WhatsNewRecord: Codable, Equatable {
     /// Set on a new install, so that what it came with is shown after the tour, which leaves most of it out. Missing in what
     /// earlier versions saved, and taken out by a restore.
     public var isNew: Bool?
+    /// Changes she never saw the old way of, by the item. Profile leaves them out too.
+    public var passedBy: Set<String>?
 
-    public init(seen: Set<String> = [], installed: Set<String> = [], isNew: Bool? = nil) {
+    public init(seen: Set<String> = [], installed: Set<String> = [], isNew: Bool? = nil, passedBy: Set<String>? = nil) {
         self.seen = seen
         self.installed = installed
         self.isNew = isNew
+        self.passedBy = passedBy
     }
 }
 
@@ -95,13 +105,20 @@ public final class WhatsNewModel {
     }
 
     /// Everything, for Profile. The newest comes first.
-    public var all: [TourFeature] { sets.reversed().flatMap(\.items) }
+    public var all: [TourFeature] { sets.reversed().flatMap(\.items).filter { !isPassedBy($0) } }
+
+    /// The notebook moved only for someone who has seen the notes on it from before the move. Coming from an older version, she finds
+    /// both sets at once, and the notebook has always been where it is.
+    private func isPassedBy(_ item: TourFeature) -> Bool {
+        guard item.id == WhatsNew.movedID, let record else { return false }
+        return record.passedBy?.contains(item.id) == true || !record.seen.contains(WhatsNew.tutorMemory.id)
+    }
     /// What Today's card opens, all on one page.
     public var unseen: [TourFeature] {
         guard let record else { return [] }
         return sets.reversed().filter { !record.seen.contains($0.id) }.flatMap { set in
             !record.installed.contains(set.id) ? set.items : record.isNew == true ? set.forNew : []
-        }
+        }.filter { !isPassedBy($0) }
     }
     /// She never saw the app without some of them, so they aren't called an update.
     public var isForNew: Bool { record.map { record in record.isNew == true && sets.contains { record.installed.contains($0.id) && !record.seen.contains($0.id) } } ?? false }
@@ -112,7 +129,12 @@ public final class WhatsNewModel {
     /// Opening the notes or closing the card. Also for what the app came with, or an older backup would offer it after a restore.
     public func markSeen() {
         let ids = sets.map(\.id)
-        if let record, !record.seen.isSuperset(of: ids) { save { $0.seen.formUnion(ids) } }
+        guard let record, !record.seen.isSuperset(of: ids) else { return }
+        let passed = Set(sets.flatMap(\.items).filter(isPassedBy).map(\.id))
+        save {
+            if !passed.isEmpty { $0.passedBy = ($0.passedBy ?? []).union(passed) }
+            $0.seen.formUnion(ids)
+        }
     }
 
     /// The notebook's tour, for someone who knew the app before it. Everything else she hasn't seen is its last step.

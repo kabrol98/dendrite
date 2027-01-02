@@ -18,7 +18,7 @@ struct TutorSharingPage: View {
             if isExactFirst { exact }
             VStack(alignment: .leading, spacing: 16) {
                 Text(TutorSharingWords.intro).fixedSize(horizontal: false, vertical: true)
-                ForEach(TutorSharingWords.rows, id: \.title) { row in
+                ForEach(TutorSharingWords.rows(gaps.notebook.title), id: \.title) { row in
                     VStack(alignment: .leading, spacing: 2) {
                         Text(row.title).font(.body.weight(.semibold))
                         Text(row.detail).font(.subheadline).foregroundStyle(Color.quiet)
@@ -54,7 +54,7 @@ struct TutorSharingPage: View {
     /// As it is now, in words and then as it goes out.
     @ViewBuilder private var exact: some View {
         let memory = gaps.sharing.memory(on: chat?.subject)
-        if let memory { TutorMemoryCard(memory: memory) } else { Text("There is nothing to remember yet.").card() }
+        if let memory { TutorMemoryCard(memory: memory, notebook: gaps.notebook.title) } else { Text("There is nothing to remember yet.").card() }
         if let chat, chat.isSharing { verbatim("With your next message, word for word", chat.instructions) } else if let memory { verbatim("The same, word for word", memory.background) }
     }
 
@@ -90,12 +90,20 @@ struct TutorSharingSheet: View {
 /// What the tutor remembers, in words.
 struct TutorMemoryCard: View {
     let memory: TutorMemory
+    /// Its name.
+    let notebook: String
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("What your tutor remembers").eyebrow()
+            Text(verbatim: "From \(notebook)").eyebrow()
             notes("Open mix-ups", memory.open_mix_ups)
             notes("Sorted out lately", memory.sorted_out_lately)
+            if let guesses = memory.unconfirmed_mix_ups {
+                Text("Guesses you haven’t said yes to").font(.body.weight(.semibold))
+                ForEach(Array(guesses.enumerated()), id: \.offset) { _, guess in
+                    VStack(alignment: .leading, spacing: 2) { StudyText(guess.mix_up); Text(verbatim: guess.topic).font(.subheadline).foregroundStyle(Color.quiet) }.accessibilityElement(children: .combine)
+                }
+            }
             ForEach(Array(topics.enumerated()), id: \.offset) { _, line in Text("\(Text(line.0 + ":").bold()) \(line.1)").font(.subheadline) }
         }
         .fixedSize(horizontal: false, vertical: true).card()

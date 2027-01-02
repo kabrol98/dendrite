@@ -30,6 +30,7 @@ import Foundation
     public lazy var scorePrompt = ExamScorePrompt(study: study, exams: exams)
     public lazy var strengths = TopicStrengthModel(study: study, sessions: practice, exams: exams)
     public lazy var week = WeekModel(study: study, exams: exams, sessions: practice, recall: plan, guided: guided, session: session, gaps: gaps)
+    public var ways: NotebookWays { NotebookWays(gaps: gaps, week: week, passages: passages, timed: timed, lessons: lessons) }
     public lazy var tour = TourModel(study: study) { [unowned self] in hasStudied }
     public lazy var whatsNew = WhatsNewModel(study: study, tour: tour)
     /// Starts an update's own tour. Once, as the app opens.

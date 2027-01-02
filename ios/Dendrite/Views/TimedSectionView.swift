@@ -491,7 +491,7 @@ private struct TimedReview: View {
             PassageBar {
                 ViewThatFits(in: .horizontal) {
                     HStack(spacing: 14) { back; title.fixedSize(); Spacer(minLength: 0); step("Previous", "chevron.left", -1); step("Next", "chevron.right", 1) }
-                    VStack(alignment: .leading, spacing: 8) { back; title; Flow { step("Previous", "chevron.left", -1); step("Next", "chevron.right", 1) } }
+                    VStack(alignment: .leading, spacing: 8) { HStack(spacing: 14) { back; title }; Flow { step("Previous", "chevron.left", -1); step("Next", "chevron.right", 1) } }
                 }
             }
             if let passage = item.passage {
@@ -503,7 +503,7 @@ private struct TimedReview: View {
         .keys(keys, shown: item.id)
     }
 
-    private var back: some View { Button("Results", systemImage: "chevron.left") { model.review(nil) }.buttonStyle(.quiet).fixedSize().accessibilityLabel("Back to your results") }
+    private var back: some View { BackButton(label: "Back to your results") { model.review(nil) } }
     private var title: some View { Text("Question \(item.number) of \(model.items.count)").font(.display(24)).accessibilityAddTraits(.isHeader) }
 
     private func step(_ title: String, _ icon: String, _ step: Int) -> some View {

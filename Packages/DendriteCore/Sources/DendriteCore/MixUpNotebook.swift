@@ -75,13 +75,15 @@ public struct MixUpNotebook: Codable, Hashable, Sendable {
         }
         /// The next day it can come back. `nil` unless it is open.
         public func nextDay(at now: StudyMoment) -> LocalDay? { state == .open ? now.localDay.adding(days: daysAway(at: now)) : nil }
+        /// Since it was last opened.
+        public var hasTried: Bool { !recent.isEmpty }
         public func tried(onDayOf now: StudyMoment) -> Try? { tries.last { now.days(since: $0.at) == 0 } }
     }
 
     /// The one suggestion of a day. `entryID` is `nil` once she said not today.
     private struct Offer: Codable, Hashable { let at: StudyMoment; var entryID: String? }
     /// Her last yes, until the session can't take it back any more.
-    private struct Yes: Codable, Hashable { let sessionID, entryID: String; var before: Entry? }
+    fileprivate struct Yes: Codable, Hashable { let sessionID, entryID: String; var before: Entry? }
 
     public private(set) var version = currentVersion
     public private(set) var entries: [Entry] = []
@@ -169,11 +171,33 @@ public struct MixUpNotebook: Codable, Hashable, Sendable {
         if old.state != .open, entries[index].state == .open { makeRoom(for: id) }
     }
 
-    public mutating func delete(_ id: String) {
-        guard let entry = entry(id) else { return }
+    /// What `putBack` needs to undo a `delete`.
+    public struct Deleted: Hashable, Sendable {
+        public let entry: Entry
+        /// Its question or card was already kept from bringing one back.
+        fileprivate let wasDeleted: Bool
+        /// Her yes, if its session could still take it back.
+        fileprivate let yes: Yes?
+        public var sessionID: String? { yes?.sessionID }
+    }
+
+    @discardableResult
+    public mutating func delete(_ id: String) -> Deleted? {
+        guard let entry = entry(id) else { return nil }
+        let deleted = Deleted(entry: entry, wasDeleted: entry.itemID.map(deletedItemIDs.contains) ?? false, yes: yes?.entryID == id ? yes : nil)
         if let itemID = entry.itemID { deletedItemIDs.insert(itemID) }
         entries.removeAll { $0.id == id }
-        if yes?.entryID == id { yes = nil }
+        if deleted.yes != nil { yes = nil }
+        return deleted
+    }
+
+    /// Undoes `delete`, with the yes that its session can take back unless she has said another since.
+    public mutating func putBack(_ deleted: Deleted) {
+        guard entry(deleted.entry.id) == nil else { return }
+        if let itemID = deleted.entry.itemID, !deleted.wasDeleted { deletedItemIDs.remove(itemID) }
+        entries.append(deleted.entry)
+        if yes == nil { yes = deleted.yes }
+        makeRoom(for: deleted.entry.id)
     }
 
     /// Opens one that was sorted out or set aside. It comes back like a new one.
@@ -195,7 +219,7 @@ public struct MixUpNotebook: Codable, Hashable, Sendable {
     }
 
     /// One line. `nil` if nothing is left.
-    private static func clean(_ text: String) -> String? {
+    static func clean(_ text: String) -> String? {
         let text = text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
         return text.isEmpty || text.count > maximumSentence ? nil : text
     }
@@ -269,6 +293,8 @@ public struct MixUpNotebook: Codable, Hashable, Sendable {
         return entry.tried(onDayOf: now) != nil || entry.state == .open && entry.daysAway(at: now) == 0 ? entry : nil
     }
 
+    /// Whether one was offered today, also if she put it off or deleted it since.
+    public func hasOffered(at now: StudyMoment) -> Bool { offer.map { now.days(since: $0.at) == 0 } ?? false }
     public mutating func notToday(at now: StudyMoment) { offer = Offer(at: now, entryID: nil) }
 }
 

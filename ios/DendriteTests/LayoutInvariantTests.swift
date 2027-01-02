@@ -208,7 +208,7 @@ import UIKit
         checkScreen("Progress") {
             ProgressScreen(
                 study: study, plan: models.plan, sessions: models.practice, strengths: models.strengths,
-                gaps: models.gaps, guided: models.guided, exams: models.exams, timed: models.timed
+                ways: models.ways, exams: models.exams, timed: models.timed
             )
         }
     }

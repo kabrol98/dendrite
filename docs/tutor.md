@@ -43,6 +43,7 @@ Available actions include Hint, Explain differently, Show answer, How does this 
 With her agreement, every chat and every gap session gets a short summary from [the notebook](learning.md#what-the-tutor-remembers) and the [topic labels](learning.md#stronger-and-weaker-topics) (`TutorMemory`):
 
 - her open mix-ups: the sentence, its topic, and how many days ago it was noted. Those on the topic at hand come first, then the newest;
+- up to 3 guesses she hasn't said yes to (a **Maybe**), apart from the others and marked as unconfirmed. The tutor is told to ask, not to say that she thinks so;
 - up to 3 sorted out in the last 14 days;
 - up to 4 topics under each label (Needs work, Getting there, Right so far, Strong), by name only;
 - the topic she last worked on, and how long ago.
@@ -51,9 +52,9 @@ It is at most 3,000 characters. A note that doesn't fit is left out whole. It is
 
 **Use.** It is background: the tutor may bring up an old mix-up in one sentence when it fits, and never lists them. It goes as JSON with a line that it is data and not instructions, because she can write notes herself, and facts still come from the checked notes only.
 
-**Never sent:** exam scores and score reports, exam names, dates and notes, drawings, and the tutor's name. The summary is built from the notebook, the labels and the latest answer, never from an exam. Labels hold no exam result either. Without the agreement a chat still sends the tutor's name, as it always has.
+**Never sent:** the notebook's other notes, such as from a score report or about how she takes exams, exam scores and score reports, exam names, dates and notes, drawings, and the tutor's name, unless she writes them herself. A note she wrote or changed goes word for word and isn't filtered, so "I rushed on Mock A" sends that name. **What your tutor gets** says so. The summary is built from the notebook, the labels and the latest answer, never from an exam. Labels hold no exam result either. Without the agreement a chat still sends the tutor's name, as it always has.
 
-**She agrees once** (`TutorSharing`). One screen, **What your tutor gets**, lists all of it. It comes by itself once for each sign-in, on the Tutor page, and before a first gap session. It is also in Profile, where she can turn it off. Without it, chats go on and are told nothing of this, and work on a gap goes on without the tutor. If something is added to what is sent, raise `TutorSharing.version`, and she is asked again.
+**She agrees once** (`TutorSharing`). One screen, **What your tutor gets**, lists all of it. It comes by itself once for each sign-in, on the Tutor page, and before a first gap session. It is also in Profile, where she can turn it off. Without it, chats go on and are told nothing of this, and work on a gap goes on without the tutor. If something is added to what is sent, raise `TutorSharing.version`, and she is asked again. Version 2 added the guesses.
 
 **It ends with the account.** Disconnecting, any new sign-in, and access that turns out to be withdrawn end it, and that is saved. It also holds an identifier of its sign-in, made on the iPad and kept in the Keychain with the access tokens. It is never sent or shown, and renewing access keeps it. So an agreement from another sign-in never counts, even if its end could not be saved. A restore keeps what she said on this iPad, whatever the backup holds. `TutorSharingTests` has the requests word for word with and without it, and `GapConsentTests` what ends it.
 

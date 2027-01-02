@@ -20,21 +20,52 @@ extension Subject {
 
 /// Returns to the screen that opened this one.
 struct BackButton: View {
+    /// For VoiceOver, where it leads somewhere else than `Navigation` says.
+    var label: String?
+    var action: (() -> Void)?
     @Environment(Navigation.self) private var navigation
+    static let size = 46.0
+
+    private func goBack() { if let action { action() } else { navigation.back() } }
+
     var body: some View {
-        Button(navigation.backTitle, systemImage: "chevron.left") { navigation.back() }.buttonStyle(.quiet)
-            .accessibilityLabel(navigation.backTitle == "Back" ? "Back" : "Back to \(navigation.backTitle)")
-            .keys([KeyAction(title: "Back", key: "[", modifiers: .command) { navigation.back() }])
+        Button(action: goBack) {
+            Image(systemName: "chevron.left").font(.system(size: 18, weight: .semibold)).foregroundStyle(Color.ink).frame(width: Self.size, height: Self.size)
+                .background(Color.paper, in: .circle).overlay { Circle().strokeBorder(Color.line) }.contentShape(.circle)
+        }
+        .buttonStyle(.plain).hoverEffect().help("Back")
+        .accessibilityLabel(label ?? (navigation.backTitle == "Back" ? "Back" : "Back to \(navigation.backTitle)"))
+        .keys([KeyAction(title: "Back", key: "[", modifiers: .command, run: goBack)])
     }
 }
 
-/// The name of a page, with the way back above it.
+/// The way back on the line of a page's title. The button stays level with the first line of a long title.
+struct BackRow<Content: View>: View {
+    @ViewBuilder let content: Content
+    @Environment(\.horizontalSizeClass) private var width
+    @Environment(\.dynamicTypeSize) private var type
+    /// Half the height of the title's letters.
+    @ScaledMetric(relativeTo: .largeTitle) private var middle = 13.0
+
+    var body: some View {
+        // At the largest sizes a narrow window has no room beside it.
+        if width == .compact, type.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: 10) { BackButton(); content }
+        } else {
+            HStack(alignment: .firstTextBaseline, spacing: 14) {
+                BackButton().alignmentGuide(.firstTextBaseline) { [middle] in $0[VerticalAlignment.center] + middle }
+                content.frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+    }
+}
+
+/// The name of a page, with the way back beside it.
 struct PageTitle: View {
     let title: String
     var detail: String?
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            BackButton()
+        BackRow {
             VStack(alignment: .leading, spacing: 4) {
                 Text(title).font(.display(40, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader)
                 if let detail { Text(detail).foregroundStyle(Color.quiet) }

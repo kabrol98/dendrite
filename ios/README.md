@@ -72,6 +72,7 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `Study/GapModel` | [Which topic to work on](../docs/learning.md#working-on-a-gap), and the open session on it |
 | `Study/GapSession`, `Study/GapMaterial` | The steps of that session, and what was missed |
 | `Study/NotebookModel` | [What the tutor remembers](../docs/learning.md#what-the-tutor-remembers): saving notes, and the question that comes back. The rules are in DendriteCore |
+| `Study/NotebookNotes`, `NotebookWays` | The notebook's list with the notes the app makes, today's suggestion, and what she can do about each note |
 | `Study/TutorOutlook` | Where she is and what to pick up, at the top of the Tutor page |
 | `Study/GapPrompt` | [Its requests, and the checks on each reply](../docs/tutor.md#working-on-a-gap) |
 | `Study/TodayStep` | [The one thing Today suggests](../docs/learning.md#what-today-suggests), and the question after a practice exam |
@@ -187,7 +188,7 @@ The place in each unfinished guided lesson is the setting `lessons.open`, the pl
 Notes on marked items, for sharing, are the setting `share.notes`. Backups hold them too.
 Work on a gap is settings too: the open session with its conversation (`gaps.open`), what she is typing (`gaps.draft`, `gaps.sideDraft`), topics finished today (`gaps.finished`), and when she went over each question or card, also in a passage, a report or a timed section's review (`gaps.discussed`). Its answers are ordinary session answers.
 
-What the tutor remembers is the setting `memory.notebook`, with a version number. One that is damaged or from a newer version is left as it is, and the page says so, until she chooses to start a new one. Then the old one is copied to `memory.notebook.kept.1` (up to 9).
+What the tutor remembers is the setting `memory.notebook`, with a version number. One that is damaged or from a newer version is left as it is, and the page says so, until she chooses to start a new one. Then the old one is copied to `memory.notebook.kept.1` (up to 9). What she decided about the app's own notes, with the answers each dismissal covers, is `memory.notebook.choices`, apart, so a version without it still opens her notebook. That version keeps it in backups.
 
 The Keychain holds the tokens, granted scopes, host ID, issued client ID and account subject. Items are device-only and do not sync. The email and name claims are not stored separately, but the retained ID token contains them. **Disconnect** removes the tokens and keeps the identifiers, so the next sign-in reuses the registration. iPadOS may keep Keychain items after the app is deleted, so disconnect first.
 

@@ -34,7 +34,6 @@ struct TutorHome: View {
             if searches {
                 TopicResults(found: found, highlighted: highlighted, detail: catalog.tutorDetail) { navigation.openTutorTopic($0) }
             } else {
-                if !isSearching { NotebookCard(notebook: gaps.notebook) }
                 SubjectButtons(catalog: catalog)
                 // Every topic's own page has its lesson.
                 LessonsCard(title: "Continue a lesson", shelf: guided, guided: guided.open, lessons: lessons.filter { $0.progress.hasStarted && !$0.isAtEnd })
@@ -109,6 +108,7 @@ struct TutorTopicPage: View {
             Page {
                 PageTitle(title: chat.topic)
                 GapTopicCard(gaps: gaps, guided: guided, topicID: chat.topicID)
+                NotebookLine(notebook: gaps.notebook, topicID: chat.topicID)
                 let lessons = lessons.filter { TopicLessons.on(chat.topicID).contains($0.lesson) }, guided = [guided.lesson(on: chat.topicID)].compactMap { $0 }
                 LessonsCard(title: lessons.count + guided.count == 1 ? "Lesson" : "Lessons", shelf: self.guided, guided: guided, lessons: lessons)
                 Columns {
@@ -131,6 +131,7 @@ struct TutorTopicPage: View {
         }
         .asksWhatToShare(gaps.sharing, account)
         .onAppear { catalog.opened(chat.topicID) }
+        .task { await gaps.notebook.update() }
         .confirmationDialog("Clear this chat?", isPresented: $confirmsClear, titleVisibility: .visible) {
             Button("Clear chat", role: .destructive) { chat.clear() }
         } message: { Text("This deletes the conversation from this iPad.") }

@@ -44,6 +44,10 @@ public struct TourFeature: Identifiable, Equatable, Sendable {
     /// `nil` where there is no one screen to open.
     public var place: Place?
 
+    /// Shown as the notebook's own name, since she names the tutor.
+    public static let notebookName = "Your tutor’s notebook"
+    public func title(_ notebook: String) -> String { title == Self.notebookName ? notebook : title }
+
     public init(id: String, title: String, text: String, icon: String, place: Place? = nil) {
         self.id = id
         self.title = title
@@ -59,7 +63,7 @@ extension Tour {
         let own = WhatsNew.tutorMemory.items, rest = unseen.filter { !own.contains($0) }
         guard own.allSatisfy(unseen.contains) else { return nil }
         return Tour(steps: [
-            TourStep(id: "notebook", title: "Your tutor keeps a notebook", text: "It holds your mix-ups, so you don’t have to remember them. You’ll find it on the Tutor page, and you can come back here after a look.", content: .features(own)),
+            TourStep(id: "notebook", title: "Your tutor keeps a notebook", text: "It holds your mix-ups, so you don’t have to remember them. You’ll find it in Progress, and you can come back here after a look.", content: .features(own)),
             TourStep(id: "tutor", title: "Make your tutor yours", text: "Give it any name you like and pick how it teaches. Its notebook gets the name too. You can change both later in Profile.", content: .tutor),
             TourStep(id: "share", title: "Share how it’s going", text: "This is the best way to get Dendrite fixed and improved for you. Once a week is plenty, and right after a practice exam is a good time.", content: .features([
                 TourFeature(id: "share", title: "Share your progress", text: "See what’s included, then choose who gets it. Nothing is sent until you do. Later you’ll find it in Profile.", icon: "square.and.arrow.up", place: .share),
@@ -78,6 +82,7 @@ extension Tour {
             TourFeature(id: "review", title: "Today’s review", text: "One short set of cards each day, from all your topics. Start it from Today or Recall.", icon: "house", place: .tab(.today)),
             TourFeature(id: "recall", title: "Recall any topic", text: "Pick a topic and practice its cards whenever you like.", icon: "rectangle.on.rectangle", place: .tab(.recall)),
             TourFeature(id: "lessons", title: "Lessons", text: "Short lessons, each on one common mix-up. Open a topic in Tutor or Recall to find its lesson.", icon: "book", place: .tab(.tutor)),
+            TourFeature(id: "notebook", title: TourFeature.notebookName, text: "What to come back to, with one good way to work on each. It’s the first card in Progress.", icon: "bookmark", place: .tab(.progress)),
             TourFeature(id: "sessions", title: "Study sessions", text: "Pick a topic and a time, and answer practice questions. Ones you miss come back another day.", icon: "checklist", place: .practice),
             TourFeature(id: "mistakes", title: "Exam mistakes", text: "After a practice exam, log each question you missed and why. That helps choose what to work on next.", icon: "square.and.pencil", place: .exams),
             TourFeature(id: "wrong", title: "Something looks wrong?", text: "Tap Looks wrong on a fact card or practice question. It’s hidden and left out of your results, and you can bring it back.", icon: "flag"),
