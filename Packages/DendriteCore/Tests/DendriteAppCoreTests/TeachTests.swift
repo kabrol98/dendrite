@@ -212,6 +212,7 @@ import Testing
         #expect(OwnWords.find("the c-o bond BREAKS", in: hers) == "the C–O bond breaks")
         #expect(OwnWords.find("the C–O bond … joins the carbocation", in: hers) == nil && OwnWords.find("the C–O bond then Cl joins", in: hers) == nil, "in one piece")
         for text in ["Hydroxide is not a good leaving group", "Hydroxide isn't a good leaving group", "It was never a good leaving group"] { #expect(OwnWords.find("a good leaving group", in: text) == nil && OwnWords.find("Hydroxide is a good leaving group", in: text) == nil) }
+        for text in ["Wait, no. It is a good leaving group", "No, it is a good leaving group"] { #expect(OwnWords.find("It is a good leaving group", in: text)?.lowercased() == "it is a good leaving group") }
         #expect(OwnWords.find("a good leaving group", in: "Hydroxide is not a good leaving group, water is a good leaving group") == "a good leaving group")
         #expect( OwnWords.find("bond breaks", in: hers) == nil && OwnWords.find("", in: hers) == nil)
         #expect(OwnWords.find("bond stays whole", in: hers) == nil && OwnWords.find("…", in: "") == nil)

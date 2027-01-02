@@ -29,8 +29,12 @@ enum OwnWords {
     private static func place(of quote: String, in message: String) -> ([Word], Range<Int>)? {
         let all = words(message), part = words(quote).map(\.text)
         guard !part.isEmpty, part.count <= all.count, part.count >= fewest || part.count == all.count else { return nil }
-        // The "t" is from "isn't".
-        let start = (0...(all.count - part.count)).first { start in all[start..<(start + part.count)].map(\.text) == part && (start == 0 || !["not", "never", "no", "t"].contains(all[start - 1].text)) }
+        // The "t" is from "isn't". In "Wait, no. It binds there", the "no" is about something else.
+        func isDenied(_ start: Int) -> Bool {
+            guard start > 0, ["not", "never", "no", "t"].contains(all[start - 1].text) else { return false }
+            return !message[all[start - 1].range.upperBound..<all[start].range.lowerBound].contains { ".,;:!?\n".contains($0) }
+        }
+        let start = (0...(all.count - part.count)).first { start in all[start..<(start + part.count)].map(\.text) == part && !isDenied(start) }
         return start.map { (all, $0..<($0 + part.count)) }
     }
 
