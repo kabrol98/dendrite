@@ -9,4 +9,17 @@ Goal: the student can update and recover away from the developer's Mac. Use inte
 
 Student recovery card: Open TestFlight, select Dendrite and tap Update if available. If expired with no new build, contact the maintainer for a fresh upload. Avoid deleting the app to troubleshoot because local data may be lost. For sign-in failure reconnect from Settings. Share only the sanitized diagnostic code and build number.
 
+## Version numbers
+
+Agreed with the owner on 2027-01-01, after four versions in one day.
+
+| Number | Goes up when |
+|---|---|
+| Build, as in 0.6.1 (**19**) | Every upload. Never reused. |
+| Last, as in 0.6.**1** | A round of fixes reaches the student. |
+| Middle, as in 0.**6**.1 | The student gets a milestone she would notice. At most every couple of weeks. |
+| 1.0 | The version frozen on March 5, two weeks before the exam. |
+
+Uploads for the owner's testing change only the build number. Never go back to a lower version: TestFlight may treat it as older.
+
 References: https://developer.apple.com/testflight/ and https://testflight.apple.com/
