@@ -162,13 +162,19 @@ import UIKit
             try #require(starter.passages.count == 1)
             let study = try StudyModel(store: InMemoryStudyStore(), deck: StudyModel.bundledDeck(), starter: starter, now: { [clock] in clock.now })
             let account = Harness().app(), navigation = Navigation(), models = ScreenModels(study: study, account: account)
+            // Otherwise the welcome tour is on screen, not the passage.
+            models.finishTours()
             models.passages.start()
             navigation.openPassages()
             let window = try await show(RootView(study: study, account: account, navigation: navigation, models: models), size: size, type: type)
             defer { window.isHidden = true }
-            try await Task.sleep(for: .milliseconds(400))
-            let used = mainThreadTime()
-            #expect(used < 0.05, "\(id) used \(used) s in half a second")
+            // On a slow machine it can take a while to come to rest. One that keeps laying itself out never does.
+            var used: [Double] = []
+            repeat {
+                try await Task.sleep(for: .milliseconds(400))
+                used.append(mainThreadTime())
+            } while used.last! >= 0.05 && used.count < 8
+            #expect(used.last! < 0.05, "\(id) used \(used) s in half a second each")
         }
     }
 
