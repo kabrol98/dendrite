@@ -7,11 +7,6 @@
   "data": "invented",
   "sources": [
     {
-      "id": "os_ap_10_8",
-      "title": "Anatomy and Physiology 2e, 10.8 Smooth Muscle",
-      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-8-smooth-muscle"
-    },
-    {
       "id": "os_ap_20_3",
       "title": "Anatomy and Physiology 2e, 20.3 Capillary Exchange",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-3-capillary-exchange"
@@ -98,58 +93,58 @@
       ]
     },
     {
-      "id": "bb.p.pumping_lymph_vessels.q2",
+      "id": "bb.p.pumping_lymph_vessels.q6",
       "topic": "lymphatic_system",
       "subtopic": "Valves in lymph vessels",
       "needs_passage": true,
-      "prompt": "What did the valves contribute to the work of these vessels?",
+      "prompt": "After the valves were destroyed, suppose that each contraction still displaced as much fluid as before. About how much fluid left the far end of the vessel each minute at 3 cmH₂O?",
       "options": {
-        "a": "They started each contraction",
-        "b": "They made each contraction stronger",
-        "c": "They gave the pumped fluid a direction",
-        "d": "They let the vessel fill at a low pressure"
+        "a": "6 nL",
+        "b": "48 nL",
+        "c": "96 nL",
+        "d": "192 nL"
       },
-      "key": "c",
-      "hint": "Which results changed when the valves were destroyed, and which did not?",
-      "explanation": "Without valves, the vessels contracted at the same rate and narrowed by the same amount, so the valves neither start contractions nor make them stronger. But fluid left equally at both ends. Valves normally close behind the fluid, so a squeeze can push it only one way. With equal pressure at both ends, a vessel without valves moves no net fluid in either direction.",
+      "key": "b",
+      "hint": "Find the total moved per minute at this pressure. Then ask where it went.",
+      "explanation": "At 3 cmH₂O there were 8 contractions per minute, and each displaced 12 nL, or 96 nL per minute in all. The rate and the change in diameter were the same without valves, but fluid now left equally at both ends. So half of it, 48 nL, left at the far end. With valves, all 96 nL would leave there. The answer 6 nL is the amount for one contraction.",
       "sources": [
         "os_ap_21_1"
       ]
     },
     {
-      "id": "bb.p.pumping_lymph_vessels.q3",
-      "topic": "muscle_system",
-      "subtopic": "Rhythm in smooth muscle",
+      "id": "bb.p.pumping_lymph_vessels.q7",
+      "topic": "lymphatic_system",
+      "subtopic": "Filling pressure and lymph flow",
       "needs_passage": true,
-      "prompt": "Which view of how these contractions arise and spread fits the results?",
+      "prompt": "How does the amount of fluid pumped per minute change when the filling pressure rises from 3 to 7 cmH₂O?",
       "options": {
-        "a": "Cells in the wall start them, and nerve fibers carry them along",
-        "b": "Cells in the wall start them, and ions pass from cell to cell",
-        "c": "Nerve fibers start them, and ions pass from cell to cell",
-        "d": "Stretch by the fluid starts them in every cell at the same moment"
+        "a": "It falls by about two fifths",
+        "b": "It rises by about one half",
+        "c": "It stays almost exactly the same",
+        "d": "It falls by about one eighth"
       },
-      "key": "b",
-      "hint": "What was missing from the dish, and what happened with the gap junctions closed?",
-      "explanation": "The pieces had no working nerve supply, yet they contracted in rhythm, so the signal must start in the wall itself. With the gap junctions closed, each part still contracted but out of step. So gap junctions, through which ions pass between cells, join the parts into one wave. If stretch started every cell at once, closing these junctions would not have upset the timing.",
+      "key": "d",
+      "hint": "Flow per minute depends on two columns of the table, and here they change in opposite directions.",
+      "explanation": "At 3 cmH₂O, 8 contractions of 12 nL move 96 nL per minute. At 7 cmH₂O, 12 contractions of 7 nL move 84. That is a fall of 12 in 96, or one eighth. The rate alone rises by half, and the volume per contraction alone falls by about two fifths. The faster rhythm makes up for most, but not all, of the smaller volume.",
       "sources": [
-        "os_ap_10_8"
+        "os_ap_21_1"
       ]
     },
     {
-      "id": "bb.p.pumping_lymph_vessels.q4",
+      "id": "bb.p.pumping_lymph_vessels.q8",
       "topic": "lymphatic_system",
       "subtopic": "Causes of tissue swelling",
       "needs_passage": true,
-      "prompt": "Two changes together could explain the swelling in the living rats. Which pair do the results best support?",
+      "prompt": "Which possible cause of the swelling in the living rats did the measurements rule out?",
       "options": {
-        "a": "Less filtration from capillaries and a loss of plasma proteins",
-        "b": "Less filtration from capillaries and weaker pumping of lymph",
-        "c": "More filtration from capillaries and a loss of plasma proteins",
-        "d": "More filtration from capillaries and weaker pumping of lymph"
+        "a": "More pressure inside the capillaries",
+        "b": "More leakage through the capillary walls",
+        "c": "Less pull on water by the plasma proteins",
+        "d": "Less pumping of fluid by the lymph vessels"
       },
-      "key": "d",
-      "hint": "What do wide arterioles do to the pressure farther along? What did the drug do in the dish?",
-      "explanation": "Wide arterioles let more of the arterial pressure reach the capillaries, even though pressure in the arteries has fallen. Higher capillary pressure pushes out more fluid. In the dish, the same drug stopped lymph vessels from contracting, so in the animal less of this fluid may be carried away. Plasma protein did not change, which rules out a loss of its pull. The link to lymph is still only likely, because lymph flow was not measured in the rats.",
+      "key": "c",
+      "hint": "For each cause, ask what was measured in these rats and whether it had changed.",
+      "explanation": "The concentration of plasma proteins was unchanged, so the pull that they exert on water did not fall. The pressure in the capillaries was measured and it rose, so it may well contribute. Lymph flow was not measured in these rats, and nothing is reported about how leaky the capillary walls were. Those two causes remain open.",
       "sources": [
         "os_ap_20_3"
       ]

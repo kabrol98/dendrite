@@ -89,23 +89,23 @@
   ],
   "questions": [
     {
-      "id": "bb.p.slow_codons.q1",
+      "id": "bb.p.slow_codons.q6",
       "topic": "translation",
       "subtopic": "Steps of translation",
       "needs_passage": true,
-      "prompt": "According to Table 1, which process sets the number of chains finished per mRNA each minute?",
+      "prompt": "In the versions with rare codons, how much time passes on average between one ribosome starting on an mRNA and the next one starting?",
       "options": {
-        "a": "Release of chains at the stop codon",
-        "b": "Delivery of tRNA to rare codons",
-        "c": "Ribosomes moving along the codons",
-        "d": "Ribosomes starting translation"
+        "a": "8 s",
+        "b": "10 s",
+        "c": "12.5 s",
+        "d": "50 s"
       },
-      "key": "d",
-      "hint": "What happened to this number when ribosomes took longer over each chain?",
-      "explanation": "Rare codons made each ribosome take 50 s instead of 40 s, yet the output stayed at 6 chains per minute. So neither movement along the mRNA nor the wait for scarce tRNA sets the output. Release doesn't either: one chain is finished every 10 s, but a ribosome needs less than a second at the stop codon, and no queue forms. That leaves the rate at which ribosomes start. Slower ribosomes simply spend longer on the mRNA, and 5 are found there instead of 4.",
+      "key": "b",
+      "hint": "Once production is steady, ribosomes start as often as they finish.",
+      "explanation": "In the steady state, each finished chain means that one ribosome has left and another has started. Each mRNA gives 6 chains per minute, so ribosomes start every 60 ÷ 6 = 10 s. The same value comes from 50 s per chain shared among 5 ribosomes. Mixing rows gives 40 ÷ 5 = 8 s or 50 ÷ 4 = 12.5 s. The 50 s is how long one ribosome takes, but others start while it is still at work.",
       "sources": [
-        "os_bio_16_6",
-        "os_bio_15_5"
+        "os_bio_15_5",
+        "os_bio_16_6"
       ]
     },
     {
@@ -131,7 +131,7 @@
       "id": "bb.p.slow_codons.q3",
       "topic": "protein_structure",
       "subtopic": "Folding during synthesis",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "Which explanation for the higher share of working protein from the middle version fits all of Table 1?",
       "options": {
         "a": "The ribosomes sit farther apart, so their growing chains do not touch",
@@ -148,23 +148,23 @@
       ]
     },
     {
-      "id": "bb.p.slow_codons.q4",
+      "id": "bb.p.slow_codons.q7",
       "topic": "translation",
       "subtopic": "Folding during synthesis",
       "needs_passage": true,
-      "prompt": "Another protein of 200 amino acids has a first compact part made of amino acids 1 to 60. If it behaves like the milk protein, where should a slow stretch of 20 codons help folding most?",
+      "prompt": "When a ribosome reaches the first rare codon of the late version, about how much of the second compact part has already come out of the tunnel?",
       "options": {
-        "a": "Codons 30 to 49",
-        "b": "Codons 60 to 79",
-        "c": "Codons 90 to 109",
-        "d": "Codons 130 to 149"
+        "a": "0%",
+        "b": "45%",
+        "c": "65%",
+        "d": "75%"
       },
-      "key": "c",
-      "hint": "Which codon is being read when amino acid 60 leaves the tunnel?",
-      "explanation": "The tunnel hides about 30 amino acids, so amino acid 60 comes out when about codon 90 is being read. A pause that starts there gives the first part time to fold while little of the rest is outside. In the milk protein, the helpful stretch likewise began 30 codons after the end of the first part. At codons 60 to 79, half of the first part is still hidden when the pause begins. Codons 130 to 149 suit the milk protein, whose first part is longer.",
+      "key": "b",
+      "hint": "Find the last amino acid that is outside the tunnel at that moment, and then see where the second part begins.",
+      "explanation": "The late stretch begins at codon 175. The tunnel hides about 30 amino acids, so those up to about number 145 are outside. The second part runs from 101 to 200, so about 45 of its 100 amino acids are out. Leaving out the tunnel gives 75%. Using the end of the stretch, codon 194, gives about 65%. In the middle version, the stretch begins when none of the second part is out.",
       "sources": [
-        "wp_codon",
-        "os_bio_15_5"
+        "os_bio_15_5",
+        "wp_codon"
       ]
     },
     {
