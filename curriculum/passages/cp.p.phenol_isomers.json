@@ -96,20 +96,20 @@
   ],
   "questions": [
     {
-      "id": "cp.p.phenol_isomers.q1",
+      "id": "cp.p.phenol_isomers.q5",
       "topic": "intermolecular_forces",
-      "subtopic": "Hydrogen bonds within and between molecules",
+      "subtopic": "Hydrogen bonds and O–H absorption",
       "needs_passage": true,
-      "prompt": "A sample in carbon tetrachloride shows two O–H absorptions, at 3,080 and 3,610 cm⁻¹, and no others. What is it most likely to be?",
+      "prompt": "Assume that an O–H bond without any hydrogen bond absorbs at about the same place in all three isomers. Compared with the shift in the concentrated para isomer, how far does hydrogen bonding move the O–H absorption of the ortho isomer?",
       "options": {
-        "a": "A dilute mixture of the ortho and meta isomers",
-        "b": "The meta isomer alone, diluted only partway",
-        "c": "A concentrated mixture of the ortho and meta isomers",
-        "d": "The ortho isomer alone, diluted only partway"
+        "a": "About four times as far",
+        "b": "About half as far",
+        "c": "About twice as far",
+        "d": "About as far"
       },
-      "key": "a",
-      "hint": "Match each absorption to a row and column of Table 2. Which absorption would a partly diluted sample show as well?",
-      "explanation": "In Table 2 only the ortho isomer absorbs at 3,080 cm⁻¹, and it does so at any concentration. The value 3,610 cm⁻¹ belongs to the diluted meta isomer. Both together mean a dilute mixture. In a concentrated mixture the meta isomer would absorb at 3,350 cm⁻¹. Partly diluted meta isomer would show 3,350 and 3,610, and the ortho isomer never gives a second absorption.",
+      "key": "c",
+      "hint": "Which entry in Table 2 shows an O–H bond that is free?",
+      "explanation": "After dilution the para isomer absorbs at 3,605 cm⁻¹, which is the position of a free O–H bond. Its absorption in the concentrated solution, 3,340 cm⁻¹, is 265 lower. The ortho isomer absorbs at 3,080 cm⁻¹, or 525 lower, which is about twice as far. Its own two entries are equal, but that doesn't mean there is no shift: its hydrogen bond lies within the molecule, so dilution never sets the O–H free.",
       "sources": [
         "os_org_17_11"
       ]

@@ -166,39 +166,39 @@
       ]
     },
     {
-      "id": "cp.p.fall_flooring.q2",
+      "id": "cp.p.fall_flooring.q6",
       "topic": "mechanical_energy",
       "subtopic": "Energy lost in an impact",
       "needs_passage": true,
-      "prompt": "In the 45 cm drop onto vinyl, how much mechanical energy had the form lost by the time it reached the top of its rebound?",
+      "prompt": "In the drops from 45 cm onto foam A, what share of the kinetic energy it had at first contact did the form still have when it rose back through that position?",
       "options": {
-        "a": "18 J",
-        "b": "72 J",
-        "c": "90 J",
-        "d": "108 J"
+        "a": "10%",
+        "b": "13%",
+        "c": "20%",
+        "d": "75%"
       },
-      "key": "b",
-      "hint": "At the release point and at the top of the rebound, what form does all the mechanical energy take?",
-      "explanation": "The form is at rest at both points, so the loss is the drop in gravitational potential energy. It rises to 9.0 cm after starting at 45 cm, a difference of 0.36 m, and 20 kg × 10 m/s² × 0.36 m = 72 J. The 18 J is the energy it kept, and 90 J is all it had at the start.",
+      "key": "a",
+      "hint": "Both heights are measured from the same place. What does each one tell you about the speed there?",
+      "explanation": "Kinetic energy at the position of first contact equals mgh for the fall on the way down, and mgh for the rebound on the way up. For foam A these heights are 45 cm and 4.5 cm, so the share is 4.5 ÷ 45 = 10%. Foam B gives 6.0 ÷ 45, or 13%, and vinyl 9.0 ÷ 45 = 20%. Dividing the rebound height by the compression gives 75%, which compares two different motions.",
       "sources": [
         "os_phys_7_3"
       ]
     },
     {
-      "id": "cp.p.fall_flooring.q3",
+      "id": "cp.p.fall_flooring.q7",
       "topic": "work",
       "subtopic": "Work done while stopping",
       "needs_passage": true,
-      "prompt": "For the 45 cm drop onto foam A, what was the mean upward contact force over the 6.0 cm compression distance?",
+      "prompt": "In the drops from the greatest height, the compression with foam A was 8.0 cm. What was the upward contact force, averaged over those 8.0 cm?",
       "options": {
-        "a": "200 N",
-        "b": "1,500 N",
-        "c": "1,700 N",
-        "d": "3,400 N"
+        "a": "1,700 N",
+        "b": "2,200 N",
+        "c": "4,900 N",
+        "d": "9,800 N"
       },
-      "key": "c",
-      "hint": "Gravity keeps doing work on the form while the foam is being squeezed. Over what total distance does it act?",
-      "explanation": "The form is at rest at the release point and at its lowest point, so the upward force must take out all the energy that gravity put in. Gravity acts over 45 + 6.0 = 51 cm, and 200 N × 0.51 m = 102 J. Removing this over 0.060 m takes 1,700 N. Using only the 45 cm above the floor gives 1,500 N. The 3,400 N in the table is the peak force, not the average.",
+      "key": "b",
+      "hint": "Over what total distance did gravity do work before the form came to rest?",
+      "explanation": "From 80 cm the form falls 0.80 m and then another 0.080 m while stopping. Gravity does 200 N × 0.88 m = 176 J of work, and the contact force takes all of it out over 0.080 m: 176 ÷ 0.080 = 2,200 N. The peak of 9,800 N was more than four times this mean, because most of the force came at the end, when the foam had run out of travel. In the 45 cm drop the mean was 1,700 N.",
       "sources": [
         "os_phys_7_2"
       ]

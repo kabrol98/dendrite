@@ -108,58 +108,60 @@
       ]
     },
     {
-      "id": "cp.p.sweat_chloride.q2",
+      "id": "cp.p.sweat_chloride.q6",
       "topic": "nernst_and_concentration_cells",
-      "subtopic": "Direction of a concentration cell",
+      "subtopic": "Direction and size of the potential",
       "needs_passage": true,
-      "prompt": "In the demonstration with the resistor, what happened at the wire in the 10 mM compartment?",
+      "prompt": "The demonstration with the resistor is repeated with 300 mM chloride in the sample compartment. Compared with the first demonstration, how does the potential between the wires start out?",
       "options": {
-        "a": "Ag was oxidized, and the chloride concentration there fell",
-        "b": "AgCl was reduced, and the chloride concentration there rose",
-        "c": "AgCl was reduced, and the chloride concentration there fell",
-        "d": "Ag was oxidized, and the chloride concentration there rose"
+        "a": "In the opposite direction, and about half as large",
+        "b": "In the same direction, and about twice as large",
+        "c": "In the opposite direction, and about twice as large",
+        "d": "In the same direction, and about half as large"
       },
-      "key": "b",
-      "hint": "The reading for 10 mM is positive. Which wire does this make the cathode?",
-      "explanation": "In Figure 1 the sample wire is at +59 mV at 10 mM, so it has the higher potential and is the cathode. Reduction there, AgCl + e⁻ → Ag + Cl⁻, releases chloride. At the other wire chloride is used up. The two concentrations move toward each other, which is why the potential fell.",
+      "key": "a",
+      "hint": "Find the two starting potentials on the line, and mind the sign.",
+      "explanation": "The first demonstration had 10 mM chloride in the sample compartment, and the line in Figure 1 gives 59 mV there. At 300 mM it gives −28 mV, about half as large and with the opposite sign. The sign turns where the sample matches the reference, at 100 mM. The size depends on the ratio of the two concentrations: 300 mM is only 3 times the reference, while 10 mM is one-tenth of it.",
       "sources": [
+        "os_chem_17_4",
         "os_chem_17_2"
       ]
     },
     {
-      "id": "cp.p.sweat_chloride.q3",
+      "id": "cp.p.sweat_chloride.q7",
       "topic": "nernst_and_concentration_cells",
       "subtopic": "An interfering ion",
       "needs_passage": true,
-      "prompt": "How would a small amount of bromide in a patient's sweat affect the result, if the laboratory didn't know it was there?",
+      "prompt": "If the laboratory hadn't known that bromide was in the test solution, about what chloride concentration would it have reported?",
       "options": {
-        "a": "Chloride would be reported correctly, as with nitrate",
-        "b": "Chloride would be reported as higher or lower, depending on dilution",
-        "c": "Chloride would be reported as lower than it is",
-        "d": "Chloride would be reported as higher than it is"
+        "a": "25 mM",
+        "b": "35 mM",
+        "c": "130 mM",
+        "d": "390 mM"
       },
       "key": "d",
-      "hint": "Which way does the reading move as chloride rises? Compare that with what bromide did.",
-      "explanation": "Bromide moved the reading from 31 to −35 mV. More chloride also lowers the reading, so bromide looks like extra chloride. The value lies just past the end of the line, where chloride would be above 300 mM, although the solution held only 30 mM. A lower reading is easily mistaken for less chloride, but the line slopes down. Nitrate doesn't form an insoluble silver salt, so it isn't a guide to bromide.",
+      "hint": "Mind the sign of the reading, and see where the line goes beyond the last standard.",
+      "explanation": "The solution with bromide read −35 mV. In Figure 1 the reading is −28 mV at 300 mM, and the line falls by 59 mV for each tenfold rise, so −35 mV lies a little beyond, at about 390 mM. The true value was 30 mM. Silver bromide forms on the wire because it is less soluble, and the wire then no longer answers to chloride alone. Ignoring the sign and reading +35 mV would give about 25 mM.",
       "sources": [
-        "os_chem_15_1"
+        "os_chem_15_1",
+        "os_chem_17_4"
       ]
     },
     {
-      "id": "cp.p.sweat_chloride.q4",
+      "id": "cp.p.sweat_chloride.q8",
       "topic": "nernst_and_concentration_cells",
-      "subtopic": "Temperature in the Nernst equation",
+      "subtopic": "Testing for an unwanted salt",
       "needs_passage": true,
-      "prompt": "Sweat with 10 mM chloride is measured with the whole cell at 37 °C, but the concentration is read from Figure 1. What error results?",
+      "prompt": "When the laboratory tests one more sodium salt in the same way as nitrate and bromide, the reading becomes 24 mV. If the wire responds only to chloride here, how did adding the salt change the chloride concentration?",
       "options": {
-        "a": "The result is slightly low, because the potential is larger than at 25 °C",
-        "b": "The result is slightly low, because the potential is smaller than at 25 °C",
-        "c": "There is no error, because both wires are at the same temperature",
-        "d": "The result is slightly high, because the potential is larger than at 25 °C"
+        "a": "It didn't change",
+        "b": "It rose by about 10 mM",
+        "c": "It rose by about 100 mM",
+        "d": "It fell by about 10 mM"
       },
-      "key": "a",
-      "hint": "Where does temperature appear in the Nernst equation? Then use the slope of the line.",
-      "explanation": "The potential is (RT/F) ln(100 ÷ 10), which is proportional to the kelvin temperature. Going from 298 to 310 K raises it by 4%, from 59 to about 61 mV. On the 25 °C line, a larger potential belongs to a lower concentration, a little over 9 mM. Equal temperatures at the two wires don't cancel the effect, because T multiplies the whole logarithm.",
+      "key": "b",
+      "hint": "What was the reading before any salt was added, and which way does the line slope?",
+      "explanation": "The test solution held 30 mM chloride and read 31 mV. A reading of 24 mV is lower, and the line in Figure 1 falls as chloride rises, so there is more chloride. On the logarithmic axis, 24 mV lies a little beyond 30 mM, at about 40 mM, a rise of about 10 mM. A rise of 100 mM would bring the reading below 0 mV. The salt may have contained some sodium chloride.",
       "sources": [
         "os_chem_17_4"
       ]

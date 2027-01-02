@@ -124,7 +124,7 @@
       "id": "cp.p.catheter_coil.q2",
       "topic": "magnetism",
       "subtopic": "Torque on a coil",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "In either scanner, doubling the current less than doubled the angle. Which explanation fits the design and the tests?",
       "options": {
         "a": "As the coil turned, the magnetic force on each long side became weaker at a given current",
@@ -140,41 +140,42 @@
       ]
     },
     {
-      "id": "cp.p.catheter_coil.q3",
+      "id": "cp.p.catheter_coil.q5",
       "topic": "circuits",
       "subtopic": "Heating by a current",
       "needs_passage": true,
-      "prompt": "The engineers need a bend of 28°. What does a 3.0 T scanner change, compared with a 1.5 T scanner?",
+      "prompt": "Of the bending angles plotted in Figure 1, which is the largest that was reached without breaking the engineers' limit on warming?",
       "options": {
-        "a": "Warming falls to one half, which still breaks the limit",
-        "b": "Warming doubles, which moves it further above the limit",
-        "c": "Warming stays the same, which still breaks the limit",
-        "d": "Warming falls to one quarter, which meets the limit"
+        "a": "15°",
+        "b": "28°",
+        "c": "44°",
+        "d": "54°"
       },
-      "key": "d",
-      "hint": "Read the current needed in each scanner. How does heating depend on current?",
-      "explanation": "Figure 1 shows 28° at 0.20 A in 1.5 T and at 0.10 A in 3.0 T. The water warms by 2.0 °C at the first current and by 0.5 °C at the second. Heating follows I²R, so half the current gives one quarter of the heating, and 0.5 °C is below the 1 °C limit.",
+      "key": "b",
+      "hint": "Which of the tested currents keep the water cool enough?",
+      "explanation": "The limit is a rise of less than 1 °C. The water warmed by 0.5 °C at 0.10 A, but by 2.0 °C at 0.20 A, so only 0.10 A is acceptable. Warming was the same in both scanners, so the 3.0 T scanner may be used, and there 0.10 A gives 28°. The 15° is for 0.10 A at 1.5 T. Doubling the current gives four times the heating, because the power is I²R.",
       "sources": [
         "os_phys_20_4"
       ]
     },
     {
-      "id": "cp.p.catheter_coil.q4",
+      "id": "cp.p.catheter_coil.q6",
       "topic": "magnetism",
-      "subtopic": "Testing a model",
+      "subtopic": "Torque, current and field",
       "needs_passage": true,
-      "prompt": "One engineer predicted that current and field affect the angle only through their product. Which comparison in Figure 1 tests this most directly, and what does it show?",
+      "prompt": "Assume that the angle depends only on the product of current and field. What current would bend the tip by 44° in the 1.5 T scanner?",
       "options": {
-        "a": "0.20 A at 1.5 T with 0.10 A at 3.0 T; the angles agree, which fits the prediction",
-        "b": "0.20 A at 1.5 T with 0.20 A at 3.0 T; the angles differ, which goes against it",
-        "c": "0.10 A at 1.5 T with 0.20 A at 3.0 T; the angles differ, which confirms it",
-        "d": "0.20 A at 1.5 T with 0.10 A at 3.0 T; the angles differ, which goes against it"
+        "a": "0.10 A",
+        "b": "0.31 A",
+        "c": "0.40 A",
+        "d": "0.60 A"
       },
-      "key": "a",
-      "hint": "What does the prediction say about two settings that have the same product?",
-      "explanation": "The prediction says that equal products give equal angles, whatever the separate values. The product is 0.30 A·T for 0.20 A at 1.5 T and for 0.10 A at 3.0 T, and both gave 28°. In the other comparisons the products differ, so unequal angles are expected, and they neither break the prediction nor test it well.",
+      "key": "c",
+      "hint": "Find the plotted point with this angle first.",
+      "explanation": "In the 3.0 T scanner the tip reaches 44° at 0.20 A, a product of 0.60 A·T. At 1.5 T the same product takes 0.40 A. Halving the current instead of doubling it gives 0.10 A. Scaling up in proportion from 28° at 0.20 A gives 0.31 A, but the line bends over, since the two forces act closer together as the coil turns. The 0.60 A is the current that matches 54°.",
       "sources": [
-        "os_phys_22_7"
+        "os_phys_22_7",
+        "os_phys_22_8"
       ]
     }
   ]

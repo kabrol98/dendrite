@@ -98,20 +98,20 @@
       ]
     },
     {
-      "id": "cp.p.enzyme_purification.q2",
+      "id": "cp.p.enzyme_purification.q6",
       "topic": "protein_structure",
       "subtopic": "Subunits and disulfide bonds",
       "needs_passage": true,
-      "prompt": "Which structure fits the three estimates of mass?",
+      "prompt": "What is the smallest number of disulfide bonds between chains that one folded molecule of the enzyme can have?",
       "options": {
-        "a": "Two 60 kDa chains, each folded by disulfide bonds inside the chain and held together noncovalently",
-        "b": "Four 30 kDa chains, joined in pairs by disulfide bonds, with the pairs held together noncovalently",
-        "c": "Four 30 kDa chains, all joined to one another by disulfide bonds into a single unit",
-        "d": "Two 30 kDa chains, joined by disulfide bonds, that appear larger when the protein is folded"
+        "a": "0",
+        "b": "1",
+        "c": "2",
+        "d": "3"
       },
-      "key": "b",
-      "hint": "What holds when SDS is present but disulfide bonds are intact? What remains when disulfide bonds are also broken in SDS?",
-      "explanation": "The folded enzyme is 120 kDa. SDS alone breaks noncovalent contacts and leaves 60 kDa, so the whole is two 60 kDa units held together noncovalently. Breaking disulfide bonds cuts 60 kDa to 30 kDa, so each unit is two chains joined by disulfide bonds. If all four chains were linked by disulfide bonds, SDS alone would have left 120 kDa. Disulfide bonds within one chain can't be the reason a 60 kDa band becomes 30 kDa.",
+      "key": "c",
+      "hint": "Work out how many chains there are, and which of them stay together in SDS alone.",
+      "explanation": "The folded enzyme is 120 kDa and a single chain is 30 kDa, so there are four chains. SDS separates chains held only by noncovalent forces, and it leaves pieces of 60 kDa, so the chains are joined in pairs by disulfide bonds. Each pair needs at least one, which makes two. Three would be enough to join all four chains, but then SDS alone would have left the whole 120 kDa together.",
       "sources": [
         "os_org_26_4"
       ]

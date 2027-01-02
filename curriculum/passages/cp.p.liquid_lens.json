@@ -105,20 +105,20 @@
       ]
     },
     {
-      "id": "cp.p.liquid_lens.q2",
+      "id": "cp.p.liquid_lens.q5",
       "topic": "optics",
       "subtopic": "Refractive index and lens power",
       "needs_passage": true,
-      "prompt": "A lens set to 3.0 D has its oil replaced by water of refractive index 1.33, and the film keeps the same shape. About what is the new power at the center?",
+      "prompt": "The silicone oil is replaced by water of refractive index 1.33, and the film takes the same shape for the same volume. About how much water must be added to the flat lens to give 3.3 D at its center?",
       "options": {
-        "a": "2.0 D",
-        "b": "2.5 D",
-        "c": "2.9 D",
-        "d": "3.6 D"
+        "a": "0.40 mL",
+        "b": "0.54 mL",
+        "c": "0.60 mL",
+        "d": "0.80 mL"
       },
-      "key": "b",
-      "hint": "The light bends where it passes between the filling and air. Which difference decides how much?",
-      "explanation": "For a fixed shape in air, the power is proportional to the index of the filling minus 1. This falls from 0.40 for the oil to 0.33 for water, so the power is 3.0 × 0.33 ÷ 0.40, or about 2.5 D. Using the ratio of the indexes themselves, 1.33 ÷ 1.40, gives 2.9 D. Reversing the correct factor, to 0.40 ÷ 0.33, gives 3.6 D, but a lower index bends light less, not more.",
+      "key": "d",
+      "hint": "What power would a film of the needed shape give if the lens still held oil?",
+      "explanation": "For a fixed shape the power is proportional to the index minus 1, so water gives 0.33 ÷ 0.40 of the power that oil gives. A shape that makes 3.3 D with water would make 3.3 × 0.40 ÷ 0.33 = 4.0 D with oil, and Table 1 puts 4.0 D at 0.80 mL. Applying the ratio the wrong way round gives 0.54 mL. The 0.60 mL comes from finding 3.3 D in the column for 3 mm from the center.",
       "sources": [
         "os_phys_25_3"
       ]

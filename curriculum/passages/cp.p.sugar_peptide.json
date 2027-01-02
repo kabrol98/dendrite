@@ -103,59 +103,61 @@
       ]
     },
     {
-      "id": "cp.p.sugar_peptide.q2",
-      "topic": "aldehydes_and_ketones",
-      "subtopic": "Imines from amines and aldehydes",
+      "id": "cp.p.sugar_peptide.q6",
+      "topic": "sugar_tautomerism",
+      "subtopic": "Rate for each open-chain molecule",
       "needs_passage": true,
-      "prompt": "The peptide is mixed with ribose, which has a mass of 150 Da, in place of glucose. What mass is expected for the product that corresponds to product 2?",
+      "prompt": "Assume that the runs were alike except for the sugar, with equal total concentrations. Which of the sugars tested reacts fastest for each open-chain molecule present?",
       "options": {
-        "a": "1,314 Da",
-        "b": "1,332 Da",
-        "c": "1,348 Da",
-        "d": "1,350 Da"
+        "a": "Glucose",
+        "b": "Galactose",
+        "c": "Galactose and ribose, equally",
+        "d": "Ribose"
       },
-      "key": "b",
-      "hint": "What small molecule is lost when the C=N bond forms? Does the change from product 1 to product 2 alter the mass?",
-      "explanation": "Forming the C=N bond joins the peptide and the sugar and releases water: 1,200 + 150 − 18 = 1,332 Da. Product 2 has the same mass as product 1, so this is the answer for both. Losing a second water would give 1,314 Da, and simply adding the masses gives 1,350 Da.",
+      "key": "a",
+      "hint": "The rate in the table depends on two things: how many open-chain molecules there are, and how fast each one reacts.",
+      "explanation": "Divide each relative rate by the open-chain share in Table 1. Glucose gives 1.0 ÷ 0.002 = 500, galactose 5 ÷ 0.02 = 250 and ribose 14 ÷ 0.05 = 280. Glucose comes out ahead, although it is the slowest of the three overall. It reacts slowly as a whole because so few of its molecules are open at any moment. Ribose has the highest overall rate because it has the most open-chain molecules.",
       "sources": [
-        "os_org_19_8"
+        "os_org_25_5"
       ]
     },
     {
-      "id": "cp.p.sugar_peptide.q3",
-      "topic": "sugar_tautomerism",
-      "subtopic": "Moving a hydrogen and a double bond",
+      "id": "cp.p.sugar_peptide.q7",
+      "topic": "aldehydes_and_ketones",
+      "subtopic": "Two sugars competing for one amine",
       "needs_passage": true,
-      "prompt": "Which change turns product 1 into product 2?",
+      "prompt": "The peptide is mixed with equal concentrations of glucose and ribose. Assume that the rates in Table 1 were also measured at equal concentrations. While little of the peptide has reacted, how does the amount that has taken up ribose compare with the amount that has taken up glucose?",
       "options": {
-        "a": "Reduction, as when an imine turns into an amine",
-        "b": "Oxidation, as when a secondary alcohol turns into a ketone",
-        "c": "Addition of water, as when an aldehyde turns into a hydrate",
-        "d": "Isomerization, as when an aldose turns into a ketose"
+        "a": "About 5 times as much",
+        "b": "About 10 times as much",
+        "c": "About 14 times as much",
+        "d": "About 25 times as much"
       },
-      "key": "d",
-      "hint": "Compare the masses of the two products, and then the bonds at carbons 1 and 2.",
-      "explanation": "The masses are identical, so nothing was added or lost overall. The C=N bond at carbon 1 becomes C–N while the C–OH at carbon 2 becomes C=O. Hydrogens have shifted from one place to another through an enol-like intermediate, as they do between an aldose and a ketose. Looking at carbon 2 alone suggests oxidation and looking at carbon 1 alone suggests reduction, but each would change the mass by two hydrogens.",
+      "key": "c",
+      "hint": "Which column already combines how much of a sugar is open with how fast it reacts?",
+      "explanation": "Early on, the amount of each product is proportional to its rate. Table 1 gives ribose a rate of 14 relative to glucose, so about 14 times as much peptide has taken up ribose. The open-chain shares, 0.05% and 0.002%, differ by a factor of 25. That factor would be right only if every open-chain molecule reacted equally fast, and the measured rates already show that they don't. The factors 5 and 10 are the rate and the share for galactose.",
       "sources": [
+        "os_org_19_8",
         "os_org_22_1"
       ]
     },
     {
-      "id": "cp.p.sugar_peptide.q4",
+      "id": "cp.p.sugar_peptide.q8",
       "topic": "aldehydes_and_ketones",
-      "subtopic": "Reducing an imine",
+      "subtopic": "Where a sugar can attach",
       "needs_passage": true,
-      "prompt": "Sodium borohydride is added after a few hours, when most of the peptide is product 1, and is given time to react fully. The free sugar is then removed. How does the mass of most of the peptide material compare with that of the original peptide?",
+      "prompt": "The same peptide is made with alanine in place of its lysine, and it is kept with excess glucose for several days. What should be found?",
       "options": {
-        "a": "Higher by 162 Da",
-        "b": "Higher by 180 Da",
-        "c": "Higher by 164 Da",
-        "d": "Higher by 182 Da"
+        "a": "Product 1 only, attached to the N-terminus",
+        "b": "Neither product, because no amine is left to react",
+        "c": "Product 2 only, attached to the backbone",
+        "d": "Both products, now attached to the N-terminus"
       },
-      "key": "c",
-      "hint": "What was lost when product 1 formed? What does borohydride add to the bond at carbon 1?",
-      "explanation": "Joining the peptide and glucose with loss of water adds 180 − 18 = 162 Da and gives product 1. Borohydride reduces its –CH=N– to –CH₂–NH–, which adds two hydrogens, for 164 Da in all. This amine linkage survives when the free sugar is removed. Without borohydride, product 1 would react with water and give back the original peptide.",
+      "key": "b",
+      "hint": "List every amine that the original peptide has.",
+      "explanation": "Glucose attaches by forming a C=N bond with an amine. In this peptide the N-terminus is blocked by an acetyl group, so the lysine side chain is its only amine, and alanine has none in its side chain. Nothing is left that could react. In an ordinary peptide the free N-terminus could still take up glucose, which makes that answer tempting. The nitrogens of the backbone are amides, whose lone pairs are shared with C=O groups.",
       "sources": [
+        "os_org_19_8",
         "os_org_24_6"
       ]
     },

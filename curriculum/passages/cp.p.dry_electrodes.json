@@ -68,20 +68,20 @@
   ],
   "questions": [
     {
-      "id": "cp.p.dry_electrodes.q1",
+      "id": "cp.p.dry_electrodes.q5",
       "topic": "circuits",
       "subtopic": "Resistances in series",
       "needs_passage": true,
-      "prompt": "A new type of electrode is tested in the same way with amplifier 1, which reports 0.25 mV. What is the resistance of each contact?",
+      "prompt": "Take the recording from the gel electrodes as the true size of the heart's signal. About what was the resistance of each bare steel contact at the end of the run?",
       "options": {
-        "a": "750 kΩ",
-        "b": "1,500 kΩ",
-        "c": "3,000 kΩ",
-        "d": "4,000 kΩ"
+        "a": "70 kΩ",
+        "b": "125 kΩ",
+        "c": "180 kΩ",
+        "d": "500 kΩ"
       },
       "key": "b",
-      "hint": "What fraction of the whole circuit's resistance must the amplifier have? Then remember how many contacts there are.",
-      "explanation": "The amplifier gets 0.25 of the signal, so its 1,000 kΩ must be a quarter of the total. The total is 4,000 kΩ, which leaves 3,000 kΩ for two equal contacts, or 1,500 kΩ each. Stopping at 3,000 kΩ gives the pair, not each contact.",
+      "hint": "What share of the signal reached the amplifier at that moment?",
+      "explanation": "At the end the gel pair gave 1.10 mV and the steel pair 0.88 mV, so amplifier 1 received 0.88 ÷ 1.10 = 0.80 of the signal. Its input is 1,000 kΩ, so the whole loop is 1,000 ÷ 0.80 = 1,250 kΩ. The two contacts share the other 250 kΩ, or 125 kΩ each. Using the 1.20 mV from the start of the run gives about 180 kΩ. At the start the share was one half and each contact was 500 kΩ, as in Table 1.",
       "sources": [
         "os_phys_21_1"
       ]

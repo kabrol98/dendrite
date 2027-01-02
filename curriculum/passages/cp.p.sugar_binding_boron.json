@@ -158,20 +158,20 @@
   ],
   "questions": [
     {
-      "id": "cp.p.sugar_binding_boron.q1",
+      "id": "cp.p.sugar_binding_boron.q6",
       "topic": "chemical_equilibrium",
-      "subtopic": "Equilibrium constant from half-binding",
+      "subtopic": "Matching two sugars on a binding curve",
       "needs_passage": true,
-      "prompt": "What is the apparent K for glucose at pH 7.4?",
+      "prompt": "A disk of the gel has settled in 20 mM glucose at pH 7.4. It is moved to 0.5 mM fructose at the same pH. Assume that its boron binds as in Figure 1. What happens to its size?",
       "options": {
-        "a": "0.005 M⁻¹",
-        "b": "0.2 M⁻¹",
-        "c": "5 M⁻¹",
-        "d": "200 M⁻¹"
+        "a": "It shrinks to about half of its swelling",
+        "b": "It shrinks back almost completely",
+        "c": "It stays about the same",
+        "d": "It swells much further"
       },
       "key": "c",
-      "hint": "At what concentration is half of the boronic acid bound? What does K equal at that point?",
-      "explanation": "When half is bound, [bound] = [unbound], so K = 1 ÷ [sugar]. For glucose Figure 1 reaches 50% at 200 mM, or 0.200 M, which gives K = 5 M⁻¹. Leaving the concentration in millimolar gives 0.005, which has the unit mM⁻¹. The value of 200 M⁻¹ belongs to fructose, which reaches 50% at 5 mM.",
+      "hint": "What does the swelling follow, and what is its value in each solution?",
+      "explanation": "The swelling follows the share of boron in the bound form. Figure 1 gives 9.1% for 20 mM glucose and also 9.1% for 0.5 mM fructose, so the disk keeps about the same size. The fructose solution is 40 times as dilute, which suggests shrinking, but fructose binds 40 times as tightly. The gel can't tell the two sugars apart, which is one of the obstacles that the authors name.",
       "sources": [
         "os_chem_13_2"
       ]
@@ -197,20 +197,20 @@
       ]
     },
     {
-      "id": "cp.p.sugar_binding_boron.q3",
+      "id": "cp.p.sugar_binding_boron.q7",
       "topic": "chemical_equilibrium",
-      "subtopic": "Coupled equilibria and pH",
+      "subtopic": "Judging the useful range of a sensor",
       "needs_passage": true,
-      "prompt": "Fructose is added to a solution of the boronic acid at pH 7.4 that contains no buffer. What happens to the pH?",
+      "prompt": "Glucose in blood is usually between about 4 and 10 mM. What does Figure 1 suggest about how this boronic acid would respond in that range at pH 7.4?",
       "options": {
-        "a": "It falls, because the OH groups of the sugar are much stronger acids than boronic acids",
-        "b": "It falls, because removing RB(OH)₃⁻ makes more RB(OH)₂ ionize",
-        "c": "It rises, because each sugar that binds releases two molecules of water",
-        "d": "It stays at 7.4, because both free forms of the boronic acid bind the sugar equally well"
+        "a": "Strongly, because its bound share would pass from under 20% to over 80%",
+        "b": "Strongly, because about half of it would be bound",
+        "c": "Weakly, because more than 95% of it would be bound throughout",
+        "d": "Weakly, because less than 5% of it would be bound"
       },
-      "key": "b",
-      "hint": "Which of the two forms does the sugar use up? How does the first equilibrium respond?",
-      "explanation": "Fructose binds the anion, which lowers [RB(OH)₃⁻]. The equilibrium RB(OH)₂ + H₂O ⇌ RB(OH)₃⁻ + H⁺ then shifts to the right and releases H⁺, so the pH falls. The pH would stay the same if both free forms bound the sugar equally well, but the passage says that the uncharged acid hardly binds. Water is the solvent, so two more molecules change nothing. This is why the measurements in the passage needed a strong buffer.",
+      "key": "d",
+      "hint": "Check which line you are reading before you judge the height.",
+      "explanation": "The glucose line is at 2.4% bound at 5 mM and 4.8% at 10 mM. Hardly any of the boronic acid is bound in this range, so the signal would be small. Half-binding at 5 mM is read from the fructose line. Lowering the pKa, as the authors suggest, would turn more of the boronic acid into the anion at pH 7.4 and so raise the bound share at a given glucose concentration.",
       "sources": [
         "os_chem_13_3",
         "os_chem_15_3"
@@ -237,23 +237,23 @@
       ]
     },
     {
-      "id": "cp.p.sugar_binding_boron.q5",
+      "id": "cp.p.sugar_binding_boron.q8",
       "topic": "chemical_equilibrium",
-      "subtopic": "Predicting a response at another pH",
+      "subtopic": "Two sugars and one binder",
       "needs_passage": true,
-      "prompt": "The gel is placed in a buffer at pH 10.8 and glucose is added. Compared with its response at pH 7.4, how will it respond?",
+      "prompt": "A solution at pH 7.4 contains 200 mM glucose, 5 mM fructose and a small amount of the boronic acid. In what state is the boronic acid?",
       "options": {
-        "a": "It will swell little, because the sugar can't bind boron that already carries OH⁻",
-        "b": "It will swell much more, because far more of its boron can bind glucose",
-        "c": "It will shrink, because binding glucose removes OH⁻ and its charge from the boron",
-        "d": "It will swell little, because nearly all of its boron is already charged"
+        "a": "Almost all with fructose, and very little unbound or with glucose",
+        "b": "About a third unbound, a third with glucose and a third with fructose",
+        "c": "About half with glucose and half with fructose, and almost none unbound",
+        "d": "Almost all with glucose, and very little unbound or with fructose"
       },
-      "key": "d",
-      "hint": "What makes the gel swell? How much of that is there before any glucose is added at pH 10.8?",
-      "explanation": "The gel swells when it gains fixed charge. At pH 10.8, two units above the pKa of 8.8, about 99% of the boron is already RB(OH)₃⁻. Glucose does bind this anion well, but the product has the same single charge, so the total hardly changes. The idea of much more swelling counts the bound sugar instead of the charge. At pH 7.4 only about 4% is charged without sugar, which leaves room for a large increase.",
+      "key": "b",
+      "hint": "For each sugar on its own, how does the bound amount compare with the unbound amount?",
+      "explanation": "In Figure 1, 200 mM glucose alone binds half of the boronic acid, so glucose-bound and unbound amounts are equal. The same is true of 5 mM fructose alone. When both are present, each bound amount still equals the unbound amount, because K and the sugar concentration haven't changed. Three equal parts make a third each. Adding the two halves from the graph would leave none unbound, but the sugars compete for the same boron.",
       "sources": [
         "os_org_20_3",
-        "os_chem_13_3"
+        "os_chem_13_2"
       ]
     }
   ]
