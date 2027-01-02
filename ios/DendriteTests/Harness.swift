@@ -1,5 +1,6 @@
 import DendriteCore
 import Foundation
+import SQLite3
 import Testing
 @testable import Dendrite
 
@@ -252,4 +253,168 @@ extension StudyModel {
 extension ScreenModels {
     /// Today's review, opened.
     var daily: Review { Review(self) }
+}
+
+
+
+/// A clock the test moves by hand.
+@MainActor final class StudyClock {
+    var date = try! Date("2026-12-30T20:00:00Z", strategy: .iso8601)
+    var zone = TimeZone(identifier: "America/New_York")!
+    var now: StudyMoment { StudyMoment(date, in: zone) }
+    /// Changing `date` alone is like changing the time in Settings.
+    private(set) var uptime = ContinuousClock.now
+    func advance(days: Int = 0, minutes: Int = 0) {
+        let seconds = days * 86_400 + minutes * 60
+        date += Double(seconds)
+        uptime += .seconds(seconds)
+    }
+}
+
+@MainActor final class FakeTutor: TutorService {
+    var chunks = ["Ribosomes ", "read mRNA."]
+    var signInID: String?
+    var failure: (any Error)?
+    /// Runs before the answer ends.
+    var whileReplying: (() -> Void)?
+    private(set) var prompts: [ChatPrompt] = []
+    func reply(to chat: ChatPrompt, willSend: @escaping @MainActor () throws -> Void, onText: @escaping @MainActor (String) -> Void) async throws {
+        try willSend()
+        prompts.append(chat)
+        chunks.forEach(onText)
+        whileReplying?()
+        if let failure { throw failure }
+    }
+}
+
+/// A second connection that keeps the database locked.
+struct Lock {
+    let path: String
+    init(_ path: String) { self.path = path }
+    func hold(_ work: () throws -> Void) throws {
+        var database: OpaquePointer?
+        defer { sqlite3_close(database) }
+        try #require(sqlite3_open(path, &database) == SQLITE_OK)
+        try #require(sqlite3_exec(database, "BEGIN EXCLUSIVE", nil, nil, nil) == SQLITE_OK)
+        try work()
+    }
+}
+
+/// An in-memory store that can refuse new observations or settings, as when the iPad is full.
+final class FailingStore: StudyStore, @unchecked Sendable {
+    private let store = InMemoryStudyStore()
+    var failsToAppend = false, failsToSaveSettings = false, failsToReadSettings = false, failsToStartSessions = false, failsToReadPassages = false, failsToReadBank = false
+    /// Saving any of these fails, and whatever is saved with them.
+    var settingsToFail: Set<String> = []
+    /// How many of the next reads of passages fail.
+    var passageReadsToFail = 0
+
+    func append(_ observations: [StudyObservation], with setting: SettingChange?) throws {
+        if failsToAppend { throw CocoaError(.fileWriteOutOfSpace) }
+        try store.append(observations, with: setting)
+    }
+    func snapshot() throws -> StudySnapshot { store.snapshot() }
+    func saveCurriculum(_ curriculum: Curriculum) throws { try store.saveCurriculum(curriculum) }
+    func saveCards(_ cards: [ReviewCard]) throws { try store.saveCards(cards) }
+    func deleteObservation(id: String) throws { try store.deleteObservation(id: id) }
+    func deleteAll() throws { store.deleteAll() }
+    func setting(_ key: String) throws -> Data? {
+        if failsToReadSettings { throw CocoaError(.fileReadUnknown) }
+        return store.setting(key)
+    }
+    func saveSettings(_ settings: [SettingChange]) throws {
+        if settings.contains(where: { settingsToFail.contains($0.key) }) { throw CocoaError(.fileWriteOutOfSpace) }
+        for setting in settings { try saveSetting(setting.key, setting.value) }
+    }
+    func saveSetting(_ key: String, _ value: Data?) throws {
+        if failsToSaveSettings || settingsToFail.contains(key) { throw CocoaError(.fileWriteOutOfSpace) }
+        store.saveSetting(key, value)
+    }
+    func messages(in conversationID: String) throws -> [ChatMessage] { store.messages(in: conversationID) }
+    func saveMessages(_ messages: [ChatMessage]) throws { store.saveMessages(messages) }
+    func deleteMessages(in conversationID: String) throws { store.deleteMessages(in: conversationID) }
+    func bank() throws -> BankSnapshot {
+        if failsToReadBank { throw CocoaError(.fileReadUnknown) }
+        return store.bank()
+    }
+    func saveStarterQuestions(_ questions: [BankQuestion]) throws { store.saveStarterQuestions(questions) }
+    func addGeneratedQuestions(_ questions: [SessionQuestion], topicID: String) throws -> [BankQuestion] { try store.addGeneratedQuestions(questions, topicID: topicID) }
+    func saveSession(_ session: PracticeSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?, with settings: [SettingChange]) throws {
+        if settings.contains(where: { failsToSaveSettings || settingsToFail.contains($0.key) }) { throw CocoaError(.fileWriteOutOfSpace) }
+        try store.saveSession(session, use: use, hiding: flag, with: settings)
+    }
+    func startSession(_ session: PracticeSession, uses: [QuestionUse]) throws {
+        if failsToStartSessions { throw CocoaError(.fileWriteOutOfSpace) }
+        try store.startSession(session, uses: uses)
+    }
+    func setFlag(_ questionID: String, _ flagged: StudyMoment?) throws { try store.setFlag(questionID, flagged) }
+    func passages() throws -> PassageRecord {
+        if passageReadsToFail > 0 { passageReadsToFail -= 1; throw CocoaError(.fileReadUnknown) }
+        if failsToReadPassages { throw CocoaError(.fileReadUnknown) }
+        return store.passages()
+    }
+    func isInTimedSection() throws -> Bool {
+        if failsToReadPassages { throw CocoaError(.fileReadUnknown) }
+        return store.isInTimedSection()
+    }
+    func startPassages(_ session: PassageSession, reserving uses: [QuestionUse]) throws { try store.startPassages(session, reserving: uses) }
+    func savePassages(_ session: PassageSession, use: QuestionUse?, hiding flag: (questionID: String, at: StudyMoment)?) throws {
+        store.savePassages(session, use: use, hiding: flag)
+    }
+    func saveTimed(_ session: PassageSession, use: QuestionUse?, mark: PassageMark?, with setting: SettingChange?) throws {
+        if failsToAppend { throw CocoaError(.fileWriteOutOfSpace) }
+        store.saveTimed(session, use: use, mark: mark, with: setting)
+    }
+    func facts() throws -> FactRecord { store.facts() }
+    func append(_ review: FactReview, with change: MarkChange?) throws { try store.append(review, with: change) }
+    func setClaimed(_ isClaimed: Bool, _ reviewID: String, with change: MarkChange?) throws { try store.setClaimed(isClaimed, reviewID, with: change) }
+    func setMark(_ mark: FactMark, _ cardID: String, _ moment: StudyMoment?) throws { store.setMark(mark, cardID, moment) }
+    func mistakeLog() throws -> MistakeLog { store.mistakeLog() }
+    func saveMistake(_ mistake: ExamMistake, on exam: LoggedExam?, with setting: SettingChange?) throws { try store.saveMistake(mistake, on: exam, with: setting) }
+    func updateLoggedExam(_ exam: LoggedExam) throws { store.updateLoggedExam(exam) }
+    func deleteMistake(_ id: String, with setting: SettingChange?) throws { store.deleteMistake(id, with: setting) }
+    func deleteMistakes(in examID: String, with setting: SettingChange?) throws { store.deleteMistakes(in: examID, with: setting) }
+}
+
+/// Replies with a script, one entry per request, and with the demo's good reply once it is used up.
+@MainActor final class GapTutor: TutorService {
+    enum Reply { case text(String), fields([String: Any]), failure(any Error), hang }
+    var script: [Reply] = []
+    var signInID: String?
+    /// Runs while a request is on its way.
+    var during: () -> Void = {}
+    private(set) var prompts: [ChatPrompt] = []
+    var names: [String] { prompts.map { $0.format?.name ?? "" } }
+
+    func reply(to chat: ChatPrompt, willSend: @escaping @MainActor () throws -> Void, onText: @escaping @MainActor (String) -> Void) async throws {
+        try willSend()
+        prompts.append(chat)
+        during()
+        let name = try #require(chat.format?.name)
+        switch script.isEmpty ? .fields(MockProvider.goodGapReply(name)!) : script.removeFirst() {
+        case .text(let text): onText(text)
+        case .fields(let fields): onText(String(decoding: MockProvider.json(fields), as: UTF8.self))
+        case .failure(let error): throw error
+        case .hang: try await Task.sleep(for: .seconds(20))
+        }
+    }
+}
+
+extension StudyIdeas {
+    /// Ideas for the demo's sums, by whether the number is odd, and one for every card.
+    @MainActor static func demo(_ study: StudyModel, mixUp: (String) -> String = { "Made-up \($0) mix-up." }) throws -> [StudyIdeas] {
+        let library = try #require(study.factCards), questions = try #require(study.starter).questions
+        let parents = Dictionary(uniqueKeysWithValues: library.syllabus.topics.map { ($0.id, $0) })
+        func broad(_ id: String) -> String { parents[id]?.parentID.map(broad) ?? id }
+        func isHere(_ id: String) -> Bool { parents[broad(id)]?.categoryID == "1A" }
+        let tagged = questions.filter { isHere($0.topicID) }, cards = library.cards.filter { isHere($0.topicID) }
+        let topics = Set(tagged.map(\.topicID) + cards.map { broad($0.topicID) })
+        let file: [String: Any] = [
+            "schema_version": 1, "category": "1A",
+            "topics": Dictionary(uniqueKeysWithValues: topics.map { ($0, ["odd", "even", "other"].map { ["id": $0, "name": "The \($0) idea", "mix_up": mixUp($0)] }) }),
+            "questions": Dictionary(uniqueKeysWithValues: tagged.map { ($0.id, "\($0.topicID).\(Int($0.id.split(separator: "_").last!)!.isMultiple(of: 2) ? "even" : "odd")") }),
+            "cards": Dictionary(uniqueKeysWithValues: cards.map { ($0.id, "\(broad($0.topicID)).other") }),
+        ]
+        return [try StudyIdeas(library: library, questions: questions, files: [MockProvider.json(file)], worked: study.starter?.worked ?? [])]
+    }
 }

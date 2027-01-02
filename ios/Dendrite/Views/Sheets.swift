@@ -6,7 +6,7 @@ struct LogLessonSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var title = ""
     @State private var date = Date.now
-    static let maximumTitle = 65
+    static let maximumTitle = TopicMap.maximumTitle
 
     var body: some View {
         NavigationStack {
@@ -44,24 +44,6 @@ struct LogLessonSheet: View {
         let calendar = Calendar.current
         let day = calendar.isDateInToday(date) ? nil : calendar.date(bySettingHour: 12, minute: 0, second: 0, of: date)
         if study.logLesson(title, on: day) { dismiss() }
-    }
-}
-
-/// Everything `StudyModel.eraseEverything` removes, by the tables that hold it. A test checks that no table is left out.
-enum EraseWarning {
-    static let contents: [(name: String, tables: Set<String>)] = [
-        ("lessons and topics", ["topics", "edges"]),
-        ("answers and drawings", ["study_events", "attempts", "review_cards"]),
-        ("study sessions, passages, timed sections and added questions", ["bank_sessions", "bank_uses", "bank_questions", "passage_sessions", "passage_uses", "passage_marks"]),
-        ("fact card reviews", ["fact_reviews"]),
-        ("anything you hid or skipped", ["bank_flags", "passage_flags", "fact_marks"]),
-        ("logged exam mistakes", ["mistake_exams", "mistake_entries"]),
-        ("conversations", ["messages"]),
-        // The exam plan with its goals and the scores are settings too.
-        ("practice exams, their scores and reports, goals, drafts and settings", ["settings"]),
-    ]
-    static var text: String {
-        "Save a backup first if you might want this back. Erasing can’t be undone. It removes from this iPad your \(contents.map(\.name).joined(separator: ", ")). “Add new questions automatically” turns off. ChatGPT stays connected."
     }
 }
 

@@ -2,15 +2,6 @@ import DendriteCore
 import SwiftUI
 
 extension TopicStrength {
-    var title: String {
-        switch self {
-        case .notEnough: "Not enough yet"
-        case .needsWork: "Needs work"
-        case .gettingThere: "Getting there"
-        case .rightSoFar: "Right so far"
-        case .strong: "Strong"
-        }
-    }
     var color: Color {
         switch self {
         case .notEnough: .canvas

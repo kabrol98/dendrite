@@ -726,36 +726,6 @@ private struct GapEnd: View {
     }
 }
 
-enum GapWording {
-    static let startedOver = "Something you missed here was hidden, withdrawn or settled, so your tutor started over with what’s left."
-
-    static func startAgain(_ reason: GapSession.Sharing) -> String {
-        switch reason {
-        case .removed, .changed: "What you missed here has changed, so your tutor starts over with what’s there now."
-        case .notAgreed: "Your tutor works with you once you’ve agreed to what it gets. Nothing more is sent until then, and it starts over."
-        case .signedOut: "ChatGPT was disconnected, so what you agreed to has ended. Nothing more is sent until you agree again, and your tutor starts over."
-        case .restored: "This came from a backup, so your tutor starts over. Nothing is sent until you start."
-        }
-    }
-
-    /// What the new answers did to the topic's record. Only the app's own counts and label, and the same answers as the label.
-    static func change(_ standing: TopicStrengths.Standing, rightBefore: Int, answeredBefore: Int, answered: Int) -> String {
-        let answers = standing.answers, things = standing.cards.total == 0 ? TopicCatalog.items(answers.total, "question") : "\(answers.total) questions and cards"
-        let now = "\(answers.correct) of \(things) right."
-        guard answered > 0 else { return "There are no new questions left on this topic, so nothing has changed yet: " + now }
-        let before = answeredBefore == 0 ? "You had answered none before." : "Before this it was \(rightBefore) of \(answeredBefore)."
-        // Cards can't make up for too many missed questions.
-        let share = standing.share != answers.accuracy ? " of the questions" : ""
-        let next: String? = switch standing.strength {
-        case .needsWork: "It stays at Needs work until 60%\(share) are right."
-        case .gettingThere: standing.isMostlyRight ? "Strong needs right answers on another day too." : "Strong needs 80%\(share), on two different days."
-        case .notEnough: "Dendrite needs \(TopicStrengths.minimumAnswers) answers to say more."
-        case .rightSoFar, .strong: nil
-        }
-        return [now, before, next].compactMap { $0 }.joined(separator: " ")
-    }
-}
-
 // MARK: Too little to go on
 
 /// A few new questions on a topic missed on a practice exam, to see whether there is a gap.

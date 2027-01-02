@@ -387,7 +387,7 @@ struct ReportPage: View {
     private var done: some View { Button("Done") { model.closeReport() } }
 
     /// A check-up can be finished on a later day than it was started, and then counts as taken on that one.
-    static func day(of session: PracticeSession) -> LocalDay { ((session.isCheckUp ? session.ended : nil) ?? session.started).localDay }
+    static func day(of session: PracticeSession) -> LocalDay { session.reportDay }
 
     private func summary(_ report: SessionReport, _ next: WeekModel.Row?) -> some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -485,17 +485,13 @@ struct ReportPage: View {
     }
 
     /// Labels, because an option can be a whole sentence with its own capital and full stop.
-    static func answer(_ item: SessionReport.Item) -> String { answer(to: item.question.content, item.optionID, item.result) }
+    static func answer(_ item: SessionReport.Item) -> String { SessionReport.answerText(item) }
 
     static func answer(to content: SessionQuestion, _ optionID: String, _ result: SessionReport.Result?) -> String {
-        result == .seen ? "Your answer, after seeing it that day: \(content.options.first { $0.id == optionID }?.text ?? "")"
-            : answer(to: content, optionID, wasHinted: result == .helped)
+        SessionReport.answerText(to: content, optionID, result)
     }
 
     static func answer(to content: SessionQuestion, _ optionID: String, wasHinted: Bool) -> String {
-        func text(_ id: String) -> String { content.options.first { $0.id == id }?.text ?? "" }
-        let key = text(content.keyID)
-        guard optionID == content.keyID else { return "Your answer: \(text(optionID))\nCorrect answer: \(key)" }
-        return "Your answer\(wasHinted ? ", after a hint" : ""): \(key)"
+        SessionReport.answerText(to: content, optionID, wasHinted: wasHinted)
     }
 }
