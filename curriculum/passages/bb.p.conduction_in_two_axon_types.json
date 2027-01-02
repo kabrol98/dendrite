@@ -194,23 +194,22 @@
       ]
     },
     {
-      "id": "bb.p.conduction_in_two_axon_types.q4",
+      "id": "bb.p.conduction_in_two_axon_types.q6",
       "topic": "neurons",
-      "subtopic": "Loss of myelin",
+      "subtopic": "Conduction speed",
       "needs_passage": true,
-      "prompt": "At 37 °C, which drug applied to the bare stretch would best mimic the change that let some axons conduct again?",
+      "prompt": "An axon with myelin is 4 µm in diameter and has its nodes 1.2 mm apart. Which axon with myelin and the usual node spacing for its size should conduct at the same speed?",
       "options": {
-        "a": "One that makes Na⁺ channels inactivate sooner",
-        "b": "One that makes K⁺ channels open sooner",
-        "c": "One that partly blocks voltage-gated Na⁺ channels",
-        "d": "One that partly blocks voltage-gated K⁺ channels"
+        "a": "One 2.5 µm in diameter",
+        "b": "One 4 µm in diameter",
+        "c": "One 5 µm in diameter",
+        "d": "One 8 µm in diameter"
       },
-      "key": "d",
-      "hint": "What did cooling do to the action potential? Which drug would do the same?",
-      "explanation": "Cooling helped while making each action potential last longer. A longer one drives current along the axon for more time, which can make up for some of the loss through the bare membrane. K⁺ leaving the cell ends the action potential, so a drug that blocks K⁺ channels would also prolong it. The other three would weaken or shorten it, as warming does.",
+      "key": "c",
+      "hint": "Find the speed of the first axon, and then the rule that links speed and diameter in the other exhibit.",
+      "explanation": "Table 1 gives 30 m/s for a spacing of 1.2 mm. In Figure 1, axons with myelin conduct at 6 m/s for each µm of diameter, so 30 m/s needs 30 ÷ 6 = 5 µm. An 8 µm axon conducts at 48 m/s, which would be right only if doubling the spacing doubled the speed. The value 2.5 µm matches the 15 m/s seen at 0.3 mm, and 4 µm matches the 24 m/s seen at 0.6 mm.",
       "sources": [
-        "os_bio_35_2",
-        "os_ap_12_4"
+        "os_bio_35_2"
       ]
     },
     {

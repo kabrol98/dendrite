@@ -152,20 +152,20 @@
       ]
     },
     {
-      "id": "bb.p.cohesin_in_aging_oocytes.q3",
+      "id": "bb.p.cohesin_in_aging_oocytes.q6",
       "topic": "cell_division",
-      "subtopic": "Chromosome separation",
+      "subtopic": "Errors in meiosis I",
       "needs_passage": true,
-      "prompt": "Which event in meiosis I would best explain most of the abnormal eggs from 15-month-old mice?",
+      "prompt": "Suppose that the amount of protein C left on the chromosomes were the only thing that set the error rate. About how many of the 200 eggs injected with the active enzyme would then have been abnormal?",
       "options": {
-        "a": "Both homologs of a pair moved to the same side",
-        "b": "A pair of homologs crossed over more than once",
-        "c": "The cell failed to divide after the chromosomes had moved",
-        "d": "The sister chromatids of a chromosome separated too early"
+        "a": "10",
+        "b": "20",
+        "c": "50",
+        "d": "90"
       },
-      "key": "d",
-      "hint": "In a normal first division, do sister chromatids travel together or apart?",
-      "explanation": "Sister chromatids should stay joined through meiosis I and part only in meiosis II. An egg with one chromatid too many or too few must have had a pair of sisters come apart early. If both homologs had gone to one side, the egg would have gained or lost a joined pair of sister chromatids, which was seen in only a few eggs. A failed division would have doubled the whole set.",
+      "key": "c",
+      "hint": "At what age do untreated oocytes have as much protein C as the injected ones?",
+      "explanation": "The enzyme left 30% of protein C, which is the level at 12 months in Figure 1. At that age 25% of eggs are abnormal, and 25% of 200 is 50. Only 12 were found, which is why the amount of this protein can’t be the whole story. The values 10, 20 and 90 use the error rates at 3, 9 and 15 months, when 100%, 55% and 15% of the protein is left.",
       "sources": [
         "os_bio_11_1"
       ]
