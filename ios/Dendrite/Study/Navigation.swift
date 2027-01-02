@@ -49,6 +49,23 @@ final class Navigation {
         case workedMistake(String)
     }
 
+    struct NotebookPlace: Equatable {
+        /// `nil` for all notes.
+        var section: NotebookSection?
+        /// The open note.
+        var noteID: String?
+        var showsMore = false
+        /// Notes whose other ways are open.
+        var othersShown: Set<String> = []
+        /// It opens at the top, unless it was opened for a note or she is on her way back to one.
+        var isAtNote = false
+
+        mutating func arrive(at noteID: String?) {
+            isAtNote = noteID != nil
+            if let noteID { (self.noteID, section) = (noteID, nil) }
+        }
+    }
+
     private struct Place { let tab: Destination; var screen: Screen? }
     private var places = [Place(tab: .today)] { didSet { moves += 1 } }
     /// Counts every time a screen is opened, even the one that is already showing.
@@ -68,6 +85,8 @@ final class Navigation {
     var recallSearch = ""
     var tutorSearch = ""
     var sheet: Sheet?
+    /// How she left the notebook, kept while the app is open.
+    var notebook = NotebookPlace()
     /// With the name she gave the tutor.
     var notebookTitle = "Your tutor’s notebook"
     /// The search field takes the cursor, and turns this off.
@@ -145,6 +164,7 @@ final class Navigation {
     func openNotebook(_ noteID: String? = nil) {
         let isExercise = switch screen { case .comeback, .workedMistake: true; default: false }
         if isExercise, places.count > 1, case .notebook = places[places.count - 2].screen { back() } else { open(.notebook(noteID), in: .progress) }
+        notebook.arrive(at: noteID)
     }
     func openComeback(_ entryID: String) { open(.comeback(entryID), in: destination) }
     func open(_ mistake: WorkedMistake) { open(.workedMistake(mistake.id), in: destination) }

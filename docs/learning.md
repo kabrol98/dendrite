@@ -71,13 +71,15 @@ No model writes any of it. No note changes a label, a count or a plan. If she le
 | A broad area | It is one of the lowest areas of her score reports, and the app has questions on a topic in it that has no label yet. It names no topic, because a report can't say which one needs work | She answered a question on it since the import | Gone once there is nothing left to find out |
 | How she takes exams | At least 2 questions of the latest exam she logged are "Ran out of time", or at least 2 are "Misread it" | She did a passage or a timed section after that exam | Gone when a later exam doesn't show it |
 
-Only the first answer to a card on a day counts, and only a graded one: a card she typed, a short answer, or one she had to have shown. Her own "Missed" on a card she rates herself doesn't.
+Only the first answer to a card on a day counts, and only a graded one: a card she typed, a short answer, or one she had to have shown. Her own "Missed" on a card she rates herself doesn't. A card she marked "I know this already" is left out of the note.
 
-**Not me** and **Delete** are remembered. The same answers never bring the note back, and she can undo it while it is on screen. New ones can: 2 new misses on the idea, 3 new days of misses on a card, 2 new misses or a new exam mistake on the topic, a new report with the area, or 2 new mistakes of that kind. Deleting a mix-up removes the guess about the same idea too.
+**Not me** and **Delete** are remembered with the answers, mistakes or report behind the note, not with a day, so a clock that was wrong changes nothing. Those never bring the note back, and she can undo it while it is on screen. A note deleted in the first version of the notebook counts too, with every answer up to the update. New ones can: 2 new misses on the idea, 3 new days of misses on a card, 2 new misses or a new exam mistake on the topic, a new report with the area (the same one imported again isn't new), or 2 new mistakes of that kind. Deleting a mix-up removes the guess about the same idea too.
 
 **The list.** A mix-up that can be checked with a new question now comes first. After that the kinds take turns, so none fills the page: topics, guesses, cards, exams, her other mix-ups, areas. The page shows 10 open notes and keeps the rest under "more notes", because a notebook of everything names nothing. The card in Progress shows 3. Its dots, one for each note by section, also keep what was sorted out in the last 30 days.
 
-**Ways to work on a note** are only those that can start now (`NotebookWays`), one suggested and the rest under "Other ways". An area asks one question on each of its topics that has no label.
+**Ways to work on a note** are only those that can start now (`NotebookWays`), one suggested and the rest under "Other ways". An area asks one question on each of its topics that has no label. A timed section is offered only if there are enough unused questions for one.
+
+While the app is open, the page keeps its filter, the open note and the lists she opened, so a lesson leads back to the same place.
 
 ### Mix-ups she confirmed or wrote
 
@@ -101,7 +103,7 @@ Notes on the same question or card are joined, and wording she changed stays. De
 
 The same counts in a study session, a timed section that has ended or the new questions after work on a gap, once the note is due. Practice on the topic counts only when it was asked for the note. The answers are ordinary ones, with the usual reviews and [labels](#stronger-and-weaker-topics). The notebook is worked out from them again each time, so a crash loses nothing. Hiding a question takes its answer out, and the note opens again. If a question is withdrawn, its note and what was sorted out stay.
 
-**In Your week** it takes one minute of today's 30, set aside before the other items, and only if the daily review and the questions due again leave it. It isn't one of the day's two items. On a day without one, a single suggestion from the notebook takes its place: a guess to say yes or no to, or else up to 5 cards she keeps forgetting. It isn't the same one two days in a row if there is another.
+**In Your week** it takes one minute of today's 30, set aside before the other items, and only if the daily review and the questions due again leave it. It isn't one of the day's two items. On a day without one, a single suggestion from the notebook takes its place: a guess to say yes or no to, or else up to 5 cards she keeps forgetting, the same ones all day. After **Not today**, or once she deletes the note, nothing else is suggested that day. It isn't the same one two days in a row if there is another.
 
 **On a topic's page in Tutor** one line shows the first open note on that topic, if there is one.
 
@@ -356,7 +358,7 @@ If there is nothing to practice on the topic, Progress says how to clear the mis
 
 ### What to work on
 
-A topic is in [the notebook](#what-the-tutor-remembers) if it is Needs work, has an open exam mistake, or has a video to rewatch. Needs work comes first, then more exams with a mistake, more mistakes, the lower share from step 3, and syllabus order. Progress has the full list of topics in the card below the notebook.
+A topic is in [the notebook](#what-the-tutor-remembers) if it is Needs work, has an open exam mistake, or has a video to rewatch. Dismissing the video leaves it there while it has something to practice. Needs work comes first, then more exams with a mistake, more mistakes, the lower share from step 3, and syllabus order. Progress has the full list of topics in the card below the notebook.
 
 ### Rewatching a video
 

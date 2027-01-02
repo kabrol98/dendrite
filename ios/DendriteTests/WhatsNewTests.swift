@@ -68,7 +68,7 @@ import UIKit
         let items = models.whatsNew.unseen, toured = Set(Tour.features.steps.flatMap(\.features).map(\.id))
         #expect(Set(items.map(\.id)).isSuperset(of: ["week", "check-up", "passages", "timed", "gaps", "drawings"]) && toured.isDisjoint(with: items.map(\.id)))
         for item in items { #expect(!["up from", "sooner", "new in", " now "].contains { "\(item.title) \(item.text)".lowercased().contains($0) }, "\(item.id)") }
-        #expect(models.whatsNew.all.count == WhatsNew.released.flatMap(\.items).count, "Profile has everything")
+        #expect(models.whatsNew.all.map(\.id).sorted() == WhatsNew.released.flatMap(\.items).map(\.id).filter { $0 != WhatsNew.movedID }.sorted(), "Profile has everything but the move")
     }
 
     /// From a version without a tour, where she only looked around or set something.
@@ -138,6 +138,34 @@ import UIKit
         #expect(try shown(launch(WhatsNew.released)).isEmpty && !launch(WhatsNew.released).whatsNew.isOffered)
         models.tour.replay()
         #expect(models.tour.step.content == .welcome && models.tour.number == 1, "Profile has the whole tour")
+    }
+
+    /// From 0.6.1 straight to here. She never saw the notebook anywhere else.
+    @Test func whoeverSkippedTheFirstNotebookHearsOfNoMove() throws {
+        let study = try use()
+        study.save(WhatsNewModel.key, ["seen": ["drills-and-checks", "week-and-passages", "exam-scores"], "installed": []])
+        let models = try launch(WhatsNew.released)
+        #expect(shown(models) == ["notebook", "tutor", "share", "more"])
+        let steps = models.tour.tour.steps
+        #expect(steps.last?.features.map(\.id) == ["notebook-notices", "notebook-guesses", "score-reports"])
+        let text = steps.flatMap { [$0.title, $0.text] + $0.features.flatMap { [$0.title, $0.text] } }.joined(separator: " ").lowercased()
+        for word in ["moved", " now", "tutor page", "no longer"] { #expect(!text.contains(word), "\(word)") }
+        #expect(steps[0].text.contains("Progress"))
+        models.tour.finish()
+        let after = try launch(WhatsNew.released)
+        #expect(!after.whatsNew.isOffered && !after.whatsNew.all.contains { $0.id == WhatsNew.movedID } && after.whatsNew.all.contains { $0.id == "notebook-notices" }, "nor in Profile later")
+    }
+
+    /// From 0.6.2, where the notebook was on the Tutor page. Whether she had updated to that or installed it.
+    @Test(arguments: [true, false]) func whoeverKnewTheFirstNotebookHearsOfTheMove(_ wasInstalled: Bool) throws {
+        let study = try use(), before = WhatsNew.released.dropLast().map(\.id)
+        study.save(WhatsNewModel.key, ["seen": before, "installed": wasInstalled ? before : []])
+        let models = try launch(WhatsNew.released)
+        #expect(shown(models).isEmpty, "the tour doesn't open again")
+        #expect(ids(models) == ["notebook-moved", "notebook-notices", "notebook-guesses"] && !models.whatsNew.isForNew)
+        models.whatsNew.markSeen()
+        let after = try launch(WhatsNew.released)
+        #expect(ids(after).isEmpty && after.whatsNew.all.first?.id == "notebook-moved")
     }
 
     @Test func skippingTheUpdatesTourOrOpeningItsLastPageIsEnough() throws {

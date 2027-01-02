@@ -365,7 +365,7 @@ struct RootView: View {
         case .gapStart(let id): GapStartPage(gaps: models.gaps, guided: models.guided, account: account, topicID: id).id(id)
         case .gap: if let session = models.gaps.session { GapSessionPage(study: study, gaps: models.gaps, guided: models.guided, account: account, session: session).id(session.place.id) }
         case .gapCheck(let id): GapCheckPage(gaps: models.gaps, topicID: id).id(id)
-        case .notebook(let noteID): NotebookPage(ways: models.ways, noteID: noteID)
+        case .notebook: NotebookPage(ways: models.ways)
         case .comeback(let id): ComebackPage(gaps: models.gaps, entryID: id).id(id)
         case .workedMistake(let id): WorkedMistakePage(gaps: models.gaps, mistakeID: id).id(id)
         }

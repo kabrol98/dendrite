@@ -61,7 +61,7 @@ import Foundation
                 let count = areaQuestions(area.number).count
                 return count == 0 ? [] : [Way(title: "Answer \(TopicCatalog.items(count, "question"))", detail: "One on each topic, to find which need work · \(WeekModel.minutes(count * WeekPlanner.questionSeconds).lowercasedFirst)", kind: .area(area.number), isBlocked: gaps.blocking != nil)]
             case .exam:
-                return (timed.isOffered ? [Way(title: "Do a timed section", detail: "95 minutes, or half of that", kind: .timed)] : [])
+                return (timed.isOffered && (timed.screen == .running || !timed.sectionsLeft().isEmpty) ? [Way(title: "Do a timed section", detail: "95 minutes, or half of that", kind: .timed)] : [])
                     + (passages.hasPassages ? [Way(title: "Read a science passage", detail: passages.summary, kind: .passages)] : [])
             }
         }

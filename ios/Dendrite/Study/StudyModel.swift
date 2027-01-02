@@ -453,6 +453,7 @@ final class StudyModel {
         if here?.seen.isEmpty == false || there?.isNew != nil {
             var news = there ?? WhatsNewRecord()
             news.seen.formUnion(here?.seen ?? [])
+            if let passed = here?.passedBy { news.passedBy = (news.passedBy ?? []).union(passed) }
             news.isNew = nil
             try backup.store.saveSetting(WhatsNewModel.key, JSONEncoder().encode(news))
         }
