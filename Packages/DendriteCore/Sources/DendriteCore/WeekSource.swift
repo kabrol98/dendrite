@@ -29,6 +29,8 @@ public struct WeekSource: Sendable {
     /// Broad topics that work on a gap can start on, and the one that is open.
     public var gaps: Set<String> = []
     public var open: WeekItem?
+    /// A note of the tutor's comes back today.
+    public var hasNote = false
     let syllabus: Syllabus, curriculum: Curriculum, history: StudyHistory, bank: QuestionBank, schedule: CardSchedule, mistakes: MistakeLog
     /// Today's review, as shown.
     let offer: CardSchedule.Offer, order: CardOrder
@@ -129,7 +131,7 @@ public struct WeekSource: Sendable {
         }
 
         (planner.topics, planner.skipped) = (topics, skipped)
-        planner.open = open
+        (planner.open, planner.hasNote) = (open, hasNote)
         planner.reviewSeconds = schedule.expectedSeconds(offer, reviewDays, at: now, mcat: mcat, practiceExams: exams.map(\.day), days: WeekPlanner.length, resting: resting)
         let due = reviews.byDay(WeekPlanner.length, resting: resting)
         (planner.questions, planner.passages) = (due.map(\.count), due.map(\.passages))

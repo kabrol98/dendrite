@@ -87,15 +87,17 @@ public struct WeekDay: Codable, Hashable, Identifiable, Sendable {
     public internal(set) var items: [WeekItem]
     /// Today only: work on a gap for which there is no room, there if she has time. It isn't counted in `seconds`.
     public internal(set) var extra: WeekItem?
+    /// Today only: time for one question on something she mixed up before. `nil` without one, and in a plan from before there were any.
+    public internal(set) var note: Int?
     public var day: LocalDay? { LocalDay(id) }
     fileprivate var isSound: Bool {
         // Far above anything real, and small enough to add up.
         let time = 0...86_400, count = 0...100_000
-        return time.contains(reviewSeconds) && count.contains(questions) && count.contains(passages ?? 0)
+        return time.contains(reviewSeconds) && count.contains(questions) && count.contains(passages ?? 0) && time.contains(note ?? 0) && (rest == nil || note == nil)
             && items.count <= (rest == nil ? WeekPlanner.itemsPerDay : 0) && (rest == nil || extra == nil)
             && (items + [extra].compactMap { $0 }).allSatisfy { time.contains($0.seconds) && (1...1_000).contains($0.target) }
     }
-    public var seconds: Int { reviewSeconds + WeekPlanner.seconds(questions: questions, passages: passages ?? 0) + items.reduce(0) { $0 + $1.seconds } }
+    public var seconds: Int { reviewSeconds + WeekPlanner.seconds(questions: questions, passages: passages ?? 0) + items.reduce(0) { $0 + $1.seconds } + (note ?? 0) }
 }
 
 /// The next 7 days, today first.
@@ -106,7 +108,7 @@ public struct WeekPlan: Codable, Hashable, Sendable {
     public var isSound: Bool {
         guard days.count == WeekPlanner.length, let first = days[0].day, Set(items.map(\.id)).count == items.count else { return false }
         return days.enumerated().allSatisfy { index, day in
-            day.id == first.adding(days: index).description && day.isSound && (index == 0 || day.extra == nil)
+            day.id == first.adding(days: index).description && day.isSound && (index == 0 || day.extra == nil && day.note == nil)
         }
     }
     public mutating func removeLater(_ id: String) { for index in days.indices.dropFirst() { days[index].items.removeAll { $0.id == id } } }
@@ -185,6 +187,8 @@ public struct WeekPlanner: Sendable {
     public var skipped: [String: String] = [:]
     /// Work on a gap that she started and didn't finish. It comes first today, and no other starts beside it.
     public var open: WeekItem?
+    /// A note of the tutor's comes back today, as one question.
+    public var hasNote = false
 
     public init(today: LocalDay) { self.today = today }
 
@@ -233,6 +237,8 @@ public struct WeekPlanner: Sendable {
             used.insert(open.activity)
             if let topic = topics.firstIndex(where: { $0.id == open.activity.topicID }) { (turns[topic], last[topic]) = (turns[topic] + 1, 0) }
         }
+        // One minute, and only where the day has it left.
+        if hasNote, days[0].rest == nil, Self.questionSeconds <= left(days[0]) { days[0].note = Self.questionSeconds }
         for index in days.indices where days[index].rest == nil {
             func place(_ topic: Int, asGoal: Bool) {
                 guard days[index].items.count < Self.itemsPerDay, let item = item(topics[topic], on: index, in: days[index], except: used, asGoal: asGoal),

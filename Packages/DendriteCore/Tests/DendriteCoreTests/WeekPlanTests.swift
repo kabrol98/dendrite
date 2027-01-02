@@ -57,6 +57,23 @@ private func ids(_ plan: WeekPlan) -> [[String]] { plan.days.map { $0.items.map(
         }
     }
 
+    /// A note takes one minute of the day's time, never more than there is, and never on a day of rest.
+    @Test func aNoteComingBackFitsInTheDay() throws {
+        for review in [0, 600, 1_690, 1_740, 1_741, 1_800, 2_400] {
+            for exams in [[], [0], [-1]] {
+                var planner = planner([topic("a", gap: true), topic("b")], review: review, exams: exams)
+                let without = planner.plan()
+                planner.hasNote = true
+                let plan = planner.plan(), fits = review <= 1_740 && exams.isEmpty
+                check(plan, planner)
+                #expect(plan.days[0].note == (fits ? 60 : nil) && plan.days.dropFirst().allSatisfy { $0.note == nil } && plan.isSound, "\(review) \(exams)")
+                #expect(without.days[0].note == nil && plan.days.allSatisfy { $0.items.count <= 2 })
+                if !fits { #expect(plan == without) }
+                #expect(try JSONDecoder().decode(WeekPlan.self, from: JSONEncoder().encode(plan)) == plan)
+            }
+        }
+    }
+
     @Test func everyPlanKeepsTheLimitsWhateverIsInIt() {
         var random: UInt64 = 7
         func roll(_ count: Int) -> Int {
