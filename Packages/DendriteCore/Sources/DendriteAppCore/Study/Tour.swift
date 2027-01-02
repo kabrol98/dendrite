@@ -34,6 +34,8 @@ public struct TourFeature: Identifiable, Equatable, Sendable {
     /// A screen the student can open from here.
     public enum Place: Hashable, Sendable {
         case tab(Destination), practice, week, exams, share
+        /// A topic with one of Pip's mistakes left to fix, or else the Tutor page.
+        case workedMistake
         /// A topic in Recall, with the exercise to pick.
         case topic(String, RecallExercise)
     }
@@ -97,11 +99,14 @@ public struct TourProgress: Codable, Equatable {
     /// Finished or skipped.
     public var isFinished = false
     public var followsRestore = false
+    /// The updates this app had when it was finished, by `WhatsNew`'s IDs. Missing in what earlier versions saved.
+    public var covered: Set<String>?
 
-    public init(step: String? = nil, isFinished: Bool = false, followsRestore: Bool = false) {
+    public init(step: String? = nil, isFinished: Bool = false, followsRestore: Bool = false, covered: Set<String>? = nil) {
         self.step = step
         self.isFinished = isFinished
         self.followsRestore = followsRestore
+        self.covered = covered
     }
 }
 
@@ -129,6 +134,8 @@ public final class TourModel {
     private var updateStep: String?
     private var onUpdateSeen: () -> Void = {}
     private let hasStudied: () -> Bool
+    /// What is in this app, from `WhatsNewModel`.
+    @ObservationIgnored var updates: Set<String> = []
 
     public init(study: StudyModel, tour: Tour = .features, hasStudied: @escaping () -> Bool) {
         (self.study, self.tour, full, self.hasStudied) = (study, tour, tour, hasStudied)
@@ -139,6 +146,8 @@ public final class TourModel {
 
     public var isShowing: Bool { stage == .showing }
     public var isAside: Bool { stage == .aside }
+    /// Whether she finished or skipped the whole tour in an app that had this update.
+    func hasCovered(_ update: String) -> Bool { progress.covered?.contains(update) == true }
     private var index: Int { tour.steps.firstIndex { $0.id == (tour.isUpdate ? updateStep : progress.step) } ?? 0 }
     public var step: TourStep { tour.steps[index] }
     /// Counts from 1.
@@ -177,7 +186,7 @@ public final class TourModel {
     public func finish() {
         stage = .closed
         guard !tour.isUpdate else { onUpdateSeen(); tour = full; return }
-        save { $0 = TourProgress(isFinished: true) }
+        save { $0 = TourProgress(isFinished: true, covered: updates) }
     }
 
     public func replay() {
@@ -195,7 +204,7 @@ public final class TourModel {
     /// Opening something from the last step finishes the tour, so the next launch doesn't bring it back. Until then she can return to it.
     public func noteOpened() {
         guard isLast else { return }
-        if tour.isUpdate { onUpdateSeen() } else { save { $0.isFinished = true } }
+        if tour.isUpdate { onUpdateSeen() } else { save { ($0.isFinished, $0.covered) = (true, updates) } }
     }
     public func comeBack() { if stage == .aside { stage = .showing } }
 

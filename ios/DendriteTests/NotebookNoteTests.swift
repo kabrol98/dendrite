@@ -69,16 +69,17 @@ import UIKit
 
     /// What VoiceOver reaches on a page at this width and text size, once there is something and it stays the same. On a slow machine that
     /// can take seconds. A page that should be empty is read once.
-    private func read(_ view: some View, _ width: CGFloat, _ type: DynamicTypeSize, _ navigation: Navigation = Navigation(), isEmpty: Bool = false) throws -> [Seen] {
+    private func read(_ view: some View, _ width: CGFloat, _ type: DynamicTypeSize, _ navigation: Navigation = Navigation(), isEmpty: Bool = false, height: CGFloat = 9000, then act: (UIWindow) throws -> Void = { _ in }) throws -> [Seen] {
         typealias Switch = @convention(c) (Bool) -> Void
         if let library = dlopen("/usr/lib/libAccessibility.dylib", RTLD_NOW), let symbol = dlsym(library, "_AXSSetAutomationEnabled") { unsafeBitCast(symbol, to: Switch.self)(true) }
         let window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
         defer { window.isHidden = true }
-        window.frame = CGRect(x: 0, y: 0, width: width, height: 9000)
+        window.frame = CGRect(x: 0, y: 0, width: width, height: height)
         window.rootViewController = UIHostingController(rootView: view.environment(navigation).environment(Connectivity()).environment(\.horizontalSizeClass, width < 600 ? .compact : .regular).dynamicTypeSize(type))
         window.makeKeyAndVisible()
         func layOut() { window.layoutIfNeeded(); RunLoop.main.run(until: .now + 0.05) }
         for _ in 0..<6 { layOut() }
+        try act(window)
         var found = elements(window)
         let limit = Date.now + 5
         while !isEmpty, .now < limit {
@@ -126,6 +127,37 @@ import UIKit
         clock.advance(days: 1)
         await app.models.week.update()
         expect(try read(WeekCard(week: app.models.week, gaps: app.models.gaps), width, type), buttons: ["Yes, that’s me", "Not me", "Skip the note from Sage’s notebook", "Open Sage’s notebook"], inside: width)
+    }
+
+    /// Far down a long page, after Delete and Not me: the message and Undo are on the screen, and on top of nothing.
+    @Test(arguments: [CGSize(width: 744, height: 1000), CGSize(width: 1133, height: 620)], [DynamicTypeSize.large, .accessibility5]) func undoIsInViewWhereverSheIs(_ size: CGSize, _ type: DynamicTypeSize) async throws {
+        let app = try await launch(), navigation = Navigation()
+        try practice(app)
+        for id in ["topic:enzymes", "idea:enzymes.odd"] {
+            navigation.openNotebook(id)
+            let note = try #require(app.notebook.notes.all.first { $0.id == id })
+            var notes: CGRect?
+            let seen = try read(NotebookPage(ways: app.models.ways), size.width, type, navigation, height: size.height) { window in
+                func scrolls(_ view: UIView) -> [UIScrollView] { ((view as? UIScrollView).map { [$0] } ?? []) + view.subviews.flatMap(scrolls) }
+                let scroll = try #require(scrolls(window).first { $0.bounds.width > size.width * 0.9 })
+                app.notebook.remove(note)
+                #expect(app.notebook.removal != nil)
+                for _ in 0..<6 {
+                    window.layoutIfNeeded()
+                    RunLoop.main.run(until: .now + 0.05)
+                    scroll.contentOffset.y = max(0, scroll.contentSize.height - scroll.bounds.height)
+                }
+                notes = scroll.convert(scroll.bounds, to: window)
+            }
+            let screen = CGRect(origin: .zero, size: size), page = try #require(notes)
+            for name in ["Removed.", "Undo removing the note", "Close this message"] {
+                let found = try #require(seen.first { $0.label.hasPrefix(name) }, "\(name) in \(seen.map(\.label))")
+                #expect(screen.insetBy(dx: -0.5, dy: -0.5).contains(found.frame) && found.frame.minY >= page.maxY - 0.5, "\(name) \(found.frame), page \(page)")
+            }
+            #expect(page.height > size.height * 0.4, "room is left for the notes: \(page)")
+            app.notebook.undoRemoval()
+            #expect(app.notebook.removal == nil && app.notebook.notes.all.contains { $0.id == id })
+        }
     }
 
     /// Beside the title, and above it only where the largest text leaves no room.

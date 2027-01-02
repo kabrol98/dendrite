@@ -262,6 +262,24 @@ import Testing
         #expect(ids(after) == ["a"])
     }
 
+    /// A backup from 0.6.1 on a new install. The whole tour has just shown her around, so the update's doesn't follow it at the next launch.
+    @Test(arguments: ["skip", "finish", "open"]) func aRestoreShowsOnlyTheWholeTour(_ end: String) async throws {
+        let old = try use("old"), before = try launch(WhatsNew.released, "new"), study = before.practice.study
+        old.save(WhatsNewModel.key, ["seen": ["drills-and-checks", "week-and-passages", "exam-scores"], "installed": []])
+        try await restore(old, into: study)
+        let after = models(study, WhatsNew.released)
+        #expect(shown(after) == Tour.features.steps.map(\.id))
+        if end != "skip" { while !after.tour.isLast { after.tour.next() } }
+        if end == "open" { after.tour.stepAside() } else { after.tour.finish() }
+        for _ in 0..<2 {
+            let next = try launch(WhatsNew.released, "new")
+            #expect(shown(next).isEmpty && next.whatsNew.isOffered, "the card on Today still has what is new")
+        }
+        // Erasing everything keeps that the tour was finished, so also what it covered.
+        study.eraseEverything()
+        #expect(try shown(launch(WhatsNew.released, "new")).isEmpty)
+    }
+
     /// From an iPad where she was new and hadn't opened them yet.
     @Test func aRestoredInstallIsNotNew() async throws {
         let old = try launch([one], "old"), study = try study("new")
@@ -322,7 +340,7 @@ import Testing
 
     @Test func aButtonClosesTheSheetAndOpensThePlace() throws {
         let models = try launch([one]), navigation = Navigation()
-        func open(_ place: TourFeature.Place) { navigation.sheet = .whatsNew; navigation.open(place, models.practice) }
+        func open(_ place: TourFeature.Place) { navigation.sheet = .whatsNew; navigation.open(place, models.practice, mistakeTopic: { nil }) }
         open(.topic("circuits", .solve))
         #expect(navigation.sheet == nil && navigation.screen == .topic("circuits", .solve))
         navigation.back()

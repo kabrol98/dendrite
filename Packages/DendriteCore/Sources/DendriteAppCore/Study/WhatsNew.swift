@@ -97,6 +97,7 @@ public final class WhatsNewModel {
     /// Make it before she can do anything, since a first launch is told from an update by what is saved.
     public init(study: StudyModel, tour: TourModel, sets: [WhatsNew] = WhatsNew.released) {
         (self.study, self.tour, self.sets, generation) = (study, tour, sets, study.generation)
+        tour.updates = Set(sets.map(\.id))
         let saved, place: Data?
         do { (saved, place) = (try study.store.setting(Self.key), try study.store.setting(TourModel.key)) } catch { return }
         // A damaged one counts as empty, so at worst she sees a set again.
@@ -138,8 +139,12 @@ public final class WhatsNewModel {
     }
 
     /// The notebook's tour, for someone who knew the app before it. Everything else she hasn't seen is its last step.
-    /// That can include what the app came with, if she never opened it.
-    public var tourOfUpdate: Tour? { isOffered && record?.installed.contains(WhatsNew.tutorMemory.id) == false ? .notebook(unseen) : nil }
+    /// That can include what the app came with, if she never opened it. Right after the whole tour, as on a restored iPad, the card
+    /// on Today is enough.
+    public var tourOfUpdate: Tour? {
+        let id = WhatsNew.tutorMemory.id
+        return isOffered && record?.installed.contains(id) == false && !tour.hasCovered(id) ? .notebook(unseen) : nil
+    }
 
     /// If it can't be saved, she only sees the card again next time, so nothing is reported.
     private func save(_ change: (inout WhatsNewRecord) -> Void) {

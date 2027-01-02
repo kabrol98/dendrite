@@ -54,7 +54,7 @@ extension ScreenModels {
 
     @Test func doneLeadsToTodayFromAnyPageSheLookedAt() throws {
         let models = try launch(), navigation = Navigation()
-        let view = TourView(tour: models.tour, study: models.practice.study, account: Harness().app(), exams: models.exams, sessions: models.practice, backup: models.backup)
+        let view = TourView(tour: models.tour, study: models.practice.study, account: Harness().app(), exams: models.exams, sessions: models.practice, mistakeTopic: { nil }, backup: models.backup)
         walkToTheEnd(models.tour)
         view.open(.topic("circuits", .solve), navigation)
         models.tour.comeBack()
@@ -97,7 +97,7 @@ extension ScreenModels {
 
     @Test func studySessionsOpenedTwiceAreOneStepFromToday() throws {
         let models = try launch(), navigation = Navigation(), study = models.practice.study
-        let view = TourView(tour: models.tour, study: study, account: Harness().app(), exams: models.exams, sessions: models.practice, backup: models.backup)
+        let view = TourView(tour: models.tour, study: study, account: Harness().app(), exams: models.exams, sessions: models.practice, mistakeTopic: { nil }, backup: models.backup)
         for _ in 0..<2 {
             view.open(.practice, navigation)
             #expect(navigation.screen == .practice && models.tour.isAside)
@@ -150,6 +150,25 @@ extension ScreenModels {
             models.tour.next()
         }
         #expect(models.practice.study.asksForExamDay)
+    }
+
+    /// In the app the system's menu button kept its old width when the text size changed, and broke its words. That doesn't happen in a
+    /// test's window, so this checks what prevents it: the new size gets a new button.
+    @Test func theTeachingStyleGetsANewButtonWhenTheTextSizeChanges() throws {
+        let models = try launch()
+        while models.tour.step.content != .tutor { models.tour.next() }
+        let window = try show(RootView(study: models.practice.study, account: Harness().app(), navigation: Navigation(), models: models))
+        defer { window.isHidden = true }
+        func button() throws -> UIButton {
+            for _ in 0..<12 { window.layoutIfNeeded(); RunLoop.main.run(until: .now + 0.05) }
+            func all(_ view: UIView) -> [UIView] { [view] + view.subviews.flatMap(all) }
+            return try #require(all(window).lazy.compactMap { $0 as? UIButton }.first { $0.showsMenuAsPrimaryAction })
+        }
+        let before = try button(), width = before.bounds.width
+        #expect(try button() === before, "the same one until then")
+        window.traitOverrides.preferredContentSizeCategory = .accessibilityExtraExtraExtraLarge
+        let after = try button()
+        #expect(after !== before && after.bounds.width > width)
     }
 
     /// Portrait, landscape and a narrow window, at the normal and the largest text size.
