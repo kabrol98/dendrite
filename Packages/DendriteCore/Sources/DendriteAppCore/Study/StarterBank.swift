@@ -13,8 +13,8 @@ public struct StarterBank: Sendable {
     public var worked: [WorkedMistake] = []
     /// What she can explain to them. A broken file costs only its own topic.
     public var teach: [TeachTopic] = []
-    /// Those that ship, also where the file can't be read.
-    var teachIDs: Set<String> = []
+    /// Topics taken out for good. Add one here when its file is deleted.
+    var retiredTeachIDs: Set<String> = []
     /// Everything to save in the question bank.
     public var allQuestions: [BankQuestion] { questions + worked.map(\.question) }
 

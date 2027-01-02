@@ -50,7 +50,7 @@ struct TeachPage: View {
                 focus = isOver ? .result : .question
             }
             // Below a long answer the message and its buttons would be off the screen. VoiceOver reads it from there.
-            .onChange(of: exercise?.isStuck == true) { _, isStuck in
+            .onChange(of: exercise?.isStuck == true, initial: true) { _, isStuck in
                 guard isStuck else { return }
                 withAnimation { scroll.scrollTo("teach-stuck", anchor: .top) }
                 focus = .trouble
@@ -144,8 +144,8 @@ struct TeachPage: View {
     }
 
     private var unreachable: String {
-        if network.isOffline { return "You’re offline, so \(shelf.name) can’t answer. What you wrote is saved." }
-        return "\(account.connection == .signedIn(plan: false) ? "ChatGPT is connected, but without plan use" : "ChatGPT isn’t connected"), so \(shelf.name) can’t answer. What you wrote is saved."
+        if network.isOffline { return "You’re offline, so \(shelf.name) can’t answer." }
+        return "\(account.connection == .signedIn(plan: false) ? "ChatGPT is connected, but without plan use" : "ChatGPT isn’t connected"), so \(shelf.name) can’t answer."
     }
 
     @ViewBuilder private var connect: some View {

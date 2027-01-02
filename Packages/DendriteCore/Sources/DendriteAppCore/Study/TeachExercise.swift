@@ -13,7 +13,6 @@ extension StarterBank {
     mutating func addShippedTeachTopics() {
         let syllabus = syllabus, files = CurriculumResources.urls(in: "teach")
         // Each is named after its topic.
-        teachIDs = Set(files.map { $0.deletingPathExtension().lastPathComponent })
         teach = files.compactMap { try? Data(contentsOf: $0) }.flatMap { (try? TeachTopics(syllabus: syllabus, files: [$0]).all) ?? [] }
     }
 }
@@ -155,11 +154,12 @@ public final class TeachShelf {
         return true
     }
 
-    /// Her words on a topic that no longer ships could never be seen or deleted again. One whose file can't be read still ships.
+    /// Her words on a topic that was taken out could never be seen or deleted again. One this version doesn't know may be from a newer one,
+    /// and one whose file can't be read still ships, so both stay.
     func tidy() {
-        guard isCurrent, let ids = study.starter?.teachIDs, !ids.isEmpty, var new = saved ?? SavedPlaces(study.store, Self.key) else { return }
+        guard isCurrent, let gone = study.starter?.retiredTeachIDs, !gone.isEmpty, var new = saved ?? SavedPlaces(study.store, Self.key) else { return }
         let count = new.places.count
-        new.places.removeAll { !ids.contains($0.id) }
+        new.places.removeAll { gone.contains($0.id) }
         // If that fails, the next launch tries again.
         if new.places.count != count { _ = write(&new) }
         saved = new

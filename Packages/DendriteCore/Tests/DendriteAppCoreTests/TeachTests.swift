@@ -479,7 +479,9 @@ import Testing
         let exercise = try open(try await launch())
         #expect(exercise.place.covered.map(\.point) == ["alkoxide"] && exercise.place.wrong.map(\.point) == ["poor_leaving"], "what is wrong isn't covered too")
         #expect(exercise.place.lead == .plain && exercise.place.question == "poor_leaving")
-        let after = try await launch { $0.teach.removeAll { $0.id == "alcohols" }; $0.teachIDs.remove("alcohols") }
+        let older = try await launch { $0.teach.removeAll { $0.id == "alcohols" } }
+        #expect(try older.study.store.setting(TeachShelf.key) != nil, "an older version that lacks the topic leaves her words")
+        let after = try await launch { $0.teach.removeAll { $0.id == "alcohols" }; $0.retiredTeachIDs = ["alcohols"] }
         #expect(try after.study.store.setting(TeachShelf.key) == nil, "a topic that is gone takes her words with it")
     }
 
