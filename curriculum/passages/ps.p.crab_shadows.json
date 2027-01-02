@@ -124,40 +124,40 @@
   ],
   "questions": [
     {
-      "id": "ps.p.crab_shadows.q1",
+      "id": "ps.p.crab_shadows.q5",
       "topic": "habituation",
       "subtopic": "Spacing and the course of habituation",
       "needs_passage": true,
-      "prompt": "How did the wait before the next shadow affect habituation during the 20 shadows, and how much of it remained a day later?",
+      "prompt": "Hiding time eventually fell to half of its first value. About how many shadows did this take when they came 30 seconds after the crab had come out, and when they came 10 minutes after?",
       "options": {
-        "a": "Long waits gave faster habituation, and more of it remained",
-        "b": "Short waits gave faster habituation, and more of it remained",
-        "c": "Short waits gave faster habituation, but less of it remained",
-        "d": "Long waits gave faster habituation, but less of it remained"
+        "a": "About 6 and about 11",
+        "b": "About 17 and about 6",
+        "c": "About 6 and about 17",
+        "d": "About 11 and about 17"
       },
       "key": "c",
-      "hint": "Read Figure 1 for speed. Then compare the next day with the first shadow.",
-      "explanation": "When the next shadow came 30 seconds after a crab was out again, time in the shell fell from 40 to 12 seconds by shadow 10, compared with 27 seconds for the other group. A day later, the 30-second group hid for 36 seconds, almost as long as at the start, while the 10-minute group hid for only 21. So what built up quickly also faded quickly. A strong effect during training is not a good sign of how long it will last.",
+      "hint": "Work out half of the first value, then find where each line crosses it.",
+      "explanation": "Both groups started at 40 seconds, so the halfway point is 20. With short waits, hiding time was 22 seconds at shadow 5 and 12 at shadow 10, so it passed 20 at about shadow 6. With long waits, it was 21 seconds at shadow 15 and 18 at shadow 20, so it passed 20 at about shadow 17. Habituation is usually faster when a stimulus comes back sooner.",
       "sources": [
         "os_bio_45_7",
         "wiki_habituation"
       ]
     },
     {
-      "id": "ps.p.crab_shadows.q2",
+      "id": "ps.p.crab_shadows.q6",
       "topic": "habituation",
-      "subtopic": "Ruling out fatigue and adaptation",
+      "subtopic": "Ruling out other explanations",
       "needs_passage": true,
-      "prompt": "Which pair of results best shows that hiding became shorter because the crabs had learned to ignore the shadow?",
+      "prompt": "Some crabs were trained like set B but had no tap, and they hid for only 8 seconds at shadow 21. Which explanation of set B’s behavior at shadow 21 does this result count against?",
       "options": {
-        "a": "The return of the response in a day, and the faster fall with short waits",
-        "b": "The full response to a tap, and the return of the response in a day",
-        "c": "The faster fall with short waits, and the steady response of the eye",
-        "d": "The full response to a tap, and the steady response of the eye"
+        "a": "The crabs were still responding to the tap when the shadow came",
+        "b": "The crabs had eyes that responded more strongly to the shadow",
+        "c": "The crabs had become more responsive to stimuli of every kind",
+        "d": "The crabs had been given more time to recover from the earlier shadows"
       },
       "key": "d",
-      "hint": "What else could make a repeated response fade? Look for results that speak against each of those causes.",
-      "explanation": "Two other causes could shorten hiding: tired muscles and less responsive eyes. Crabs that hardly hid from the shadow any more still hid fully after a tap (45 seconds), so their muscles were not tired. The electrical response of the eye was the same at shadow 20 as at shadow 1, so the eye had not adapted. Recovery after a rest doesn't separate the explanations, because tired muscles and adapted receptors recover too. A faster fall with short waits would also fit all three.",
+      "hint": "What did these crabs have in common with set B, and what did they miss?",
+      "explanation": "Set B’s crabs hid from the tap and had to emerge again, so more time passed before shadow 21. Rest alone can bring a response back. The comparison crabs had the same wait without a tap, and still hid for only 8 seconds, compared with 25 in set B. So the extra time can’t explain the difference. The other three explanations all depend on the tap. Crabs that had no tap can’t show what it did, or how.",
       "sources": [
         "os_bio_45_7",
         "os_psy_5_1",

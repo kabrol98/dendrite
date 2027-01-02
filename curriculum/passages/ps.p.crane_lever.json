@@ -153,20 +153,20 @@
       ]
     },
     {
-      "id": "ps.p.crane_lever.q3",
+      "id": "ps.p.crane_lever.q5",
       "topic": "sensation",
       "subtopic": "Difference thresholds in design",
       "needs_passage": true,
-      "prompt": "With a light load, the lever pushes back with 10 N, and the alert adds 2 N. Who would probably notice the alert more than half of the time?",
+      "prompt": "The designer wants operators who wear gloves to notice the alert on at least half of the trials at every starting force in Figure 1. What is the smallest rise in force that would do this?",
       "options": {
-        "a": "Neither operators with bare hands nor those with gloves",
-        "b": "Operators with bare hands and operators with gloves",
-        "c": "Operators with gloves, but not those with bare hands",
-        "d": "Operators with bare hands, but not those with gloves"
+        "a": "1 N",
+        "b": "4 N",
+        "c": "8 N",
+        "d": "16 N"
       },
-      "key": "d",
-      "hint": "Find the rise that is noticed half of the time at 10 N in each condition.",
-      "explanation": "From 4 N up, the rise noticed half of the time is one eighth of the starting force with bare hands and one quarter with gloves. At 10 N, that is 1.25 N and 2.5 N. A rise of 2 N is above the first value and below the second. It is easy to compare 2 N with the 0.4 N that could be felt through gloves, but that is the weakest force felt from rest, not the smallest change that is noticed.",
+      "key": "c",
+      "hint": "At which starting force is a fixed rise hardest to notice?",
+      "explanation": "The rise that is needed grows with the starting force, so the heaviest load sets the limit. At 32 N, operators with gloves needed a rise of 8 N. A rise of 4 N would do for bare hands at 32 N, but for gloves only up to 16 N. A rise of 1 N would do for gloves only at 2 and 4 N. A rise of 16 N would work too, but it is twice as large as necessary.",
       "sources": [
         "os_psy_5_1"
       ]
@@ -175,7 +175,7 @@
       "id": "ps.p.crane_lever.q4",
       "topic": "sensation",
       "subtopic": "Sensitivity and response bias",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "Why don't the results after two weeks show that practice made the operators more sensitive to changes in force?",
       "options": {
         "a": "They also said “changed” more often when nothing had changed",
