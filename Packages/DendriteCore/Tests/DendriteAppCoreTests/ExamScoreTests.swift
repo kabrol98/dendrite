@@ -348,7 +348,9 @@ import Testing
         let id = try add(plan, "Zzexam", "2026-12-28", [131, 131, 131, 131]), editor = try #require(ScoreEditor(plan, examID: id))
         (editor.draft[right: .sociology], editor.draft[total: .sociology]) = ("737", "797")
         #expect(editor.save())
-        let marks = ["Zzexam", "zzexam", "131", "524", "737", "797", "exam.scores"]
+        let result = try #require(plan.scores.result(id)), report = ExamReport(exam: result.exam, printed: .init(name: "Zzprinted", day: result.exam.day), imported: result.exam.day, counts: [.area(1): .init(right: 747, total: 787)])
+        #expect(plan.reports.save(report, result, with: plan.scores))
+        let marks = ["Zzexam", "zzexam", "131", "524", "737", "797", "exam.scores", "Zzprinted", "747", "787", "exam.reports"]
 
         let share = ProgressShare(study: study, sessions: models.practice, plan: models.plan, exams: plan, folder: folder)
         await share.prepare()
@@ -369,6 +371,7 @@ import Testing
         clock.advance(minutes: 5)
         let gaps = GapModel(study: study, practice: models.practice, strengths: models.strengths, guided: models.guided, service: gapTutor)
         await gaps.load()
+        #expect(gaps.sharing.agree())
         #expect(gaps.start(try #require(gaps.material("enzymes")), .tutor))
         let session = try #require(gaps.session)
         session.opened()

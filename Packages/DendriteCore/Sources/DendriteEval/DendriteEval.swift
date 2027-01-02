@@ -158,6 +158,7 @@ struct DendriteEval {
         practice.closeReport()
         current += 300
 
+        _ = gaps.sharing.agree()
         guard let material = gaps.material("enzymes"), gaps.start(material, .tutor), let session = gaps.session else {
             print("  [gap]     FAIL — could not start gap session on enzymes")
             return false

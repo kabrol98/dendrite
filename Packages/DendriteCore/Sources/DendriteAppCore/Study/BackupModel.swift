@@ -41,7 +41,7 @@ public final class BackupModel {
     public private(set) var notice: String?
     public static let savedNotice = "Backup saved. Keep a copy somewhere other than this iPad."
     public var didSave: Bool { notice == Self.savedNotice }
-    /// Study session, fact card and exam mistake records on this iPad, and its exam scores, that this version cannot read.
+    /// Study session, fact card and exam mistake records on this iPad, its exam scores and its imported reports, that this version cannot read.
     public private(set) var unreadable = 0
     public var document: BackupDocument?
     public var pending: Pending?
@@ -53,8 +53,10 @@ public final class BackupModel {
 
     public func countUnreadable() { unreadable = (try? unreadableScores(study.store) + study.store.bank().unreadable + study.store.facts().unreadable + study.store.mistakeLog().unreadable + study.store.passages().unreadable) ?? 0 }
 
-    /// 1 while the practice exam scores can't be read.
-    private func unreadableScores(_ store: any StudyStore) throws -> Int { try store.setting(ExamScores.key).map { (try? ExamScores($0)) == nil ? 1 : 0 } ?? 0 }
+    /// One each while the practice exam scores or the imported reports can't be read.
+    private func unreadableScores(_ store: any StudyStore) throws -> Int {
+        try (store.setting(ExamScores.key).map { (try? ExamScores($0)) == nil ? 1 : 0 } ?? 0) + (store.setting(ExamReports.key).map { (try? ExamReports($0)) == nil ? 1 : 0 } ?? 0)
+    }
 
     /// `nil` when there is nothing to say.
     public static func unreadableNote(_ count: Int, _ place: String) -> String? {

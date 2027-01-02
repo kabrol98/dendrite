@@ -1,0 +1,1 @@
+../DendriteCoreTests/ReportFixture.swift

@@ -54,10 +54,10 @@ struct TourView: View {
 
     private var top: some View {
         HStack(spacing: 12) {
-            Text("Step \(tour.number) of \(tour.tour.steps.count)").eyebrow()
+            Text("\(tour.tour.isUpdate ? "New in this update · " : "")Step \(tour.number) of \(tour.tour.steps.count)").eyebrow()
             Spacer(minLength: 8)
             if !tour.isLast {
-                Button("Skip tour") { tour.finish() }.buttonStyle(.quiet).accessibilityHint("You can open it again from Profile.")
+                Button("Skip tour") { tour.finish() }.buttonStyle(.quiet).accessibilityHint(tour.tour.isUpdate ? "You can read about it in Profile, under What’s new." : "You can open it again from Profile.")
             }
         }
         .clearOfWindowControls()
@@ -108,7 +108,7 @@ struct TourView: View {
 
     private var primaryTitle: String {
         if tour.step.content == .examDate { return chosenDay == exams.mcatDay ? "Yes, that’s right" : "Save this date" }
-        return tour.isLast ? "Done" : tour.number == 1 ? "Start" : "Next"
+        return tour.isLast ? "Done" : tour.step.content == .welcome ? "Start" : "Next"
     }
 
     // MARK: The steps

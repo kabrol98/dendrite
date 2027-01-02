@@ -1,3 +1,5 @@
+<img src="assets/icon.svg" alt="Dendrite logo: a branching nerve cell drawn like a small plant" width="96">
+
 # Dendrite
 
 An open-source MCAT study companion for iPad. The student already has a course. Dendrite helps her connect today's lesson to yesterday's, retrieve what she learned and apply it to a new problem.

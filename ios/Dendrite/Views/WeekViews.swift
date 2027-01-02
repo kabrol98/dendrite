@@ -17,7 +17,9 @@ struct WeekCard: View {
                     SectionFirst()
                 } else if let plan = week.plan, let day = plan.days.first {
                     let today = week.today(day)
-                    if today.rows.isEmpty { Text(plan.items.isEmpty && day.rest == nil && !today.hasExtra && today.due == 0 ? week.emptyWeek : week.emptyText(day)).foregroundStyle(Color.quiet).padding(.vertical, 4) }
+                    if today.rows.isEmpty, week.note == nil { Text(plan.items.isEmpty && day.rest == nil && !today.hasExtra && today.due == 0 ? week.emptyWeek : week.emptyText(day)).foregroundStyle(Color.quiet).padding(.vertical, 4) }
+                    WeekNoteRow(week: week, gaps: gaps)
+                    if week.note != nil, !today.rows.isEmpty { Color.line.frame(height: 1) }
                     RowStack(items: today.rows) { row in WeekItemRow(week: week, row: row) }
                     WeekExtras(week: week, today: today)
                 } else {
@@ -87,6 +89,33 @@ private struct WeekItemRow: View {
                     Image(systemName: "ellipsis").font(.body.weight(.semibold)).frame(minWidth: 44, minHeight: 44).contentShape(.rect)
                 }
                 .buttonStyle(.plain).hoverEffect().disabled(week.isBusy).accessibilityLabel("Skip or swap \(row.title)")
+            }
+        }
+    }
+}
+
+/// One question on something she mixed up before. What the mix-up was is not said here: it would be a hint.
+private struct WeekNoteRow: View {
+    nonisolated static let title = "One question to look back"
+    let week: WeekModel
+    let gaps: GapModel
+    @Environment(Navigation.self) private var navigation
+
+    var body: some View {
+        if let note = week.note {
+            HStack(spacing: 8) {
+                LinkRow(title: Self.title, detail: note.isDone ? "Done" : "\(gaps.notebook.reason(note.entry)) \(WeekModel.minutes(WeekPlanner.questionSeconds)).", icon: note.isDone ? "checkmark" : "bookmark", color: note.isDone ? .chosen : .lilac) {
+                    if note.isDone { navigation.openNotebook() } else { navigation.openComeback(note.entry.id) }
+                }
+                .accessibilityIdentifier("week-note")
+                if !note.isDone {
+                    Menu {
+                        Button("Not today", systemImage: "forward.end") { gaps.notebook.notToday() }
+                    } label: {
+                        Image(systemName: "ellipsis").font(.body.weight(.semibold)).frame(minWidth: 44, minHeight: 44).contentShape(.rect)
+                    }
+                    .buttonStyle(.plain).hoverEffect().accessibilityLabel("Skip \(Self.title.lowercasedFirst)")
+                }
             }
         }
     }
@@ -195,8 +224,8 @@ struct WeekPage: View {
 
     /// What Return opens: the first thing today that isn't done, from the top. Nothing skips or swaps by key.
     private enum First {
-        case section, review, due, item(WeekModel.Row)
-        var title: String { switch self { case .section: "Back to your section"; case .review: "Daily review"; case .due: "Questions due again"; case .item(let row): row.title } }
+        case section, review, due, item(WeekModel.Row), note(MixUpNotebook.Entry)
+        var title: String { switch self { case .section: "Back to your section"; case .review: "Daily review"; case .due: "Questions due again"; case .item(let row): row.title; case .note: WeekNoteRow.title } }
     }
 
     private var first: First? {
@@ -207,6 +236,7 @@ struct WeekPage: View {
         if day.rest == nil, (plan.offer?.count ?? 0) > 0 { return .review }
         if let open = today.rows.first, open.isOpen { return .item(open) }
         if today.due > 0 { return .due }
+        if let note = week.note, !note.isDone { return .note(note.entry) }
         return today.rows.first { !$0.isDone }.map(First.item)
     }
 
@@ -216,6 +246,7 @@ struct WeekPage: View {
         case .review: navigation.openReview()
         case .due: week.startReview(navigation)
         case .item(let row): week.open(row.item, navigation)
+        case .note(let entry): navigation.openComeback(entry.id)
         }
     }
 
@@ -229,12 +260,16 @@ struct WeekPage: View {
                 // What she started goes before them.
                 if !isStarted { due(today) }
             }
+            if week.note != nil {
+                Color.line.frame(height: 1)
+                WeekNoteRow(week: week, gaps: week.gaps)
+            }
             // The rows say it all when there is nothing else.
             if !today.rows.isEmpty {
                 if day.rest == nil { Color.line.frame(height: 1) }
                 RowStack(items: today.rows) { row in WeekItemRow(week: week, row: row) }
                 if isStarted { due(today) }
-            } else if day.rest != nil || today.due == 0 && !today.hasExtra {
+            } else if day.rest != nil || today.due == 0 && !today.hasExtra && week.note == nil {
                 if day.rest == nil { Color.line.frame(height: 1) }
                 Text(week.emptyText(day)).foregroundStyle(Color.quiet).padding(.vertical, 6)
             }

@@ -113,6 +113,7 @@ import Testing
         #expect(material.missed.count == 2 && material.count == "2 questions" && material.missed.allSatisfy { Passage.id(ofQuestion: $0.id) == nil })
         #expect(offer.evidence == "1 of 7 questions right, without help. 4 missed on science passages come back in study sessions instead, with the passage.")
         #expect(offer.newQuestions == 2 && s.gaps.newCount(topic) == 2)
+        #expect(s.gaps.sharing.agree())
         #expect(s.gaps.start(material, .tutor))
         let session = try #require(s.gaps.session)
         session.opened()
@@ -205,6 +206,7 @@ import Testing
         let s = try launch(), topic = "enzymes"
         try answer(s, topic, [false, false, false, false, false])
         let material = try #require(s.gaps.material(topic))
+        #expect(s.gaps.sharing.agree())
         #expect(s.gaps.start(material, .tutor))
         let session = try #require(s.gaps.session), held = try #require(s.practice.bank.unused.first { $0.topicID == "protein_structure" })
         session.opened()
@@ -232,6 +234,7 @@ import Testing
     @Test func whatTheAppHoldsBackIsSentAfterwards() async throws {
         let s = try launch(), held = try #require(s.practice.bank.unused.first { $0.topicID == "protein_structure" })
         try answer(s, "enzymes", [false, false, false, false, false])
+        #expect(s.gaps.sharing.agree())
         #expect(s.gaps.start(try #require(s.gaps.material("enzymes")), .tutor))
         let session = try #require(s.gaps.session)
         var open: PassageSession?

@@ -9,12 +9,12 @@ public final class TutorModel: TutorChat {
     public private(set) var progress: LessonProgress
     public var inkKey: String { "ink.lesson.\(progress.conversationID)" }
 
-    public init(_ lesson: Lesson = .geneExpression, study: StudyModel, service: any TutorService) {
+    public init(_ lesson: Lesson = .geneExpression, study: StudyModel, service: any TutorService, sharing: TutorSharing? = nil) {
         self.lesson = lesson
         let saved: LessonProgress? = study.load(lesson.rawValue)
         let progress = saved ?? LessonProgress()
         self.progress = progress
-        super.init(conversationID: progress.conversationID, study: study, service: service)
+        super.init(conversationID: progress.conversationID, study: study, service: service, sharing: sharing)
         if saved == nil { study.save(lesson.rawValue, progress) }
     }
 
@@ -95,14 +95,16 @@ public final class TutorModel: TutorChat {
 
     public override var placeholder: String { "Ask about this lesson, or paste a question" }
     public override var disclosure: String {
-        "Sending shares this conversation, your tutor’s name and style, any screenshot you attach and up to three notes from your study history with OpenAI. It uses your ChatGPT plan."
+        isSharing
+            ? "Sending shares this conversation, up to three notes from your study history, \(sharedWithEveryMessage) with OpenAI. It uses your ChatGPT plan."
+            : "Sending shares this conversation, your tutor’s name and style, any screenshot you attach and up to three notes from your study history with OpenAI. It uses your ChatGPT plan."
     }
     public override var usesHistory: Bool { true }
 
     public override var instructions: String {
-        let notes = contextNotes
+        let notes = contextNotes, more = memory != nil
         return instructions(subject: lesson.subject, record: notes.isEmpty
-            ? "You have no record of what the student studied before. Do not claim or imply any. Ask what they know or give a short primer."
-            : "What the app has recorded about the student:\n" + notes.map { "- \($0)" }.joined(separator: "\n") + "\nThese are the only claims you may make about their past. \"Studied\" means they covered it. It does not show they learned it, so say \"you studied\", never \"you know\".")
+            ? (more ? "What the app remembers below is your only record of what the student studied before. Do not claim or imply anything else." : "You have no record of what the student studied before. Do not claim or imply any.") + " Ask what they know or give a short primer."
+            : "What the app has recorded about the student:\n" + notes.map { "- \($0)" }.joined(separator: "\n") + "\nThese\(more ? ", and what the app remembers below," : "") are the only claims you may make about their past. \"Studied\" means they covered it. It does not show they learned it, so say \"you studied\", never \"you know\".")
     }
 }

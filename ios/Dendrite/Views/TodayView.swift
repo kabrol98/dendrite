@@ -155,17 +155,7 @@ struct TodayView: View {
         }
     }
 
-    private func follow(_ work: OpenWork) {
-        switch work {
-        case .recall(let id): navigation.openSession(id)
-        case .passage: navigation.openPassages()
-        case .guidedLesson(let id): guided.model(id).map { navigation.open($0.lesson) }
-        case .gap(let id):
-            gaps.clearNotice()
-            gaps.open.map { navigation.continueGap($0, lesson: guided.lesson(on: id)) }
-        case .session, .review, .lesson: follow(TodayStep.continuing(work))
-        }
-    }
+    private func follow(_ work: OpenWork) { navigation.resume(work, gaps: gaps, guided: guided) }
 
     private func follow(_ step: TodayStep) {
         switch step {

@@ -61,6 +61,7 @@ import UIKit
     }
 
     private func start(_ gaps: GapModel, _ way: GapSession.Way = .tutor) async throws -> GapSession {
+        if way == .tutor { #expect(gaps.sharing.agree()) }
         #expect(gaps.start(try #require(gaps.material("enzymes")), way))
         let session = try #require(gaps.session)
         session.opened()
@@ -105,12 +106,12 @@ import UIKit
         #expect(went)
     }
 
-    @Test func noKeySharesOrTriesAgain() async throws {
+    @Test func noKeyTriesAgainOrStartsAgain() async throws {
         tutor.script = [.text("not a reply"), .text("not a reply")]
         let all = try await weak(), session = try await start(all.gaps)
         #expect(session.isStuck && titles(session).isEmpty)
         let count = tutor.prompts.count
-        all.models.practice.hide(session.first.id)
+        all.gaps.turnOffSharing()
         session.tryAgain()
         await session.task?.value
         #expect(session.place.sharing != nil && titles(session).isEmpty && tutor.prompts.count == count)
@@ -119,7 +120,7 @@ import UIKit
     /// The page before a start shares nothing by key either.
     @Test func theStartPageHasNoKeysOfItsOwn() async throws {
         let all = try await weak(), navigation = Navigation(), keys = Keys(), window = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first.map(UIWindow.init))
-        all.models.tour.finish()
+        all.models.finishTours()
         navigation.openGapStart("enzymes")
         window.rootViewController = UIHostingController(rootView: RootView(study: all.study, account: Harness().app(), navigation: navigation, models: all.models).environment(\.keys, keys))
         window.makeKeyAndVisible()

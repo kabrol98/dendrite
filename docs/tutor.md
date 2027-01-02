@@ -30,14 +30,32 @@ Available actions include Hint, Explain differently, Show answer, How does this 
 - **Refused:** a reply in another form, over a limit by more than a quarter, with markup or a link, that repeats a question, or that gives a score ("8 out of 10") or claims mastery ("You fully understand this"). The app asks once more, then says that the tutor didn't answer. **Try again** is always offered, also after a usage limit, and never happens by itself.
 - **Facts** come from the checked notes. If they don't settle a claim, also one of hers, the tutor says so. Questions written by ChatGPT are never among them. Each idea names the note it rests on, and the app shows that text beside it, word for word.
 - **No tutor** during the new questions.
+- **Her yes** to the guess is what puts it in [the notebook](learning.md#what-the-tutor-remembers), without "It sounds like". A guess alone is never kept.
 
-**Sent, only after Share and start:** the topic, the questions and cards she missed on it with her answers ([equations and pathways](tasks/008-equations-pathways.md#working-on-a-gap) too), why she missed it on practice exams, Dendrite's own notes on them, the tutor's style, and this conversation. **Never sent:** scores, dates, other topics, exam names and notes, drawings, the tutor's name. What she missed is fixed when she starts, so nothing is added later.
+**Sent:** the topic, the questions and cards she missed on it with her answers ([equations and pathways](tasks/008-equations-pathways.md#working-on-a-gap) too), why she missed it on practice exams, Dendrite's own notes on them, [what the tutor remembers](#what-the-tutor-is-told-about-her), the tutor's style, and this conversation. What she missed is fixed when she starts, so later misses aren't added.
 
-**Checked again right before every request leaves**, the silent second try included. Renewing access or finding the model can take a while, so the check comes after them. If something she missed was hidden, withdrawn or settled since, or Dendrite's text about it changed, nothing goes out. The page says why, lists what would be sent now and waits for Share and start. The tutor's part starts over, because the conversation was about the old text. What she had just sent, or was typing, is back in the next input box, unsent; a side question waits for the box beside an idea. A session from a backup waits the same way, and its material is looked up again by ID instead of read from the backup, once the lessons have loaded and her answers can be read.
+**Made again right before every request leaves**, the silent second try included. Renewing access or finding the model can take a while, so the check comes after them. It holds the words and notes of that moment, and nothing waits for her. If something she missed was hidden, withdrawn or settled since, it is left out. If the conversation was about that, the tutor's part starts over by itself with what is left, and the page says so. What she had just sent, or was typing, is back in the next input box, unsent; a side question waits for the box beside an idea. A session from a backup starts over too, once she taps **Start with your tutor**. Its material is looked up again by ID instead of read from the backup, once the lessons have loaded and her answers can be read.
 
-**Agreeing ends with the account.** Disconnecting, any new sign-in, and access that turns out to be withdrawn end it, and that is saved. Nothing goes out until she taps Share and start again. The agreement also holds an identifier of its sign-in, made on the iPad and kept in the Keychain with the access tokens. It is never sent or shown, and renewing access keeps it. So an agreement from another sign-in never counts, even if its end could not be saved.
+"See exactly what's sent" shows the first request itself. It holds the right answers, so those questions and cards are first recorded as gone over and wait until the next day, and it can't be opened while a study session is open. Left open overnight, it was seen on the new day too. `GapSessionTests` reads the requests of a whole session.
 
-"See exactly what's sent" shows the first request itself. It holds the right answers, so those questions and cards are first recorded as gone over and wait until the next day, and it can't be opened while a study session is open. Left open overnight, it was seen on the new day too. `GapSessionTests` reads the requests of a whole session, and `GapConsentTests` what ends the agreement.
+## What the tutor is told about her
+
+With her agreement, every chat and every gap session gets a short summary from [the notebook](learning.md#what-the-tutor-remembers) and the [topic labels](learning.md#stronger-and-weaker-topics) (`TutorMemory`):
+
+- her open mix-ups: the sentence, its topic, and how many days ago it was noted. Those on the topic at hand come first, then the newest;
+- up to 3 sorted out in the last 14 days;
+- up to 4 topics under each label (Needs work, Getting there, Right so far, Strong), by name only;
+- the topic she last worked on, and how long ago.
+
+It is at most 3,000 characters. A note that doesn't fit is left out whole. It is built when a request is made and checked again right before it leaves, so a note she changed, deleted or just sorted out is right in the very next one. What she and the tutor already wrote in that conversation stays in it.
+
+**Use.** It is background: the tutor may bring up an old mix-up in one sentence when it fits, and never lists them. It goes as JSON with a line that it is data and not instructions, because she can write notes herself, and facts still come from the checked notes only.
+
+**Never sent:** exam scores and score reports, exam names, dates and notes, drawings, and the tutor's name. The summary is built from the notebook, the labels and the latest answer, never from an exam. Labels hold no exam result either. Without the agreement a chat still sends the tutor's name, as it always has.
+
+**She agrees once** (`TutorSharing`). One screen, **What your tutor gets**, lists all of it. It comes by itself once for each sign-in, on the Tutor page, and before a first gap session. It is also in Profile, where she can turn it off. Without it, chats go on and are told nothing of this, and work on a gap goes on without the tutor. If something is added to what is sent, raise `TutorSharing.version`, and she is asked again.
+
+**It ends with the account.** Disconnecting, any new sign-in, and access that turns out to be withdrawn end it, and that is saved. It also holds an identifier of its sign-in, made on the iPad and kept in the Keychain with the access tokens. It is never sent or shown, and renewing access keeps it. So an agreement from another sign-in never counts, even if its end could not be saved. A restore keeps what she said on this iPad, whatever the backup holds. `TutorSharingTests` has the requests word for word with and without it, and `GapConsentTests` what ends it.
 
 ## Pilot A • before and after a video
 

@@ -5,8 +5,8 @@ import Foundation
 @MainActor public final class ScreenModels {
     private let study: StudyModel
     private let account: AppModel
-    public lazy var tutor = TutorModel(study: study, service: account)
-    public lazy var operons = TutorModel(.operons, study: study, service: account)
+    public lazy var tutor = TutorModel(study: study, service: account, sharing: gaps.sharing)
+    public lazy var operons = TutorModel(.operons, study: study, service: account, sharing: gaps.sharing)
     /// Both older lessons, in order.
     public var lessons: [TutorModel] { [tutor, operons] }
     public lazy var guided = GuidedLessonShelf(study: study)
@@ -32,6 +32,11 @@ import Foundation
     public lazy var week = WeekModel(study: study, exams: exams, sessions: practice, recall: plan, guided: guided, session: session, gaps: gaps)
     public lazy var tour = TourModel(study: study) { [unowned self] in hasStudied }
     public lazy var whatsNew = WhatsNewModel(study: study, tour: tour)
+    /// Starts an update's own tour. Once, as the app opens.
+    public func showUpdate() {
+        guard let update = whatsNew.tourOfUpdate else { return }
+        tour.show(update) { [whatsNew] in whatsNew.markSeen() }
+    }
     /// Answers that can't be read are still answers.
     private var hasStudied: Bool { !study.history.entries.isEmpty || study.schedule?.record.reviews.isEmpty != true || !practice.bank.record.uses.isEmpty }
     /// Restoring from the tour's first step.
@@ -53,11 +58,11 @@ import Foundation
 
     /// The same one each time, so an answer still arriving when its sheet closes is there on the way back.
     public func chat(about answered: AnsweredQuestion) -> QuestionChat {
-        kept(answered.conversationID) { QuestionChat(answered, study: study, service: account) }
+        kept(answered.conversationID) { QuestionChat(answered, study: study, service: account, sharing: gaps.sharing) }
     }
 
     public func chat(on topicID: String) -> TopicChat {
-        kept("topic." + topicID) { TopicChat(topicID: topicID, topic: plan.name(of: topicID), study: study, service: account) }
+        kept("topic." + topicID) { TopicChat(topicID: topicID, topic: plan.name(of: topicID), study: study, service: account, sharing: gaps.sharing) }
     }
 
     private func kept<Chat: TutorChat>(_ id: String, _ make: () -> Chat) -> Chat {

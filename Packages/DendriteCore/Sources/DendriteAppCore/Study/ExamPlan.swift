@@ -120,6 +120,7 @@ public final class ExamPlanModel {
     public let study: StudyModel
     public let mistakes: MistakeLogModel
     public let scores: ExamScoresModel
+    public let reports: ExamReportsModel
     /// What goals are counted from and opened with. Until both are there, the saved answers are read instead.
     public let sessions: PracticeModel?
     /// The review depends on the exam days, so its plan sets this itself.
@@ -138,6 +139,7 @@ public final class ExamPlanModel {
         (self.study, self.sessions) = (study, sessions)
         mistakes = MistakeLogModel(study: study)
         scores = ExamScoresModel(study: study)
+        reports = ExamReportsModel(study: study)
         generation = study.generation
         today = study.now().localDay
         read()
@@ -249,10 +251,11 @@ public final class ExamPlanModel {
     public func isSaved(_ id: String, _ name: String, _ day: LocalDay) -> Bool {
         exam(id).map { $0.day == day && $0.name == Self.clean(name, Self.maximumName) ?? $0.name } ?? true
     }
-    /// Its scores and goals go with it. Its logged mistakes stay.
+    /// Its scores, imported report and goals go with it. Its logged mistakes stay.
     @discardableResult
     public func delete(_ id: String) -> Bool {
-        guard let changes = try? scores.changes(removing: id), commit({ $0.exams.removeAll { $0.id == id } }, with: changes, saved: { scores.removed(id) }) else { return false }
+        guard let changes = try? scores.changes(removing: id) + reports.changes(removing: id),
+              commit({ $0.exams.removeAll { $0.id == id } }, with: changes, saved: { scores.removed(id); reports.removed(id) }) else { return false }
         return true
     }
 
@@ -305,6 +308,7 @@ public final class ExamPlanModel {
         if isUnreadable, study.generation == generation { read() }
         mistakes.refresh()
         scores.refresh()
+        reports.refresh()
         commit({ _ in }, reports: false)
     }
 
@@ -324,6 +328,7 @@ public final class ExamPlanModel {
         func keepUp() {
             mistakes.keepUp(with: plan.exams)
             scores.keepUp(with: plan.exams)
+            self.reports.keepUp(with: plan.exams)
         }
         guard always || updated != plan else { keepUp(); return true }
         do { try study.store.saveSettings([(Self.key, JSONEncoder().encode(updated))] + others) } catch {

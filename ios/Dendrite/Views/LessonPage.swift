@@ -224,6 +224,7 @@ struct Conversation: View {
     @Environment(Connectivity.self) private var network
     @State private var photo: PhotosPickerItem?
     @State private var photoFailed = false
+    @State private var showsSharing = false
     @FocusState private var isTyping: Bool
     /// Otherwise the tutor's own name.
     var title: String?
@@ -262,6 +263,9 @@ struct Conversation: View {
                     ? "Demo mode. Nothing leaves this iPad."
                     : tutor.disclosure)
                     .font(.footnote).foregroundStyle(Color.quiet)
+                if let sharing = tutor.sharing {
+                    Button(sharing.isOn ? "See exactly what’s sent" : "Let your tutor use your notes") { showsSharing = true }.buttonStyle(.quiet)
+                }
             } else {
                 Label("Connect ChatGPT to chat with your tutor. Everything else works without it, and your draft is saved.", systemImage: "bolt.horizontal.circle").foregroundStyle(Color.quiet)
                 Button("Connect ChatGPT", action: connect).buttonStyle(.quiet)
@@ -270,6 +274,12 @@ struct Conversation: View {
         }
         .card()
         .keys(keys, shown: tutor.isReplying)
+        // Here and not in `Navigation`, since the chat can be in a sheet itself.
+        .sheet(isPresented: $showsSharing) {
+            if let sharing = tutor.sharing {
+                TutorSharingSheet(gaps: sharing.gaps, isDemo: account.mode == .mock, chat: tutor).closesWithEscape().preferredColorScheme(.light).tint(.evergreen).staysOpenAtFirst()
+            }
+        }
         .onChange(of: tutor.messages.last?.text) { showComposer() }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardDidShowNotification)) { _ in
             if isTyping { showComposer() }

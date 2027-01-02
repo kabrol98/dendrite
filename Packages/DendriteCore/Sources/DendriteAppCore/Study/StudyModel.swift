@@ -455,6 +455,8 @@ public final class StudyModel {
         }
         // Before the swap, so an open session on her gaps can't come back as if she had agreed to share it on this iPad.
         if try backup.store.setting(GapSession.key) != nil { try backup.store.saveSetting(GapModel.restoredKey, JSONEncoder().encode(true)) }
+        // What she said on this iPad about what the tutor gets still holds, whatever the backup says.
+        try backup.store.saveSetting(TutorSharing.key, store.setting(TutorSharing.key))
         let snapshot = try backup.store.snapshot()
         let restored: Preferences? = Self.load("preferences", from: backup.store)
         try store.replaceEverything(with: backup)

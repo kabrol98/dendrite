@@ -57,6 +57,23 @@ private func ids(_ plan: WeekPlan) -> [[String]] { plan.days.map { $0.items.map(
         }
     }
 
+    /// A note takes one minute of the day's time, never more than there is, and never on a day of rest.
+    @Test func aNoteComingBackFitsInTheDay() throws {
+        for review in [0, 600, 1_690, 1_740, 1_741, 1_800, 2_400] {
+            for exams in [[], [0], [-1]] {
+                var planner = planner([topic("a", gap: true), topic("b")], review: review, exams: exams)
+                let without = planner.plan()
+                planner.hasNote = true
+                let plan = planner.plan(), fits = review <= 1_740 && exams.isEmpty
+                check(plan, planner)
+                #expect(plan.days[0].note == (fits ? 60 : nil) && plan.days.dropFirst().allSatisfy { $0.note == nil } && plan.isSound, "\(review) \(exams)")
+                #expect(without.days[0].note == nil && plan.days.allSatisfy { $0.items.count <= 2 })
+                if !fits { #expect(plan == without) }
+                #expect(try JSONDecoder().decode(WeekPlan.self, from: JSONEncoder().encode(plan)) == plan)
+            }
+        }
+    }
+
     @Test func everyPlanKeepsTheLimitsWhateverIsInIt() {
         var random: UInt64 = 7
         func roll(_ count: Int) -> Int {
@@ -64,9 +81,14 @@ private func ids(_ plan: WeekPlan) -> [[String]] { plan.days.map { $0.items.map(
             return Int(random >> 33) % count
         }
         for round in 0..<400 {
-            let topics = (0..<roll(12)).map { index in
+            var topics = (0..<roll(12)).map { index in
                 topic("t\(index)", daysAgo: roll(3) == 0 ? 1 + roll(6) : nil, goal: roll(5) == 0 ? ("Trial", roll(14)) : nil, lesson: roll(2) == 0, isStarted: roll(3) == 0,
                       inReview: (0..<7).map { _ in roll(9) }, cards: roll(15), met: roll(4), gap: roll(2) == 0)
+            }
+            // A topic from a report has no label, so there is no gap to work on.
+            for index in topics.indices where index % 3 == 1 && round % 2 == 0 {
+                (topics[index].goal, topics[index].isFromReport) = (nil, true)
+                topics[index].stages.removeAll { $0.seconds == WeekPlanner.gapSeconds }
             }
             var planner = planner(topics, mcat: roll(3) == 0 ? nil : roll(40) - 5, exams: (0..<roll(3)).map { _ in roll(9) - 1 })
             planner.reviewSeconds = (0..<7).map { _ in roll(2_200) }
@@ -77,6 +99,12 @@ private func ids(_ plan: WeekPlan) -> [[String]] { plan.days.map { $0.items.map(
             for topic in topics where topic.id != "t0" && roll(6) == 0 { planner.skipped["gap:\(topic.id)"] = today.description }
             let plan = planner.plan(), before = planner.skipped
             check(plan, planner, "round \(round)")
+            // At most half comes from reports, and nothing else moves for them.
+            let reported = Set(topics.filter(\.isFromReport).map(\.id)), isFromReport = { (item: WeekItem) in item.activity.topicID.map(reported.contains) ?? false }
+            #expect(2 * plan.items.count(where: isFromReport) <= plan.items.count, "round \(round)")
+            var others = planner
+            others.topics.removeAll(where: \.isFromReport)
+            #expect(others.plan().days.map(\.items) == plan.days.map { $0.items.filter { !isFromReport($0) } }, "round \(round)")
             #expect(planner.plan() == plan, "the same records always give the same plan")
             if let item = plan.items.first {
                 planner.skipped[item.id] = today.description

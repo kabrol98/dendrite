@@ -93,7 +93,7 @@ import UIKit
 
     /// The whole app, with keys of its own.
     private func show(_ models: ScreenModels, _ study: StudyModel, _ account: AppModel, _ keys: Keys, _ navigation: Navigation = Navigation()) throws -> UIWindow {
-        models.tour.finish()
+        models.finishTours()
         let window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
         window.rootViewController = UIHostingController(rootView: RootView(study: study, account: account, navigation: navigation, models: models).environment(\.keys, keys))
         window.makeKeyAndVisible()

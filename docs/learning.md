@@ -50,11 +50,38 @@ One weak topic at a time: find the mix-up, fix it, then answer new questions wit
 - A new question she gets right comes back once after a week, to check that it stuck. This is on top of the topic's two checks.
 - The label moves only by [the usual rules](#working-out-a-label-by-hand). Talking with the tutor never changes it.
 
-**Saved** at every step, as the setting `gaps.open`, so it continues after a relaunch or a restored backup. After an update, what she goes over alone has the new words of an equation or pathway, at the same place. A conversation with the tutor stays as it was until the next request, which [starts over](tutor.md#working-on-a-gap) if the words changed. Only one can be open, and none can start or ask questions while a study session is open. During a timed section it waits: nothing starts or is sent, and what she had just asked goes out when she is back on its page. If a study session is waiting for an answer to something she is going over, the page says to finish that session first instead of showing the answer.
+**Saved** at every step, as the setting `gaps.open`, so it continues after a relaunch or a restored backup. After an update, what she goes over alone has the new words of an equation or pathway, at the same place. A conversation with the tutor stays as it was until the next request, which [has the words of then](tutor.md#working-on-a-gap). Only one can be open, and none can start or ask questions while a study session is open. During a timed section it waits: nothing starts or is sent, and what she had just asked goes out when she is back on its page. If a study session is waiting for an answer to something she is going over, the page says to finish that session first instead of showing the answer.
+
+## What the tutor remembers
+
+**The tutor’s notebook**, with the name she gave the tutor, is on the Tutor page and lists mix-ups, open ones first. The rules are `MixUpNotebook` in DendriteCore, which knows no screens. No model writes it: the app copies a sentence in only after she agreed to it. If she lets it, the tutor is [told what is in it](tutor.md#what-the-tutor-is-told-about-her).
+
+**Where notes come from.**
+
+- [Work on a gap](#working-on-a-gap): the tutor's guess, only when she says yes. If she stops the reply or leaves, and then says "Not quite", the note goes again, unless she changed it herself: her changes stay. After "Not quite" nothing is saved, and the last page offers **Write your own note**.
+- Her own, with a topic and, if she likes, the part of it. Without a part, only practice on the topic can come back.
+- Not guided lessons, yet. Each has one `mix_up` line, but its questions don't say which wrong choice shows that mix-up, so the app would have to guess. Marking those choices needs the same check the lessons had. `Author.lesson` is ready for it.
+
+Notes on the same question or card are joined, and wording she changed stays. Deleting a note also keeps its question or card from bringing one back, until she writes one on it herself. If she moves a note to another topic or idea, its answers no longer count, and one that was sorted out opens again. New wording alone changes neither. At most 12 are open. One more moves the note that has been open longest to **Older notes**: kept, not asked about, and she can open it again.
+
+**Coming back.** An open note comes back after 3 days, then 7 days after the next try, then 14. One note a day at most, the one due longest first, with its reason, and **Not today** hides it until tomorrow. It is one question she hasn't seen: on the same idea (`curriculum/ideas/`) as the question or card. If the note or the question has no idea, the same subtopic will do.
+
+| Her answer | The note |
+|---|---|
+| Right, without help, on a new question on the same point | Sorted out, with the day. "You got this right in a new question." She can open it again |
+| Wrong | Stays open and comes back later |
+| On the same topic only, because nothing closer is left | Practice. Stays open and comes back later |
+| Right or wrong with a hint, after seeing the answer that day, or to a question she had seen | Nothing changes |
+
+The same counts in a study session, a timed section that has ended or the new questions after work on a gap, once the note is due. Practice on the topic counts only when it was asked for the note. The answers are ordinary ones, with the usual reviews and [labels](#stronger-and-weaker-topics). The notebook is worked out from them again each time, so a crash loses nothing. Hiding a question takes its answer out, and the note opens again. If a question is withdrawn, its note and what was sorted out stay.
+
+**In Your week** it takes one minute of today's 30, set aside before the other items, and only if the daily review and the questions due again leave it. It isn't one of the day's two items.
+
+**At the top of the Tutor page** are her next practice exam or the MCAT, the topic she last worked on, and one thing to pick up: what she left unfinished since yesterday, then the note that comes back today, then the first thing in today's plan that isn't done, then the daily review.
 
 ## Guided lessons
 
-Every topic but Functional groups has one, on its pages in Tutor and Recall. It has a few steps that each teach one idea and ask about it, then two or three questions on her own. Everything in it is on the iPad and works offline and signed out. Taking one sends nothing, and the notes an ordinary tutor chat gets leave its answers out. If she later works on a gap with the tutor, the last questions she missed are shared like any other missed question, with her answer and the right one, and only after [Share and start](tutor.md#working-on-a-gap).
+Every topic but Functional groups has one, on its pages in Tutor and Recall. It has a few steps that each teach one idea and ask about it, then two or three questions on her own. Everything in it is on the iPad and works offline and signed out. Taking one sends nothing, and the notes an ordinary tutor chat gets leave its answers out. If she later works on a gap with the tutor, the last questions she missed are shared like any other missed question, with her answer and the right one, and only once she has agreed to [what the tutor gets](tutor.md#what-the-tutor-is-told-about-her).
 
 - **A step** goes on only after a right answer or **Show answer**, which appears after the first wrong one. A wrong choice is crossed out and she can pick again. **Back** shows earlier steps as she left them.
 - **On her own** there is no hint or answer before her first answer, and no way back to the steps. Only that first answer [counts](#which-answers-count).
@@ -338,8 +365,9 @@ A plan for the next 7 days, with today's part on Today and the rest on its own p
 2. A check-up, if one is due.
 3. Topics to work on: first those with a gap to work on, by the lowest share right, then the rest in the order of [What to work on](#what-to-work-on).
 4. Topics of lessons logged in the last 14 days that are still "Not enough yet".
+5. Topics from the weakest areas of her [score reports](#what-a-report-changes) that are "Not enough yet", in the places that are left.
 
-Topics she worked on in the last 7 days wait behind the others. Each topic starts with its guided lesson if she hasn't finished it, then work on its gap, then a study session, then recall. The first that fits is taken. A "Reasoning slip" on an exam, or a lesson just logged, skips the guided lesson. The same topic comes up again after two days at the earliest, or one if the activity counts toward a goal. Swaps keep that distance too.
+Everything from 1 to 4 is placed for the whole week before anything from 5. Topics she worked on in the last 7 days wait behind the others. Each topic starts with its guided lesson if she hasn't finished it, then work on its gap, then a study session, then recall. The first that fits is taken. A "Reasoning slip" on an exam, a lesson just logged, or a score report skips the guided lesson. The same topic comes up again after two days at the earliest, or one if the activity counts toward a goal. Swaps keep that distance too.
 
 **Exams.** Nothing is planned on a practice exam day, the day after, on MCAT day or later. Cards and questions due on those days are expected on the next day that isn't one of them, and take up its time. In the 14 days before the MCAT there are no lessons she hasn't started, no cards she hasn't met and no suggested check-up. An MCAT date that is unset or has passed is ignored.
 
@@ -371,7 +399,7 @@ Topics she worked on in the last 7 days wait behind the others. Each topic start
 
 ### Short check-up
 
-One question on each of up to 10 topics that are "Not enough yet", to find weak spots without covering everything. The exam sections take turns, and so do the categories in each. Topics closest to a label go first. A question she has never used goes before one that is due again. Questions of passages and of timed sections, open or ended, are left out. A section takes none of the check-up's questions either, because they are saved as shown when it starts. Your week suggests one only when at least 5 topics qualify and none was taken in the last 7 days. She can start one from the page at any time, and stop and come back. Its report and the week's page show the day it was finished.
+One question on each of up to 10 topics that are "Not enough yet", to find weak spots without covering everything. The exam sections take turns, and so do the categories in each. Topics closest to a label go first. When a category in a weak area of a [score report](#what-a-report-changes) is among those whose turn it is, its topics go before the others, until they have half of the questions. Then all others come first. No topic is left out for that while there is room, so with 10 topics or fewer all are asked. A question she has never used goes before one that is due again. Questions of passages and of timed sections, open or ended, are left out. A section takes none of the check-up's questions either, because they are saved as shown when it starts. Your week suggests one only when at least 5 topics qualify and none was taken in the last 7 days. She can start one from the page at any time, and stop and come back. Its report and the week's page show the day it was finished.
 
 Its answers count like any others, so one answer never labels a topic. The results use the label each topic has afterwards:
 
@@ -384,15 +412,56 @@ Its answers count like any others, so one answer never labels a topic. The resul
 
 ## Practice exam scores
 
-From the exam's own day, the student can enter the four section scores from her course's report, each from 118 to 132. Any of them can stay empty. The app adds up the total (472 to 528) only when all four are there. She can also enter how many questions she got right, out of how many, in biology, biochemistry, general chemistry, organic chemistry, physics, psychology and sociology.
+From the exam's own day, the student can [import her course's score report](#importing-a-score-report) or type in the four section scores, each from 118 to 132. Any of them can stay empty. The app adds up the total (472 to 528) only when all four are there. She can also enter how many questions she got right, out of how many, in biology, biochemistry, general chemistry, organic chemistry, physics, psychology and sociology.
 
-**Recorded and shown only.** Scores change no topic label, card, goal, suggestion or part of Your week. The app makes no prediction from them and gives no target, percentile, readiness claim, praise or alarm. They are never sent to ChatGPT, and the files she can share leave them out. The app never asks for the course's questions.
+**Recorded and shown only.** The scores and numbers on this page change no topic label, card, goal, suggestion or part of Your week. Only an imported report's [foundational concepts](#what-a-report-changes) say where to look. The app makes no prediction from them and gives no target, percentile, readiness claim, praise or alarm. They are never sent to ChatGPT, and the files she can share leave them out. The app never asks for the course's questions.
 
 **Progress** shows each section's latest score, a small chart of its scores on one scale for all four, and how far it moved since the last exam that has that section. It names the lowest section of the latest exam with at least two section scores. Sections that tie are all named, and if all are equal it says so. For a science section it links to the [topics to work on](#what-to-work-on) there, and to a timed section if enough unused questions are left. For CARS it says that the course covers it.
 
 **Today** offers it in one line below the suggestion, from 17:00 on the exam's day until she saves scores, closes the line or two weeks pass. Only the latest exam taken counts, and an exam moved to another day asks again. `ExamScorePrompt` is the rule. Once she has typed something that isn't saved, the line and the button on Progress say "Finish your scores from" that exam.
 
 **With its exam.** Scores follow an exam that is renamed or moved. Deleting an exam with scores asks first, then deletes both together. If the exam plan can't be read and she starts a new one, the scores stay, and Progress shows them as not in her exam plan. Scores that can't be read, or come from a newer version, are left as they are until she chooses to start over. What is typed is kept until she saves or discards it. Deleting its exam, or starting a new plan, takes an unfinished entry along, and the question before it says so.
+
+## Importing a score report
+
+Progress → **Import a report** first says to open the arrows beside the subjects before saving the PDF, then opens Files. Topics listed below a subject are left out, also one called like a subject, because they stand further in. She picks the PDF that her course prints, and a page shows what was read, each number in a field. Nothing is saved before **Save**. The PDF is read on the iPad with PDFKit. It is never sent, copied or kept. No model is involved.
+
+**What is read.** The exam's name and the day it was taken, not the day it was printed; the total and section scores; right answers by section, subject, foundational concept, skill and difficulty; and changed and flagged answers. Numbers are matched to labels by their place on the page, because the text of these files is in a scrambled order and cut off at the right edge. Charts of time are skipped. Results by what the passage is needed for are drawn as pictures, so only their number of questions can be read. She can type in the rest.
+
+| Rule | Why |
+|---|---|
+| A section score that isn't in the file is worked out from the total and the other three, and the page says so | It is the only number ever filled in |
+| The number right comes from the share and the number of questions, only if exactly one number gives that share | Rows show a percentage |
+| In a bar, only a share on green counts as right. A bar with other colors only has nothing right. Without clear colors the number stays empty | One number in a bar could be right, left open or wrong |
+| A row that is there twice with different numbers stays empty | Nobody can tell which one is right |
+| Anything else that isn't found stays empty and marked | A guess would look like a result |
+| Foundational concepts, science skills, CARS skills and difficulty are added up and compared with the sections, passages with their section, and sections with the total. What doesn't agree is marked until it does | Finds misread and cut off numbers |
+| Subjects aren't added up, and psychology and sociology in one row stay one row | A question can count for two subjects |
+
+**Save** asks once if numbers contradict each other, and names them: "Check again" or "Save anyway". It also asks before the report replaces different scores that she typed for that exam and hadn't saved. What she typed and the report doesn't have stays as her unfinished entry.
+
+A locked file, a scan, another kind of PDF or a file over 50 MB or 60 pages is refused with the reason, and she can type the numbers in on the same page. A report is known by its title and at least three section scores, sections, foundational concepts or skills.
+
+**Which exam.** If an exam already taken has the same day, or clearly the same name ("FL 1" and "Full Length 1"), she is asked whether it is that one. Otherwise the report is saved with its own name and day, and isn't added to her exam plan. The same report imported again replaces the first one, also after its exam was renamed. Scores she entered by hand are replaced only where the report has a number.
+
+**With its exam.** A report follows an exam that is renamed or moved. Deleting the exam, or its scores, asks first, says that the report goes too, and deletes all of it together. A report can also be deleted alone; its scores then stay. If she changes a section score by hand, the report's page shows the new sum with the total that was on the report, and no longer says that a score was worked out.
+
+**Progress** lists each report with its own date, the newest first, with right answers by foundational concept. It shows what an area was on the report before only if both have at least 10 questions in it. Like scores, reports come without a prediction, percentile, target, praise or alarm, are never sent to ChatGPT, are left out of the files she can share, and are in backups.
+
+### What a report changes
+
+`ReportAreas` in DendriteCore ranks the 10 foundational concepts, each with the syllabus categories under it: 5 is 5A to 5E. Plain rules, no model. One concept covers many topics, so a report says where to look and never what she doesn't know. It sets or changes no topic label, card, review date or goal.
+
+| Rule | Value |
+|---|---|
+| Weight by the exam's age | In full for 21 days, then evenly down to half at 56 days and nothing at 112 |
+| More than one report | Each counts half as much for an area as the next newer one that has it. With an exam every week or two, age alone would let the old ones outweigh the newest |
+| Few questions | Each area counts as having 10 more questions, answered at her average over all areas. So 1 of 4 right ranks behind 9 of 30 |
+| How many | The 3 weakest, and only those below her average |
+
+**Your week** offers topics in those areas that are "Not enough yet" and not on its list for another reason. The areas take turns, and so do the categories in each; topics closest to a label go first. They start with questions, not a lesson. They only take places that her own answers, mistakes, lessons and goals leave, and never more than those and the check-up have, so at most half of the week is from reports. A swap keeps to that too. The line that says why has the numbers and the exam: "You got 9 of 30 right on Trial 2 in “Proteins, genes and metabolism”, which this is part of." It names the exam that lowered the area most.
+
+**When.** A report counts in the plan from the day after its import, so nothing planned for today moves. Importing the same report again with corrected numbers counts at once: the reasons in today's plan follow, and what the report no longer points at moves to "If you have time". The check-up uses it at once, because its questions are chosen when it starts. Once a topic has a label, only her own answers decide about it. Deleting a report ends its effect at once: what it put in today's plan moves to "If you have time".
 
 ## Mistakes on a practice exam
 

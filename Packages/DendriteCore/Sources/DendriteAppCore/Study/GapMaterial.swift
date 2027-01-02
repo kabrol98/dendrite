@@ -27,9 +27,9 @@ extension [MissedItem] {
     }
 }
 
-/// Everything about her work on one topic that the tutor may be told, and that going over it alone shows. It is fixed when a
-/// session starts, so nothing is added to what she agreed to share. It never holds a score, a date, an exam's name, a note or
-/// another topic.
+/// Everything about her work on one topic that the tutor is told, and that going over it alone shows. What she missed is fixed when a
+/// session starts, so later misses aren't added. It never holds a score, a date, an exam's name or a note on one, or another topic:
+/// those are in `TutorMemory`.
 public struct GapMaterial: Codable, Equatable {
     public struct Lesson: Codable, Equatable {
         public let title, goal, mixUp: String

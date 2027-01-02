@@ -121,7 +121,7 @@ struct GapSessionPage: View {
     /// A new one starts at the top.
     private var moment: [String] {
         let place = session.place
-        return [place.step.rawValue, "\(place.idea)", "\(place.item)", "\(session.run?.index ?? 0)", place.sharing?.rawValue ?? ""]
+        return [session.hasStartedOver ? "over" : "", place.step.rawValue, "\(place.idea)", "\(place.item)", "\(session.run?.index ?? 0)", place.sharing?.rawValue ?? ""]
     }
 
     var body: some View {
@@ -396,8 +396,8 @@ private struct MissedView: View {
 
 // MARK: Sharing again
 
-/// What would be sent is no longer what she agreed to, or she agreed on another day's data. Nothing is sent from here until she
-/// taps Share and start.
+/// The tutor's part waits at its start: it came from a backup, or ended with her agreement. Nothing is sent from here until she starts it, and
+/// agrees if she hasn't.
 private struct ShareAgain: View {
     let gaps: GapModel
     let session: GapSession
@@ -405,15 +405,17 @@ private struct ShareAgain: View {
     let isDemo: Bool
     @State private var shown: GapShown?
     @State private var isReady = false
+    @State private var asks = false
 
     var body: some View {
+        let hasAgreed = gaps.sharing.isOn
         VStack(spacing: 22) {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Share again to go on").font(.display(28)).accessibilityAddTraits(.isHeader)
-                Text(GapWording.shareAgain(session.place.sharing ?? .changed)).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("gap-share-again")
+                Text("Start again with your tutor").font(.display(28)).accessibilityAddTraits(.isHeader)
+                Text(GapWording.startAgain(session.place.sharing ?? .restored)).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("gap-share-again")
                 if help.canReach {
                     Flow {
-                        Button("Share and start") { session.share() }.buttonStyle(.primary).disabled(!isReady)
+                        Button("Start with your tutor") { if hasAgreed { session.startAgain() } else { asks = true } }.buttonStyle(.primary).disabled(!isReady)
                         Button("Go over it on your own") { session.goOverAlone() }.buttonStyle(.quiet)
                     }
                 } else {
@@ -422,11 +424,14 @@ private struct ShareAgain: View {
             }
             .fixedSize(horizontal: false, vertical: true)
             .card()
-            if help.canReach, isReady { GapShared(material: session.material, isDemo: isDemo, isBlocked: gaps.blocking != nil) { shown = gaps.shown(session.material) } }
+            if help.canReach, isReady { GapShared(material: session.material, isDemo: isDemo, hasAgreed: hasAgreed, isBlocked: gaps.blocking != nil) { shown = gaps.shown(session.material) } }
         }
-        // What is listed has to be complete before she can agree to it.
+        // What is listed has to be complete before she starts.
         .task { await session.prepareToShare(); isReady = true }
-        .sheet(item: $shown, onDismiss: gaps.closedShown) { GapSharedSheet(material: $0.material, request: $0.request).preferredColorScheme(.light).tint(.evergreen).staysOpenAtFirst() }
+        .sheet(item: $shown, onDismiss: gaps.closedShown) { GapSharedSheet(shown: $0).preferredColorScheme(.light).tint(.evergreen).staysOpenAtFirst() }
+        .sheet(isPresented: $asks) {
+            TutorSharingSheet(gaps: gaps, isDemo: isDemo) { session.startAgain() }.closesWithEscape().preferredColorScheme(.light).tint(.evergreen).staysOpenAtFirst()
+        }
     }
 }
 
@@ -440,6 +445,7 @@ private struct MixUpCard: View {
     var body: some View {
         let place = session.place
         VStack(alignment: .leading, spacing: 16) {
+            if session.hasStartedOver { Text(GapWording.startedOver).font(.subheadline).foregroundStyle(Color.quiet).accessibilityIdentifier("gap-started-over") }
             if let opening = place.opening, place.guess == nil { TutorSays(paragraphs: [opening.question]) }
             if let said = place.said { YouSaid(said) }
             if let guess = place.guess { TutorSays(title: "Your tutor’s guess", paragraphs: [guess]) }
@@ -579,7 +585,7 @@ private struct OwnWordsCard: View {
 // MARK: New questions
 
 /// One new question, graded by Dendrite. There is no hint and no tutor here.
-private struct RunCard: View {
+struct RunCard: View {
     let run: QuestionRun
     let title: String
     let aside: String
@@ -654,7 +660,7 @@ private struct GapEnd: View {
     var body: some View {
         let back = session.comingBack, showsBack = back != .init(now: 0, tomorrow: 0, later: 0, cards: 0, inAWeek: 0)
         Group {
-            if isWide, showsBack { ColumnLayout(ratio: 1.1, spacing: 22) { result; comingBack(back) } } else { VStack(spacing: 22) { result; if showsBack { comingBack(back) } } }
+            if isWide, showsBack { ColumnLayout(ratio: 1.1, spacing: 22) { VStack(spacing: 22) { result; note }; comingBack(back) } } else { VStack(spacing: 22) { result; note; if showsBack { comingBack(back) } } }
         }
         .ignoresTapsAtFirst(true)
     }
@@ -676,6 +682,26 @@ private struct GapEnd: View {
         }
         .fixedSize(horizontal: false, vertical: true)
         .card()
+    }
+
+    /// What went into the notebook. After "Not quite" nothing did, and she can write it herself.
+    @ViewBuilder private var note: some View {
+        let notebook = gaps.notebook
+        if let entry = notebook.confirmed(in: session.place.id) {
+            VStack(alignment: .leading, spacing: 10) {
+                Label("Noted in the notebook", systemImage: "bookmark").font(.body.weight(.semibold)).accessibilityAddTraits(.isHeader)
+                StudyText(entry.sentence)
+                Button("See your notes") { navigation.openNotebook() }.buttonStyle(.quiet)
+            }
+            .fixedSize(horizontal: false, vertical: true).card().accessibilityElement(children: .contain).accessibilityIdentifier("gap-noted")
+        } else if session.place.isGuessWrong, !session.material.missed.isEmpty, !notebook.isUnreadable, notebook.notebook.entry(about: session.first.id) == nil {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Want to remember what it was?").font(.body.weight(.semibold)).accessibilityAddTraits(.isHeader)
+                Text("Your tutor’s guess wasn’t right, so it wasn’t noted. You can write it yourself.").foregroundStyle(Color.quiet)
+                Button("Write your own note") { navigation.sheet = .note(notebook.draft(after: session)) }.buttonStyle(.quiet)
+            }
+            .fixedSize(horizontal: false, vertical: true).card()
+        }
     }
 
     private func comingBack(_ back: GapSession.ComingBack) -> some View {

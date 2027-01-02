@@ -124,7 +124,7 @@ import UIKit
     /// With nothing logged there is no list to see first.
     @Test func theFirstMissedQuestionOpensTheFormDirectly() async throws {
         let models = try launch(), navigation = Navigation(), study = models.practice.study
-        models.tour.finish()
+        models.finishTours()
         models.exams.add("Trial", on: clock.now.localDay)
         let exam = try #require(models.examLog.exam), mistakes = models.exams.mistakes
         navigation.openLog(exam, in: mistakes)
@@ -148,7 +148,7 @@ import UIKit
 
     @Test func theExamPromptOpensThatExamsLog() throws {
         let models = try launch(), navigation = Navigation(), study = models.practice.study
-        models.tour.finish()
+        models.finishTours()
         models.exams.add("Trial", on: clock.now.localDay)
         navigation.sheet = .examLog(try #require(models.examLog.exam).id)
         let window = try show(RootView(study: study, account: Harness().app(), navigation: navigation, models: models), size: CGSize(width: 820, height: 1180))

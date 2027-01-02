@@ -28,7 +28,7 @@ public final class WeekModel {
     private let recall: RecallPlan
     private let guided: GuidedLessonShelf
     private let session: RecallSession
-    private let gaps: GapModel
+    public let gaps: GapModel
     private let generation: Int
     private var saved: Saved?
     /// What was saved and this version can't read, such as a newer version's. It is set aside before anything is saved over it.
@@ -127,6 +127,7 @@ public final class WeekModel {
         isUpdating = true
         defer { isUpdating = false }
         await guided.load()
+        await gaps.notebook.update()
         hasLoadedLessons = true
         guard plan == nil else { return }
         recall.refresh()
@@ -161,7 +162,8 @@ public final class WeekModel {
             return .init(exam: .init(name: goal.name, day: goal.day), activity: activity, items: open)
         }
         source.lessons = guided.lessons.map(WeekSource.Lesson.init)
-        (source.gaps, source.open) = (gaps.toPlan, openGap)
+        (source.gaps, source.open, source.hasNote) = (gaps.toPlan, openGap, gaps.notebook.chooseToday())
+        source.reports = exams.reports.reports
         // Old entries no longer matter.
         source.skipped = (saved?.skipped ?? [:]).filter { LocalDay($0.value).map { abs(now.localDay.days(since: $0)) < 30 } ?? false }
         return source
@@ -237,7 +239,7 @@ public final class WeekModel {
         // from the rest, by what it takes as a whole, so nothing moves back while she works on it.
         var (shown, moved) = (others, [Row]())
         if others.count == day.items.count {
-            var left = CardSchedule.dailySeconds - day.reviewSeconds - WeekPlanner.gapSeconds
+            var left = CardSchedule.dailySeconds - day.reviewSeconds - WeekPlanner.gapSeconds - (day.note ?? 0)
             let dueSeconds = WeekPlanner.seconds(questions: due, passages: passages)
             if fits, due > 0 { if dueSeconds <= left { left -= dueSeconds } else { fits = false } }
             (shown, moved) = ([], [])
@@ -258,6 +260,9 @@ public final class WeekModel {
         guard !isUnreadable, !isInTimedSection, let day = plan?.days.first else { return nil }
         return today(day).rows.first { !$0.isDone }
     }
+
+    /// The tutor's note that comes back today, if the day has a minute for it.
+    public var note: NotebookModel.Today? { plan?.days.first?.note == nil ? nil : gaps.notebook.today }
 
     public struct Row: Identifiable {
         public let item: WeekItem
@@ -291,14 +296,17 @@ public final class WeekModel {
     /// Why each is there now, by the labels that Progress and the page it opens go by, and the exam of the goal it still counts toward.
     private func shown(_ items: [WeekItem], on day: LocalDay) -> [(why: WeekReasons.Reason, goal: String?)] {
         guard let strengths = gaps.labels, let lessonTopics else { return items.map { (.init(text: $0.why, isNeeded: true), $0.goal) } }
-        let now = study.now(), reasons = WeekReasons(mistakes: exams.mistakes.log, lessonTopics: lessonTopics, now: now)
+        let now = study.now(), reports = exams.reports.reports
+        let reasons = WeekReasons(mistakes: exams.mistakes.log, lessonTopics: lessonTopics, now: now, areas: ReportAreas(reports, on: now.localDay, before: now.localDay))
         // Whatever the plan says: one she brought back today counts again.
         let goals = goals { place in items.contains { Self.counts($0.activity, toward: place) } }
         return items.map { item in
             let goal = goals.first { day < $0.exam.day && Self.counts(item.activity, toward: $0.place) && !$0.open.isDisjoint(with: asks(item.activity, on: day)) }?.exam.name
             // An open one has taken its questions already.
             let canCheck = item.activity == .checkUp && (openSession?.isCheckUp == true || CheckUp.canAsk(strengths, sessions.bank, at: now))
-            return (reasons.reason(for: item, strengths, goal: goal, canCheck: canCheck), goal)
+            // A new check-up goes by today's reports, and an open one was chosen before.
+            let checks = canCheck && openSession == nil ? CheckUp.area(ReportAreas(reports, on: now.localDay), strengths, sessions.bank, at: now) : nil
+            return (reasons.reason(for: item, strengths, goal: goal, canCheck: canCheck, checks: checks), goal)
         }
     }
 
@@ -471,7 +479,7 @@ public final class WeekModel {
             } else if gaps.finishedToday.contains(id) {
                 navigation.openTutorTopic(id)
             } else {
-                // Shows what would be shared. Nothing is sent from there without Share and start.
+                // Shows what would be shared. Nothing is sent from there until she starts.
                 navigation.openGapStart(id)
             }
         case .checkUp: Task { await startCheckUp(navigation) }
@@ -571,8 +579,8 @@ public final class WeekModel {
         guard !isBusy, let syllabus, !isUnreadable else { return }
         isBusy = true
         defer { isBusy = false }
-        let now = study.now(), bank = sessions.bank, strengths = strengths(syllabus)
-        let questions = await Task.detached(priority: .userInitiated) { CheckUp.questions(strengths(), syllabus, bank, at: now) }.value
+        let now = study.now(), bank = sessions.bank, strengths = strengths(syllabus), areas = ReportAreas(exams.reports.reports, on: now.localDay)
+        let questions = await Task.detached(priority: .userInitiated) { CheckUp.questions(strengths(), syllabus, bank, at: now, areas: areas) }.value
         // One that started meanwhile can have taken some of these.
         guard study.generation == generation, openSession == nil, !isInTimedSection else { return }
         guard !questions.isEmpty else {

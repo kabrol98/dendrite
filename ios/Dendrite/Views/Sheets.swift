@@ -47,7 +47,6 @@ struct LogLessonSheet: View {
     }
 }
 
-/// Everything `StudyModel.eraseEverything` removes, by the tables that hold it. A test checks that no table is left out.
 struct ProfileSheet: View {
     let study: StudyModel
     let account: AppModel
@@ -58,6 +57,8 @@ struct ProfileSheet: View {
     let news: WhatsNewList?
     /// Missing there too.
     let share: (() -> ProgressShare)?
+    /// Missing there too. The chat on a question has its own button for it.
+    let gaps: GapModel?
     @Environment(\.dismiss) private var dismiss
     @State private var examDate: Date
     @State private var confirmsErase = false
@@ -67,13 +68,14 @@ struct ProfileSheet: View {
     @State private var logCopies = 0
     @State private var showsCopied = false
 
-    init(study: StudyModel, account: AppModel, topUps: TopUpModel, tour: TourModel? = nil, news: WhatsNewList? = nil, share: (() -> ProgressShare)? = nil) {
+    init(study: StudyModel, account: AppModel, topUps: TopUpModel, tour: TourModel? = nil, news: WhatsNewList? = nil, share: (() -> ProgressShare)? = nil, gaps: GapModel? = nil) {
         self.study = study
         self.account = account
         self.topUps = topUps
         self.tour = tour
         self.news = news
         self.share = share
+        self.gaps = gaps
         _examDate = State(initialValue: study.preferences.examDate)
     }
 
@@ -152,10 +154,13 @@ struct ProfileSheet: View {
                         } message: { Text("Use this only if connecting keeps failing.") }
                 }
             case .signedIn, .unreadable:
+                if let gaps, account.connection == .signedIn(plan: true) {
+                    NavigationLink { TutorSharingPage(gaps: gaps, isDemo: account.mode == .mock) } label: { LabeledContent("What your tutor gets", value: gaps.sharing.isOn ? "On" : "Off") }
+                }
                 Button("Disconnect", role: .destructive) { account.disconnect() }.disabled(!isIdle)
             }
         } header: { Text(account.mode == .mock ? "Connection (demo)" : "Connection") } footer: {
-            Text(ConnectionControls.note + " Working on your gaps sends what you missed only after you tap Share and start. In other chats, what’s sent is listed under the text field.")
+            Text(ConnectionControls.note + " Your notes and what you missed go to your tutor only after you agree under “What your tutor gets”. You can turn that off there. What a chat sends is also listed under its text field.")
         }
     }
 }

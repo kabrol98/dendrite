@@ -28,16 +28,18 @@ struct PracticeExamsCard: View {
             Text("Practice exams").font(.display(25)).accessibilityAddTraits(.isHeader)
             if plan.scores.isUnreadable { unreadable } else {
                 if scores.results.isEmpty {
-                    Text("After a practice exam, enter your scores to see them here. They stay on this iPad and in its backups.").foregroundStyle(Color.quiet)
+                    Text("After a practice exam, enter your scores or import your course’s score report to see them here. They stay on this iPad and in its backups.").foregroundStyle(Color.quiet)
                 } else {
                     charts
                     if let text = scores.lowestText, let lowest = scores.lowest { lowestNote(text, lowest) }
                     list
                 }
+                ReportsSection(plan: plan)
                 Flow {
                     if let exam = plan.examToScore {
                         Button(plan.unfinishedScores(exam) ?? "Add scores from \(exam.name)", systemImage: plan.unfinishedScores(exam) == nil ? "plus" : "square.and.pencil") { navigation.sheet = .examScores(exam.id) }
                     }
+                    ImportReportButton(plan: plan)
                     Button("All practice exams", systemImage: "calendar") { navigation.sheet = .exams }
                 }
                 .buttonStyle(.quiet)
@@ -347,7 +349,7 @@ struct ScoreSheet: View {
                     Button("Delete these scores", role: .destructive) { confirmsDelete = true }
                         .confirmationDialog("Delete the scores for \(editor.exam.name)?", isPresented: $confirmsDelete, titleVisibility: .visible) {
                             Button("Delete scores", role: .destructive) { if editor.delete() { dismiss() } }
-                        } message: { Text("This can’t be undone. The exam stays in your plan.") }
+                        } message: { Text("\(editor.hasReport ? "The score report you imported for it is deleted too. " : "")This can’t be undone. If the exam is in your plan, it stays there.") }
                 }
             }
         }

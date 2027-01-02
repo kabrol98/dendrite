@@ -72,7 +72,7 @@ import UIKit
     /// Today can stay open all day, and past midnight.
     @Test func anOpenTodayKeepsTheOfferUpToDate() async throws {
         let study = try study(), account = Harness().app(), models = ScreenModels(study: study, account: account)
-        models.tour.finish()
+        models.finishTours()
         let id = try add(models.exams, "Trial", "2026-12-30")
         try add(models.exams, "Next", "2026-12-31")
         let window = try window(CGSize(width: 820, height: 1180), RootView(study: study, account: account, navigation: Navigation(), models: models))
@@ -172,10 +172,54 @@ import UIKit
     }
 
     /// None, one and several exams, at every width.
+    // MARK: Imported reports
+
+    private func imported(_ plan: ExamPlanModel, _ change: (inout ReportFixture) -> Void = { _ in }) throws {
+        var fixture = ReportFixture()
+        change(&fixture)
+        #expect(ReportImport(plan, try ReportPDF.read(fixture.data())).save())
+    }
+
+    @Test(arguments: [CGFloat(375), 820, 1180], [DynamicTypeSize.large, .accessibility5]) func everyControlOfTheReportsIsInside(_ width: CGFloat, _ type: DynamicTypeSize) throws {
+        let models = ScreenModels(study: try study(), account: Harness().app()), plan = models.exams
+        try imported(plan) { ($0.name, $0.taken, $0.ago) = ("Trial 2", "11/22/26", 41); $0.areas[0].1 = 12; $0.areas[1].1 = 13 }
+        try imported(plan)
+        let card = PracticeExamsCard(plan: plan, strengths: models.strengths, sessions: models.practice, timed: models.timed).environment(Navigation())
+        let window = try window(CGSize(width: width, height: 9000), card.frame(maxHeight: .infinity, alignment: .top).dynamicTypeSize(type))
+        defer { window.isHidden = true }
+        let shown = controls(in: window)
+        for label in ["Import a report", "Everything in the report on Trial 3"] { #expect(shown.contains { $0.label == label && $0.isButton && $0.frame.height >= 44 }, "\(label)") }
+        #expect(shown.contains { $0.label == "Foundational concept 1, Proteins, genes and metabolism. 17 of 30 right, 57%. Was 12 of 30 (40%) on Trial 2, Nov 22." })
+        #expect(shown.contains { $0.label == "Foundational concept 10, Inequality. 3 of 4 right, 75%." }, "too few to compare")
+        #expect(!shown.contains { $0.label == "Everything in the report on Trial 2" }, "only the newest is open")
+        expectInside(shown, width)
+    }
+
+    @Test(arguments: [CGFloat(375), 700], [DynamicTypeSize.large, .accessibility5]) func everyFieldOfAReportIsNamedAndInside(_ width: CGFloat, _ type: DynamicTypeSize) throws {
+        let model = ReportImport(try plan(), try ReportPDF.read(ReportFixture().data()))
+        let window = try window(CGSize(width: width, height: 20_000), ReportReviewSheet(model: model).environment(Navigation()).dynamicTypeSize(type))
+        defer { window.isHidden = true }
+        // A name, 4 scores, the total, 4 sections, 10 areas, 7 subjects, 7 skills, 5 levels and 4 kinds with two fields each, and 6 numbers.
+        let count = 6 + 37 * 2 + 6
+        var shown = controls(in: window)
+        for _ in 0..<40 where views(UITextField.self, in: window).count < count { shown = controls(in: window) }
+        let found = views(UITextField.self, in: window)
+        #expect(found.count == count && found.allSatisfy { $0.bounds.width >= 60 && $0.bounds.height >= 20 }, "\(found.count)")
+        let names = ["Name of the exam", "Psych/Soc score", "Total score", "5. Chemistry of living systems, number right", "Psychology and sociology, number of questions", "Changed from wrong to right"]
+        if !Set(names).isSubset(of: shown.map(\.label)) {
+            // As in `everyFieldOfTheSheetIsInside`.
+            let plain = try self.window(CGSize(width: width, height: 400), Form { TextField("", text: .constant("")).accessibilityLabel("Plain field") })
+            defer { plain.isHidden = true }
+            #expect(!controls(in: plain).contains { $0.label == "Plain field" }, "\(Set(names).subtracting(shown.map(\.label)))")
+        }
+        for label in ["Cancel", "Save", "Worked out from the total and the other three. It isn’t in the file.", "The file shows these numbers right only in pictures, so they couldn’t be read. A row without one isn’t saved."] { #expect(shown.contains { $0.label.contains(label) }, "\(label)") }
+        expectInside(shown.filter { !$0.label.contains("scroll bar") }, width)
+    }
+
     @Test(arguments: [CGSize(width: 820, height: 1180), CGSize(width: 1180, height: 820), CGSize(width: 375, height: 800)], [DynamicTypeSize.large, .accessibility5])
     func progressFits(_ size: CGSize, _ type: DynamicTypeSize) throws {
         let study = try study(), account = Harness().app(), models = ScreenModels(study: study, account: account), navigation = Navigation()
-        models.tour.finish()
+        models.finishTours()
         navigation.destination = .progress
         let window = try window(size, RootView(study: study, account: account, navigation: navigation, models: models).dynamicTypeSize(type))
         defer { window.isHidden = true }

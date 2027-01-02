@@ -8,9 +8,12 @@ public enum CheckUp {
     /// No topic twice. The exam sections take turns, and so do the categories in each. Topics closest to a label go first, because
     /// one more answer says the most there. A question she has never used goes before one that is due again.
     /// None belongs to a passage, which takes too long to read for a quick look.
-    /// - Parameter leavingOut: questions to keep for something else, besides the bank's own `heldQuestionIDs`.
+    /// - Parameters:
+    ///   - leavingOut: questions to keep for something else, besides the bank's own `heldQuestionIDs`.
+    ///   - areas: what reports point at. Within a section, these go first when it is their category's turn, until they have half of the
+    ///     questions there will be. Then all others come first. No topic is left out for that while there is room.
     public static func questions(
-        _ strengths: TopicStrengths, _ syllabus: Syllabus, _ bank: QuestionBank, at now: StudyMoment, leavingOut reserved: Set<String> = []
+        _ strengths: TopicStrengths, _ syllabus: Syllabus, _ bank: QuestionBank, at now: StudyMoment, leavingOut reserved: Set<String> = [], areas: ReportAreas = ReportAreas()
     ) -> [BankQuestion] {
         var unused: [String: BankQuestion] = [:], due: [String: BankQuestion] = [:]
         for question in bank.unused where !reserved.contains(question.id) && unused[question.topicID] == nil { unused[question.topicID] = question }
@@ -23,18 +26,35 @@ public enum CheckUp {
             topics.sorted { (-$0.element.answers.total, $0.offset) < (-$1.element.answers.total, $1.offset) }.map(\.element)
         }
         let names = syllabus.categories.map(\.section).reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }
-        var chosen: [BankQuestion] = [], turns: [String: Int] = [:]
+        var chosen: [BankQuestion] = [], turns: [String: Int] = [:], fromReports = 0
+        let mostFromReports = min(length, sections.values.reduce(0) { $0 + $1.count }) / 2
+        func rank(_ topic: TopicStrengths.Standing) -> Int? { areas.rank(topic.topic.categoryID) }
         while chosen.count < length, sections.values.contains(where: { !$0.isEmpty }) {
             for name in names where chosen.count < length {
-                guard let topics = sections[name], !topics.isEmpty else { continue }
-                let fewest = topics.map { turns[$0.topic.categoryID] ?? 0 }.min()
-                let index = topics.firstIndex { turns[$0.topic.categoryID] ?? 0 == fewest }!, topic = topics[index]
+                let needsOthers = fromReports >= mostFromReports && sections.values.joined().contains { rank($0) == nil }
+                guard let topics = sections[name], let fewest = topics.filter({ !needsOthers || rank($0) == nil }).map({ turns[$0.topic.categoryID] ?? 0 }).min() else { continue }
+                let next = topics.indices.filter { turns[topics[$0].topic.categoryID] ?? 0 == fewest && (!needsOthers || rank(topics[$0]) == nil) }
+                let steered = fromReports < mostFromReports ? next.compactMap { index in rank(topics[index]).map { (rank: $0, index: index) } }.min { $0 < $1 } : nil
+                let index = steered?.index ?? next[0], topic = topics[index]
+                if rank(topic) != nil { fromReports += 1 }
                 sections[name]!.remove(at: index)
                 turns[topic.topic.categoryID, default: 0] += 1
                 chosen.append((unused[topic.id] ?? due[topic.id])!)
             }
         }
         return chosen
+    }
+
+    /// The first area from a report with a topic to ask about. `questions` always includes one of its topics.
+    public static func area(_ areas: ReportAreas, _ strengths: TopicStrengths, _ bank: QuestionBank, at now: StudyMoment) -> ReportAreas.Area? {
+        guard !areas.weakest.isEmpty else { return nil }
+        let open = askable(strengths, bank, at: now)
+        return strengths.standings.filter { open.contains($0.id) }.compactMap { areas.rank($0.topic.categoryID) }.min().map { areas.weakest[$0] }
+    }
+
+    private static func askable(_ strengths: TopicStrengths, _ bank: QuestionBank, at now: StudyMoment) -> Set<String> {
+        let due = bank.reviews(at: now).filter { $0.isDue && $0.question.passageID == nil }.map(\.question.topicID)
+        return Set(bank.unused.map(\.topicID) + due).intersection(strengths.standings.filter { $0.strength == .notEnough }.map(\.id))
     }
 
     /// Whether `questions` would find any.

@@ -146,7 +146,7 @@ import UIKit
 
     /// The whole app on one screen.
     private func show(_ s: Screens, _ navigation: Navigation) throws -> UIWindow {
-        s.models.tour.finish()
+        s.models.finishTours()
         let window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
         window.rootViewController = UIHostingController(rootView: RootView(study: s.study, account: Harness().app(), navigation: navigation, models: s.models))
         window.makeKeyAndVisible()

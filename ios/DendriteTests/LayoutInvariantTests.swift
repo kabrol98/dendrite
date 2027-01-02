@@ -196,7 +196,14 @@ import UIKit
             )
         }
         checkScreen("Tutor") {
-            TutorHome(catalog: models.catalog, guided: models.guided, lessons: models.lessons)
+            TutorHome(
+                catalog: models.catalog, guided: models.guided, lessons: models.lessons, gaps: models.gaps,
+                outlook: TutorOutlook(
+                    study: study, exams: models.exams, practice: models.practice, plan: models.plan,
+                    openWork: models.openWork, week: models.week, guided: models.guided, gaps: models.gaps
+                ),
+                account: account
+            )
         }
         checkScreen("Progress") {
             ProgressScreen(
