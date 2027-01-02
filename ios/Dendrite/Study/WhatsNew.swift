@@ -41,7 +41,7 @@ extension WhatsNew {
     ])
 
     static let scoreReports = WhatsNew(id: "score-reports", items: [
-        TourFeature(id: "score-reports", title: "Import a score report", text: "Choose the PDF of your course’s score report, check what was read, and see your results by foundational concept in Progress. It’s read on this iPad and never sent.", icon: "doc.badge.plus", place: .tab(.progress)),
+        TourFeature(id: "score-reports", title: "Import a score report", text: "Choose the PDF of your course’s score report, check what was read, and see your results by foundational concept in Progress. From the next day, Your week also suggests topics from your weakest areas. It’s read on this iPad and never sent.", icon: "doc.badge.plus", place: .tab(.progress)),
     ])
 }
 

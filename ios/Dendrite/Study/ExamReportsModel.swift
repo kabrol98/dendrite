@@ -2,7 +2,8 @@ import DendriteCore
 import Foundation
 import Observation
 
-/// Imported score reports. They change no answer, label, card or goal. No request to ChatGPT holds them, and `SharedProgress` has no
+/// Imported score reports. They change no answer, label, card or goal. `ReportAreas` is all that is
+/// drawn from them. No request to ChatGPT holds them, and `SharedProgress` has no
 /// field for them.
 @MainActor @Observable
 final class ExamReportsModel {
@@ -301,21 +302,6 @@ final class ReportImport: Identifiable {
 // MARK: Wording
 
 extension ReportPart {
-    static func areaName(_ number: Int) -> String {
-        switch number {
-        case 1: "Proteins, genes and metabolism"
-        case 2: "Cells, microbes and development"
-        case 3: "Nerves, hormones and organ systems"
-        case 4: "Physics of living systems"
-        case 5: "Chemistry of living systems"
-        case 6: "Senses, thinking and emotion"
-        case 7: "Behavior and learning"
-        case 8: "Self and others"
-        case 9: "Society and culture"
-        default: "Inequality"
-        }
-    }
-
     var title: String {
         switch self {
         case .section(let section): section.title

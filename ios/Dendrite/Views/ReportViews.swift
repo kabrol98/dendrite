@@ -68,7 +68,7 @@ struct ReportReviewSheet: View {
                 ForEach(ReportPart.groups, id: \.title) { group in rows(group.title, group.parts, check) }
                 answers
                 Section {} footer: {
-                    Text("This stays on this iPad and in its backups. It doesn’t change your topics, reviews or goals, and it isn’t sent to ChatGPT or shared. The PDF isn’t kept.")
+                    Text("From tomorrow, Your week also suggests topics from the areas that went worst, if you have too few answers on them. Nothing planned for today moves, and your topic labels, reviews and goals stay as they are.\n\nThis stays on this iPad and in its backups. It isn’t sent to ChatGPT or shared, and the PDF isn’t kept.")
                 }
             }
             .navigationTitle(model.reading == nil ? "Type in a report" : "Check your report").navigationBarTitleDisplayMode(.inline)

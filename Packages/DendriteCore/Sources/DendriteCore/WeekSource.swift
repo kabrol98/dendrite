@@ -29,6 +29,9 @@ public struct WeekSource: Sendable {
     /// Broad topics that work on a gap can start on, and the one that is open.
     public var gaps: Set<String> = []
     public var open: WeekItem?
+    public var reports = ExamReports()
+    /// How many topics a report can offer, more than a week has places for.
+    static let reportTopics = 20
     let syllabus: Syllabus, curriculum: Curriculum, history: StudyHistory, bank: QuestionBank, schedule: CardSchedule, mistakes: MistakeLog
     /// Today's review, as shown.
     let offer: CardSchedule.Offer, order: CardOrder
@@ -108,6 +111,7 @@ public struct WeekSource: Sendable {
         }
 
         let goalByTopic = Dictionary(goals.compactMap { goal in goal.activity.topicID.map { ($0, goal) } }) { first, _ in first }
+        let areas = ReportAreas(reports, on: now.localDay, before: now.localDay)
         let reasons = WeekReasons(mistakes: mistakes, lessonTopics: lessonTopics, now: now)
         let logged = strengths.standings.compactMap { standing in reasons.logged(standing).map { (id: standing.id, moment: $0) } }.sorted { $0.moment.millisecondsSince1970 > $1.moment.millisecondsSince1970 }
         let gapsFirst = strengths.weakest.map(\.id).filter(gaps.contains)
@@ -127,6 +131,14 @@ public struct WeekSource: Sendable {
             topic.stages = topic.stages.filter { $0.activity == goal.activity }
             topics.append(topic)
         }
+        // A report says where to look, not what is missing, so these start with questions and not with a lesson.
+        var fromReports = 0
+        for (standing, area) in areas.topics(strengths.standings, where: { !listed.contains($0.id) }) where fromReports < Self.reportTopics {
+            guard var topic = topic(standing.id, WeekReasons.report(area), teaches: false, goal: nil), !topic.stages.isEmpty else { continue }
+            topic.isFromReport = true
+            topics.append(topic)
+            fromReports += 1
+        }
 
         (planner.topics, planner.skipped) = (topics, skipped)
         planner.open = open
@@ -135,8 +147,9 @@ public struct WeekSource: Sendable {
         (planner.questions, planner.passages) = (due.map(\.count), due.map(\.passages))
         // One taken today stays in today's plan, as done.
         let isRecent = bank.record.sessions.contains { $0.isCheckUp && ($0.ended == nil || !bank.report(on: $0).items.isEmpty) && (1..<WeekPlanner.daysBetweenCheckUps).contains(now.days(since: $0.started)) }
-        let questions = CheckUp.questions(strengths, syllabus, bank, at: now).count
+        let questions = CheckUp.questions(strengths, syllabus, bank, at: now, areas: areas).count
         planner.checkUp = isRecent || questions < CheckUp.minimum ? nil : questions
+        planner.checkUpWhy = WeekReasons.checkUp(CheckUp.area(areas, strengths, bank, at: now))
         return planner
     }
 
@@ -180,25 +193,32 @@ public struct WeekReasons: Sendable {
     static let recentDays = 14
     /// For a check-up that has nothing to ask.
     public static let nothingToCheck = "Every topic with new questions has enough answers, so there is nothing to check."
-    static let checkUp = "Some topics have too few answers to tell how they’re going."
+    /// - Parameter area: one from a report that it asks about.
+    static func checkUp(_ area: ReportAreas.Area? = nil) -> String {
+        "Some topics have too few answers to tell how they’re going." + (area.map { " It includes “\($0.name)”, where you got \($0.result)." } ?? "")
+    }
+    static func report(_ area: ReportAreas.Area) -> String { "You got \(area.result) in “\(area.name)”, which this is part of." }
     private static let missed = "You missed "
 
     let mistakes: MistakeLog, lessonTopics: TopicStrengths.LessonTopics, now: StudyMoment
+    /// From reports imported before today, like the plan.
+    let areas: ReportAreas
 
-    public init(mistakes: MistakeLog, lessonTopics: TopicStrengths.LessonTopics, now: StudyMoment) {
-        (self.mistakes, self.lessonTopics, self.now) = (mistakes, lessonTopics, now)
+    public init(mistakes: MistakeLog, lessonTopics: TopicStrengths.LessonTopics, now: StudyMoment, areas: ReportAreas = ReportAreas()) {
+        (self.mistakes, self.lessonTopics, self.now, self.areas) = (mistakes, lessonTopics, now, areas)
     }
 
     /// `strengths` are those Progress shows, with today's answers. `goal` is the exam of the open goal that the item counts towards.
-    /// `canCheck` is whether a check-up has anything to ask. The reasons are tried in the order the planner goes by.
+    /// `canCheck` is whether a check-up has anything to ask, and `checks` an area from a report that it includes. The reasons are tried in the order the planner goes by.
     /// It runs with every screen update, so it never goes through the history.
-    public func reason(for item: WeekItem, _ strengths: TopicStrengths, goal: String?, canCheck: Bool) -> Reason {
+    public func reason(for item: WeekItem, _ strengths: TopicStrengths, goal: String?, canCheck: Bool, checks: ReportAreas.Area? = nil) -> Reason {
         let more = " It’s still here if you want more practice."
-        guard let id = item.activity.topicID else { return Reason(text: canCheck ? Self.checkUp : Self.nothingToCheck, isNeeded: canCheck) }
+        guard let id = item.activity.topicID else { return Reason(text: canCheck ? Self.checkUp(checks) : Self.nothingToCheck, isNeeded: canCheck) }
         guard let standing = strengths.standings.first(where: { $0.id == id }) else { return Reason(text: item.why, isNeeded: true) }
         if standing.strength == .needsWork || standing.examMistakes > 0 { return Reason(text: weak(standing).why, isNeeded: true) }
         if standing.strength == .notEnough, let lesson = logged(standing) { return Reason(text: Self.logged(lesson), isNeeded: true) }
         if let goal { return Reason(text: Self.goal(goal), isNeeded: true) }
+        if standing.strength == .notEnough, let area = areas.area(of: standing.topic.categoryID) { return Reason(text: Self.report(area), isNeeded: true) }
         // Hiding questions can take the label away too, and that is no improvement.
         let answered = standing.lastAnswered.map { now.days(since: $0) <= 0 } ?? false
         if answered, standing.strength != .notEnough, item.why.hasPrefix(Self.missed) { return Reason(text: "You’ve improved on this today." + more, isNeeded: false) }

@@ -29,6 +29,21 @@ public enum ReportPart: Hashable, Sendable, RawRepresentable {
         guard let part = Self.byRawValue[rawValue] else { return nil }
         self = part
     }
+    public static func areaName(_ number: Int) -> String {
+        switch number {
+        case 1: "Proteins, genes and metabolism"
+        case 2: "Cells, microbes and development"
+        case 3: "Nerves, hormones and organ systems"
+        case 4: "Physics of living systems"
+        case 5: "Chemistry of living systems"
+        case 6: "Senses, thinking and emotion"
+        case 7: "Behavior and learning"
+        case 8: "Self and others"
+        case 9: "Society and culture"
+        default: "Inequality"
+        }
+    }
+
     private static let byRawValue = Dictionary(uniqueKeysWithValues: all.map { ($0.rawValue, $0) })
 
     public var rawValue: String {
