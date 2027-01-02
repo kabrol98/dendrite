@@ -7,11 +7,6 @@
   "data": "invented",
   "sources": [
     {
-      "id": "os_org_20_2",
-      "title": "Organic Chemistry: 20.2 Structure and Properties of Carboxylic Acids",
-      "url": "https://openstax.org/books/organic-chemistry/pages/20-2-structure-and-properties-of-carboxylic-acids"
-    },
-    {
       "id": "os_org_17_2",
       "title": "Organic Chemistry: 17.2 Properties of Alcohols and Phenols",
       "url": "https://openstax.org/books/organic-chemistry/pages/17-2-properties-of-alcohols-and-phenols"
@@ -61,42 +56,43 @@
   ],
   "questions": [
     {
-      "id": "cp.p.bark_extract.q1",
+      "id": "cp.p.bark_extract.q6",
       "topic": "separations",
-      "subtopic": "Acid–base extraction",
+      "subtopic": "Ionization and partition",
       "needs_passage": true,
-      "prompt": "The three solutions are used in a new order: NaOH, then bicarbonate, then HCl. Assume that L stays in the ether until HCl is added. Which compounds does each aqueous layer mainly take out, in that order?",
+      "prompt": "Assume that the uncharged form of each compound is 100 times as concentrated in ether as in water, and that ions stay in the water. If the second solution were a buffer at pH 12 instead, which compound would have about the same total concentration in the buffer and in the ether after one equilibration?",
       "options": {
-        "a": "K, then J, then L",
-        "b": "J and K, then none, then L",
-        "c": "J, K and M, then none, then L",
-        "d": "J, then K, then L"
+        "a": "Compound K",
+        "b": "Compound L",
+        "c": "Compound J",
+        "d": "Compound M"
       },
-      "key": "b",
-      "hint": "Which compounds can lose a proton at pH 14? What is then left for bicarbonate to take?",
-      "explanation": "At pH 14 both the carboxylic acid J (pKa 4.5) and the phenol K (pKa 10.0) lose a proton and move into the water together. Nothing acidic is left for bicarbonate, and the amine L then leaves with HCl. The ester M has no proton that NaOH takes, and the contact is too short and cold to split much of it. Using bicarbonate before NaOH is what separates J from K.",
+      "key": "a",
+      "hint": "What ratio of ions to uncharged molecules in the water would match the concentration in the ether?",
+      "explanation": "The ether holds the uncharged form at 100 times its concentration in the water. For the total concentrations to match, the ions in the water must be about 100 times as concentrated as the uncharged form there. For an acid, that ratio needs a pH 2 units above the pKa. Compound K has a pKa of 10.0, so pH 12 fits. J, with a pKa of 4.5, would pass almost completely into the buffer. L had already left in the HCl, and M has no group that ionizes.",
       "sources": [
-        "os_org_20_2",
-        "os_org_17_2"
+        "os_org_17_2",
+        "os_chem_14_6"
       ]
     },
     {
-      "id": "cp.p.bark_extract.q2",
+      "id": "cp.p.bark_extract.q7",
       "topic": "acids_and_bases",
-      "subtopic": "Fraction ionized at a given pH",
+      "subtopic": "Which form dominates at a given pH",
       "needs_passage": true,
-      "prompt": "About what percentage of a small amount of compound K would be ionized in water at the pH of the bicarbonate solution?",
+      "prompt": "Suppose the fresh ether solution is shaken first with the bicarbonate solution, before any HCl. Small amounts of the compounds enter the water. At its pH, which of them would be mostly in ionic form there?",
       "options": {
-        "a": "2%",
-        "b": "20%",
-        "c": "80%",
-        "d": "98%"
+        "a": "J only",
+        "b": "J and K",
+        "c": "K and L",
+        "d": "J and L"
       },
-      "key": "a",
-      "hint": "Is this pH above or below the pKa of K, and by how many units?",
-      "explanation": "The pH of 8.3 is 1.7 units below the pKa of 10.0, so the un-ionized form outnumbers the ion by 10 to the power 1.7, or about 50 to 1. That makes about 2% ionized, which is why K stays in the ether during this step. An answer of 98% has the ratio upside down.",
+      "key": "d",
+      "hint": "For an acid and for a base, which side of the pKa is the charged side?",
+      "explanation": "The bicarbonate solution is at pH 8.3. The acid J, with a pKa of 4.5, loses its proton and is an anion. The amine L has a protonated form with a pKa of 9.5, so below pH 9.5 most of it holds its extra proton and is a cation. The phenol K, with a pKa of 10.0, stays about 98% uncharged. J alone is tempting because the original procedure had already removed L with HCl.",
       "sources": [
-        "os_chem_14_6"
+        "os_chem_14_6",
+        "os_org_24_3"
       ]
     },
     {
@@ -140,20 +136,20 @@
       ]
     },
     {
-      "id": "cp.p.bark_extract.q5",
+      "id": "cp.p.bark_extract.q8",
       "topic": "acid_derivatives",
       "subtopic": "Ester hydrolysis in base",
       "needs_passage": true,
-      "prompt": "What would the worker who used the long, warm contact with NaOH find in the dried ether, compared with the original procedure?",
+      "prompt": "One trial left the last extraction standing overnight at 30 °C. Which compound should be recovered in clearly lower yield than in the original procedure?",
       "options": {
-        "a": "Less M, and some of K",
-        "b": "Less M, and a new carboxylic acid",
-        "c": "The same amount of M, and nothing new",
-        "d": "Less M, and a new alcohol"
+        "a": "Compound M",
+        "b": "Compound J",
+        "c": "Compound K",
+        "d": "Compound L"
       },
-      "key": "d",
-      "hint": "Which functional group does M have, and what does hydroxide do to it over time? Which of the pieces is charged at pH 14?",
-      "explanation": "M is an ester. Given time and warmth, hydroxide attacks its carbonyl carbon and splits it into an alcohol and a carboxylate ion. The ion moves into the water, while the uncharged alcohol, with its large hydrocarbon part, stays in the ether. K is ionized at pH 14 and can't stay in the ether. The short, cold contact of the original procedure limits this loss.",
+      "key": "a",
+      "hint": "Which compounds were still in the flask at that point, and what can warm base do to each?",
+      "explanation": "M is an ester. In the original procedure it met NaOH for only two minutes at 5 °C, but a night at 30 °C lets hydroxide hydrolyze it to a carboxylate and an alcohol. J and L can't be affected, because the bicarbonate and the HCl had already taken them out and this worker did all three steps. K is in the NaOH layer too, but there it is only a phenoxide ion, which acid turns back into K.",
       "sources": [
         "os_org_21_6"
       ]

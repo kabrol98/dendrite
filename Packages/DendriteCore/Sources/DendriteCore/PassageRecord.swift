@@ -86,6 +86,16 @@ public struct PassageRecord: Hashable, Sendable {
         return passages.filter { (section == nil || $0.section == section) && !used.contains($0.id) }
     }
 
+    /// Passages opened before in which an update put questions she has never met, with those questions. Opening one used up all it had then.
+    /// None waits in a timed section.
+    public func updated(_ passages: [Passage]) -> [(passage: Passage, new: [Passage.Question])] {
+        let usedQuestions = usedQuestionIDs, used = usedPassageIDs, held = Set(heldQuestionIDs.compactMap(Passage.id(ofQuestion:)))
+        return passages.filter { used.contains($0.id) && !held.contains($0.id) }.compactMap { passage in
+            let new = passage.questions.filter { !usedQuestions.contains($0.id) && flags[$0.id] == nil }
+            return new.isEmpty ? nil : (passage, new)
+        }
+    }
+
     public func uses(in sessionID: String) -> [QuestionUse] { uses.filter { $0.sessionID == sessionID } }
 
     /// Inserts or updates a session, its uses and one flag, as `PassageStore` does.
@@ -119,14 +129,17 @@ public protocol PassageStore: Sendable {
 
 extension BankSnapshot {
     /// Adds the passage questions that were answered or hidden, so a missed one comes back, counts and can be unhidden like any other.
-    /// Passage questions not used yet stay out, because they are only asked with the rest of their passage.
-    public func including(_ passages: [Passage], _ record: PassageRecord) -> BankSnapshot {
+    /// Passage questions not used yet stay out, because they are only asked with the rest of their passage. `released` tells which answers
+    /// to questions the app no longer has were right.
+    public func including(_ passages: [Passage], _ record: PassageRecord, released: [String: ReleasedQuestion] = [:]) -> BankSnapshot {
         var all = self
         let own = Dictionary(record.sessions.map { ($0.id, $0) }) { first, _ in first }
         // In an ordinary session, even a question only shown matters: a relaunch returns to it.
         let counted = record.uses.filter { use in !record.unreadableSections.contains(use.sessionID) && own[use.sessionID].map { use.isSpent && ($0.kind == .practice || $0.ended != nil) } ?? true }
         let known = Set(counted.map(\.questionID)).union(record.flags.keys)
-        all.questions += passages.flatMap(\.questions).filter { known.contains($0.id) }
+        let shipped = passages.flatMap(\.questions), current = Set(shipped.map(\.id))
+        all.withdrawn = released.filter { known.contains($0.key) && !current.contains($0.key) }
+        all.questions += shipped.filter { known.contains($0.id) }
             .compactMap { BankQuestion(topicID: $0.topicID, origin: .starter, content: $0.content) }
         all.flags.merge(record.flags) { first, _ in first }
         all.passageSessions = own.mapValues(\.started)

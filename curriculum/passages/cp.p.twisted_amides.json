@@ -135,22 +135,23 @@
       ]
     },
     {
-      "id": "cp.p.twisted_amides.q4",
+      "id": "cp.p.twisted_amides.q5",
       "topic": "covalent_bonding",
-      "subtopic": "Separating two causes",
+      "subtopic": "Bond length between two limits",
       "needs_passage": true,
-      "prompt": "Which result would most weaken the authors' proposal?",
+      "prompt": "Take the C–N bond of amide 1 as one limit and that of a simple amine as the other. About how far toward the amine has the C–N bond of amide 3 moved?",
       "options": {
-        "a": "A strained amide that is flat is hydrolyzed in minutes",
-        "b": "A strained amide that is flat has a half-life of over 100 years",
-        "c": "Amide 3 is hydrolyzed in seconds when strong acid is added",
-        "d": "An unstrained amide with a 90° twist is hydrolyzed in minutes"
+        "a": "About three-quarters of the way",
+        "b": "About one-quarter of the way",
+        "c": "All of the way",
+        "d": "About half of the way"
       },
       "key": "a",
-      "hint": "What do the authors say is the main cause, and what do their critics suggest? Which result fits only the critics?",
-      "explanation": "The authors hold that the twist itself causes the changes, including the fast hydrolysis. A flat amide that reacts in minutes because its ring is strained would show that strain alone is enough, as the critics suspect. A strained but flat amide that hardly reacts, or an unstrained twisted one that reacts quickly, would support the authors. Acid speeds the hydrolysis of amides in general and doesn't separate the two ideas.",
+      "hint": "How long is the whole distance between the two limits?",
+      "explanation": "The limits are 1.34 Å for amide 1 and 1.47 Å for an amine, which are 0.13 Å apart. The bond in amide 3 is 1.44 Å, or 0.10 Å longer than in amide 1, which is about three-quarters of the way. Amide 2, at 1.37 Å, has gone about one-quarter. The nitrogen's lone pair can't overlap with the C=O group at 90°, yet the bond is still a little shorter than in an amine, so bond length depends on more than this overlap.",
       "sources": [
-        "os_org_21_7"
+        "os_org_26_4",
+        "os_chem_7_5"
       ]
     }
   ]

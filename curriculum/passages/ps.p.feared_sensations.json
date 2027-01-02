@@ -12,11 +12,6 @@
       "url": "https://openstax.org/books/psychology-2e/pages/15-4-anxiety-disorders"
     },
     {
-      "id": "wiki_safety_behaviors__anxiety_",
-      "title": "Safety behaviors (anxiety), Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Safety_behaviors_(anxiety)"
-    },
-    {
       "id": "os_psy_16_2",
       "title": "Types of Treatment, Psychology 2e",
       "url": "https://openstax.org/books/psychology-2e/pages/16-2-types-of-treatment"
@@ -106,60 +101,59 @@
       ]
     },
     {
-      "id": "ps.p.feared_sensations.q2",
+      "id": "ps.p.feared_sensations.q6",
       "topic": "psychological_disorders",
-      "subtopic": "How safety habits keep fear going",
+      "subtopic": "Judging whether a treatment lasts",
       "needs_passage": true,
-      "prompt": "Why might program 2 have had less lasting results than program 1?",
+      "prompt": "Six months after the programs, how did people from program 2 compare with people from program 3, on average?",
       "options": {
-        "a": "People used their habits before any of the sensations began",
-        "b": "People gave their habits the credit when nothing bad happened",
-        "c": "People practiced in fewer sessions than others in the study",
-        "d": "People learned to relax their bodies in place of facing fear"
+        "a": "They had more attacks and avoided more places",
+        "b": "They had more attacks but avoided fewer places",
+        "c": "They had fewer attacks and avoided fewer places",
+        "d": "They had fewer attacks but avoided more places"
       },
-      "key": "b",
-      "hint": "Compare what the two people said they had learned on the stairs.",
-      "explanation": "The person in program 2 felt the sensations, but concluded that sitting down had prevented something bad. That leaves the belief that the sensations are dangerous untouched. The person in program 1 had no habit to credit, and so could learn that a racing heart was harmless. The exercises and the number of sessions were the same in both programs, and the quotation shows that the heart was already racing when the person sat down. Relaxation was taught only in program 3.",
+      "key": "a",
+      "hint": "Use the last two columns of Table 1, not the first.",
+      "explanation": "After six months, people from program 2 had 6 attacks per month and avoided 9 places. People from program 3 had 5 attacks and avoided 8 places. At week 8, program 2 had looked better, with 3 attacks to 5. Facing a fear is often expected to do more than relaxing. Here, its early advantage did not last when people could use their safety habits. The differences at six months are small.",
       "sources": [
-        "os_psy_15_4",
-        "wiki_safety_behaviors__anxiety_"
+        "os_psy_15_4"
       ]
     },
     {
-      "id": "ps.p.feared_sensations.q3",
+      "id": "ps.p.feared_sensations.q7",
       "topic": "associative_learning",
       "subtopic": "Extinction of conditioned fear",
       "needs_passage": true,
-      "prompt": "Suppose that a pounding heart has become a conditioned stimulus for fear. In terms of conditioning, what did program 1 do that program 3 did not?",
+      "prompt": "Extinction depends on meeting a feared sensation again and again without harm. Which comparison shows that the same practice with sensations can be followed by quite different results?",
       "options": {
-        "a": "It presented the conditioned stimulus again and again without harm",
-        "b": "It paired the conditioned stimulus with a new relaxing response",
-        "c": "It kept the conditioned stimulus from occurring during the sessions",
-        "d": "It removed the fear after each safety habit that people carried out"
+        "a": "Attacks after programs 1 and 3, six months later",
+        "b": "Attacks after programs 1 and 2, at week 8",
+        "c": "Attacks after programs 2 and 3, six months later",
+        "d": "Attacks after programs 1 and 2, six months later"
       },
-      "key": "a",
-      "hint": "In which program did people feel their hearts pound during the sessions?",
-      "explanation": "In program 1, people repeatedly experienced a pounding heart without harm, favoring extinction of conditioned fear. Program 3 taught relaxation without bringing on the feared sensations. Relief after a safety habit would count as negative reinforcement if it made the habit more likely next time. Program 1 asked people to forgo those habits.",
+      "key": "d",
+      "hint": "Which programs used the same exercises, and when did their results part?",
+      "explanation": "Programs 1 and 2 used identical exercises. At week 8 both groups had 3 attacks per month, but six months later they had 2 and 6. The practice alone therefore didn’t settle how things turned out. What differed was whether people could use their safety habits. A person who sits down in time may conclude that sitting down prevented the harm, so they don’t learn that the sensation is safe. Program 3 didn’t bring on any sensations, so comparing it with another program doesn’t hold the practice constant.",
       "sources": [
         "os_psy_15_4",
         "os_psy_16_2"
       ]
     },
     {
-      "id": "ps.p.feared_sensations.q4",
+      "id": "ps.p.feared_sensations.q8",
       "topic": "psychological_disorders",
-      "subtopic": "Random assignment as evidence",
+      "subtopic": "Comparing one treatment with another",
       "needs_passage": true,
-      "prompt": "The link within program 2 is weak evidence that safety habits made attacks return, because people chose how often to use them. Which comparison gives the strongest evidence about the habits?",
+      "prompt": "From the start of the study to six months after it, how much further did the average number of places avoided fall in program 1 than in program 3?",
       "options": {
-        "a": "Program 2 at two times, because the same people are compared",
-        "b": "Programs 1 and 3, because neither of them allowed the habits",
-        "c": "Programs 1 and 2, because only the rule about habits differed",
-        "d": "Programs 2 and 3, because only one of them allowed the habits"
+        "a": "By 5 places",
+        "b": "By 6 places",
+        "c": "By 3 places",
+        "d": "By 9 places"
       },
-      "key": "c",
-      "hint": "Which two programs were alike in everything else, and how did people get into them?",
-      "explanation": "Programs 1 and 2 had identical exercises and the same number of sessions, and chance decided who was in each. The rule about safety habits was the planned difference, so it is the most likely reason why attacks later fell to 2 in one and rose to 6 in the other. Program 3 had quite different content, and the passage doesn't say that it banned the habits. Following program 2 over time can't show what would have happened without them.",
+      "key": "a",
+      "hint": "Every group started from the same number of places.",
+      "explanation": "Every group avoided 12 places on average at the start. Six months later, the number was 3 in program 1, a fall of 9, and 8 in program 3, a fall of 4. The extra fall is 9 − 4 = 5. The fall of 9 on its own could include improvement that would have come with any program. Comparing with program 2 gives 6. Because chance assigned people to programs, the extra 5 can more safely be put down to the program itself.",
       "sources": [
         "os_psy_2_3",
         "os_psy_2_2"

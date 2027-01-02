@@ -55,6 +55,8 @@ final class TimedSectionModel {
     private(set) var session: PassageSession?
     /// Its questions in the order asked, without hidden and withdrawn ones. One whose saved use can't be read is left out too, since it can't take an answer.
     private(set) var items: [Item] = []
+    /// How many of its questions an update has withdrawn since it started. The answers stay saved.
+    private(set) var withdrawn = 0
     private var uses: [String: QuestionUse] = [:]
     private var marks: [String: PassageMark] = [:]
     private var place: Place?
@@ -109,10 +111,14 @@ final class TimedSectionModel {
             let used = min(max(open.activeMilliseconds, 0), limit)
             place = Place(session: open.id, clock: SectionClock(ClockReading(boot: "", uptime: 0, wall: open.started.millisecondsSince1970 + Int64(used)), elapsed: used))
         }
-        if item == nil { place?.question = (items.first { !isAnswered($0) } ?? items.first)?.id }
         if let place {
             let now = self.read()
             clock = SectionClock(now, elapsed: place.clock.elapsed(at: now))
+        }
+        if item == nil {
+            let next = (items.first { !isAnswered($0) } ?? items.first)?.id
+            // The one she was at is gone. The time until now belongs to it, and if that was all there was, the section ends with it.
+            if place?.question == nil || remaining > 0 && !save({ $0.question = next }) { place?.question = next }
         }
         screen = .running
         schedule()
@@ -283,7 +289,8 @@ final class TimedSectionModel {
     private func save(use: QuestionUse? = nil, flips: Bool = false, ended: StudyMoment? = nil, _ change: (inout Place) -> Void = { _ in }) -> Bool {
         guard var place, var session else { return false }
         let reading = read(), elapsed = min(clock?.elapsed(at: reading) ?? place.clock.elapsed, limit)
-        var mark = item.map { marks[$0.id] ?? PassageMark(sessionID: session.id, questionID: $0.id) }
+        // Also for one that an update has withdrawn while she was at it.
+        var mark = place.question.flatMap { id in uses[id].map { _ in marks[id] ?? PassageMark(sessionID: session.id, questionID: id) } }
         mark?.milliseconds += max(0, elapsed - place.clock.elapsed)
         if flips { mark?.isFlagged.toggle() }
         place.clock = SectionClock(reading, elapsed: elapsed)
@@ -414,6 +421,7 @@ final class TimedSectionModel {
         let used = record.uses(in: session.id), flags = practice.bank.record.flags
         let shown = used.filter { record.flags[$0.questionID] == nil && flags[$0.questionID] == nil }.compactMap { shipped[$0.questionID] }
         self.session = session
+        withdrawn = used.count { shipped[$0.questionID] == nil }
         items = shown.enumerated().map { Item(number: $0 + 1, content: $1.content, topicID: $1.topicID, passage: $1.passage) }
         uses = Dictionary(used.map { ($0.questionID, $0) }) { _, last in last }
         marks = Dictionary(record.marks.filter { $0.sessionID == session.id }.map { ($0.questionID, $0) }) { _, last in last }

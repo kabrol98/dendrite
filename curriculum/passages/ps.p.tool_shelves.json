@@ -98,20 +98,20 @@
       ]
     },
     {
-      "id": "ps.p.tool_shelves.q2",
+      "id": "ps.p.tool_shelves.q6",
       "topic": "memory",
       "subtopic": "Storage and retrieval",
       "needs_passage": true,
-      "prompt": "What do the two tests of the first set suggest about group R?",
+      "prompt": "For the first set, being shown four shelves to choose from raised the number correct in every group that had learned it. By how many more shelves did it raise the number in group R than in group T?",
       "options": {
-        "a": "Its memories had faded faster than those of group T",
-        "b": "Layout 2 had erased most of layout 1 from storage",
-        "c": "It had learned layout 1 less well on the first day",
-        "d": "Much that it failed to produce was still stored"
+        "a": "3",
+        "b": "6",
+        "c": "9",
+        "d": "13"
       },
-      "key": "d",
-      "hint": "Compare group R with group T on each of the two tests.",
-      "explanation": "From memory, group R produced far fewer shelves than group T (10 and 16). When the right shelf only had to be picked out, the groups did equally well (19). If layout 2 had erased the first set, or if it had faded faster, picking should have suffered too. So the memories were still there, and the difficulty lay in retrieving them. Both groups had learned 20 shelves on the first day.",
+      "key": "b",
+      "hint": "Find the gain in each row before you compare them.",
+      "explanation": "Group R went from 10 to 19, a gain of 9, and group T from 16 to 19, a gain of 3. The difference is 6. That is also how many fewer shelves group R had recalled from memory. So when choices were shown, its disadvantage vanished. Much of what it couldn’t produce was still stored, and the trouble lay in retrieving it. Guessing among four shelves helps any group a little, but it can’t explain why group R caught up.",
       "sources": [
         "os_psy_8_3",
         "os_psy_8_1"
@@ -121,7 +121,7 @@
       "id": "ps.p.tool_shelves.q3",
       "topic": "memory",
       "subtopic": "When memories compete",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "Groups R and S each learned a second set. What best explains why they did so differently on the first set when recalling it from memory?",
       "options": {
         "a": "Only group R had learned two shelves for the same tool",

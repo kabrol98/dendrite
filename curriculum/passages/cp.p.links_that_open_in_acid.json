@@ -177,20 +177,20 @@
       ]
     },
     {
-      "id": "cp.p.links_that_open_in_acid.q3",
+      "id": "cp.p.links_that_open_in_acid.q5",
       "topic": "aldehydes_and_ketones",
-      "subtopic": "Cation stability and acetal opening",
+      "subtopic": "Comparing two acetals",
       "needs_passage": true,
-      "prompt": "Opening of links 1 and 2 starts with protonation of one oxygen, which then leaves. What best explains the difference in speed between the two links?",
+      "prompt": "At what pH does link 2 release its dye as fast as link 1 does at pH 5?",
       "options": {
-        "a": "The cation left behind is stabilized more in link 2, by an extra carbon group",
-        "b": "The cation left behind is stabilized more in link 2, by the hydrogen on its carbon",
-        "c": "The oxygens in link 2 are much weaker bases, so they let go of a proton faster",
-        "d": "The carbon in link 2 is less crowded, so water reaches it more easily"
+        "a": "4",
+        "b": "6",
+        "c": "7",
+        "d": "8"
       },
-      "key": "a",
-      "hint": "What does the carbon carry in each link, and what charge does it have after one oxygen leaves?",
-      "explanation": "When the protonated oxygen leaves, the carbon is left with a positive charge that it shares with the other oxygen. In link 2 the carbon came from a ketone and carries two carbon groups, which donate electron density to the cation. In link 1 one of them is replaced by a hydrogen, which stabilizes less. The more stable cation forms faster, by a factor of 100 at each pH in Figure 1. The carbon in link 2 is more crowded, not less, which doesn't hold back a step in which a group leaves.",
+      "key": "c",
+      "hint": "Read one half-life, then look for the same height on the other line.",
+      "explanation": "In Figure 1 link 1 has a half-life of 10 h at pH 5, and link 2 has the same half-life at pH 7. At any one pH link 2 opens 100 times as fast, and each pH unit changes the speed tenfold, so the two lines are shifted by 2 units. Link 2 comes from a ketone: an extra carbon group stabilizes the cation left when the first oxygen leaves, so less acid is needed for the same speed.",
       "sources": [
         "os_org_19_10",
         "os_org_7_9"
@@ -200,7 +200,7 @@
       "id": "cp.p.links_that_open_in_acid.q4",
       "topic": "aldehydes_and_ketones",
       "subtopic": "Following oxygen through hydrolysis",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "Link 2 is opened at pH 5 in water whose oxygen is ¹⁸O. Where is the ¹⁸O found in the products right after the link opens?",
       "options": {
         "a": "In both the C=O group of the dye and the OH groups of the polymer",

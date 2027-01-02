@@ -213,21 +213,22 @@
       ]
     },
     {
-      "id": "cp.p.pulsed_field.q5",
-      "topic": "circuits",
-      "subtopic": "Testing field against heat",
+      "id": "cp.p.pulsed_field.q6",
+      "topic": "electrostatics",
+      "subtopic": "Comparing two effects on one scale",
       "needs_passage": true,
-      "prompt": "What do the chilled sample and the warmed sample together suggest about dye uptake?",
+      "prompt": "Chilling the sample lowered dye uptake by large cells. At the usual temperature, about how much weaker would the pulse of 0.6 kV/cm have to be to lower uptake by the same amount?",
       "options": {
-        "a": "The field and warming each open many cells, even when the other is absent",
-        "b": "The field works only by warming, and chilling the cells takes its effect away",
-        "c": "The field opens many cells, and temperature seems to make no difference",
-        "d": "The field opens many cells, and a higher temperature seems to help it"
+        "a": "0.1 kV/cm",
+        "b": "0.2 kV/cm",
+        "c": "0.3 kV/cm",
+        "d": "0.4 kV/cm"
       },
-      "key": "d",
-      "hint": "Compare the chilled sample with the usual pulse, and then the warmed sample with no treatment at all.",
-      "explanation": "In the chilled sample the same field still opened 45% of the cells, against 2% with no pulse, so the field matters even when the cells are cooler. Yet 45% is clearly less than the usual 62%, which suggests that a higher temperature helps. Warming without a pulse gave 2%, the same as no treatment. The chilled sample also started colder, so the test can't show whether the starting temperature or the warming during the pulse made the difference.",
+      "key": "a",
+      "hint": "Find the uptake of the chilled sample on the line for large cells.",
+      "explanation": "The chilled sample took up dye in 45% of cells, down from 62%. On the line for large cells in Figure 1, 45% lies between 20% at 0.4 kV/cm and 62% at 0.6 kV/cm, at about 0.52 kV/cm. So chilling did about as much as weakening the field by 0.1 kV/cm. A drop of 0.2 kV/cm would have brought uptake down to 20%. The field does most of the work, since warming without a pulse left uptake at 2%.",
       "sources": [
+        "os_phys_19_2",
         "os_bio_1_1"
       ]
     }

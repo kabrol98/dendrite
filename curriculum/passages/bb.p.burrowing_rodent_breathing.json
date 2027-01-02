@@ -166,20 +166,20 @@
       ]
     },
     {
-      "id": "bb.p.burrowing_rodent_breathing.q2",
+      "id": "bb.p.burrowing_rodent_breathing.q6",
       "topic": "circulatory_system",
       "subtopic": "Oxygen binding in blood",
       "needs_passage": true,
-      "prompt": "If all else is equal, what do the P₅₀ values mean for O₂ transport by the burrowing species, compared with the surface species?",
+      "prompt": "Suppose P₅₀ changes evenly with pH between the two values tested. While the wild-caught animals breathe 6% CO₂, about how far apart are the P₅₀ values of arterial blood in the two species?",
       "options": {
-        "a": "It loads less O₂ in burrow air and releases it at a higher tissue O₂ pressure",
-        "b": "It loads more O₂ in burrow air and releases it at a higher tissue O₂ pressure",
-        "c": "It loads more O₂ in burrow air and releases it at a lower tissue O₂ pressure",
-        "d": "It loads less O₂ in burrow air and releases it at a lower tissue O₂ pressure"
+        "a": "9 mmHg",
+        "b": "11 mmHg",
+        "c": "14 mmHg",
+        "d": "16 mmHg"
       },
       "key": "c",
-      "hint": "Does a lower P₅₀ mean that hemoglobin needs more O₂ or less O₂ to fill up?",
-      "explanation": "The burrowing species has the lower P₅₀ (27 against 36 mmHg at pH 7.4), so its hemoglobin binds O₂ more tightly. It is fuller at the low O₂ pressure of burrow air. For the same reason, it lets go of O₂ only when the pressure in the tissues is lower. One shift of the curve can’t improve loading and also make release easier.",
+      "hint": "What is the arterial pH of each species at that moment?",
+      "explanation": "Arterial pH is 7.24 in the surface species, which is four fifths of the way from 7.4 to 7.2. Its P₅₀ is about 36 + 0.8 × 7 = 41.6 mmHg. In the burrowing species the pH is 7.36, one fifth of the way, so P₅₀ is about 27 + 0.2 × 5 = 28 mmHg. The gap is about 14 mmHg. The values 9 and 11 give both species the same pH, 7.4 or 7.2, and 16 puts one species at each end.",
       "sources": [
         "os_bio_39_4"
       ]

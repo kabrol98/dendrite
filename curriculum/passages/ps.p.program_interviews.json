@@ -84,40 +84,41 @@
       ]
     },
     {
-      "id": "ps.p.program_interviews.q2",
+      "id": "ps.p.program_interviews.q5",
       "topic": "social_class",
       "subtopic": "Cultural capital",
       "needs_passage": true,
-      "prompt": "Which result is the strongest evidence that cultural capital, and not better reasoning, lay behind the gap in the open format?",
+      "prompt": "Assume that the panel used the same scale from 0 to 100 as the interviewers. How did the interviewers’ mean ratings in the open format compare with the panel’s mean ratings of the edited transcripts?",
       "options": {
-        "a": "The ratings of both groups in the structured format",
-        "b": "The interviewers’ account of what had guided them",
-        "c": "The panel’s ratings of the edited transcripts",
-        "d": "The two groups’ similar scores on the written test"
+        "a": "About 6 points higher for group D, and about 11 points lower for group N",
+        "b": "About 11 points higher for group D, and about the same for group N",
+        "c": "About the same for group D, and about 6 points lower for group N",
+        "d": "About 11 points higher for group D, and about 6 points lower for group N"
       },
-      "key": "c",
-      "hint": "Which comparison changes the least about the work being judged?",
-      "explanation": "Cultural capital is knowledge, taste and manner that a society’s institutions reward. Once the mentions were removed, the panel found the reasoning in the same open interviews equally good (64 and 65). The structured interviews and the written test also suggest similar ability, but they measured it in another setting. The interviewers believed that they had judged only reasoning, and the other results contradict them.",
+      "key": "d",
+      "hint": "Use the open columns of Table 1 and the means from the panel.",
+      "explanation": "The panel gave the edited transcripts 64 for group D and 65 for group N. The interviewers had given 75 and 59. So the interviewers were about 11 points above the panel for group D and about 6 below it for group N. These gaps fit the idea that interviewers rewarded signs of cultural capital, such as talk of museums, travel and books. They can’t show what removing that talk did by itself, because the panel also read transcripts and judged reasoning, while the interviewers met the applicants and judged promise.",
       "sources": [
         "os_soc_16_2"
       ]
     },
     {
-      "id": "ps.p.program_interviews.q3",
+      "id": "ps.p.program_interviews.q6",
       "topic": "social_class",
       "subtopic": "Cultural capital",
       "needs_passage": true,
-      "prompt": "Suppose that the 80 applicants from the following year had been given structured interviews after their lessons. Going by the results in the passage, how would the ratings of the two lesson groups most likely have compared?",
+      "prompt": "How large was the benefit of the conversation lesson over the science lesson, as a share of the gap between groups D and N in the open format a year earlier?",
       "options": {
-        "a": "They would have been higher after the conversation lesson",
-        "b": "They would have been about the same in both lesson groups",
-        "c": "They would have been lower in both groups than in open interviews",
-        "d": "They would have been higher after the science lesson"
+        "a": "About 25%",
+        "b": "About 50%",
+        "c": "About 75%",
+        "d": "About 100%"
       },
-      "key": "b",
-      "hint": "What does the structured format give points for, and did either lesson change it?",
-      "explanation": "The structured format gives points for steps of reasoning, and the panel rated reasoning at 65 after either lesson. So neither lesson should give an edge. The conversation lesson raised open ratings (72 against 60) by changing style, which earns no points here. A science lesson sounds as if it should help, but it left the rated reasoning no better than the other lesson did.",
+      "key": "c",
+      "hint": "Use the applicants with the science lesson as the comparison, not last year’s.",
+      "explanation": "The conversation lesson gave a mean of 72 and the science lesson 60, a benefit of 12 points. The gap a year earlier was 75 − 59 = 16 points, and 12 ÷ 16 is 75%. The lesson raised interview ratings compared with the science lesson, with no difference in the panel’s mean rating of the reasoning, which was 65 for both.",
       "sources": [
+        "os_soc_16_2",
         "os_psy_2_3"
       ]
     },

@@ -69,39 +69,39 @@
   ],
   "questions": [
     {
-      "id": "cp.p.magnesium_screw.q1",
+      "id": "cp.p.magnesium_screw.q6",
       "topic": "stoichiometry",
-      "subtopic": "Gas volume to mass",
+      "subtopic": "Mass of metal and volume of gas",
       "needs_passage": true,
-      "prompt": "What mass of magnesium (24 g/mol) was lost in seven days from the screw that touched the plate without a coating?",
+      "prompt": "After seven days one of the four screws had lost 9.6 mg of magnesium (24 g/mol). Which was it?",
       "options": {
-        "a": "12 mg",
-        "b": "24 mg",
-        "c": "48 mg",
-        "d": "600 mg"
+        "a": "The screw and plate with the sleeve",
+        "b": "The screw touching the plate",
+        "c": "The coated screw touching the plate",
+        "d": "The screw alone"
       },
-      "key": "b",
-      "hint": "Turn the gas volume into moles. Then compare the electrons given up and taken in by the two half-reactions.",
-      "explanation": "The 25 mL of hydrogen is 0.025 L ÷ 25 L/mol = 1.0 mmol. Each Mg gives up 2 electrons and each H₂ takes 2, so 1.0 mmol of Mg was lost, and 1.0 mmol × 24 g/mol = 24 mg. Counting two magnesium atoms for each H₂ gives 48 mg, and counting half an atom gives 12 mg.",
+      "key": "c",
+      "hint": "How much hydrogen goes with this loss of metal?",
+      "explanation": "The loss is 9.6 mg ÷ 24 mg/mmol = 0.40 mmol of magnesium. Each Mg gives two electrons, and each H₂ takes two, so 0.40 mmol of H₂ formed. At 25 mL for each mmol this is 10 mL, which Table 1 gives for the coated screw touching the plate. The bare screw touching the plate made 25 mL and so lost 24 mg, and the screw alone lost about 5 mg.",
       "sources": [
         "os_chem_4_3"
       ]
     },
     {
-      "id": "cp.p.magnesium_screw.q2",
+      "id": "cp.p.magnesium_screw.q7",
       "topic": "electrochemistry",
       "subtopic": "Electrons through a metal contact",
       "needs_passage": true,
-      "prompt": "Suppose that the bare screw touching the plate made as much hydrogen on its own surface as the screw alone did. How many electrons, in millimoles, crossed the contact into the plate in seven days?",
+      "prompt": "Suppose that the bare screw touching the plate made as much hydrogen on its own surface as the screw alone did. What share of the hydrogen collected in that condition then formed on the titanium?",
       "options": {
-        "a": "0.40 mmol",
-        "b": "0.80 mmol",
-        "c": "1.6 mmol",
-        "d": "2.0 mmol"
+        "a": "20%",
+        "b": "50%",
+        "c": "80%",
+        "d": "90%"
       },
       "key": "c",
-      "hint": "How much hydrogen must have formed on the titanium? Then count the electrons needed for each H₂.",
-      "explanation": "The plate made 25 − 5.0 = 20 mL of hydrogen, which is 20 ÷ 25 = 0.80 mmol. Each H₂ takes 2 electrons, so 1.6 mmol of electrons came from the magnesium through the contact. Stopping at the hydrogen gives 0.80 mmol, and using all 25 mL gives 2.0 mmol.",
+      "hint": "Which two rows of the table give the whole amount and the part made on the screw?",
+      "explanation": "The bare screw touching the plate gave 25 mL, and the screw alone gave 5.0 mL. The other 20 mL would have formed on the titanium, and 20 ÷ 25 = 80%. Electrons from the magnesium pass through the contact into the plate, where water takes them and forms H₂. This fits the bubbles seen on the titanium, which itself lost no mass. The 20% is the share made on the screw.",
       "sources": [
         "os_chem_17_6",
         "os_chem_4_3"
@@ -146,20 +146,20 @@
       ]
     },
     {
-      "id": "cp.p.magnesium_screw.q5",
+      "id": "cp.p.magnesium_screw.q8",
       "topic": "electrochemistry",
       "subtopic": "Need for metal contact",
       "needs_passage": true,
-      "prompt": "A bare screw touches the plate for 3.5 days. A plastic sleeve is then added, and the test runs for another 3.5 days. About how much hydrogen should be collected in all?",
+      "prompt": "At the rates measured, how long would the screw and plate with the sleeve take to give as much hydrogen as the bare screw touching the plate gave in seven days?",
       "options": {
-        "a": "5.5 mL",
-        "b": "12.5 mL",
-        "c": "15 mL",
-        "d": "25 mL"
+        "a": "8 days",
+        "b": "18 days",
+        "c": "25 days",
+        "d": "32 days"
       },
-      "key": "c",
-      "hint": "Find the amount for each half separately. Which row of the table applies to each?",
-      "explanation": "The rate in each condition was steady. Half of the 25 mL forms while the metals touch, 12.5 mL. With the sleeve, half of 5.5 mL forms, about 2.8 mL. The total is about 15 mL. Once the sleeve blocks the direct path for electrons, corrosion slows but doesn't stop, so 12.5 mL is too low.",
+      "key": "d",
+      "hint": "The gas forms at a steady rate, so the time follows from the ratio of two volumes.",
+      "explanation": "The bare screw touching the plate gave 25 mL in seven days, and with the sleeve the rate was 5.5 mL in seven days. Reaching 25 mL takes 25 ÷ 5.5 = 4.5 times as long, or about 32 days. The plate was in the same solution both times, so the metal contact, and not just the presence of titanium, caused the fast corrosion. The coated screw, at 10 mL in seven days, would need about 18 days.",
       "sources": [
         "os_chem_17_6"
       ]

@@ -15,11 +15,6 @@
       "id": "os_phys_13_3",
       "title": "College Physics 2e, 13.3 The Ideal Gas Law",
       "url": "https://openstax.org/books/college-physics-2e/pages/13-3-the-ideal-gas-law"
-    },
-    {
-      "id": "os_chem_9_6",
-      "title": "Chemistry 2e, 9.6 Non-Ideal Gas Behavior",
-      "url": "https://openstax.org/books/chemistry-2e/pages/9-6-non-ideal-gas-behavior"
     }
   ],
   "blocks": [
@@ -129,7 +124,7 @@
       "id": "cp.p.cylinder_gauges.q1",
       "topic": "gases",
       "subtopic": "Reading a pressure gauge",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "A crew finds that the N₂O cylinder has been at 20 °C all day and its gauge reads 51 bar. What does Figure 1 let them conclude?",
       "options": {
         "a": "About a third of the N₂O is left, since a full cylinder reads 150 bar",
@@ -183,22 +178,22 @@
       ]
     },
     {
-      "id": "cp.p.cylinder_gauges.q4",
+      "id": "cp.p.cylinder_gauges.q5",
       "topic": "gases",
-      "subtopic": "Real gases",
+      "subtopic": "Gauge pressure and amount of gas",
       "needs_passage": true,
-      "prompt": "When 10% of the N₂O was left, the measured pressure and the ideal prediction disagreed. What is the main cause?",
+      "prompt": "An N₂O cylinder like the one tested has rested at 20 °C all day, and its gauge reads 30 bar. About what mass of N₂O is left in it?",
       "options": {
-        "a": "Cooling of the cylinder as it was emptied",
-        "b": "N₂O that was still in the liquid state",
-        "c": "The volume of the N₂O molecules themselves",
-        "d": "Attractions between N₂O molecules"
+        "a": "0.34 kg",
+        "b": "0.68 kg",
+        "c": "0.85 kg",
+        "d": "2.0 kg"
       },
-      "key": "d",
-      "hint": "First decide whether the measured value is above or below the prediction. Which effect works in that direction?",
-      "explanation": "The figure shows 30 bar, below the predicted 38 bar. Attractions pull molecules together and lower the pressure. The volume of the molecules leaves less free space and would raise it. No liquid was left below about 25%, and the slow emptying kept the cylinder at 20 °C.",
+      "key": "a",
+      "hint": "Decide whether any liquid can be left at this reading.",
+      "explanation": "Figure 1 puts 30 bar on the N₂O line at 10% of the full amount, and 10% of 3.4 kg is 0.34 kg. At 20 °C any liquid would hold the gauge at 51 bar, so only gas is left. Taking 30/51 of the full mass gives 2.0 kg, as if the pressure fell in step with the amount from the start. The oxygen line reaches 30 bar at 20%, which would give 0.68 kg.",
       "sources": [
-        "os_chem_9_6"
+        "os_chem_10_3"
       ]
     }
   ]

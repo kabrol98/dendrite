@@ -125,22 +125,22 @@
       ]
     },
     {
-      "id": "ps.p.baggage_crews.q2",
+      "id": "ps.p.baggage_crews.q5",
       "topic": "social_behavior",
-      "subtopic": "Received support and reverse causation",
+      "subtopic": "Direct and buffering effects of support",
       "needs_passage": true,
-      "prompt": "What explains best why people who received more help had more symptoms?",
+      "prompt": "In Figure 1, going from high to low perceived support goes with the same rise in symptoms as having about how many more troubles?",
       "options": {
-        "a": "Worse symptoms led others to offer help",
-        "b": "Help from others made symptoms worse",
-        "c": "Help was offered mainly by people with symptoms",
-        "d": "People with few symptoms had refused help"
+        "a": "0.4",
+        "b": "2",
+        "c": "2.5",
+        "d": "5"
       },
-      "key": "a",
-      "hint": "Use the diaries to work out which came first.",
-      "explanation": "In the diaries, symptoms rose first and help followed a week or two later, so distress seems to have drawn help, not the other way around. Symptoms then went down slightly. That doesn’t prove that the help worked, since they might have fallen anyway, but it gives no sign of harm. The passage doesn’t report on the helpers’ symptoms or on refusals. A survey at a single time can’t show such an order.",
+      "key": "c",
+      "hint": "Compare the distance between the two lines with how steeply each one climbs.",
+      "explanation": "At any number of troubles, the lines are 5 points apart, such as 11 and 6 at zero. Each extra trouble goes with 2 more points, such as 11 and then 13. So the gap matches 5 ÷ 2 = 2.5 troubles. The value 5 is the gap in points, not in troubles, and 2 is the rise for one trouble. Dividing the wrong way round gives 0.4. These are associations from a survey, so they can’t show that support lowers symptoms.",
       "sources": [
-        "os_psy_2_3"
+        "os_psy_14_4"
       ]
     },
     {

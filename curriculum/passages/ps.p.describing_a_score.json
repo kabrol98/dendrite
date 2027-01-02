@@ -88,39 +88,39 @@
       ]
     },
     {
-      "id": "ps.p.describing_a_score.q2",
+      "id": "ps.p.describing_a_score.q5",
       "topic": "self_presentation",
       "subtopic": "Changing tactics for an audience",
       "needs_passage": true,
-      "prompt": "Taken together, what do the claimed scores and the excuses of people who spoke with strangers suggest?",
+      "prompt": "Compare the participants who knew that a friend would see their score with those who knew that a friend would not. How did the first group’s answers to the friend differ?",
       "options": {
-        "a": "When the score could not be checked, they relied on excuses more than on claims",
-        "b": "When the score could be checked, they explained it away instead of inflating it",
-        "c": "When the score could be checked, they inflated it and also explained it away",
-        "d": "When the score could be checked, they stopped trying to influence the stranger"
+        "a": "They claimed a higher score, and gave excuses about as often",
+        "b": "They claimed a lower score, and gave excuses about as often",
+        "c": "They claimed a lower score, and gave excuses much more often",
+        "d": "They claimed a higher score, and gave excuses much more often"
       },
-      "key": "b",
-      "hint": "Compare both columns for the two rows with strangers.",
-      "explanation": "With no check, strangers heard an inflated score on average (14.6) and few excuses (18%). With a check, the mean claim matched the assigned score (12.0), but 66% gave an excuse. This suggests a shift in tactics. A listener who will see the score could catch an exaggeration, so offering a reason for the score may be safer. The means alone cannot tell us whether every person reported 12.",
+      "key": "a",
+      "hint": "Use only the two rows for friends, and check each column separately.",
+      "explanation": "With friends, the mean claim was 12.0 when the score would be seen and 11.2 when it would not. Excuses were about as common, at 22% and 20%. With strangers, the pattern was different: claims fell from 14.6 to 12.0, and excuses rose from 18% to 66%. People often fit the image that they present to the audience. One possible reading is that they were modest with a friend who would not see the score that they had been told.",
       "sources": [
         "os_soc_4_3"
       ]
     },
     {
-      "id": "ps.p.describing_a_score.q3",
+      "id": "ps.p.describing_a_score.q6",
       "topic": "self_presentation",
       "subtopic": "Self-presentation and self-belief",
       "needs_passage": true,
-      "prompt": "What do the unsigned slips add to the interpretation of the first study?",
+      "prompt": "Consider only the people whose score would never be seen. How did the means of those who spoke with a stranger and those who spoke with a friend compare, in the conversation and on the slip?",
       "options": {
-        "a": "They suggest that people gave honest answers whenever a stranger was listening",
-        "b": "They suggest that people became more confident after they had talked to a friend",
-        "c": "They suggest that people who inflated their scores had come to believe the claims",
-        "d": "They suggest that what people claimed was not what they believed about themselves"
+        "a": "They were about 3.4 apart in the conversation, but at most 0.2 apart on the slip",
+        "b": "They were about 3.4 apart in the conversation, and about as far apart on the slip",
+        "c": "They were about 0.8 apart in the conversation, but at most 0.2 apart on the slip",
+        "d": "They were about 0.8 apart in the conversation, and about as far apart on the slip"
       },
-      "key": "d",
-      "hint": "Claims differed across the groups. Did the slips?",
-      "explanation": "The groups claimed from 11.2 to 14.6, but on the unsigned slips every group expected about 12. So the differences appeared only in front of a listener, which fits a performance for an audience better than a change in belief. If people had talked themselves into a higher score, the group that claimed 14.6 would probably have expected more on a similar quiz. The slips ask about another quiz, so they are an indirect sign of what people believed.",
+      "key": "a",
+      "hint": "Take the claims from Table 1, then look for what the slips recorded.",
+      "explanation": "The mean claims were 14.6 to a stranger and 11.2 to a friend, which are 3.4 apart. On the unsigned slips, every group’s mean was between 12.0 and 12.2. So people who gave different public accounts had similar private expectations, and there is no sign that they had come to believe what they claimed. The value 0.8 comes from comparing the two groups that spoke with friends.",
       "sources": [
         "os_soc_4_3"
       ]
@@ -129,7 +129,7 @@
       "id": "ps.p.describing_a_score.q4",
       "topic": "self_presentation",
       "subtopic": "Self-handicapping",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "Which explanation fits best with how long people studied and what they said in the second study?",
       "options": {
         "a": "A poor score that will be seen is less damaging if there is another reason for it",
