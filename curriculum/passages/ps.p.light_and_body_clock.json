@@ -85,80 +85,80 @@
   ],
   "questions": [
     {
-      "id": "ps.p.light_and_body_clock.q1",
-      "topic": "consciousness",
-      "subtopic": "Timing light to shift the clock",
-      "needs_passage": true,
-      "prompt": "A person whose low point of temperature comes at 5 a.m. wants to fall asleep earlier in the evening. At which of these times would an hour of bright light help most?",
-      "options": {
-        "a": "2 a.m.",
-        "b": "8 a.m.",
-        "c": "11 a.m.",
-        "d": "2 p.m."
-      },
-      "key": "b",
-      "hint": "Which way must the clock move? Turn each time into hours from the low point.",
-      "explanation": "Falling asleep earlier calls for a positive shift. The largest advance in Figure 1, 0.6 hours, followed light 3 hours after the low point, here 8 a.m. At 11 a.m. the advance was half as large. At 2 p.m. there was no shift. Light at 2 a.m., 3 hours before the low point, moved the clock later.",
-      "sources": [
-        "os_psy_4_1",
-        "wiki_phase_response_curve"
-      ]
-    },
-    {
-      "id": "ps.p.light_and_body_clock.q2",
-      "topic": "consciousness",
-      "subtopic": "Jet lag and the timing of light",
-      "needs_passage": true,
-      "prompt": "A traveler whose low point of temperature comes at 5 a.m. flies east to a city where clocks are 6 hours ahead. What would bright light at 8 a.m. local time on the first morning most likely do?",
-      "options": {
-        "a": "Move the body clock later, toward local time",
-        "b": "Move the body clock earlier, away from local time",
-        "c": "Move the body clock earlier, toward local time",
-        "d": "Move the body clock later, away from local time"
-      },
-      "key": "d",
-      "hint": "What time is it at home when it is 8 a.m. in the city?",
-      "explanation": "When it is 8 a.m. in the city, it is 2 a.m. at home, and the body clock still runs on home time. That is 3 hours before the low point, when light moves the clock later. To match a city where clocks are ahead, the body clock has to move earlier, so this light would make jet lag worse. Morning light is often helpful, but only if it comes after the low point, which here falls at 11 a.m. local time.",
-      "sources": [
-        "os_psy_4_1",
-        "wiki_phase_response_curve"
-      ]
-    },
-    {
-      "id": "ps.p.light_and_body_clock.q3",
+      "id": "ps.p.light_and_body_clock.q6",
       "topic": "consciousness",
       "subtopic": "Shift work and light",
       "needs_passage": true,
-      "prompt": "Suppose that a nurse in the lamp group had an hour of bright sunlight, without dark glasses, at 8 a.m. What would it do to the body clock at the start of the two weeks, and what would it do at the end?",
+      "prompt": "After two weeks of night work, how had the body clocks of the nurses who worked in ordinary light changed, on average?",
       "options": {
-        "a": "Move it earlier at the start, but later at the end",
-        "b": "Move it later both at the start and at the end",
-        "c": "Move it earlier both at the start and at the end",
-        "d": "Move it later at the start, but earlier at the end"
+        "a": "They had moved about 1 hour later",
+        "b": "They had moved about 3 hours later",
+        "c": "They had moved about 3 hours earlier",
+        "d": "They had moved about 1 hour earlier"
       },
       "key": "a",
-      "hint": "How many hours is 8 a.m. from the low point, first at the start and then at the end?",
-      "explanation": "At the start, the low point was at 5 a.m., so 8 a.m. was 3 hours after it, and light then moves the clock earlier. By the end, the low point had moved to 11 a.m., so 8 a.m. was 3 hours before it, and light then moves the clock later. The same light at the same hour can have opposite effects, because what counts is the time inside the body.",
+      "hint": "Compare the low point of temperature at the start and at the end.",
+      "explanation": "The low point came at 5 a.m. at the start and at 6 a.m. after two weeks, so these clocks had moved about 1 hour later. That is a small change for people who now slept in the daytime. In the group with the lamp, the low point moved 6 hours, to 11 a.m. That group also slept for longer, 6.5 hours per day compared with 5.0. Night workers often sleep poorly because their clocks still follow the day.",
       "sources": [
         "os_psy_4_1",
         "wiki_phase_response_curve"
       ]
     },
     {
-      "id": "ps.p.light_and_body_clock.q4",
+      "id": "ps.p.light_and_body_clock.q7",
+      "topic": "consciousness",
+      "subtopic": "Jet lag and the timing of light",
+      "needs_passage": true,
+      "prompt": "In Figure 1, how did the largest shift of the clock to a later time compare in size with the largest shift to an earlier time?",
+      "options": {
+        "a": "It was about twice as large",
+        "b": "It was more than three times as large",
+        "c": "It was about the same size",
+        "d": "It was about half as large"
+      },
+      "key": "b",
+      "hint": "Find the lowest and the highest point on the line.",
+      "explanation": "The largest shift to a later time was 2 hours, with light 3 hours before the low point. The largest shift to an earlier time was 0.6 hours, with light 3 hours after it. The first is more than three times as large. By these results, an hour of light would help more after a flight west, when the clock has to move later, than after a flight east.",
+      "sources": [
+        "os_psy_4_1",
+        "wiki_phase_response_curve"
+      ]
+    },
+    {
+      "id": "ps.p.light_and_body_clock.q8",
+      "topic": "consciousness",
+      "subtopic": "Shift work and light",
+      "needs_passage": true,
+      "prompt": "At the end of the two weeks, at what time of day would an hour of bright light have moved the clock of an average nurse in the lamp group later by about 2 hours?",
+      "options": {
+        "a": "2 p.m.",
+        "b": "2 a.m.",
+        "c": "3 a.m.",
+        "d": "8 a.m."
+      },
+      "key": "d",
+      "hint": "Find the low point of this group at that stage, and then use Figure 1.",
+      "explanation": "In Figure 1, light 3 hours before the low point moved the clock about 2 hours later. After two weeks, the low point of the lamp group came at 11 a.m., so the time is 8 a.m. At the start, when the low point was at 5 a.m., it would have been 2 a.m. In the group with ordinary light, whose low point ended at 6 a.m., it would be 3 a.m. Light at 2 p.m. comes 3 hours after the low point and moves the clock earlier.",
+      "sources": [
+        "os_psy_4_1",
+        "wiki_phase_response_curve"
+      ]
+    },
+    {
+      "id": "ps.p.light_and_body_clock.q9",
       "topic": "consciousness",
       "subtopic": "Control groups in sleep research",
       "needs_passage": true,
-      "prompt": "Which explanation of the results in Figure 1 does the group with the dim lamp make unlikely?",
+      "prompt": "Compare the six groups with the bright lamp to the group with the dim lamp. At which times, measured from the low point, did bright light shift the clock by less than 0.2 hours more or less than dim light did?",
       "options": {
-        "a": "That the clock responds to light only at certain times of day",
-        "b": "That people differ in when their temperature is at its lowest",
-        "c": "That the stay in the rooms by itself caused the large shifts",
-        "d": "That brighter light makes melatonin begin to rise later"
+        "a": "9 hours after it, but not before it",
+        "b": "9 hours before and 9 hours after it",
+        "c": "9 hours before it, but not after it",
+        "d": "At none of the six times tested"
       },
-      "key": "c",
-      "hint": "What did this group share with the others, and what was different?",
-      "explanation": "This group lived in the same rooms and sat in front of a lamp too, but got no bright light. Its clock moved by only −0.1 hours, so the rooms, the routine and the days that passed can't account for shifts of up to 2 hours. They may still have had a very small effect. Whether the time of light matters is tested by comparing the six bright-light groups with one another.",
+      "key": "b",
+      "hint": "Find the shift with the dim lamp, then look for points close to it.",
+      "explanation": "The dim lamp went with a shift of −0.1 hours. Bright light 9 hours before or 9 hours after the low point gave a shift of 0, which is within 0.2 hours of that. At the other four times the shift was at least 0.4 hours away from it. So an hour of bright light made almost no difference at some times of day. The dim lamp shows how far clocks drift during such a stay without bright light.",
       "sources": [
         "os_psy_2_3"
       ]

@@ -83,20 +83,20 @@
   ],
   "questions": [
     {
-      "id": "ps.p.switch_panel.q1",
+      "id": "ps.p.switch_panel.q5",
       "topic": "language",
-      "subtopic": "Word order and meaning",
+      "subtopic": "Proficiency and memory load",
       "needs_passage": true,
-      "prompt": "Across the four forms of instruction, what best predicts how often people made errors?",
+      "prompt": "Consider reversed steps only. How did the error rate of people who had spoken the language since birth, while they held six digits in mind, compare with the error rate of people who had learned it as adults and held no digits?",
       "options": {
-        "a": "Whether the sentence begins with the word “before” or “after”",
-        "b": "Whether the steps are named in the order in which they must be done",
-        "c": "Whether the switch that is pressed first is named in a main clause",
-        "d": "Whether the sentence uses the word “before” or the word “after”"
+        "a": "It was more than twice as high",
+        "b": "It was a little higher",
+        "c": "It was a little lower",
+        "d": "It was less than half as high"
       },
-      "key": "b",
-      "hint": "Sort the four forms in Table 1 into those with few errors and those with many. What does each pair share?",
-      "explanation": "The two forms with few errors name red first, and the two with many errors name blue first, while red always has to be pressed first. Each pair contains one sentence with “before” and one with “after,” and one that begins with that word and one that does not, so neither of these can be the reason. The main clause doesn't work either: red is in the main clause in one sentence of each pair.",
+      "key": "c",
+      "hint": "One figure is in the paragraph on the second session, and the other is in Table 1.",
+      "explanation": "With six digits in mind, people who had spoken the language since birth made errors on 25% of reversed instructions. People who had learned it as adults made errors on 30% in the first session, with nothing else to remember. So a memory load brought the first group most of the way to the second. Without the digits, its rate had been 12%. One possible reason is that understanding a language learned later takes up more working memory, but the study didn’t test this.",
       "sources": [
         "os_psy_7_2"
       ]
@@ -121,20 +121,20 @@
       ]
     },
     {
-      "id": "ps.p.switch_panel.q3",
+      "id": "ps.p.switch_panel.q6",
       "topic": "language",
       "subtopic": "Holding a sentence in mind",
       "needs_passage": true,
-      "prompt": "Taken together, what do the two new tasks in the second session suggest about errors with reversed steps?",
+      "prompt": "In the second session, how did errors on steps that were heard or read in order compare with the first session?",
       "options": {
-        "a": "They arise when people have to remember the sentence while they reorder it",
-        "b": "They arise when people mix up the names of the switches in a sentence",
-        "c": "They arise because people are unsure what “before” and “after” mean",
-        "d": "They arise because the first part of a spoken sentence is hard to hear"
+        "a": "They stayed the same with the digits, and fell with the screen",
+        "b": "They stayed the same in both of the new tasks",
+        "c": "They rose with the digits, and fell with the screen",
+        "d": "They rose with the digits, and stayed the same with the screen"
       },
-      "key": "a",
-      "hint": "How did each new task change the gap between the two kinds of instruction?",
-      "explanation": "Six extra digits doubled the errors with reversed steps (12% to 25%), and a sentence that stayed in view almost removed them (5%). Steps named in order were hardly affected. So the trouble seems to lie in holding the words while working out the order. Everyone could explain “before” and “after.” Digits would not make the recording harder to hear, and people pressed the switches that had been named, only in the wrong order.",
+      "key": "b",
+      "hint": "These were people who had spoken the language since birth, so use their column of Table 1.",
+      "explanation": "Errors on steps in order were 4% in the first session, 4% with six digits in mind and 4% with the sentence on a screen. Reversed steps were different: errors went from 12% to 25% with the digits and to 5% with the screen. A memory load might be expected to harm every kind of sentence. Here it mattered only when people had to hold the sentence while they put its steps in another order.",
       "sources": [
         "os_psy_8_1",
         "wiki_sentence_processing"

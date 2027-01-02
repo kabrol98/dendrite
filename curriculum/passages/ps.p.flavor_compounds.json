@@ -7,11 +7,6 @@
   "data": "invented",
   "sources": [
     {
-      "id": "os_anat_14_1",
-      "title": "Sensory Perception, Anatomy and Physiology 2e",
-      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception"
-    },
-    {
       "id": "os_psy_5_5",
       "title": "The Other Senses, Psychology 2e",
       "url": "https://openstax.org/books/psychology-2e/pages/5-5-the-other-senses"
@@ -79,22 +74,22 @@
   ],
   "questions": [
     {
-      "id": "ps.p.flavor_compounds.q1",
+      "id": "ps.p.flavor_compounds.q6",
       "topic": "other_senses",
-      "subtopic": "Irritation and the chemical senses",
+      "subtopic": "Taste and smell in flavor",
       "needs_passage": true,
-      "prompt": "Which compound do people notice through receptors that also signal heat and pain?",
+      "prompt": "How did the nose clip and the extract, each used alone, affect how often people chose correctly with compound M?",
       "options": {
-        "a": "J",
-        "b": "K",
-        "c": "L",
-        "d": "M"
+        "a": "Both lowered it by a similar amount, down to guessing",
+        "b": "The clip lowered it far more, but not to guessing",
+        "c": "The extract lowered it far more, but not to guessing",
+        "d": "Both lowered it by a similar amount, and not to guessing"
       },
-      "key": "c",
-      "hint": "For each compound, find the treatment that brought people down to guessing.",
-      "explanation": "Only the gel, which quiets endings that respond to heat and irritation, reduced L to guessing (51%). Blocking smell or sweetness made almost no difference to it. Hot peppers feel hot for a similar reason: they act on receptors for heat and pain, not on taste buds. J was lost with the nose clip, so it is smelled, and K was lost with the extract, so it is tasted as sweet.",
+      "key": "d",
+      "hint": "Compare three cells in the row for M with the level for guessing.",
+      "explanation": "Correct choices fell from 97% to 86% with the nose clip and to 85% with the extract. Both figures are far above the 50% that guessing gives. Used together, the two treatments brought people to 51%. So smell and sweetness could each stand in for the other, and neither was clearly the stronger cue.",
       "sources": [
-        "os_anat_14_1"
+        "os_psy_5_5"
       ]
     },
     {
@@ -139,7 +134,7 @@
       "id": "ps.p.flavor_compounds.q4",
       "topic": "perception",
       "subtopic": "Combining the senses",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "What best explains the effect of adding J on the ratings of sweetness?",
       "options": {
         "a": "J irritated the mouth, and this was mistaken for sweetness",
@@ -155,22 +150,22 @@
       ]
     },
     {
-      "id": "ps.p.flavor_compounds.q5",
+      "id": "ps.p.flavor_compounds.q7",
       "topic": "other_senses",
-      "subtopic": "Which route carries a flavor",
+      "subtopic": "Taste with the nose closed",
       "needs_passage": true,
-      "prompt": "Someone rinses their mouth with the extract and also wears the nose clip. Which mixture would they still tell apart from plain water?",
+      "prompt": "In the second test, what did the nose clip do to the rated sweetness of the drink with compound K alone?",
       "options": {
-        "a": "J and M",
-        "b": "J and K",
-        "c": "K and L",
-        "d": "K and M"
+        "a": "It was not tested with this drink",
+        "b": "It lowered the rating a little",
+        "c": "It made no difference to the rating",
+        "d": "It raised the rating a little"
       },
       "key": "c",
-      "hint": "With both treatments in place, which receptors are still working?",
-      "explanation": "The clip removes smell and the extract removes sweetness, which leaves the endings that respond to heat and irritation. Only L acts on those, so a mixture has to contain L. J depends on smell and K on sweetness. M can be noticed by either route, but not when both are blocked, as the result of 51% shows.",
+      "hint": "Find the rating of this drink with the nose open and with the clip.",
+      "explanation": "The drink with K alone was rated 5.0 with the nose open and 5.0 with the clip. So closing the nose left sweetness itself as it was. That matters for the other drink, whose rating fell from 6.5 to 5.0 with the clip. The clip didn’t dull taste in general. It removed what the smell of J had added.",
       "sources": [
-        "os_anat_14_1"
+        "os_psy_5_5"
       ]
     }
   ]

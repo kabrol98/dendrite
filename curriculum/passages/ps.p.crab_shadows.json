@@ -124,40 +124,40 @@
   ],
   "questions": [
     {
-      "id": "ps.p.crab_shadows.q1",
+      "id": "ps.p.crab_shadows.q5",
       "topic": "habituation",
       "subtopic": "Spacing and the course of habituation",
       "needs_passage": true,
-      "prompt": "How did the wait before the next shadow affect habituation during the 20 shadows, and how much of it remained a day later?",
+      "prompt": "Hiding time eventually fell to half of its first value. About how many shadows did this take when they came 30 seconds after the crab had come out, and when they came 10 minutes after?",
       "options": {
-        "a": "Long waits gave faster habituation, and more of it remained",
-        "b": "Short waits gave faster habituation, and more of it remained",
-        "c": "Short waits gave faster habituation, but less of it remained",
-        "d": "Long waits gave faster habituation, but less of it remained"
+        "a": "About 6 and about 11",
+        "b": "About 17 and about 6",
+        "c": "About 6 and about 17",
+        "d": "About 11 and about 17"
       },
       "key": "c",
-      "hint": "Read Figure 1 for speed. Then compare the next day with the first shadow.",
-      "explanation": "When the next shadow came 30 seconds after a crab was out again, time in the shell fell from 40 to 12 seconds by shadow 10, compared with 27 seconds for the other group. A day later, the 30-second group hid for 36 seconds, almost as long as at the start, while the 10-minute group hid for only 21. So what built up quickly also faded quickly. A strong effect during training is not a good sign of how long it will last.",
+      "hint": "Work out half of the first value, then find where each line crosses it.",
+      "explanation": "Both groups started at 40 seconds, so the halfway point is 20. With short waits, hiding time was 22 seconds at shadow 5 and 12 at shadow 10, so it passed 20 at about shadow 6. With long waits, it was 21 seconds at shadow 15 and 18 at shadow 20, so it passed 20 at about shadow 17. Habituation is usually faster when a stimulus comes back sooner.",
       "sources": [
         "os_bio_45_7",
         "wiki_habituation"
       ]
     },
     {
-      "id": "ps.p.crab_shadows.q2",
+      "id": "ps.p.crab_shadows.q6",
       "topic": "habituation",
-      "subtopic": "Ruling out fatigue and adaptation",
+      "subtopic": "The course of habituation",
       "needs_passage": true,
-      "prompt": "Which pair of results best shows that hiding became shorter because the crabs had learned to ignore the shadow?",
+      "prompt": "From shadow 15 to shadow 20, in which groups was the average hiding time still falling?",
       "options": {
-        "a": "The return of the response in a day, and the faster fall with short waits",
-        "b": "The full response to a tap, and the return of the response in a day",
-        "c": "The faster fall with short waits, and the steady response of the eye",
-        "d": "The full response to a tap, and the steady response of the eye"
+        "a": "Only the group with waits of 30 seconds",
+        "b": "Neither of the groups",
+        "c": "Both of the groups",
+        "d": "Only the group with waits of 10 minutes"
       },
       "key": "d",
-      "hint": "What else could make a repeated response fade? Look for results that speak against each of those causes.",
-      "explanation": "Two other causes could shorten hiding: tired muscles and less responsive eyes. Crabs that hardly hid from the shadow any more still hid fully after a tap (45 seconds), so their muscles were not tired. The electrical response of the eye was the same at shadow 20 as at shadow 1, so the eye had not adapted. Recovery after a rest doesn't separate the explanations, because tired muscles and adapted receptors recover too. A faster fall with short waits would also fit all three.",
+      "hint": "Compare the last two points on each line.",
+      "explanation": "With waits of 10 minutes, hiding time fell from 21 to 18 seconds. With waits of 30 seconds, it was 8 seconds at both points, so it had leveled off. Habituation often makes a response weaker without removing it, and these crabs still hid for a moment each time. The group with long waits had not reached a steady level by shadow 20, so the figure can’t show how far its response would have fallen in the end.",
       "sources": [
         "os_bio_45_7",
         "os_psy_5_1",

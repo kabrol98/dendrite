@@ -103,20 +103,20 @@
       ]
     },
     {
-      "id": "ps.p.harbor_display.q2",
+      "id": "ps.p.harbor_display.q6",
       "topic": "attention",
       "subtopic": "What limits doing two things at once",
       "needs_passage": true,
-      "prompt": "Which account of attention best fits the difference between the word task and the map task in Table 1?",
+      "prompt": "Someone is tracking while doing the map task and answering with keys. Going by Table 1, which would improve tracking more, switching to the word task or switching to answers by voice, and by how many points more than the other?",
       "options": {
-        "a": "Attention is given fully to whichever task is done by hand",
-        "b": "Tasks draw on one shared pool, so only their difficulty matters",
-        "c": "Tasks draw on partly separate resources, so the kind of task matters",
-        "d": "A filter removes the meaning of whatever is not being tracked"
+        "a": "Switching the task, by 6 points more",
+        "b": "Switching to voice, by 13 points more",
+        "c": "Switching the task, by 13 points more",
+        "d": "Switching to voice, by 6 points more"
       },
-      "key": "c",
-      "hint": "How did the two second tasks compare when each was done alone?",
-      "explanation": "Alone, the two tasks were equally accurate and equally fast, yet the map task took about 13 points more from tracking. If only overall difficulty counted, they should have cost the same. Like tracking, the map task needs spatial processing, so the two compete more. A filter that removed meaning would have ruined the answers, which stayed above 90% correct.",
+      "key": "a",
+      "hint": "Start at the last row, and change one thing at a time.",
+      "explanation": "With the map task and keys, tracking was 57%. Keeping the keys but switching to the word task gives 70%, a gain of 13. Keeping the map task but answering by voice gives 64%, a gain of 7. The first change wins by 6 points. Both second tasks were equally easy when done alone, so the cost depends on what the tasks share and not only on how hard they are. Tracking and picturing a chart both use visual and spatial information.",
       "sources": [
         "os_psy_13_4",
         "os_psy_8_1",
@@ -127,7 +127,7 @@
       "id": "ps.p.harbor_display.q3",
       "topic": "memory",
       "subtopic": "Parts of working memory",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "In the model of working memory with several parts, competition for which part best explains why one of the two second tasks cost tracking more than the other?",
       "options": {
         "a": "The phonological loop",
@@ -143,20 +143,20 @@
       ]
     },
     {
-      "id": "ps.p.harbor_display.q4",
+      "id": "ps.p.harbor_display.q7",
       "topic": "attention",
       "subtopic": "Practice and automatic processing",
       "needs_passage": true,
-      "prompt": "What does the test with the reversed lever suggest about the skill gained in the ten sessions?",
+      "prompt": "Adding the word task with spoken answers had a cost to tracking. How did this cost in the 20 practiced people, once the lever was reversed, compare with the cost in all 60 people before any practice?",
       "options": {
-        "a": "It was tied to the practiced movements, because the cost of a second task returned",
-        "b": "It was lost within a single test, because scores fell below those of unpracticed people",
-        "c": "It was a general skill at combining tasks, because tracking alone suffered as well",
-        "d": "It was a gain in the word task only, because those answers stayed just as accurate"
+        "a": "It was larger, at 11 points against 3",
+        "b": "It was the same, at 3 points both times",
+        "c": "It was smaller, at 3 points against 11",
+        "d": "It was the same, at 11 points both times"
       },
       "key": "a",
-      "hint": "Compare tracking alone with tracking plus the word task, before and after the lever changed.",
-      "explanation": "After practice, the word task no longer cost anything: 84% with it and 84% without it. With the reversed lever, it cost 11 points (72% and 61%). A general skill at combining tasks should have carried over to the new lever. Instead, tracking seems to have become nearly automatic only for the movements that were practiced. The fall in tracking alone shows that the lever was harder, not that people could still combine tasks.",
+      "hint": "The cost is the difference between tracking alone and tracking with the word task.",
+      "explanation": "Before practice, tracking fell from 80% alone to 77% with the word task and spoken answers, a cost of 3 points. After ten sessions the cost was zero, which suggests that the movements had become more automatic. With the lever reversed, tracking fell from 72% alone to 61%, a cost of 11. So the ability to combine the two tasks didn’t carry over to new movements. The 20 people who practiced were only part of the original group, so the comparison with 3 is a rough one.",
       "sources": [
         "os_psy_8_1",
         "wiki_automaticity"

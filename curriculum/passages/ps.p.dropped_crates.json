@@ -85,20 +85,20 @@
   ],
   "questions": [
     {
-      "id": "ps.p.dropped_crates.q1",
+      "id": "ps.p.dropped_crates.q6",
       "topic": "attribution",
       "subtopic": "Order of information and judgment",
       "needs_passage": true,
-      "prompt": "Whose ratings in Table 1 depended clearly on the order of the report?",
+      "prompt": "By how many points did the order of the report change the mean rating of readers without warehouse experience, beyond its change in the mean of readers with experience?",
       "options": {
-        "a": "Neither group of readers to any clear degree",
-        "b": "Both groups of readers to about the same degree",
-        "c": "Readers with warehouse experience only",
-        "d": "Readers without warehouse experience only"
+        "a": "0.2",
+        "b": "0.8",
+        "c": "3.0",
+        "d": "3.2"
       },
-      "key": "d",
-      "hint": "Compare the two columns separately for each row.",
-      "explanation": "Without experience, the means were +2.0 with the worker first and −1.2 with the warehouse first, a 3.2-point gap crossing zero. Experienced readers gave +2.3 and +2.1, both on the worker side and only 0.2 points apart.",
+      "key": "c",
+      "hint": "Find the change across each row of Table 1, and watch the signs.",
+      "explanation": "Without experience, the mean went from +2.0 to −1.2, a change of 3.2 points. With experience, it went from +2.3 to +2.1, a change of 0.2. The difference is 3.0. Ignoring the minus sign would make the first change look like 0.8. What people read first often colors how they take in the rest, but here that hardly applied to readers who knew the work.",
       "sources": [
         "os_psy_12_1"
       ]
@@ -164,7 +164,7 @@
       "id": "ps.p.dropped_crates.q5",
       "topic": "attribution",
       "subtopic": "What random assignment supports",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "Which cause-and-effect claim does the design of the first study support most strongly?",
       "options": {
         "a": "Putting the warehouse first lowered the blame given by readers without experience",

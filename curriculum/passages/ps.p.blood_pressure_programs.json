@@ -143,7 +143,7 @@
       "id": "ps.p.blood_pressure_programs.q2",
       "topic": "health_inequality",
       "subtopic": "Average benefit and its distribution",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "A manager says that the two programs did equally well. Which judgment do the data in Figure 1 support?",
       "options": {
         "a": "The average gain was equal, but the two programs helped different groups most",
@@ -159,20 +159,20 @@
       ]
     },
     {
-      "id": "ps.p.blood_pressure_programs.q3",
+      "id": "ps.p.blood_pressure_programs.q6",
       "topic": "health_inequality",
       "subtopic": "Why programs reach groups unequally",
       "needs_passage": true,
-      "prompt": "What best explains why patients with the least schooling gained little from the phone program?",
+      "prompt": "Which change to the phone program would best address the reasons that patients who seldom used the app gave in interviews?",
       "options": {
-        "a": "Its advice worked less well for them even when they followed it",
-        "b": "They distrusted its advice and preferred to rely on their clinic",
-        "c": "Conditions in their daily lives kept them from using it regularly",
-        "d": "They could not afford the medicine that it told them to take"
+        "a": "More frequent reminders, and rewards for regular entries",
+        "b": "Larger text, and readings that can be entered later in the day",
+        "c": "Cheaper cuffs, and medicine that is delivered to the home",
+        "d": "Simpler rules, and advice that is explained by a doctor"
       },
-      "key": "c",
-      "hint": "Compare the results of patients who used the app equally often. Then look at what the others said.",
-      "explanation": "These patients entered a reading in only 30% of weeks. Those who used the app often did about as well as frequent users with more schooling (about 77%), so the advice seems to have worked for them too. In interviews, seldom users spoke of locked or shared phones and small print, not of distrust. Medicine was free at every clinic.",
+      "key": "b",
+      "hint": "What did these patients say stood between them and the app?",
+      "explanation": "These patients spoke of phones locked away during shifts, phones shared with children, and text too small to read. Larger text and later entry deal with two of these. Few doubted the app’s advice, so explaining it would change little. The medicine and the cuff were already free. Reminders and rewards do little to make the app usable during a shift or the text readable. Barriers like these are conditions of work and home, not attitudes toward health.",
       "sources": [
         "os_soc_19_3"
       ]
