@@ -1,7 +1,9 @@
 import DendriteCore
 import Foundation
 import SQLite3
+import SwiftUI
 import Testing
+import UIKit
 @testable import Dendrite
 
 /// Waits for something that should happen soon. A slow machine can miss it, so this fails instead of hanging the whole run.
@@ -23,6 +25,89 @@ import Testing
         try body()
     }
     try #require(!isGoing(), "still going after \(limit) rounds", sourceLocation: place)
+}
+
+/// Reads a page as VoiceOver does. SwiftUI only builds that tree while something asks for it.
+@MainActor enum ScreenReader {
+    struct Element: Equatable { let (label, frame, isButton): (String, CGRect, Bool) }
+
+    /// Switches accessibility on, once for the whole run, and waits until it works. Call it before reading.
+    /// What is in a scroll view stays out of the tree until the main actor has been free once after the switch. Waiting in a run loop
+    /// doesn't free it, so a test that read its pages without a pause found every one empty if it was the first to read any.
+    static func turnOn() async throws {
+        let problem = await start.value
+        try #require(problem == nil, "Accessibility did not switch on, so no page can be read: \(problem ?? "")")
+    }
+
+    /// What went wrong, if anything did.
+    private static let start = Task<String?, Never> { @MainActor in
+        typealias Switch = @convention(c) (Bool) -> Void
+        guard let library = dlopen("/usr/lib/libAccessibility.dylib", RTLD_NOW), let symbol = dlsym(library, "_AXSSetAutomationEnabled") else { return "iOS no longer has the switch" }
+        unsafeBitCast(symbol, to: Switch.self)(true)
+        // As in `wait(for:)`, other tests can hold the main thread, so time alone doesn't end this.
+        let begin = ContinuousClock.now
+        var tries = 0
+        while tries < 100 || begin.duration(to: .now) < .seconds(60) {
+            tries += 1
+            if await canReadAButton() { return nil }
+        }
+        return "a button in a scroll view was not found in \(tries) tries over \(begin.duration(to: .now))"
+    }
+
+    /// In a scroll view, since a button by itself is found before one in there is.
+    private static func canReadAButton() async -> Bool {
+        guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first else {
+            try? await Task.sleep(for: .milliseconds(50))
+            return false
+        }
+        let window = UIWindow(windowScene: scene)
+        defer { window.isHidden = true }
+        window.frame = CGRect(x: 0, y: 0, width: 200, height: 200)
+        window.rootViewController = UIHostingController(rootView: ScrollView { Button("Known button") {} })
+        window.isHidden = false
+        window.layoutIfNeeded()
+        try? await Task.sleep(for: .milliseconds(50))
+        window.layoutIfNeeded()
+        return elements(in: window).contains { $0.label == "Known button" && $0.isButton }
+    }
+
+    /// The window and everything in it, in VoiceOver's order.
+    static func objects(in window: UIWindow) -> [NSObject] {
+        var (found, seen): ([NSObject], Set<ObjectIdentifier>) = ([], [])
+        func visit(_ object: NSObject, _ depth: Int) {
+            guard depth < 80, seen.insert(ObjectIdentifier(object)).inserted else { return }
+            found.append(object)
+            let count = object.accessibilityElementCount()
+            if count != NSNotFound, count > 0 { for index in 0..<count { (object.accessibilityElement(at: index) as? NSObject).map { visit($0, depth + 1) } } }
+            for child in object.accessibilityElements ?? [] { (child as? NSObject).map { visit($0, depth + 1) } }
+            if let view = object as? UIView { view.subviews.forEach { visit($0, depth + 1) } }
+        }
+        visit(window, 0)
+        return found
+    }
+
+    /// What VoiceOver reaches right now, with its frame in the window.
+    static func elements(in window: UIWindow) -> [Element] { objects(in: window).filter(\.isAccessibilityElement).map { element($0, in: window) } }
+
+    static func element(_ object: NSObject, in window: UIWindow) -> Element {
+        Element(label: object.accessibilityLabel ?? "", frame: window.convert(object.accessibilityFrame, from: nil), isButton: object.accessibilityTraits.contains(.button))
+    }
+
+    /// What VoiceOver reaches once there is something and it stays the same, which can take seconds on a slow machine. A page that stays
+    /// empty is returned empty. This never lets another test in between, so the page is still as the test left it.
+    static func settled(_ window: UIWindow, _ read: (UIWindow) -> [Element] = { elements(in: $0) }) -> [Element] {
+        let deadline = ContinuousClock.now + .seconds(5)
+        var (found, looks) = (read(window), 0)
+        while looks < 40 || ContinuousClock.now < deadline {
+            looks += 1
+            let last = found
+            window.layoutIfNeeded()
+            RunLoop.main.run(until: .now + 0.05)
+            found = read(window)
+            if !found.isEmpty, found == last { break }
+        }
+        return found
+    }
 }
 
 /// In-memory store that can fail on demand.

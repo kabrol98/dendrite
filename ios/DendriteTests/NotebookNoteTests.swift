@@ -45,8 +45,8 @@ import UIKit
         let app = try await launch(), navigation = Navigation(), ways = app.models.ways
         try practice(app)
         navigation.openNotebook("topic:enzymes")
-        func page() throws -> [Seen] { try read(NotebookPage(ways: ways), 744, .large, navigation) }
-        let first = try page()
+        func page() async throws -> [Seen] { try await read(NotebookPage(ways: ways), 744, .large, navigation) }
+        let first = try await page()
         #expect(first.contains { $0.label.hasPrefix("Delete the note: This topic") }, "\(first.map(\.label))")
         navigation.notebook.section = .bioBiochem
         navigation.notebook.noteID = "idea:enzymes.odd"
@@ -55,7 +55,7 @@ import UIKit
         navigation.open(try #require(app.models.guided.lesson(on: "enzymes")))
         navigation.back()
         #expect(navigation.screen == .notebook("topic:enzymes") && navigation.notebook == left && left.isAtNote)
-        let seen = try page()
+        let seen = try await page()
         #expect(seen.contains { $0.label.hasPrefix("Not me: ") } && seen.contains { $0.label.hasPrefix("Take the lesson") } && !seen.contains { $0.label.hasPrefix("Delete the note") }, "\(seen.map(\.label))")
         // Opened again from Progress, it is as she left it, from the top. Opened for a note, it shows that one among all.
         navigation.destination = .progress
@@ -65,13 +65,12 @@ import UIKit
         #expect(navigation.notebook.section == nil && navigation.notebook.noteID == "topic:enzymes" && navigation.notebook.isAtNote)
     }
 
-    private struct Seen: Equatable { let (label, frame, isButton): (String, CGRect, Bool) }
+    private typealias Seen = ScreenReader.Element
 
-    /// What VoiceOver reaches on a page at this width and text size, once there is something and it stays the same. On a slow machine that
-    /// can take seconds. A page that should be empty is read once.
-    private func read(_ view: some View, _ width: CGFloat, _ type: DynamicTypeSize, _ navigation: Navigation = Navigation(), isEmpty: Bool = false, height: CGFloat = 9000, then act: (UIWindow) throws -> Void = { _ in }) throws -> [Seen] {
-        typealias Switch = @convention(c) (Bool) -> Void
-        if let library = dlopen("/usr/lib/libAccessibility.dylib", RTLD_NOW), let symbol = dlsym(library, "_AXSSetAutomationEnabled") { unsafeBitCast(symbol, to: Switch.self)(true) }
+    /// What VoiceOver reaches on a page at this width and text size, once it stays the same. A page that should be
+    /// empty is read once.
+    private func read(_ view: some View, _ width: CGFloat, _ type: DynamicTypeSize, _ navigation: Navigation = Navigation(), isEmpty: Bool = false, height: CGFloat = 9000, then act: (UIWindow) throws -> Void = { _ in }) async throws -> [Seen] {
+        try await ScreenReader.turnOn()
         let window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
         defer { window.isHidden = true }
         window.frame = CGRect(x: 0, y: 0, width: width, height: height)
@@ -80,29 +79,7 @@ import UIKit
         func layOut() { window.layoutIfNeeded(); RunLoop.main.run(until: .now + 0.05) }
         for _ in 0..<6 { layOut() }
         try act(window)
-        var found = elements(window)
-        let limit = Date.now + 5
-        while !isEmpty, .now < limit {
-            let last = found
-            layOut()
-            found = elements(window)
-            if !found.isEmpty, found == last { break }
-        }
-        return found
-    }
-
-    private func elements(_ window: UIWindow) -> [Seen] {
-        var (found, seen): ([Seen], Set<ObjectIdentifier>) = ([], [])
-        func visit(_ object: NSObject, _ depth: Int) {
-            guard depth < 80, seen.insert(ObjectIdentifier(object)).inserted else { return }
-            if object.isAccessibilityElement { found.append(Seen(label: object.accessibilityLabel ?? "", frame: window.convert(object.accessibilityFrame, from: nil), isButton: object.accessibilityTraits.contains(.button))) }
-            let count = object.accessibilityElementCount()
-            if count != NSNotFound, count > 0 { for index in 0..<count { (object.accessibilityElement(at: index) as? NSObject).map { visit($0, depth + 1) } } }
-            for child in object.accessibilityElements ?? [] { (child as? NSObject).map { visit($0, depth + 1) } }
-            if let view = object as? UIView { view.subviews.forEach { visit($0, depth + 1) } }
-        }
-        visit(window, 0)
-        return found
+        return isEmpty ? ScreenReader.elements(in: window) : ScreenReader.settled(window)
     }
 
     private func expect(_ seen: [Seen], buttons: [String], inside width: CGFloat) {
@@ -113,20 +90,20 @@ import UIKit
     @Test(arguments: [CGFloat(375), 744, 1133], [DynamicTypeSize.large, .accessibility5]) func everyScreenFitsAndNamesItsButtons(_ width: CGFloat, _ type: DynamicTypeSize) async throws {
         func at(_ noteID: String) -> Navigation { let navigation = Navigation(); navigation.openNotebook(noteID); return navigation }
         let app = try await launch(), ways = app.models.ways
-        #expect(try read(NotebookCard(ways: ways), width, type).contains { $0.label == NotebookCard.empty })
+        #expect(try await read(NotebookCard(ways: ways), width, type).contains { $0.label == NotebookCard.empty })
         try practice(app)
-        let card = try read(NotebookCard(ways: ways), width, type)
+        let card = try await read(NotebookCard(ways: ways), width, type)
         expect(card, buttons: ["Open notebook", "Add a note"], inside: width)
         #expect(card.contains { $0.label == "Biology and biochemistry: 3 noticed" } && card.contains { $0.label == "Chemistry and physics: nothing noted" } && card.contains { $0.label == "Sage’s notebook" })
-        let maybe = try read(NotebookPage(ways: ways), width, type, at("idea:enzymes.odd"))
+        let maybe = try await read(NotebookPage(ways: ways), width, type, at("idea:enzymes.odd"))
         expect(maybe, buttons: ["Back to", "Yes, that’s me: You may", "Not me: You may", "Edit the note: You may"], inside: width)
         #expect(!maybe.contains { $0.label.hasPrefix("Delete") }, "Not me does that")
-        expect(try read(NotebookPage(ways: ways), width, type, at("topic:enzymes")), buttons: ["Take the lesson", "Other ways", "Edit the note", "Delete the note"], inside: width)
-        expect(try read(NotebookLine(notebook: app.notebook, topicID: "enzymes"), width, type), buttons: ["Open notebook"], inside: width)
-        #expect(try read(NotebookLine(notebook: app.notebook, topicID: "circuits"), width, type, isEmpty: true).isEmpty)
+        expect(try await read(NotebookPage(ways: ways), width, type, at("topic:enzymes")), buttons: ["Take the lesson", "Other ways", "Edit the note", "Delete the note"], inside: width)
+        expect(try await read(NotebookLine(notebook: app.notebook, topicID: "enzymes"), width, type), buttons: ["Open notebook"], inside: width)
+        #expect(try await read(NotebookLine(notebook: app.notebook, topicID: "circuits"), width, type, isEmpty: true).isEmpty)
         clock.advance(days: 1)
         await app.models.week.update()
-        expect(try read(WeekCard(week: app.models.week, gaps: app.models.gaps), width, type), buttons: ["Yes, that’s me", "Not me", "Skip the note from Sage’s notebook", "Open Sage’s notebook"], inside: width)
+        expect(try await read(WeekCard(week: app.models.week, gaps: app.models.gaps), width, type), buttons: ["Yes, that’s me", "Not me", "Skip the note from Sage’s notebook", "Open Sage’s notebook"], inside: width)
     }
 
     /// Far down a long page, after Delete and Not me: the message and Undo are on the screen, and on top of nothing.
@@ -137,7 +114,7 @@ import UIKit
             navigation.openNotebook(id)
             let note = try #require(app.notebook.notes.all.first { $0.id == id })
             var notes: CGRect?
-            let seen = try read(NotebookPage(ways: app.models.ways), size.width, type, navigation, height: size.height) { window in
+            let seen = try await read(NotebookPage(ways: app.models.ways), size.width, type, navigation, height: size.height) { window in
                 func scrolls(_ view: UIView) -> [UIScrollView] { ((view as? UIScrollView).map { [$0] } ?? []) + view.subviews.flatMap(scrolls) }
                 let scroll = try #require(scrolls(window).first { $0.bounds.width > size.width * 0.9 })
                 app.notebook.remove(note)
@@ -161,8 +138,8 @@ import UIKit
     }
 
     /// Beside the title, and above it only where the largest text leaves no room.
-    @Test(arguments: [CGFloat(375), 744], [DynamicTypeSize.large, .accessibility5]) func theWayBackIsOnTheTitlesLine(_ width: CGFloat, _ type: DynamicTypeSize) throws {
-        let seen = try read(Page { PageTitle(title: "Your week", detail: "About 30 minutes a day.") }, width, type)
+    @Test(arguments: [CGFloat(375), 744], [DynamicTypeSize.large, .accessibility5]) func theWayBackIsOnTheTitlesLine(_ width: CGFloat, _ type: DynamicTypeSize) async throws {
+        let seen = try await read(Page { PageTitle(title: "Your week", detail: "About 30 minutes a day.") }, width, type)
         let back = try #require(seen.first { $0.label == "Back to Today" }), title = try #require(seen.first { $0.label == "Your week" })
         #expect(back.isButton && abs(back.frame.width - 46) < 1 && abs(back.frame.height - 46) < 1)
         if width < 600, type.isAccessibilitySize { #expect(back.frame.maxY <= title.frame.minY + 1) } else {
