@@ -212,7 +212,7 @@
       "topic": "dna_repair",
       "subtopic": "Light-driven repair",
       "needs_passage": true,
-      "prompt": "After 40 J/m² in the first experiment, some cells of normal yeast would have died in the dark. About what percentage of these did visible light save?",
+      "prompt": "At 40 J/m² in the first experiment, by about what percentage did visible light lower the share of normal yeast cells that died?",
       "options": {
         "a": "29%",
         "b": "35%",
@@ -220,8 +220,8 @@
         "d": "85%"
       },
       "key": "c",
-      "hint": "First find the share of normal yeast that dies in the dark. Light can save only cells from that group.",
-      "explanation": "Survival of normal yeast was 50% in the dark, so 50 of every 100 cells died. In the light 85 survived, so 35 of those 50 were saved, or 70%. The answer 35% counts them as a share of all cells. The answer 85% is total survival in the light. The same sum for mutant 2, with 1% and 30%, gives 29%.",
+      "hint": "Turn each survival value into the share that died, and then compare the two.",
+      "explanation": "Survival of normal yeast was 50% in the dark and 85% in the light, so 50% died in the dark and 15% in the light. The drop is 35 out of 50, or 70%. The answer 35% is the drop in percentage points, not compared with the deaths in the dark. The answer 85% is survival in the light. The same sum for mutant 2, whose deaths went from 99% to 70%, gives 29%.",
       "sources": [
         "os_bio_14_6"
       ]

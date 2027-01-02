@@ -17,11 +17,6 @@
       "url": "https://openstax.org/books/biology-2e/pages/15-5-ribosomes-and-protein-synthesis"
     },
     {
-      "id": "os_bio_16_6",
-      "title": "Biology 2e, 16.6 Eukaryotic Translational and Post-translational Gene Regulation",
-      "url": "https://openstax.org/books/biology-2e/pages/16-6-eukaryotic-translational-and-post-translational-gene-regulation"
-    },
-    {
       "id": "wp_codon",
       "title": "Codon usage bias (Wikipedia)",
       "url": "https://en.wikipedia.org/wiki/Codon_usage_bias"
@@ -91,21 +86,21 @@
     {
       "id": "bb.p.slow_codons.q6",
       "topic": "translation",
-      "subtopic": "Steps of translation",
+      "subtopic": "Speed of ribosomes",
       "needs_passage": true,
-      "prompt": "In the versions with rare codons, how much time passes on average between one ribosome starting on an mRNA and the next one starting?",
+      "prompt": "Assume that all common codons are read at the same speed. About how long does a ribosome spend on each rare codon, on average?",
       "options": {
-        "a": "8 s",
-        "b": "10 s",
-        "c": "12.5 s",
-        "d": "50 s"
+        "a": "0.25 s",
+        "b": "0.5 s",
+        "c": "0.7 s",
+        "d": "2.5 s"
       },
-      "key": "b",
-      "hint": "Once production is steady, ribosomes start as often as they finish.",
-      "explanation": "In the steady state, each finished chain means that one ribosome has left and another has started. Each mRNA gives 6 chains per minute, so ribosomes start every 60 ÷ 6 = 10 s. The same value comes from 50 s per chain shared among 5 ribosomes. Mixing rows gives 40 ÷ 5 = 8 s or 50 ÷ 4 = 12.5 s. The 50 s is how long one ribosome takes, but others start while it is still at work.",
+      "key": "c",
+      "hint": "How long would the 20 changed codons have taken if they had stayed common?",
+      "explanation": "With only common codons, 200 codons take 40 s, or 0.2 s each. The 20 codons that were changed would then take 4 s. With rare codons there, the chain takes 50 s, which is 10 s more, so the 20 rare codons take 14 s, or 0.7 s each. The answer 0.5 s is only the extra time per rare codon. The answer 0.25 s spreads the 50 s over all 200 codons, and 2.5 s gives all 50 s to the 20 rare ones.",
       "sources": [
         "os_bio_15_5",
-        "os_bio_16_6"
+        "wp_codon"
       ]
     },
     {

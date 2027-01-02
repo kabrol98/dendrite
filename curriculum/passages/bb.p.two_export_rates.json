@@ -113,16 +113,16 @@
       "topic": "organelles",
       "subtopic": "Secretory pathway",
       "needs_passage": true,
-      "prompt": "Of the labeled B that was still inside the cells when compound G was added, about what share left them in the next ten minutes?",
+      "prompt": "About how many times as fast did labeled B enter the medium in the ten minutes after G was added as in the last hour before?",
       "options": {
-        "a": "70%",
-        "b": "82%",
-        "c": "85%",
-        "d": "97%"
+        "a": "6",
+        "b": "9",
+        "c": "28",
+        "d": "50"
       },
-      "key": "b",
-      "hint": "How much B was already in the medium before G was added?",
-      "explanation": "At 120 minutes, 15% of labeled B was in the medium, so 85% was still inside. Ten minutes after G, 85% was in the medium, so 70 points had left. That is 70 of the 85 that were inside, or about 82%. The 70% is a share of all labeled B, and the 85% also counts B that had left before G. The 97% is the share that was past the Golgi enzymes. So G acts on B that is already made and altered, most likely in stored vesicles.",
+      "key": "d",
+      "hint": "Find how much B entered the medium in each period, and then allow for the length of each.",
+      "explanation": "In the last hour before G, B in the medium went from 7% to 15%, or 8 points in 60 minutes. In the ten minutes after G it went from 15% to 85%, or 70 points, which is a rate of 420 points per hour. So it entered about 50 times as fast. Comparing 70 with 8 and ignoring the time gives about 9, and 85 divided by 15 gives about 6. Counting all 15 points as if they came in the last hour gives 28.",
       "sources": [
         "os_bio_4_4"
       ]

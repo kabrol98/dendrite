@@ -228,7 +228,7 @@
       "topic": "hormone_action",
       "subtopic": "Gene expression and hormones",
       "needs_passage": true,
-      "prompt": "Sheets are treated with the inhibitor of RNA synthesis and then given both hormones together. About what Na⁺ current is most likely 4 hours later, in µA/cm²?",
+      "prompt": "Sheets are treated with the inhibitor of RNA synthesis and then given both hormones together. Assume that the inhibitor does not change how long any effect lasts. About what Na⁺ current is expected 4 hours later, in µA/cm²?",
       "options": {
         "a": "10",
         "b": "30",
@@ -237,7 +237,7 @@
       },
       "key": "b",
       "hint": "Which of the two hormones still works when no new RNA can be made?",
-      "explanation": "With the inhibitor, hormone V still raised the current to 30 µA/cm², while hormone S had no effect. So with both present, only V should act, and its effect lasts: in Figure 1 the current is still 29 at 4 hours. The value 36 is what S alone gives at that time without the inhibitor, and 65 adds the two lines together. The value 10 would mean that neither hormone works.",
+      "explanation": "With the inhibitor, hormone V still raised the current to 30 µA/cm², while hormone S had no effect. So with both present, only V should act. Without the inhibitor, the current with V is still 29 at 4 hours in Figure 1, so about 30 is expected if the effect lasts as long here. The value 36 is what S alone gives at that time without the inhibitor, and 65 adds the two lines together. The value 10 would mean that neither hormone works.",
       "sources": [
         "os_bio_37_2"
       ]

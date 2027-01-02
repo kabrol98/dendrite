@@ -155,16 +155,16 @@
       "topic": "enzyme_control",
       "subtopic": "Allosteric control",
       "needs_passage": true,
-      "prompt": "Equal amounts of purified E1 from normal cells and from line F are mixed. If the two forms work independently and are equally active with nothing added, what activity should the mixture have with both AMP and GMP present?",
+      "prompt": "By what factor does GMP lower the activity of normal E1 when AMP is already present?",
       "options": {
-        "a": "10%",
-        "b": "54%",
-        "c": "80%",
-        "d": "98%"
+        "a": "2",
+        "b": "5",
+        "c": "6",
+        "d": "10"
       },
-      "key": "b",
-      "hint": "Each form supplies half of the enzyme. What does each half do in this condition?",
-      "explanation": "In Table 2, AMP and GMP together leave normal E1 with 10% of its activity and the E1 of line F with 98%. Half of each gives (10 + 98) ÷ 2 = 54%. The value 80% is the average with AMP alone, from 60% and 100%. The values 10% and 98% would each need the mixture to hold only one of the two forms.",
+      "key": "c",
+      "hint": "Which two rows of the table differ only in whether GMP was added?",
+      "explanation": "With AMP alone, normal E1 has 60% of its activity. With both, it has 10%, so adding GMP lowers the activity sixfold. Without AMP, GMP lowers it only twofold, from 100% to 50%. So each nucleotide makes the other more effective. The factor 5 is what AMP does when GMP is already present, from 50% to 10%, and 10 is the effect of the two together.",
       "sources": [
         "os_bio_6_5"
       ]
@@ -174,16 +174,16 @@
       "topic": "nucleic_acids",
       "subtopic": "Nucleotide synthesis",
       "needs_passage": true,
-      "prompt": "A compound blocks a middle step of the long route in every cell. Which cells should keep dividing if hypoxanthine is then added to the medium?",
+      "prompt": "Look at the purines made by the long route. When hypoxanthine is added to the medium, how does the gap between line F and normal cells change, in the units of Table 1?",
       "options": {
-        "a": "Normal cells only",
-        "b": "Normal cells and line K",
-        "c": "Normal cells and line F",
-        "d": "All three kinds of cells"
+        "a": "It hardly changes",
+        "b": "It grows almost fivefold",
+        "c": "It nearly doubles",
+        "d": "It shrinks to about half"
       },
       "key": "c",
-      "hint": "Which route is left after the block, and which cells have it?",
-      "explanation": "With the long route blocked, cells can make IMP only by joining hypoxanthine to the sugar phosphate. Normal cells and line F have a working short route, so both can go on making AMP and GMP. Line K has no working enzyme for that route and runs out of purines. The fault of line F lies in E1, at the first step of the long route, and it no longer matters once that route is blocked further on.",
+      "hint": "Find the gap in each column of the table.",
+      "explanation": "In plain medium the gap is 180 − 100 = 80 units. With hypoxanthine it is 175 − 20 = 155, nearly twice as large. Both kinds of cell turn hypoxanthine into nucleotides, and AMP and GMP then inhibit E1 in normal cells but not the changed E1 of line F. The output of normal cells does fall fivefold, but the gap between the two does not grow by that factor.",
       "sources": [
         "wp_salvage",
         "os_bio_3_5"

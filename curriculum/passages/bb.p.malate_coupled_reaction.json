@@ -167,7 +167,7 @@
       "topic": "citric_acid_cycle",
       "subtopic": "Linked reactions",
       "needs_passage": true,
-      "prompt": "About how much acetyl CoA was left in tube 2 at 6 minutes?",
+      "prompt": "Assume that hardly any oxaloacetate builds up in tube 2. About how much acetyl CoA was left in it at 6 minutes?",
       "options": {
         "a": "10 µM",
         "b": "25 µM",
@@ -175,8 +175,8 @@
         "d": "90 µM"
       },
       "key": "b",
-      "hint": "How many molecules of acetyl CoA are used for each NADH that forms in this tube?",
-      "explanation": "In Figure 1, tube 2 had made 74 µM NADH by 6 minutes. One oxaloacetate forms with each NADH, and nearly all of it is joined to acetyl CoA at once. So about 74 of the 100 µM acetyl CoA had been used, and about 25 µM was left. The answer 75 µM is the amount used. The answer 90 µM would follow if only as much had reacted as in tube 1.",
+      "hint": "If oxaloacetate does not build up, what happens to each one that forms along with NADH?",
+      "explanation": "In Figure 1, tube 2 had made 74 µM NADH by 6 minutes. One oxaloacetate forms with each NADH. If hardly any builds up, about 74 µM was joined to acetyl CoA. That leaves about 26 of the 100 µM acetyl CoA, which is closest to 25. The answer 75 µM is the amount used. The answer 90 µM comes from using the 10 µM NADH of tube 1 in place of the value for tube 2.",
       "sources": [
         "os_bio_7_3",
         "os_org_29_7"

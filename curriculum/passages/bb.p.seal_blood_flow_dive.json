@@ -20,11 +20,6 @@
       "id": "os_ap_20_2",
       "title": "Anatomy and Physiology 2e, 20.2 Blood Flow, Blood Pressure, and Resistance",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-2-blood-flow-blood-pressure-and-resistance"
-    },
-    {
-      "id": "os_ap_20_4",
-      "title": "Anatomy and Physiology 2e, 20.4 Homeostatic Regulation of the Vascular System",
-      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system"
     }
   ],
   "blocks": [
@@ -145,7 +140,7 @@
       },
       "key": "a",
       "hint": "Resistance is pressure divided by flow. Work out the flow from the heart rate.",
-      "explanation": "Heart rate was 20 beats per minute, as in a normal dive, so total flow was again 4 L/min. Pressure was 40 mmHg, so resistance was 40 ÷ 4 = 10 mmHg per L/min. At rest it is 100 ÷ 20 = 5, so it doubled. In a normal dive it reaches 25, five times the resting value. The blocker prevented most of the rise but not all of it, so something other than these receptors seems to add to resistance.",
+      "explanation": "Heart rate was 20 beats per minute, as in a normal dive. If each beat pumped the same 200 mL, total flow was again 4 L/min. Pressure was 40 mmHg, so resistance was 40 ÷ 4 = 10 mmHg per L/min. At rest it is 100 ÷ 20 = 5, so it doubled. In a normal dive it reaches 25, five times the resting value.",
       "sources": [
         "os_ap_20_2"
       ]
@@ -171,22 +166,22 @@
     },
     {
       "id": "bb.p.seal_blood_flow_dive.q6",
-      "topic": "nervous_system",
-      "subtopic": "Autonomic control in a dive",
+      "topic": "circulatory_system",
+      "subtopic": "Work of the heart",
       "needs_passage": true,
-      "prompt": "High arterial pressure can slow the heart by a reflex. Could a rise in pressure explain the slow heart rate of these seals during a dive?",
+      "prompt": "The work that the heart does per minute is roughly arterial pressure times total flow. From rest to dive, how did blood flow to the heart muscle change per unit of this work?",
       "options": {
-        "a": "Yes, because the rate fell only when the pressure rose",
-        "b": "No, because the rate rose when the pressure fell",
-        "c": "No, because the rate fell even when the pressure fell",
-        "d": "Yes, because the rate rose when the pressure fell"
+        "a": "It fell by about four fifths",
+        "b": "It fell by about two thirds",
+        "c": "It rose by about two thirds",
+        "d": "It did not change"
       },
       "key": "c",
-      "hint": "Compare heart rate and pressure in the normal dive and in the dives with each drug.",
-      "explanation": "With the α-adrenergic blocker, pressure dropped to 40 mmHg, yet heart rate still fell to 20 beats per minute. In a normal dive, the average pressure was the same as at rest. So the slowing does not need a rise in pressure. If this reflex had been in charge, the heart should have sped up when pressure fell, which is not what happened. The slowing does need muscarinic receptors, so parasympathetic signals probably start for another reason.",
+      "hint": "Work out how much the heart’s work fell, and compare that with the fall in its own blood flow.",
+      "explanation": "Pressure was the same, so work fell with total flow, from 20 to 4 L/min, or to one fifth. Flow to the heart muscle fell less, from 1.5 to 0.5 L/min, or to one third. One third divided by one fifth is 5/3, so flow per unit of work rose by about two thirds. Flow to the heart muscle alone fell by two thirds, and work alone fell by four fifths.",
       "sources": [
-        "os_ap_19_4",
-        "os_ap_20_4"
+        "os_ap_20_2",
+        "os_ap_19_4"
       ]
     }
   ]

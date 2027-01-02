@@ -136,7 +136,7 @@
       "topic": "viruses",
       "subtopic": "Viral entry",
       "needs_passage": true,
-      "prompt": "During which period after infection did most particles of R get past the step that the weak base blocks?",
+      "prompt": "During which period after infection did the yield of R stop being sensitive to the weak base?",
       "options": {
         "a": "In the first 15 minutes",
         "b": "Between 15 and 60 minutes",
@@ -144,8 +144,8 @@
         "d": "Between 60 minutes and 5 hours"
       },
       "key": "b",
-      "hint": "If the base no longer has any effect when it is added, what must the virus have done already?",
-      "explanation": "Added at 15 minutes, the base still cut the yield to less than 5%, so most particles had not yet passed the step. Added at 60 minutes, it did nothing, so they had passed it by then. The step therefore falls between these times, which fits release of the genome from endosomes. The 5 hours is when new particles first appear, a much later event.",
+      "hint": "Look at what the base did when it was added at different times.",
+      "explanation": "Added up to 15 minutes after infection, the base cut the yield to less than 5%. Added at 60 minutes, it had no effect. So the yield stopped being sensitive between these times. This fits an early step that needs acid, such as release of the genome from endosomes. The 5 hours is when new particles first appear, a much later event.",
       "sources": [
         "os_bio_21_2"
       ]
