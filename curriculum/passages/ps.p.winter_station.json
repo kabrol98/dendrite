@@ -7,11 +7,6 @@
   "data": "invented",
   "sources": [
     {
-      "id": "os_psy_2_3",
-      "title": "Psychology 2e, 2.3 Analyzing Findings",
-      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
-    },
-    {
       "id": "os_soc_5_4",
       "title": "Introduction to Sociology 3e, 5.4 Socialization Across the Life Course",
       "url": "https://openstax.org/books/introduction-sociology-3e/pages/5-4-socialization-across-the-life-course"
@@ -25,6 +20,11 @@
       "id": "os_soc_6_2",
       "title": "Introduction to Sociology 3e, 6.2 Group Size and Structure",
       "url": "https://openstax.org/books/introduction-sociology-3e/pages/6-2-group-size-and-structure"
+    },
+    {
+      "id": "os_soc_4_3",
+      "title": "Social Constructions of Reality, Introduction to Sociology 3e",
+      "url": "https://openstax.org/books/introduction-sociology-3e/pages/4-3-social-constructions-of-reality"
     }
   ],
   "blocks": [
@@ -89,60 +89,60 @@
       ]
     },
     {
-      "id": "ps.p.winter_station.q3",
+      "id": "ps.p.winter_station.q6",
       "topic": "social_structure_of_interaction",
-      "subtopic": "Influence and formal rank",
+      "subtopic": "Styles of leadership",
       "needs_passage": true,
-      "prompt": "Compare the mechanic with the engineer. What do their experiences suggest about influence over decisions at the station?",
+      "prompt": "A leader can decide alone, in an authoritarian style, or seek agreement, in a democratic one. Which style fits the way the daily timetable was set, and which fits the way repairs were decided?",
       "options": {
-        "a": "It came from a formal post at the station more than from experience there",
-        "b": "It came from a willingness to take charge more than from the opinion of others",
-        "c": "It came from long service in any organization more than from skill at the station",
-        "d": "It came from experience at the station more than from rank or a habit of command"
+        "a": "Democratic for the timetable, and authoritarian for repairs",
+        "b": "Authoritarian for the timetable, and democratic for repairs",
+        "c": "Democratic for both the timetable and repairs",
+        "d": "Authoritarian for both the timetable and repairs"
       },
-      "key": "d",
-      "hint": "What did each of them bring to the station, and how did the crew respond?",
-      "explanation": "The mechanic had no rank, yet in a ninth winter at the station even the leader asked him before deciding. The engineer had 20 years of service and a habit of command from elsewhere, and his orders were met with silence. So influence here didn’t depend on a post, on long service in general or on taking charge. The mechanic had high informal status without formal authority.",
+      "key": "b",
+      "hint": "Who decided each matter, one person or the whole crew?",
+      "explanation": "The station leader posted the timetable, and a bell marked each change, so one person decided for everyone. Repairs were agreed on by everyone. The engineer learned this when his orders were met with silence. It would be natural to expect strict command over repairs at a dangerous post, but a group can use different styles for different matters.",
       "sources": [
         "os_soc_6_2"
       ]
     },
     {
-      "id": "ps.p.winter_station.q4",
+      "id": "ps.p.winter_station.q7",
       "topic": "social_structure_of_interaction",
       "subtopic": "What turns contact into close ties",
       "needs_passage": true,
-      "prompt": "Someone claims that living together in the same huts for a winter was enough to create lasting close ties. Which observation counts most against this claim?",
+      "prompt": "Eight years later, which members of the crew were still in close touch, and which source of lasting ties does this point to?",
       "options": {
-        "a": "The four kitchen workers still phoned one another years later",
-        "b": "Those outside the kitchen team had largely lost touch",
-        "c": "One man found it hard to choose his own meals after his return",
-        "d": "The four kitchen workers hardly knew one another at first"
+        "a": "Those who had been named on the same night: going through a shared ritual",
+        "b": "Those who had spent several winters there: long service at the station",
+        "c": "Those who had worked to one rota: depending on one another every day",
+        "d": "Those who had slept in the same hut: sharing a small living space"
       },
-      "key": "b",
-      "hint": "Who lived in the huts, and what should have happened to all of them if the claim were true?",
-      "explanation": "All fourteen people worked, ate, slept and relaxed in the same three huts. If that were enough, all of them should have stayed close, but the other ten had mostly lost touch. The kitchen four did form lasting ties, which fits the claim taken alone. That they began as near strangers only shows that the ties were new. The man’s trouble with meals is about leaving the routine, not about ties.",
+      "key": "c",
+      "hint": "What did the people who kept in touch have in common that the others did not?",
+      "explanation": "The four people who ran the kitchen still phoned one another almost every week, and the other ten had mostly lost touch. The four had kept to a strict rota and become faster together each week. Everyone shared the same three huts, so sharing them can’t explain the difference. The passage doesn’t say that newcomers or people with many winters behind them stayed close. This is one crew, so it suggests a cause but doesn’t prove one.",
       "sources": [
         "os_soc_6_1"
       ]
     },
     {
-      "id": "ps.p.winter_station.q5",
+      "id": "ps.p.winter_station.q8",
       "topic": "social_structure_of_interaction",
-      "subtopic": "Testing a claim from fieldwork",
+      "subtopic": "Role strain and role conflict",
       "needs_passage": true,
-      "prompt": "Which group would it be most useful to study in order to test the sociologist’s conclusion about what created the close ties in the kitchen?",
+      "prompt": "Which term best describes the doctor’s difficulty at the station, and why?",
       "options": {
-        "a": "A kitchen team of four with the same shifts in a town, where members go home daily",
-        "b": "A kitchen team of four in a town whose members were close friends before they began",
-        "c": "A kitchen team of four at a second station that is cut off for the same eight months",
-        "d": "The ten members of this crew who did not work in the kitchen and lost touch"
+        "a": "Role conflict, because her post clashed with a second job in the kitchen",
+        "b": "Role conflict, because her post clashed with her friendship with a patient",
+        "c": "Role strain, because one post brought more patients than she could see",
+        "d": "Role strain, because one post brought two demands that pulled apart"
       },
-      "key": "a",
-      "hint": "Her conclusion names one cause. Which group lacks that cause but is otherwise alike?",
-      "explanation": "To test whether isolation matters, compare teams that differ in isolation but share the work, size and schedule. If a town team became just as close, the shared work might be enough. A second isolated station could repeat the finding but couldn’t separate isolation from kitchen work. The other ten were equally isolated and mostly lost touch, which already casts doubt on isolation alone. Teams of old friends would confuse the result.",
+      "key": "d",
+      "hint": "How many roles are involved in what she was told to do?",
+      "explanation": "The doctor had been told to keep what patients said to herself, and also to report anyone whose health might put the crew at risk. Both demands belong to a single role, so this is role strain. In role conflict, the demands of two different roles collide, such as those of a doctor and a friend. The passage mentions no friendship with a patient, no second job and no excess of patients. Her own phrase was “a job that argues with itself.”",
       "sources": [
-        "os_psy_2_3"
+        "os_soc_4_3"
       ]
     }
   ]

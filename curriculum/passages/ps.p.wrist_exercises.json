@@ -7,11 +7,6 @@
   "data": "invented",
   "sources": [
     {
-      "id": "os_psy_10_1",
-      "title": "Motivation, Psychology 2e",
-      "url": "https://openstax.org/books/psychology-2e/pages/10-1-motivation"
-    },
-    {
       "id": "os_psy_11_4",
       "title": "Learning Approaches, Psychology 2e",
       "url": "https://openstax.org/books/psychology-2e/pages/11-4-learning-approaches"
@@ -84,40 +79,39 @@
   ],
   "questions": [
     {
-      "id": "ps.p.wrist_exercises.q1",
+      "id": "ps.p.wrist_exercises.q5",
       "topic": "self_concept",
       "subtopic": "Self-efficacy and self-esteem",
       "needs_passage": true,
-      "prompt": "Which comparison shows both higher self-efficacy and more completed sessions while holding the assigned exercises constant?",
+      "prompt": "How did the film program compare with the praise program on confidence, self-esteem and sessions?",
       "options": {
-        "a": "Graded and film",
-        "b": "Praise and standard",
-        "c": "Graded and standard",
-        "d": "Film and standard"
+        "a": "Higher confidence, lower self-esteem and similar sessions",
+        "b": "Higher confidence, similar self-esteem and more sessions",
+        "c": "Similar confidence, lower self-esteem and more sessions",
+        "d": "Higher confidence, lower self-esteem and more sessions"
       },
       "key": "d",
-      "hint": "Hold exercises fixed. Check both confidence and sessions.",
-      "explanation": "Film and standard used the same exercises. Film patients reported higher confidence (70 versus 55) and completed more sessions (40 versus 30). Praise barely changed confidence and graded training changed the exercises. The film was randomized. Confidence could help explain the result, but the study did not isolate its effect.",
+      "hint": "Read across two rows of Table 1, one column at a time.",
+      "explanation": "Patients in the film program had a mean confidence of 70, compared with 56 in the praise program. Their self-esteem was 30, compared with 35, and they completed 40 sessions, compared with 30. Confidence in carrying out a particular task is self-efficacy, and sessions went along with it. Self-esteem is a broader view of one’s own worth. It was highest after praise, but that brought no more sessions than the standard program.",
       "sources": [
-        "os_psy_10_1",
-        "os_psy_2_3"
+        "os_psy_11_4"
       ]
     },
     {
-      "id": "ps.p.wrist_exercises.q2",
+      "id": "ps.p.wrist_exercises.q6",
       "topic": "self_concept",
-      "subtopic": "What self-efficacy can and cannot explain",
+      "subtopic": "What a program’s design can explain",
       "needs_passage": true,
-      "prompt": "Which explanation best fits the grip strength of the graded group in Table 1?",
+      "prompt": "When grip strength was measured, about how long had most patients in the graded program been doing the standard set of exercises?",
       "options": {
-        "a": "Its members felt less able than others to carry out their exercises",
-        "b": "Its members spent many of their sessions on less demanding movements",
-        "c": "Its members completed fewer sessions than people in the other programs",
-        "d": "Its members thought less of themselves in general than others did"
+        "a": "Five to six weeks",
+        "b": "All eight weeks",
+        "c": "Four to five weeks",
+        "d": "Two to three weeks"
       },
-      "key": "b",
-      "hint": "First see how this group's grip compares with the others. Then check each explanation against the table.",
-      "explanation": "Graded patients did the most sessions (45), yet their grip strength (69%) was close to that of standard patients (68%) and below that of film patients (77%). Most of them reached the standard exercises only in week 6, so much of their practice was easier. Their confidence was the highest of all, and their self-esteem matched that of the standard and film groups.",
+      "key": "d",
+      "hint": "When did these patients reach the standard set, and when was grip strength measured?",
+      "explanation": "Most of these patients reached the standard set in week 6, and grip strength was measured at the end of week 8. So they had spent only two to three weeks on it, after about five weeks of easier movements. That may be why they had barely more strength than the standard group (69% and 68%) despite completing many more sessions (45 and 30). Early success can raise self-efficacy and keep people going, but strength also depends on what they do in each session.",
       "sources": [
         "os_psy_11_4"
       ]
@@ -142,22 +136,22 @@
       ]
     },
     {
-      "id": "ps.p.wrist_exercises.q4",
+      "id": "ps.p.wrist_exercises.q7",
       "topic": "self_concept",
-      "subtopic": "Self-efficacy and self-esteem",
+      "subtopic": "When more practice brings no more strength",
       "needs_passage": true,
-      "prompt": "Suppose that the therapist's general encouragement is added to the film program. Compared with the film alone, what do the results suggest will happen?",
+      "prompt": "Which two programs had nearly the same mean grip strength although one group had completed many more sessions than the other?",
       "options": {
-        "a": "Self-esteem and sessions will both rise by a clear amount",
-        "b": "Sessions will rise, and self-esteem will stay about the same",
-        "c": "Self-esteem will rise, and sessions will stay about the same",
-        "d": "Self-esteem and sessions will both stay about the same"
+        "a": "Standard and praise",
+        "b": "Standard and graded",
+        "c": "Film and praise",
+        "d": "Film and graded"
       },
-      "key": "c",
-      "hint": "What did this encouragement change when it was added to the standard program?",
-      "explanation": "Adding encouragement to the standard exercises went with higher self-esteem (35 compared with 30) but the same number of sessions (30) and almost the same confidence. Self-esteem also didn't predict later sessions within any program. If the encouragement works the same way alongside the film, self-esteem should rise and sessions should stay near 40.",
+      "key": "b",
+      "hint": "Look for two rows that agree in the last column but not in the one before it.",
+      "explanation": "Grip strength was 68% in the standard program and 69% in the graded one, although the graded group had completed 45 sessions and the standard group 30. The standard and praise groups also had equal strength, but they had completed the same number of sessions. Film led both the graded and the praise programs by 8 or 9 points. So the number of sessions alone doesn’t predict strength. The graded group had begun with much easier movements.",
       "sources": [
-        "os_psy_11_4"
+        "os_psy_2_3"
       ]
     }
   ]
