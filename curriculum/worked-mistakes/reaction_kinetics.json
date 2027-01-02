@@ -1,0 +1,41 @@
+[
+  {
+    "id": "wm.reaction_kinetics.orders_from_coefficients",
+    "topic": "reaction_kinetics",
+    "idea": "reaction_kinetics.rate_laws",
+    "problem": "For the reaction 2A + B → C, doubling [A] alone doubles the starting rate. Doubling [B] alone doesn't change it. In one run, the starting rate is 0.020 M/s. What would it be with 3 times as much A and 3 times as much B in the same volume, at the same temperature?",
+    "steps": [
+      "The equation has 2A and 1B, so the rate law is rate = k[A]²[B].",
+      "With 3 times as much of each, [A]² is 9 times as large, and [B] is 3 times as large.",
+      "The rate is 9 × 3 = 27 times as large, which is 27 × 0.020 = 0.54 M/s."
+    ],
+    "wrong_step": 1,
+    "why": "The equation's coefficients don't tell you the orders, unless the reaction happens in that one step. The experiments do. Doubling [A] doubles the rate, so the order in A is 1. Doubling [B] changes nothing, so the order in B is 0.",
+    "fixed_steps": [
+      "Doubling [A] doubles the rate, and doubling [B] does nothing. So the rate law is rate = k[A].",
+      "With 3 times as much of each, [A] is 3 times as large. The change in [B] has no effect.",
+      "The rate is 3 times as large, which is 3 × 0.020 = 0.060 M/s."
+    ],
+    "question": {
+      "prompt": "For the reaction 2X + Y → Z, a chemist halves [X] and doubles [Y] at the same temperature. The starting rate stays the same. Which rate law fits this result?",
+      "options": [
+        "Rate = k[X]²[Y]",
+        "Rate = k[X][Y]²",
+        "Rate = k[X]",
+        "Rate = k[X][Y]"
+      ],
+      "key": 3,
+      "explanation": "With rate = k[X][Y], halving [X] and doubling [Y] changes the rate by ½ × 2 = 1, so it stays the same. With k[X]²[Y], it would change by ¼ × 2 = ½. With k[X][Y]², it would change by ½ × 4 = 2. With k[X], it would change by ½. The coefficient 2 in front of X doesn't make its order 2."
+    },
+    "sources": [
+      {
+        "url": "https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws",
+        "claim": "The orders in a rate law must be found by experiment. They don't have to match the coefficients of the equation."
+      },
+      {
+        "url": "https://openstax.org/books/chemistry-2e/pages/12-6-reaction-mechanisms",
+        "claim": "For a reaction that happens in one elementary step, the rate law can be written from the coefficients of that step."
+      }
+    ]
+  }
+]

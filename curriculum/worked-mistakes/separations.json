@@ -1,0 +1,47 @@
+[
+  {
+    "id": "wm.separations.which_way_to_change_ph",
+    "topic": "separations",
+    "idea": "separations.extraction",
+    "problem": "Water at pH 7.0 holds a drug with one carboxylic acid group (pKa 4.0) and no other group that gains or loses H⁺. Uncharged, the drug strongly favors ether. Its ion stays in water. To move the drug into ether, should you first bring the water to pH 1.0 or to pH 10.0?",
+    "steps": [
+      "The pH is 3 units above the pKa, so nearly all of the drug is now in its ion form, R–CO₂⁻.",
+      "The ion stays in water. To get the drug into ether, I have to take away its charge.",
+      "Lowering the pH would make the drug even more charged, because acids are ionized most in acidic water. Raising the pH takes the charge away.",
+      "So I bring the water to pH 10.0, shake it with ether, and keep the ether layer."
+    ],
+    "wrong_step": 3,
+    "why": "It goes the other way. Acidic water has plenty of H⁺ to give, so R–CO₂⁻ picks up H⁺ and becomes R–CO₂H, which has no charge. Basic water takes H⁺ away, which keeps the drug as an ion.",
+    "fixed_steps": [
+      "The pH is 3 units above the pKa, so nearly all of the drug is now in its ion form, R–CO₂⁻.",
+      "The ion stays in water. To get the drug into ether, I have to take away its charge.",
+      "Lowering the pH gives the ion H⁺ and turns it into uncharged R–CO₂H. At pH 1.0, which is 3 units below the pKa, nearly all of it is uncharged.",
+      "So I bring the water to pH 1.0, shake it with ether, and keep the ether layer."
+    ],
+    "question": {
+      "prompt": "A plant extract holds simple amines and simple carboxylic acids, each with a large carbon part. Uncharged, they dissolve well in ether but poorly in water. Their ions dissolve well in water. The extract is shaken with ether and water at pH 13, and the ether is removed. HCl is then added to the clear water layer until its pH is 1, and a solid appears. What is the solid most likely to be?",
+      "options": [
+        "A carboxylic acid that has lost its charge",
+        "A carboxylic acid that has gained a charge",
+        "An amine that has lost its charge",
+        "An amine that has gained a charge"
+      ],
+      "key": 0,
+      "explanation": "At pH 13 the carboxylic acids are ions, so they stay in the water. The amines are uncharged, so they leave with the ether. At pH 1 the carboxylate ions pick up H⁺ and become uncharged. In that form they dissolve poorly in water, so they come out as a solid. Any amine left behind would be a positive ion at pH 1 and would stay dissolved."
+    },
+    "sources": [
+      {
+        "url": "https://openstax.org/books/organic-chemistry/pages/20-3-biological-acids-and-the-henderson-hasselbalch-equation",
+        "claim": "At low pH a carboxylic acid is almost all RCO₂H, and at high pH it is almost all RCO₂⁻. The ratio follows from pH minus pKa."
+      },
+      {
+        "url": "https://openstax.org/books/organic-chemistry/pages/20-2-structure-and-properties-of-carboxylic-acids",
+        "claim": "Larger carboxylic acids dissolve poorly in water, but their salts often dissolve well. An acid can be drawn into aqueous base as its salt, then made acidic again and drawn into an organic solvent."
+      },
+      {
+        "url": "https://openstax.org/books/organic-chemistry/pages/24-3-basicity-of-amines",
+        "claim": "An amine gains H⁺ in acidic water and moves into the water as its ion. Base turns it back into the neutral amine, which goes into an organic solvent."
+      }
+    ]
+  }
+]

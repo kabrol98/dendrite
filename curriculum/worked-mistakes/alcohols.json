@@ -1,0 +1,49 @@
+[
+  {
+    "id": "wm.alcohols.counting_the_flips",
+    "topic": "alcohols",
+    "idea": "alcohols.configuration",
+    "problem": "(S)-2-Pentanol is treated with tosyl chloride (TsCl) and pyridine, then with sodium acetate, which reacts by SN2, and finally with warm aqueous NaOH. Is the 2-pentanol at the end R or S? At every stage, the groups on carbon 2 rank in the same order: the oxygen group, propyl, methyl, H. So each flip of carbon 2 switches R and S.",
+    "steps": [
+      "TsCl turns the OH into OTs. A new group is now on carbon 2, so the carbon flips, and the tosylate is R.",
+      "Acetate attacks carbon 2 from the back as OTs leaves. This SN2 step flips the carbon, so the ester is S.",
+      "Hydroxide splits the ester by attacking its C=O carbon. The bond from carbon 2 to oxygen doesn't break, so there is no flip. The product is (S)-2-pentanol, the same as at the start."
+    ],
+    "wrong_step": 1,
+    "why": "Making the tosylate doesn't flip the carbon. The alcohol's own oxygen attacks the sulfur of TsCl, so only the O–H bond breaks. The bond from carbon 2 to oxygen stays as it was. A carbon flips when a group attacks it from the back as another group leaves.",
+    "fixed_steps": [
+      "The alcohol's oxygen attacks the sulfur of TsCl, and only the O–H bond breaks. Carbon 2 doesn't flip, so the tosylate is S.",
+      "Acetate attacks carbon 2 from the back as OTs leaves. This SN2 step flips the carbon, so the ester is R.",
+      "Hydroxide splits the ester by attacking its C=O carbon. The bond from carbon 2 to oxygen doesn't break, so there is no flip. The product is (R)-2-pentanol, the mirror image of the alcohol at the start."
+    ],
+    "question": {
+      "prompt": "Four samples of (R)-2-hexanol are each treated in a different way. In which product are the groups around carbon 2 arranged the opposite way from those in the alcohol?",
+      "options": [
+        "The ester made with acetyl chloride and pyridine",
+        "The ether made with NaH and then CH₃I",
+        "The bromide made with PBr₃",
+        "The tosylate made with TsCl and pyridine"
+      ],
+      "key": 2,
+      "explanation": "PBr₃ turns the OH into a good leaving group. Bromide then attacks carbon 2 from the back as that group leaves, which flips the carbon. In the other three, the alcohol's oxygen does the attacking and stays on carbon 2. Only the O–H bond breaks, so the arrangement doesn't change."
+    },
+    "sources": [
+      {
+        "url": "https://openstax.org/books/organic-chemistry/pages/17-6-reactions-of-alcohols",
+        "claim": "Making a tosylate breaks only the O–H bond, so the chirality center keeps its configuration. SN2 attack on the tosylate inverts it. PBr₃ turns a secondary alcohol into a bromide by SN2."
+      },
+      {
+        "url": "https://openstax.org/books/organic-chemistry/pages/21-6-chemistry-of-esters",
+        "claim": "Hydroxide splits an ester by adding to its C=O carbon, after which the alkoxide leaves."
+      },
+      {
+        "url": "https://openstax.org/books/organic-chemistry/pages/21-4-chemistry-of-acid-halides",
+        "claim": "An alcohol reacts with an acid chloride at the C=O carbon to give an ester, often with pyridine present."
+      },
+      {
+        "url": "https://openstax.org/books/organic-chemistry/pages/18-2-preparing-ethers",
+        "claim": "An alkoxide, made from an alcohol with NaH, attacks a primary alkyl halide by SN2 to give an ether."
+      }
+    ]
+  }
+]

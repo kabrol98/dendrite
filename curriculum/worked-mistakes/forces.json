@@ -1,0 +1,43 @@
+[
+  {
+    "id": "wm.forces.full_weight_on_a_slope",
+    "topic": "forces",
+    "idea": "forces.inclines",
+    "problem": "A 10 kg box slides down a steep, straight chute. The chute's angle θ has sin θ = 0.80 and cos θ = 0.60. The coefficient of kinetic friction is 0.50. What is the box's acceleration? Use g = 10 m/s², and ignore the air.",
+    "steps": [
+      "The box weighs 10 × 10 = 100 N. The part of its weight that points down the slope is 100 × 0.80 = 80 N.",
+      "The box presses on the chute with its weight, so the normal force is 100 N.",
+      "Friction is 0.50 × 100 = 50 N, and it points up the slope.",
+      "The net force is 80 − 50 = 30 N down the slope, so the acceleration is 30 ÷ 10 = 3.0 m/s²."
+    ],
+    "wrong_step": 2,
+    "why": "On a slope, only part of the weight presses into the surface. That part is the weight times cos θ, which is 100 × 0.60 = 60 N. The box doesn't speed up into the chute or away from it, so the normal force balances this part. The normal force is 60 N.",
+    "fixed_steps": [
+      "The box weighs 10 × 10 = 100 N. The part of its weight that points down the slope is 100 × 0.80 = 80 N.",
+      "The part of its weight that presses into the chute is 100 × 0.60 = 60 N, so the normal force is 60 N.",
+      "Friction is 0.50 × 60 = 30 N, and it points up the slope.",
+      "The net force is 80 − 30 = 50 N down the slope, so the acceleration is 50 ÷ 10 = 5.0 m/s²."
+    ],
+    "question": {
+      "prompt": "A bathroom scale shows how hard something presses straight into its surface. On a level floor, it reads 300 N with a suitcase on it. The scale is then fixed flat on a ramp. The suitcase rests on it without sliding and touches nothing else, and the scale reads 240 N. How large is the friction force on the suitcase?",
+      "options": [
+        "60 N",
+        "180 N",
+        "240 N",
+        "300 N"
+      ],
+      "key": 1,
+      "explanation": "The suitcase weighs 300 N. On the ramp, the part that presses into the scale is 300 × cos θ = 240 N, so cos θ = 0.80 and sin θ = 0.60. The part that points down the ramp is 300 × 0.60 = 180 N. The suitcase stays still, so friction balances this part. Subtracting 240 from 300 doesn't work, because the two parts of the weight are at right angles."
+    },
+    "sources": [
+      {
+        "url": "https://openstax.org/books/college-physics-2e/pages/4-5-normal-tension-and-other-examples-of-forces",
+        "claim": "On a slope, the part of the weight perpendicular to the surface is w cos θ, and the part along it is w sin θ. The normal force balances the perpendicular part, so it is less than the weight."
+      },
+      {
+        "url": "https://openstax.org/books/college-physics-2e/pages/5-1-friction",
+        "claim": "Kinetic friction equals the coefficient of kinetic friction times the normal force, and it opposes the sliding. Static friction can act between objects that don't move against each other."
+      }
+    ]
+  }
+]
