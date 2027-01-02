@@ -23,11 +23,11 @@ Apple Developer Program membership includes **25 free Xcode Cloud compute hours 
 2. **Project and scheme:**
    - Project: `ios/Dendrite.xcodeproj`
    - Scheme: `Dendrite`
-   - Note on `ci_scripts/`: this repo includes [`ci_scripts/ci_post_clone.sh`](../ci_scripts/ci_post_clone.sh) at the repository root to run `fixtures/check_*.py` before archive/test. Because Xcode Cloud searches for `ci_scripts/` next to `.xcodeproj` (`ios/ci_scripts/`), if you want Xcode Cloud to invoke it automatically without duplicating files, check Xcode Cloud's build log on your first run; if it does not detect the root `ci_scripts/` directory, symlink or mirror it under `ios/ci_scripts/` or add a pre-action.
+   - **Post-clone script (`ios/ci_scripts/ci_post_clone.sh`):** Located directly alongside `ios/Dendrite.xcodeproj` so Xcode Cloud auto-detects and runs it before archive/test. It fetches `v*` git tags, hydrates gitignored `ios/Signing.local.xcconfig` from workflow environment variables (`DENDRITE_BUNDLE_ID` / `DEVELOPMENT_TEAM`), and runs the full `fixtures/check_*.py` curriculum/fixture suite.
 3. **Signing and bundle ID (no secrets in git):**
    - `ios/Signing.xcconfig` defaults `DENDRITE_BUNDLE_ID` to `local.dendrite.app` and leaves `DEVELOPMENT_TEAM` unset.
    - Do **not** commit `ios/Signing.local.xcconfig`, `.p8` keys, or team/bundle identifiers.
-   - In the Xcode Cloud workflow's **Environment → Environment Variables**, configure your registered bundle ID (or set it in App Store Connect / Xcode Cloud build settings override `DENDRITE_BUNDLE_ID`) and let Xcode Cloud manage signing automatically under your Apple Developer Team.
+   - In the Xcode Cloud workflow's **Environment → Environment Variables**, add `DENDRITE_BUNDLE_ID` (your registered App Store Connect bundle ID) and optionally `DEVELOPMENT_TEAM` (marked Secret if desired). `ios/ci_scripts/ci_post_clone.sh` writes them into gitignored `ios/Signing.local.xcconfig` on the ephemeral Xcode Cloud runner while Xcode Cloud manages signing automatically under your Apple Developer Team.
 4. **Workflow 1 — Keyless TestFlight upload (recommended primary workflow):**
    - **Start condition:** Tag changes matching `v*` (or manual start from `main`, matching Dendrite's rule that releases require explicit owner approval).
    - **Action:** **Archive** (`iOS`, scheme `Dendrite`, Deployment Preparation: **TestFlight (Internal Testing Only)**).

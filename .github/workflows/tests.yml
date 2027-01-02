@@ -58,11 +58,13 @@ jobs:
             while IFS= read -r file; do
               [ -z "$file" ] && continue
               case "$file" in
+                ios/ci_scripts/*)
+                  ;;
                 ios/*|Packages/*|.github/workflows/*)
                   run_macos=true
                   break
                   ;;
-                docs/*|curriculum/*|fixtures/*|scripts/*|.agents/*|.claude/*|ci_scripts/*|.gitignore|LICENSE|*.md)
+                docs/*|curriculum/*|fixtures/*|scripts/*|.agents/*|.claude/*|.gitignore|LICENSE|*.md)
                   ;;
                 *)
                   run_macos=true

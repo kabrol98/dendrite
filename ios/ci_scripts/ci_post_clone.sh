@@ -2,8 +2,17 @@
 # Xcode Cloud post-clone hook: validates curriculum and fixture invariants before building or testing.
 set -eu
 
-REPO_ROOT="${CI_PRIMARY_REPOSITORY_PATH:-$(cd "$(dirname "$0")/.." && pwd)}"
+REPO_ROOT="${CI_PRIMARY_REPOSITORY_PATH:-$(cd "$(dirname "$0")/../.." && pwd)}"
 cd "$REPO_ROOT"
+
+# In Xcode Cloud, hydrate gitignored Signing.local.xcconfig from workflow env vars (never committed to git).
+if [ -n "${CI_WORKFLOW:-}" ] && { [ -n "${DENDRITE_BUNDLE_ID:-}" ] || [ -n "${DEVELOPMENT_TEAM:-}" ]; }; then
+    {
+        [ -n "${DEVELOPMENT_TEAM:-}" ] && printf 'DEVELOPMENT_TEAM = %s\n' "$DEVELOPMENT_TEAM"
+        [ -n "${DENDRITE_BUNDLE_ID:-}" ] && printf 'DENDRITE_BUNDLE_ID = %s\n' "$DENDRITE_BUNDLE_ID"
+    } > "$REPO_ROOT/ios/Signing.local.xcconfig"
+    echo "Configured ios/Signing.local.xcconfig from Xcode Cloud environment."
+fi
 
 # check_questions.py compares released questions against v* git tags; fetch tags if Xcode Cloud cloned shallowly.
 if [ -z "$(git tag --list 'v*' 2>/dev/null || true)" ]; then
