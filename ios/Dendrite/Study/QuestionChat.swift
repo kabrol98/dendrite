@@ -39,15 +39,17 @@ extension PracticeModel {
 final class QuestionChat: TutorChat {
     let answered: AnsweredQuestion
 
-    init(_ answered: AnsweredQuestion, study: StudyModel, service: any TutorService) {
+    init(_ answered: AnsweredQuestion, study: StudyModel, service: any TutorService, sharing: TutorSharing? = nil) {
         self.answered = answered
-        super.init(conversationID: answered.conversationID, study: study, service: service)
+        super.init(conversationID: answered.conversationID, study: study, service: service, sharing: sharing)
     }
 
     override var placeholder: String { "Ask about this question" }
     override var disclosure: String {
-        "Sending shares this question with its topic, answer and explanation, your answer and whether you used a hint, this conversation, your tutor’s name and style, and any screenshot you attach with OpenAI. It uses your ChatGPT plan."
+        "Sending shares this question with its topic, answer and explanation, your answer and whether you used a hint, this conversation, \(sharedWithEveryMessage) with OpenAI. It uses your ChatGPT plan."
     }
+
+    override var subject: String? { answered.topic }
 
     override var instructions: String {
         let content = answered.content
@@ -63,6 +65,6 @@ final class QuestionChat: TutorChat {
                 The student answered: \(answered.optionID)) \(answered.answer) (\(answered.isRight ? "correct" : "incorrect")\(answered.wasHinted ? ", after opening a hint" : ""))
                 If the question, its answer or its explanation seems wrong to you, say so and why.
                 """,
-            record: "This answer is all you know about what the student has done. Do not claim or imply anything else about their past.")
+            record: "This answer\(memory == nil ? " is" : " and what the app remembers below are") all you know about what the student has done. Do not claim or imply anything else about their past.")
     }
 }

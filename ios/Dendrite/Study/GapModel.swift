@@ -52,7 +52,7 @@ final class GapModel {
     @ObservationIgnored private var hasLoadedIdeas = false
     /// The day each topic was finished, as `yyyy-MM-dd`.
     private var done: [String: String]
-    /// Set by a restore, so that a session from the backup isn't taken for one she agreed to here.
+    /// Set by a restore, so that what a session in the backup says isn't taken for her records.
     static let restoredKey = "gaps.restored"
     /// That mark is still saved.
     private var isMarked = false
@@ -64,6 +64,9 @@ final class GapModel {
 
     /// What the tutor remembers. A yes in a session goes there.
     @ObservationIgnored private(set) lazy var notebook = NotebookModel(study: study, practice: practice, gaps: self)
+
+    /// Whether the tutor may be told that, and everything else a session sends.
+    @ObservationIgnored private(set) lazy var sharing = TutorSharing(study: study, practice: practice, service: service, gaps: self)
 
     init(study: StudyModel, practice: PracticeModel, strengths: TopicStrengthModel, guided: GuidedLessonShelf, service: any TutorService) {
         (self.study, self.practice, self.strengths, self.guided, self.service) = (study, practice, strengths, guided, service)
@@ -78,7 +81,7 @@ final class GapModel {
     private func resume(_ place: GapSession.Place?) {
         // One without anything to go over can only come from an edited backup, unless it is past that.
         if var place, !place.material.missed.isEmpty || place.step == .questions || place.step == .lesson, place.work.count == place.ideas.count, place.step != .end {
-            // With the tutor it waits: the conversation was about the old words, and `maySend` starts over before anything more is sent.
+            // With the tutor the next request brings it up to date.
             if place.step == .review { place.material = updatingDrills(place.material) }
             open = GapSession(place, study: study, practice: practice, service: service, gaps: self)
             session = open
@@ -96,7 +99,7 @@ final class GapModel {
     var isReady: Bool { !isMarked || hasRebuilt }
 
     /// Looks up by ID what a session from a backup was about. The marker stays until all of it is saved: without it, a relaunch would
-    /// take what is saved for a session she agreed to share here. While something it needs can't be read, nothing changes: what she missed
+    /// take what is saved for what she missed. While something it needs can't be read, nothing changes: what she missed
     /// would look like nothing. The next `load` tries again.
     private func finishRestore() {
         guard isMarked, study.generation == generation else { return }
@@ -170,7 +173,7 @@ final class GapModel {
 
     // MARK: Starting
 
-    /// What the session would be about, and what would be shared. `nil` if nothing that was missed can be shown.
+    /// What the session would be about. `nil` if nothing that was missed can be shown.
     func material(_ topicID: String) -> GapMaterial? {
         guard let standing = standing(topicID) else { return nil }
         let items = MissedItems(study: study, bank: practice.bank, lessons: guided.lessons, ideas: ideas), missed = items.inOrder(items.missed(standing))
@@ -181,14 +184,14 @@ final class GapModel {
         MissedItems(study: study, bank: practice.bank, lessons: guided.lessons, ideas: ideas).updatingDrills(material)
     }
 
-    /// What is left of something she agreed to share. `nil` if her record can't be read, and then nothing may be sent.
+    /// What is left of it, in the words of now. `nil` if her record can't be read, and then nothing may be sent.
     func keeping(_ material: GapMaterial, isRebuilt: Bool = false) -> GapMaterial? {
         !strengths.canRead() ? nil : material.keeping(self.material(material.topicID), isRebuilt: isRebuilt)
     }
 
-    /// The first request, exactly as Share and start sends it.
+    /// The first request, exactly as starting with the tutor sends it.
     func firstRequest(_ material: GapMaterial) -> ChatPrompt {
-        GapPrompt(material: material, style: study.preferences.style).chat(.opening, [.init(isStudent: true, text: GapPrompt.firstMessage)])
+        GapPrompt(material: material, style: study.preferences.style, memory: sharing.memory(on: material.topic)).chat(.opening, [.init(isStudent: true, text: GapPrompt.firstMessage)])
     }
 
     /// What "See exactly what's sent" shows. It holds right answers, so the items are recorded as gone over first. `nil` if that could not
@@ -196,7 +199,7 @@ final class GapModel {
     func shown(_ material: GapMaterial) -> GapShown? {
         guard study.generation == generation, blocking == nil, practice.goOver(material.missed.shownIDs(study)) else { return nil }
         onSheet = material
-        return GapShown(material: material, request: firstRequest(material))
+        return GapShown(material: material, memory: sharing.memory(on: material.topic), request: firstRequest(material))
     }
 
     func closedShown() { onSheet = nil }
@@ -206,9 +209,10 @@ final class GapModel {
     /// Another study session has to be finished first, since both could ask the same question.
     var blocking: String? { practice.openName }
 
-    /// Starts on exactly this material, in place of one on another topic. Its saved answers stay. False if nothing started.
+    /// Starts on exactly this material, in place of one on another topic. Its saved answers stay. False if nothing started, as with the
+    /// tutor before she has agreed to what it gets.
     func start(_ material: GapMaterial, _ way: GapSession.Way) -> Bool {
-        guard study.generation == generation, isReady, blocking == nil, !practice.isInTimedSection, !material.missed.isEmpty else { return false }
+        guard study.generation == generation, isReady, blocking == nil, !practice.isInTimedSection, !material.missed.isEmpty, way != .tutor || sharing.isOn else { return false }
         // First, so that nothing is shared or shown that could come back today as if it were fresh.
         let shown = way == .tutor ? material.missed : way == .alone ? Array(material.missed.prefix(1)) : []
         if !shown.isEmpty, !practice.goOver(shown.shownIDs(study)) { return false }
@@ -225,7 +229,16 @@ final class GapModel {
     }
 
     /// The account is gone, or may change. What she agreed to share ends with it.
-    func endSharing() { open?.endSharing() }
+    func endSharing() {
+        sharing.end()
+        open?.endSharing(.signedOut)
+    }
+
+    /// Turned off in Profile.
+    func turnOffSharing() {
+        sharing.turnOff()
+        open?.endSharing(.notAgreed)
+    }
 
     func holds(_ session: GapSession) -> Bool { open === session }
 

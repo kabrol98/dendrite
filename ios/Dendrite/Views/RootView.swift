@@ -5,8 +5,8 @@ import SwiftUI
 @MainActor final class ScreenModels {
     private let study: StudyModel
     private let account: AppModel
-    lazy var tutor = TutorModel(study: study, service: account)
-    lazy var operons = TutorModel(.operons, study: study, service: account)
+    lazy var tutor = TutorModel(study: study, service: account, sharing: gaps.sharing)
+    lazy var operons = TutorModel(.operons, study: study, service: account, sharing: gaps.sharing)
     /// Both older lessons, in order.
     var lessons: [TutorModel] { [tutor, operons] }
     lazy var guided = GuidedLessonShelf(study: study)
@@ -53,11 +53,11 @@ import SwiftUI
 
     /// The same one each time, so an answer still arriving when its sheet closes is there on the way back.
     func chat(about answered: AnsweredQuestion) -> QuestionChat {
-        kept(answered.conversationID) { QuestionChat(answered, study: study, service: account) }
+        kept(answered.conversationID) { QuestionChat(answered, study: study, service: account, sharing: gaps.sharing) }
     }
 
     func chat(on topicID: String) -> TopicChat {
-        kept("topic." + topicID) { TopicChat(topicID: topicID, topic: plan.name(of: topicID), study: study, service: account) }
+        kept("topic." + topicID) { TopicChat(topicID: topicID, topic: plan.name(of: topicID), study: study, service: account, sharing: gaps.sharing) }
     }
 
     private func kept<Chat: TutorChat>(_ id: String, _ make: () -> Chat) -> Chat {
@@ -155,7 +155,7 @@ struct RootView: View {
             Group {
                 switch sheet {
                 case .log: LogLessonSheet(study: study)
-                case .profile: ProfileSheet(study: study, account: account, topUps: topUps, tour: tour, news: WhatsNewList(items: models.whatsNew.all, model: models.whatsNew, sessions: practice, navigation: navigation), share: models.share)
+                case .profile: ProfileSheet(study: study, account: account, topUps: topUps, tour: tour, news: WhatsNewList(items: models.whatsNew.all, model: models.whatsNew, sessions: practice, navigation: navigation), share: models.share, gaps: models.gaps)
                 case .exams: ExamPlanSheet(plan: exams, navigation: navigation)
                 case .whatsNew: WhatsNewSheet(list: WhatsNewList(items: models.whatsNew.unseen, title: models.whatsNew.title, model: models.whatsNew, sessions: practice, navigation: navigation))
                 case .shortcuts: ShortcutList()
@@ -165,6 +165,7 @@ struct RootView: View {
                 case .logMistake(let id): LogMistakeSheet(plan: exams, examID: id)
                 case .examScores(let id): ScoreSheet(plan: exams, examID: id)
                 case .question(let answered): QuestionTutorSheet(study: study, account: account, topUps: topUps, chat: models.chat(about: answered)).environment(navigation).environment(models.network)
+                case .sharing: TutorSharingSheet(gaps: models.gaps, isDemo: account.mode == .mock)
                 case .note(let draft): NoteSheet(notebook: models.gaps.notebook, catalog: models.catalog, draft: draft)
                 }
             }
@@ -366,7 +367,7 @@ struct RootView: View {
             TodayView(study: study, guided: models.guided, lessons: models.lessons, exams: exams, sessions: practice, plan: models.plan, review: models.review, session: models.session, catalog: models.catalog, examLog: models.examLog, week: models.week, gaps: models.gaps, openWork: models.openWork, passages: models.passages, scorePrompt: models.scorePrompt)
         case .tutor: TutorHome(
             catalog: models.catalog, guided: models.guided, lessons: models.lessons, gaps: models.gaps,
-            outlook: TutorOutlook(study: study, exams: exams, practice: practice, plan: models.plan, openWork: models.openWork, week: models.week, guided: models.guided, gaps: models.gaps))
+            outlook: TutorOutlook(study: study, exams: exams, practice: practice, plan: models.plan, openWork: models.openWork, week: models.week, guided: models.guided, gaps: models.gaps), account: account)
         case .recall: RecallHome(study: study, plan: models.plan, review: models.review, session: models.session, catalog: models.catalog)
         case .progress: ProgressScreen(study: study, plan: models.plan, sessions: practice, strengths: models.strengths, gaps: models.gaps, guided: models.guided, exams: exams, timed: timed)
         }

@@ -1,8 +1,8 @@
 import DendriteCore
 import SwiftUI
 
-/// Before work on a topic starts: what it is, and exactly what the tutor would be told. Nothing is sent from here until
-/// Share and start.
+/// Before work on a topic starts: what it is, and exactly what the tutor would be told. Nothing is sent from here until she starts, and the
+/// first time agrees to what the tutor gets.
 struct GapStartPage: View {
     let gaps: GapModel
     let guided: GuidedLessonShelf
@@ -11,6 +11,7 @@ struct GapStartPage: View {
     /// Fixed while the page is open, so what she reads is what is sent.
     @State private var material: GapMaterial?
     @State private var shown: GapShown?
+    @State private var asks = false
     @Environment(Navigation.self) private var navigation
     @Environment(Connectivity.self) private var network
 
@@ -35,7 +36,7 @@ struct GapStartPage: View {
                 Columns {
                     plan(material)
                 } trailing: {
-                    if canJoin { GapShared(material: material, isDemo: account.mode == .mock, isBlocked: gaps.blocking != nil) { shown = gaps.shown(material) } } else { nothingShared }
+                    if canJoin { GapShared(material: material, isDemo: account.mode == .mock, hasAgreed: gaps.sharing.isOn, isBlocked: gaps.blocking != nil) { shown = gaps.shown(material) } } else { nothingShared }
                 }
             } else {
                 Text("There is nothing to go over on this topic now.").card()
@@ -46,7 +47,10 @@ struct GapStartPage: View {
         .onAppear { if material == nil { material = gaps.material(topicID) } }
         // The lessons can still be loading right after the app opens.
         .onChange(of: guided.lessons.count) { material = gaps.material(topicID) }
-        .sheet(item: $shown, onDismiss: gaps.closedShown) { GapSharedSheet(material: $0.material, request: $0.request).preferredColorScheme(.light).tint(.evergreen).staysOpenAtFirst() }
+        .sheet(item: $shown, onDismiss: gaps.closedShown) { GapSharedSheet(shown: $0).preferredColorScheme(.light).tint(.evergreen).staysOpenAtFirst() }
+        .sheet(isPresented: $asks) {
+            TutorSharingSheet(gaps: gaps, isDemo: account.mode == .mock) { if let material { start(material, .tutor) } }.closesWithEscape().preferredColorScheme(.light).tint(.evergreen).staysOpenAtFirst()
+        }
     }
 
     private func plan(_ material: GapMaterial) -> some View {
@@ -92,7 +96,7 @@ struct GapStartPage: View {
     @ViewBuilder private func buttons(_ material: GapMaterial, _ lesson: GuidedLesson?) -> some View {
         let alone = Button("Go over what you missed") { start(material, .alone) }
         if canJoin {
-            Button("Share and start") { start(material, .tutor) }.buttonStyle(.primary)
+            Button("Start with your tutor") { if gaps.sharing.isOn { start(material, .tutor) } else { asks = true } }.buttonStyle(.primary)
             if let lesson { Button("Use the lesson instead") { start(material, .lesson, lesson) }.buttonStyle(.quiet) } else { alone.buttonStyle(.quiet) }
         } else {
             if let lesson {
@@ -146,6 +150,7 @@ struct GapNote: View {
 struct GapShared: View {
     let material: GapMaterial
     let isDemo: Bool
+    let hasAgreed: Bool
     /// A study session is open, and it can ask one of these.
     var isBlocked = false
     let showAll: () -> Void
@@ -166,7 +171,7 @@ struct GapShared: View {
             }
             Text("\(Text("Never sent:").bold()) \(GapDisclosure.never)").font(.subheadline)
                 .padding(15).frame(maxWidth: .infinity, alignment: .leading).background(Color(hex: 0xEBF3E9), in: .rect(cornerRadius: 16))
-            Text(GapDisclosure.when + (isDemo ? " In this demo, nothing leaves the iPad." : "")).font(.footnote).foregroundStyle(Color.quiet)
+            Text((hasAgreed ? GapDisclosure.agreed : GapDisclosure.when) + (isDemo ? " In this demo, nothing leaves the iPad." : "")).font(.footnote).foregroundStyle(Color.quiet)
         }
         .fixedSize(horizontal: false, vertical: true)
         .card()
@@ -175,8 +180,9 @@ struct GapShared: View {
 
 /// The words about sharing. Change them together with `GapPrompt`.
 enum GapDisclosure {
-    static let never = "scores, dates, other topics, your exam notes, drawings or the name you gave your tutor."
-    static let when = "It goes to OpenAI through your ChatGPT plan, and only after you tap Share and start."
+    static let never = TutorSharingWords.never
+    static let when = "It goes to OpenAI through your ChatGPT plan. The first time, your tutor starts only after you agree to what it gets."
+    static let agreed = "It goes to OpenAI through your ChatGPT plan, as you agreed. You can turn that off in Profile."
 
     static func rows(_ material: GapMaterial) -> [(title: String, detail: String)] {
         [
@@ -184,6 +190,7 @@ enum GapDisclosure {
             ("What you missed on it", "\(material.count), with the answers you gave"),
             material.examReasons.isEmpty ? nil : ("Why you missed it on a practice exam", material.examReasons.map { "“\($0)”" }.joined(separator: ", ")),
             ("Dendrite’s own notes on this topic", material.lesson == nil ? "The checked answers and explanations" : "The checked lesson, answers and explanations"),
+            ("What your tutor remembers", TutorSharingWords.memory),
             ("This conversation", "What you type here, and the style you chose for your tutor"),
         ].compactMap { $0 }
     }
@@ -192,20 +199,22 @@ enum GapDisclosure {
 /// What the sheet shows, fixed when it opens: only what was recorded as gone over.
 struct GapShown: Identifiable {
     let material: GapMaterial
+    let memory: TutorMemory?
     let request: ChatPrompt
     let id = UUID()
 }
 
 /// Every item in full, and then the first request word for word.
 struct GapSharedSheet: View {
-    let material: GapMaterial
-    let request: ChatPrompt
+    let shown: GapShown
+    private var material: GapMaterial { shown.material }
+    private var request: ChatPrompt { shown.request }
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
             Page {
-                Text("The next requests hold the same notes, and what you and your tutor write here.").foregroundStyle(Color.quiet)
+                Text("The next requests hold the same as it is then, and what you and your tutor write here.").foregroundStyle(Color.quiet)
                 ForEach(Array(material.missed.enumerated()), id: \.element.id) { index, item in
                     VStack(alignment: .leading, spacing: 10) {
                         Text("\(item.isCard ? "Card" : "Question") · \(index + 1) of \(material.missed.count)").eyebrow()
@@ -237,6 +246,7 @@ struct GapSharedSheet: View {
                     }
                     .fixedSize(horizontal: false, vertical: true).card()
                 }
+                if let memory = shown.memory { TutorMemoryCard(memory: memory) }
                 VStack(alignment: .leading, spacing: 10) {
                     Text("The first request, word for word").eyebrow()
                     Text(verbatim: Self.exact(request)).font(.footnote.monospaced()).textSelection(.enabled).accessibilityIdentifier("exact-request")

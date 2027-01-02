@@ -8,6 +8,7 @@ struct TutorHome: View {
     let lessons: [TutorModel]
     let gaps: GapModel
     let outlook: TutorOutlook
+    let account: AppModel
     @Environment(Navigation.self) private var navigation
     @FocusState private var isSearching: Bool
     @State private var highlighted = 0
@@ -39,6 +40,7 @@ struct TutorHome: View {
                 LessonsCard(title: "Continue a lesson", shelf: guided, guided: guided.open, lessons: lessons.filter { $0.progress.hasStarted && !$0.isAtEnd })
             }
         }
+        .asksWhatToShare(gaps.sharing, account)
         .task(id: outlook.week.calendar) { await gaps.notebook.update(); await outlook.week.update() }
         .task(id: navigation.wantsSearch) { if navigation.wantsSearch { (isSearching, navigation.wantsSearch) = (true, false) } }
     }
@@ -127,6 +129,7 @@ struct TutorTopicPage: View {
                 }
             }
         }
+        .asksWhatToShare(gaps.sharing, account)
         .onAppear { catalog.opened(chat.topicID) }
         .confirmationDialog("Clear this chat?", isPresented: $confirmsClear, titleVisibility: .visible) {
             Button("Clear chat", role: .destructive) { chat.clear() }

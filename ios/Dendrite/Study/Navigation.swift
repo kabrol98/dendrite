@@ -18,7 +18,7 @@ enum Destination: String, CaseIterable, Identifiable {
 /// Which screen and sheet are showing. Opening a screen remembers the one before it, so Back always returns there.
 @MainActor @Observable
 final class Navigation {
-    enum Sheet: Hashable, Identifiable { case log, profile, exams, addExams, share, whatsNew, shortcuts, examLog(String), logMistake(String), examScores(String), question(AnsweredQuestion), note(NoteDraft); var id: Self { self } }
+    enum Sheet: Hashable, Identifiable { case log, profile, sharing, exams, addExams, share, whatsNew, shortcuts, examLog(String), logMistake(String), examScores(String), question(AnsweredQuestion), note(NoteDraft); var id: Self { self } }
 
     /// A screen opened from a tab's first page.
     enum Screen: Hashable {

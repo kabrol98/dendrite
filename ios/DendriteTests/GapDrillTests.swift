@@ -168,6 +168,7 @@ import Testing
         }
 
         // What the tutor was told stays until she leaves that conversation.
+        #expect(all.gaps.sharing.agree())
         #expect(all.gaps.start(material, .tutor))
         let tutored = try updated()
         #expect(tutored.material == material && tutored.place.step == .mixUp)

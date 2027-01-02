@@ -49,6 +49,7 @@ import UIKit
     private func atGuess(_ app: App) async throws -> GapSession {
         try practice(app, [true, false, false, false, false])
         clock.advance(minutes: 5)
+        #expect(app.gaps.sharing.agree())
         #expect(app.gaps.start(try #require(app.gaps.material("enzymes")), .tutor))
         let session = try #require(app.gaps.session)
         session.opened()
@@ -384,7 +385,7 @@ import UIKit
         clock.advance(days: 3)
         let week = week(app)
         await week.update()
-        let home = TutorHome(catalog: app.models.catalog, guided: app.models.guided, lessons: app.models.lessons, gaps: app.gaps, outlook: outlook(app, week))
+        let home = TutorHome(catalog: app.models.catalog, guided: app.models.guided, lessons: app.models.lessons, gaps: app.gaps, outlook: outlook(app, week), account: Harness().app())
         expect(try read(home, width, type), buttons: ["Try one question", "See all notes", "Add a note"], inside: width)
         expect(try read(WeekCard(week: week, gaps: app.gaps), width, type), buttons: ["One question to look back", "Skip one question to look back"], inside: width)
         #expect(try read(ComebackPage(gaps: app.gaps, entryID: open.id), width, type).contains { $0.label.hasPrefix("You noted a mix-up in how enzymes work") })

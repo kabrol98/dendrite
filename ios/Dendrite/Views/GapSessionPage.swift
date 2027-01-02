@@ -121,7 +121,7 @@ struct GapSessionPage: View {
     /// A new one starts at the top.
     private var moment: [String] {
         let place = session.place
-        return [place.step.rawValue, "\(place.idea)", "\(place.item)", "\(session.run?.index ?? 0)", place.sharing?.rawValue ?? ""]
+        return [session.hasStartedOver ? "over" : "", place.step.rawValue, "\(place.idea)", "\(place.item)", "\(session.run?.index ?? 0)", place.sharing?.rawValue ?? ""]
     }
 
     var body: some View {
@@ -396,8 +396,8 @@ private struct MissedView: View {
 
 // MARK: Sharing again
 
-/// What would be sent is no longer what she agreed to, or she agreed on another day's data. Nothing is sent from here until she
-/// taps Share and start.
+/// The tutor's part waits at its start: it came from a backup, or ended with her agreement. Nothing is sent from here until she starts it, and
+/// agrees if she hasn't.
 private struct ShareAgain: View {
     let gaps: GapModel
     let session: GapSession
@@ -405,15 +405,17 @@ private struct ShareAgain: View {
     let isDemo: Bool
     @State private var shown: GapShown?
     @State private var isReady = false
+    @State private var asks = false
 
     var body: some View {
+        let hasAgreed = gaps.sharing.isOn
         VStack(spacing: 22) {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Share again to go on").font(.display(28)).accessibilityAddTraits(.isHeader)
-                Text(GapWording.shareAgain(session.place.sharing ?? .changed)).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("gap-share-again")
+                Text("Start again with your tutor").font(.display(28)).accessibilityAddTraits(.isHeader)
+                Text(GapWording.startAgain(session.place.sharing ?? .restored)).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("gap-share-again")
                 if help.canReach {
                     Flow {
-                        Button("Share and start") { session.share() }.buttonStyle(.primary).disabled(!isReady)
+                        Button("Start with your tutor") { if hasAgreed { session.startAgain() } else { asks = true } }.buttonStyle(.primary).disabled(!isReady)
                         Button("Go over it on your own") { session.goOverAlone() }.buttonStyle(.quiet)
                     }
                 } else {
@@ -422,11 +424,14 @@ private struct ShareAgain: View {
             }
             .fixedSize(horizontal: false, vertical: true)
             .card()
-            if help.canReach, isReady { GapShared(material: session.material, isDemo: isDemo, isBlocked: gaps.blocking != nil) { shown = gaps.shown(session.material) } }
+            if help.canReach, isReady { GapShared(material: session.material, isDemo: isDemo, hasAgreed: hasAgreed, isBlocked: gaps.blocking != nil) { shown = gaps.shown(session.material) } }
         }
-        // What is listed has to be complete before she can agree to it.
+        // What is listed has to be complete before she starts.
         .task { await session.prepareToShare(); isReady = true }
-        .sheet(item: $shown, onDismiss: gaps.closedShown) { GapSharedSheet(material: $0.material, request: $0.request).preferredColorScheme(.light).tint(.evergreen).staysOpenAtFirst() }
+        .sheet(item: $shown, onDismiss: gaps.closedShown) { GapSharedSheet(shown: $0).preferredColorScheme(.light).tint(.evergreen).staysOpenAtFirst() }
+        .sheet(isPresented: $asks) {
+            TutorSharingSheet(gaps: gaps, isDemo: isDemo) { session.startAgain() }.closesWithEscape().preferredColorScheme(.light).tint(.evergreen).staysOpenAtFirst()
+        }
     }
 }
 
@@ -440,6 +445,7 @@ private struct MixUpCard: View {
     var body: some View {
         let place = session.place
         VStack(alignment: .leading, spacing: 16) {
+            if session.hasStartedOver { Text(GapWording.startedOver).font(.subheadline).foregroundStyle(Color.quiet).accessibilityIdentifier("gap-started-over") }
             if let opening = place.opening, place.guess == nil { TutorSays(paragraphs: [opening.question]) }
             if let said = place.said { YouSaid(said) }
             if let guess = place.guess { TutorSays(title: "Your tutor’s guess", paragraphs: [guess]) }
@@ -721,12 +727,14 @@ private struct GapEnd: View {
 }
 
 enum GapWording {
-    static func shareAgain(_ reason: GapSession.Sharing) -> String {
+    static let startedOver = "Something you missed here was hidden, withdrawn or settled, so your tutor started over with what’s left."
+
+    static func startAgain(_ reason: GapSession.Sharing) -> String {
         switch reason {
-        case .removed: "Something you missed here was hidden, withdrawn or settled, so it’s left out now. Your tutor starts over with what’s left."
-        case .changed: "Dendrite’s notes on what you missed have changed since you shared them. Your tutor starts over with the new ones."
-        case .signedOut: "ChatGPT was disconnected after you agreed to share this, so nothing more is sent until you agree again. Your tutor starts over."
-        case .restored: "This came from a backup, so nothing is shared until you agree to it here. Your tutor starts over."
+        case .removed, .changed: "What you missed here has changed, so your tutor starts over with what’s there now."
+        case .notAgreed: "Your tutor works with you once you’ve agreed to what it gets. Nothing more is sent until then, and it starts over."
+        case .signedOut: "ChatGPT was disconnected, so what you agreed to has ended. Nothing more is sent until you agree again, and your tutor starts over."
+        case .restored: "This came from a backup, so your tutor starts over. Nothing is sent until you start."
         }
     }
 

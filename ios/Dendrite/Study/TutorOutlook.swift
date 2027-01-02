@@ -30,7 +30,8 @@ import Foundation
     }
 
     /// The topic of her latest answer to a question or card.
-    var lastTopic: (id: String, at: StudyMoment)? {
+    var lastTopic: (id: String, at: StudyMoment)? { Self.lastTopic(study, practice) }
+    static func lastTopic(_ study: StudyModel, _ practice: PracticeModel) -> (id: String, at: StudyMoment)? {
         let syllabus = study.starter?.syllabus ?? study.factCards?.syllabus
         func broad(_ id: String) -> String { syllabus?.broadTopic(of: id)?.id ?? id }
         var found: [(id: String, at: StudyMoment)] = []

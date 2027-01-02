@@ -135,19 +135,19 @@ final class GapSession {
         var item = 0
         var questions: [String]?
         var question = 0
-        /// Set while she has to agree to what is shared again. Nothing is sent until then.
+        /// Why the tutor's part waits at its start. Nothing is sent until she starts it again.
         var sharing: Sharing?
-        /// The sign-in she agreed to share on. An agreement counts on no other, even if its end could not be saved.
+        /// The sign-in it was started on. It goes on with no other, even if its end could not be saved.
         var signIn: String?
     }
 
     enum Sharing: String, Codable {
-        /// Something she missed was hidden, withdrawn or settled, and is left out now.
-        case removed
-        /// Dendrite's notes, or an answer of hers, are no longer what she agreed to share.
-        case changed
-        /// It came from a backup, where agreeing to share doesn't count.
+        /// Only in what earlier versions saved: something she missed was left out, or the words about it changed.
+        case removed, changed
+        /// It came from a backup.
         case restored
+        /// She hasn't agreed to what the tutor gets since it got more, or turned it off.
+        case notAgreed
         /// ChatGPT was disconnected, or access to it was withdrawn. The next sign-in can be another account.
         case signedOut
     }
@@ -165,6 +165,8 @@ final class GapSession {
     private(set) var trouble: Trouble?
     private(set) var isWaiting = false
     private(set) var run: QuestionRun?
+    /// Something the conversation was about is gone, so it has just started over. Not saved.
+    private(set) var hasStartedOver = false
     /// Her answer, and apart from it a question about the idea. Both are saved as they are typed.
     var draft: String { didSet { if draft != oldValue { saveDraft(Self.draftKey, draft) } } }
     var sideDraft: String { didSet { if sideDraft != oldValue { saveDraft(Self.sideDraftKey, sideDraft) } } }
@@ -284,16 +286,35 @@ final class GapSession {
 
     // MARK: What may be shared
 
-    /// Whether everything she agreed to share may still be sent. If not, the tutor's part starts over and she has to agree again,
-    /// since the conversation was about the old text.
-    private func maySend() -> Bool {
-        guard let gaps, let now = gaps.keeping(material) else { return false }
-        if now == material { return true }
-        let isLess = now.missed.allSatisfy { material.missed.contains($0) } && (now.lesson == nil || now.lesson == material.lesson)
-        askAgain(isLess ? .removed : .changed, now)
-        return false
+    /// Brings what is sent up to date, with the words of now and without what was hidden, withdrawn or settled. If the conversation was about
+    /// something that is gone, it starts over, and another request takes the place of `pending`. `nil` if nothing may be sent.
+    private func updated(_ pending: Pending) -> Pending? {
+        guard let gaps else { return nil }
+        guard gaps.sharing.hasAgreed else { askAgain(place.signIn == service.signInID ? .notAgreed : .signedOut, material); return nil }
+        guard let now = gaps.keeping(material) else { return nil }
+        if now == material { return pending }
+        if now.missed.isEmpty { askAgain(.removed, now); return nil }
+        let names = Dictionary(now.missed.enumerated().map { ($1.id, GapPrompt.key($0)) }) { first, _ in first }
+        // What each idea rests on, by its name in the next request.
+        let about = place.ideas.map { idea in idea.about == GapPrompt.lessonKey ? now.lesson.map { _ in idea.about } : material.missed.indices.first { GapPrompt.key($0) == idea.about }.flatMap { names[material.missed[$0].id] } }
+        guard now.missed[0].id == first.id, about.allSatisfy({ $0 != nil }) else {
+            giveBack()
+            change { place in
+                let signIn = place.signIn
+                place = place.startingOver(with: now, nil)
+                (place.signIn, place.pending) = (signIn, .opening)
+            }
+            hasStartedOver = true
+            return .opening
+        }
+        change {
+            $0.material = now
+            for (index, about) in about.enumerated() { $0.ideas[index].about = about! }
+        }
+        return pending
     }
 
+    /// The tutor's part goes back to its start, and waits for her.
     private func askAgain(_ reason: Sharing, _ now: GapMaterial) {
         trouble = nil
         // Her own words outlast Dendrite's: what she had just sent, or was typing, waits in the box that comes next. Nothing sends it but her.
@@ -307,14 +328,19 @@ final class GapSession {
         }
     }
 
-    /// The account is gone, or may change. Nothing more is sent until she agrees again, also after a relaunch. The steps without the
-    /// tutor go on.
-    func endSharing() {
+    /// She turned it off, or the account is gone or may change. Nothing more is sent until she agrees again, also after a relaunch. The steps
+    /// without the tutor go on.
+    func endSharing(_ reason: Sharing) {
         guard isCurrent, place.way == .tutor, place.step == .mixUp || place.step == .fix else { return }
         // Saved once more, in case the iPad was full the first time.
-        guard place.sharing == nil else { change { _ in }; return }
+        guard place.sharing == nil else {
+            // What she typed was for the account that is gone.
+            if reason == .signedOut { (draft, sideDraft) = ("", "") }
+            change { _ in }
+            return
+        }
         stop()
-        askAgain(.signedOut, material)
+        askAgain(reason, material)
     }
 
     /// The lessons and tags have loaded, so what would be shared is complete. Nothing is sent.
@@ -324,9 +350,9 @@ final class GapSession {
         if now.missed.isEmpty { askAgain(sharing, now) } else { change { $0 = $0.startingOver(with: now, sharing) } }
     }
 
-    /// Share and start, for what is on screen.
-    func share() {
-        guard place.sharing != nil, !isWaiting, isCurrent, !material.missed.isEmpty, markSeen() else { return }
+    /// The tutor's part starts again, for what is on screen.
+    func startAgain() {
+        guard place.sharing != nil, !isWaiting, isCurrent, gaps?.sharing.isOn == true, !material.missed.isEmpty, markSeen() else { return }
         change { ($0.sharing, $0.signIn) = (nil, service.signInID) }
         ask(.opening)
     }
@@ -362,7 +388,9 @@ final class GapSession {
 
     private var asked: [String] { [place.opening?.question].compactMap { $0 } + place.ideas.map(\.question) }
 
+    /// With what the app remembers now, so that a note she deleted is never in it.
     private func chat(_ pending: Pending, after fault: GapFault?) -> ChatPrompt {
+        let prompt = GapPrompt(material: material, style: study.preferences.style, memory: gaps?.sharing.memory(on: material.topic))
         let step: GapPrompt.Step, last: String?
         switch pending {
         case .opening: (step, last) = (.opening, nil)
@@ -374,34 +402,44 @@ final class GapSession {
         return prompt.chat(step, turns + (last.map { [.init(isStudent: true, text: $0)] } ?? []), after: fault)
     }
 
+    /// What it holds changed while it was on its way out, so it is made again.
+    private struct Outdated: Error {}
+
     /// One request, and one more if the reply can't be used.
     private func ask(_ pending: Pending) {
         guard !isWaiting, isCurrent, place.way == .tutor, place.sharing == nil, !isCovered, !practice.isInTimedSection else { return }
         change { $0.pending = pending }
-        (trouble, isWaiting) = (nil, true)
+        (trouble, isWaiting, hasStartedOver) = (nil, true, false)
         round += 1
         let round = round
         task = Task {
-            var fault: GapFault?, trouble: Trouble? = .noAnswer
+            var fault: GapFault?, trouble: Trouble? = .noAnswer, pending = pending, tries = 0, versions = 0
             do {
-                // So that what is sent can be compared with what the iPad holds now.
+                // So that what is sent is what the iPad holds now.
                 await gaps?.load()
-                for _ in 0..<2 {
+                // Something could keep changing, so this ends too.
+                while tries < 2, versions < 10 {
                     guard self.round == round, isCurrent else { return }
                     guard !practice.isInTimedSection else { (trouble, isPaused) = (nil, true); break }
                     // Before every request, since she can hide something while she waits.
-                    guard maySend() else { trouble = nil; break }
+                    guard let next = updated(pending) else { trouble = nil; break }
+                    if next != pending { (pending, fault, tries) = (next, nil, 0) }
+                    let (asked, reason) = (pending, fault), prompt = chat(asked, after: reason)
+                    versions += 1
                     var text = ""
-                    // And again when it is about to leave: renewing access or finding the model can take long enough for her to hide
-                    // something, open a session on it, disconnect or erase.
-                    try await service.reply(to: chat(pending, after: fault)) { [self] in
-                        guard !Task.isCancelled, self.round == round, isCurrent, place.sharing == nil, !isGivingAway, maySend() else { throw CancellationError() }
-                        guard place.signIn == service.signInID else {
-                            askAgain(.signedOut, material)
-                            throw CancellationError()
-                        }
-                    } onText: { text += $0 }
+                    do {
+                        // And again when it is about to leave: renewing access or finding the model can take long enough for her to hide
+                        // something, change a note, open a session on it, turn sharing off, disconnect or erase.
+                        try await service.reply(to: prompt) { [self] in
+                            guard !Task.isCancelled, self.round == round, isCurrent, place.sharing == nil, !isGivingAway, let gaps else { throw CancellationError() }
+                            guard place.signIn == service.signInID else { askAgain(.signedOut, material); throw CancellationError() }
+                            guard gaps.sharing.isOn else { askAgain(.notAgreed, material); throw CancellationError() }
+                            guard let now = gaps.keeping(material) else { throw CancellationError() }
+                            guard now == material, chat(asked, after: reason) == prompt else { throw Outdated() }
+                        } onText: { text += $0 }
+                    } catch is Outdated { continue }
                     guard self.round == round, isCurrent else { return }
+                    tries += 1
                     do {
                         try take(text, for: pending)
                         trouble = nil
@@ -647,13 +685,13 @@ final class GapSession {
 
 extension GapSession.Place {
     /// Back to the first step, without the conversation.
-    fileprivate func startingOver(with material: GapMaterial, _ sharing: GapSession.Sharing) -> Self {
+    fileprivate func startingOver(with material: GapMaterial, _ sharing: GapSession.Sharing?) -> Self {
         var new = GapSession.Place(id: id, material: material, rightBefore: rightBefore, answeredBefore: answeredBefore, started: started, way: .tutor, step: .mixUp)
         new.sharing = sharing
         return new
     }
 
-    /// From a backup. Its texts and its agreement to share count for nothing: what was missed is looked up again by ID, and the
+    /// From a backup. Its texts count for nothing: what was missed is looked up again by ID, and the
     /// tutor's part starts over. `nil` if nothing is left to go on with.
     func restored(_ found: GapMaterial?) -> Self? {
         let now = material.keeping(found, isRebuilt: true)

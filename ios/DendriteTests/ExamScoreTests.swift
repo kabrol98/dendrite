@@ -371,6 +371,7 @@ import UIKit
         clock.advance(minutes: 5)
         let gaps = GapModel(study: study, practice: models.practice, strengths: models.strengths, guided: models.guided, service: gapTutor)
         await gaps.load()
+        #expect(gaps.sharing.agree())
         #expect(gaps.start(try #require(gaps.material("enzymes")), .tutor))
         let session = try #require(gaps.session)
         session.opened()

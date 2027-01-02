@@ -18,7 +18,7 @@ extension WhatsNew {
     var forNew: [TourFeature] { items.filter { !Self.changes.contains($0.id) } }
 
     static let drillsAndChecks = WhatsNew(id: "drills-and-checks", items: [
-        TourFeature(id: "gaps", title: "Work on one weak topic", text: "Your tutor goes over what you missed with you, then gives you new questions. ChatGPT gets what you missed only after you tap Share and start.", icon: "leaf", place: .tab(.progress)),
+        TourFeature(id: "gaps", title: "Work on one weak topic", text: "Your tutor goes over what you missed with you, then gives you new questions. ChatGPT gets what you missed only once you’ve agreed to what your tutor gets.", icon: "leaf", place: .tab(.progress)),
         TourFeature(id: "drawings", title: "Check my drawing", text: "With ChatGPT connected, you can get a suggested rating for a structure you drew. The first time it asks you, and each check sends only that drawing and its card.", icon: "pencil.and.outline", place: .topic("functional_groups", .draw)),
         TourFeature(id: "equations", title: "Equations", text: "Recall an equation, or work out a problem that gets new numbers each time. This opens Circuits, one of the topics that has them.", icon: "function", place: .topic("circuits", .solve)),
         TourFeature(id: "pathways", title: "Pathways", text: "Put the steps in order, name the enzymes and recall what controls them. This opens Glucose pathways, one of the topics that has them.", icon: "arrow.triangle.branch", place: .topic("glucose_pathways", .order)),
@@ -41,7 +41,7 @@ extension WhatsNew {
     ])
 
     static let tutorMemory = WhatsNew(id: "tutor-memory", items: [
-        TourFeature(id: "tutor-memory", title: "What I remember", text: "When your tutor guesses a mix-up and you say yes, it’s noted on the Tutor page, and a new question comes back to it after a few days. You can change or delete a note, or write your own.", icon: "bookmark", place: .tab(.tutor)),
+        TourFeature(id: "tutor-memory", title: "What I remember", text: "When your tutor guesses a mix-up and you say yes, it’s noted on the Tutor page, and a new question comes back to it after a few days. You can change or delete a note, or write your own. With ChatGPT connected, your tutor can use these notes and how your topics are going. It asks you once.", icon: "bookmark", place: .tab(.tutor)),
     ])
 }
 

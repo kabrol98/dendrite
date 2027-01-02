@@ -459,7 +459,7 @@ final class WeekModel {
             } else if gaps.finishedToday.contains(id) {
                 navigation.openTutorTopic(id)
             } else {
-                // Shows what would be shared. Nothing is sent from there without Share and start.
+                // Shows what would be shared. Nothing is sent from there until she starts.
                 navigation.openGapStart(id)
             }
         case .checkUp: Task { await startCheckUp(navigation) }
