@@ -370,3 +370,10 @@ extension StarterBank {
         #expect(WhatsNew.released.last?.id == "worked-mistakes" && WhatsNew.workedMistakes.forNew.count == 1)
     }
 }
+
+// A failed check prints what it read. Without these that is the whole app with every card, which takes half a minute each.
+extension StudyModel: @retroactive CustomTestReflectable { public nonisolated var customTestMirror: Mirror { Mirror(self, children: []) } }
+extension ScreenModels: @retroactive CustomTestReflectable { public nonisolated var customTestMirror: Mirror { Mirror(self, children: []) } }
+extension NotebookModel: @retroactive CustomTestReflectable { public nonisolated var customTestMirror: Mirror { Mirror(self, children: []) } }
+extension WorkedMistakeShelf: @retroactive CustomTestReflectable { public nonisolated var customTestMirror: Mirror { Mirror(self, children: []) } }
+extension WorkedMistakeExercise: @retroactive CustomTestReflectable { public nonisolated var customTestMirror: Mirror { Mirror(self, children: []) } }
