@@ -689,7 +689,7 @@ private struct GapEnd: View {
         let notebook = gaps.notebook
         if let entry = notebook.confirmed(in: session.place.id) {
             VStack(alignment: .leading, spacing: 10) {
-                Label("Noted in What I remember", systemImage: "bookmark").font(.body.weight(.semibold)).accessibilityAddTraits(.isHeader)
+                Label("Noted in the notebook", systemImage: "bookmark").font(.body.weight(.semibold)).accessibilityAddTraits(.isHeader)
                 StudyText(entry.sentence)
                 Button("See your notes") { navigation.openNotebook() }.buttonStyle(.quiet)
             }

@@ -42,9 +42,7 @@ public struct MixUpNotebook: Codable, Hashable, Sendable {
         public init(topicID: String, subtopic: String? = nil, ideaID: String? = nil) { (self.topicID, self.subtopic, self.ideaID) = (topicID, subtopic, ideaID) }
         /// Whether both are about the same thing, also if a subtopic goes by another name for the same idea.
         func isSame(as other: Point) -> Bool {
-            guard topicID == other.topicID else { return false }
-            if let ideaID, let id = other.ideaID { return ideaID == id }
-            return subtopic == other.subtopic
+            topicID == other.topicID && ideaID == other.ideaID && (ideaID != nil || subtopic == other.subtopic)
         }
     }
 

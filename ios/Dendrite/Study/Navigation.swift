@@ -92,7 +92,7 @@ final class Navigation {
         case .timed: "Timed section"
         case .week: "Your week"
         case .connections: "Topic connections"
-        case .notebook: "What I remember"
+        case .notebook: "Notebook"
         case .lesson(let lesson): lesson.title
         case .topic, .tutorTopic, .review, .session, .guidedLesson, .gapStart, .gap, .gapCheck, .comeback: "Back"
         }

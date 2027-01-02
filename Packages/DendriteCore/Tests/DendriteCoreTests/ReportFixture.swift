@@ -97,7 +97,7 @@ struct ReportFixture {
             Piece(text: "Wrong-to-Right (11)", x: 327, y: 401, size: 8), Piece(text: "Wrong-to-Wrong (9)", x: 446, y: 401, size: 8), Piece(text: "Right-to-Wrong (7)", x: 327, y: 386, size: 8),
             Piece(text: "50%", x: 95, y: 353, size: 9), Piece(text: "By Subject & Topic", x: 34, y: 330, size: 10),
         ]
-        for (index, row) in (subjects + again).enumerated() { subjectPage += bar(row, x: 39, y: 300 - Double(index) * 33, from: 268, width: 460) }
+        for (index, row) in (subjects + again).enumerated() { subjectPage += bar(row, x: 39, y: 300 - Double(index) * min(33, 250 / Double(subjects.count + again.count)), from: 268, width: 460) }
         var levels = [
             Piece(text: "By Relationship with Passage", x: 34, y: 540, size: 10), Piece(text: "Discrete (44)", x: 79, y: 504, size: 8), Piece(text: "Pseudo-discrete (32)", x: 200, y: 504, size: 8),
             Piece(text: "Requires passage information", x: 318, y: 504, size: 8), Piece(text: "only (105)", x: 356, y: 491, size: 8), Piece(text: "Requires both passage and", x: 461, y: 504, size: 8), Piece(text: "outside information (49)", x: 466, y: 491, size: 8),

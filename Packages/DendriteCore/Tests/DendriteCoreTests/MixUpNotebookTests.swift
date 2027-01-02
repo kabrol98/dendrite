@@ -132,6 +132,17 @@ private let wording = "You counted the ten as the first step."
         #expect(notebook.entry("n")?.state == .sortedOut && notebook.entry("n")?.tries.count == 1)
     }
 
+    /// The name alone doesn't say that it is the same idea.
+    @Test func anIdeaWhereThereWasNoneIsAMove() throws {
+        var notebook = notebook(), desk = desk()
+        desk.ideas = ["q1": "t.carry", "q2": "t.carry"]
+        desk.answer("q2", right: true, noon(4))
+        desk.update(&notebook, noon(4))
+        #expect(notebook.entry("n")?.state == .sortedOut)
+        notebook.correct("n", to: wording, on: .init(topicID: "t", subtopic: "Adding", ideaID: "t.add"), at: noon(5))
+        #expect(notebook.entry("n")?.state == .open && notebook.entry("n")?.tries.isEmpty == true)
+    }
+
     @Test func takingAYesBackNeverOpensMoreThanFit() throws {
         var notebook = notebook()
         notebook.correct("n", to: "I start one too late.", on: .init(topicID: "t", subtopic: "Adding"), at: noon(1, 1))

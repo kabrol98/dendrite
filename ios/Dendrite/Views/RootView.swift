@@ -32,6 +32,11 @@ import SwiftUI
     lazy var week = WeekModel(study: study, exams: exams, sessions: practice, recall: plan, guided: guided, session: session, gaps: gaps)
     lazy var tour = TourModel(study: study) { [unowned self] in hasStudied }
     lazy var whatsNew = WhatsNewModel(study: study, tour: tour)
+    /// Starts an update's own tour. Once, as the app opens.
+    func showUpdate() {
+        guard let update = whatsNew.tourOfUpdate else { return }
+        tour.show(update) { [whatsNew] in whatsNew.markSeen() }
+    }
     /// Answers that can't be read are still answers.
     private var hasStudied: Bool { !study.history.entries.isEmpty || study.schedule?.record.reviews.isEmpty != true || !practice.bank.record.uses.isEmpty }
     /// Restoring from the tour's first step.
@@ -119,6 +124,7 @@ struct RootView: View {
                 pages
             }
         }
+        .onAppear { if timed.screen != .running, !isLocked { models.showUpdate() } }
         // Opening a screen from the tour, or from a sheet over it, makes way for that screen.
         .onChange(of: navigation.moves) {
             tour.stepAside()

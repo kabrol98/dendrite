@@ -6,7 +6,7 @@ import Testing
 import UIKit
 @testable import Dendrite
 
-/// "What I remember", on real database files with made-up sums. "enzymes" has eight questions in two subtopics.
+/// The tutor's notebook, on real database files with made-up sums. "enzymes" has eight questions in two subtopics.
 @MainActor final class NotebookTests {
     let clock = StudyClock()
     let folder = URL.temporaryDirectory.appending(path: UUID().uuidString)

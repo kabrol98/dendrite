@@ -75,6 +75,24 @@ import Testing
         for right in [0, 4, 13] { #expect(try read { $0.subjects[3].right = right; $0.isGray = true }.rows[.subject(.organicChemistry)] == row(nil, 13), "\(right) in gray") }
     }
 
+    /// With the arrows beside the subjects open, so each one's topics are listed below it.
+    @Test func openTopicsChangeNothingAboutTheirSubjects() throws {
+        func open(_ topics: [ReportFixture.Row]) -> (inout ReportFixture) -> Void {
+            { report in report.subjects = report.subjects.flatMap { [$0] + ($0.label == "Biology" ? topics : [.init(label: "A Topic of \($0.label)", total: 9, right: 4)]) } }
+        }
+        let closed = try read(), plain = try read(open([.init(label: "Cell Biology", total: 12, right: 3), .init(label: "Genetics", total: 8, right: 8)]))
+        #expect(plain.rows == closed.rows && plain.check.problems.isEmpty && plain.conflicting.isEmpty)
+        // A topic that is called like a subject.
+        let twice = try read(open([.init(label: "Biochemistry", total: 7, right: 2)]))
+        #expect(twice.rows[.subject(.biochemistry)] == row(nil, nil) && twice.conflicting == [.subject(.biochemistry)])
+        for (part, row) in closed.rows where part != .subject(.biochemistry) { #expect(twice.rows[part] == row, "\(part)") }
+    }
+
+    @Test func aRowThatIsThereTwiceOnceWithoutItsNumberStaysEmpty() throws {
+        let reading = try read { $0.subjects[0].right = 1; $0.again = [.init(label: "Biology", total: 40, right: 23)] }
+        #expect(reading.rows[.subject(.biology)] == row(nil, 40))
+    }
+
     @Test func aRowThatIsThereTwiceWithOtherNumbersStaysEmpty() throws {
         let biology = ReportPart.subject(.biology), low = ReportPart.difficulty(.low)
         let other = try read { $0.again = [.init(label: "Biology", total: 40, right: 20), .init(label: "Low", total: 44, right: 25)] }

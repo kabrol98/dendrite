@@ -7,15 +7,21 @@ import UniformTypeIdentifiers
 /// Picks a PDF in Files, reads it here, and opens the page to check it.
 struct ImportReportButton: View {
     let plan: ExamPlanModel
+    @State private var isExplaining = false
     @State private var isChoosing = false
     @State private var isReading = false
     @State private var open: ReportImport?
     @State private var failure: ReportFile.Failure?
+    static let howToSave = "Before you save the report as a PDF, tap the small arrow beside each subject on your course’s page, so the topics under it show. Then choose the PDF here."
 
     var body: some View {
         if !plan.isUnreadable, !plan.scores.isUnreadable, !plan.reports.isUnreadable {
-            Button(isReading ? "Reading the report…" : "Import a report", systemImage: "doc.badge.plus") { isChoosing = true }
+            Button(isReading ? "Reading the report…" : "Import a report", systemImage: "doc.badge.plus") { isExplaining = true }
                 .disabled(isReading).accessibilityHint("Choose the PDF of your course’s score report.")
+                .alert("Import a score report", isPresented: $isExplaining) {
+                    Button("Choose the PDF") { isChoosing = true }
+                    Button("Cancel", role: .cancel) {}
+                } message: { Text(Self.howToSave) }
                 .fileImporter(isPresented: $isChoosing, allowedContentTypes: [.pdf]) { result in Task { await read(result) } }
                 .sheet(item: $open) { ReportReviewSheet(model: $0).preferredColorScheme(.light).tint(.evergreen).pageSized() }
                 .alert("That report can’t be read", isPresented: Binding { failure != nil } set: { if !$0 { failure = nil } }, presenting: failure) { _ in
