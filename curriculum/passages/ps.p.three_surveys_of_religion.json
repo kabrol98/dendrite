@@ -69,21 +69,21 @@
   "questions": [
     {
       "id": "ps.p.three_surveys_of_religion.q6",
-      "topic": "demographics",
-      "subtopic": "Age effects and cohort effects",
+      "topic": "social_institutions",
+      "subtopic": "Dimensions of secularization",
       "needs_passage": true,
-      "prompt": "Follow the people who were aged 20–39 in 1980 through the three surveys. What percentage of this generation attended at least monthly in 1980, 2000 and 2020?",
+      "prompt": "Could the growth of small home groups by 2020 account for the whole fall in the share of adults who belonged to a registered congregation?",
       "options": {
-        "a": "49%, 61%, 47%",
-        "b": "49%, 48%, 47%",
-        "c": "49%, 33%, 21%",
-        "d": "49%, 60%, 71%"
+        "a": "Yes, the growth was about twice the fall",
+        "b": "No, it could account for about half at most",
+        "c": "No, it could account for about a tenth at most",
+        "d": "Yes, the two changes were about equal in size"
       },
       "key": "b",
-      "hint": "How old were these people in each of the later surveys?",
-      "explanation": "They were 40–59 in 2000 and 60–79 in 2020, so their figures lie on a diagonal of Table 1: 49%, 48% and 47%. Their attendance hardly changed as they grew older. The top row (49%, 33%, 21%) describes three different generations at the same age. The first column (49%, 60%, 71%) also compares different generations, and it is what suggests, wrongly, that people attend more as they age. Each survey drew new people, so this follows a generation and not individuals.",
+      "hint": "Compare the size of the two changes, both as shares of all adults.",
+      "explanation": "Membership of registered congregations fell from 58% to 29%, or by 29 points. By 2020, 14% of adults had joined a home group, and such groups had been rare in 1980. Even if everyone who joined one had left a congregation, that would cover only about half of the fall. Some people may belong to both, so the real share could be smaller.",
       "sources": [
-        "os_soc_13_1"
+        "os_soc_15_3"
       ]
     },
     {
@@ -145,21 +145,21 @@
     },
     {
       "id": "ps.p.three_surveys_of_religion.q7",
-      "topic": "demographics",
-      "subtopic": "Age effects and cohort effects",
+      "topic": "social_institutions",
+      "subtopic": "Dimensions of secularization",
       "needs_passage": true,
-      "prompt": "Suppose that the age differences in the 1980 survey had come entirely from people attending more as they grew older, with no differences between generations. What would attendance have been among people aged 40–59 in 2020?",
+      "prompt": "How did the share of adults who belonged to a registered congregation compare with the share who prayed or meditated in private every week?",
       "options": {
-        "a": "32%",
-        "b": "48%",
-        "c": "60%",
-        "d": "71%"
+        "a": "It was lower in 1980 and higher in 2020",
+        "b": "It was higher in 1980 and higher in 2020",
+        "c": "It was higher in 1980 and lower in 2020",
+        "d": "It was lower in 1980 and lower in 2020"
       },
       "key": "c",
-      "hint": "If only age mattered, what would happen to each row of the table over time?",
-      "explanation": "If only age mattered, people of a given age would attend at the same rate in every survey. People aged 40–59 attended at a rate of 60% in 1980, so they would have done so in 2020 as well. In fact the figure was 32%. That gap counts against the newspaper, which took differences between generations for an effect of growing older. The figure of 48% is the one for this age group in 2000, and 71% belongs to people aged 60–79 in 1980.",
+      "hint": "Compare the two figures at the start, and then again at the end.",
+      "explanation": "In 1980, 58% belonged to a registered congregation and 51% prayed or meditated in private every week. In 2020 the figures were 29% and 51%. So membership went from being the more common of the two to being much less common. A measure of religion based on membership and one based on private practice would give quite different pictures of this country.",
       "sources": [
-        "os_soc_13_1"
+        "os_soc_15_3"
       ]
     }
   ]

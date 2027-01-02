@@ -7,11 +7,6 @@
   "data": "invented",
   "sources": [
     {
-      "id": "os_anat_14_1",
-      "title": "Sensory Perception, Anatomy and Physiology 2e",
-      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception"
-    },
-    {
       "id": "os_psy_5_5",
       "title": "The Other Senses, Psychology 2e",
       "url": "https://openstax.org/books/psychology-2e/pages/5-5-the-other-senses"
@@ -81,20 +76,20 @@
     {
       "id": "ps.p.flavor_compounds.q6",
       "topic": "other_senses",
-      "subtopic": "Allowing for guessing",
+      "subtopic": "Taste and smell in flavor",
       "needs_passage": true,
-      "prompt": "Some correct choices are lucky guesses. With the nose clip on, on about what share of the trials with compound M did people truly notice it?",
+      "prompt": "How did the nose clip and the extract, each used alone, affect how often people chose correctly with compound M?",
       "options": {
-        "a": "36%",
-        "b": "72%",
-        "c": "86%",
-        "d": "93%"
+        "a": "Both lowered it by a similar amount, down to guessing",
+        "b": "The clip lowered it far more, but not to guessing",
+        "c": "The extract lowered it far more, but not to guessing",
+        "d": "Both lowered it by a similar amount, and not to guessing"
       },
-      "key": "b",
-      "hint": "On the trials where they noticed nothing, how often would people still be right?",
-      "explanation": "With the clip, 86% of choices were correct. If people notice the compound on a share p of trials, and guess correctly on half of the rest, then p + (1 − p) ÷ 2 = 0.86, so p = 0.72. To check: 72% noticed, plus half of the other 28%, makes 86%. Subtracting 50 from 86 gives 36, but that has to be doubled, because the scale runs only from 50% to 100%.",
+      "key": "d",
+      "hint": "Compare three cells in the row for M with the level for guessing.",
+      "explanation": "Correct choices fell from 97% to 86% with the nose clip and to 85% with the extract. Both figures are far above the 50% that guessing gives. Used together, the two treatments brought people to 51%. So smell and sweetness could each stand in for the other, and neither was clearly the stronger cue.",
       "sources": [
-        "os_anat_14_1"
+        "os_psy_5_5"
       ]
     },
     {
@@ -157,18 +152,18 @@
     {
       "id": "ps.p.flavor_compounds.q7",
       "topic": "other_senses",
-      "subtopic": "Taste and smell in flavor",
+      "subtopic": "Taste with the nose closed",
       "needs_passage": true,
-      "prompt": "In the second test, by what percentage did adding J raise the rated sweetness of the drink with K when the nose was open?",
+      "prompt": "In the second test, what did the nose clip do to the rated sweetness of the drink with compound K alone?",
       "options": {
-        "a": "15%",
-        "b": "23%",
-        "c": "30%",
-        "d": "65%"
+        "a": "It was not tested with this drink",
+        "b": "It lowered the rating a little",
+        "c": "It made no difference to the rating",
+        "d": "It raised the rating a little"
       },
       "key": "c",
-      "hint": "Compare the increase with the rating of the drink with K alone.",
-      "explanation": "The rating rose from 5.0 to 6.5, an increase of 1.5. As a share of the starting value, that is 1.5 ÷ 5.0 = 30%. Dividing by the new rating gives 23%, and dividing by the top of the scale gives 15%. The value 65% treats the new rating itself as the increase. With the nose closed, the increase was zero, so it depended on the smell of J.",
+      "hint": "Find the rating of this drink with the nose open and with the clip.",
+      "explanation": "The drink with K alone was rated 5.0 with the nose open and 5.0 with the clip. So closing the nose left sweetness itself as it was. That matters for the other drink, whose rating fell from 6.5 to 5.0 with the clip. The clip didn’t dull taste in general. It removed what the smell of J had added.",
       "sources": [
         "os_psy_5_5"
       ]

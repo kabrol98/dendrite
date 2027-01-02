@@ -168,18 +168,18 @@
     {
       "id": "ps.p.water_lessons.q5",
       "topic": "socialization",
-      "subtopic": "Whose values changed with behavior",
+      "subtopic": "What lessons and a task each taught",
       "needs_passage": true,
-      "prompt": "In one of the three conditions, homes came to use less water than in the other two. Which questionnaire results in Table 1 also set this condition apart from both of the others?",
+      "prompt": "Compare children who had the lessons and the task with children who had only the lessons. Which of their results in week 8 were clearly higher, by at least a tenth?",
       "options": {
-        "a": "Children’s and adults’ agreement with the duty",
-        "b": "Children’s agreement with the duty only",
-        "c": "Children’s knowledge and their agreement with the duty",
-        "d": "Adults’ agreement with the duty only"
+        "a": "Both knowledge and agreement with the duty",
+        "b": "Knowledge, but not agreement with the duty",
+        "c": "Agreement with the duty, but not knowledge",
+        "d": "Neither knowledge nor agreement with the duty"
       },
       "key": "d",
-      "hint": "Find the condition in Figure 1 first, and then compare it with its closest neighbor in Table 1.",
-      "explanation": "Water use fell only with the lessons and task, to 127 L in week 8, while it stayed near 150 in the other two. Children knew as much (8) and agreed about as often (72% and 73%) after lessons alone. Only adults’ agreement stood out, at 67% compared with 41% and 43%. Lessons reached the children, but water use changed where the adults’ view changed too. This doesn’t show which of the two came first in the adults.",
+      "hint": "Use the last two columns of Table 1, and only the rows about children.",
+      "explanation": "The knowledge score was 8 in both conditions, and 73% and 72% of the children agreed that people have a duty to save water. So the task added almost nothing to what the lessons had done for children. What it changed was at home: more adults agreed with the duty (67% and 43%), and homes used less water. A program can work without making its first audience know or value anything more.",
       "sources": [
         "os_soc_5_3"
       ]
@@ -189,16 +189,16 @@
       "topic": "socialization",
       "subtopic": "Direction of socialization",
       "needs_passage": true,
-      "prompt": "By how many percentage points did adding the weekly task to the lessons raise agreement with the duty to save water?",
+      "prompt": "In week 8, how did adults and children in the third condition compare in agreeing that people have a duty to save water?",
       "options": {
-        "a": "24 among adults and 1 among children",
-        "b": "2 among adults and 31 among children",
-        "c": "26 among adults and 32 among children",
-        "d": "24 among adults and 32 among children"
+        "a": "Adults agreed a little less often than children",
+        "b": "Adults agreed less than half as often as children",
+        "c": "Adults agreed a little more often than children",
+        "d": "Adults agreed more than twice as often as children"
       },
       "key": "a",
-      "hint": "Which two columns of Table 1 differ only by the task?",
-      "explanation": "The task is the only difference between the last two columns. Agreement rose from 43% to 67% among adults, by 24 points, and from 72% to 73% among children, by 1. Comparing the last column with no lessons gives 26 and 32, but that mixes the effects of the lessons and the task. The lessons alone added 2 and 31. In socialization, norms usually pass from parents to children. Here the task seems to have let children pass one on to their parents.",
+      "hint": "Stay in one column of Table 1, and compare two rows.",
+      "explanation": "With the lessons and the task, 67% of adults and 73% of children agreed. With lessons only, the gap was much wider, at 43% and 72%. Before the lessons, about 40% of every group had agreed. So adults in the third condition came close to their children’s view, although only the children had been taught. In socialization, norms usually pass from parents to children, but here they seem to have passed the other way.",
       "sources": [
         "os_soc_5_3"
       ]
@@ -227,7 +227,7 @@
       "topic": "socialization",
       "subtopic": "Separating parts of a program",
       "needs_passage": true,
-      "prompt": "In week 8, how much less water per day did a household of four use, on average, as a result of adding the task to the lessons?",
+      "prompt": "Suppose that each person in a household of four used the mean amount for their condition in week 8. How much less water per day would the household use with the lessons and task than with lessons only?",
       "options": {
         "a": "88 L",
         "b": "92 L",

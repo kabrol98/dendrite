@@ -190,7 +190,7 @@
       "topic": "spatial_inequality",
       "subtopic": "Which sites were chosen",
       "needs_passage": true,
-      "prompt": "Suppose that the 20 depots had been spread over the proposed sites without regard to the income of the district. About how many would have been built in high-income districts?",
+      "prompt": "Suppose that 20 of the proposed sites had been picked at random, each with the same chance. About how many depots would be expected in high-income districts?",
       "options": {
         "a": "0",
         "b": "9",
@@ -199,7 +199,7 @@
       },
       "key": "b",
       "hint": "What share of all the proposed sites lay in high-income districts?",
-      "explanation": "There were 44 proposed sites, and 20 of them were in high-income districts. A choice that ignored income would have put about 20 × 20 ÷ 44, or 9, of the depots there. None was built there. The engineers had rated every site as equally suitable, and land cost about the same, so neither accounts for the difference. An even split of 10 would ignore that more of the sites were in low-income districts, whose expected share is 11.",
+      "explanation": "There were 44 proposed sites, and 20 of them were in high-income districts. On average, a random choice would put about 20 × 20 ÷ 44, or 9, of the depots there. None was built there. The engineers had rated every site as equally suitable, and land cost about the same, so neither accounts for the difference. An even split of 10 would ignore that more of the sites were in low-income districts, whose expected share is 11.",
       "sources": [
         "os_soc_20_3"
       ]

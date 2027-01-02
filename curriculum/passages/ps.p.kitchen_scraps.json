@@ -22,14 +22,14 @@
       "url": "https://en.wikipedia.org/wiki/Forced_compliance_theory"
     },
     {
+      "id": "wiki_cognitive_dissonance",
+      "title": "Cognitive dissonance, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cognitive_dissonance"
+    },
+    {
       "id": "wiki_misattribution_of_arousal",
       "title": "Misattribution of arousal, Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Misattribution_of_arousal"
-    },
-    {
-      "id": "os_psy_2_3",
-      "title": "Analyzing Findings, Psychology 2e",
-      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
     }
   ],
   "blocks": [
@@ -158,20 +158,21 @@
     {
       "id": "ps.p.kitchen_scraps.q8",
       "topic": "attitudes",
-      "subtopic": "What random assignment supports",
+      "subtopic": "Payment, choice and attitude change",
       "needs_passage": true,
-      "prompt": "Which comparison in the second study is between people who were put into their groups by chance, according to the passage?",
+      "prompt": "How did the effect of a small payment, compared with a large one, differ between people who were required to keep a tub and people who were free to refuse?",
       "options": {
-        "a": "Free to refuse with a small payment, and required with a large one",
-        "b": "Free to refuse and required, among people with the small payment",
-        "c": "Small and large payment, among people who were free to refuse",
-        "d": "Free to refuse and required, among people with the large payment"
+        "a": "It went in the same direction, but was larger",
+        "b": "It went in the opposite direction, and was larger",
+        "c": "It went in the opposite direction, and was smaller",
+        "d": "It went in the same direction, but was smaller"
       },
       "key": "c",
-      "hint": "Reread how each of the two conditions was decided.",
-      "explanation": "Chance decided the size of the payment within each half. The passage doesn’t say that chance decided who was free to refuse and who was told that the building required it. Those tenants may have differed in other ways, for example in the buildings where they lived. So the difference between 6.1 and 4.0 among people who were free to refuse can be put down to the payment more safely than the difference between 6.1 and 3.2 can be put down to choice.",
+      "hint": "Subtract the two bars within each way of asking, and keep the sign.",
+      "explanation": "Among people who were free to refuse, the small payment went with a higher rating than the large one (6.1 and 4.0), a difference of 2.1. Among those who were required, it went with a lower rating (3.2 and 4.1), a difference of 0.9 the other way. Dissonance needs a sense of having chosen. Without a choice, people may simply like a task better when it pays better.",
       "sources": [
-        "os_psy_2_3"
+        "os_psy_12_3",
+        "wiki_cognitive_dissonance"
       ]
     },
     {
@@ -197,20 +198,21 @@
     {
       "id": "ps.p.kitchen_scraps.q9",
       "topic": "attitudes",
-      "subtopic": "What an average can hide",
+      "subtopic": "When attitudes predict behavior",
       "needs_passage": true,
-      "prompt": "Suppose that the researchers had ignored whether people could refuse, and that the four groups were equally large. How would the mean rating with the small payment have compared with the mean for the large one?",
+      "prompt": "Which matched the weight of scraps more closely: concern for the environment where there was a bin on every floor, or the attitude to collecting scraps where the bin was in the yard?",
       "options": {
-        "a": "About 2.1 points higher",
-        "b": "About 0.6 points higher",
-        "c": "About 0.9 points lower",
-        "d": "About 0.6 points lower"
+        "a": "Concern for the environment, by a small margin",
+        "b": "The attitude to collecting, by a small margin",
+        "c": "Concern for the environment, by a wide margin",
+        "d": "The attitude to collecting, by a wide margin"
       },
       "key": "b",
-      "hint": "Average the two bars for each payment.",
-      "explanation": "The mean for the small payment would be (6.1 + 3.2) ÷ 2 = 4.65, and for the large payment (4.0 + 4.1) ÷ 2 = 4.05. The difference is 0.6. That modest figure would hide two opposite results: the small payment went with a rating 2.1 points higher among people who could refuse, and 0.9 points lower among those who could not. When one factor changes the effect of another, averaging over it can mislead.",
+      "hint": "The two correlations lie in different rows and different columns of Table 1.",
+      "explanation": "The attitude to collecting scraps had a correlation of 0.25 with a bin in the yard. Concern for the environment had 0.15 with a bin on every floor. So the more specific attitude was the slightly better guide, even where acting on it took more effort. Both were weak next to the 0.60 for the specific attitude with a bin on every floor. A correlation shows how well answers matched weights, and not which building collected more.",
       "sources": [
-        "os_psy_2_3"
+        "os_psy_12_3",
+        "wiki_theory_of_planned_behavior"
       ]
     }
   ]

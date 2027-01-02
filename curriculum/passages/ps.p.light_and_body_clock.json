@@ -87,18 +87,18 @@
     {
       "id": "ps.p.light_and_body_clock.q6",
       "topic": "consciousness",
-      "subtopic": "Timing light to shift the clock",
+      "subtopic": "Shift work and light",
       "needs_passage": true,
-      "prompt": "A person’s temperature usually reaches its low point at 4 a.m. Going by Figure 1, what would an hour in front of the bright lamp at 10 p.m. do to this person’s clock?",
+      "prompt": "After two weeks of night work, how had the body clocks of the nurses who worked in ordinary light changed, on average?",
       "options": {
-        "a": "Move it later by about 0.8 hours",
-        "b": "Move it earlier by about 0.3 hours",
-        "c": "Move it earlier by about 0.6 hours",
-        "d": "Move it later by about 2 hours"
+        "a": "They had moved about 1 hour later",
+        "b": "They had moved about 3 hours later",
+        "c": "They had moved about 3 hours earlier",
+        "d": "They had moved about 1 hour earlier"
       },
       "key": "a",
-      "hint": "How many hours lie between the light and the low point, and on which side?",
-      "explanation": "At 10 p.m. the low point is still 6 hours away, so the time on the chart is −6. The shift there is −0.8 hours, and a negative shift means that the clock moved later. A shift of 2 hours needed light only 3 hours before the low point. The shifts of +0.3 and +0.6 come from light 6 and 3 hours after the low point.",
+      "hint": "Compare the low point of temperature at the start and at the end.",
+      "explanation": "The low point came at 5 a.m. at the start and at 6 a.m. after two weeks, so these clocks had moved about 1 hour later. That is a small change for people who now slept in the daytime. In the group with the lamp, the low point moved 6 hours, to 11 a.m. That group also slept for longer, 6.5 hours per day compared with 5.0. Night workers often sleep poorly because their clocks still follow the day.",
       "sources": [
         "os_psy_4_1",
         "wiki_phase_response_curve"
@@ -109,16 +109,16 @@
       "topic": "consciousness",
       "subtopic": "Jet lag and the timing of light",
       "needs_passage": true,
-      "prompt": "After a flight east, a traveler’s body clock has to move 6 hours earlier. Suppose that an hour in front of the lamp each day gave the largest earlier shift in Figure 1 every time. About how many days would the change take?",
+      "prompt": "In Figure 1, how did the largest shift of the clock to a later time compare in size with the largest shift to an earlier time?",
       "options": {
-        "a": "3",
-        "b": "6",
-        "c": "10",
-        "d": "20"
+        "a": "It was about twice as large",
+        "b": "It was more than three times as large",
+        "c": "It was about the same size",
+        "d": "It was about half as large"
       },
-      "key": "c",
-      "hint": "Which points on the chart show a clock that moved earlier?",
-      "explanation": "The largest shift in the earlier direction was 0.6 hours, with light 3 hours after the low point, so 6 hours would take 6 ÷ 0.6 = 10 days. The largest shift of all was 2 hours, which would take 3 days, but it moved the clock later. That helps after a flight west. Light 6 hours after the low point would give only 0.3 hours per day, or 20 days. The light would also have to move earlier each day, along with the low point.",
+      "key": "b",
+      "hint": "Find the lowest and the highest point on the line.",
+      "explanation": "The largest shift to a later time was 2 hours, with light 3 hours before the low point. The largest shift to an earlier time was 0.6 hours, with light 3 hours after it. The first is more than three times as large. By these results, an hour of light would help more after a flight west, when the clock has to move later, than after a flight east.",
       "sources": [
         "os_psy_4_1",
         "wiki_phase_response_curve"
@@ -149,16 +149,16 @@
       "topic": "consciousness",
       "subtopic": "Control groups in sleep research",
       "needs_passage": true,
-      "prompt": "The group with the dim lamp shows what happens without bright light. Allowing for this, how far did bright light 3 hours after the low point move the clock?",
+      "prompt": "Compare the six groups with the bright lamp to the group with the dim lamp. At which times, measured from the low point, did bright light shift the clock by less than 0.2 hours more or less than dim light did?",
       "options": {
-        "a": "0.6 hours earlier",
-        "b": "0.7 hours earlier",
-        "c": "0.5 hours earlier",
-        "d": "1.9 hours later"
+        "a": "9 hours after it, but not before it",
+        "b": "9 hours before and 9 hours after it",
+        "c": "9 hours before it, but not after it",
+        "d": "At none of the six times tested"
       },
       "key": "b",
-      "hint": "Did the clocks in the group with the dim lamp stay exactly where they were?",
-      "explanation": "With the dim lamp, the clock moved by −0.1 hours, or slightly later. With bright light 3 hours after the low point it moved by +0.6. The effect of the bright light is the difference, 0.6 − (−0.1) = 0.7 hours earlier. Reading 0.6 from the chart ignores the drift that happened anyway, and 0.5 subtracts it with the wrong sign. The figure of 1.9 hours later belongs to light 3 hours before the low point.",
+      "hint": "Find the shift with the dim lamp, then look for points close to it.",
+      "explanation": "The dim lamp went with a shift of −0.1 hours. Bright light 9 hours before or 9 hours after the low point gave a shift of 0, which is within 0.2 hours of that. At the other four times the shift was at least 0.4 hours away from it. So an hour of bright light made almost no difference at some times of day. The dim lamp shows how far clocks drift during such a stay without bright light.",
       "sources": [
         "os_psy_2_3"
       ]

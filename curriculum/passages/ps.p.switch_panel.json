@@ -85,18 +85,18 @@
     {
       "id": "ps.p.switch_panel.q5",
       "topic": "language",
-      "subtopic": "Word order and meaning",
+      "subtopic": "Proficiency and memory load",
       "needs_passage": true,
-      "prompt": "Someone who learned the language as an adult hears, “Before you press green, press white.” Going by Table 1, how likely is a wrong response?",
+      "prompt": "Consider reversed steps only. How did the error rate of people who had spoken the language since birth, while they held six digits in mind, compare with the error rate of people who had learned it as adults and held no digits?",
       "options": {
-        "a": "4%",
-        "b": "8%",
-        "c": "12%",
-        "d": "30%"
+        "a": "It was more than twice as high",
+        "b": "It was a little higher",
+        "c": "It was a little lower",
+        "d": "It was less than half as high"
       },
-      "key": "d",
-      "hint": "Which switch has to be pressed first, and which one is named first?",
-      "explanation": "White has to be pressed first, but green is named first, so the steps are heard in reverse. For people who learned the language as adults, errors on such sentences were 30%. The same word, “before,” gave only 8% when the steps were named in the order in which they had to be done. So the word alone doesn’t settle it. The figure of 12% belongs to people who had spoken the language since birth.",
+      "key": "c",
+      "hint": "One figure is in the paragraph on the second session, and the other is in Table 1.",
+      "explanation": "With six digits in mind, people who had spoken the language since birth made errors on 25% of reversed instructions. People who had learned it as adults made errors on 30% in the first session, with nothing else to remember. So a memory load brought the first group most of the way to the second. Without the digits, its rate had been 12%. One possible reason is that understanding a language learned later takes up more working memory, but the study didn’t test this.",
       "sources": [
         "os_psy_7_2"
       ]
@@ -125,16 +125,16 @@
       "topic": "language",
       "subtopic": "Holding a sentence in mind",
       "needs_passage": true,
-      "prompt": "Among people who had spoken the language since birth, holding six digits in mind raised errors on reversed steps above their level in the first session. By how many percentage points did it do so?",
+      "prompt": "In the second session, how did errors on steps that were heard or read in order compare with the first session?",
       "options": {
-        "a": "8",
-        "b": "13",
-        "c": "20",
-        "d": "21"
+        "a": "They stayed the same with the digits, and fell with the screen",
+        "b": "They stayed the same in both of the new tasks",
+        "c": "They rose with the digits, and fell with the screen",
+        "d": "They rose with the digits, and stayed the same with the screen"
       },
       "key": "b",
-      "hint": "The level to compare with is in Table 1, in the same column and for the same form of sentence.",
-      "explanation": "Errors on reversed steps were 12% in the first session and 25% with six digits in mind, a rise of 13 points. The figure of 21 compares reversed steps with steps in order, and 20 compares the two tasks of the second session. The digits had no effect when the steps were in order, and errors nearly vanished when the sentence stayed on a screen. Reordering a sentence seems to need room in working memory, where it has to be held.",
+      "hint": "These were people who had spoken the language since birth, so use their column of Table 1.",
+      "explanation": "Errors on steps in order were 4% in the first session, 4% with six digits in mind and 4% with the sentence on a screen. Reversed steps were different: errors went from 12% to 25% with the digits and to 5% with the screen. A memory load might be expected to harm every kind of sentence. Here it mattered only when people had to hold the sentence while they put its steps in another order.",
       "sources": [
         "os_psy_8_1",
         "wiki_sentence_processing"

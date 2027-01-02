@@ -80,7 +80,7 @@
       "topic": "emotion",
       "subtopic": "Order of bodily changes and feeling",
       "needs_passage": true,
-      "prompt": "Allow for the time that it takes to press a button. In what order did three events begin in group 1 after the drop?",
+      "prompt": "Assume that people pressed the button as long after their fear began as they did after the light came on. On average, in what order did three events begin in group 1 after the drop?",
       "options": {
         "a": "Brow movement, feeling of fear, rise in heart rate",
         "b": "Rise in heart rate, brow movement, feeling of fear",
@@ -89,7 +89,7 @@
       },
       "key": "a",
       "hint": "Put a time next to each event, and correct the one that depended on the thumb.",
-      "explanation": "The brow moved at 0.4 seconds. The button was pressed at 1.0, and pressing takes about 0.3, so fear began at about 0.7. Heart rate began to climb only at about 2 seconds. In the James-Lange theory, bodily changes come first and the emotion follows. A faster heart came too late for that here, but the brow movement did come before the feeling.",
+      "explanation": "The brow moved at 0.4 seconds. The button was pressed at 1.0, and pressing takes about 0.3, so fear is estimated to have begun at about 0.7. Heart rate began to climb only at about 2 seconds. In the James-Lange theory, bodily changes come first and the emotion follows. A faster heart came too late for that here, but the brow movement did come before the feeling.",
       "sources": [
         "os_psy_10_4"
       ]
@@ -99,16 +99,16 @@
       "topic": "emotion",
       "subtopic": "Evidence about arousal and emotion",
       "needs_passage": true,
-      "prompt": "How did the responses of groups 2 and 3 differ from those of group 1?",
+      "prompt": "Consider only the rise in heart rate and the rating of fear, and count a difference of 1 beat per minute as none. How did groups 2 and 3 compare with group 1?",
       "options": {
-        "a": "Group 2 had a smaller rise in heart rate and less fear, and so did group 3",
-        "b": "Group 2 had a smaller rise in heart rate only, and group 3 less fear only",
-        "c": "Group 2 had a smaller rise in heart rate and less fear, and group 3 less fear only",
-        "d": "Group 2 had a smaller rise in heart rate only, and group 3 a smaller rise and less fear"
+        "a": "Group 2 differed in heart rate and fear, and so did group 3",
+        "b": "Group 2 differed in heart rate only, and group 3 in fear only",
+        "c": "Group 2 differed in heart rate and fear, and group 3 in fear only",
+        "d": "Group 2 differed in heart rate only, and group 3 in heart rate and fear"
       },
       "key": "b",
-      "hint": "Compare the last two columns of Table 1, and ignore differences of 1 beat.",
-      "explanation": "In group 2, heart rate rose by only 4, not 22, but fear was 7.0 in both groups. In group 3, heart rate rose by 21, almost as much as in group 1, but fear was 3.4. So heart rate and fear came apart in both directions. What people had been told about the drop, which shapes how they appraise it, mattered more for fear than the speed of the heart. That favors Lazarus’s theory over a simple link between arousal and emotion.",
+      "hint": "Compare the last two columns of Table 1, one group at a time.",
+      "explanation": "In group 2, heart rate rose by only 4, not 22, but fear was 7.0 in both groups. In group 3, heart rate rose by 21, only 1 less than in group 1, but fear was 3.4. So heart rate and fear came apart in both directions. What people had been told about the drop, which shapes how they appraise it, mattered more for fear than the speed of the heart. That favors Lazarus’s theory over a simple link between arousal and emotion.",
       "sources": [
         "os_psy_10_4"
       ]

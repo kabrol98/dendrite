@@ -149,16 +149,16 @@
       "topic": "other_senses",
       "subtopic": "Position sense",
       "needs_passage": true,
-      "prompt": "With closed eyes, which group’s sway changed the least between the firm floor and the foam, and what is the best explanation?",
+      "prompt": "With closed eyes, in which groups was sway more than 1 cm/s higher on the foam than on the firm floor?",
       "options": {
-        "a": "Group Z, which got little help from its feet on either surface",
-        "b": "Group Y, which got little help from its feet on either surface",
-        "c": "Group X, whose balance organs made up for the loss",
-        "d": "Group Y, whose balance organs made up for the loss"
+        "a": "Groups X and Y only",
+        "b": "Groups X and Z only",
+        "c": "Groups Y and Z only",
+        "d": "Groups X, Y and Z"
       },
       "key": "a",
       "hint": "Subtract the two bars with closed eyes in each group.",
-      "explanation": "With closed eyes, sway rose by 0.1 cm/s in group Z (2.7 to 2.8), 1.2 in group X (1.3 to 2.5) and 4.5 in group Y (1.5 to 6.0). Foam spoils the signals from the feet and ankles, so it makes little difference to people who have little feeling there. Group X does have working balance organs, and they helped it, but its sway still nearly doubled.",
+      "explanation": "With closed eyes, the foam raised sway by 1.2 cm/s in group X (1.3 to 2.5) and by 4.5 in group Y (1.5 to 6.0). In group Z it rose by only 0.1 (2.7 to 2.8). Foam spoils the signals from the feet and ankles. It makes little difference to people who get few signals from there in the first place, which fits a loss of feeling in the feet.",
       "sources": [
         "os_anat_14_1"
       ]
@@ -207,7 +207,7 @@
       "topic": "other_senses",
       "subtopic": "Signals from the feet",
       "needs_passage": true,
-      "prompt": "Standing on the foam with closed eyes was hard for group Y. Which single change went with the lowest sway for this group?",
+      "prompt": "Start with group Y on the foam with closed eyes. Which single change from there went with the lowest sway for this group?",
       "options": {
         "a": "Touching the loose rail",
         "b": "Opening the eyes",
