@@ -62,7 +62,7 @@ struct WorkedMistakePage: View {
     var body: some View {
         ScrollViewReader { scroll in
             Page {
-                PageTitle(title: shelf.title, detail: exercise.map { notebook.practice.name(of: $0.mistake.topicID) }).id("top")
+                PageTitle(title: shelf.title, detail: exercise.map { shelf.topic($0.mistake) }).id("top")
                 VStack(alignment: .leading, spacing: 18) {
                     if let exercise { content(exercise, scroll) } else { none }
                 }

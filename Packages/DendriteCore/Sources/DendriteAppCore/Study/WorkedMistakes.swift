@@ -120,6 +120,8 @@ public final class WorkedMistakeShelf {
     public func offer(on topicID: String) -> WorkedMistake? { offer { $0.topicID == topicID } }
     public func offer(onIdea ideaID: String) -> WorkedMistake? { offer { $0.ideaID == ideaID } }
 
+    public func topic(_ mistake: WorkedMistake) -> String { practice.name(of: mistake.topicID) }
+
     public func detail(_ mistake: WorkedMistake) -> String {
         places.contains { $0.id == mistake.id } ? "Continue where you left off" : "Find the step that goes wrong · about 3 min"
     }
