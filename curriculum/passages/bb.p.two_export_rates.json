@@ -12,11 +12,6 @@
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-2-the-cytoplasm-and-cellular-organelles"
     },
     {
-      "id": "os_bio_3_4",
-      "title": "Biology 2e, 3.4 Proteins",
-      "url": "https://openstax.org/books/biology-2e/pages/3-4-proteins"
-    },
-    {
       "id": "os_bio_4_4",
       "title": "Biology 2e, 4.4 The Endomembrane System and Proteins",
       "url": "https://openstax.org/books/biology-2e/pages/4-4-the-endomembrane-system-and-proteins"
@@ -114,20 +109,20 @@
       ]
     },
     {
-      "id": "bb.p.two_export_rates.q2",
+      "id": "bb.p.two_export_rates.q6",
       "topic": "organelles",
       "subtopic": "Secretory pathway",
       "needs_passage": true,
-      "prompt": "Which step in the life of B does compound G most likely speed up?",
+      "prompt": "Of the labeled B that was still inside the cells when compound G was added, about what share left them in the next ten minutes?",
       "options": {
-        "a": "Synthesis of protein by bound ribosomes",
-        "b": "Fusion of vesicles with the plasma membrane",
-        "c": "Movement of vesicles from the ER to the Golgi",
-        "d": "Alteration of sugar chains in the Golgi"
+        "a": "70%",
+        "b": "82%",
+        "c": "85%",
+        "d": "97%"
       },
       "key": "b",
-      "hint": "How far along its route was most of B when G was added?",
-      "explanation": "Most of B was past the Golgi enzymes but still inside when G was added, and within 10 minutes it was outside. G most likely promotes fusion of stored vesicles with the plasma membrane, releasing their contents. Faster synthesis could not matter for labeled B, which was all made before the chase. Nearly all of B had already left the ER and been altered, so speeding up those steps would have changed little.",
+      "hint": "How much B was already in the medium before G was added?",
+      "explanation": "At 120 minutes, 15% of labeled B was in the medium, so 85% was still inside. Ten minutes after G, 85% was in the medium, so 70 points had left. That is 70 of the 85 that were inside, or about 82%. The 70% is a share of all labeled B, and the 85% also counts B that had left before G. The 97% is the share that was past the Golgi enzymes. So G acts on B that is already made and altered, most likely in stored vesicles.",
       "sources": [
         "os_bio_4_4"
       ]
@@ -136,7 +131,7 @@
       "id": "bb.p.two_export_rates.q3",
       "topic": "organelles",
       "subtopic": "Tracking proteins over time",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "Suppose the label had been left in place for the whole 120 minutes. How would the figure for “A resistant to H” at 120 minutes compare with the one in Table 1?",
       "options": {
         "a": "It would be lower, because recently made A would be counted",
@@ -152,22 +147,22 @@
       ]
     },
     {
-      "id": "bb.p.two_export_rates.q4",
+      "id": "bb.p.two_export_rates.q5",
       "topic": "organelles",
-      "subtopic": "Protein quality control",
+      "subtopic": "Secretory pathway",
       "needs_passage": true,
-      "prompt": "Which labeled protein was held at a stage most like that of A after 2 hours at 15 °C?",
+      "prompt": "At which of these times was the largest share of labeled A past the altering enzymes of the Golgi but still inside the cells?",
       "options": {
-        "a": "A after 1 hour at 37 °C",
-        "b": "Normal B ten minutes after G was added",
-        "c": "Normal B after 2 hours at 37 °C",
-        "d": "Mutant B after 2 hours at 37 °C"
+        "a": "20 min",
+        "b": "40 min",
+        "c": "60 min",
+        "d": "120 min"
       },
-      "key": "d",
-      "hint": "What did H show about the sugar chains of A in the cold?",
-      "explanation": "After 2 hours at 15 °C, 4% of A was resistant, so it had not reached the altering enzymes. Mutant B, at 2%, was held short of them too, probably in the ER because it can’t fold properly. Normal B was also held inside the cells, but at a later stage: 97% of it was resistant. A at 1 hour was mostly resistant and secreted.",
+      "key": "a",
+      "hint": "For each time, subtract the share that has already left the cells from the share that has been altered.",
+      "explanation": "A in the medium has already passed through the Golgi, so the share still inside but altered is the resistant share minus the share in the medium. It is 40% at 20 min, 35% at 40 min, 15% at 60 min and 3% at 120 min. The resistant share alone keeps rising and points to 120 min, but by then nearly all of it is outside the cells.",
       "sources": [
-        "os_bio_3_4"
+        "os_bio_4_4"
       ]
     }
   ]

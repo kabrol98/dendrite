@@ -74,20 +74,20 @@
   ],
   "questions": [
     {
-      "id": "bb.p.three_virus_isolates.q1",
+      "id": "bb.p.three_virus_isolates.q7",
       "topic": "viruses",
       "subtopic": "Entry and envelopes",
       "needs_passage": true,
-      "prompt": "Which pair of viruses shows that having an envelope is neither necessary nor sufficient for the weak base to block infection?",
+      "prompt": "Which virus has no envelope and yet seems to need acidic endosomes to infect the cells?",
       "options": {
-        "a": "P and Q",
-        "b": "None of the pairs",
-        "c": "Q and R",
-        "d": "P and R"
+        "a": "P",
+        "b": "Q",
+        "c": "R",
+        "d": "None of the three"
       },
       "key": "a",
-      "hint": "You need one virus with no envelope that the base blocks, and one with an envelope that it does not block.",
-      "explanation": "In Table 1, detergent ruins Q and R but not P, so Q and R have an envelope and P has none. The base blocks P, so an envelope is not necessary for it to work. The base does not block Q, so an envelope is not sufficient either. R has an envelope and is blocked by the base, so it fits the idea that the two go together and can’t count against it.",
+      "hint": "One row of the table tests for an envelope, and another tests the need for acid.",
+      "explanation": "Detergent dissolves lipid membranes, so it ruins viruses with an envelope. P kept 97% of its yield after detergent, so it has none, while Q and R lost nearly everything. The weak base cut P to 2%, so P seems to need acid in endosomes. R needs acid too, but it has an envelope. Q has an envelope and infected cells well with the base present.",
       "sources": [
         "os_bio_21_1",
         "os_bio_21_2"
@@ -132,20 +132,20 @@
       ]
     },
     {
-      "id": "bb.p.three_virus_isolates.q4",
+      "id": "bb.p.three_virus_isolates.q6",
       "topic": "viruses",
       "subtopic": "Viral entry",
       "needs_passage": true,
-      "prompt": "Which step best fits the timing of the base’s effect on R?",
+      "prompt": "During which period after infection did most particles of R get past the step that the weak base blocks?",
       "options": {
-        "a": "Attachment of particles to the cell surface",
-        "b": "Release of new particles from the cell",
-        "c": "Release of the genome from endosomes",
-        "d": "Copying of the genome in the cytoplasm"
+        "a": "In the first 15 minutes",
+        "b": "Between 15 and 60 minutes",
+        "c": "After 5 hours",
+        "d": "Between 60 minutes and 5 hours"
       },
-      "key": "c",
-      "hint": "When did the base stop working, and what had R not yet done by then?",
-      "explanation": "The base raises the pH in endosomes. It still worked at 15 minutes but not at 60, long before new particles appeared at 5 hours. That fits an early step that needs acid, such as escape of the genome from endosomes. Release of new particles comes much later, so the base would still have blocked it at 60 minutes. The timing alone does not show when copying of the genome begins, but copying does not take place in endosomes.",
+      "key": "b",
+      "hint": "If the base no longer has any effect when it is added, what must the virus have done already?",
+      "explanation": "Added at 15 minutes, the base still cut the yield to less than 5%, so most particles had not yet passed the step. Added at 60 minutes, it did nothing, so they had passed it by then. The step therefore falls between these times, which fits release of the genome from endosomes. The 5 hours is when new particles first appear, a much later event.",
       "sources": [
         "os_bio_21_2"
       ]
