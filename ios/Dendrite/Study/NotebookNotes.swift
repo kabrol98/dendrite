@@ -141,7 +141,8 @@ extension NotebookModel {
     /// For the map: what is open, and what she sorted out lately.
     func onMap(_ notes: Notes, _ section: NotebookSection) -> [NotebookNote] {
         let now = study.now()
-        return notes.in(section).open + notes.in(section).sortedOut.filter { note in
+        let open = notes.in(section).open
+        return open.filter { $0.state != .working } + open.filter { $0.state == .working } + notes.in(section).sortedOut.filter { note in
             if case .sortedOut(let at) = note.noticed?.state { return now.days(since: at) <= Self.daysOnMap }
             return note.entry?.sortedOut.map { now.days(since: $0) <= Self.daysOnMap } ?? false
         }

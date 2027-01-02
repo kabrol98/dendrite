@@ -56,6 +56,10 @@ import Testing
         desk.evidence.bank.flags = [:]
         desk.evidence.session(noon(2), hinted: ["q1", "q2"])
         #expect(try desk.guesses() == ["idea:i"], "a hint doesn't clear it either")
+
+        var hinted = self.desk()
+        for id in ["q1", "q2"] { hinted.evidence.bank.uses.append(QuestionUse(sessionID: "s", questionID: id, wasHinted: true, optionID: "b", used: noon(1))) }
+        #expect(try hinted.guesses().isEmpty, "nor is a wrong answer after one a miss")
     }
 
     @Test func aRightAnswerEndsTheGuess() throws {

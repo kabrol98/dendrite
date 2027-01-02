@@ -130,7 +130,11 @@ final class GapModel {
     nonisolated static func bundled(_ library: CardLibrary, _ questions: [BankQuestion]) -> [StudyIdeas] {
         let files = Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: "ideas") ?? []
         return files.sorted { $0.lastPathComponent < $1.lastPathComponent }.compactMap { file in
-            (try? Data(contentsOf: file)).flatMap { try? StudyIdeas(library: library, questions: questions, files: [$0]) }
+            guard var data = try? Data(contentsOf: file) else { return nil }
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-demo"), let demo = DemoIdeas.file(data, questions) { data = demo }
+            #endif
+            return try? StudyIdeas(library: library, questions: questions, files: [data])
         }
     }
 

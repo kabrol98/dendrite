@@ -54,6 +54,7 @@ private struct NotebookMap: View {
     let notebook: NotebookModel
     let notes: NotebookModel.Notes
     private static let most = 12
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -61,7 +62,7 @@ private struct NotebookMap: View {
                 let dots = notebook.onMap(notes, section)
                 if section != .exams || !dots.isEmpty {
                     ViewThatFits(in: .horizontal) {
-                        HStack(spacing: 12) { name(section).frame(width: 190, alignment: .leading); row(dots).fixedSize(); Spacer(minLength: 0) }
+                        if !textSize.isAccessibilitySize { HStack(spacing: 12) { name(section).frame(width: 190, alignment: .leading); row(dots).fixedSize(); Spacer(minLength: 0) } }
                         VStack(alignment: .leading, spacing: 4) { name(section); row(dots) }
                     }
                     .accessibilityElement(children: .ignore).accessibilityLabel(Self.spoken(section, dots))
