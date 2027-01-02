@@ -9,7 +9,7 @@ Ship clean, verifiable Dendrite builds to TestFlight or a physical iPad without 
 
 1. **Confirm release target and approvals:**
    - **Staging (owner's iPad / internal owner group):** Safe to ship once automated tests, Release archive sanity checks, and code review pass.
-   - **Student prod (Deeya's iPad / student TestFlight group):** Block on bugs, regressions, data-loss risks, or unfinished features that need staging verification first. Uploads, tester invitations, and student-device installs each require explicit owner approval (see [AGENTS.md](../../../AGENTS.md)).
+   - **Student prod (the student's iPad / TestFlight group):** Block on bugs, regressions, data-loss risks, or unfinished features that need staging verification first. Uploads, tester invitations, and student-device installs each require explicit owner approval (see [AGENTS.md](../../../AGENTS.md)).
    - Ship one cohesive train unless the user explicitly asks for multiple separate prototype builds.
 2. **Verify version, build number, and release notes:**
    - Bump `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` cleanly in `ios/Dendrite.xcodeproj/project.pbxproj`.
@@ -36,4 +36,4 @@ Ship clean, verifiable Dendrite builds to TestFlight or a physical iPad without 
 Report back to the owner with:
 - Exact version, build number, git commit SHA, and upload destination (TestFlight / physical iPad).
 - What was verified (macOS tests, simulator tests, upgrade/restore rehearsal) vs untested (physical iPad, Apple Pencil, real ChatGPT, VoiceOver).
-- A short UI/UX verification checklist for Karan's staging test, plus any known bugs that should hold student rollout.
+- A short UI/UX verification checklist for the owner's staging test, plus any known bugs that should hold student rollout.

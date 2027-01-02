@@ -10,7 +10,7 @@ Audit of the first 48-hour commander thread showed high throughput (41 PRs, 317 
 - **Commander delegates:** any multi-file code edit, any simulator UI walkthrough (`agent-device`), any content batch authoring/revising/proofreading, any full `ios/test.sh` debug loop, and any non-trivial merge conflict resolution (send back to the feature's worktree subagent to rebase onto `origin/main` and pass tests).
 - **Direct commander edits allowed only for:** trivial 1–3 line fixes (e.g., a doc typo, PR description fix, or one-line config tweak).
 
-## 2. Working with the Owner (Karan)
+## 2. Working with the Owner
 
 - **Don't block the commander on brainstorming or UI exploration:** Offload roadmap realignments, milestone recaps, and ambiguous feature scoping to a separate planning thread (see `.agents/skills/planning-offload`). For UI/IA changes, spawn a dedicated design agent using the global `design-options` skill to produce 2–3 clickable mockups. Straightforward `<feature request>`s can be delegated straight to a worktree subagent.
 - **Plan ambitiously for unattended runs:** Agents have repeatedly underestimated overnight throughput (shipping week-scale estimates in one evening). Size overnight/multi-hour backlogs ambitiously with clear priority order and clean cut-lines.
