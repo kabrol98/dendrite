@@ -182,7 +182,7 @@ struct TeachPage: View {
             let rows = result.rows(standing)
             if !rows.isEmpty {
                 VStack(alignment: .leading, spacing: 14) {
-                    Text(result.hasExplained ? title(standing) : "The points").font(.display(25)).accessibilityAddTraits(.isHeader)
+                    if result.hasExplained { Text(title(standing)).font(.display(25)).accessibilityAddTraits(.isHeader) }
                     ForEach(rows) { row in point(row) }
                 }
             }
