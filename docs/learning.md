@@ -50,11 +50,11 @@ One weak topic at a time: find the mix-up, fix it, then answer new questions wit
 - A new question she gets right comes back once after a week, to check that it stuck. This is on top of the topic's two checks.
 - The label moves only by [the usual rules](#working-out-a-label-by-hand). Talking with the tutor never changes it.
 
-**Saved** at every step, as the setting `gaps.open`, so it continues after a relaunch or a restored backup. After an update, what she goes over alone has the new words of an equation or pathway, at the same place. A conversation with the tutor stays as it was until the next request, which [starts over](tutor.md#working-on-a-gap) if the words changed. Only one can be open, and none can start or ask questions while a study session is open. During a timed section it waits: nothing starts or is sent, and what she had just asked goes out when she is back on its page. If a study session is waiting for an answer to something she is going over, the page says to finish that session first instead of showing the answer.
+**Saved** at every step, as the setting `gaps.open`, so it continues after a relaunch or a restored backup. After an update, what she goes over alone has the new words of an equation or pathway, at the same place. A conversation with the tutor stays as it was until the next request, which [has the words of then](tutor.md#working-on-a-gap). Only one can be open, and none can start or ask questions while a study session is open. During a timed section it waits: nothing starts or is sent, and what she had just asked goes out when she is back on its page. If a study session is waiting for an answer to something she is going over, the page says to finish that session first instead of showing the answer.
 
 ## What the tutor remembers
 
-**What I remember** on the Tutor page is a notebook of mix-ups, open ones first. The rules are `MixUpNotebook` in DendriteCore, which knows no screens. No model reads or writes it: the app copies a sentence in only after she agreed to it.
+**What I remember** on the Tutor page is a notebook of mix-ups, open ones first. The rules are `MixUpNotebook` in DendriteCore, which knows no screens. No model writes it: the app copies a sentence in only after she agreed to it. If she lets it, the tutor is [told what is in it](tutor.md#what-the-tutor-is-told-about-her).
 
 **Where notes come from.**
 
@@ -81,7 +81,7 @@ The same counts in a study session, a timed section that has ended or the new qu
 
 ## Guided lessons
 
-Every topic but Functional groups has one, on its pages in Tutor and Recall. It has a few steps that each teach one idea and ask about it, then two or three questions on her own. Everything in it is on the iPad and works offline and signed out. Taking one sends nothing, and the notes an ordinary tutor chat gets leave its answers out. If she later works on a gap with the tutor, the last questions she missed are shared like any other missed question, with her answer and the right one, and only after [Share and start](tutor.md#working-on-a-gap).
+Every topic but Functional groups has one, on its pages in Tutor and Recall. It has a few steps that each teach one idea and ask about it, then two or three questions on her own. Everything in it is on the iPad and works offline and signed out. Taking one sends nothing, and the notes an ordinary tutor chat gets leave its answers out. If she later works on a gap with the tutor, the last questions she missed are shared like any other missed question, with her answer and the right one, and only once she has agreed to [what the tutor gets](tutor.md#what-the-tutor-is-told-about-her).
 
 - **A step** goes on only after a right answer or **Show answer**, which appears after the first wrong one. A wrong choice is crossed out and she can pick again. **Back** shows earlier steps as she left them.
 - **On her own** there is no hint or answer before her first answer, and no way back to the steps. Only that first answer [counts](#which-answers-count).
