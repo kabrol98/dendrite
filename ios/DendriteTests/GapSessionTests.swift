@@ -144,7 +144,7 @@ import UIKit
     /// The page before a start shares nothing by key either.
     @Test func theStartPageHasNoKeysOfItsOwn() async throws {
         let all = try await weak(), navigation = Navigation(), keys = Keys(), window = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first.map(UIWindow.init))
-        all.models.tour.finish()
+        all.models.finishTours()
         navigation.openGapStart("enzymes")
         window.rootViewController = UIHostingController(rootView: RootView(study: all.study, account: Harness().app(), navigation: navigation, models: all.models).environment(\.keys, keys))
         window.makeKeyAndVisible()

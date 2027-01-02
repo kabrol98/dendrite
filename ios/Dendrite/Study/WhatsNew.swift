@@ -105,7 +105,8 @@ final class WhatsNewModel {
     }
 
     /// The notebook's tour, for someone who knew the app before it. Everything else she hasn't seen is its last step.
-    var tourOfUpdate: Tour? { isOffered && !isForNew ? .notebook(unseen) : nil }
+    /// That can include what the app came with, if she never opened it.
+    var tourOfUpdate: Tour? { isOffered && record?.installed.contains(WhatsNew.tutorMemory.id) == false ? .notebook(unseen) : nil }
 
     /// If it can't be saved, she only sees the card again next time, so nothing is reported.
     private func save(_ change: (inout WhatsNewRecord) -> Void) {

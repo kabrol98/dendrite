@@ -155,6 +155,16 @@ import UIKit
         }
     }
 
+    /// She installed the version before, and never opened the card with what it came with.
+    @Test func whoeverLeftTheCardAloneStillGetsIt() throws {
+        let before = WhatsNew.released.dropLast(2)
+        try launch(Array(before)).tour.finish()
+        let models = try launch(WhatsNew.released)
+        #expect(models.whatsNew.isForNew && shown(models) == ["notebook", "tutor", "share", "more"])
+        for _ in 0..<3 { models.tour.next() }
+        #expect(Set(models.tour.step.features.map(\.id)).isSuperset(of: ["score-reports", "week", "passages"]))
+    }
+
     /// Looking at the notebook from the first step leads back to it.
     @Test func lookingAroundFromTheUpdatesTourLeadsBack() throws {
         _ = try use()

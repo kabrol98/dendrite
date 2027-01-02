@@ -75,17 +75,26 @@ import Testing
         for right in [0, 4, 13] { #expect(try read { $0.subjects[3].right = right; $0.isGray = true }.rows[.subject(.organicChemistry)] == row(nil, 13), "\(right) in gray") }
     }
 
-    /// With the arrows beside the subjects open, so each one's topics are listed below it.
+    /// With the arrows beside the subjects open, so each one's topics are listed below it. Some are called like a subject.
     @Test func openTopicsChangeNothingAboutTheirSubjects() throws {
-        func open(_ topics: [ReportFixture.Row]) -> (inout ReportFixture) -> Void {
-            { report in report.subjects = report.subjects.flatMap { [$0] + ($0.label == "Biology" ? topics : [.init(label: "A Topic of \($0.label)", total: 9, right: 4)]) } }
+        func read(inset: Double) throws -> ReportReading {
+            try self.read { report in
+                report.subjects = report.subjects.flatMap { subject -> [ReportFixture.Row] in
+                    let topics: [ReportFixture.Row] = switch subject.label {
+                    case "Biology": [.init(label: "Cell Biology", total: 12, right: 3), .init(label: "Biochemistry", total: 7, right: 2)]
+                    case "Psychology and Sociology": [.init(label: "Psychology", total: 7, right: 2), .init(label: "Sociology", total: 9, right: 9)]
+                    default: [.init(label: "A Topic of \(subject.label)", total: 9, right: 4)]
+                    }
+                    return [subject] + topics.map { var row = $0; row.inset = inset; return row }
+                }
+            }
         }
-        let closed = try read(), plain = try read(open([.init(label: "Cell Biology", total: 12, right: 3), .init(label: "Genetics", total: 8, right: 8)]))
-        #expect(plain.rows == closed.rows && plain.check.problems.isEmpty && plain.conflicting.isEmpty)
-        // A topic that is called like a subject.
-        let twice = try read(open([.init(label: "Biochemistry", total: 7, right: 2)]))
-        #expect(twice.rows[.subject(.biochemistry)] == row(nil, nil) && twice.conflicting == [.subject(.biochemistry)])
-        for (part, row) in closed.rows where part != .subject(.biochemistry) { #expect(twice.rows[part] == row, "\(part)") }
+        let closed = try self.read(), open = try read(inset: 12)
+        #expect(open.rows == closed.rows && open.check.problems.isEmpty && open.conflicting.isEmpty)
+        // Not further in, so nothing tells the two rows apart.
+        let flat = try read(inset: 0)
+        #expect(flat.rows[.subject(.biochemistry)] == row(nil, nil) && flat.conflicting == [.subject(.biochemistry)])
+        #expect(flat.rows.filter { $0.key != .subject(.biochemistry) } == closed.rows.filter { $0.key != .subject(.biochemistry) })
     }
 
     @Test func aRowThatIsThereTwiceOnceWithoutItsNumberStaysEmpty() throws {

@@ -33,7 +33,7 @@ import UIKit
         let account = Harness().app()
         let models = ScreenModels(study: study, account: account)
         models.practice = PracticeModel(study: study, uptime: { [clock] in clock.uptime })
-        models.tour.finish()
+        models.finishTours()
         window.rootViewController = UIHostingController(
             rootView: Host(phase: phase, root: RootView(study: study, account: account, navigation: navigation, models: models)))
         window.makeKeyAndVisible()

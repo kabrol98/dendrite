@@ -196,6 +196,12 @@ public struct ReportReading: Hashable, Sendable {
 
     /// A row with its number of questions in brackets, then the share that is right.
     private mutating func readRows(_ lines: [[Line]]) {
+        // With a subject's arrow open, its topics are listed below it, further in. One can be called like a subject.
+        let subjects = lines.joined().compactMap { line in Self.row(line.text).flatMap { $0.part.isSubject ? (part: $0.part, x: line.words[0].x) : nil } }
+        let left = subjects.map(\.x).min() ?? 0, hasBoth = subjects.contains { $0.part == .psychSoc && $0.x < left + 2 }
+        func isTopic(_ part: ReportPart, _ line: Line) -> Bool {
+            part.isSubject && (line.words[0].x >= left + 2 || hasBoth && [.subject(.psychology), .subject(.sociology)].contains(part))
+        }
         for line in lines.joined() {
             let text = line.text
             for match in text.matches(of: /(Pseudo-discrete|Discrete|passage information only|only|outside information) \((\d{1,3})\)/) {
@@ -203,7 +209,7 @@ public struct ReportReading: Hashable, Sendable {
                 // The number right is drawn as a picture, so there is no text to read.
                 add(Row(total: Int(match.2)), to: .passage(part))
             }
-            guard let match = text.firstMatch(of: /^(.+?) \((\d{1,3})\)(.*)$/), let part = Self.part(String(match.1)), let total = Int(match.2), total > 0 else { continue }
+            guard let (part, total) = Self.row(text), !isTopic(part, line) else { continue }
             let percents = line.words.compactMap { word in ReportWord.percent(word.text).map { (value: $0, word: word) } }, sum = percents.reduce(0) { $0 + $1.value }
             var right: Int?
             switch part {
@@ -221,6 +227,12 @@ public struct ReportReading: Hashable, Sendable {
             }
             add(Row(right: right, total: total), to: part)
         }
+    }
+
+    /// What a row is about, and its number of questions.
+    private static func row(_ text: String) -> (part: ReportPart, total: Int)? {
+        guard let match = text.firstMatch(of: /^(.+?) \((\d{1,3})\)(.*)$/), let part = part(String(match.1)), let total = Int(match.2), total > 0 else { return nil }
+        return (part, total)
     }
 
     private static func part(_ label: String) -> ReportPart? {
@@ -270,6 +282,11 @@ public struct ReportReading: Hashable, Sendable {
             }
         }
     }
+}
+
+private extension ReportPart {
+    /// Listed by subject.
+    var isSubject: Bool { switch self { case .subject, .psychSoc, .carsSubject: true; default: false } }
 }
 
 /// Whether the numbers of a report agree with each other. Each group is compared only once all of it is there.

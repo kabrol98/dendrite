@@ -5,7 +5,11 @@ import Foundation
 /// Draws a made-up score report in the layout of a course's PDF: numbers in charts, text cut off at the right edge, and pieces
 /// in any order. Every number is invented. The app's tests use this file too.
 struct ReportFixture {
-    struct Row { var label: String, total: Int, right: Int, open = 0 }
+    struct Row {
+        var label: String, total: Int, right: Int, open = 0
+        /// Further in, as a topic below its subject.
+        var inset = 0.0
+    }
     var name = "Trial 3", taken = "12/6/26", ago = 27, printed = "1/2/27, 8:15 PM"
     var total: Int? = 496
     /// By the first words of the section's name.
@@ -45,7 +49,7 @@ struct ReportFixture {
 
     private func bar(_ row: Row, x: Double, y: Double, from left: Double, width: Double) -> [Piece] {
         let share = Double(row.right) / Double(row.total)
-        var pieces = [Piece(text: "\(row.label) (\(row.total))", x: x, y: y, size: 9)]
+        var pieces = [Piece(text: "\(row.label) (\(row.total))", x: x + row.inset, y: y, size: 9)]
         let open = Double(row.open) / Double(row.total)
         for (number, start, part, color) in [
             (row.right, 0, share, CGColor(srgbRed: 0.44, green: 0.86, blue: 0.58, alpha: 1)), (row.open, share, open, CGColor(srgbRed: 0.95, green: 0.8, blue: 0.4, alpha: 1)),

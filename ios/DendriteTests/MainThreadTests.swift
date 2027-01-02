@@ -99,7 +99,7 @@ import UIKit
         var start = cpu
         let study = try study(), account = Harness().app(), models = ScreenModels(study: study, account: account), navigation = Navigation()
         study.setExamDay(study.now().localDay.adding(days: 80))
-        models.tour.finish()
+        models.finishTours()
         let window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
         window.rootViewController = UIHostingController(rootView: RootView(study: study, account: account, navigation: navigation, models: models))
         window.makeKeyAndVisible()
