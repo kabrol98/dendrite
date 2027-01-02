@@ -140,6 +140,11 @@ import UIKit
         #expect(!scores.save() && scores.questions == ["The total and the other three would leave 148 for Psych/Soc, which isn’t a possible score."])
         scores.draft[.total] = "496"
         #expect(scores.save(), "it asks only while there is something")
+
+        // Two changes that even out in every sum still don't fit the passages.
+        let even = ReportImport(try self.plan("even"), try reading())
+        (even.draft[.right(.section(.chemPhys))], even.draft[.right(.section(.bioBiochem))]) = ("21", "35")
+        #expect(even.draft.check.problems.isEmpty && !even.save() && even.questions.count == 2)
     }
 
     @Test func scoresSheTypedAndDidNotSaveAreKeptOrAskedAbout() throws {

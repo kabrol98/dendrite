@@ -122,6 +122,25 @@ private let wording = "You counted the ten as the first step."
         #expect(notebook.entries.map(\.sentence) == ["Note x."])
     }
 
+    @Test func theSameIdeaUnderAnotherNameIsNoMove() throws {
+        var notebook = notebook(idea: "t.add"), desk = desk()
+        desk.ideas = ["q1": "t.add", "q2": "t.add"]
+        desk.answer("q2", right: true, noon(4))
+        desk.update(&notebook, noon(4))
+        #expect(notebook.entry("n")?.state == .sortedOut)
+        notebook.correct("n", to: wording, on: .init(topicID: "t", subtopic: "Adding numbers", ideaID: "t.add"), at: noon(5))
+        #expect(notebook.entry("n")?.state == .sortedOut && notebook.entry("n")?.tries.count == 1)
+    }
+
+    @Test func takingAYesBackNeverOpensMoreThanFit() throws {
+        var notebook = notebook()
+        notebook.correct("n", to: "I start one too late.", on: .init(topicID: "t", subtopic: "Adding"), at: noon(1, 1))
+        for number in 1...MixUpNotebook.mostOpen { add(&notebook, "new\(number)", noon(2)) }
+        #expect(notebook.entry("n")?.state == .setAside)
+        notebook.takeBack(in: "gaps.1")
+        #expect(notebook.entries(.open).count == MixUpNotebook.mostOpen && notebook.entry("n")?.sentence == "I start one too late." && notebook.entry("n")?.state == .setAside)
+    }
+
     @Test func movingANoteClearsItsAnswersAndNewWordingDoesNot() throws {
         var sorted = notebook(idea: "t.carry"), desk = desk()
         desk.ideas = ["q2": "t.carry", "q3": "t.round"]

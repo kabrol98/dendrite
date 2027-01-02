@@ -26,6 +26,8 @@ struct ReportFixture {
     var difficulty = [Row(label: "Lowest", total: 19, right: 14), Row(label: "Low", total: 43, right: 25), Row(label: "Medium", total: 85, right: 43), Row(label: "High", total: 72, right: 29), Row(label: "Highest", total: 11, right: 4)]
     /// Whether the bars behind the shares have their colors.
     var hasColors = true
+    /// Printed in shades of gray.
+    var isGray = false
     /// Rows that are there again, below the subjects.
     var again: [Row] = []
     /// Cuts the page off here.
@@ -49,7 +51,7 @@ struct ReportFixture {
             (row.right, 0, share, CGColor(srgbRed: 0.44, green: 0.86, blue: 0.58, alpha: 1)), (row.open, share, open, CGColor(srgbRed: 0.95, green: 0.8, blue: 0.4, alpha: 1)),
             (row.total - row.right - row.open, share + open, 1 - share - open, CGColor(srgbRed: 0.91, green: 0.44, blue: 0.44, alpha: 1)),
         ] where number > 0 {
-            pieces.append(Piece(text: Self.percent(number, of: row.total), x: left + width * (start + part / 2), y: y + 0.5, size: 8, isCentered: true, bar: hasColors ? (left + width * start, width * part, color) : nil))
+            pieces.append(Piece(text: Self.percent(number, of: row.total), x: left + width * (start + part / 2), y: y + 0.5, size: 8, isCentered: true, bar: hasColors ? (left + width * start, width * part, isGray ? CGColor(srgbRed: 0.7, green: 0.7, blue: 0.7, alpha: 1) : color) : nil))
         }
         return pieces
     }

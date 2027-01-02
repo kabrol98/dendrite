@@ -44,7 +44,7 @@ public struct ReportReading: Hashable, Sendable {
     public var flagged: ExamReport.Flagged?
     /// In the file more than once with different numbers, so it is left empty.
     public var conflicting: Set<ReportPart> = []
-    /// What the passages of a section add up to, where that isn't the section's own number.
+    /// What the passages of a section add up to.
     public var passageSums: [ExamSection: ExamResult.Count] = [:]
     /// Read, but something about it doesn't fit, besides what `check` finds. She should compare it with her report.
     public var uncertain: Set<Field> = []
@@ -178,9 +178,9 @@ public struct ReportReading: Hashable, Sendable {
                 sums[open, default: (0, 0)].total += total
             }
         }
-        for (section, sum) in sums where !conflicting.contains(.section(section)) && (rows[.section(section)]?.right != sum.right || rows[.section(section)]?.total != sum.total) {
-            uncertain.insert(.row(.section(section)))
+        for (section, sum) in sums where !conflicting.contains(.section(section)) {
             passageSums[section] = .init(right: sum.right, total: sum.total)
+            if rows[.section(section)]?.right != sum.right || rows[.section(section)]?.total != sum.total { uncertain.insert(.row(.section(section))) }
         }
     }
 

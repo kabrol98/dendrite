@@ -40,6 +40,12 @@ public struct MixUpNotebook: Codable, Hashable, Sendable {
         /// The family of questions and cards, as in `StudyIdeas`.
         public var ideaID: String?
         public init(topicID: String, subtopic: String? = nil, ideaID: String? = nil) { (self.topicID, self.subtopic, self.ideaID) = (topicID, subtopic, ideaID) }
+        /// Whether both are about the same thing, also if a subtopic goes by another name for the same idea.
+        func isSame(as other: Point) -> Bool {
+            guard topicID == other.topicID else { return false }
+            if let ideaID, let id = other.ideaID { return ideaID == id }
+            return subtopic == other.subtopic
+        }
     }
 
     public struct Entry: Codable, Hashable, Identifiable, Sendable {
@@ -133,7 +139,10 @@ public struct MixUpNotebook: Codable, Hashable, Sendable {
         guard let yes, yes.sessionID == sessionID else { return }
         self.yes = nil
         guard let index = entries.firstIndex(where: { $0.id == yes.entryID }) else { return }
-        if let before = yes.before { entries[index] = before } else { entries.remove(at: index) }
+        guard let before = yes.before else { entries.remove(at: index); return }
+        entries[index] = before
+        // Others may have taken its place since.
+        makeRoom(for: "")
     }
 
     /// What she confirmed in a session, if it is still there.
@@ -145,8 +154,8 @@ public struct MixUpNotebook: Codable, Hashable, Sendable {
         let old = entries[index]
         func change(_ entry: inout Entry) {
             if old.sentence != sentence { (entry.sentence, entry.author) = (sentence, .student) }
-            guard old.point != point else { return }
             entry.point = point
+            guard !old.point.isSame(as: point) else { return }
             guard entry.state == .sortedOut || !entry.tries.isEmpty else { return }
             (entry.tries, entry.opened, entry.sortedOut) = ([], now, nil)
             if entry.state == .sortedOut { entry.state = .open }

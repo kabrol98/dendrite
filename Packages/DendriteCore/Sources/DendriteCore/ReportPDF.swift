@@ -83,10 +83,11 @@ private struct PageColors {
         self.context = context
     }
 
-    /// Looks just left and right of the number. `nil` if that is no clear color, or two different ones.
+    /// Looks just left and right of the number. `nil` if either side is no clear color, as when the bar is narrower than the number, or
+    /// if they differ.
     func bar(behind place: CGRect) -> ReportWord.Bar? {
-        let found = Set([place.minX - 2, place.maxX + 2].compactMap { bar(CGPoint(x: $0, y: place.midY)) })
-        return found.count == 1 ? found.first : nil
+        let left = bar(CGPoint(x: place.minX - 2, y: place.midY)), right = bar(CGPoint(x: place.maxX + 2, y: place.midY))
+        return left == right ? left : nil
     }
 
     private func bar(_ point: CGPoint) -> ReportWord.Bar? {
@@ -95,7 +96,7 @@ private struct PageColors {
         let pixel = data.assumingMemoryBound(to: UInt8.self) + y * context.bytesPerRow + x * 4
         let (red, green, blue) = (Int(pixel[0]), Int(pixel[1]), Int(pixel[2]))
         if green > red + 30, green > blue + 30 { return .right }
-        // Red, yellow or gray. White is no bar.
-        return min(red, green, blue) < 225 ? .other : nil
+        // Red or yellow. White is no bar, and a gray one could be anything once a report is printed without colors.
+        return max(red, green, blue) - min(red, green, blue) > 30 ? .other : nil
     }
 }

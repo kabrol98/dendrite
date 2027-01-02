@@ -43,7 +43,7 @@ import Testing
         let areas = try read { $0.areas[4].1 -= 1 }
         #expect(areas.check.doubtful.contains(.row(.area(5))) && !areas.check.doubtful.contains(.row(.difficulty(.low))) && areas.rows[.area(5)] == row(12, 34), "shown as read")
         let passages = try read { $0.passageRight["CARS"] = 30 }
-        #expect(passages.uncertain == [.row(.section(.cars))] && passages.passageSums == [.cars: .init(right: 30, total: 53)])
+        #expect(passages.uncertain == [.row(.section(.cars))] && passages.passageSums[.cars] == .init(right: 30, total: 53) && passages.passageSums[.chemPhys] == .init(right: 22, total: 59))
         let scores = try read { $0.scores.append(("Psychological, Social", "Foundations", 119)); $0.edge = 800 }
         #expect(scores.check.problems == [.total(sections: 491, total: 496)] && scores.check.doubtful.contains(.total))
     }
@@ -66,6 +66,13 @@ import Testing
         #expect(try !organic(0).isMarked && !organic(13).isMarked)
         // Printed without colors, nobody can tell one left open from one right.
         for (right, open) in [(0, 0), (13, 0), (0, 13), (0, 1), (4, 0)] { #expect(try organic(right, open: open, hasColors: false).row == row(nil, 13), "\(right) right, \(open) open") }
+    }
+
+    @Test func aBarWithoutAClearColorLeavesTheNumberEmpty() throws {
+        // Narrower than the number printed on it.
+        #expect(try read { $0.subjects[0].right = 1 }.rows[.subject(.biology)] == row(nil, 40))
+        #expect(try read { $0.subjects[0].right = 8 }.rows[.subject(.biology)] == row(8, 40))
+        for right in [0, 4, 13] { #expect(try read { $0.subjects[3].right = right; $0.isGray = true }.rows[.subject(.organicChemistry)] == row(nil, 13), "\(right) in gray") }
     }
 
     @Test func aRowThatIsThereTwiceWithOtherNumbersStaysEmpty() throws {
