@@ -76,6 +76,28 @@ import UIKit
         #expect(widest(window) <= size.width && exercise.isOver)
     }
 
+    /// From the tour or What's new, on a page where it is further down than the screen shows.
+    @Test(arguments: [CGSize(width: 820, height: 1180), CGSize(width: 1180, height: 820)], [DynamicTypeSize.large, .accessibility5])
+    func itsButtonIsInViewFromWhatsNew(_ size: CGSize, _ type: DynamicTypeSize) async throws {
+        typealias Switch = @convention(c) (Bool) -> Void
+        if let library = dlopen("/usr/lib/libAccessibility.dylib", RTLD_NOW), let symbol = dlsym(library, "_AXSSetAutomationEnabled") { unsafeBitCast(symbol, to: Switch.self)(true) }
+        let app = try await launch(), navigation = Navigation(), window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
+        defer { window.isHidden = true }
+        app.models.finishTours()
+        window.rootViewController = UIHostingController(rootView: RootView(study: app.study, account: Harness().app(), navigation: navigation, models: app.models).dynamicTypeSize(type))
+        window.frame = CGRect(origin: .zero, size: size)
+        window.makeKeyAndVisible()
+        window.layoutIfNeeded()
+        navigation.open(.workedMistake, app.models.practice) { app.models.topicWithMistake }
+        #expect(navigation.screen == .tutorTopic("enzymes"))
+        for _ in 0..<100 where navigation.wantsMistake { try await Task.sleep(for: .milliseconds(50)) }
+        #expect(!navigation.wantsMistake)
+        for _ in 0..<5 { window.layoutIfNeeded(); try await Task.sleep(for: .milliseconds(50)) }
+        func scrolls(_ view: UIView) -> [UIScrollView] { ((view as? UIScrollView).map { [$0] } ?? []) + view.subviews.flatMap(scrolls) }
+        let page = try #require(scrolls(window).first { $0.bounds.width > size.width * 0.9 }), button = try #require(controls(in: window).first { $0.isButton && $0.label.hasPrefix(app.shelf.title) })
+        #expect(page.convert(page.bounds, to: window).insetBy(dx: -1, dy: -1).contains(button.frame), "\(button.frame)")
+    }
+
     private struct Control { let (label, frame, isButton): (String, CGRect, Bool) }
 
     /// What VoiceOver reaches on the page, which is given the height it needs.
@@ -88,6 +110,10 @@ import UIKit
         window.rootViewController = UIHostingController(rootView: WorkedMistakePage(gaps: app.models.gaps, mistakeID: id).environment(Navigation()).environment(Connectivity()).dynamicTypeSize(.accessibility5))
         window.makeKeyAndVisible()
         for _ in 0..<6 { window.layoutIfNeeded(); RunLoop.main.run(until: .now + 0.05) }
+        return controls(in: window)
+    }
+
+    private func controls(in window: UIWindow) -> [Control] {
         var (found, seen): ([Control], Set<ObjectIdentifier>) = ([], [])
         func visit(_ object: NSObject, _ depth: Int) {
             guard depth < 80, seen.insert(ObjectIdentifier(object)).inserted else { return }

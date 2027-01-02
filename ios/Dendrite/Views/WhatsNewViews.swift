@@ -36,13 +36,14 @@ struct WhatsNewList: View {
     @State var title = "What’s new"
     let model: WhatsNewModel
     let sessions: PracticeModel
+    let mistakeTopic: () -> String?
     let navigation: Navigation
 
     var body: some View {
         ScrollView {
             RowStack(items: items.filter { $0.place != .practice || sessions.hasQuestions }) { item in
                 if let place = item.place {
-                    LinkRow(title: item.title(navigation.notebookTitle), detail: item.text, icon: item.icon, color: .sage) { navigation.open(place, sessions) }
+                    LinkRow(title: item.title(navigation.notebookTitle), detail: item.text, icon: item.icon, color: .sage) { navigation.open(place, sessions, mistakeTopic: mistakeTopic) }
                 } else {
                     FeatureNote(feature: item)
                 }

@@ -17,7 +17,7 @@ extension Preferences {
 
 extension WhatsNew {
     public static let workedMistakes = WhatsNew(id: "worked-mistakes", items: [
-        TourFeature(id: "worked-mistakes", title: "Fix Pip’s mistake", text: "Find the step where a made-up student’s answer goes wrong, then try a question of your own. It’s on some topics in Tutor and some notes in your notebook.", icon: "wrench.and.screwdriver", place: .tab(.tutor)),
+        TourFeature(id: "worked-mistakes", title: "Fix Pip’s mistake", text: "Find the step where a made-up student’s answer goes wrong, then try a question of your own. It’s on some topics in Tutor and some notes in your notebook.", icon: "wrench.and.screwdriver", place: .workedMistake),
     ])
 }
 
@@ -119,6 +119,13 @@ public final class WorkedMistakeShelf {
     /// The one she left, or else the first she hasn't had. `nil` if there is none, and then no button shows.
     public func offer(on topicID: String) -> WorkedMistake? { offer { $0.topicID == topicID } }
     public func offer(onIdea ideaID: String) -> WorkedMistake? { offer { $0.ideaID == ideaID } }
+
+    /// The one she left last, or else one on the first of these topics that has any, or else the first of all.
+    public func offer(preferring topicIDs: [String]) -> WorkedMistake? {
+        let fresh = fresh, ids = Set(fresh.map(\.id))
+        if let left = places.first(where: { ids.contains($0.id) }) { return fresh.first { $0.id == left.id } }
+        return topicIDs.lazy.compactMap { id in fresh.first { $0.topicID == id } }.first ?? fresh.first
+    }
 
     public func topic(_ mistake: WorkedMistake) -> String { practice.name(of: mistake.topicID) }
 

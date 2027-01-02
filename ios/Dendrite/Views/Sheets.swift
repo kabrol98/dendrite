@@ -186,10 +186,13 @@ struct TutorNameField: View {
 
 struct TeachingStylePicker: View {
     let study: StudyModel
+    @Environment(\.dynamicTypeSize) private var type
     var body: some View {
         Picker("Teaching style", selection: Binding(get: { study.preferences.style }, set: { style in study.update { $0.style = style } })) {
             ForEach(TeachingStyle.allCases) { Text($0.title).tag($0) }
         }
+        // The system's button keeps its old width when the text size changes, and breaks the words. A new one doesn't.
+        .id(type)
     }
 }
 

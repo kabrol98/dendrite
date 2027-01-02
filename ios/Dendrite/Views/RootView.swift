@@ -39,7 +39,7 @@ struct RootView: View {
             } else if isLocked {
                 UnreadPage()
             } else if tour.isShowing {
-                TourView(tour: tour, study: study, account: account, exams: exams, sessions: practice, backup: models.backup)
+                TourView(tour: tour, study: study, account: account, exams: exams, sessions: practice, mistakeTopic: { models.topicWithMistake }, backup: models.backup)
             } else {
                 if tour.isAside { TourBar(tour: tour) }
                 pages
@@ -83,9 +83,9 @@ struct RootView: View {
             Group {
                 switch sheet {
                 case .log: LogLessonSheet(study: study)
-                case .profile: ProfileSheet(study: study, account: account, topUps: topUps, tour: tour, news: WhatsNewList(items: models.whatsNew.all, model: models.whatsNew, sessions: practice, navigation: navigation), share: models.share, gaps: models.gaps)
+                case .profile: ProfileSheet(study: study, account: account, topUps: topUps, tour: tour, news: WhatsNewList(items: models.whatsNew.all, model: models.whatsNew, sessions: practice, mistakeTopic: { models.topicWithMistake }, navigation: navigation), share: models.share, gaps: models.gaps)
                 case .exams: ExamPlanSheet(plan: exams, navigation: navigation)
-                case .whatsNew: WhatsNewSheet(list: WhatsNewList(items: models.whatsNew.unseen, title: models.whatsNew.title, model: models.whatsNew, sessions: practice, navigation: navigation))
+                case .whatsNew: WhatsNewSheet(list: WhatsNewList(items: models.whatsNew.unseen, title: models.whatsNew.title, model: models.whatsNew, sessions: practice, mistakeTopic: { models.topicWithMistake }, navigation: navigation))
                 case .shortcuts: ShortcutList()
                 case .share: ShareProgressSheet(model: models.share())
                 case .addExams: ExamPlanSheet(plan: exams, navigation: navigation, path: [.add])
