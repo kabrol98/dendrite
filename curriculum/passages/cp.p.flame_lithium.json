@@ -20,11 +20,6 @@
       "id": "os_chem_6_5",
       "title": "Chemistry 2e, 6.5 Periodic Variations in Element Properties",
       "url": "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties"
-    },
-    {
-      "id": "os_phys_29_3",
-      "title": "College Physics 2e, 29.3 Photon Energies and the Electromagnetic Spectrum",
-      "url": "https://openstax.org/books/college-physics-2e/pages/29-3-photon-energies-and-the-electromagnetic-spectrum"
     }
   ],
   "blocks": [
@@ -165,20 +160,20 @@
       ]
     },
     {
-      "id": "cp.p.flame_lithium.q2",
+      "id": "cp.p.flame_lithium.q6",
       "topic": "electronic_structure",
-      "subtopic": "Testing explanations against data",
+      "subtopic": "Separating two effects in data",
       "needs_passage": true,
-      "prompt": "If light from sodium leaking through the filter were the only effect of sodium, what signal would the 2.0 mmol/L standard with sodium have given?",
+      "prompt": "Suppose that both explanations are right, and that the leaked sodium light is the same at every lithium concentration. At which lithium concentration do the two effects of sodium add equally to the signal?",
       "options": {
-        "a": "42 units",
-        "b": "46 units",
-        "c": "54 units",
-        "d": "58 units"
+        "a": "0.5 mmol/L",
+        "b": "1.0 mmol/L",
+        "c": "1.5 mmol/L",
+        "d": "2.0 mmol/L"
       },
       "key": "b",
-      "hint": "Where in the figure can you see the leaked light with no lithium present? Would it depend on how much lithium there is?",
-      "explanation": "With no lithium, sodium raises the signal from 2 to 6 units, so the leak could add at most 4 units. Every standard in the second set has the same sodium, so the leak would add the same 4 units at 2.0 mmol/L: 42 + 4 = 46. The measured value was 54 units, so sodium must do something else as well.",
+      "hint": "Which effect is there even when the sample holds no lithium?",
+      "explanation": "With no lithium, sodium raises the signal from 2 to 6 units, so the leak adds 4 units everywhere. The rest of the gap between the lines must come from lithium ions that became atoms again. At 1.0 mmol/L the gap is 30 − 22 = 8 units, which is 4 from the leak and 4 from the extra atoms. At 2.0 mmol/L the gap is 12 units, and the extra atoms supply 8 of them.",
       "sources": [
         "os_chem_6_1"
       ]
@@ -222,22 +217,21 @@
       ]
     },
     {
-      "id": "cp.p.flame_lithium.q5",
+      "id": "cp.p.flame_lithium.q7",
       "topic": "electronic_structure",
-      "subtopic": "Photon energy and wavelength",
+      "subtopic": "Ionized and neutral atoms",
       "needs_passage": true,
-      "prompt": "Which metal's measured light comes from the largest drop in energy by an electron?",
+      "prompt": "Suppose enough electrons were added to the flame to turn nearly all metal ions back into neutral atoms. About how many times as strong would the signal from potassium, sprayed alone, become?",
       "options": {
-        "a": "Potassium, because its light has the shortest wavelength",
-        "b": "Sodium, because its light has the shortest wavelength",
-        "c": "Lithium, because its light has the shortest wavelength",
-        "d": "Potassium, because its light has the longest wavelength"
+        "a": "1.3 times",
+        "b": "1.5 times",
+        "c": "2.9 times",
+        "d": "3.6 times"
       },
-      "key": "b",
-      "hint": "How is the energy of a photon related to its wavelength? Then find the right column of the table.",
-      "explanation": "The energy of the photon equals the drop in energy of the electron, and it is inversely proportional to the wavelength. Sodium's 589 nm is the shortest of the three, so its electron makes the largest drop. Potassium's 766 nm is the longest, so its drop is the smallest.",
+      "key": "c",
+      "hint": "Only neutral atoms give off the measured light. What share of them is neutral to begin with?",
+      "explanation": "The measured light comes from neutral atoms. In Table 1, 65% of potassium is ionized, so 35% is neutral, and going to nearly 100% makes the signal 1 ÷ 0.35 = 2.9 times as strong. Dividing by the ionized share, 0.65, gives 1.5. Lithium would gain least, 1 ÷ 0.80 = 1.3 times, because so little of it is ionized.",
       "sources": [
-        "os_phys_29_3",
         "os_chem_6_2"
       ]
     }

@@ -78,22 +78,23 @@
   ],
   "questions": [
     {
-      "id": "cp.p.air_and_water_eyes.q1",
+      "id": "cp.p.air_and_water_eyes.q6",
       "topic": "optics",
-      "subtopic": "Powers that add",
+      "subtopic": "Focusing on a near object",
       "needs_passage": true,
-      "prompt": "According to Table 1, which of the three eyes can focus distant objects on the retina both in air and in water?",
+      "prompt": "A fish is held under water, 20 cm in front of each kind of eye in turn. Which of the three eyes can focus it sharply on the retina?",
       "options": {
-        "a": "Those of the diving bird and the shore mammal",
-        "b": "The diving bird's only",
-        "c": "The shore mammal's only",
-        "d": "Those of the human and the diving bird"
+        "a": "Only the shore mammal's",
+        "b": "Those of the diving bird and the shore mammal",
+        "c": "None of the three",
+        "d": "Only the diving bird's"
       },
-      "key": "b",
-      "hint": "For each eye, add the cornea's power to the lowest and highest lens powers, first in air and then in water.",
-      "explanation": "The bird reaches the 90 D it needs in air (50 + 40) and in water (1 + 89). The mammal reaches its 61 D in water (1 + 60), but in air its total can't go below 21 + 60 = 81 D. The human eye reaches 60 D in air (40 + 20), but at most 31 D in water. Hunting under water and watching in air doesn't mean that an animal sees distant objects sharply in both.",
+      "key": "a",
+      "hint": "How much more power does an object at this distance need than a distant one?",
+      "explanation": "An object 0.20 m away needs 1/0.20 = 5 D more than a distant one. In water the shore mammal's eye can supply 61 to 71 D and needs 61 + 5 = 66 D, so it can focus the fish. The bird's eye needs 90 + 5 = 95 D, but even with its lens at 90 D it reaches only 91 D. The human eye reaches 31 D and needs 65 D. The bird's range of 50 D is the widest, but distant objects already use nearly all of it in water.",
       "sources": [
-        "os_phys_26_1"
+        "os_phys_26_1",
+        "os_phys_25_6"
       ]
     },
     {
@@ -135,20 +136,20 @@
       ]
     },
     {
-      "id": "cp.p.air_and_water_eyes.q4",
+      "id": "cp.p.air_and_water_eyes.q7",
       "topic": "optics",
       "subtopic": "Evidence from living animals",
       "needs_passage": true,
-      "prompt": "Suppose the power of the lens could be measured in living diving birds while they looked at distant objects. Which results would support the claim that they see such objects sharply both in air and in water?",
+      "prompt": "Suppose that living diving birds turn out to use only the part of the lens range from 60 to 90 D. Where would they see distant objects sharply?",
       "options": {
-        "a": "40 D in air and 89 D in water",
-        "b": "40 D in air and 40 D in water",
-        "c": "90 D in air and 90 D in water",
-        "d": "40 D in air and 50 D in water"
+        "a": "In both air and water",
+        "b": "In water only",
+        "c": "In neither air nor water",
+        "d": "In air only"
       },
-      "key": "a",
-      "hint": "What must the lens add to the cornea in each medium to reach the total that the bird's eye needs?",
-      "explanation": "The bird needs 90 D for a distant object. In air the cornea gives 50 D, so the lens must supply 40 D. In water the cornea gives only 1 D, so the lens must supply 89 D. A steady 40 D would leave distant objects blurred in water. With 90 D in both, the total in air would be 140 D. The hooks showed that the lens can take such shapes, not that living birds use them.",
+      "key": "b",
+      "hint": "What power would the lens need in each medium, once the cornea has done its part?",
+      "explanation": "The bird needs a total of 90 D for distant objects. In air the cornea gives 50 D, so the lens must drop to 40 D, which is outside the range it would then use. Its weakest total would be 110 D, and distant objects would focus in front of the retina. In water the cornea gives 1 D and the lens must reach 89 D, which it still can. This is why the measured range alone does not settle how the living bird sees.",
       "sources": [
         "os_phys_26_1"
       ]

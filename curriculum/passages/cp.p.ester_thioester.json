@@ -12,11 +12,6 @@
       "url": "https://openstax.org/books/organic-chemistry/pages/21-2-nucleophilic-acyl-substitution-reactions"
     },
     {
-      "id": "os_chem_16_4",
-      "title": "Chemistry 2e: 16.4 Free Energy",
-      "url": "https://openstax.org/books/chemistry-2e/pages/16-4-free-energy"
-    },
-    {
       "id": "os_chem_14_6",
       "title": "Chemistry 2e: 14.6 Buffers",
       "url": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"
@@ -78,20 +73,20 @@
   ],
   "questions": [
     {
-      "id": "cp.p.ester_thioester.q1",
+      "id": "cp.p.ester_thioester.q6",
       "topic": "acid_derivatives",
       "subtopic": "Comparing nucleophiles",
       "needs_passage": true,
-      "prompt": "For which nucleophile does replacing the ester by the thioester change the rate constant least, and by what factor?",
+      "prompt": "For which nucleophile does replacing the ester by the thioester raise the rate constant most, and by what factor?",
       "options": {
-        "a": "Hydroxide, by a factor of 2",
-        "b": "Primary amine, by a factor of 2",
-        "c": "Hydroxide, by a factor of 100",
-        "d": "Thiolate, by a factor of 5"
+        "a": "Thiolate, by a factor of 100",
+        "b": "Primary amine, by a factor of 100",
+        "c": "Thiolate, by a factor of 500",
+        "d": "Primary amine, by a factor of 500"
       },
-      "key": "a",
-      "hint": "Divide the thioester value by the ester value in each row. Which ratio is closest to 1?",
-      "explanation": "The ratios in Table 1 are 0.20 ÷ 0.10 = 2 for hydroxide, 0.020 ÷ 0.0002 = 100 for the amine, and 0.50 ÷ 0.0010 = 500 for thiolate. Hydroxide gains least, even though it is the fastest of the three with the ester. A general statement that thioesters are far more reactive than esters would miss this.",
+      "key": "c",
+      "hint": "Compare the two columns of the table row by row.",
+      "explanation": "In Table 1 the thiolate goes from 0.0010 to 0.50, a factor of 500. The amine goes from 0.0002 to 0.020, a factor of 100, and hydroxide only from 0.10 to 0.20, a factor of 2. The thioester is the more reactive compound in every row, but how much more depends on the nucleophile. A general statement about reactivity therefore can't replace the measurements.",
       "sources": [
         "os_org_21_2"
       ]
@@ -116,22 +111,22 @@
       ]
     },
     {
-      "id": "cp.p.ester_thioester.q3",
-      "topic": "bioenergetics",
-      "subtopic": "Adding free energy changes",
+      "id": "cp.p.ester_thioester.q7",
+      "topic": "reaction_kinetics",
+      "subtopic": "Competing with hydroxide at pH 7",
       "needs_passage": true,
-      "prompt": "What is ΔG°′ for the reaction thioester + ROH → ester + RSH?",
+      "prompt": "A dilute solution of the thioester at pH 7.0 and 25 °C also contains 1.0 mM of free amine. Counting only the reactions with amine and with hydroxide, how do their rates compare at first?",
       "options": {
-        "a": "−52 kJ/mol",
-        "b": "−32 kJ/mol",
-        "c": "−20 kJ/mol",
-        "d": "−12 kJ/mol"
+        "a": "The amine reacts 20 times as fast",
+        "b": "Hydroxide reacts 10 times as fast",
+        "c": "Hydroxide reacts 500 times as fast",
+        "d": "The amine reacts 1,000 times as fast"
       },
       "key": "d",
-      "hint": "Can this reaction be written as one of the hydrolysis reactions followed by the other one in reverse?",
-      "explanation": "Hydrolysis of the thioester releases 32 kJ/mol and gives acetate and RSH. Making the ester from acetate and ROH is the reverse of ester hydrolysis, so it costs 20 kJ/mol. The sum is −32 + 20 = −12 kJ/mol, and the acetate and water cancel. A result of −52 kJ/mol comes from adding both values without reversing one of them.",
+      "hint": "A rate depends on the concentration of the nucleophile as well as on its constant.",
+      "explanation": "At pH 7.0 hydroxide is 1.0 × 10⁻⁷ M, so its rate is 0.20 × 10⁻⁷ = 2 × 10⁻⁸ s⁻¹ times the thioester. The amine gives 0.020 × 1.0 × 10⁻³ = 2 × 10⁻⁵ s⁻¹, which is 1,000 times as fast. Comparing only the constants in Table 1 makes hydroxide look 10 times as fast. For the ester the amine would lead by a factor of only 20.",
       "sources": [
-        "os_chem_16_4"
+        "os_chem_12_3"
       ]
     },
     {

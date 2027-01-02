@@ -98,23 +98,23 @@
   ],
   "questions": [
     {
-      "id": "cp.p.aroma_release.q1",
+      "id": "cp.p.aroma_release.q5",
       "topic": "intermolecular_forces",
-      "subtopic": "Attractions in the liquid and in water",
+      "subtopic": "Comparing two compounds in three settings",
       "needs_passage": true,
-      "prompt": "What best explains how the three alcohols compare in the vapor pressure and above-water columns of Table 1?",
+      "prompt": "In each setting, divide the amount of 2-hexanone in the air by the amount of 1-hexanol. Use the vapor pressures for the pure liquids. How do the three ratios rank, from largest to smallest?",
       "options": {
-        "a": "Longer chains attract each other more strongly in the pure liquid, but fit less well among hydrogen-bonded water molecules",
-        "b": "Longer chains move more slowly at the same temperature, which slows evaporation from the pure liquid but not from water",
-        "c": "Longer chains attract each other less strongly in the pure liquid, but hydrogen-bond more strongly to water molecules",
-        "d": "Longer chains make the OH group a weaker hydrogen-bond donor, both in the pure liquid and in water"
+        "a": "Pure liquids, water, oil",
+        "b": "Pure liquids, oil, water",
+        "c": "Oil, water, pure liquids",
+        "d": "Water, oil, pure liquids"
       },
-      "key": "a",
-      "hint": "In each liquid, what surrounds an alcohol molecule? How does each added CH₂ group change those attractions?",
-      "explanation": "Each CH₂ group adds dispersion attractions between neighbors in the pure liquid, so the vapor pressure falls from 900 to 10 Pa in Table 1. In water the same CH₂ group gains only weak attractions, while room has to be made for it among water molecules that hydrogen-bond to one another. The longer alcohol is therefore more easily lost to the air, from 350 to 1,000 nmol/L. All values were taken at equilibrium, so speed plays no part.",
+      "key": "b",
+      "hint": "Estimate each ratio from two cells of the table before you think about the reasons.",
+      "explanation": "From Table 1, the ratios are 1,500 ÷ 110, about 14, for the pure liquids, 200 ÷ 20 = 10 above oil and 3,800 ÷ 700, about 5, above water. In pure 1-hexanol each molecule forms hydrogen bonds with others like it, which 2-hexanone can't do, so the alcohol is held back most there. The largest amounts are found above water, but that is true of both compounds and says nothing about their ratio.",
       "sources": [
         "os_chem_10_3",
-        "os_chem_10_1"
+        "os_org_17_2"
       ]
     },
     {
@@ -158,20 +158,20 @@
       ]
     },
     {
-      "id": "cp.p.aroma_release.q4",
+      "id": "cp.p.aroma_release.q6",
       "topic": "ions_in_water",
       "subtopic": "Salt and a dissolved organic compound",
       "needs_passage": true,
-      "prompt": "Which explanation best accounts for the effect of sodium chloride on 2-hexanone?",
+      "prompt": "What concentration of 2-hexanone in plain water would put as much of it in the air as 1.0 mmol/L does in the salted water?",
       "options": {
-        "a": "The ions take the place of the ketone in the air, which forces it to leave the solution faster",
-        "b": "The ions hold water molecules around them, which leaves the solution a poorer solvent for the ketone",
-        "c": "The ions raise the vapor pressure of the water, which carries more of the ketone into the air",
-        "d": "The ions bind to the C=O group of the ketone, which leaves fewer free ketone molecules in the water"
+        "a": "1.2 mmol/L",
+        "b": "1.5 mmol/L",
+        "c": "1.9 mmol/L",
+        "d": "3.8 mmol/L"
       },
       "key": "b",
-      "hint": "What do dissolved ions do to the water near them, and what did the water do for the ketone?",
-      "explanation": "Na⁺ and Cl⁻ attract water molecules strongly and keep them in hydration shells. Fewer water molecules are free to make room for the ketone and hydrogen-bond to it, so more of it goes into the air at the same concentration in the water. If the ions bound the ketone, they would hold it in solution and less would reach the air, but the amount rose from 3,800 to 5,700 nmol/L. They don't enter the air, and a dissolved salt lowers the vapor pressure of water.",
+      "hint": "How does the amount in the air depend on the concentration in the liquid?",
+      "explanation": "In plain water 1.0 mmol/L gives 3,800 nmol/L in the air, and the salted water gives 5,700 nmol/L. The amount in the air is proportional to the concentration in the liquid, so plain water would need 5,700 ÷ 3,800 = 1.5 times as much. The difference, 1,900 nmol/L, is an amount in the air and not a concentration in the water. The ions hold water molecules around them, which leaves less free water to dissolve the ketone.",
       "sources": [
         "os_chem_11_2",
         "os_bio_2_2"

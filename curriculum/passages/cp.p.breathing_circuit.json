@@ -97,39 +97,39 @@
       ]
     },
     {
-      "id": "cp.p.breathing_circuit.q2",
+      "id": "cp.p.breathing_circuit.q6",
       "topic": "stoichiometry",
-      "subtopic": "Mass change in a reaction",
+      "subtopic": "Amount absorbed and time",
       "needs_passage": true,
-      "prompt": "After breakthrough, the solid from a canister of 6.0 mm granules without rings is fully dried and weighed. How much mass has it gained? (Molar masses in g/mol: CO₂ 44, H₂O 18.)",
+      "prompt": "A patient who breathes out CO₂ at 0.0080 mol/min is put on a circuit with a canister of 3.0 mm granules. If the same share of the Ca(OH)₂ reacts as in the bench test, how long will the canister last?",
       "options": {
-        "a": "72 g",
-        "b": "104 g",
-        "c": "176 g",
-        "d": "182 g"
+        "a": "500 min",
+        "b": "650 min",
+        "c": "690 min",
+        "d": "875 min"
       },
-      "key": "b",
-      "hint": "How many moles reacted by then? For each mole, what enters the solid, and what leaves when it is dried?",
-      "explanation": "In 400 min, 400 × 0.010 = 4.0 mol of CO₂ was absorbed. Each mole brings in 44 g, and 18 g of water leaves on drying, so the gain is 26 g per mole, or 104 g. Leaving out the loss of water gives 176 g, and using the 700 min of the 3.0 mm granules gives 182 g.",
+      "key": "d",
+      "hint": "How many moles of CO₂ did this canister take up on the bench?",
+      "explanation": "On the bench the canister of 3.0 mm granules lasted 700 min at 0.010 mol/min, so it took up 7.0 mol of CO₂. At 0.0080 mol/min the same amount lasts 7.0 ÷ 0.0080 = 875 min. The values 500 and 690 min come from the 6.0 and 1.5 mm granules, and 650 min from the 6.0 mm granules with rings.",
       "sources": [
         "os_chem_4_3"
       ]
     },
     {
-      "id": "cp.p.breathing_circuit.q3",
+      "id": "cp.p.breathing_circuit.q7",
       "topic": "reaction_kinetics",
       "subtopic": "Particle size and reaction rate",
       "needs_passage": true,
-      "prompt": "Smaller particles expose more surface per gram. Which comparison shows that something besides surface area affected how long a canister lasted?",
+      "prompt": "Halving the width of a granule doubles its outer surface per gram. Once gas could no longer slip along the wall, what did going from 6.0 to 3.0 mm do to the breakthrough time?",
       "options": {
-        "a": "6.0 mm with 1.5 mm, because the smaller granules broke through later",
-        "b": "3.0 mm with 1.5 mm, because the smaller granules had a higher pressure drop",
-        "c": "3.0 mm with 1.5 mm, because the smaller granules broke through sooner",
-        "d": "6.0 mm with 3.0 mm, because the smaller granules broke through sooner"
+        "a": "It rose by about 27%",
+        "b": "It rose by about 35%",
+        "c": "It rose by about 75%",
+        "d": "It rose by about 100%"
       },
-      "key": "c",
-      "hint": "If surface area were the only factor, in what order would the three sizes last? Find the pair that breaks this order.",
-      "explanation": "With surface area alone, smaller granules would always last longer. From 6.0 to 3.0 mm the time rises from 400 to 700 min, as expected. From 3.0 to 1.5 mm it falls to 550 min, although the surface per gram is larger. The clumps found in that canister suggest that gas couldn't reach all of the solid. The pressure drop tells how hard it is to push gas through, not how long the canister lasts.",
+      "key": "b",
+      "hint": "Which pair of runs had the path along the wall blocked?",
+      "explanation": "With the rings in place the times were 520 min for 6.0 mm granules and 700 min for 3.0 mm granules, a rise of 180 ÷ 520, or about 35%. The rise of 75% compares the runs without rings, 400 and 700 min, and so includes the gas at the wall. The gain is well short of 100%, so the time was not simply proportional to the outer surface.",
       "sources": [
         "os_chem_12_2"
       ]
@@ -138,7 +138,7 @@
       "id": "cp.p.breathing_circuit.q4",
       "topic": "gases",
       "subtopic": "Gas volume and moles",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "A patient on this circuit uses 250 mL/min of oxygen and breathes out 200 mL/min of CO₂, both measured at the bag's temperature and pressure. If the oxygen supply stops while the canister still works fully, how fast does the volume of gas in the circuit fall? Ignore water vapor.",
       "options": {
         "a": "50 mL/min",
