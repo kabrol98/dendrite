@@ -36,36 +36,65 @@ import Testing
         let all = try read { $0.scores.append(("Psychological, Social", "Foundations", 124)); $0.edge = 800 }
         #expect(all.scores[.psychSoc] == 124 && all.workedOut == nil)
         let impossible = try read { $0.total = 520 }
-        #expect(impossible.scores.count == 3 && impossible.workedOut == nil && impossible.uncertain.isSuperset(of: [.total, .score(.cars)]))
+        #expect(impossible.scores.count == 3 && impossible.workedOut == nil && impossible.uncertain.isSuperset(of: [.total, .score(.cars)]) && impossible.check.problems == [.rest(.psychSoc, 148)])
     }
 
     @Test func numbersThatDoNotAddUpAreUncertain() throws {
         let areas = try read { $0.areas[4].1 -= 1 }
         #expect(areas.check.doubtful.contains(.row(.area(5))) && !areas.check.doubtful.contains(.row(.difficulty(.low))) && areas.rows[.area(5)] == row(12, 34), "shown as read")
         let passages = try read { $0.passageRight["CARS"] = 30 }
-        #expect(passages.uncertain == [.row(.section(.cars))])
+        #expect(passages.uncertain == [.row(.section(.cars))] && passages.passageSums == [.cars: .init(right: 30, total: 53)])
         let scores = try read { $0.scores.append(("Psychological, Social", "Foundations", 119)); $0.edge = 800 }
         #expect(scores.check.problems == [.total(sections: 491, total: 496)] && scores.check.doubtful.contains(.total))
     }
 
     @Test func aNumberCutOffAtTheEdgeIsUncertain() throws {
         func row(_ y: Double, _ texts: String...) -> [ReportWord] { texts.enumerated().map { ReportWord($1, x: 40 + Double($0) * 200, y: y, width: 30, height: 9) } }
-        let reading = try #require(ReportReading(pages: [row(700, "CARS", "31/53", "Corr") + row(600, "Bio/Biochem", "34/5") + row(500, "Psych/Soc", "28/59", "Correct")]))
+        let reading = try #require(ReportReading(pages: [row(740, "Score Report") + row(700, "CARS", "31/53", "Corr") + row(600, "Bio/Biochem", "34/5") + row(500, "Psych/Soc", "28/59", "Correct")]))
         #expect(reading.uncertain == [.row(.section(.bioBiochem))] && reading.rows[.section(.cars)] == .init(right: 31, total: 53))
         #expect(try read { $0.taken = "12/6/20" }.uncertain == [.day], "2026 cut off")
     }
 
-    /// Then the only number in the bar is the share that is wrong.
-    @Test func allWrongIsNeverReadAsAllRight() throws {
-        let reading = try read { $0.subjects[3].right = 0 }
-        #expect(reading.uncertain == [.row(.subject(.organicChemistry))])
+    /// A single number in a bar can be all right, all wrong or all open. Only the color of the bar tells.
+    @Test func theColorTellsWhatAShareIs() throws {
+        func organic(_ right: Int, open: Int = 0, hasColors: Bool = true) throws -> (row: ReportReading.Row?, isMarked: Bool) {
+            let reading = try read { ($0.subjects[3].right, $0.subjects[3].open, $0.hasColors) = (right, open, hasColors) }
+            return (reading.rows[.subject(.organicChemistry)], reading.uncertain.contains(.row(.subject(.organicChemistry))))
+        }
+        #expect(try organic(0).row == row(0, 13) && organic(13).row == row(13, 13) && organic(0, open: 13).row == row(0, 13))
+        #expect(try organic(0, open: 1).row?.right != 1 && organic(3, open: 5).row == row(3, 13), "one left open isn't one right")
+        #expect(try !organic(0).isMarked && !organic(13).isMarked)
+        // Printed without colors, nobody can tell one left open from one right.
+        for (right, open) in [(0, 0), (13, 0), (0, 13), (0, 1), (4, 0)] { #expect(try organic(right, open: open, hasColors: false).row == row(nil, 13), "\(right) right, \(open) open") }
+    }
+
+    @Test func aRowThatIsThereTwiceWithOtherNumbersStaysEmpty() throws {
+        let biology = ReportPart.subject(.biology), low = ReportPart.difficulty(.low)
+        let other = try read { $0.again = [.init(label: "Biology", total: 40, right: 20), .init(label: "Low", total: 44, right: 25)] }
+        #expect(other.rows[biology] == row(nil, nil) && other.rows[low] == row(nil, nil) && other.conflicting == [biology, low])
+        let same = try read { $0.again = [.init(label: "Biology", total: 40, right: 23), .init(label: "Biology", total: 40, right: 23)] }
+        #expect(same.rows[biology] == row(23, 40) && same.conflicting.isEmpty)
+        let third = try read { $0.again = [.init(label: "Biology", total: 40, right: 20), .init(label: "Biology", total: 40, right: 23)] }
+        #expect(third.rows[biology] == row(nil, nil), "the first isn't back")
+        let section = try read { $0.sections.append(.init(label: "CARS", total: 53, right: 30)) }
+        #expect(section.rows[.section(.cars)] == row(nil, nil) && section.conflicting == [.section(.cars)] && section.rows[.section(.bioBiochem)] == row(34, 59))
+    }
+
+    /// One count under a common name doesn't make a report, and neither does the title.
+    @Test func aFileThatOnlyLooksAlikeIsRefused() {
+        func file(_ lines: [String]) -> Data {
+            ReportFixture.pdf([{ context in for (index, line) in (lines + Array(repeating: "These words only fill the page of another file", count: 9)).enumerated() { ReportFixture.text(line, x: 50, y: 700 - Double(index) * 20, size: 11, in: context) } }])
+        }
+        let common = ["Biology (40) 57.5%", "Physics (16) 37.5%", "High (72) 40.3%", "Medium (85) 50.6%"], own = ["CARS 31/53 Correct", "Foundational Concept 1 (30) 56.7% 0% 43.3%"]
+        for lines in [["CARS 31/53 Correct"], common, ["Score Report"] + common, ["Score Report"] + own, own + ["Bio/Biochem 34/59 Correct"]] { #expect(failure(file(lines)) == .otherKind, "\(lines)") }
+        #expect(failure(file(["Score Report"] + own + ["Bio/Biochem 34/59 Correct"])) == nil)
     }
 
     @Test func theNumberRightHasToGiveTheSameShare() throws {
         func right(_ percent: String, _ total: Int) throws -> Int? {
             let words = ["Foundational", "Concept", "1", "(\(total))", percent, "0%", "\(100 - Double(percent.dropLast())!)%"].enumerated().map { ReportWord($1, x: 40 + Double($0) * 40, y: 300, width: 30, height: 9) }
-            let section = ["CARS", "31/53", "Correct"].enumerated().map { ReportWord($1, x: 40 + Double($0) * 40, y: 500, width: 30, height: 9) }
-            let reading = try #require(ReportReading(pages: [words + section]))
+            let rest = [["Score", "Report"], ["CARS", "31/53", "Correct"], ["Bio/Biochem", "34/59", "Correct"]].enumerated().flatMap { line, texts in texts.enumerated().map { ReportWord($1, x: 40 + Double($0) * 40, y: 500 + Double(line) * 20, width: 30, height: 9) } }
+            let reading = try #require(ReportReading(pages: [words + rest]))
             #expect(reading.rows[.area(1)]?.total == total)
             return reading.rows[.area(1)]?.right
         }

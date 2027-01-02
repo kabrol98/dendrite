@@ -5,7 +5,7 @@ import Foundation
 /// Draws a made-up score report in the layout of a course's PDF: numbers in charts, text cut off at the right edge, and pieces
 /// in any order. Every number is invented. The app's tests use this file too.
 struct ReportFixture {
-    struct Row { var label: String, total: Int, right: Int }
+    struct Row { var label: String, total: Int, right: Int, open = 0 }
     var name = "Trial 3", taken = "12/6/26", ago = 27, printed = "1/2/27, 8:15 PM"
     var total: Int? = 496
     /// By the first words of the section's name.
@@ -24,13 +24,17 @@ struct ReportFixture {
         Row(label: "Skill 1. Foundations of Comprehension", total: 12, right: 7), Row(label: "Skill 2. Reasoning Within the Text", total: 21, right: 12), Row(label: "Skill 3. Reasoning Beyond the Text", total: 20, right: 12),
     ]
     var difficulty = [Row(label: "Lowest", total: 19, right: 14), Row(label: "Low", total: 43, right: 25), Row(label: "Medium", total: 85, right: 43), Row(label: "High", total: 72, right: 29), Row(label: "Highest", total: 11, right: 4)]
+    /// Whether the bars behind the shares have their colors.
+    var hasColors = true
+    /// Rows that are there again, below the subjects.
+    var again: [Row] = []
     /// Cuts the page off here.
     var edge = 590.0
     /// Another order of the pieces for each.
     var seed: UInt64 = 1
     var password: String?
 
-    private struct Piece { let text: String, x, y, size: Double; var isCentered = false }
+    private struct Piece { let text: String, x, y, size: Double; var isCentered = false; var bar: (x: Double, width: Double, color: CGColor)? }
 
     static func percent(_ right: Int, of total: Int) -> String {
         let tenths = Int((Double(right) / Double(total) * 1000).rounded())
@@ -40,8 +44,13 @@ struct ReportFixture {
     private func bar(_ row: Row, x: Double, y: Double, from left: Double, width: Double) -> [Piece] {
         let share = Double(row.right) / Double(row.total)
         var pieces = [Piece(text: "\(row.label) (\(row.total))", x: x, y: y, size: 9)]
-        if row.right > 0 { pieces.append(Piece(text: Self.percent(row.right, of: row.total), x: left + width * share / 2, y: y + 0.5, size: 8, isCentered: true)) }
-        if row.right < row.total { pieces.append(Piece(text: Self.percent(row.total - row.right, of: row.total), x: left + width * (1 + share) / 2, y: y + 0.5, size: 8, isCentered: true)) }
+        let open = Double(row.open) / Double(row.total)
+        for (number, start, part, color) in [
+            (row.right, 0, share, CGColor(srgbRed: 0.44, green: 0.86, blue: 0.58, alpha: 1)), (row.open, share, open, CGColor(srgbRed: 0.95, green: 0.8, blue: 0.4, alpha: 1)),
+            (row.total - row.right - row.open, share + open, 1 - share - open, CGColor(srgbRed: 0.91, green: 0.44, blue: 0.44, alpha: 1)),
+        ] where number > 0 {
+            pieces.append(Piece(text: Self.percent(number, of: row.total), x: left + width * (start + part / 2), y: y + 0.5, size: 8, isCentered: true, bar: hasColors ? (left + width * start, width * part, color) : nil))
+        }
         return pieces
     }
     private func table(_ row: Row, y: Double) -> [Piece] {
@@ -86,7 +95,7 @@ struct ReportFixture {
             Piece(text: "Wrong-to-Right (11)", x: 327, y: 401, size: 8), Piece(text: "Wrong-to-Wrong (9)", x: 446, y: 401, size: 8), Piece(text: "Right-to-Wrong (7)", x: 327, y: 386, size: 8),
             Piece(text: "50%", x: 95, y: 353, size: 9), Piece(text: "By Subject & Topic", x: 34, y: 330, size: 10),
         ]
-        for (index, row) in subjects.enumerated() { subjectPage += bar(row, x: 39, y: 300 - Double(index) * 33, from: 268, width: 460) }
+        for (index, row) in (subjects + again).enumerated() { subjectPage += bar(row, x: 39, y: 300 - Double(index) * 33, from: 268, width: 460) }
         var levels = [
             Piece(text: "By Relationship with Passage", x: 34, y: 540, size: 10), Piece(text: "Discrete (44)", x: 79, y: 504, size: 8), Piece(text: "Pseudo-discrete (32)", x: 200, y: 504, size: 8),
             Piece(text: "Requires passage information", x: 318, y: 504, size: 8), Piece(text: "only (105)", x: 356, y: 491, size: 8), Piece(text: "Requires both passage and", x: 461, y: 504, size: 8), Piece(text: "outside information (49)", x: 466, y: 491, size: 8),
@@ -114,6 +123,11 @@ struct ReportFixture {
             context.saveGState()
             // The line on top of each page isn't cut off.
             if piece.y < 760 { context.clip(to: CGRect(x: 0, y: 0, width: edge, height: 792)) }
+            if let bar = piece.bar {
+                context.setFillColor(bar.color)
+                context.fill(CGRect(x: bar.x, y: piece.y - 4, width: bar.width, height: 14))
+            }
+            context.setFillColor(CGColor(gray: 0, alpha: 1))
             Self.text(piece.text, x: piece.x, y: piece.y, size: piece.size, isCentered: piece.isCentered, in: context)
             context.restoreGState()
         }

@@ -82,12 +82,17 @@ struct ReportReviewSheet: View {
                 ToolbarItem(placement: .confirmationAction) { Button("Save", action: save).disabled(!model.canSave) }
             }
         }
+        .alert(model.questionTitle, isPresented: $model.asks) {
+            Button("Check again", role: .cancel) {}
+            Button("Save anyway", action: saveAnyway)
+        } message: { Text(verbatim: model.questions.joined(separator: "\n\n")) }
         .interactiveDismissDisabled()
         .keys([.escape("Cancel", leave)] + (model.canSave ? [KeyAction(title: "Save", key: .return, modifiers: .command, run: save)] : []))
         .alert("That could not be saved", isPresented: $model.saveFailed) {} message: { Text("What you see is still here. Check that the iPad has free storage, then try again.") }
     }
 
     private func save() { if model.save() { dismiss() } }
+    private func saveAnyway() { if model.save(isConfirmed: true) { dismiss() } }
     private func leave() { if model.hasEdits { confirmsDiscard = true } else { dismiss() } }
 
     // MARK: The exam
@@ -168,7 +173,7 @@ struct ReportReviewSheet: View {
                         }
                     }
                     if let problem = model.draft.problem(part) { if field != .right(part), field != .questions(part) { mark(problem) } } else if right.isEmpty {
-                        if total.isEmpty { missing() } else {
+                        if model.reading?.conflicting.contains(part) == true, total.isEmpty { mark("The file has this twice, with different numbers. Enter the right ones from your report.") } else if total.isEmpty { missing() } else {
                             // Said once below, for the group.
                             if !isPicture(part) { mark("The number right wasn’t found. Without it, this row isn’t saved.") }
                         }
@@ -178,6 +183,7 @@ struct ReportReviewSheet: View {
                     mark("The file shows these numbers right only in pictures, so they couldn’t be read. A row without one isn’t saved.")
                 }
                 problems(title, check)
+                if title == "By section" { ForEach(ExamSection.allCases, id: \.self) { section in if let problem = model.passageProblem(section) { mark(problem) } } }
             } label: { Text(title).font(.body.weight(.semibold)).frame(minHeight: 44) }
         } footer: { if title == "By section" { Text("Right answers, out of the number of questions.") } }
     }
@@ -349,6 +355,7 @@ struct ReportDetail: View {
     }
 
     var body: some View {
+        let total = report.total(with: plan.scores.result(report.id))
         NavigationStack {
             Form {
                 Section {
@@ -358,7 +365,8 @@ struct ReportDetail: View {
                     }
                     .accessibilityElement(children: .combine)
                     if let result = plan.scores.result(report.id), !result.sections.isEmpty { Text(result.sectionText).monospacedDigit() }
-                    if let total = report.total { LabeledContent("Total", value: "\(total)") }
+                    if let score = total.score { LabeledContent("Total", value: "\(score)") }
+                    if let note = total.note { Text(note).font(.subheadline).foregroundStyle(Color.quiet) }
                     if let section = report.workedOut { Text("\(section.title) was worked out from the total and the other three. It wasn’t in the file.").font(.subheadline).foregroundStyle(Color.quiet) }
                 }
                 ForEach(ReportPart.groups, id: \.title) { group in

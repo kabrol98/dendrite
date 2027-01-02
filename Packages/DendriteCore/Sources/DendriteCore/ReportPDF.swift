@@ -40,6 +40,7 @@ public enum ReportPDF {
     static func words(_ page: PDFPage) -> [ReportWord] {
         guard let text = page.string as NSString? else { return [] }
         var words: [ReportWord] = [], start = 0
+        lazy var colors = PageColors(page)
         func box(_ range: NSRange) -> CGRect? { page.selection(for: range)?.bounds(for: page).standardized }
         func add(_ range: NSRange) {
             guard range.length > 0, let place = box(range), !place.isEmpty, !place.isInfinite else { return }
@@ -55,7 +56,8 @@ public enum ReportPDF {
                     return
                 }
             }
-            words.append(ReportWord(text.substring(with: range), x: place.minX, y: place.minY, width: place.width, height: place.height))
+            let word = text.substring(with: range)
+            words.append(ReportWord(word, x: place.minX, y: place.minY, width: place.width, height: place.height, bar: ReportWord.percent(word) == nil ? nil : colors?.bar(behind: place)))
         }
         for index in 0..<text.length {
             guard let scalar = Unicode.Scalar(text.character(at: index)), CharacterSet.whitespacesAndNewlines.contains(scalar) else { continue }
@@ -64,5 +66,36 @@ public enum ReportPDF {
         }
         add(NSRange(location: start, length: text.length - start))
         return words
+    }
+}
+
+/// A page drawn small, to tell on which color a number stands.
+private struct PageColors {
+    private let context: CGContext, box: CGRect
+
+    init?(_ page: PDFPage) {
+        box = page.bounds(for: .mediaBox)
+        guard page.rotation == 0, (1...3_000).contains(box.width), (1...3_000).contains(box.height), let space = CGColorSpace(name: CGColorSpace.sRGB),
+              let context = CGContext(data: nil, width: Int(box.width), height: Int(box.height), bitsPerComponent: 8, bytesPerRow: 0, space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+        context.setFillColor(CGColor(srgbRed: 1, green: 1, blue: 1, alpha: 1))
+        context.fill(CGRect(origin: .zero, size: box.size))
+        page.draw(with: .mediaBox, to: context)
+        self.context = context
+    }
+
+    /// Looks just left and right of the number. `nil` if that is no clear color, or two different ones.
+    func bar(behind place: CGRect) -> ReportWord.Bar? {
+        let found = Set([place.minX - 2, place.maxX + 2].compactMap { bar(CGPoint(x: $0, y: place.midY)) })
+        return found.count == 1 ? found.first : nil
+    }
+
+    private func bar(_ point: CGPoint) -> ReportWord.Bar? {
+        let x = Int(point.x - box.minX), y = context.height - 1 - Int(point.y - box.minY)
+        guard (0..<context.width).contains(x), (0..<context.height).contains(y), let data = context.data else { return nil }
+        let pixel = data.assumingMemoryBound(to: UInt8.self) + y * context.bytesPerRow + x * 4
+        let (red, green, blue) = (Int(pixel[0]), Int(pixel[1]), Int(pixel[2]))
+        if green > red + 30, green > blue + 30 { return .right }
+        // Red, yellow or gray. White is no bar.
+        return min(red, green, blue) < 225 ? .other : nil
     }
 }
