@@ -384,7 +384,7 @@ Its answers count like any others, so one answer never labels a topic. The resul
 
 ## Practice exam scores
 
-From the exam's own day, the student can enter the four section scores from her course's report, each from 118 to 132. Any of them can stay empty. The app adds up the total (472 to 528) only when all four are there. She can also enter how many questions she got right, out of how many, in biology, biochemistry, general chemistry, organic chemistry, physics, psychology and sociology.
+From the exam's own day, the student can [import her course's score report](#importing-a-score-report) or type in the four section scores, each from 118 to 132. Any of them can stay empty. The app adds up the total (472 to 528) only when all four are there. She can also enter how many questions she got right, out of how many, in biology, biochemistry, general chemistry, organic chemistry, physics, psychology and sociology.
 
 **Recorded and shown only.** Scores change no topic label, card, goal, suggestion or part of Your week. The app makes no prediction from them and gives no target, percentile, readiness claim, praise or alarm. They are never sent to ChatGPT, and the files she can share leave them out. The app never asks for the course's questions.
 
@@ -393,6 +393,28 @@ From the exam's own day, the student can enter the four section scores from her 
 **Today** offers it in one line below the suggestion, from 17:00 on the exam's day until she saves scores, closes the line or two weeks pass. Only the latest exam taken counts, and an exam moved to another day asks again. `ExamScorePrompt` is the rule. Once she has typed something that isn't saved, the line and the button on Progress say "Finish your scores from" that exam.
 
 **With its exam.** Scores follow an exam that is renamed or moved. Deleting an exam with scores asks first, then deletes both together. If the exam plan can't be read and she starts a new one, the scores stay, and Progress shows them as not in her exam plan. Scores that can't be read, or come from a newer version, are left as they are until she chooses to start over. What is typed is kept until she saves or discards it. Deleting its exam, or starting a new plan, takes an unfinished entry along, and the question before it says so.
+
+## Importing a score report
+
+Progress → **Import a report** opens Files. She picks the PDF that her course prints, and a page shows what was read, each number in a field. Nothing is saved before **Save**. The PDF is read on the iPad with PDFKit. It is never sent, copied or kept. No model is involved.
+
+**What is read.** The exam's name and the day it was taken, not the day it was printed; the total and section scores; right answers by section, subject, foundational concept, skill and difficulty; and changed and flagged answers. Numbers are matched to labels by their place on the page, because the text of these files is in a scrambled order and cut off at the right edge. Charts of time are skipped. Results by what the passage is needed for are drawn as pictures, so only their number of questions can be read. She can type in the rest.
+
+| Rule | Why |
+|---|---|
+| A section score that isn't in the file is worked out from the total and the other three, and the page says so | It is the only number ever filled in |
+| The number right comes from the share and the number of questions, only if exactly one number gives that share | Rows show a percentage |
+| Anything else that isn't found stays empty and marked | A guess would look like a result |
+| Foundational concepts, science skills, CARS skills and difficulty are added up and compared with the sections, passages with their section, and sections with the total. What doesn't agree is marked until it does | Finds misread and cut off numbers |
+| Subjects aren't added up, and psychology and sociology in one row stay one row | A question can count for two subjects |
+
+A locked file, a scan, another kind of PDF or a file over 50 MB or 60 pages is refused with the reason, and she can type the numbers in on the same page.
+
+**Which exam.** If an exam already taken has the same day, or clearly the same name ("FL 1" and "Full Length 1"), she is asked whether it is that one. Otherwise the report is saved with its own name and day, and isn't added to her exam plan. The same report imported again replaces the first one, also after its exam was renamed. Scores she entered by hand are replaced only where the report has a number.
+
+**With its exam.** A report follows an exam that is renamed or moved. Deleting the exam, or its scores, asks first, says that the report goes too, and deletes all of it together. A report can also be deleted alone; its scores then stay.
+
+**Progress** lists each report with its own date, the newest first, with right answers by foundational concept. It shows what an area was on the report before only if both have at least 10 questions in it. Like scores, reports come without a prediction, percentile, target, praise or alarm, are never sent to ChatGPT, are left out of the files she can share, and are in backups.
 
 ## Mistakes on a practice exam
 

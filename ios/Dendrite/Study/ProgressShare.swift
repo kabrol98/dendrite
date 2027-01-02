@@ -372,7 +372,7 @@ final class ProgressShare {
         "Chats with your tutor",
         "Your drawings. Only how you rated them is included",
         "What you typed as answers, and topic names you typed",
-        "Your practice exam scores and results by subject",
+        "Your practice exam scores, results by subject and imported score reports",
         "Exam names, dates and notes",
         "The plan in Your week, and what you skipped or swapped",
         "Your name and your tutor’s name",
