@@ -44,6 +44,7 @@ import Testing
     }
 
     private func start(_ gaps: GapModel) async throws -> GapSession {
+        #expect(gaps.sharing.agree())
         #expect(gaps.start(try #require(gaps.material("enzymes")), .tutor))
         let session = try #require(gaps.session)
         session.opened()
@@ -59,9 +60,9 @@ import Testing
     }
 
     private func whileFull(_ work: () async throws -> Void) async throws {
-        for action in ["INSERT", "UPDATE"] { try edit("CREATE TRIGGER full_\(action) BEFORE \(action) ON settings BEGIN SELECT RAISE(ABORT, 'full'); END") }
+        for action in ["INSERT", "UPDATE", "DELETE"] { try edit("CREATE TRIGGER full_\(action) BEFORE \(action) ON settings BEGIN SELECT RAISE(ABORT, 'full'); END") }
         try await work()
-        for action in ["INSERT", "UPDATE"] { try edit("DROP TRIGGER full_\(action)") }
+        for action in ["INSERT", "UPDATE", "DELETE"] { try edit("DROP TRIGGER full_\(action)") }
     }
 
     /// The page shows only "Try again", so no key may act on the guess, the replies or the next item behind it.
