@@ -77,6 +77,8 @@ public struct MixUpNotebook: Codable, Hashable, Sendable {
         }
         /// The next day it can come back. `nil` unless it is open.
         public func nextDay(at now: StudyMoment) -> LocalDay? { state == .open ? now.localDay.adding(days: daysAway(at: now)) : nil }
+        /// Since it was last opened.
+        public var hasTried: Bool { !recent.isEmpty }
         public func tried(onDayOf now: StudyMoment) -> Try? { tries.last { now.days(since: $0.at) == 0 } }
     }
 
@@ -178,6 +180,14 @@ public struct MixUpNotebook: Codable, Hashable, Sendable {
         if yes?.entryID == id { yes = nil }
     }
 
+    /// Undoes `delete`. `wasDeleted` is whether its question or card was already kept from bringing one back.
+    public mutating func putBack(_ old: Entry, wasDeleted: Bool) {
+        guard entry(old.id) == nil else { return }
+        if let itemID = old.itemID, !wasDeleted { deletedItemIDs.remove(itemID) }
+        entries.append(old)
+        makeRoom(for: old.id)
+    }
+
     /// Opens one that was sorted out or set aside. It comes back like a new one.
     public mutating func reopen(_ id: String, at now: StudyMoment) {
         if let index = entries.firstIndex(where: { $0.id == id && $0.state != .open }) { open(index, at: now) }
@@ -197,7 +207,7 @@ public struct MixUpNotebook: Codable, Hashable, Sendable {
     }
 
     /// One line. `nil` if nothing is left.
-    private static func clean(_ text: String) -> String? {
+    static func clean(_ text: String) -> String? {
         let text = text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
         return text.isEmpty || text.count > maximumSentence ? nil : text
     }
