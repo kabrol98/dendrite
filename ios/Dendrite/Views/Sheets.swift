@@ -108,6 +108,7 @@ struct ProfileSheet: View {
                             study.setExamDay(LocalDay(containing: date, in: .current))
                         }
                 } header: { Text("Your tutor") } footer: { Text("Style changes tone only. Scoring and history stay the same.") }
+                StudentNameSection(study: study)
                 connection
                 TopUpSection(model: topUps)
                 Section {

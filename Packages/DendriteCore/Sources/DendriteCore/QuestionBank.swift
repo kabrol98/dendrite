@@ -189,7 +189,7 @@ public struct QuestionBank: Sendable {
     public let record: BankSnapshot
     /// Neither hidden by the student nor withdrawn.
     public let questions: [BankQuestion]
-    /// How many of `questions` each topic has, without those of passages. A topic without any is missing.
+    /// How many of `questions` each topic has, without those of passages and worked mistakes. A topic without any is missing.
     public let counts: [String: Int]
     private let byID: [String: BankQuestion]
     private let spent: [String: [QuestionUse]]
@@ -203,7 +203,7 @@ public struct QuestionBank: Sendable {
     public init(_ record: BankSnapshot, discussed: Discussions = Discussions()) {
         (self.record, self.discussed) = (record, discussed)
         questions = record.questions.filter { !$0.isRetired && record.flags[$0.id] == nil }
-        counts = questions.reduce(into: [:]) { if $1.passageID == nil { $0[$1.topicID, default: 0] += 1 } }
+        counts = questions.reduce(into: [:]) { if $1.passageID == nil, !$1.isFromWorkedMistake { $0[$1.topicID, default: 0] += 1 } }
         byID = Dictionary(questions.map { ($0.id, $0) }) { first, _ in first }
         let given = Dictionary(grouping: record.uses.filter(\.isSpent), by: \.questionID), byID = byID
         // The first answer of a day is the one that counts, since it is shown with its result. This is the rule of `TopicStrengths`.
@@ -252,7 +252,7 @@ public struct QuestionBank: Sendable {
     /// Every topic that has questions, in one pass.
     public func standings(at now: StudyMoment) -> [String: Standing] {
         var standings: [String: Standing] = [:]
-        for question in questions {
+        for question in questions where !question.isFromWorkedMistake || spent[question.id] != nil {
             var standing = standings[question.topicID] ?? Standing()
             switch status(question) {
             case .unused: standing.unused += 1
@@ -292,7 +292,7 @@ public struct QuestionBank: Sendable {
     public var unsettled: [BankQuestion] { questions.filter { switch status($0) { case .unused, .missed: true; case .check, .done: false } } }
     var unsettledTopics: Set<String> { Set(unsettled.map(\.topicID)) }
 
-    /// Questions never used, which an ordinary session, a tutor session or a check-up may ask. Not those of passages, nor any that was in a timed section.
+    /// Questions never used, which an ordinary session, a tutor session or a check-up may ask. Not those of passages or worked mistakes, nor any that was in a timed section.
     public var unused: [BankQuestion] { questions.filter { if case .unused = status($0) { true } else { false } } }
 
     /// Questions used up at such a moment, by an answer or an opened hint.
@@ -328,8 +328,8 @@ public struct QuestionBank: Sendable {
     /// An answer that was right without help settles a question, except for the one check of some. Anything else brings it back.
     private func status(_ question: BankQuestion) -> Status {
         if record.heldQuestionIDs.contains(question.id) { return .done }
-        // A passage question is new only with the rest of its passage. One can be here unused after it was hidden and brought back.
-        guard let uses = spent[question.id], let last = uses.last else { return question.passageID == nil && !record.timedQuestionIDs.contains(question.id) ? .unused : .done }
+        // A passage question is new only with the rest of its passage, and a worked mistake's only in its exercise. One can be here unused after it was hidden and brought back.
+        guard let uses = spent[question.id], let last = uses.last else { return question.passageID == nil && !question.isFromWorkedMistake && !record.timedQuestionIDs.contains(question.id) ? .unused : .done }
         guard Self.isRight(last, question) else { return .missed(last) }
         return uses.count == 1 && checked.contains(question.id) ? .check(last) : .done
     }

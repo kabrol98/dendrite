@@ -26,6 +26,8 @@ enum TeachingStyle: String, CaseIterable, Identifiable, Codable {
 struct Preferences: Codable, Equatable {
     static let maximumNameLength = 16
     var tutorName = "Sage"
+    /// The made-up student's. `nil` until she changes it, and in settings saved before they had one. Never sent.
+    var chosenStudentName: String?
     var style = TeachingStyle.studyPartner
     /// `yyyy-MM-dd`
     var examDay = "2027-03-19"
@@ -40,8 +42,12 @@ struct Preferences: Codable, Equatable {
 
     /// Shown and sent as plain text, so newlines are dropped and the length is capped.
     mutating func rename(_ text: String) {
-        let clean = text.split(whereSeparator: \.isNewline).joined(separator: " ").trimmingCharacters(in: .whitespaces)
-        tutorName = clean.isEmpty ? "Sage" : String(clean.prefix(Self.maximumNameLength))
+        let clean = Self.cleanName(text)
+        tutorName = clean.isEmpty ? "Sage" : clean
+    }
+
+    static func cleanName(_ text: String) -> String {
+        String(text.split(whereSeparator: \.isNewline).joined(separator: " ").trimmingCharacters(in: .whitespaces).prefix(maximumNameLength))
     }
 }
 
@@ -174,7 +180,7 @@ final class StudyModel {
         if !isRenamed { try store.saveSetting(renamedLessonTopic, Data("true".utf8)) }
         try store.saveCards((cards.aminoAcids?.cards ?? []) + (cards.groups?.cards ?? []))
         // Study history, chats and backups must open even if the question bank cannot be updated. The next launch tries again.
-        if let starter { try? store.saveStarterQuestions(starter.questions) }
+        if let starter { try? store.saveStarterQuestions(starter.allQuestions) }
         return isNew
     }
 
@@ -463,6 +469,7 @@ final class StudyModel {
         preferences = restored ?? Preferences()
         // The file may have been edited, so the name follows the same rules as typing it.
         preferences.rename(preferences.tutorName)
+        preferences.renameStudent(preferences.studentName)
         discussed = load(Self.discussedKey) ?? Discussions()
         missedDrills = load(MissedDrill.key) ?? [:]
         show(snapshot)

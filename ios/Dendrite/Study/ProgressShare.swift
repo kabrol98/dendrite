@@ -103,7 +103,7 @@ extension ShareRecords {
     /// `nil` while any of it can't be read, since what is missing would count as zero.
     @MainActor init?(study: StudyModel, sessions: PracticeModel, plan: RecallPlan, exams: ExamPlanModel) {
         guard let saved = try? study.store.passages(), !sessions.isUnreadable, !sessions.isBehind, study.schedule != nil, !exams.isUnreadable, !exams.mistakes.isUnreadable else { return nil }
-        (now, syllabus, shipped) = (study.now(), study.starter?.syllabus ?? study.factCards?.syllabus, study.starter?.questions ?? [])
+        (now, syllabus, shipped) = (study.now(), study.starter?.syllabus ?? study.factCards?.syllabus, study.starter?.allQuestions ?? [])
         shipped += (study.starter?.passages ?? []).flatMap(\.questions).compactMap { BankQuestion(topicID: $0.topicID, origin: .starter, content: $0.content) }
         passages = saved
         (cards, curriculum, history, schedule) = (study.cards, study.curriculum, study.history, study.schedule)

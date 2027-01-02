@@ -65,6 +65,9 @@ final class GapModel {
     /// What the tutor remembers. A yes in a session goes there.
     @ObservationIgnored private(set) lazy var notebook = NotebookModel(study: study, practice: practice, gaps: self)
 
+    /// What the made-up student got wrong, for her to put right.
+    @ObservationIgnored private(set) lazy var worked = WorkedMistakeShelf(study: study, practice: practice)
+
     /// Whether the tutor may be told that, and everything else a session sends.
     @ObservationIgnored private(set) lazy var sharing = TutorSharing(study: study, practice: practice, service: service, gaps: self)
 
@@ -121,20 +124,20 @@ final class GapModel {
 
     /// A broken tag file is left out, as if its category had none: the package's tests check them.
     private func loadIdeas() async {
-        guard !hasLoadedIdeas, ideas.isEmpty, let library = study.factCards, let questions = study.starter?.questions else { return }
-        let found = await Task.detached(priority: .userInitiated) { Self.bundled(library, questions) }.value
+        guard !hasLoadedIdeas, ideas.isEmpty, let library = study.factCards, let starter = study.starter else { return }
+        let found = await Task.detached(priority: .userInitiated) { Self.bundled(library, starter.questions, starter.worked) }.value
         hasLoadedIdeas = true
         if ideas.isEmpty { ideas = found }
     }
 
-    nonisolated static func bundled(_ library: CardLibrary, _ questions: [BankQuestion]) -> [StudyIdeas] {
+    nonisolated static func bundled(_ library: CardLibrary, _ questions: [BankQuestion], _ worked: [WorkedMistake] = []) -> [StudyIdeas] {
         let files = Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: "ideas") ?? []
         return files.sorted { $0.lastPathComponent < $1.lastPathComponent }.compactMap { file in
             guard var data = try? Data(contentsOf: file) else { return nil }
             #if DEBUG
             if ProcessInfo.processInfo.arguments.contains("-demo"), let demo = DemoIdeas.file(data, questions) { data = demo }
             #endif
-            return try? StudyIdeas(library: library, questions: questions, files: [data])
+            return try? StudyIdeas(library: library, questions: questions, files: [data], worked: worked)
         }
     }
 

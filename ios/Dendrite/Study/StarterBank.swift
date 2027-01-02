@@ -9,12 +9,17 @@ struct StarterBank: Sendable {
     var passages: [Passage] = []
     /// Every passage question that ever shipped, by ID. Empty if the file is broken, which costs only goals their right answers to withdrawn ones.
     var released: [String: ReleasedQuestion] = [:]
+    /// What the made-up student got wrong, each with its own question. None if the files are broken.
+    var worked: [WorkedMistake] = []
+    /// Everything to save in the question bank.
+    var allQuestions: [BankQuestion] { questions + worked.map(\.question) }
 
     /// `nil` if a file is broken, so that a content mistake cannot lock the student out of everything else.
     /// The package's tests check the same files in full and fail instead.
     static func standard() -> StarterBank? {
         var bank = questionBank()
         bank?.addShippedPassages()
+        bank?.addShippedWorkedMistakes()
         return bank
     }
 

@@ -21,7 +21,7 @@ extension StudyIdeas {
             "questions": Dictionary(uniqueKeysWithValues: tagged.map { ($0.id, "\($0.topicID).\(Int($0.id.split(separator: "_").last!)!.isMultiple(of: 2) ? "even" : "odd")") }),
             "cards": Dictionary(uniqueKeysWithValues: cards.map { ($0.id, "\(broad($0.topicID)).other") }),
         ]
-        return [try StudyIdeas(library: library, questions: questions, files: [MockProvider.json(file)])]
+        return [try StudyIdeas(library: library, questions: questions, files: [MockProvider.json(file)], worked: study.starter?.worked ?? [])]
     }
 }
 

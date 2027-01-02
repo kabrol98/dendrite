@@ -122,6 +122,7 @@ struct TutorTopicPage: View {
                             if catalog.cardCount(chat.topicID) > 0 {
                                 LinkRow(title: "Recall", detail: catalog.detail(chat.topicID), icon: "rectangle.on.rectangle", color: .apricot) { navigation.openTopic(chat.topicID) }
                             }
+                            WorkedMistakeRow(shelf: gaps.worked, topicID: chat.topicID)
                             PracticeQuestionsRow(practice: practice, catalog: catalog, topicID: chat.topicID)
                         }
                     }

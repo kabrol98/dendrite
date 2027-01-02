@@ -253,7 +253,7 @@ struct RootView: View {
             KeyAction(title: tab.rawValue, key: KeyEquivalent(number), modifiers: .command) { navigation.destination = tab }
         }
         let isBusy = switch navigation.screen {
-        case .review, .session, .guidedLesson, .gap, .gapCheck, .comeback: true
+        case .review, .session, .guidedLesson, .gap, .gapCheck, .comeback, .workedMistake: true
         case .practice: practice.screen == .question
         case .passage: models.passages.screen == .question
         default: false
@@ -275,6 +275,7 @@ struct RootView: View {
         case .gapStart: models.gaps.showedAnswers()
         case .gapCheck: models.gaps.checking?.showedAnswers()
         case .comeback: models.gaps.notebook.comeback?.run.showedAnswers()
+        case .workedMistake: models.gaps.worked.exercise?.run.showedAnswers()
         default: break
         }
     }
@@ -366,6 +367,7 @@ struct RootView: View {
         case .gapCheck(let id): GapCheckPage(gaps: models.gaps, topicID: id).id(id)
         case .notebook(let noteID): NotebookPage(ways: models.ways, noteID: noteID)
         case .comeback(let id): ComebackPage(gaps: models.gaps, entryID: id).id(id)
+        case .workedMistake(let id): WorkedMistakePage(gaps: models.gaps, mistakeID: id).id(id)
         }
     }
 

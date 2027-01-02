@@ -45,6 +45,8 @@ final class Navigation {
         /// What the tutor remembers, and the question for one of those notes.
         /// `notebook` opens at a note, if it names one.
         case notebook(String? = nil), comeback(String)
+        /// The made-up student's worked answer to put right, by its ID.
+        case workedMistake(String)
     }
 
     private struct Place { let tab: Destination; var screen: Screen? }
@@ -97,7 +99,7 @@ final class Navigation {
         case .connections: "Topic connections"
         case .notebook: notebookTitle
         case .lesson(let lesson): lesson.title
-        case .topic, .tutorTopic, .review, .session, .guidedLesson, .gapStart, .gap, .gapCheck, .comeback: "Back"
+        case .topic, .tutorTopic, .review, .session, .guidedLesson, .gapStart, .gap, .gapCheck, .comeback, .workedMistake: "Back"
         }
     }
 
@@ -141,9 +143,11 @@ final class Navigation {
 
     /// It is part of Progress. From the question for a note that was opened there, it leads back instead of opening a second one.
     func openNotebook(_ noteID: String? = nil) {
-        if case .comeback = screen, places.count > 1, case .notebook = places[places.count - 2].screen { back() } else { open(.notebook(noteID), in: .progress) }
+        let isExercise = switch screen { case .comeback, .workedMistake: true; default: false }
+        if isExercise, places.count > 1, case .notebook = places[places.count - 2].screen { back() } else { open(.notebook(noteID), in: .progress) }
     }
     func openComeback(_ entryID: String) { open(.comeback(entryID), in: destination) }
+    func open(_ mistake: WorkedMistake) { open(.workedMistake(mistake.id), in: destination) }
 
     /// Where unfinished work goes on.
     func resume(_ work: OpenWork, gaps: GapModel, guided: GuidedLessonShelf) {

@@ -25,7 +25,8 @@ public struct StudyIdeas: Sendable {
     public func questions(for ideaID: String) -> [BankQuestion] { questionsOf[ideaID] ?? [] }
 
     /// `files` holds at most one file per category, and may be empty. `questions` are the starter questions that ship.
-    public init(library: CardLibrary, questions: [BankQuestion], files: [Data]) throws {
+    /// `worked` name their idea themselves, so they have no tags. Those of other categories are passed over.
+    public init(library: CardLibrary, questions: [BankQuestion], files: [Data], worked: [WorkedMistake] = []) throws {
         let syllabus = library.syllabus
         let topics = Dictionary(uniqueKeysWithValues: syllabus.topics.map { ($0.id, $0) })
         /// A card can sit under a narrower topic, but ideas belong to the broad one. The syllabus has checked that parents end.
@@ -65,6 +66,7 @@ public struct StudyIdeas: Sendable {
                 if let id = untagged.keys.min() { throw StudyIdeaError.untagged(id) }
             }
         }
+        for mistake in worked { if let idea = ideas.first(where: { $0.id == mistake.ideaID }) { ideaOf[mistake.id] = idea } }
         (self.ideas, self.ideaOf) = (ideas, ideaOf)
         questionsOf = Dictionary(grouping: questions.filter { ideaOf[$0.id] != nil }) { ideaOf[$0.id]!.id }
     }
