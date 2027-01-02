@@ -6,7 +6,14 @@ struct DendriteApp: App {
     @State private var study = DendriteApp.open()
 
     private static func open() -> Result<StudyModel, any Error> {
-        do { return .success(try .standard()) } catch { return .failure(error) }
+        do {
+            #if DEBUG
+            if let scenario = DemoSeed.scenario() {
+                return .success(try DemoSeed.openStandard(scenario))
+            }
+            #endif
+            return .success(try .standard())
+        } catch { return .failure(error) }
     }
 
     var body: some Scene {
