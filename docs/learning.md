@@ -399,7 +399,7 @@ Everything from 1 to 4 is placed for the whole week before anything from 5. Topi
 
 ### Short check-up
 
-One question on each of up to 10 topics that are "Not enough yet", to find weak spots without covering everything. The exam sections take turns, and so do the categories in each. Topics closest to a label go first. When a category in a weak area of a [score report](#what-a-report-changes) is among those whose turn it is, its topics go before the others, for at most 5 of the 10 questions. A question she has never used goes before one that is due again. Questions of passages and of timed sections, open or ended, are left out. A section takes none of the check-up's questions either, because they are saved as shown when it starts. Your week suggests one only when at least 5 topics qualify and none was taken in the last 7 days. She can start one from the page at any time, and stop and come back. Its report and the week's page show the day it was finished.
+One question on each of up to 10 topics that are "Not enough yet", to find weak spots without covering everything. The exam sections take turns, and so do the categories in each. Topics closest to a label go first. When a category in a weak area of a [score report](#what-a-report-changes) is among those whose turn it is, its topics go before the others, until they have half of the questions. Then all others come first. No topic is left out for that while there is room, so with 10 topics or fewer all are asked. A question she has never used goes before one that is due again. Questions of passages and of timed sections, open or ended, are left out. A section takes none of the check-up's questions either, because they are saved as shown when it starts. Your week suggests one only when at least 5 topics qualify and none was taken in the last 7 days. She can start one from the page at any time, and stop and come back. Its report and the week's page show the day it was finished.
 
 Its answers count like any others, so one answer never labels a topic. The results use the label each topic has afterwards:
 
@@ -432,15 +432,19 @@ Progress → **Import a report** opens Files. She picks the PDF that her course 
 |---|---|
 | A section score that isn't in the file is worked out from the total and the other three, and the page says so | It is the only number ever filled in |
 | The number right comes from the share and the number of questions, only if exactly one number gives that share | Rows show a percentage |
+| In a bar, only a share on green counts as right. A bar with other colors only has nothing right. Without clear colors the number stays empty | One number in a bar could be right, left open or wrong |
+| A row that is there twice with different numbers stays empty | Nobody can tell which one is right |
 | Anything else that isn't found stays empty and marked | A guess would look like a result |
 | Foundational concepts, science skills, CARS skills and difficulty are added up and compared with the sections, passages with their section, and sections with the total. What doesn't agree is marked until it does | Finds misread and cut off numbers |
 | Subjects aren't added up, and psychology and sociology in one row stay one row | A question can count for two subjects |
 
-A locked file, a scan, another kind of PDF or a file over 50 MB or 60 pages is refused with the reason, and she can type the numbers in on the same page.
+**Save** asks once if numbers contradict each other, and names them: "Check again" or "Save anyway". It also asks before the report replaces different scores that she typed for that exam and hadn't saved. What she typed and the report doesn't have stays as her unfinished entry.
+
+A locked file, a scan, another kind of PDF or a file over 50 MB or 60 pages is refused with the reason, and she can type the numbers in on the same page. A report is known by its title and at least three section scores, sections, foundational concepts or skills.
 
 **Which exam.** If an exam already taken has the same day, or clearly the same name ("FL 1" and "Full Length 1"), she is asked whether it is that one. Otherwise the report is saved with its own name and day, and isn't added to her exam plan. The same report imported again replaces the first one, also after its exam was renamed. Scores she entered by hand are replaced only where the report has a number.
 
-**With its exam.** A report follows an exam that is renamed or moved. Deleting the exam, or its scores, asks first, says that the report goes too, and deletes all of it together. A report can also be deleted alone; its scores then stay.
+**With its exam.** A report follows an exam that is renamed or moved. Deleting the exam, or its scores, asks first, says that the report goes too, and deletes all of it together. A report can also be deleted alone; its scores then stay. If she changes a section score by hand, the report's page shows the new sum with the total that was on the report, and no longer says that a score was worked out.
 
 **Progress** lists each report with its own date, the newest first, with right answers by foundational concept. It shows what an area was on the report before only if both have at least 10 questions in it. Like scores, reports come without a prediction, percentile, target, praise or alarm, are never sent to ChatGPT, are left out of the files she can share, and are in backups.
 
@@ -457,7 +461,7 @@ A locked file, a scan, another kind of PDF or a file over 50 MB or 60 pages is r
 
 **Your week** offers topics in those areas that are "Not enough yet" and not on its list for another reason. The areas take turns, and so do the categories in each; topics closest to a label go first. They start with questions, not a lesson. They only take places that her own answers, mistakes, lessons and goals leave, and never more than those and the check-up have, so at most half of the week is from reports. A swap keeps to that too. The line that says why has the numbers and the exam: "You got 9 of 30 right on Trial 2 in “Proteins, genes and metabolism”, which this is part of." It names the exam that lowered the area most.
 
-**When.** A report counts in the plan from the day after its import, so nothing planned for today moves. The check-up uses it at once, because its questions are chosen when it starts. Once a topic has a label, only her own answers decide about it. Deleting a report ends its effect at once: what it put in today's plan moves to "If you have time".
+**When.** A report counts in the plan from the day after its import, so nothing planned for today moves. Importing the same report again with corrected numbers counts at once: the reasons in today's plan follow, and what the report no longer points at moves to "If you have time". The check-up uses it at once, because its questions are chosen when it starts. Once a topic has a label, only her own answers decide about it. Deleting a report ends its effect at once: what it put in today's plan moves to "If you have time".
 
 ## Mistakes on a practice exam
 

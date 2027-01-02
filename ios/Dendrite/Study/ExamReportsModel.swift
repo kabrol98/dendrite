@@ -40,10 +40,24 @@ final class ExamReportsModel {
         merged.exam = report.exam
         merged.sections.merge(result.sections) { $1 }
         merged.subjects.merge(result.subjects) { $1 }
-        do { try study.store.saveSettings([Self.change(updated)] + (merged.isValid ? scores.changes(saving: merged) : [])) } catch { return false }
+        do { try study.store.saveSettings([Self.change(updated)] + (merged.isValid ? scores.changes(saving: merged, from: result) : [])) } catch { return false }
         reports = updated
-        if merged.isValid { scores.saved(merged) }
+        if merged.isValid { scores.saved(merged, from: result) }
         return true
+    }
+
+    /// What to save together with section scores she changed by hand: the report no longer says that it worked one out from the others.
+    func changes(rescoring examID: String) throws -> [SettingChange] {
+        guard let updated = rescored(examID) else { return [] }
+        return [try Self.change(updated)]
+    }
+    func rescored(saved examID: String) { if let updated = rescored(examID) { reports = updated } }
+    private func rescored(_ examID: String) -> ExamReports? {
+        guard !isUnreadable, var report = report(examID), report.workedOut != nil else { return nil }
+        report.workedOut = nil
+        var updated = reports
+        updated.save(report)
+        return updated
     }
 
     /// Only the report. Its scores stay.
@@ -203,6 +217,8 @@ final class ReportImport: Identifiable {
     /// Her answer to whether it is an exam that is already there.
     var choice: Target?
     var saveFailed = false
+    /// Save waits for her answer to `questions`.
+    var asks = false
 
     init(_ plan: ExamPlanModel, _ reading: ReportReading? = nil) {
         (self.plan, self.reading) = (plan, reading)
@@ -249,7 +265,8 @@ final class ReportImport: Identifiable {
         guard let target else { return nil }
         if previous != nil { return "You imported this report before. Saving replaces it under \(target.name), \(target.day.withWeekday)." }
         if plan.reports.report(target.id) != nil { return "\(target.name) already has a report. Saving replaces it." }
-        return plan.scores.result(target.id) == nil ? nil : "You already entered scores for \(target.name). Saving replaces them with these. Anything empty here stays as you entered it."
+        if plan.scores.result(target.id) == nil { return plan.scores.draft(target.id) == nil ? nil : "You started entering scores for \(target.name). Anything empty here stays as you typed it." }
+        return "You already entered scores for \(target.name). Saving replaces them with these. Anything empty here stays as you entered it."
     }
 
     // MARK: What to check
@@ -264,10 +281,39 @@ final class ReportImport: Identifiable {
     /// Until she changes it, or for as long as it doesn't add up.
     func isUncertain(_ part: ReportReading.Field, _ check: ReportCheck) -> Bool {
         if check.doubtful.contains(part) { return true }
+        if case .row(.section(let section)) = part, passageProblem(section) != nil { return true }
         guard reading?.uncertain.contains(part) == true else { return false }
         return part == .day ? draft.day == original.day : field(part).allSatisfy { draft[$0] == original[$0] }
     }
-    func isWorkedOut(_ section: ExamSection) -> Bool { reading?.workedOut == section && draft[.score(section)] == original[.score(section)] }
+    func isWorkedOut(_ section: ExamSection) -> Bool { reading?.workedOut == section && draft.total == original.total && draft.scores == original.scores }
+
+    /// The passages of a section are in the file, but have no fields.
+    func passageProblem(_ section: ExamSection) -> String? {
+        guard let sum = reading?.passageSums[section], let count = draft.count(.section(section)), count != sum else { return nil }
+        return "\(section.title) is \(count.text) as a section, but its passages add up to \(sum.text)."
+    }
+
+    // MARK: Asking before it is saved
+
+    /// Numbers that contradict each other.
+    var contradictions: [String] { draft.check.problems.map(\.summary) + ExamSection.allCases.compactMap(passageProblem) }
+    /// What she typed for this exam under its scores, never saved, and would lose to other numbers from the report.
+    var replacements: [String] {
+        guard let result, let typed = plan.scores.draft(result.id) else { return [] }
+        let saved = plan.scores.result(result.id).map(ScoreDraft.init) ?? ScoreDraft(), new = ScoreDraft(result)
+        func differs(_ mine: String, _ old: String, _ new: String) -> Bool { !mine.isEmpty && mine != old && mine != new }
+        return result.sections.keys.sorted { ExamSection.allCases.firstIndex(of: $0)! < ExamSection.allCases.firstIndex(of: $1)! }.filter { differs(typed[$0], saved[$0], new[$0]) }
+            .map { "You typed \(typed[$0]) for \($0.title) and didn’t save it. The report has \(new[$0])." }
+            + ReportSubject.allCases.filter { subject in
+                result.subjects[subject] != nil && (differs(typed[right: subject], saved[right: subject], new[right: subject]) || differs(typed[total: subject], saved[total: subject], new[total: subject]))
+            }.map { subject in
+                func text(_ draft: ScoreDraft) -> String { "\(draft[right: subject].isEmpty ? "–" : draft[right: subject]) of \(draft[total: subject].isEmpty ? "–" : draft[total: subject])" }
+                return "You typed \(text(typed)) for \(subject.title) and didn’t save it. The report has \(text(new))."
+            }
+    }
+    var questions: [String] { contradictions + replacements }
+    var questionTitle: String { contradictions.isEmpty ? "Replace what you typed?" : "Some numbers don’t add up" }
+
 
     private var result: ExamResult? {
         target.map { exam in
@@ -291,9 +337,11 @@ final class ReportImport: Identifiable {
         return report.isValid || result.isValid
     }
 
-    /// True if the page is done.
-    func save() -> Bool {
+    /// True if the page is done. Otherwise it may ask first.
+    /// - Parameter isConfirmed: she has seen `questions` and saves anyway.
+    func save(isConfirmed: Bool = false) -> Bool {
         guard canSave, let report, let result else { return false }
+        guard isConfirmed || questions.isEmpty else { asks = true; return false }
         saveFailed = !plan.reports.save(report, result, with: plan.scores)
         return !saveFailed
     }
@@ -347,28 +395,38 @@ extension ExamResult.Count {
 }
 
 extension ReportCheck.Problem {
-    var text: String {
-        func sentence(_ parts: String, _ sum: ExamResult.Count, _ whole: String, _ total: ExamResult.Count) -> String { "\(parts) add up to \(sum.text), but \(whole) \(total.text). Check them against your report." }
+    var text: String { summary + " Check them against your report." }
+    var summary: String {
+        func sentence(_ parts: String, _ sum: ExamResult.Count, _ whole: String, _ total: ExamResult.Count) -> String { "\(parts) add up to \(sum.text), but \(whole) \(total.text)." }
         return switch self {
-        case .total(let sections, let total): "The sections add up to \(sections), but the total is \(total). Check them against your report."
+        case .total(let sections, let total): "The sections add up to \(sections), but the total is \(total)."
+        case .rest(let section, let score): "The total and the other three would leave \(score) for \(section.title), which isn’t a possible score."
         case .areas(let sum, let whole): sentence("The foundational concepts", sum, "the three science sections have", whole)
         case .scienceSkills(let sum, let whole): sentence("The science skills", sum, "the three science sections have", whole)
         case .carsSkills(let sum, let whole): sentence("The CARS skills", sum, "the CARS section has", whole)
-        case .cars(let subject, let whole): "CARS is \(subject.text) by subject, but \(whole.text) as a section. Check them against your report."
+        case .cars(let subject, let whole): "CARS is \(subject.text) by subject, but \(whole.text) as a section."
         case .difficulty(let sum, let whole): sentence("The levels of difficulty", sum, "the four sections have", whole)
-        case .passages(let sum, let whole): sentence("These rows", sum, "the four sections have", whole)
+        case .passages(let sum, let whole): sentence("The rows by passage", sum, "the four sections have", whole)
         }
     }
     /// The group of rows it is shown under. `nil` for the scores.
     var group: String? {
         switch self {
-        case .total: nil
+        case .total, .rest: nil
         case .areas: "By foundational concept"
         case .scienceSkills, .carsSkills: "By skill"
         case .cars: "By subject"
         case .difficulty: "By difficulty"
         case .passages: "By what the passage is needed for"
         }
+    }
+}
+
+extension ExamReport {
+    /// The total to show beside the exam's scores as they are now, and a note if the file had another.
+    func total(with result: ExamResult?) -> (score: Int?, note: String?) {
+        guard let sum = result?.total else { return (total, nil) }
+        return (sum, total.flatMap { $0 == sum ? nil : "The section scores add up to this. The total on the report is \($0)." })
     }
 }
 

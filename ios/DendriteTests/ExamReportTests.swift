@@ -65,7 +65,7 @@ import UIKit
         let again = ReportImport(plan, try reading { $0.seed = 9 })
         #expect(again.previous != nil && again.replaceNote?.contains("imported this report before") == true && again.candidates.isEmpty && again.canSave)
         again.draft[.right(.area(1))] = "16"
-        #expect(again.save())
+        #expect(again.save(isConfirmed: true))
         #expect(plan.reports.reports.reports.count == 1 && plan.scores.scores.results.count == 1 && plan.reports.reports.reports[0].counts[.area(1)]?.right == 16)
     }
 
@@ -122,6 +122,69 @@ import UIKit
         #expect(try failure(locked.data()) == .pdf(.locked) && failure(Data("no".utf8)) == .pdf(.notAPDF) && failure(Data()) == .unavailable)
         #expect(try failure(ReportFixture.pdf([{ $0.fill(CGRect(x: 9, y: 9, width: 99, height: 99)) }])) == .pdf(.noText))
         for reason in [ReportFile.Failure.unavailable, .pdf(.locked), .pdf(.noText), .pdf(.otherKind), .pdf(.notAPDF), .pdf(.tooLarge)] { #expect(ReportFile.message(for: reason).contains("type the numbers in")) }
+    }
+
+    // MARK: Asking before it is saved
+
+    @Test func numbersThatDoNotAddUpAreAskedAboutOnSave() throws {
+        let plan = try plan(), model = ReportImport(plan, try reading { $0.areas[4].1 = 12; $0.passageRight["CARS"] = 30 })
+        #expect(model.canSave && !model.save() && model.asks && plan.reports.reports.reports.isEmpty && plan.scores.scores.results.isEmpty)
+        #expect(model.questions == ["The foundational concepts add up to 83 of 177, but the three science sections have 84 of 177.", "CARS is 31 of 53 as a section, but its passages add up to 30 of 53."] && model.questionTitle == "Some numbers don’t add up")
+        // Check again, and nothing is left to ask about.
+        model.asks = false
+        model.draft[.right(.area(5))] = "13"
+        #expect(model.questions.count == 1 && model.isUncertain(.row(.section(.cars)), model.draft.check))
+        #expect(model.save(isConfirmed: true) && plan.reports.reports.reports.count == 1)
+
+        let scores = ReportImport(try self.plan("other"), try reading { $0.total = 520 })
+        #expect(!scores.save() && scores.questions == ["The total and the other three would leave 148 for Psych/Soc, which isn’t a possible score."])
+        scores.draft[.total] = "496"
+        #expect(scores.save(), "it asks only while there is something")
+    }
+
+    @Test func scoresSheTypedAndDidNotSaveAreKeptOrAskedAbout() throws {
+        func typed(_ name: String, _ change: (inout ScoreDraft) -> Void) throws -> (plan: ExamPlanModel, id: String, model: ReportImport) {
+            let id = try add(self.plan(name), "Trial 3", "2026-12-06")
+            try change(&#require(ScoreEditor(self.plan(name), examID: id)).draft)
+            // After a relaunch.
+            let plan = try self.plan(name), model = ReportImport(plan, try reading())
+            model.choice = .exam(id)
+            return (plan, id, model)
+        }
+        // The file has no row for psychology, and the same number for CARS.
+        let kept = try typed("kept") { $0[.cars] = "125"; $0[right: .psychology] = "11"; $0[total: .psychology] = "30"; $0[right: .sociology] = "9" }
+        #expect(kept.model.questions.isEmpty && kept.model.replaceNote?.contains("stays as you typed it") == true && kept.model.save())
+        for plan in [kept.plan, try self.plan("kept")] {
+            let draft = try #require(plan.scores.draft(kept.id))
+            #expect(draft[right: .psychology] == "11" && draft[total: .psychology] == "30" && draft[right: .sociology] == "9" && draft[.chemPhys] == "121")
+            #expect(plan.scores.result(kept.id)?.subjects[.psychology] == nil, "not saved for her")
+        }
+        // Different numbers are asked about, and everything the file has is its own afterwards.
+        let other = try typed("other") { $0[.cars] = "123"; $0[right: .physics] = "7" }
+        #expect(!other.model.save() && other.model.asks && other.plan.scores.draft(other.id)?[.cars] == "123" && other.plan.reports.reports.reports.isEmpty)
+        #expect(other.model.questionTitle == "Replace what you typed?" && other.model.questions == ["You typed 123 for CARS and didn’t save it. The report has 125.", "You typed 7 of – for Physics and didn’t save it. The report has 6 of 16."])
+        #expect(other.model.save(isConfirmed: true) && other.plan.scores.result(other.id)?.sections[.cars] == 125)
+        #expect(try other.plan.scores.draft(other.id) == nil && self.plan("other").scores.draft(other.id) == nil)
+    }
+
+    @Test func aScoreChangedByHandAgreesWithTheReportsTotal() throws {
+        let plan = try plan()
+        #expect(try ReportImport(plan, reading()).save())
+        let report = plan.reports.reports.reports[0], editor = try #require(ScoreEditor(plan, examID: report.id))
+        #expect(report.workedOut == .psychSoc && report.total(with: plan.scores.result(report.id)).note == nil)
+        editor.draft[right: .physics] = "7"
+        #expect(editor.save() && plan.reports.report(report.id)?.workedOut == .psychSoc, "a subject says nothing about that")
+        let second = try #require(ScoreEditor(plan, examID: report.id))
+        second.draft[.chemPhys] = "123"
+        #expect(second.save())
+        for plan in [plan, try self.plan()] {
+            let report = try #require(plan.reports.report(report.id)), total = report.total(with: plan.scores.result(report.id))
+            #expect(report.workedOut == nil && total.score == 498 && total.note == "The section scores add up to this. The total on the report is 496.")
+        }
+        // On the page before saving too.
+        let model = ReportImport(try self.plan("other"), try reading())
+        model.draft[.score(.chemPhys)] = "123"
+        #expect(!model.isWorkedOut(.psychSoc) && model.questions.count == 1)
     }
 
     // MARK: Following the exam

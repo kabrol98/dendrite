@@ -139,6 +139,24 @@ private func reports(_ all: ExamReport...) -> ExamReports { all.reduce(into: Exa
         #expect(source(reports(new)).planner().plan() == plain && source(reports(new), at: noon(6)).planner().plan() != source(ExamReports(), at: noon(6)).planner().plan())
     }
 
+    /// The upper bound, with all topics and with only a few.
+    @Test func reportsGetAtMostHalfOfTheQuestionsThereAre() throws {
+        let weak: Set = [2, 5, 7], areas = ReportAreas(reports(report(areas: [2: (2, 20), 5: (2, 20), 7: (2, 20), 1: (19, 20)])), on: noon(5).localDay)
+        func questions(_ topics: [String]) -> [String] {
+            let bank = QuestionBank(BankSnapshot(questions: topics.map { sum("\($0).1", topic: $0) }))
+            return CheckUp.questions(strengths(), syllabus, bank, at: noon(5), areas: areas).map(\.topicID)
+        }
+        func count(_ topics: some Sequence<String>) -> Int { topics.count { weak.contains(area($0)!) } }
+        let all = syllabus.topics.filter { $0.parentID == nil }.map(\.id), inWeak = all.filter { weak.contains(area($0)!) }, others = all.filter { !weak.contains(area($0)!) }
+        #expect(count(questions(all)) == 5)
+        #expect(count(questions(inWeak + others.prefix(6))) == 5, "also when most topics are in weak areas")
+
+        // Six topics in one section, four of them in categories of a weak area. All are asked, as without a report, but only three go first.
+        let weakFour = ["5A", "5B", "5C", "5D"].compactMap { id in all.first { category($0) == id } }, six = weakFour + all.filter { category($0) == "4A" }.prefix(2), asked = questions(six)
+        try #require(six.count == 6)
+        #expect(Set(asked) == Set(six) && count(asked.prefix(5)) == 3)
+    }
+
     @Test func theCheckUpAsksAboutWeakAreasForAtMostHalf() throws {
         let bank = QuestionBank(bank), strengths = strengths(), areas = ReportAreas(reports(low), on: noon(5).localDay)
         func questions(_ areas: ReportAreas) -> [BankQuestion] { CheckUp.questions(strengths, syllabus, bank, at: noon(5), areas: areas) }

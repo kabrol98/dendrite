@@ -2,9 +2,15 @@ import Foundation
 
 /// A word of a PDF and where it is, in points from the bottom left.
 public struct ReportWord: Hashable, Sendable {
+    /// The color of the bar that a share is printed on: green for right answers, anything else for the others.
+    public enum Bar: Hashable, Sendable { case right, other }
     public let text: String
     public let x, y, width, height: Double
-    public init(_ text: String, x: Double, y: Double, width: Double, height: Double) { (self.text, self.x, self.y, self.width, self.height) = (text, x, y, width, height) }
+    /// `nil` when it isn't on a bar, or the color can't be told.
+    public let bar: Bar?
+    public init(_ text: String, x: Double, y: Double, width: Double, height: Double, bar: Bar? = nil) { (self.text, self.x, self.y, self.width, self.height, self.bar) = (text, x, y, width, height, bar) }
+    /// A share, such as "57.5%".
+    static func percent(_ text: String) -> Double? { text.wholeMatch(of: /\d{1,3}(?:\.\d{1,2})?%/) == nil ? nil : Double(text.dropLast()) }
     var middle: Double { y + height / 2 }
     var end: Double { x + width }
 }
@@ -36,6 +42,10 @@ public struct ReportReading: Hashable, Sendable {
     public var rows: [ReportPart: Row] = [:]
     public var changes: ExamReport.Changes?
     public var flagged: ExamReport.Flagged?
+    /// In the file more than once with different numbers, so it is left empty.
+    public var conflicting: Set<ReportPart> = []
+    /// What the passages of a section add up to, where that isn't the section's own number.
+    public var passageSums: [ExamSection: ExamResult.Count] = [:]
     /// Read, but something about it doesn't fit, besides what `check` finds. She should compare it with her report.
     public var uncertain: Set<Field> = []
 
@@ -50,8 +60,16 @@ public struct ReportReading: Hashable, Sendable {
         readSections(lines)
         readRows(lines)
         readChanges(lines)
-        guard rows.values.contains(where: { $0.count != nil }) || scores.count > 1 else { return nil }
+        guard isReport(lines) else { return nil }
         workOut()
+    }
+
+    /// The title, and at least three numbers under names that only this exam has. A subject or a level of difficulty can be in any file.
+    private func isReport(_ lines: [[Line]]) -> Bool {
+        let own = rows.filter { part, row in
+            switch part { case .section, .area, .skill: row.total != nil || conflicting.contains(part); case .subject, .psychSoc, .carsSubject, .difficulty, .passage: false }
+        }
+        return own.count + scores.count >= 3 && lines.joined().contains { $0.text.contains("Score Report") }
     }
 
     /// Whether the numbers add up.
@@ -149,8 +167,9 @@ public struct ReportReading: Hashable, Sendable {
             let text = line.text
             if let match = text.firstMatch(of: /^(Chem\/Phys|CARS|Bio\/Biochem|Psych\/Soc) (\d{1,3})\/(\d{1,3})(.*)$/) {
                 let section: ExamSection = switch match.1 { case "Chem/Phys": .chemPhys; case "CARS": .cars; case "Bio/Biochem": .bioBiochem; default: .psychSoc }
-                guard rows[.section(section)] == nil else { open = nil; continue }
-                rows[.section(section)] = Row(right: Int(match.2), total: Int(match.3))
+                let row = Row(right: Int(match.2), total: Int(match.3))
+                guard rows[.section(section)] == nil else { add(row, to: .section(section)); open = nil; continue }
+                rows[.section(section)] = row
                 // Without the word after it, the number itself may be cut off.
                 if !match.4.hasPrefix(" C") { uncertain.insert(.row(.section(section))) }
                 open = section
@@ -159,45 +178,45 @@ public struct ReportReading: Hashable, Sendable {
                 sums[open, default: (0, 0)].total += total
             }
         }
-        for (section, sum) in sums where rows[.section(section)]?.right != sum.right || rows[.section(section)]?.total != sum.total { uncertain.insert(.row(.section(section))) }
+        for (section, sum) in sums where !conflicting.contains(.section(section)) && (rows[.section(section)]?.right != sum.right || rows[.section(section)]?.total != sum.total) {
+            uncertain.insert(.row(.section(section)))
+            passageSums[section] = .init(right: sum.right, total: sum.total)
+        }
+    }
+
+    /// A row that is there again has to say the same. Otherwise nobody can tell which one is right, and both are left out.
+    private mutating func add(_ row: Row, to part: ReportPart) {
+        guard let known = rows[part], !conflicting.contains(part) else { if rows[part] == nil { rows[part] = row }; return }
+        func differ(_ a: Int?, _ b: Int?) -> Bool { a != nil && b != nil && a != b }
+        if differ(known.right, row.right) || differ(known.total, row.total) { conflicting.insert(part); rows[part] = Row() } else { rows[part] = Row(right: known.right ?? row.right, total: known.total ?? row.total) }
     }
 
     /// A row with its number of questions in brackets, then the share that is right.
     private mutating func readRows(_ lines: [[Line]]) {
-        struct Found { let part: ReportPart, percent: Double, middle: Double }
-        var bars: [Int: [Found]] = [:]
         for line in lines.joined() {
             let text = line.text
             for match in text.matches(of: /(Pseudo-discrete|Discrete|passage information only|only|outside information) \((\d{1,3})\)/) {
                 let part: ReportPart.Passage = switch match.1 { case "Pseudo-discrete": .pseudoDiscrete; case "Discrete": .discrete; case "outside information": .both; default: .passageOnly }
                 // The number right is drawn as a picture, so there is no text to read.
-                if rows[.passage(part)] == nil { rows[.passage(part)] = Row(total: Int(match.2)) }
+                add(Row(total: Int(match.2)), to: .passage(part))
             }
-            guard let match = text.firstMatch(of: /^(.+?) \((\d{1,3})\)(.*)$/), let part = Self.part(String(match.1)), rows[part] == nil, let total = Int(match.2), total > 0 else { continue }
-            rows[part] = Row(total: total)
-            let percents = line.words.filter { $0.text.wholeMatch(of: /\d{1,3}(?:\.\d{1,2})?%/) != nil }.compactMap { word in Double(word.text.dropLast()).map { (value: $0, word: word) } }
-            guard let first = percents.first, first.value <= 100 else { continue }
+            guard let match = text.firstMatch(of: /^(.+?) \((\d{1,3})\)(.*)$/), let part = Self.part(String(match.1)), let total = Int(match.2), total > 0 else { continue }
+            let percents = line.words.compactMap { word in ReportWord.percent(word.text).map { (value: $0, word: word) } }, sum = percents.reduce(0) { $0 + $1.value }
+            var right: Int?
             switch part {
             case .area, .skill:
                 // Right, unanswered and wrong, always all three.
-                guard percents.count == 3 else { continue }
-                if abs(percents.reduce(0) { $0 + $1.value } - 100) > 0.25 { uncertain.insert(.row(part)) }
+                if percents.count == 3 {
+                    right = Self.right(percent: percents[0].value, of: total)
+                    if abs(sum - 100) > 0.25 { uncertain.insert(.row(part)) }
+                }
             default:
-                let group = if case .difficulty = part { 1 } else { 0 }
-                bars[group, default: []].append(Found(part: part, percent: first.value, middle: first.word.x + first.word.width / 2))
-                // With nothing right, the first number in the bar could be the share that is wrong.
-                if first.value == 100 { uncertain.insert(.row(part)) }
+                let green = percents.filter { $0.word.bar == .right }
+                // A bar without green has nothing right, if all of it is there. Without clear colors, a share could be right, left open or
+                // wrong, so the number right stays empty.
+                if green.count == 1 { right = Self.right(percent: green[0].value, of: total) } else if percents.allSatisfy({ $0.word.bar == .other }), abs(sum - 100) <= 0.25 { right = 0 }
             }
-            rows[part]!.right = Self.right(percent: first.value, of: total)
-        }
-        // Each share stands in the middle of its bar, and all bars start at the same place. One that is somewhere else belongs to
-        // another part of the bar.
-        for rows in bars.values where rows.count > 2 {
-            var slopes: [Double] = []
-            for (index, a) in rows.enumerated() { for b in rows[(index + 1)...] where abs(a.percent - b.percent) > 1 { slopes.append((b.middle - a.middle) / (b.percent - a.percent)) } }
-            guard !slopes.isEmpty else { continue }
-            let slope = slopes.sorted()[slopes.count / 2], start = rows.map { $0.middle - slope * $0.percent }.sorted()[rows.count / 2]
-            for row in rows where abs(row.middle - start - slope * row.percent) > 12 { uncertain.insert(.row(row.part)) }
+            add(Row(right: right, total: total), to: part)
         }
     }
 
@@ -255,6 +274,8 @@ public struct ReportCheck: Hashable, Sendable {
     /// What doesn't add up.
     public enum Problem: Hashable, Sendable {
         case total(sections: Int, total: Int)
+        /// What the total and the other three leave for a section isn't a score.
+        case rest(ExamSection, Int)
         /// The first is the sum of the parts.
         case areas(ExamResult.Count, ExamResult.Count)
         case scienceSkills(ExamResult.Count, ExamResult.Count), carsSkills(ExamResult.Count, ExamResult.Count), cars(ExamResult.Count, ExamResult.Count)
@@ -282,6 +303,14 @@ public struct ReportCheck: Hashable, Sendable {
             let sections = scores.values.reduce(0, +)
             if sections != total {
                 problems.append(.total(sections: sections, total: total))
+                doubtful.formUnion([.total] + scores.keys.map(ReportReading.Field.score))
+            }
+        }
+        let missing = ExamSection.allCases.filter { scores[$0] == nil }
+        if let total, missing.count == 1 {
+            let rest = total - scores.values.reduce(0, +)
+            if !ExamResult.scoreRange.contains(rest) {
+                problems.append(.rest(missing[0], rest))
                 doubtful.formUnion([.total] + scores.keys.map(ReportReading.Field.score))
             }
         }

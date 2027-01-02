@@ -126,11 +126,11 @@ final class ExamScoresModel {
     func result(_ examID: String) -> ExamResult? { scores.result(of: examID) }
 
     /// False if it could not be saved. Then nothing changed.
-    func save(_ result: ExamResult) -> Bool {
+    func save(_ result: ExamResult, with others: [SettingChange] = []) -> Bool {
         guard result.isValid else { return false }
         var updated = scores
         updated.save(result)
-        return write(updated, clearing: result.id)
+        return write(updated, clearing: result.id, with: others)
     }
 
     /// With what has to go in the same step, such as the imported report.
@@ -161,18 +161,31 @@ final class ExamScoresModel {
         return true
     }
 
-    /// What to save together with an imported report. `saved` follows once it is.
-    func changes(saving result: ExamResult) throws -> [SettingChange] {
+    /// What she typed and hasn't saved, without what an imported report has. `nil` if nothing of it is left. `result` is what will be saved.
+    private func rest(of typed: ScoreDraft, after result: ExamResult, _ report: ExamResult) -> ScoreDraft? {
+        let saved = ScoreDraft(result)
+        var rest = typed
+        for section in report.sections.keys { rest[section] = saved[section] }
+        for subject in report.subjects.keys { (rest[right: subject], rest[total: subject]) = (saved[right: subject], saved[total: subject]) }
+        return rest == saved ? nil : rest
+    }
+    private static func object(_ draft: ScoreDraft) throws -> Any { try JSONSerialization.jsonObject(with: JSONEncoder().encode(draft)) }
+
+    /// What to save together with an imported report, whose own scores are `report`. `saved` follows once it is.
+    func changes(saving result: ExamResult, from report: ExamResult) throws -> [SettingChange] {
         guard !isUnreadable, var left = savedDrafts else { throw CocoaError(.fileReadUnknown) }
         var updated = scores
         updated.save(result)
-        left[result.id] = nil
+        // An entry that this version can't read stays as it is.
+        if let typed = drafts[result.id] { left[result.id] = try rest(of: typed, after: result, report).map(Self.object) }
         return [try Self.change(updated), try Self.change(left)]
     }
-    func saved(_ result: ExamResult) {
+    func saved(_ result: ExamResult, from report: ExamResult) {
         scores.save(result)
-        drafts[result.id] = nil
-        savedDrafts?[result.id] = nil
+        guard let typed = drafts[result.id] else { return }
+        let rest = rest(of: typed, after: result, report)
+        drafts[result.id] = rest
+        savedDrafts?[result.id] = rest.flatMap { try? Self.object($0) }
     }
 
     private static func change(_ scores: ExamScores) throws -> SettingChange { (ExamScores.key, scores.results.isEmpty ? nil : try scores.data()) }
@@ -193,7 +206,7 @@ final class ExamScoresModel {
         guard study.generation == generation, !isUnreadable, var updated = savedDrafts else { return false }
         guard draft != drafts[examID] else { return true }
         do {
-            updated[examID] = try draft.map { try JSONSerialization.jsonObject(with: JSONEncoder().encode($0)) }
+            updated[examID] = try draft.map(Self.object)
             try study.store.saveSettings([Self.change(updated)])
         } catch { return false }
         (savedDrafts, drafts[examID]) = (updated, draft)
@@ -300,7 +313,10 @@ final class ScoreEditor: Identifiable {
     /// True if the sheet is done.
     func save() -> Bool {
         guard canSave else { return false }
-        guard scores.save(result) else { problem = .save; return false }
+        // A report that worked one of these out from the others can't say so any more.
+        let isRescored = result.sections != original?.sections ?? [:]
+        guard let others = isRescored ? try? reports.changes(rescoring: exam.id) : [], scores.save(result, with: others) else { problem = .save; return false }
+        if isRescored { reports.rescored(saved: exam.id) }
         isFinished = true
         return true
     }

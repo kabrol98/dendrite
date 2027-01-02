@@ -4,15 +4,14 @@ public enum CheckUp {
     public static let length = 10
     /// With fewer topics than this it isn't worth suggesting.
     public static let minimum = 5
-    /// At most this many questions are chosen by score reports.
-    static let mostFromReports = length / 2
 
     /// No topic twice. The exam sections take turns, and so do the categories in each. Topics closest to a label go first, because
     /// one more answer says the most there. A question she has never used goes before one that is due again.
     /// None belongs to a passage, which takes too long to read for a quick look.
     /// - Parameters:
     ///   - leavingOut: questions to keep for something else, besides the bank's own `heldQuestionIDs`.
-    ///   - areas: what reports point at. Within a section, these go first when it is their category's turn, for at most half the questions.
+    ///   - areas: what reports point at. Within a section, these go first when it is their category's turn, until they have half of the
+    ///     questions there will be. Then all others come first. No topic is left out for that while there is room.
     public static func questions(
         _ strengths: TopicStrengths, _ syllabus: Syllabus, _ bank: QuestionBank, at now: StudyMoment, leavingOut reserved: Set<String> = [], areas: ReportAreas = ReportAreas()
     ) -> [BankQuestion] {
@@ -28,14 +27,16 @@ public enum CheckUp {
         }
         let names = syllabus.categories.map(\.section).reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }
         var chosen: [BankQuestion] = [], turns: [String: Int] = [:], fromReports = 0
+        let mostFromReports = min(length, sections.values.reduce(0) { $0 + $1.count }) / 2
+        func rank(_ topic: TopicStrengths.Standing) -> Int? { areas.rank(topic.topic.categoryID) }
         while chosen.count < length, sections.values.contains(where: { !$0.isEmpty }) {
             for name in names where chosen.count < length {
-                guard let topics = sections[name], !topics.isEmpty else { continue }
-                let fewest = topics.map { turns[$0.topic.categoryID] ?? 0 }.min()
-                let next = topics.indices.filter { turns[topics[$0].topic.categoryID] ?? 0 == fewest }
-                let steered = fromReports < mostFromReports ? next.compactMap { index in areas.rank(topics[index].topic.categoryID).map { (rank: $0, index: index) } }.min { $0 < $1 } : nil
-                if steered != nil { fromReports += 1 }
+                let needsOthers = fromReports >= mostFromReports && sections.values.joined().contains { rank($0) == nil }
+                guard let topics = sections[name], let fewest = topics.filter({ !needsOthers || rank($0) == nil }).map({ turns[$0.topic.categoryID] ?? 0 }).min() else { continue }
+                let next = topics.indices.filter { turns[topics[$0].topic.categoryID] ?? 0 == fewest && (!needsOthers || rank(topics[$0]) == nil) }
+                let steered = fromReports < mostFromReports ? next.compactMap { index in rank(topics[index]).map { (rank: $0, index: index) } }.min { $0 < $1 } : nil
                 let index = steered?.index ?? next[0], topic = topics[index]
+                if rank(topic) != nil { fromReports += 1 }
                 sections[name]!.remove(at: index)
                 turns[topic.topic.categoryID, default: 0] += 1
                 chosen.append((unused[topic.id] ?? due[topic.id])!)
