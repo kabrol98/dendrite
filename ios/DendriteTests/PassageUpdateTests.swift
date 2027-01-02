@@ -17,7 +17,7 @@ import Testing
     private func starter(_ passages: [(name: String, numbers: [Int])]) throws -> StarterBank {
         let files = try passages.map { name, numbers in
             let questions: [[String: Any]] = numbers.map { n in
-                ["id": "bb.p.\(name).q\(n)", "topic": "enzymes", "subtopic": "Adding", "needs_passage": true, "prompt": "In \(name), what is 10 + \(n)?",
+                ["id": "bb.p.\(name).q\(n)", "topic": name == "mixed" && n > 5 ? "protein_structure" : "enzymes", "subtopic": "Adding", "needs_passage": true, "prompt": "In \(name), what is 10 + \(n)?",
                  "options": ["a": "\(n + 9)", "b": "\(n + 10)", "c": "\(n + 11)", "d": "\(n + 12)"], "key": "b", "hint": "Count up.", "explanation": "Made up.", "sources": ["s"]]
             }
             return try JSONSerialization.data(withJSONObject: [
@@ -125,6 +125,27 @@ import Testing
         #expect(model.addedCount(.init()) == 0 && model.offer(.init())?.isRepeat == true)
     }
 
+    @Test func aRepeatForOneTopicLeavesTheNewQuestionsOfAnother() throws {
+        var models = try launch([("mixed", [1, 2, 3, 4, 5])])
+        models.passages.start()
+        for _ in 1...5 { answer(models.passages) }
+        models = try launch([("mixed", [1, 6, 3, 7, 5])])
+        let model = models.passages
+        model.filter = .init(section: "BB", topicID: "enzymes")
+        #expect(model.offer(model.filter)?.isRepeat == true)
+        model.start()
+        #expect(numbers(model.questions.map(\.id)) == [1, 3, 5])
+        model.finish()
+        model.filter = .init(section: "BB", topicID: "protein_structure")
+        #expect(numbers(try #require(model.offer(model.filter)).added.map(\.id)) == [6, 7], "still new")
+        model.start()
+        for _ in 1...2 { answer(model) }
+        model.closeResults()
+        #expect(model.offer(model.filter)?.isRepeat == true)
+        model.start()
+        #expect(model.questions.count == 5, "once met, they are repeated with the rest")
+    }
+
     // MARK: Hidden, due and backed up
 
     @Test func aHiddenQuestionThatIsWithdrawnStaysOutAndItsReplacementShows() throws {
@@ -162,6 +183,22 @@ import Testing
         }
         practice.finish()
         #expect(practice.session == nil || practice.report?.items.count == 1)
+    }
+
+    @Test func aReportSaysHowManyAnswersAreLeftOut() throws {
+        var models = try launch(old)
+        models.passages.start()
+        for _ in 1...5 { answer(models.passages, right: false) }
+        clock.advance(days: 1)
+        models.practice.refresh()
+        models.practice.startReview()
+        for _ in 1...4 { models.practice.answer("b"); models.practice.next() }
+        models.practice.hide("bb.p.sums.q2")
+        #expect(models.practice.report?.withdrawn == 0, "a hidden one is still in the app")
+        models = try launch(new)
+        models.practice.finish()
+        let report = try #require(models.practice.report)
+        #expect(numbers(report.items.map(\.question.id)) == [4] && report.withdrawn == 2)
     }
 
     @Test func aBackupFromBeforeTheUpdateKeepsEverything() async throws {
@@ -250,6 +287,40 @@ import Testing
         #expect(try enzymes(models).total == 1)
     }
 
+    /// The time away was spent on the question that was open.
+    @Test(arguments: [10, 200]) func theTimeAwayStaysWithAWithdrawnQuestion(_ minutes: Int) throws {
+        let began = clock.uptime
+        func section(_ models: ScreenModels) -> TimedSectionModel {
+            TimedSectionModel(practice: models.practice) { [clock] in ClockReading(boot: "first", uptime: (clock.uptime - began) / .seconds(1), wall: clock.now.millisecondsSince1970) }
+        }
+        let before = section(try launch(five))
+        before.appeared()
+        before.choose(.bioBiochem)
+        before.length = .half
+        before.start()
+        let gone = try #require(before.items.first { $0.id.hasSuffix(".q1") }), start = clock.date
+        before.go(to: gone)
+        clock.advance(minutes: 2)
+        before.toggleFlag()
+        clock.advance(minutes: minutes)
+        let models = try launch(fiveNew), timed = section(models)
+        // As its page appears.
+        timed.tick()
+        let isOver = minutes > 48
+        #expect(timed.screen == (isOver ? .results : .running))
+        if !isOver {
+            clock.advance(minutes: 3)
+            timed.end()
+        } else {
+            let ended = try #require(timed.session?.ended?.instant)
+            #expect(abs(ended.timeIntervalSince(start) - 48 * 60) < 1 && timed.ranOutOfTime, "it ended when the time ran out")
+        }
+        let record = try models.practice.study.store.passages(), used = (isOver ? 48 : minutes + 5) * 60_000
+        #expect(record.marks.first { $0.questionID == gone.id }?.milliseconds == (isOver ? 48 : minutes + 2) * 60_000)
+        #expect(record.marks.reduce(0) { $0 + $1.milliseconds } == used && timed.session?.activeMilliseconds == used)
+        #expect(timed.items.reduce(0) { $0 + timed.milliseconds($1) } == (isOver ? 0 : 3 * 60_000))
+    }
+
     @Test func aFinishedTimedSectionLeavesThemOutOfItsResults() throws {
         var models = try launch(five)
         begin(models)
@@ -278,5 +349,31 @@ import Testing
         models = try launch(new)
         await models.week.update()
         #expect(models.week.plan?.days.first?.questions == 3 && models.week.plan?.days.first?.passages == 1, "only what can still be asked")
+    }
+
+    /// Made before the update, on the same day.
+    @Test func aPlanOfTheSameDayStopsCountingWithdrawnMisses() async throws {
+        var models = try launch(five)
+        for _ in 1...5 {
+            models.passages.start()
+            for _ in 1...5 { answer(models.passages, right: false) }
+            models.passages.closeResults()
+        }
+        clock.advance(days: 1)
+        models = try launch(five)
+        await models.week.update()
+        let day = try #require(models.week.plan?.days.first)
+        #expect(day.questions == 25 && !models.week.questionsFit(day))
+        models = try launch(["a", "b", "c", "d", "e"].map { ($0, [1, 6, 7, 8, 9]) })
+        await models.week.update()
+        #expect(models.week.plan?.days.first == day && models.week.dueQuestions == 5 && models.week.questionsFit(day))
+        // Answering some leaves the rest of the day as it was.
+        models = try launch(["a", "b", "c", "d", "e"].map { ($0, [1, 2, 3, 4, 6]) })
+        #expect(!models.week.questionsFit(day), "20 questions and five passages are still too much")
+        models.practice.startReview()
+        for _ in 1...10 { models.practice.answer("b"); models.practice.next() }
+        models.practice.finish()
+        models.practice.closeReport()
+        #expect(models.week.dueQuestions == 10 && !models.week.questionsFit(day))
     }
 }

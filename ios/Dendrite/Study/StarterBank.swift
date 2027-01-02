@@ -24,7 +24,7 @@ struct StarterBank: Sendable {
         passages = (try? Passages(
             syllabus: syllabus, files: files.sorted { $0.lastPathComponent < $1.lastPathComponent }.map { try Data(contentsOf: $0) }, checkingWording: false).passages) ?? []
         released = Bundle.main.url(forResource: "passages_released", withExtension: "json")
-            .flatMap { try? JSONDecoder().decode([String: ReleasedQuestion].self, from: Data(contentsOf: $0)) } ?? [:]
+            .flatMap { try? ReleasedQuestion.all(Data(contentsOf: $0)) } ?? [:]
     }
 
     private static func questionBank() -> StarterBank? {

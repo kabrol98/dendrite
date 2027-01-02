@@ -74,6 +74,10 @@ public struct ReleasedQuestion: Hashable, Sendable, Decodable {
     /// The topic it counted for, and the option that was right.
     public let topic, key: String
     public init(topic: String, key: String) { (self.topic, self.key) = (topic, key) }
+
+    /// All of them by ID, from the file.
+    public static func all(_ file: Data) throws -> [String: ReleasedQuestion] { try JSONDecoder().decode(File.self, from: file).questions }
+    private struct File: Decodable { let questions: [String: ReleasedQuestion] }
 }
 
 /// The passages that ship with the app. Loading fails if any of them is broken, so a bad key never reaches a student.

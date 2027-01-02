@@ -94,7 +94,7 @@ private func replacing(_ old: String, _ new: String, in text: String) -> Data {
 
     /// The app goes by this file to know which answers to withdrawn questions were right.
     @Test func theReleasedQuestionsAreReadAndKeepTheirKeys() throws {
-        let released = try JSONDecoder().decode([String: ReleasedQuestion].self, from: Data(contentsOf: curriculum.appending(path: "passages_released.json")))
+        let released = try ReleasedQuestion.all(Data(contentsOf: curriculum.appending(path: "passages_released.json")))
         #expect(released.count >= 728 && released.allSatisfy { Passage.id(ofQuestion: $0.key) != nil && SessionScreen.optionIDs.contains($0.value.key) })
         let shipped = try Passages(syllabus: syllabus, files: files(in: "passages"), checkingWording: false).passages.flatMap(\.questions)
         #expect(shipped.allSatisfy { released[$0.id] == nil || released[$0.id]?.key == $0.content.keyID })

@@ -56,14 +56,14 @@ Use real symbols, such as 10⁻³ and →. Never use Markdown or LaTeX. Never de
 
 ## Replacing a question
 
-Passages have shipped since 0.6.1 (18), commit `510b586`. Stored answers hold only a question's ID and an option's letter, so a released question keeps its prompt, options and key. Its hint, explanation, `needs_passage` and topic can change, and it can be dropped.
+Passages have shipped since 0.6.1 (18), commit `dcc8c96`. Stored answers hold only a question's ID and an option's letter, so a released question keeps its prompt, options and key. Its hint, explanation, `needs_passage` and topic can change, and it can be dropped.
 
 To replace one, delete it and put the new question in its place, with the passage's next number that was never used: after `.q5` comes `.q6`. Numbers can therefore be out of order and higher than the number of questions. [What the app does then](../docs/tasks/009-passages.md#rules).
 
-[`passages_released.json`](passages_released.json) lists every question that ever shipped with its topic, its key and a fingerprint of its prompt, options and key. Never take an entry out. The app ships the file, to know which answers to withdrawn questions were right. After each release, run this on the commit it was built from, and commit the file:
+[`passages_released.json`](passages_released.json) lists every question that ever shipped with its topic, its key and a fingerprint of its prompt, options and key. It also names the commit of each release. The app ships the file, to know which answers to withdrawn questions were right. After each release, run this with the commit it was built from, which must be in `main`, and commit the file. It only adds: it reads that commit and not your files, and never changes or drops an entry.
 
 ```
-python3 fixtures/check_passages.py --record-release
+python3 fixtures/check_passages.py --record-release COMMIT
 ```
 
 ## Checks
@@ -74,4 +74,4 @@ python3 fixtures/check_passages.py --self-test
 Packages/DendriteCore/test.sh
 ```
 
-The first fails on faults and prints warnings for soft limits, such as the word count. It can't tell whether a question really needs the passage, or whether the data fit the text. It also fails if a released question has another prompt, options or key.
+The first fails on faults and prints warnings for soft limits, such as the word count. It can't tell whether a question really needs the passage, or whether the data fit the text. It also fails if a released question has another prompt, options or key, or if `passages_released.json` differs from the commits it names. A commit that a shallow clone lacks is listed as `NOT CHECKED`.

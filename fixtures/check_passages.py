@@ -3,17 +3,21 @@
 python3 fixtures/check_passages.py                      check curriculum/passages
 python3 fixtures/check_passages.py bb.p.a.json ...      check only these files, still against the question bank
 python3 fixtures/check_passages.py --self-test          prove each rule catches a broken file
-python3 fixtures/check_passages.py --record-release     after a release: freeze the questions it shipped
+python3 fixtures/check_passages.py --record-release X   after a release: freeze the questions of commit X
 
 Keep it in fixtures/, because it uses the other checks. Problems fail. Warnings are for the writer to weigh.
 Passages.swift applies the structural rules too. The format is in curriculum/passages.md.
 """
 import copy
 import hashlib
+import io
 import json
 import math
 import re
+import subprocess
 import sys
+import tarfile
+import tempfile
 from collections import Counter
 from pathlib import Path
 
@@ -24,6 +28,8 @@ root = Path(__file__).resolve().parents[1]
 FILE = {"schema_version", "content_status", "id", "section", "title", "data", "sources", "blocks", "questions"}
 # Every question that ever shipped: its topic, its key, and a fingerprint of what its answers mean. The app reads the topic and key.
 RELEASED = root / "curriculum/passages_released.json"
+# 0.6.1 (18), the first release with passages. Every later one is listed in the file.
+FIRST_RELEASE = "dcc8c96e6169b9a9df15d04f79a679083d7826e5"
 QUESTION = {"id", "topic", "subtopic", "needs_passage", "prompt", "options", "key", "hint", "explanation", "sources"}
 BLOCKS = {"text": {"kind", "text"}, "table": {"kind", "label", "caption", "columns", "rows"},
           "chart": {"kind", "label", "caption", "style", "x", "y", "series"}}
@@ -292,9 +298,63 @@ def release_problems(released, files):
             for i, q in by_id(files).items() if i in released and record(q)["fingerprint"] != released[i]["fingerprint"]]
 
 
-def write_released(released):
-    lines = [f"  {json.dumps(i)}: {json.dumps(released[i])}" for i in sorted(released, key=lambda i: (i.rsplit(".q", 1)[0], int(i.rsplit(".q", 1)[1])))]
-    RELEASED.write_text("{\n" + ",\n".join(lines) + "\n}\n")
+def git(repo, *command):
+    """What git prints, or None if it fails or isn't there."""
+    try:
+        return subprocess.run(["git", *command], cwd=repo, check=True, capture_output=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def shipped(commit, repo=root):
+    """The records of a commit's passage questions, or None if this clone doesn't have it."""
+    archive = git(repo, "archive", "--format=tar", commit, "curriculum/passages")
+    if archive is None:
+        return None
+    with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
+        files = {m.name: strict_json.parse(tar.extractfile(m).read()) for m in tar if m.name.endswith(".json")}
+    return {i: record(q) for i, q in by_id(files).items()}
+
+
+def changed_since(released, questions):
+    return [f"question {i}: it was released with another prompt, options or key. Nothing was recorded" for i, q in questions.items()
+            if i in released and q["fingerprint"] != released[i]["fingerprint"]]
+
+
+def manifest_problems(manifest, releases):
+    """Compares the file with the commits it names. `releases` maps each to what `shipped` gives."""
+    questions, commits = manifest["questions"], manifest["releases"]
+    if commits[:1] != [FIRST_RELEASE] or len(set(commits)) != len(commits):
+        return [f"passages_released.json: the releases must start with {FIRST_RELEASE}, each once"]
+    first = {}
+    for commit in commits:
+        for i, q in (releases[commit] or {}).items():
+            first.setdefault(i, q)
+    isWhole = all(releases[c] is not None for c in commits)
+    # An entry stays as the first release had it. If that one can't be read, a later one can have another topic.
+    fields = ("topic", "key", "fingerprint") if isWhole else ("key", "fingerprint")
+    out = [f"passages_released.json: question {i} was released, but its entry is missing or changed. Restore it"
+           for i, q in first.items() if i not in questions or any(questions[i].get(f) != q[f] for f in fields)]
+    return out + [f"passages_released.json: question {i} is in none of the releases" for i in questions if isWhole and i not in first]
+
+
+def write_manifest(manifest, path=RELEASED):
+    questions = manifest["questions"]
+    lines = [f"  {json.dumps(i)}: {json.dumps(questions[i])}" for i in sorted(questions, key=lambda i: (i.rsplit(".q", 1)[0], int(i.rsplit(".q", 1)[1])))]
+    path.write_text(f'{{"releases": {json.dumps(manifest["releases"])},\n "questions": {{\n' + ",\n".join(lines) + "\n}}\n")
+
+
+def record_release(name, path=RELEASED, repo=root):
+    """Adds the questions a commit shipped. It never reads the working tree, and never changes or drops an entry."""
+    commit = (git(repo, "rev-parse", "--verify", "--end-of-options", f"{name}^{{commit}}") or b"").decode().strip()
+    questions, manifest = shipped(commit, repo) if commit else None, strict_json.load(path)
+    if not questions:
+        return [f"No commit {name} with passages in this clone. Nothing was recorded"]
+    found = changed_since(manifest["questions"], questions)
+    if not found:
+        releases = manifest["releases"] + [c for c in [commit] if c not in manifest["releases"]]
+        write_manifest(dict(releases=releases, questions=questions | manifest["questions"]), path)
+    return found
 
 
 def out_of_order(options):
@@ -500,6 +560,47 @@ def self_test(syllabus):
         assert after_release(lambda f, q, *_: q.update(change)) == [], change
     assert after_release(lambda f, *_: f["questions"].pop(0)) == []
 
+    # The file of released questions against the commits it names.
+    was, later = {q["id"]: record(q) for q in good["questions"]}, {"bb.p.sums.q5": record(question(5, "a"))}
+    one, two = dict(releases=[FIRST_RELEASE], questions=was), dict(releases=[FIRST_RELEASE, "b"], questions=was | later)
+    assert manifest_problems(one, {FIRST_RELEASE: was}) == [] and manifest_problems(two, {FIRST_RELEASE: was, "b": was | later}) == []
+    gone = {i: q for i, q in was.items() if i != "bb.p.sums.q1"}
+    other = was | {"bb.p.sums.q1": record(dict(question(1, "a"), prompt="What is 9 + 4?"))}
+    for questions in (gone, other, was | {"bb.p.sums.q1": dict(was["bb.p.sums.q1"], topic=other["bb.p.sums.q1"]["topic"] + "x")}):
+        assert "missing or changed" in manifest_problems(dict(one, questions=questions), {FIRST_RELEASE: was})[0]
+    # What a shallow clone lacks can't be compared, but the rest still is.
+    assert manifest_problems(two, {FIRST_RELEASE: None, "b": was | later}) == [] and manifest_problems(one, {FIRST_RELEASE: None}) == []
+    assert "missing or changed" in manifest_problems(dict(two, questions=was), {FIRST_RELEASE: None, "b": was | later})[0]
+    assert "in none of" in manifest_problems(dict(one, questions=was | later), {FIRST_RELEASE: was})[0]
+    for releases in ([], ["b"], [FIRST_RELEASE, FIRST_RELEASE]):
+        assert "must start with" in manifest_problems(dict(one, releases=releases), {})[0]
+
+    # Recording, in a repository of its own.
+    with tempfile.TemporaryDirectory() as folder:
+        repo, path = Path(folder) / "repo", Path(folder) / "released.json"
+        source = repo / "curriculum/passages/bb.p.sums.json"
+        source.parent.mkdir(parents=True)
+
+        def commit(file):
+            source.write_text(json.dumps(file))
+            done = [git(repo, *c) for c in (["init", "-q"], ["add", "."], ["-c", "user.name=Test", "-c", "user.email=test@example.org", "-c", "commit.gpgsign=false", "commit", "-qm", "Made up"])]
+            assert None not in done
+            return git(repo, "rev-parse", "HEAD").decode().strip()
+        write_manifest(dict(releases=[], questions={}), path)
+        start = commit(good)
+        source.write_text("not read")
+        assert record_release(start, path, repo) == [] and strict_json.load(path) == dict(releases=[start], questions=was)
+        # q1 is replaced by q5. Its entry stays.
+        new = commit(changed(lambda f, *_: f["questions"].__setitem__(0, question(5, "a"))))
+        assert record_release("HEAD", path, repo) == [] and record_release(new, path, repo) == []
+        both = dict(releases=[start, new], questions=was | later)
+        assert strict_json.load(path) == both
+        bad = commit(changed(lambda f, q, *_: q.update(prompt="What is 9 + 4?")))
+        assert "another prompt" in record_release(bad, path, repo)[0] and strict_json.load(path) == both
+        assert "No commit" in record_release("nowhere", path, repo)[0] and strict_json.load(path) == both
+        assert git(folder, "clone", "-q", "--depth", "1", repo.as_uri(), "shallow") is not None
+        assert shipped(start, Path(folder) / "shallow") is None and shipped(bad, Path(folder) / "shallow") == other
+
     # The same passage three times under new names, with every answer moved to b.
     many = {}
     for name in ("bb.p.one", "bb.p.two", "bb.p.three"):
@@ -527,19 +628,23 @@ if __name__ == "__main__":
     if "--self-test" in sys.argv[1:]:
         self_test(syllabus)
         sys.exit()
-    paths = [Path(p) for p in sys.argv[1:] if p != "--record-release"] or sorted((root / "curriculum/passages").glob("*.json"))
+    if "--record-release" in sys.argv[1:]:
+        if len(sys.argv) != 3 or sys.argv[1] != "--record-release":
+            sys.exit("Name the commit the release was built from: --record-release COMMIT")
+        sys.exit("\n".join(record_release(sys.argv[2])) or 0)
+    paths = [Path(p) for p in sys.argv[1:]] or sorted((root / "curriculum/passages").glob("*.json"))
     files = {p.stem: strict_json.load(p) for p in paths}
     bank = by_id({p.stem: strict_json.load(p) for p in sorted((root / "curriculum/questions").glob("*.json"))})
     found = problems(syllabus, files, bank)
-    released = strict_json.load(RELEASED)
+    manifest = strict_json.load(RELEASED)
+    releases = {commit: shipped(commit) for commit in manifest["releases"]}
     if not found:
-        found = release_problems(released, files)
+        found = release_problems(manifest["questions"], files)
+    found += manifest_problems(manifest, releases)
     if found:
         sys.exit("\n".join(found + [f"{len(found)} problems"]))
-    if "--record-release" in sys.argv[1:]:
-        # Questions that are gone stay, so their IDs are never used again.
-        write_released(released | {i: record(q) for i, q in by_id(files).items()})
-        sys.exit()
+    for commit in [c for c, questions in releases.items() if questions is None]:
+        print(f"NOT CHECKED: passages_released.json against release {commit}, which this clone doesn't have. Run: git fetch --unshallow")
     for warning in warnings(files):
         print(f"Warning: {warning}")
     questions = [q for f in files.values() for q in f["questions"]]

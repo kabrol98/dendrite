@@ -179,7 +179,8 @@ final class PassageModel: QuestionAnswering {
         var last: [String: Int] = [:]
         for (index, use) in record.uses.enumerated() { Passage.id(ofQuestion: use.questionID).map { last[$0] = index } }
         let held = Set(record.heldQuestionIDs.compactMap(Passage.id(ofQuestion:)))
-        return pool.filter { !held.contains($0.id) }.min { last[$0.id, default: -1] < last[$1.id, default: -1] }.map { Offer(passage: $0, isRepeat: true) }
+        let used = record.usedQuestionIDs
+        return pool.filter { !held.contains($0.id) && visible($0).contains { used.contains($0.id) } }.min { last[$0.id, default: -1] < last[$1.id, default: -1] }.map { Offer(passage: $0, isRepeat: true) }
     }
 
     // MARK: Answering
@@ -189,7 +190,10 @@ final class PassageModel: QuestionAnswering {
         guard screen == .choosing, let offer = offer(filter) else { return }
         let passage = offer.passage
         let new = PassageSession(id: UUID().uuidString, kind: .practice, section: passage.section, started: study.now())
-        let uses = offer.added.isEmpty ? new.reserve([passage]) : new.reserve([], questionIDs: offer.added.map(\.id))
+        // A repeat leaves out what an update added, which would otherwise be used up while she asked for another topic.
+        let used = offer.isRepeat ? record.usedQuestionIDs : []
+        let asked = offer.isRepeat ? passage.questions.filter { used.contains($0.id) } : offer.added.isEmpty ? passage.questions : offer.added
+        let uses = new.reserve([], questionIDs: asked.map(\.id))
         guard write({ try study.store.startPassages(new, reserving: uses) }, then: { $0.save(new, uses: uses) }) else { return }
         (session, self.passage, questionID, picked, notice, scroll) = (new, passage, nil, nil, nil, 0)
         (questionID, screen) = (nextQuestion?.id, .question)
