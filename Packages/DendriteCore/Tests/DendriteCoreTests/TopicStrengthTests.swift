@@ -38,14 +38,17 @@ import Testing
                 on: LoggedExam(id: "e\(exam)", name: "E", day: noon(exam).localDay))
         }
 
-        func strengths(before today: StudyMoment? = nil) throws -> TopicStrengths {
-            var bank = bank
-            bank.questions = questions
+        func library() throws -> CardLibrary {
             let cards = (1...30).map { ["id": "t\($0)", "topic": "kinetics", "kind": "typed", "prompt": "P\($0)?", "answer": "yes", "accepted_answers": ["yes"], "explanation": "E", "sources": ["s"], "core": cardsAreCore] as [String: Any] }
             let file = try JSONSerialization.data(withJSONObject: [
                 "schema_version": 1, "category": "1A", "sources": [["id": "s", "title": "T", "url": "https://example.org/a"]], "cards": cards, "drawings_needed": [],
             ] as [String: Any])
-            let library = try CardLibrary(syllabus: syllabusJSON(), cardFiles: [file])
+            return try CardLibrary(syllabus: syllabusJSON(), cardFiles: [file])
+        }
+        func strengths(before today: StudyMoment? = nil) throws -> TopicStrengths {
+            var bank = bank
+            bank.questions = questions
+            let library = try library()
             return TopicStrengths(
                 syllabus: library.syllabus, curriculum: curriculum, history: StudyHistory(observations), bank: QuestionBank(bank, discussed: discussed),
                 cards: CardSchedule(cards: RecallCards(library: library), record: facts), mistakes: mistakes, dismissed: dismissed, discussed: discussed, before: today)

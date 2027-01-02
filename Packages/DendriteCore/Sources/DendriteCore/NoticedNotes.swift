@@ -242,6 +242,8 @@ public struct NotebookChoices: Codable, Hashable, Sendable {
     /// Whether today's is settled.
     public func isChosen(at now: StudyMoment) -> Bool { offer.map { now.days(since: $0.at) == 0 } ?? false }
     public mutating func choose(_ noteID: String?, at now: StudyMoment) { offer = Offer(at: now, noteID: noteID) }
+    /// Also on an earlier day.
+    public var lastSuggested: String? { offer?.noteID }
     public func today(at now: StudyMoment) -> String? { isChosen(at: now) ? offer?.noteID : nil }
 }
 

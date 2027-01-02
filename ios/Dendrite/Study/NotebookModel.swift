@@ -6,14 +6,17 @@ import Observation
 struct NoteDraft: Hashable {
     /// `nil` for a new one.
     var entryID: String?
+    /// A note the app made itself. Only its wording can change.
+    var noticedID: String?
     var sentence = ""
     var point: MixUpNotebook.Point?
     /// What she missed, when she writes one after work on a gap.
     var itemID, answer: String?
 }
 
-/// The tutor's notebook: keeps the notebook, reads the saved answers into it, and asks the one question that looks back. The rules are in
-/// `MixUpNotebook`. It is saved as one setting, and nothing here sends anything.
+/// The tutor's notebook: keeps what she confirmed or wrote, reads the saved answers into it, and asks the one question that looks back. The
+/// rules are in `MixUpNotebook`. What the app notices itself is in `NotebookNotes.swift`, and only what she decided about it is saved. Nothing
+/// here sends anything.
 @MainActor @Observable
 final class NotebookModel {
     /// The note that comes back today.
@@ -32,13 +35,18 @@ final class NotebookModel {
     }
 
     static let key = "memory.notebook"
-    static func keptKey(_ number: Int) -> String { "\(key).kept.\(number)" }
-    private let study: StudyModel
-    private let practice: PracticeModel
+    /// Apart from her notes, so that a version without it still reads those.
+    static let choicesKey = "memory.notebook.choices"
+    static func keptKey(_ number: Int, _ key: String = key) -> String { "\(key).kept.\(number)" }
+    let study: StudyModel
+    let practice: PracticeModel
     /// Owns this, and knows what each question and card tests.
-    private unowned let gaps: GapModel
+    unowned let gaps: GapModel
     private let generation: Int
     private(set) var notebook = MixUpNotebook()
+    private(set) var choices = NotebookChoices()
+    /// What she just removed, until she looks at something else.
+    var removal: Removal?
     var title: String { "\(study.preferences.tutorName)’s notebook" }
     /// What is saved is damaged or from a newer version. Nothing is saved over it.
     private(set) var isUnreadable = false
@@ -46,29 +54,44 @@ final class NotebookModel {
     private(set) var canStartOver = false
     private(set) var comeback: Comeback?
     /// Until then a question's idea isn't known, and an answer could be taken for less than it is.
-    @ObservationIgnored private var hasLoaded = false
+    private(set) var hasLoaded = false
+    /// Kept until something in it changes, because it goes through every answer.
+    @ObservationIgnored var latest: (basis: NoticedBasis, found: Noticed)?
 
     init(study: StudyModel, practice: PracticeModel, gaps: GapModel) {
         (self.study, self.practice, self.gaps) = (study, practice, gaps)
         generation = study.generation
         do {
-            guard let data = try study.store.setting(Self.key) else { return }
-            if let saved = try? JSONDecoder().decode(MixUpNotebook.self, from: data), saved.isSound { notebook = saved } else { (isUnreadable, canStartOver) = (true, true) }
+            // Both first: if one of them can't be read at all, nobody knows what is saved.
+            let (notes, decided) = (try study.store.setting(Self.key), try study.store.setting(Self.choicesKey))
+            if let notes { if let saved = Self.notebook(notes) { notebook = saved } else { (isUnreadable, canStartOver) = (true, true) } }
+            if let decided { if let saved = Self.choices(decided) { choices = saved } else { (isUnreadable, canStartOver) = (true, true) } }
         } catch { isUnreadable = true }
     }
 
+    private static func notebook(_ data: Data) -> MixUpNotebook? { (try? JSONDecoder().decode(MixUpNotebook.self, from: data)).flatMap { $0.isSound ? $0 : nil } }
+    private static func choices(_ data: Data) -> NotebookChoices? { (try? JSONDecoder().decode(NotebookChoices.self, from: data)).flatMap { $0.isSound ? $0 : nil } }
+
+    @discardableResult
+    private func change(isHers: Bool = true, _ edit: (inout MixUpNotebook) -> Void) -> Bool { decide(isHers: isHers) { notebook, _ in edit(&notebook) } }
+
     /// False if it could not be saved, and then nothing changed. She is told only about what she did herself.
     @discardableResult
-    private func change(isHers: Bool = true, _ edit: (inout MixUpNotebook) -> Void) -> Bool {
+    func decide(isHers: Bool = true, _ edit: (inout MixUpNotebook, inout NotebookChoices) -> Void) -> Bool {
         guard study.generation == generation, !isUnreadable else { return false }
-        var new = notebook
-        edit(&new)
-        guard new != notebook else { return true }
-        do { try study.store.saveSetting(Self.key, JSONEncoder().encode(new)) } catch {
+        var (new, decided) = (notebook, choices)
+        edit(&new, &decided)
+        do {
+            var changes: [SettingChange] = []
+            if new != notebook { changes.append((Self.key, try JSONEncoder().encode(new))) }
+            if decided != choices { changes.append((Self.choicesKey, try JSONEncoder().encode(decided))) }
+            guard !changes.isEmpty else { return true }
+            try study.store.saveSettings(changes)
+        } catch {
             if isHers { study.saveFailed = true }
             return false
         }
-        notebook = new
+        (notebook, choices) = (new, decided)
         return true
     }
 
@@ -76,13 +99,16 @@ final class NotebookModel {
     func startOver() {
         guard study.generation == generation, canStartOver else { return }
         do {
-            if let old = try study.store.setting(Self.key) {
-                guard let free = try (1...9).map(Self.keptKey).first(where: { try study.store.setting($0) == nil }) else { throw CocoaError(.fileWriteUnknown) }
-                try study.store.saveSetting(free, old)
+            // Only what can't be read.
+            var changes: [SettingChange] = []
+            for (key, isReadable) in [(Self.key, { Self.notebook($0) != nil }), (Self.choicesKey, { Self.choices($0) != nil })] as [(String, (Data) -> Bool)] {
+                guard let old = try study.store.setting(key), !isReadable(old) else { continue }
+                guard let free = try (1...9).map({ Self.keptKey($0, key) }).first(where: { try study.store.setting($0) == nil }) else { throw CocoaError(.fileWriteUnknown) }
+                changes += [(free, old), (key, nil)]
             }
-            try study.store.saveSetting(Self.key, JSONEncoder().encode(MixUpNotebook()))
+            try study.store.saveSettings(changes)
         } catch { study.saveFailed = true; return }
-        (notebook, isUnreadable, canStartOver) = (MixUpNotebook(), false, false)
+        (isUnreadable, canStartOver) = (false, false)
     }
 
     // MARK: Writing
@@ -117,11 +143,13 @@ final class NotebookModel {
 
     func canSave(_ draft: NoteDraft) -> Bool {
         let length = draft.sentence.trimmingCharacters(in: .whitespacesAndNewlines).count
-        return draft.point != nil && length > 0 && length <= MixUpNotebook.maximumSentence && !isUnreadable
+        return (draft.point != nil || draft.noticedID != nil) && length > 0 && length <= MixUpNotebook.maximumSentence && !isUnreadable
     }
 
     func save(_ draft: NoteDraft) -> Bool {
-        guard canSave(draft), let point = draft.point else { return false }
+        guard canSave(draft) else { return false }
+        if let id = draft.noticedID { return decide { $1.reword(id, draft.sentence) } }
+        guard let point = draft.point else { return false }
         return change {
             if let id = draft.entryID { $0.correct(id, to: draft.sentence, on: point, at: study.now()) } else {
                 $0.add(UUID().uuidString, draft.sentence, by: .student, on: point, itemID: draft.itemID, answer: draft.answer, at: study.now())
@@ -129,7 +157,6 @@ final class NotebookModel {
         }
     }
 
-    func delete(_ entry: MixUpNotebook.Entry) { change { $0.delete(entry.id) } }
     func reopen(_ entry: MixUpNotebook.Entry) { change { $0.reopen(entry.id, at: study.now()) } }
 
     /// What a note on a topic can be about, so that a question can test it.
@@ -137,7 +164,7 @@ final class NotebookModel {
 
     // MARK: Coming back
 
-    private func idea(_ itemID: String) -> String? { gaps.ideas.lazy.compactMap { $0.idea(for: itemID) }.first?.id }
+    func idea(_ itemID: String) -> String? { gaps.ideas.lazy.compactMap { $0.idea(for: itemID) }.first?.id }
 
     /// Takes in the answers since the last time, once what they test is known.
     func update() async {
@@ -148,7 +175,12 @@ final class NotebookModel {
         refresh()
     }
 
-    func refresh() { change(isHers: false, takeIn) }
+    func refresh() {
+        decide(isHers: false) {
+            takeIn(&$0)
+            $1.correct(at: study.now())
+        }
+    }
 
     private func takeIn(_ notebook: inout MixUpNotebook) {
         guard hasLoaded, !notebook.entries.isEmpty, !practice.isUnreadable, !practice.isInTimedSection else { return }
@@ -162,14 +194,15 @@ final class NotebookModel {
         return current
     }
 
-    /// For the day's plan. Whether a note comes back today.
+    /// For the day's plan. Whether a note comes back today, or the app suggests one of its own.
     func chooseToday() -> Bool {
         guard hasLoaded, !practice.isUnreadable else { return false }
         change(isHers: false) {
             takeIn(&$0)
             $0.chooseToday(from: practice.bank, idea: idea, at: study.now())
         }
-        return today != nil
+        if today == nil { chooseSuggestion() }
+        return today != nil || suggestion != nil
     }
 
     var today: Today? {
@@ -181,14 +214,20 @@ final class NotebookModel {
     /// For its page. Her answer stays on screen when she returns to it, until the note is offered again.
     func open(_ entryID: String) {
         refresh()
-        let isOffered = today.map { $0.entry.id == entryID && !$0.isDone } == true
+        let isOffered = notebook.entry(entryID).map(canTry) == true
         if let comeback, comeback.entryID == entryID, comeback.run.answer != nil, !isOffered { comeback.run.showedAnswers() } else { start(entryID) }
     }
 
-    /// Asks a question for the note that comes back today. It is an ordinary answer, so there is no place to save.
+    /// Whether a new question can check it now. Once a day for each note.
+    func canTry(_ entry: MixUpNotebook.Entry) -> Bool {
+        let now = study.now()
+        return entry.state == .open && entry.daysAway(at: now) == 0 && entry.tried(onDayOf: now) == nil && notebook.question(for: entry, in: practice.bank, idea: idea) != nil
+    }
+
+    /// Asks a question for a note that is due. It is an ordinary answer, so there is no place to save.
     func start(_ entryID: String) {
-        guard study.generation == generation, gaps.blocking == nil, !practice.isInTimedSection, let today, !today.isDone, today.entry.id == entryID,
-              let found = notebook.question(for: today.entry, in: practice.bank, idea: idea) else { comeback = nil; return }
+        guard study.generation == generation, gaps.blocking == nil, !practice.isInTimedSection, let entry = notebook.entry(entryID), canTry(entry),
+              let found = notebook.question(for: entry, in: practice.bank, idea: idea) else { comeback = nil; return }
         comeback = Comeback(entryID: entryID, run: QuestionRun(MixUpNotebook.sessionID(for: entryID, UUID().uuidString), [found.question.id], practice: practice), isSamePoint: found.isSamePoint)
     }
 

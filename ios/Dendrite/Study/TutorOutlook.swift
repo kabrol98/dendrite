@@ -5,7 +5,6 @@ import Foundation
 @MainActor struct TutorOutlook {
     enum Pick {
         case open(OpenWork)
-        case note(MixUpNotebook.Entry)
         case week(WeekModel.Row)
         case review
     }
@@ -48,10 +47,9 @@ import Foundation
         return "You last worked on \(plan.name(of: last.id).lowercasedFirst) \(days <= 0 ? "today" : days == 1 ? "yesterday" : "on \(last.at.localDay.friendly)")."
     }
 
-    /// What she left unfinished lately, then the note that comes back today, then the rest of today's week.
+    /// What she left unfinished lately, then the rest of today's week. Notes that come back are on Today.
     var pick: Pick? {
         if let work = openWork.recent.first { return .open(work) }
-        if let note = week.note, !note.isDone { return .note(note.entry) }
         if let row = week.next { return .week(row) }
         return plan.offer.map { $0.count > 0 } == true && !week.isUnreadable ? .review : nil
     }
@@ -69,20 +67,18 @@ import Foundation
             case .lesson(let lesson): "the lesson “\(lesson.title)”"
             }
             return "You could pick up \(name) where you left off."
-        case .note(let entry): return gaps.notebook.reason(entry)
         case .week(let row): return "Next in your week: \(row.title). \(row.why)"
         case .review: return "Your daily review has cards due today."
         }
     }
 
     func button(_ pick: Pick) -> String {
-        switch pick { case .open: "Continue"; case .note: "Try one question"; case .week: "Start"; case .review: "Start your review" }
+        switch pick { case .open: "Continue"; case .week: "Start"; case .review: "Start your review" }
     }
 
     func follow(_ pick: Pick, _ navigation: Navigation) {
         switch pick {
         case .open(let work): navigation.resume(work, gaps: gaps, guided: guided)
-        case .note(let entry): navigation.openComeback(entry.id)
         case .week(let row): week.open(row.item, navigation)
         case .review: navigation.openReview()
         }

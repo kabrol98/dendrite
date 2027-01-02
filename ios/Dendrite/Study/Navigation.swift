@@ -43,7 +43,8 @@ final class Navigation {
         /// Work on her gaps in one topic: before it starts, the open session, and a few questions to see whether there is a gap.
         case gapStart(String), gap, gapCheck(String)
         /// What the tutor remembers, and the question for one of those notes.
-        case notebook, comeback(String)
+        /// `notebook` opens at a note, if it names one.
+        case notebook(String? = nil), comeback(String)
     }
 
     private struct Place { let tab: Destination; var screen: Screen? }
@@ -65,6 +66,8 @@ final class Navigation {
     var recallSearch = ""
     var tutorSearch = ""
     var sheet: Sheet?
+    /// With the name she gave the tutor.
+    var notebookTitle = "Your tutor’s notebook"
     /// The search field takes the cursor, and turns this off.
     var wantsSearch = false
 
@@ -92,7 +95,7 @@ final class Navigation {
         case .timed: "Timed section"
         case .week: "Your week"
         case .connections: "Topic connections"
-        case .notebook: "Notebook"
+        case .notebook: notebookTitle
         case .lesson(let lesson): lesson.title
         case .topic, .tutorTopic, .review, .session, .guidedLesson, .gapStart, .gap, .gapCheck, .comeback: "Back"
         }
@@ -136,8 +139,11 @@ final class Navigation {
         open(session.place.step == .lesson ? lesson.map { .guidedLesson($0.id) } ?? .gap : .gap, in: .tutor)
     }
 
-    func openNotebook() { open(.notebook, in: .tutor) }
-    func openComeback(_ entryID: String) { open(.comeback(entryID), in: .tutor) }
+    /// It is part of Progress. From the question for a note that was opened there, it leads back instead of opening a second one.
+    func openNotebook(_ noteID: String? = nil) {
+        if case .comeback = screen, places.count > 1, case .notebook = places[places.count - 2].screen { back() } else { open(.notebook(noteID), in: .progress) }
+    }
+    func openComeback(_ entryID: String) { open(.comeback(entryID), in: destination) }
 
     /// Where unfinished work goes on.
     func resume(_ work: OpenWork, gaps: GapModel, guided: GuidedLessonShelf) {

@@ -38,8 +38,8 @@ final class GapModel {
 
     private let study: StudyModel
     private let practice: PracticeModel
-    private let strengths: TopicStrengthModel
-    private let guided: GuidedLessonShelf
+    let strengths: TopicStrengthModel
+    let guided: GuidedLessonShelf
     private let service: any TutorService
     private let generation: Int
     /// The unfinished one. At most one topic at a time.
