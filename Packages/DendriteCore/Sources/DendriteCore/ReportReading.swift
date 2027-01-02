@@ -188,7 +188,10 @@ public struct ReportReading: Hashable, Sendable {
     private mutating func add(_ row: Row, to part: ReportPart) {
         guard let known = rows[part], !conflicting.contains(part) else { if rows[part] == nil { rows[part] = row }; return }
         func differ(_ a: Int?, _ b: Int?) -> Bool { a != nil && b != nil && a != b }
-        if differ(known.right, row.right) || differ(known.total, row.total) { conflicting.insert(part); rows[part] = Row() } else { rows[part] = Row(right: known.right ?? row.right, total: known.total ?? row.total) }
+        if differ(known.right, row.right) || differ(known.total, row.total) { conflicting.insert(part); rows[part] = Row() } else {
+            // If only one of them has a number right, the other one may have had another.
+            rows[part] = Row(right: known.right == row.right ? row.right : nil, total: known.total ?? row.total)
+        }
     }
 
     /// A row with its number of questions in brackets, then the share that is right.

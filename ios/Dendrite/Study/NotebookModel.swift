@@ -12,7 +12,7 @@ struct NoteDraft: Hashable {
     var itemID, answer: String?
 }
 
-/// "What I remember": keeps the notebook, reads the saved answers into it, and asks the one question that looks back. The rules are in
+/// The tutor's notebook: keeps the notebook, reads the saved answers into it, and asks the one question that looks back. The rules are in
 /// `MixUpNotebook`. It is saved as one setting, and nothing here sends anything.
 @MainActor @Observable
 final class NotebookModel {
@@ -39,6 +39,7 @@ final class NotebookModel {
     private unowned let gaps: GapModel
     private let generation: Int
     private(set) var notebook = MixUpNotebook()
+    var title: String { "\(study.preferences.tutorName)’s notebook" }
     /// What is saved is damaged or from a newer version. Nothing is saved over it.
     private(set) var isUnreadable = false
     /// Nobody knows what is saved, so there is nothing to start over from either.

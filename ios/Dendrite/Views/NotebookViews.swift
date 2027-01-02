@@ -33,7 +33,7 @@ struct NotebookCard: View {
     var body: some View {
         let open = notebook.notebook.entries(.open)
         VStack(alignment: .leading, spacing: 12) {
-            Text("What I remember").font(.display(25)).accessibilityAddTraits(.isHeader)
+            Text(verbatim: notebook.title).font(.display(25)).accessibilityAddTraits(.isHeader)
             if notebook.isUnreadable {
                 NotebookUnread(notebook: notebook)
             } else {
@@ -82,7 +82,7 @@ struct NotebookPage: View {
 
     var body: some View {
         Page {
-            PageTitle(title: "What I remember", detail: "Mix-ups you and your tutor noted, so you can come back to them.")
+            PageTitle(title: notebook.title, detail: "Mix-ups you and your tutor noted, so you can come back to them.")
             if notebook.isUnreadable {
                 VStack(alignment: .leading, spacing: 12) { NotebookUnread(notebook: notebook) }.card()
             } else {
@@ -295,7 +295,7 @@ struct ComebackPage: View {
             }
         } else {
             Text("Nothing to try right now").font(.display(28)).accessibilityAddTraits(.isHeader)
-            Text("There’s no new question for this note today. It stays in What I remember.")
+            Text("There’s no new question for this note today. It stays in the notebook.")
             Button("Done") { navigation.back() }.buttonStyle(.primary)
         }
     }

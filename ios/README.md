@@ -135,7 +135,9 @@ A page passes its keys to `.keys(_:shown:)`, and `Keys.press` decides whether a 
 - **Resumes** at the step she left. Each setting is saved as she changes it, by the same code as in Profile and Practice exams. The MCAT date is saved only when she confirms it.
 - **Steps aside** when she opens a screen from it. A bar leads back. Doing so from the last step finishes the tour, so the next launch opens on her work. **Done** on the last step leads to Today.
 
-Its place is the setting `tour`. Erasing all data keeps only that it was finished.
+**An update's own tour** (`Tour.notebook`) is shorter and opens once for someone who finished the first tour and hasn't seen that update's notes. Its last step lists whatever else is new. Finishing or skipping it marks the notes as seen, so the card on Today doesn't repeat them. Its place isn't saved. `RootView` starts it, never over a timed section.
+
+The first tour's place is the setting `tour`. Erasing all data keeps only that it was finished.
 
 ## What’s new
 

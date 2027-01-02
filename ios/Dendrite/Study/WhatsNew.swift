@@ -45,7 +45,7 @@ extension WhatsNew {
     ])
 
     static let tutorMemory = WhatsNew(id: "tutor-memory", items: [
-        TourFeature(id: "tutor-memory", title: "What I remember", text: "When your tutor guesses a mix-up and you say yes, it’s noted on the Tutor page, and a new question comes back to it after a few days. You can change or delete a note, or write your own.", icon: "bookmark", place: .tab(.tutor)),
+        TourFeature(id: "tutor-memory", title: "Your tutor’s notebook", text: "When your tutor guesses a mix-up and you say yes, it’s noted on the Tutor page, and a new question comes back to it after a few days. You can change or delete a note, or write your own.", icon: "bookmark", place: .tab(.tutor)),
         TourFeature(id: "tutor-knows", title: "A tutor that knows where you are", text: "With ChatGPT connected, your tutor can use your notes and how your topics are going, in chats and when you work on a topic. It asks you once, and you can turn it off in Profile.", icon: "text.bubble", place: .tab(.tutor)),
     ])
 }
@@ -103,6 +103,9 @@ final class WhatsNewModel {
         let ids = sets.map(\.id)
         if let record, !record.seen.isSuperset(of: ids) { save { $0.seen.formUnion(ids) } }
     }
+
+    /// The notebook's tour, for someone who knew the app before it. Everything else she hasn't seen is its last step.
+    var tourOfUpdate: Tour? { isOffered && !isForNew ? .notebook(unseen) : nil }
 
     /// If it can't be saved, she only sees the card again next time, so nothing is reported.
     private func save(_ change: (inout WhatsNewRecord) -> Void) {
