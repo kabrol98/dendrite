@@ -115,6 +115,9 @@ public struct BankSnapshot: Hashable, Sendable {
     public var heldQuestionIDs: Set<String> = []
     /// Asked in any timed section, so never new again. She may have read one without answering it.
     public var timedQuestionIDs: Set<String> = []
+    /// Passage questions she used that the app no longer has. They are not in `questions`, so they are never asked and count for no topic,
+    /// as with a retired one.
+    public var withdrawn: [String: ReleasedQuestion] = [:]
 
     /// Stands in for the time of a flag whose own cannot be read. The question stays hidden.
     public static let unknownTime = StudyMoment(millisecondsSince1970: 0, timeZoneID: "GMT", localDay: LocalDay("1970-01-01")!)
@@ -297,7 +300,7 @@ public struct QuestionBank: Sendable {
 
     /// Questions answered right without a hint at such a moment, and not after seeing the answer that day, by today's key. One hidden or withdrawn since then still counts.
     public func answeredRight(where counts: (StudyMoment) -> Bool) -> Set<String> {
-        let keys = Dictionary(record.questions.map { ($0.id, $0.content.keyID) }) { first, _ in first }
+        let keys = Dictionary(record.questions.map { ($0.id, $0.content.keyID) }) { first, _ in first }.merging(record.withdrawn.mapValues(\.key)) { first, _ in first }
         return Set(record.uses.filter { !$0.wasHinted && $0.optionID != nil && $0.optionID == keys[$0.questionID] && !afterSeeing.contains($0) && counts($0.used) }.map(\.questionID))
     }
 
@@ -368,7 +371,22 @@ public struct QuestionBank: Sendable {
         }
         return SessionReport(
             items: items, onlyHinted: uses(in: session.id).filter { $0.wasHinted && $0.optionID == nil },
-            left: left(for: session, at: items.last?.answered ?? session.started))
+            left: left(for: session, at: items.last?.answered ?? session.started), withdrawn: withdrawn(in: session.id))
+    }
+
+    /// Answers and opened hints of a session whose question the app no longer has. A hidden one is still there.
+    private func withdrawn(in sessionID: String) -> Int {
+        let gone = record.uses.filter { $0.sessionID == sessionID && $0.isSpent && byID[$0.questionID] == nil }
+        if gone.isEmpty { return 0 }
+        let current = Set(record.questions.filter { !$0.isRetired }.map(\.id))
+        return gone.count { !current.contains($0.questionID) }
+    }
+
+    /// What was due when the day began, by the questions as they are now, without those she went over since.
+    public func dueThisMorning(at now: StudyMoment) -> [Review] {
+        var before = record
+        before.uses.removeAll { now.days(since: $0.used) == 0 }
+        return QuestionBank(before, discussed: discussed).reviews(at: now).filter(\.isDue)
     }
 }
 
@@ -407,6 +425,8 @@ public struct SessionReport: Hashable, Sendable {
     public let onlyHinted: [QuestionUse]
     /// What was left in the topic, or in every topic of a review across them, at the last answer.
     public let left: QuestionBank.Standing
+    /// How many she used that the app no longer has. They are in none of the above.
+    public var withdrawn = 0
 
     public var wentWell: [Item] { items.filter { $0.result == .right } }
     public var didNot: [Item] { items.filter { $0.result != .right } }

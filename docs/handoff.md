@@ -9,7 +9,7 @@ For the agent continuing Dendrite on another Mac. This file is public: keep pers
 | Area | State | Read |
 |---|---|---|
 | ChatGPT sign-in | Works live on the owner's iPad (Pro) and the student's iPad (Plus). | [Results](tasks/000-results.md), [contract](tasks/000-contract.md) |
-| Student app, version 0.3.0 | Today, Tutor, Recall and Progress work. The student's iPad still has 0.1.3; the owner tests newer versions through TestFlight. | [App](../ios/README.md), [design notes](design/README.md) |
+| Student app, version 0.6.1 | Today, Tutor, Recall and Progress work. The student's iPad still has 0.1.3; the owner tests newer versions through TestFlight. | [App](../ios/README.md), [design notes](design/README.md) |
 | Core logic and storage | Used by the app; tested on macOS and in the simulator | [Package](../Packages/DendriteCore) |
 | Amino acid deck | 20 structures and 40 code cards. Fact-checked, but stays "pending human review" until the student has used it. | [Deck](../curriculum/amino_acids.json), [drawings](../curriculum/amino_acid_structures.json), [review sheet](../curriculum/amino_acids_review.md) |
 | Functional group deck | 35 groups, 27 of them core, and 15 molecules, with drawings. Two models agreed with every key without seeing it, but it stays "pending human review". In Recall: name, draw, and find the groups in a molecule. Tried in the simulator only. | [Review sheet and answer rule](../curriculum/functional_groups_review.md), [deck](../curriculum/functional_groups.json) |
@@ -34,7 +34,7 @@ For the agent continuing Dendrite on another Mac. This file is public: keep pers
 | What’s new | One line on Today after an update, leading to what was added. Also in Profile. Tried in the simulator only. | [Rules](../ios/README.md#whats-new) |
 | Sharing progress | The student can share a summary and a data file by hand. Nothing is sent without her tap. Tried in the simulator only. | [What’s in them](../ios/README.md#sharing-progress) |
 | Backup export and import | Saving and restoring work on an iPad. Restoring after a reinstall has only been tried in the simulator, and restoring under another bundle ID is untested. | [Stored data](../ios/README.md#stored-data) |
-| TestFlight | Uploads work, and the owner has installed 0.2.0 from it. The student hasn't moved to it yet. | [Task](tasks/001-release.md) |
+| TestFlight | Uploads work; the newest is 0.6.1 (18). The student is invited and hasn't moved to it yet. [Version numbers](tasks/001-release.md#version-numbers) go up only for what reaches her. | [Task](tasks/001-release.md) |
 | CI | Runs the tests and an unsigned Release build on every pull request | [Workflow](../.github/workflows/tests.yml) |
 
 `ios/` is the student app. It grew out of the sign-in test app and keeps that code in `SignIn/`. `spikes/loopback/` is the earlier callback test, kept only for repeating it on another iPad.
