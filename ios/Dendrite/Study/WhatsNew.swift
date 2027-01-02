@@ -41,7 +41,8 @@ extension WhatsNew {
     ])
 
     static let tutorMemory = WhatsNew(id: "tutor-memory", items: [
-        TourFeature(id: "tutor-memory", title: "What I remember", text: "When your tutor guesses a mix-up and you say yes, it’s noted on the Tutor page, and a new question comes back to it after a few days. You can change or delete a note, or write your own. With ChatGPT connected, your tutor can use these notes and how your topics are going. It asks you once.", icon: "bookmark", place: .tab(.tutor)),
+        TourFeature(id: "tutor-memory", title: "What I remember", text: "When your tutor guesses a mix-up and you say yes, it’s noted on the Tutor page, and a new question comes back to it after a few days. You can change or delete a note, or write your own.", icon: "bookmark", place: .tab(.tutor)),
+        TourFeature(id: "tutor-knows", title: "A tutor that knows where you are", text: "With ChatGPT connected, your tutor can use your notes and how your topics are going, in chats and when you work on a topic. It asks you once, and you can turn it off in Profile.", icon: "text.bubble", place: .tab(.tutor)),
     ])
 }
 

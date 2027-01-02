@@ -8,7 +8,7 @@ enum TutorSharingWords {
     static let memory = "Your open mix-ups and those sorted out lately, each with its topic and day. How your topics are going, by name, and what you last worked on."
     static let rows: [(title: String, detail: String)] = [
         ("What your tutor remembers", memory),
-        ("What you ask about", "The topic, or the question with your answer and its explanation. In the two lessons with a chat, also up to three notes on what you studied."),
+        ("What you ask about", "The topic or lesson, or the question with your answer and its explanation. In the two lessons with a chat, also up to three notes on what you studied."),
         ("What you missed, when you work on a gap", "The questions and cards you missed on that topic, your answers, why you missed it on practice exams, and Dendrite’s own notes on it."),
         ("Your conversation", "What you and your tutor write, screenshots you attach, and your tutor’s style."),
     ]
@@ -30,6 +30,9 @@ struct TutorSharingPage: View {
     var body: some View {
         let sharing = gaps.sharing, isOn = sharing.isOn
         Page {
+            // "See exactly what's sent" in a chat leads here.
+            let isExactFirst = chat?.isSharing == true
+            if isExactFirst { exact }
             VStack(alignment: .leading, spacing: 16) {
                 Text(TutorSharingWords.intro).fixedSize(horizontal: false, vertical: true)
                 ForEach(TutorSharingWords.rows, id: \.title) { row in
@@ -45,19 +48,18 @@ struct TutorSharingPage: View {
                 if isOn {
                     Label("You agreed to this.", systemImage: "checkmark.circle").foregroundStyle(Color.ring)
                     Button("Turn it off") { gaps.turnOffSharing(); done(false) }.buttonStyle(.quiet)
-                } else {
-                    Button("Agree") { if sharing.agree() { done(true) } }.buttonStyle(.primary).accessibilityHint("Lets Dendrite send this when you use your tutor")
                 }
                 Text(TutorSharingWords.without).font(.footnote).foregroundStyle(Color.quiet)
             }
             .fixedSize(horizontal: false, vertical: true)
             .card()
-            if showsExact {
-                let memory = sharing.memory(on: chat?.subject)
-                if let memory { TutorMemoryCard(memory: memory) } else { Text("There is nothing to remember yet.").card() }
-                exact(chat.flatMap { $0.isSharing ? ("With your next message, word for word", $0.instructions) : nil } ?? memory.map { ("The same, word for word", $0.background) })
-            } else {
-                Button("See exactly what’s sent") { showsExact = true }.buttonStyle(.quiet)
+            if showsExact, !isExactFirst { exact } else if !isExactFirst { Button("See exactly what’s sent") { showsExact = true }.buttonStyle(.quiet) }
+        }
+        // Always in view, since the list is longer than the sheet.
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if !isOn {
+                Button("Agree") { if sharing.agree() { done(true) } }.buttonStyle(.primary).accessibilityHint("Lets Dendrite send this when you use your tutor")
+                    .padding(.vertical, 12).frame(maxWidth: .infinity).background(Color.paper).overlay(alignment: .top) { Color.line.frame(height: 1) }
             }
         }
         .background(Color.canvas).foregroundStyle(Color.ink)
@@ -66,14 +68,19 @@ struct TutorSharingPage: View {
         .ignoresTapsAtFirst(isOn)
     }
 
-    @ViewBuilder private func exact(_ part: (title: String, text: String)?) -> some View {
-        if let part {
-            VStack(alignment: .leading, spacing: 10) {
-                Text(part.title).eyebrow()
-                Text(verbatim: part.text).font(.footnote.monospaced()).textSelection(.enabled).accessibilityIdentifier("exact-memory")
-            }
-            .fixedSize(horizontal: false, vertical: true).card()
+    /// As it is now, in words and then as it goes out.
+    @ViewBuilder private var exact: some View {
+        let memory = gaps.sharing.memory(on: chat?.subject)
+        if let memory { TutorMemoryCard(memory: memory) } else { Text("There is nothing to remember yet.").card() }
+        if let chat, chat.isSharing { verbatim("With your next message, word for word", chat.instructions) } else if let memory { verbatim("The same, word for word", memory.background) }
+    }
+
+    private func verbatim(_ title: String, _ text: String) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(title).eyebrow()
+            Text(verbatim: text).font(.footnote.monospaced()).textSelection(.enabled).accessibilityIdentifier("exact-memory")
         }
+        .fixedSize(horizontal: false, vertical: true).card()
     }
 }
 

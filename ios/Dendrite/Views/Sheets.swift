@@ -178,7 +178,7 @@ struct ProfileSheet: View {
                 Button("Disconnect", role: .destructive) { account.disconnect() }.disabled(!isIdle)
             }
         } header: { Text(account.mode == .mock ? "Connection (demo)" : "Connection") } footer: {
-            Text(ConnectionControls.note + " What your tutor remembers, and what you missed on a topic, are sent only once you’ve agreed to it under What your tutor gets. You can turn that off there. What a chat sends is also listed under its text field.")
+            Text(ConnectionControls.note + " Your notes and what you missed go to your tutor only after you agree under “What your tutor gets”. You can turn that off there. What a chat sends is also listed under its text field.")
         }
     }
 }
