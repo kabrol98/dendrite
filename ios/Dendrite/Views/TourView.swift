@@ -9,7 +9,7 @@ struct TourView: View {
     let account: AppModel
     let exams: ExamPlanModel
     let sessions: PracticeModel
-    let mistakeTopic: () -> String?
+    let topicWith: (TopicExercise) -> String?
     @Environment(Navigation.self) private var navigation
     @Environment(\.horizontalSizeClass) private var width
     @Environment(\.dynamicTypeSize) private var type
@@ -19,8 +19,8 @@ struct TourView: View {
     @State private var isChoosingBackup = false
     @AccessibilityFocusState private var isTitleFocused: Bool
 
-    init(tour: TourModel, study: StudyModel, account: AppModel, exams: ExamPlanModel, sessions: PracticeModel, mistakeTopic: @escaping () -> String?, backup: BackupModel) {
-        (self.tour, self.study, self.account, self.exams, self.sessions, self.mistakeTopic, self.backup) = (tour, study, account, exams, sessions, mistakeTopic, backup)
+    init(tour: TourModel, study: StudyModel, account: AppModel, exams: ExamPlanModel, sessions: PracticeModel, topicWith: @escaping (TopicExercise) -> String?, backup: BackupModel) {
+        (self.tour, self.study, self.account, self.exams, self.sessions, self.topicWith, self.backup) = (tour, study, account, exams, sessions, topicWith, backup)
         _examDate = State(initialValue: study.preferences.examDate)
     }
 
@@ -227,7 +227,7 @@ struct TourView: View {
     }
 
     func open(_ place: TourFeature.Place, _ navigation: Navigation) {
-        navigation.open(place, sessions, mistakeTopic: mistakeTopic)
+        navigation.open(place, sessions, topicWith: topicWith)
         // A sheet opens over the tour. A screen needs its place, also when that tab was open already.
         if navigation.sheet != nil { tour.noteOpened() } else { tour.stepAside() }
     }

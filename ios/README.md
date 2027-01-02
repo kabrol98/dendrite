@@ -74,6 +74,8 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `Study/NotebookModel` | [What the tutor remembers](../docs/learning.md#what-the-tutor-remembers): saving notes, and the question that comes back. The rules are in DendriteCore |
 | `Study/NotebookNotes`, `NotebookWays` | The notebook's list with the notes the app makes, today's suggestion, and what she can do about each note |
 | `Study/WorkedMistakes` | [Fix Pip's mistake](../docs/learning.md#fix-pips-mistake): which one is offered, her place in it (`worked.open`) and the steps. Reading the files is in DendriteCore |
+| `Study/TeachExercise`, `Study/TeachPrompt` | [Teach Pip](../docs/learning.md#teach-pip): where it is offered, her place in it (`teach.open`), its request, and [what of a reply counts](../docs/tutor.md#teach-pip) |
+| `Study/SavedPlaces` | Her places in unfinished exercises, as one list that keeps what it can't read |
 | `Study/TutorOutlook` | Where she is and what to pick up, at the top of the Tutor page |
 | `Study/GapPrompt` | [Its requests, and the checks on each reply](../docs/tutor.md#working-on-a-gap) |
 | `Study/TodayStep` | [The one thing Today suggests](../docs/learning.md#what-today-suggests), and the question after a practice exam |
@@ -110,6 +112,7 @@ The **Study** menu lists the keys of the page that is open: hold Command on iPad
 | Recall card | Return goes into the field, and from there checks the answer. It shows an answer that isn't typed. 1-3 rate it. Return or Space goes on. Escape leaves the field, then stops |
 | Putting steps in order | 1-9 pick a step, up and down arrows move it, Return checks |
 | Work on your gaps | 1-3 send a quick reply, Command-Return sends what is typed, Return does the main button. Escape stops a reply, then closes. Questions work as above |
+| Explaining a topic | Command-Return sends what is typed, Return opens how it went, and then leaves. Escape stops a reply, then goes back |
 | Older lesson | 1-4 or A-D answer, Return goes on |
 | Today, a topic, a report | Return does the main button |
 | Tutor chat | Tab goes to the text, Command-Return sends or stops, Escape stops |

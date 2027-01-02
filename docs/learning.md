@@ -122,6 +122,18 @@ A made-up student, Pip, has worked a problem and gone wrong at one step. She fin
 - **Leaving keeps her place** and her words, on the iPad and in backups, and the same button goes on from there. Several can be open. The words are deleted in the same write that saves her answer, and any left behind by an older version go at the next launch. A place for a problem that no longer ships goes too. A place this version can't read stays as it is until its question is answered, and costs no other.
 - **The name** is set in Profile: Pip, or any other. It is in backups and never sent to ChatGPT.
 
+### Teach Pip
+
+She explains a topic to Pip, who asks about what she left out, up to four times. Then she sees which points she covered, which only after Pip asked, and which are missing, each with the right version and a way to the lesson. About 5 minutes, on three topics so far. The points and questions are in [`curriculum/teach/`](../curriculum/teach/README.md), all from the topic's lesson.
+
+- **Where.** In "Practice this topic" on a topic's page in Tutor, and as the last way on a notebook note of that topic. It needs her ChatGPT: without it there is no button, except for one she already started.
+- **Nothing counts.** It changes no answer, label, note or plan, and isn't shared with her progress.
+- **Who decides.** ChatGPT only says which points her words make, which they contradict, and which question fits next. [The app checks that](tutor.md#teach-pip). Every question and every right version is ours.
+- **Something wrong.** Pip never agrees with it. Pip quotes it and asks about that point next, or says that it will be checked at the end. Only something she says later puts it right.
+- **No reply** costs her nothing. She can try again, go to the next question, change what she wrote or see the points. Nothing is asked again by itself.
+- **Stopping** works at any time, also before she writes anything, and sends nothing. The app asks first if that would throw away something she hasn't sent. Leaving keeps her place, on the iPad and in backups (`teach.open`), one for each topic.
+- **Her words** are kept only until she sees the points. Then they are deleted from the iPad, and if that can't be saved, it isn't over. A backup made before can still have them. A message that can't be saved isn't sent. Nothing opens while her place can't be read, and a place from a newer version stays as it is.
+
 ## Guided lessons
 
 Every topic but Functional groups has one, on its pages in Tutor and Recall. It has a few steps that each teach one idea and ask about it, then two or three questions on her own. Everything in it is on the iPad and works offline and signed out. Taking one sends nothing, and the notes an ordinary tutor chat gets leave its answers out. If she later works on a gap with the tutor, the last questions she missed are shared like any other missed question, with her answer and the right one, and only once she has agreed to [what the tutor gets](tutor.md#what-the-tutor-is-told-about-her).

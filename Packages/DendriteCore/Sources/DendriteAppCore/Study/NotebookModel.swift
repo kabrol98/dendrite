@@ -197,6 +197,7 @@ public final class NotebookModel {
             hasLoaded = true
         }
         gaps.worked.tidy()
+        gaps.teach.tidy()
         refresh()
     }
 

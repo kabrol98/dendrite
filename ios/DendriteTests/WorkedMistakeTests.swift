@@ -87,10 +87,10 @@ import UIKit
         window.frame = CGRect(origin: .zero, size: size)
         window.makeKeyAndVisible()
         window.layoutIfNeeded()
-        navigation.open(.workedMistake, app.models.practice) { app.models.topicWithMistake }
+        navigation.open(.exercise(.workedMistake), app.models.practice) { app.models.topic(with: $0) }
         #expect(navigation.screen == .tutorTopic("enzymes"))
-        for _ in 0..<100 where navigation.wantsMistake { try await Task.sleep(for: .milliseconds(50)) }
-        #expect(!navigation.wantsMistake)
+        for _ in 0..<100 where navigation.wantedExercise != nil { try await Task.sleep(for: .milliseconds(50)) }
+        #expect(navigation.wantedExercise == nil)
         for _ in 0..<5 { window.layoutIfNeeded(); try await Task.sleep(for: .milliseconds(50)) }
         func scrolls(_ view: UIView) -> [UIScrollView] { ((view as? UIScrollView).map { [$0] } ?? []) + view.subviews.flatMap(scrolls) }
         let page = try #require(scrolls(window).first { $0.bounds.width > size.width * 0.9 }), button = try #require(ScreenReader.settled(window).first { $0.isButton && $0.label.hasPrefix(app.shelf.title) })

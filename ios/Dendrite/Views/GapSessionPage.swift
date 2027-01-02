@@ -58,7 +58,7 @@ private struct GapHeader: View {
     }
 }
 
-private extension EnvironmentValues {
+extension EnvironmentValues {
     /// The page's scroll view, for the fields deep inside it.
     @Entry var pageScroll: ScrollViewProxy?
 }
@@ -268,7 +268,7 @@ private struct Written: View {
     }
 }
 
-private struct TutorSays: View {
+struct TutorSays: View {
     var title = "Your tutor"
     let paragraphs: [String]
     var body: some View {
@@ -283,7 +283,7 @@ private struct TutorSays: View {
     }
 }
 
-private struct YouSaid: View {
+struct YouSaid: View {
     let text: String
     init(_ text: String) { self.text = text }
     var body: some View {
@@ -338,7 +338,7 @@ private struct GapHelp: View {
 }
 
 /// Typing beside a send button. The keyboard's Return key starts a new line.
-private struct GapField: View {
+struct GapField: View {
     let placeholder: String
     @Binding var text: String
     let canSend: Bool

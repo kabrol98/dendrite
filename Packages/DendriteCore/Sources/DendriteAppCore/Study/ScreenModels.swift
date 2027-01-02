@@ -38,11 +38,15 @@ import Foundation
         guard let update = whatsNew.tourOfUpdate else { return }
         tour.show(update) { [whatsNew] in whatsNew.markSeen() }
     }
-    /// Where the tour and What's new lead for "Fix Pip's mistake": by what she last answered, then
-    /// the topics she opened last, then those in her notebook.
-    public var topicWithMistake: String? {
+    /// Where the tour and What's new lead for an exercise: by what she last answered, then
+    /// the topics she opened last, then those in her notebook. `nil` if none can be offered now.
+    public func topic(with exercise: TopicExercise) -> String? {
         let last = [TutorOutlook.lastTopic(study, practice)?.id].compactMap { $0 }
-        return gaps.worked.offer(preferring: last + catalog.recents + gaps.notebook.notes.open.compactMap(\.topicID))?.topicID
+        let topics = last + catalog.recents + gaps.notebook.notes.open.compactMap(\.topicID)
+        return switch exercise {
+        case .workedMistake: gaps.worked.offer(preferring: topics)?.topicID
+        case .teach: gaps.teach.offer(preferring: topics)?.topicID
+        }
     }
     /// Answers that can't be read are still answers.
     private var hasStudied: Bool { !study.history.entries.isEmpty || study.schedule?.record.reviews.isEmpty != true || !practice.bank.record.uses.isEmpty }
@@ -52,6 +56,7 @@ import Foundation
     public func share() -> ProgressShare { ProgressShare(study: study, sessions: practice, plan: plan, exams: exams) }
     public lazy var gaps: GapModel = {
         let gaps = GapModel(study: study, practice: practice, strengths: strengths, guided: guided, service: account)
+        gaps.teach.canReach = { [account, network] in account.connection == .signedIn(plan: true) && !network.isOffline }
         account.onAccessGone = { [weak gaps] in gaps?.endSharing() }
         return gaps
     }()

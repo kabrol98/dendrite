@@ -47,6 +47,8 @@ public final class Navigation {
         case notebook(String? = nil), comeback(String)
         /// The made-up student's worked answer to put right, by its ID, and the note she started it from.
         case workedMistake(String, noteID: String? = nil)
+        /// A topic to explain to them.
+        case teach(String)
     }
 
     public struct NotebookPlace: Equatable {
@@ -93,8 +95,8 @@ public final class Navigation {
     public var notebookTitle = "Your tutor’s notebook"
     /// The search field takes the cursor, and turns this off.
     public var wantsSearch = false
-    /// The topic's page brings "Fix Pip's mistake" into view, and turns this off.
-    public var wantsMistake = false
+    /// The topic's page brings the button for this one into view, and then clears it.
+    public var wantedExercise: TopicExercise?
 
     /// The topic search of the tutor while it is open, otherwise Recall's.
     public func openSearch() {
@@ -122,7 +124,7 @@ public final class Navigation {
         case .connections: "Topic connections"
         case .notebook: notebookTitle
         case .lesson(let lesson): lesson.title
-        case .topic, .tutorTopic, .review, .session, .guidedLesson, .gapStart, .gap, .gapCheck, .comeback, .workedMistake: "Back"
+        case .topic, .tutorTopic, .review, .session, .guidedLesson, .gapStart, .gap, .gapCheck, .comeback, .workedMistake, .teach: "Back"
         }
     }
 
@@ -173,6 +175,11 @@ public final class Navigation {
     public func openComeback(_ entryID: String) { open(.comeback(entryID), in: destination) }
     public func open(_ mistake: WorkedMistake, for noteID: String? = nil) { open(.workedMistake(mistake.id, noteID: noteID), in: destination) }
 
+    public func openTeach(_ topicID: String, _ shelf: TeachShelf) {
+        shelf.begin(topicID)
+        open(.teach(topicID), in: destination)
+    }
+
     /// Where unfinished work goes on.
     public func resume(_ work: OpenWork, gaps: GapModel, guided: GuidedLessonShelf) {
         switch work {
@@ -197,8 +204,8 @@ public final class Navigation {
     }
 
     /// From the tour or the notes on an update. A sheet makes way for the screen.
-    /// `mistakeTopic` is asked only for that place.
-    public func open(_ place: TourFeature.Place, _ sessions: PracticeModel, mistakeTopic: () -> String?) {
+    /// `topicWith` is asked only for an exercise.
+    public func open(_ place: TourFeature.Place, _ sessions: PracticeModel, topicWith: (TopicExercise) -> String?) {
         sheet = nil
         switch place {
         case .tab(let tab): destination = tab
@@ -213,9 +220,9 @@ public final class Navigation {
         case .topic(let id, let exercise):
             destination = .recall
             openTopic(id, exercise)
-        case .workedMistake:
+        case .exercise(let exercise):
             destination = .tutor
-            if let id = mistakeTopic() { openTutorTopic(id); wantsMistake = true }
+            if let id = topicWith(exercise) { openTutorTopic(id); wantedExercise = exercise }
         case .exams: sheet = .exams
         case .share: sheet = .share
         }

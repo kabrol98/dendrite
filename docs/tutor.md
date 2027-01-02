@@ -38,6 +38,19 @@ Available actions include Hint, Explain differently, Show answer, How does this 
 
 "See exactly what's sent" shows the first request itself. It holds the right answers, so those questions and cards are first recorded as gone over and wait until the next day, and it can't be opened while a study session is open. Left open overnight, it was seen on the new day too. `GapSessionTests` reads the requests of a whole session.
 
+## Teach Pip
+
+[She explains a topic](learning.md#teach-pip), and ChatGPT only fills in a form (`TeachPrompt`): points she covered and points she got wrong, each with her own words for it, and which of our questions comes next. **Nothing it writes is shown.** So no wording has to be checked, and it can't give an answer away.
+
+- **Refused whole:** another form, or a point or question that isn't ours.
+- **Left out, while the rest counts:** a point whose words aren't in one of her messages in one piece, or that leave out a "not" before them; one from "I don't know", a plain "yes", Pip's own question or a sentence that asks for credit; one whose sentence shares no word with the point, unless it is a short answer to the question on it, so "minus" can count there; one from the words of a mistake; and one also called wrong. A mistake counts only if she wrote it since the last usable reply, and the request says how many messages that is.
+- **The next question** is about what she just got wrong, then the one the reply picked, then the first one left. The app keeps to four, each asked once.
+- **Limits of this.** The app checks that she wrote the words, not that they make the point. That judgment is ChatGPT's, so a point can still be credited or missed by mistake. `fixtures/teach_explanations.json` has 24 made-up explanations to check it with real ChatGPT, which hasn't been done yet.
+
+**Sent:** the topic's name, our points and questions on it, everything she wrote in this exercise so far, and which points she has covered. No names, not Pip's either, no notes, scores or history, and nothing from the summary below. One request for each tap, never by itself.
+
+**No new agreement.** Like a chat, it says under the field and beside Try again what sending shares, and it works without the agreement below. That agreement is about what the app adds on its own, and this adds nothing to it, so `TutorSharing.version` stays at 2. **What your tutor gets** has a line on it, so that the list is complete.
+
 ## What the tutor is told about her
 
 With her agreement, every chat and every gap session gets a short summary from [the notebook](learning.md#what-the-tutor-remembers) and the [topic labels](learning.md#stronger-and-weaker-topics) (`TutorMemory`):
@@ -54,7 +67,7 @@ It is at most 3,000 characters. A note that doesn't fit is left out whole. It is
 
 **Never sent:** the notebook's other notes, such as from a score report or about how she takes exams, exam scores and score reports, exam names, dates and notes, drawings, and the tutor's name, unless she writes them herself. A note she wrote or changed goes word for word and isn't filtered, so "I rushed on Mock A" sends that name. **What your tutor gets** says so. The summary is built from the notebook, the labels and the latest answer, never from an exam. Labels hold no exam result either. Without the agreement a chat still sends the tutor's name, as it always has.
 
-**She agrees once** (`TutorSharing`). One screen, **What your tutor gets**, lists all of it. It comes by itself once for each sign-in, on the Tutor page, and before a first gap session. It is also in Profile, where she can turn it off. Without it, chats go on and are told nothing of this, and work on a gap goes on without the tutor. If something is added to what is sent, raise `TutorSharing.version`, and she is asked again. Version 2 added the guesses.
+**She agrees once** (`TutorSharing`). One screen, **What your tutor gets**, lists all of it. It comes by itself once for each sign-in, on the Tutor page, and before a first gap session. It is also in Profile, where she can turn it off. Without it, chats go on and are told nothing of this, and work on a gap goes on without the tutor. If something is added to what goes only with her agreement, raise `TutorSharing.version`, and she is asked again. Version 2 added the guesses.
 
 **It ends with the account.** Disconnecting, any new sign-in, and access that turns out to be withdrawn end it, and that is saved. It also holds an identifier of its sign-in, made on the iPad and kept in the Keychain with the access tokens. It is never sent or shown, and renewing access keeps it. So an agreement from another sign-in never counts, even if its end could not be saved. A restore keeps what she said on this iPad, whatever the backup holds. `TutorSharingTests` has the requests word for word with and without it, and `GapConsentTests` what ends it.
 

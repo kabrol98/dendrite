@@ -106,6 +106,8 @@ jobs:
           python3 fixtures/check_ideas.py --self-test
           python3 fixtures/check_worked_mistakes.py
           python3 fixtures/check_worked_mistakes.py --self-test
+          python3 fixtures/check_teach.py
+          python3 fixtures/check_teach.py --self-test
           python3 fixtures/check_search_words.py
           python3 fixtures/check_search_words.py --self-test
           python3 fixtures/check_evidence.py --self-test

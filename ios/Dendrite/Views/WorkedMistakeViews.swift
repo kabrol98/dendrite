@@ -5,13 +5,11 @@ import SwiftUI
 struct WorkedMistakeRow: View {
     let shelf: WorkedMistakeShelf
     let topicID: String
-    /// To scroll to.
-    static let id = "worked-mistake-row"
     @Environment(Navigation.self) private var navigation
 
     var body: some View {
         if let mistake = shelf.offer(on: topicID) {
-            LinkRow(title: shelf.title, detail: shelf.detail(mistake), icon: "wrench.and.screwdriver", color: .mint) { navigation.open(mistake) }.id(Self.id)
+            LinkRow(title: shelf.title, detail: shelf.detail(mistake), icon: "wrench.and.screwdriver", color: .mint) { navigation.open(mistake) }.id(TopicExercise.workedMistake)
         }
     }
 }
@@ -40,7 +38,7 @@ struct StudentNameSection: View {
                 }
             }
         } header: { Text("The student you help") } footer: {
-            Text("A made-up student whose mistakes you put right. Their name stays on this iPad and in its backups.")
+            Text("A made-up student whose mistakes you put right, and who asks you to explain things. Their name stays on this iPad and in its backups.")
         }
     }
 }

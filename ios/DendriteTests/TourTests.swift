@@ -54,7 +54,7 @@ extension ScreenModels {
 
     @Test func doneLeadsToTodayFromAnyPageSheLookedAt() throws {
         let models = try launch(), navigation = Navigation()
-        let view = TourView(tour: models.tour, study: models.practice.study, account: Harness().app(), exams: models.exams, sessions: models.practice, mistakeTopic: { nil }, backup: models.backup)
+        let view = TourView(tour: models.tour, study: models.practice.study, account: Harness().app(), exams: models.exams, sessions: models.practice, topicWith: { _ in nil }, backup: models.backup)
         walkToTheEnd(models.tour)
         view.open(.topic("circuits", .solve), navigation)
         models.tour.comeBack()
@@ -97,7 +97,7 @@ extension ScreenModels {
 
     @Test func studySessionsOpenedTwiceAreOneStepFromToday() throws {
         let models = try launch(), navigation = Navigation(), study = models.practice.study
-        let view = TourView(tour: models.tour, study: study, account: Harness().app(), exams: models.exams, sessions: models.practice, mistakeTopic: { nil }, backup: models.backup)
+        let view = TourView(tour: models.tour, study: study, account: Harness().app(), exams: models.exams, sessions: models.practice, topicWith: { _ in nil }, backup: models.backup)
         for _ in 0..<2 {
             view.open(.practice, navigation)
             #expect(navigation.screen == .practice && models.tour.isAside)

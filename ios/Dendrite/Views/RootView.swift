@@ -39,7 +39,7 @@ struct RootView: View {
             } else if isLocked {
                 UnreadPage()
             } else if tour.isShowing {
-                TourView(tour: tour, study: study, account: account, exams: exams, sessions: practice, mistakeTopic: { models.topicWithMistake }, backup: models.backup)
+                TourView(tour: tour, study: study, account: account, exams: exams, sessions: practice, topicWith: models.topic(with:), backup: models.backup)
             } else {
                 if tour.isAside { TourBar(tour: tour) }
                 pages
@@ -83,9 +83,9 @@ struct RootView: View {
             Group {
                 switch sheet {
                 case .log: LogLessonSheet(study: study)
-                case .profile: ProfileSheet(study: study, account: account, topUps: topUps, tour: tour, news: WhatsNewList(items: models.whatsNew.all, model: models.whatsNew, sessions: practice, mistakeTopic: { models.topicWithMistake }, navigation: navigation), share: models.share, gaps: models.gaps)
+                case .profile: ProfileSheet(study: study, account: account, topUps: topUps, tour: tour, news: WhatsNewList(items: models.whatsNew.all, model: models.whatsNew, sessions: practice, topicWith: models.topic(with:), navigation: navigation), share: models.share, gaps: models.gaps)
                 case .exams: ExamPlanSheet(plan: exams, navigation: navigation)
-                case .whatsNew: WhatsNewSheet(list: WhatsNewList(items: models.whatsNew.unseen, title: models.whatsNew.title, model: models.whatsNew, sessions: practice, mistakeTopic: { models.topicWithMistake }, navigation: navigation))
+                case .whatsNew: WhatsNewSheet(list: WhatsNewList(items: models.whatsNew.unseen, title: models.whatsNew.title, model: models.whatsNew, sessions: practice, topicWith: models.topic(with:), navigation: navigation))
                 case .shortcuts: ShortcutList()
                 case .share: ShareProgressSheet(model: models.share())
                 case .addExams: ExamPlanSheet(plan: exams, navigation: navigation, path: [.add])
@@ -173,7 +173,7 @@ struct RootView: View {
             KeyAction(title: tab.rawValue, key: KeyEquivalent(number), modifiers: .command) { navigation.destination = tab }
         }
         let isBusy = switch navigation.screen {
-        case .review, .session, .guidedLesson, .gap, .gapCheck, .comeback, .workedMistake: true
+        case .review, .session, .guidedLesson, .gap, .gapCheck, .comeback, .workedMistake, .teach: true
         case .practice: practice.screen == .question
         case .passage: models.passages.screen == .question
         default: false
@@ -288,6 +288,7 @@ struct RootView: View {
         case .notebook: NotebookPage(ways: models.ways)
         case .comeback(let id): ComebackPage(gaps: models.gaps, entryID: id).id(id)
         case .workedMistake(let id, let noteID): WorkedMistakePage(gaps: models.gaps, mistakeID: id, noteID: noteID).id(id)
+        case .teach(let id): TeachPage(shelf: models.gaps.teach, guided: models.guided, account: account, topicID: id).id(id)
         }
     }
 

@@ -17,7 +17,7 @@ extension Preferences {
 
 extension WhatsNew {
     public static let workedMistakes = WhatsNew(id: "worked-mistakes", items: [
-        TourFeature(id: "worked-mistakes", title: "Fix Pip’s mistake", text: "Find the step where a made-up student’s answer goes wrong, then try a question of your own. It’s on some topics in Tutor and some notes in your notebook.", icon: "wrench.and.screwdriver", place: .workedMistake),
+        TourFeature(id: "worked-mistakes", title: "Fix Pip’s mistake", text: "Find the step where a made-up student’s answer goes wrong, then try a question of your own. It’s on some topics in Tutor and some notes in your notebook.", icon: "wrench.and.screwdriver", place: .exercise(.workedMistake)),
     ])
 }
 
@@ -39,7 +39,7 @@ extension StarterBank {
 @MainActor @Observable
 public final class WorkedMistakeShelf {
     /// What is saved of an unfinished one. It is removed together with saving her answer to the question.
-    public struct Place: Codable, Equatable {
+    public struct Place: Codable, Equatable, Identifiable {
         public enum Step: String, Codable { case find, compare, question }
         public let id: String
         /// When she saw the right version, and when she first saw the new question.
@@ -53,42 +53,13 @@ public final class WorkedMistakeShelf {
         public var noteID: String?
     }
 
-    /// All that is saved, as a list. An entry this version can't read stays in it as it is.
-    private struct Saved {
-        struct Unread { let id: String?, json: Data }
-        /// The latest first.
-        var places: [Place] = []
-        var unread: [Unread] = []
-        /// It isn't a list at all. It gets a place of its own before anything is saved over it, as with the notebook.
-        var damaged: Data?
-
-        init(_ data: Data?) {
-            guard let data else { return }
-            guard let list = try? JSONSerialization.jsonObject(with: data) as? [Any] else { damaged = data; return }
-            for entry in list {
-                guard let json = try? JSONSerialization.data(withJSONObject: entry, options: .fragmentsAllowed) else { continue }
-                if let place = try? JSONDecoder().decode(Place.self, from: json) { places.append(place) } else { unread.append(Unread(id: (entry as? [String: Any])?["id"] as? String, json: json)) }
-            }
-        }
-
-        mutating func remove(_ isGone: (String) -> Bool) {
-            places.removeAll { isGone($0.id) }
-            unread.removeAll { $0.id.map(isGone) ?? false }
-        }
-
-        func data() throws -> Data? {
-            let entries = try places.map { try JSONEncoder().encode($0) } + unread.map(\.json)
-            return entries.isEmpty ? nil : Data("[".utf8) + entries.joined(separator: Data(",".utf8)) + Data("]".utf8)
-        }
-    }
-
     public static let key = "worked.open"
     static let maximumWords = 1_000
     private let study: StudyModel
     private let practice: PracticeModel
     private let generation: Int
     /// `nil` while nobody knows what is saved. Then nothing is saved over it.
-    private var saved: Saved?
+    private var saved: SavedPlaces<Place>?
     /// On screen, also once it is over.
     public private(set) var exercise: WorkedMistakeExercise?
 
@@ -99,7 +70,7 @@ public final class WorkedMistakeShelf {
     }
 
     /// Nothing saved is an empty list. `nil` only if it couldn't be read.
-    private func read() -> Saved? { do { return Saved(try study.store.setting(Self.key)) } catch { return nil } }
+    private func read() -> SavedPlaces<Place>? { SavedPlaces(study.store, Self.key) }
     private var places: [Place] { saved?.places ?? [] }
 
     fileprivate var now: StudyMoment { study.now() }
@@ -170,10 +141,10 @@ public final class WorkedMistakeShelf {
     fileprivate func save(_ place: Place, mustSave: Bool = false) -> Bool {
         guard study.generation == generation else { return false }
         guard var new = saved ?? read() else { study.saveFailed = true; return false }
-        new.places = [place] + new.places.filter { $0.id != place.id }
+        new.put(place)
         clear(&new)
         do {
-            try study.store.saveSettings(changes(to: new))
+            try study.store.saveSettings(new.changes(in: study.store, Self.key))
             new.damaged = nil
         } catch {
             study.saveFailed = true
@@ -185,15 +156,9 @@ public final class WorkedMistakeShelf {
         return true
     }
 
-    private func changes(to new: Saved) throws -> [SettingChange] {
-        guard let damaged = new.damaged else { return [(Self.key, try new.data())] }
-        guard let free = try (1...9).map({ NotebookModel.keptKey($0, Self.key) }).first(where: { try study.store.setting($0) == nil }) else { throw CocoaError(.fileWriteUnknown) }
-        return [(free, damaged), (Self.key, try new.data())]
-    }
-
     /// Takes out those whose question she has answered, and those that no longer ship. One that can't be read may be from a newer version
     /// with more of them, so it goes only once it is answered.
-    private func clear(_ saved: inout Saved) {
+    private func clear(_ saved: inout SavedPlaces<Place>) {
         guard !practice.isUnreadable, !all.isEmpty else { return }
         let fresh = Set(fresh.map(\.id)), done = Set(all.map(\.id)).subtracting(fresh)
         saved.places.removeAll { !fresh.contains($0.id) }
@@ -208,7 +173,7 @@ public final class WorkedMistakeShelf {
         saved = new
         guard new.places.count + new.unread.count != count else { return }
         // If that fails, the next launch tries again.
-        try? study.store.saveSettings(changes(to: new))
+        try? study.store.saveSettings(new.changes(in: study.store, Self.key))
     }
 
     /// What is saved once this one is answered. `nil` if that isn't known, and then her answer isn't saved either.
@@ -216,7 +181,7 @@ public final class WorkedMistakeShelf {
         guard study.generation == generation else { return nil }
         guard var new = saved ?? read() else { study.saveFailed = true; return nil }
         new.remove { $0 == id }
-        guard let settings = try? changes(to: new) else { study.saveFailed = true; return nil }
+        guard let settings = try? new.changes(in: study.store, Self.key) else { study.saveFailed = true; return nil }
         return (settings, { [weak self] in
             new.damaged = nil
             self?.saved = new

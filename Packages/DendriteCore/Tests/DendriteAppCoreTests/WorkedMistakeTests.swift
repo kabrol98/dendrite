@@ -526,7 +526,7 @@ import Testing
     }
 
     @Test func whatsNewTellsOfIt() {
-        #expect(WhatsNew.released.last?.id == "worked-mistakes" && WhatsNew.workedMistakes.forNew.count == 1)
+        #expect(WhatsNew.released.contains { $0.id == "worked-mistakes" } && WhatsNew.workedMistakes.forNew.count == 1)
     }
 
     // MARK: With the notebook
@@ -574,9 +574,9 @@ import Testing
         let place = try #require(WhatsNew.workedMistakes.items.first?.place), first = try #require(app.shelf.offer(preferring: [])), other = try #require(shipped.first { $0.id != first.id })
         #expect(Set(shipped.map(\.topicID)) == Set(topics))
         func lead() -> Navigation.Screen? {
-            (navigation.sheet, navigation.wantsMistake) = (.whatsNew, false)
-            navigation.open(place, app.models.practice) { app.models.topicWithMistake }
-            #expect(navigation.sheet == nil && navigation.destination == .tutor && navigation.wantsMistake == (navigation.screen != nil))
+            (navigation.sheet, navigation.wantedExercise) = (.whatsNew, nil)
+            navigation.open(place, app.models.practice) { app.models.topic(with: $0) }
+            #expect(navigation.sheet == nil && navigation.destination == .tutor && navigation.wantedExercise == (navigation.screen == nil ? nil : .workedMistake))
             return navigation.screen
         }
         #expect(lead() == .tutorTopic(first.topicID), "nothing studied yet")
@@ -596,7 +596,7 @@ import Testing
         try finish(app, other.id)
         #expect(lead() == nil, "all done")
         let without = try await launch("none", hasMistakes: false)
-        #expect(without.models.topicWithMistake == nil)
+        #expect(without.models.topic(with: .workedMistake) == nil)
     }
 
     /// In the notebook's tour for someone who updates, and on the card for someone new.

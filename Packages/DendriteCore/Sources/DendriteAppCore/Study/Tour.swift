@@ -29,13 +29,16 @@ public struct TourStep: Identifiable, Equatable, Sendable {
     public var features: [TourFeature] { if case .features(let items) = content { items } else { [] } }
 }
 
+/// The exercises with Pip, among the ways to practice a topic on its page in Tutor. Only some topics have them.
+public enum TopicExercise: Hashable, Sendable { case workedMistake, teach }
+
 /// One thing the app can do, in one or two plain sentences.
 public struct TourFeature: Identifiable, Equatable, Sendable {
     /// A screen the student can open from here.
     public enum Place: Hashable, Sendable {
         case tab(Destination), practice, week, exams, share
-        /// A topic with one of Pip's mistakes left to fix, or else the Tutor page.
-        case workedMistake
+        /// A topic that has this exercise now, or else the Tutor page.
+        case exercise(TopicExercise)
         /// A topic in Recall, with the exercise to pick.
         case topic(String, RecallExercise)
     }
