@@ -38,41 +38,21 @@ import UIKit
         }
     }
 
-    private struct Control { let (label, frame, isButton): (String, CGRect, Bool) }
-
-    /// Otherwise the system lists none of them.
-    private func showControls() {
-        typealias Switch = @convention(c) (Bool) -> Void
-        if let library = dlopen("/usr/lib/libAccessibility.dylib", RTLD_NOW), let symbol = dlsym(library, "_AXSSetAutomationEnabled") { unsafeBitCast(symbol, to: Switch.self)(true) }
-    }
+    private typealias Control = ScreenReader.Element
 
     /// What VoiceOver reaches, in its order, on a page that is given the height it needs.
-    private func controls(_ page: some View, _ width: CGFloat) throws -> [Control] {
+    private func controls(_ page: some View, _ width: CGFloat) async throws -> [Control] {
         let navigation = Navigation()
         // From the topic's page, as in the app.
         for _ in 0..<2 { navigation.openTutorTopic("enzyme_control") }
-        showControls()
+        try await ScreenReader.turnOn()
         let window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
         defer { window.isHidden = true }
         window.frame = CGRect(x: 0, y: 0, width: width, height: 12_000)
         window.rootViewController = UIHostingController(rootView: page.environment(navigation).environment(Connectivity()).dynamicTypeSize(.accessibility5))
         window.makeKeyAndVisible()
         for _ in 0..<6 { window.layoutIfNeeded(); RunLoop.main.run(until: .now + 0.05) }
-        return reached(window)
-    }
-
-    private func reached(_ window: UIWindow) -> [Control] {
-        var (found, seen): ([Control], Set<ObjectIdentifier>) = ([], [])
-        func visit(_ object: NSObject, _ depth: Int) {
-            guard depth < 80, seen.insert(ObjectIdentifier(object)).inserted else { return }
-            if object.isAccessibilityElement { found.append(Control(label: object.accessibilityLabel ?? "", frame: window.convert(object.accessibilityFrame, from: nil), isButton: object.accessibilityTraits.contains(.button))) }
-            let count = object.accessibilityElementCount()
-            if count != NSNotFound, count > 0 { for index in 0..<count { (object.accessibilityElement(at: index) as? NSObject).map { visit($0, depth + 1) } } }
-            for child in object.accessibilityElements ?? [] { (child as? NSObject).map { visit($0, depth + 1) } }
-            if let view = object as? UIView { view.subviews.forEach { visit($0, depth + 1) } }
-        }
-        visit(window, 0)
-        return found
+        return ScreenReader.settled(window)
     }
 
     /// Each button is there by name, large enough, inside the page and clear of the others. The texts come in this order.
@@ -91,25 +71,25 @@ import UIKit
         let page = TeachPage(shelf: app.shelf, guided: app.models.guided, account: app.account, topicID: id)
         app.shelf.open(id)
         let exercise = try #require(app.shelf.exercise(id)), site = try #require(exercise.topic.point("competitive_site"))
-        var found = try controls(page, width)
+        var found = try await controls(page, width)
         expect(found, ["Back", "Send", "Just see the points"], order: ["Teach Pip", exercise.topic.opening, "microphone", "Demo mode"], width)
         replies.texts = [#"{"covered":[{"point":"competitive_site","words":"sits in the active site"}],"wrong":[{"point":"noncompetitive_rates","words":"Km goes up for both"}],"next":"none"}"#]
         exercise.draft = "It sits in the active site. Km goes up for both."
         exercise.send()
         await exercise.task?.value
-        found = try controls(page, width)
+        found = try await controls(page, width)
         expect(found, ["Send", "Stop and see the points"], order: [exercise.topic.opening, "You said: It sits", "not sure about this part", "microphone"], width)
         exercise.draft = "I don't know"
         exercise.send()
         await exercise.task?.value
-        expect(try controls(page, width), ["Try again", "Next question", "Edit what you wrote", "See the points"], order: ["You said: I don't know", "didn’t answer", "Demo mode"], width)
+        expect(try await controls(page, width), ["Try again", "Next question", "Edit what you wrote", "See the points"], order: ["You said: I don't know", "didn’t answer", "Demo mode"], width)
         exercise.finish()
-        found = try controls(page, width)
+        found = try await controls(page, width)
         expect(found, ["Back", "Done", "In the lesson: \(site.step)"], order: ["Here’s how it went", "You covered", site.text, "Not covered yet", "Km goes up for both", "The right version"], width)
         app.shelf.begin(id)
         app.shelf.open(id)
         try #require(app.shelf.exercise(id)).finish()
-        found = try controls(page, width)
+        found = try await controls(page, width)
         expect(found, ["Done"], order: ["Here are the points", "another time", site.text], width)
         #expect(!found.contains { $0.label.contains("Thanks") || $0.label.contains("deleted") || $0.label.contains("Not covered") }, "she wrote nothing")
     }
@@ -117,7 +97,7 @@ import UIKit
     /// After a long answer at the largest text, the message and its first button would be far below the screen.
     @Test(arguments: [CGSize(width: 820, height: 1180), CGSize(width: 1180, height: 820)]) func aFailedReplyIsInView(_ size: CGSize) async throws {
         let app = try await launch(), id = "enzyme_control", navigation = Navigation()
-        showControls()
+        try await ScreenReader.turnOn()
         for _ in 0..<2 { navigation.openTutorTopic(id) }
         let window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
         defer { window.isHidden = true }
@@ -134,7 +114,7 @@ import UIKit
         update(30)
         #expect(exercise.isStuck)
         for label in ["didn’t answer", "Try again"] {
-            let frame = try #require(reached(window).first { $0.label.contains(label) }?.frame, "\(label)")
+            let frame = try #require(ScreenReader.settled(window).first { $0.label.contains(label) }?.frame, "\(label)")
             #expect(frame.minY >= 0 && frame.maxY <= size.height, "\(label) \(frame)")
         }
     }
@@ -144,7 +124,7 @@ import UIKit
     func itsButtonIsInViewFromWhatsNew(_ size: CGSize, _ type: DynamicTypeSize) async throws {
         let app = try await launch(), navigation = Navigation(), window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
         defer { window.isHidden = true }
-        showControls()
+        try await ScreenReader.turnOn()
         app.models.finishTours()
         window.rootViewController = UIHostingController(rootView: RootView(study: app.study, account: app.account, navigation: navigation, models: app.models).dynamicTypeSize(type))
         window.frame = CGRect(origin: .zero, size: size)
@@ -156,7 +136,7 @@ import UIKit
         #expect(navigation.wantedExercise == nil)
         for _ in 0..<5 { window.layoutIfNeeded(); try await Task.sleep(for: .milliseconds(50)) }
         func scrolls(_ view: UIView) -> [UIScrollView] { ((view as? UIScrollView).map { [$0] } ?? []) + view.subviews.flatMap(scrolls) }
-        let page = try #require(scrolls(window).first { $0.bounds.width > size.width * 0.9 }), button = try #require(reached(window).first { $0.isButton && $0.label.hasPrefix(app.models.gaps.teach.title) })
+        let page = try #require(scrolls(window).first { $0.bounds.width > size.width * 0.9 }), button = try #require(ScreenReader.settled(window).first { $0.isButton && $0.label.hasPrefix(app.models.gaps.teach.title) })
         #expect(page.convert(page.bounds, to: window).insetBy(dx: -1, dy: -1).contains(button.frame), "\(button.frame)")
     }
 
