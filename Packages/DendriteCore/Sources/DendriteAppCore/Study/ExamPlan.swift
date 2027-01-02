@@ -8,6 +8,11 @@ public struct ExamPlan: Codable, Equatable {
     public static let currentVersion = 1
     public var version = currentVersion
     public var exams: [PracticeExam] = []
+
+    public init(version: Int = currentVersion, exams: [PracticeExam] = []) {
+        self.version = version
+        self.exams = exams
+    }
 }
 
 public struct PracticeExam: Codable, Equatable, Identifiable {
@@ -15,6 +20,13 @@ public struct PracticeExam: Codable, Equatable, Identifiable {
     public var name: String
     @CalendarDay public var day: LocalDay
     public var goals: [PrepGoal] = []
+
+    public init(id: String = UUID().uuidString, name: String, day: LocalDay, goals: [PrepGoal] = []) {
+        self.id = id
+        self.name = name
+        self.day = day
+        self.goals = goals
+    }
 
     /// The suggestions still showing, then the student's own.
     public var activeGoals: [PrepGoal] { goals.filter { !$0.isDismissed } }
@@ -36,6 +48,14 @@ public struct PrepGoal: Codable, Equatable, Identifiable {
         public var allowsHelp = false
         /// What it is about and where to do it: a `GoalPlace` raw value. Older versions keep one they do not know.
         public var place: String
+
+        public init(since: Int64, items: [String], needed: Int, allowsHelp: Bool = false, place: String) {
+            self.since = since
+            self.items = items
+            self.needed = needed
+            self.allowsHelp = allowsHelp
+            self.place = place
+        }
     }
     public var id = UUID().uuidString
     public var title: String
@@ -47,6 +67,24 @@ public struct PrepGoal: Codable, Equatable, Identifiable {
     /// Finished with fewer than `needed`, because the rest were out of reach. Until the exam is over it reopens if they can count again, as after Undo.
     public var isLowered: Bool?
     public var isDismissed = false
+
+    public init(
+        id: String = UUID().uuidString,
+        title: String,
+        why: String = "",
+        check: Check? = nil,
+        isTicked: Bool = false,
+        isLowered: Bool? = nil,
+        isDismissed: Bool = false
+    ) {
+        self.id = id
+        self.title = title
+        self.why = why
+        self.check = check
+        self.isTicked = isTicked
+        self.isLowered = isLowered
+        self.isDismissed = isDismissed
+    }
 }
 
 private extension PrepGoal {

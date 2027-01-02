@@ -72,6 +72,12 @@ public struct TourProgress: Codable, Equatable {
     /// Finished or skipped.
     public var isFinished = false
     public var followsRestore = false
+
+    public init(step: String? = nil, isFinished: Bool = false, followsRestore: Bool = false) {
+        self.step = step
+        self.isFinished = isFinished
+        self.followsRestore = followsRestore
+    }
 }
 
 /// Shows the tour when the app opens, until it is finished or skipped. A restore starts it again, and so does the button in

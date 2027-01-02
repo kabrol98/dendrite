@@ -15,6 +15,20 @@ public final class GuidedLessonShelf {
         public var hinted: Set<String> = []
         /// Questions whose answer was shown.
         public var shown: Set<String> = []
+
+        public init(
+            lessonID: String,
+            questionID: String,
+            tried: [String: [String]] = [:],
+            hinted: Set<String> = [],
+            shown: Set<String> = []
+        ) {
+            self.lessonID = lessonID
+            self.questionID = questionID
+            self.tried = tried
+            self.hinted = hinted
+            self.shown = shown
+        }
     }
 
     /// Empty until `load` is done, and then in file order.

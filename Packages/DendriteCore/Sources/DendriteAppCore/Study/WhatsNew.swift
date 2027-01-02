@@ -55,6 +55,12 @@ public struct WhatsNewRecord: Codable, Equatable {
     /// Set on a new install, so that what it came with is shown after the tour, which leaves most of it out. Missing in what
     /// earlier versions saved, and taken out by a restore.
     public var isNew: Bool?
+
+    public init(seen: Set<String> = [], installed: Set<String> = [], isNew: Bool? = nil) {
+        self.seen = seen
+        self.installed = installed
+        self.isNew = isNew
+    }
 }
 
 /// Which sets Today still offers, once the tour is out of the way: those she hasn't opened or closed that an update added, or that

@@ -104,4 +104,18 @@ public struct LessonProgress: Codable, Equatable {
     public var showsFollowUp = false
     public var conversationID = UUID().uuidString
     public var hasStarted: Bool { !answers.isEmpty || !hinted.isEmpty || showsConnection || showsFollowUp }
+
+    public init(
+        answers: [String: String] = [:],
+        hinted: Set<String> = [],
+        showsConnection: Bool = false,
+        showsFollowUp: Bool = false,
+        conversationID: String = UUID().uuidString
+    ) {
+        self.answers = answers
+        self.hinted = hinted
+        self.showsConnection = showsConnection
+        self.showsFollowUp = showsFollowUp
+        self.conversationID = conversationID
+    }
 }
