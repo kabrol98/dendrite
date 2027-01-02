@@ -65,7 +65,7 @@ import Testing
     private func sent(_ all: All, _ topic: String, _ id: String) throws -> Sent.Missed? {
         let material = try #require(all.gaps.material(topic)), request = all.gaps.firstRequest(material)
         let body = try #require(JSONSerialization.jsonObject(with: Prompt.chat(request).body(model: "m")) as? [String: Any]), text = try #require(body["instructions"] as? String)
-        let start = try #require(text.range(of: "The checked notes:\n")).upperBound, end = try #require(text.range(of: "\n\nTHIS STEP")).lowerBound
+        let start = try #require(text.range(of: "The checked notes:\n")).upperBound, end = try #require(text.range(of: "\n\nWhat the app remembers") ?? text.range(of: "\n\nTHIS STEP")).lowerBound
         let notes = try JSONDecoder().decode(Sent.self, from: Data(text[start..<end].utf8))
         #expect(notes.missed.count == material.missed.count)
         return material.missed.firstIndex { $0.id == id }.map { notes.missed[$0] }
