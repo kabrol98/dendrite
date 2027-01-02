@@ -3,11 +3,13 @@
 python3 fixtures/check_passages.py                      check curriculum/passages
 python3 fixtures/check_passages.py bb.p.a.json ...      check only these files, still against the question bank
 python3 fixtures/check_passages.py --self-test          prove each rule catches a broken file
+python3 fixtures/check_passages.py --record-release     after a release: freeze the questions it shipped
 
 Keep it in fixtures/, because it uses the other checks. Problems fail. Warnings are for the writer to weigh.
 Passages.swift applies the structural rules too. The format is in curriculum/passages.md.
 """
 import copy
+import hashlib
 import json
 import math
 import re
@@ -20,6 +22,8 @@ from check_questions import BY_LETTER, LETTER_VERDICT, SUPPORTING, TRUSTED, by_i
 
 root = Path(__file__).resolve().parents[1]
 FILE = {"schema_version", "content_status", "id", "section", "title", "data", "sources", "blocks", "questions"}
+# Every question that ever shipped: its topic, its key, and a fingerprint of what its answers mean. The app reads the topic and key.
+RELEASED = root / "curriculum/passages_released.json"
 QUESTION = {"id", "topic", "subtopic", "needs_passage", "prompt", "options", "key", "hint", "explanation", "sources"}
 BLOCKS = {"text": {"kind", "text"}, "table": {"kind", "label", "caption", "columns", "rows"},
           "chart": {"kind", "label", "caption", "style", "x", "y", "series"}}
@@ -251,14 +255,14 @@ def problems(syllabus, files, bank=()):
         if 3 * sum(q.get("needs_passage") is False for q in questions) > len(questions):
             out.append(f"{name}: more than a third of the questions do not need the passage")
         topics = {t: s for t, s in broad.items() if section in s}
-        for n, question in enumerate(questions, 1):
+        for question in questions:
             where = f"question {question.get('id')}"
             if set(question) != QUESTION:
                 out.append(f"{name}: {where}: missing or unknown fields {sorted(set(question) ^ QUESTION)}")
                 continue
             ids[question["id"]] += 1
-            if question["id"] != f"{name}.q{n}":
-                out.append(f"{name}: {where}: ID must be {name}.q{n}, in order")
+            if not re.fullmatch(re.escape(name) + r"\.q[1-9][0-9]*", str(question["id"])):
+                out.append(f"{name}: {where}: ID must be {name}.q and a number")
             found = question_problems(question, topics, sources, labels)
             out += [f"{where}: {p}" for p in found]
             if found:
@@ -274,6 +278,23 @@ def problems(syllabus, files, bank=()):
     if keys.total() >= 12 and max(keys.values()) > keys.total() / 2:
         out.append(f"over half of all answers are {keys.most_common(1)[0][0]}. Spread them out")
     return out + [f"question ID {i} used {n} times" for i, n in ids.items() if n > 1]
+
+
+def record(question):
+    """Hints, explanations and needs_passage are left out, because they don't change what a stored answer means."""
+    meaning = json.dumps([question["prompt"], question["options"], question["key"]], ensure_ascii=False, sort_keys=True)
+    return dict(topic=question["topic"], key=question["key"], fingerprint=hashlib.sha256(meaning.encode()).hexdigest()[:16])
+
+
+def release_problems(released, files):
+    """Stored answers hold only an option's letter, so a question that shipped keeps its meaning or gets a new ID. Dropping one is fine."""
+    return [f"question {i}: prompt, options or key differ from the released ones. Give the question the passage's next unused number"
+            for i, q in by_id(files).items() if i in released and record(q)["fingerprint"] != released[i]["fingerprint"]]
+
+
+def write_released(released):
+    lines = [f"  {json.dumps(i)}: {json.dumps(released[i])}" for i in sorted(released, key=lambda i: (i.rsplit(".q", 1)[0], int(i.rsplit(".q", 1)[1])))]
+    RELEASED.write_text("{\n" + ",\n".join(lines) + "\n}\n")
 
 
 def out_of_order(options):
@@ -439,7 +460,11 @@ def self_test(syllabus):
     broken("more than a third", lambda f, *_: f["questions"][1].update(needs_passage=False))
     broken("unknown fields", lambda f, q, *_: q.pop("needs_passage"))
     broken("true or false", lambda f, q, *_: q.update(needs_passage="no"))
-    broken("in order", lambda f, q, *_: q.update(id="bb.p.sums.q9"))
+    for bad in ("q0", "q05", "q+5", "x5", "q", "q5.q1", "q5\n"):
+        broken("and a number", lambda f, q, *_: q.update(id=f"bb.p.sums.{bad}"))
+    broken("and a number", lambda f, q, *_: q.update(id="bb.p.more.q1"))
+    # A replacement takes the next unused number, in the place of the old question.
+    accepted(lambda f, q, *_: q.update(id="bb.p.sums.q9"))
     broken("used 2 times", lambda f, q, *_: q.update(id="bb.p.sums.q2"))
     broken("used 2 times", lambda *_: None, {"bb.p.sums.q1": dict(prompt="x")})
     broken("not a broad topic", lambda f, q, *_: q.update(topic=narrow))
@@ -462,6 +487,18 @@ def self_test(syllabus):
     broken("listed twice", lambda f, *_: f["sources"].append(f["sources"][0]))
     broken("allowed site", lambda f, *_: f["sources"][0].update(url="https://openstax.org/"))
     broken("needs a title", lambda f, *_: f["sources"][0].update(title=" "))
+
+    def after_release(change):
+        return release_problems({q["id"]: record(q) for q in good["questions"]}, {"bb.p.sums": changed(change)})
+    for change in (dict(prompt="What is 5 + 4?"), dict(key="b"), dict(options=dict(a="5", b="6", c="7", d="9")), dict(options=dict(a="6", b="5", c="7", d="8"))):
+        found = after_release(lambda f, q, *_: q.update(change))
+        assert len(found) == 1 and "q1: prompt, options or key differ" in found[0], (change, found)
+    # Dropped, and its ID given to another question.
+    assert len(after_release(lambda f, *_: (f["questions"].pop(0), f["questions"][0].update(id="bb.p.sums.q1")))) == 1
+    for change in (dict(needs_passage=True), dict(hint="Add."), dict(explanation="Sums."), dict(id="bb.p.sums.q5", prompt="What is 5 + 4?"),
+                   dict(options=dict(reversed(good["questions"][0]["options"].items())))):
+        assert after_release(lambda f, q, *_: q.update(change)) == [], change
+    assert after_release(lambda f, *_: f["questions"].pop(0)) == []
 
     # The same passage three times under new names, with every answer moved to b.
     many = {}
@@ -490,12 +527,19 @@ if __name__ == "__main__":
     if "--self-test" in sys.argv[1:]:
         self_test(syllabus)
         sys.exit()
-    paths = [Path(p) for p in sys.argv[1:]] or sorted((root / "curriculum/passages").glob("*.json"))
+    paths = [Path(p) for p in sys.argv[1:] if p != "--record-release"] or sorted((root / "curriculum/passages").glob("*.json"))
     files = {p.stem: strict_json.load(p) for p in paths}
     bank = by_id({p.stem: strict_json.load(p) for p in sorted((root / "curriculum/questions").glob("*.json"))})
     found = problems(syllabus, files, bank)
+    released = strict_json.load(RELEASED)
+    if not found:
+        found = release_problems(released, files)
     if found:
         sys.exit("\n".join(found + [f"{len(found)} problems"]))
+    if "--record-release" in sys.argv[1:]:
+        # Questions that are gone stay, so their IDs are never used again.
+        write_released(released | {i: record(q) for i, q in by_id(files).items()})
+        sys.exit()
     for warning in warnings(files):
         print(f"Warning: {warning}")
     questions = [q for f in files.values() for q in f["questions"]]

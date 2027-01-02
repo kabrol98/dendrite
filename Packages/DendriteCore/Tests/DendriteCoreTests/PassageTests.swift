@@ -72,7 +72,11 @@ private func replacing(_ old: String, _ new: String, in text: String) -> Data {
     }
 
     @Test(arguments: [
-        ("bb.p.sums.q2", "bb.p.sums.q9", StarterQuestionError.badID("bb.p.sums.q9")),
+        ("bb.p.sums.q2", "bb.p.sums.q1", StarterQuestionError.badID("bb.p.sums.q1")),
+        ("bb.p.sums.q2", "bb.p.sums.q0", .badID("bb.p.sums.q0")),
+        ("bb.p.sums.q2", "bb.p.sums.q05", .badID("bb.p.sums.q05")),
+        ("bb.p.sums.q2", "bb.p.sums.q+5", .badID("bb.p.sums.q+5")),
+        ("bb.p.sums.q2", "bb.p.more.q2", .badID("bb.p.more.q2")),
         (#""topic": "enzymes""#, #""topic": "amino_acid_chirality""#, .badTopic("bb.p.sums.q1")),
         (#""topic": "enzymes""#, #""topic": "circuits""#, .badTopic("bb.p.sums.q1")),
         (#""key": "c""#, #""key": "e""#, .badOptions("bb.p.sums.q1")),
@@ -82,6 +86,18 @@ private func replacing(_ old: String, _ new: String, in text: String) -> Data {
         ("openstax.org", "en.wikipedia.org", .badSource("bb.p.sums.q1")),
     ]) func aBrokenQuestionIsRejected(_ old: String, _ new: String, _ error: StarterQuestionError) {
         #expect(throws: error) { try load(old, new) }
+    }
+
+    @Test func aReplacementKeepsThePlaceAndTakesAnUnusedNumber() throws {
+        #expect(try load("bb.p.sums.q2", "bb.p.sums.q12")[0].questions.map(\.id) == ["q1", "q12", "q3", "q4"].map { "bb.p.sums." + $0 })
+    }
+
+    /// The app goes by this file to know which answers to withdrawn questions were right.
+    @Test func theReleasedQuestionsAreReadAndKeepTheirKeys() throws {
+        let released = try JSONDecoder().decode([String: ReleasedQuestion].self, from: Data(contentsOf: curriculum.appending(path: "passages_released.json")))
+        #expect(released.count >= 728 && released.allSatisfy { Passage.id(ofQuestion: $0.key) != nil && SessionScreen.optionIDs.contains($0.value.key) })
+        let shipped = try Passages(syllabus: syllabus, files: files(in: "passages"), checkingWording: false).passages.flatMap(\.questions)
+        #expect(shipped.allSatisfy { released[$0.id] == nil || released[$0.id]?.key == $0.content.keyID })
     }
 
     @Test func aTopicListedInAnotherSectionFitsBoth() throws {

@@ -33,7 +33,7 @@ Every field is required except a point's `error`, and no others are allowed. Que
 
 | Part | Rule |
 |---|---|
-| `id` | The section in lower case, `.p.`, then a short name. Questions add `.q1`, `.q2` and so on, in order. Never reuse one. |
+| `id` | The section in lower case, `.p.`, then a short name. Questions add `.q` and a number, each used once. See [Replacing a question](#replacing-a-question). |
 | `section` | `BB`, `CP` or `PS` |
 | `data` | `invented`. Never use a real study's numbers. |
 | Text | 250 to 400 words over all text blocks, 450 in `PS`. Each block is one paragraph. |
@@ -54,6 +54,18 @@ Use real symbols, such as 10⁻³ and →. Never use Markdown or LaTeX. Never de
 
 `scale` is `linear` or `log`, and always `linear` for bars, which start at zero. On a log scale every value is above 0, and so is the low end of its error bar. `error` is how far the bar reaches each way, so the caption has to say what it shows. Give a quantity without a unit, such as pH, the unit `""`.
 
+## Replacing a question
+
+Passages have shipped since 0.6.1 (18), commit `510b586`. Stored answers hold only a question's ID and an option's letter, so a released question keeps its prompt, options and key. Its hint, explanation, `needs_passage` and topic can change, and it can be dropped.
+
+To replace one, delete it and put the new question in its place, with the passage's next number that was never used: after `.q5` comes `.q6`. Numbers can therefore be out of order and higher than the number of questions. [What the app does then](../docs/tasks/009-passages.md#rules).
+
+[`passages_released.json`](passages_released.json) lists every question that ever shipped with its topic, its key and a fingerprint of its prompt, options and key. Never take an entry out. The app ships the file, to know which answers to withdrawn questions were right. After each release, run this on the commit it was built from, and commit the file:
+
+```
+python3 fixtures/check_passages.py --record-release
+```
+
 ## Checks
 
 ```
@@ -62,4 +74,4 @@ python3 fixtures/check_passages.py --self-test
 Packages/DendriteCore/test.sh
 ```
 
-The first fails on faults and prints warnings for soft limits, such as the word count. It can't tell whether a question really needs the passage, or whether the data fit the text. Changes to released passages are not compared with the release tags yet, because none has shipped.
+The first fails on faults and prints warnings for soft limits, such as the word count. It can't tell whether a question really needs the passage, or whether the data fit the text. It also fails if a released question has another prompt, options or key.

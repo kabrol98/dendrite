@@ -69,6 +69,13 @@ public struct Passage: Hashable, Identifiable, Sendable {
     public let questions: [Question]
 }
 
+/// A passage question that has ever shipped, from curriculum/passages_released.json. Of one the app no longer has, this is all that is left.
+public struct ReleasedQuestion: Hashable, Sendable, Decodable {
+    /// The topic it counted for, and the option that was right.
+    public let topic, key: String
+    public init(topic: String, key: String) { (self.topic, self.key) = (topic, key) }
+}
+
 /// The passages that ship with the app. Loading fails if any of them is broken, so a bad key never reaches a student.
 /// `fixtures/check_passages.py` applies the same rules and more. The format is in curriculum/passages.md.
 public struct Passages: Sendable {
@@ -101,9 +108,11 @@ public struct Passages: Sendable {
             let sources = try SourceRecord.checked(file.sources, checkingWording: checkingWording)
             guard (4...7).contains(file.questions.count), file.questions.count(where: { $0.needsPassage == false }) * 3 <= file.questions.count
             else { throw PassageError.badQuestions(id) }
-            var prompts: Set<String> = []
-            let questions = try file.questions.enumerated().map { index, record in
-                guard record.id == "\(id).q\(index + 1)", Passage.id(ofQuestion: record.id) == id else { throw StarterQuestionError.badID(record.id) }
+            var prompts: Set<String> = [], numbers: Set<Int> = []
+            let questions = try file.questions.map { record in
+                // In any order, since a replaced question's number is never used again.
+                guard Passage.id(ofQuestion: record.id) == id, let number = Int(record.id.dropFirst(id.count + 2)), number > 0, record.id == "\(id).q\(number)",
+                    numbers.insert(number).inserted else { throw StarterQuestionError.badID(record.id) }
                 guard sections[record.topic]?.contains(file.section) == true else { throw StarterQuestionError.badTopic(record.id) }
                 guard let needsPassage = record.needsPassage else { throw PassageError.badQuestions(id) }
                 let content = try record.content(sources: sources, checkingWording: checkingWording)

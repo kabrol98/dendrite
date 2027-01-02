@@ -277,6 +277,43 @@ func fillPassages(_ store: some StudyStore) throws {
         #expect(QuestionBank(BankSnapshot().including([], answered("b"))).reviews(at: noon(5)).isEmpty, "a withdrawn passage")
     }
 
+    /// The passage as an update left it: q1 and q2 are replaced in place by q5 and q6.
+    private var updated: Passage {
+        let old = passage(), new = ["q5", "q6"].map { Passage.Question(topicID: "enzymes", needsPassage: true, content: sum("bb.p.sums.\($0)", topic: "enzymes").content) }
+        return Passage(id: old.id, section: old.section, title: old.title, blocks: old.blocks, questions: new + old.questions.suffix(2))
+    }
+
+    /// As with a withdrawn question of the bank: not asked, listed or counted, and the answer stays.
+    @Test func aWithdrawnQuestionIsGoneButItsAnswerStays() {
+        for option in ["a", "b"] {
+            var record = answered(option)
+            record.flags = [q[1]: noon(4)]
+            let snapshot = BankSnapshot().including([updated], record, released: [q[0]: .init(topic: "enzymes", key: "a"), q[3]: .init(topic: "enzymes", key: "a")])
+            let bank = QuestionBank(snapshot)
+            #expect(bank.questions.isEmpty && bank.hidden.isEmpty && bank.reviews(at: noon(9)).isEmpty && bank.unsettled.isEmpty && bank.uses(in: "p1").isEmpty)
+            #expect(bank.result(of: record.uses[0]) == nil && snapshot.uses.contains(record.uses[0]) && snapshot.withdrawn.keys.sorted() == [q[0]])
+            #expect(bank.answeredRight { _ in true } == (option == "a" ? [q[0]] : []), "it was right when it was given")
+        }
+    }
+
+    @Test func anUpdatedPassageHasOnlyItsNewQuestionsLeft() {
+        let other = passage("more")
+        var record = answered("a")
+        record.uses = PassageSession(id: "p1", kind: .practice, section: "BB", started: noon(4)).reserve([passage()])
+        #expect(record.updated([passage(), other]).isEmpty, "nothing was updated")
+        #expect(record.updated([updated, other]).map { $0.new.map(\.id) } == [["bb.p.sums.q5", "bb.p.sums.q6"]])
+        #expect(record.unused([updated, other]).map(\.id) == [other.id], "she knows the passage, so a timed section can't take it")
+        record.flags = ["bb.p.sums.q5": noon(4)]
+        #expect(record.updated([updated]).map { $0.new.map(\.id) } == [["bb.p.sums.q6"]])
+        record.unreadableUses = ["x": ["bb.p.sums.q6"]]
+        #expect(record.updated([updated]).isEmpty)
+        // One waiting in a timed section has to stay out of sight.
+        var timed = answered("a", kind: .timed, ended: nil)
+        #expect(timed.updated([updated]).isEmpty)
+        timed.sessions[0].ended = noon(5)
+        #expect(timed.updated([updated]).count == 1)
+    }
+
     @Test func bothListsKeepTheirOrderWhenMerged() {
         let own = BankSnapshot(uses: [use("s1", "x", noon(4, 5)), use("s1", "y", noon(4, 3))])
         let record = PassageRecord(uses: [use("s1", q[0], noon(4, 4)), use("s1", q[1], noon(4, 1)), use("s1", q[2], noon(4, 9))])

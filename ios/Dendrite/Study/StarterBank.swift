@@ -7,6 +7,8 @@ struct StarterBank: Sendable {
     let questions: [BankQuestion]
     /// Science passages with their own questions. None if a file is broken.
     var passages: [Passage] = []
+    /// Every passage question that ever shipped, by ID. Empty if the file is broken, which costs only goals their right answers to withdrawn ones.
+    var released: [String: ReleasedQuestion] = [:]
 
     /// `nil` if a file is broken, so that a content mistake cannot lock the student out of everything else.
     /// The package's tests check the same files in full and fail instead.
@@ -21,6 +23,8 @@ struct StarterBank: Sendable {
         let files = Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: "passages") ?? []
         passages = (try? Passages(
             syllabus: syllabus, files: files.sorted { $0.lastPathComponent < $1.lastPathComponent }.map { try Data(contentsOf: $0) }, checkingWording: false).passages) ?? []
+        released = Bundle.main.url(forResource: "passages_released", withExtension: "json")
+            .flatMap { try? JSONDecoder().decode([String: ReleasedQuestion].self, from: Data(contentsOf: $0)) } ?? [:]
     }
 
     private static func questionBank() -> StarterBank? {
