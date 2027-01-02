@@ -10,7 +10,7 @@ struct WhatsNew: Identifiable, Equatable {
 
 extension WhatsNew {
     /// The sets that are shown, oldest first. To show the next one, add it at the end.
-    static let released = [drillsAndChecks, weekAndPassages, examScores, tutorMemory]
+    static let released = [drillsAndChecks, weekAndPassages, examScores, scoreReports, tutorMemory]
 
     /// Changes to what the tour covers. They are news only to someone who knew it before.
     private static let changes: Set<String> = ["questions", "weak-first", "more-passages"]
@@ -38,6 +38,10 @@ extension WhatsNew {
     static let examScores = WhatsNew(id: "exam-scores", items: [
         TourFeature(id: "exam-scores", title: "Practice exam scores", text: "Enter your scores after each practice exam, and see each section from one exam to the next in Progress. They stay on this iPad and in its backups.", icon: "chart.xyaxis.line", place: .tab(.progress)),
         TourFeature(id: "more-passages", title: "More science passages", text: "There are now 159, up from 90, so you can do more timed sections before they run out.", icon: "doc.text", place: .practice),
+    ])
+
+    static let scoreReports = WhatsNew(id: "score-reports", items: [
+        TourFeature(id: "score-reports", title: "Import a score report", text: "Choose the PDF of your course’s score report and check what was read, all on this iPad. Progress shows your results by foundational concept, and from the next day Your week also suggests topics from the weakest ones.", icon: "doc.badge.plus", place: .tab(.progress)),
     ])
 
     static let tutorMemory = WhatsNew(id: "tutor-memory", items: [

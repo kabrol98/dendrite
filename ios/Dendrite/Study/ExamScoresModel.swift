@@ -133,10 +133,11 @@ final class ExamScoresModel {
         return write(updated, clearing: result.id)
     }
 
-    func delete(_ examID: String) -> Bool {
+    /// With what has to go in the same step, such as the imported report.
+    func delete(_ examID: String, with others: [SettingChange] = []) -> Bool {
         var updated = scores
         updated.delete(examID)
-        return write(updated, clearing: examID)
+        return write(updated, clearing: examID, with: others)
     }
 
     /// Replaces scores that can't be read. She has confirmed it. If they can be read after all, they stay.
@@ -152,12 +153,26 @@ final class ExamScoresModel {
     }
 
     /// Her entry and the draft it came from are saved together.
-    private func write(_ updated: ExamScores, clearing examID: String) -> Bool {
+    private func write(_ updated: ExamScores, clearing examID: String, with others: [SettingChange] = []) -> Bool {
         guard study.generation == generation, !isUnreadable, var left = savedDrafts else { return false }
         left[examID] = nil
-        do { try study.store.saveSettings([Self.change(updated), Self.change(left)]) } catch { return false }
+        do { try study.store.saveSettings([Self.change(updated), Self.change(left)] + others) } catch { return false }
         (scores, savedDrafts, drafts[examID]) = (updated, left, nil)
         return true
+    }
+
+    /// What to save together with an imported report. `saved` follows once it is.
+    func changes(saving result: ExamResult) throws -> [SettingChange] {
+        guard !isUnreadable, var left = savedDrafts else { throw CocoaError(.fileReadUnknown) }
+        var updated = scores
+        updated.save(result)
+        left[result.id] = nil
+        return [try Self.change(updated), try Self.change(left)]
+    }
+    func saved(_ result: ExamResult) {
+        scores.save(result)
+        drafts[result.id] = nil
+        savedDrafts?[result.id] = nil
     }
 
     private static func change(_ scores: ExamScores) throws -> SettingChange { (ExamScores.key, scores.results.isEmpty ? nil : try scores.data()) }
@@ -218,12 +233,14 @@ extension ExamPlanModel {
     func canEnterScores(_ exam: PracticeExam) -> Bool { !scores.isUnreadable && (exam.day <= today || scores.result(exam.id) != nil) }
 
     /// The exam as it is now, or as it was when its scores were entered.
-    func scoredExam(_ id: String) -> LoggedExam? { exam(id).map { LoggedExam(id: $0.id, name: $0.name, day: $0.day) } ?? scores.result(id)?.exam }
+    func scoredExam(_ id: String) -> LoggedExam? { exam(id).map { LoggedExam(id: $0.id, name: $0.name, day: $0.day) } ?? scores.result(id)?.exam ?? reports.report(id)?.exam }
 
     /// What deleting an exam takes along.
     func deleteWarning(_ id: String) -> String {
         (scores.result(id) == nil ? "Its goals are deleted too." : "The scores you entered for it are deleted too, and so are its goals. This can’t be undone.")
+            + (reports.report(id) == nil ? "" : " The score report you imported for it is deleted too.")
             + " Your answers stay in your history."
+            + (reports.isUnreadable ? " Your imported reports can’t be read, so they are left as they are." : "")
             + (scores.isUnreadable ? " Your saved scores can’t be read, so they are left as they are." : "")
             + (scores.hasDraft(id) ? " The scores you started entering are deleted." : "")
             + (mistakes.draft(for: id) == nil ? "" : " The missed question you started is deleted.")
@@ -232,7 +249,7 @@ extension ExamPlanModel {
 
     /// What replacing a plan that can't be read takes along.
     var newPlanWarning: String {
-        "This deletes the saved exams and goals\(mistakes.hasNewDraft ? ", and any missed question you started" : "")\(scores.hasNewDraft ? ", and any scores you started entering" : ""). Your study history, logged mistakes and scores stay."
+        "This deletes the saved exams and goals\(mistakes.hasNewDraft ? ", and any missed question you started" : "")\(scores.hasNewDraft ? ", and any scores you started entering" : ""). Your study history, logged mistakes, scores and imported reports stay."
     }
 
     /// What to call entering scores that she has started and not saved.
@@ -256,6 +273,7 @@ final class ScoreEditor: Identifiable {
         }
     }
     let scores: ExamScoresModel
+    private let reports: ExamReportsModel
     let exam: LoggedExam
     let original: ExamResult?
     var draft: ScoreDraft { didSet { if draft != oldValue, !isFinished { isKept = scores.keep(hasUnsaved ? draft : nil, for: exam.id) } } }
@@ -268,7 +286,7 @@ final class ScoreEditor: Identifiable {
     /// `nil` for an exam that is gone.
     init?(_ plan: ExamPlanModel, examID: String) {
         guard let exam = plan.scoredExam(examID) else { return nil }
-        (scores, self.exam, original) = (plan.scores, exam, plan.scores.result(examID))
+        (scores, reports, self.exam, original) = (plan.scores, plan.reports, exam, plan.scores.result(examID))
         draft = plan.scores.draft(examID) ?? original.map(ScoreDraft.init) ?? ScoreDraft()
     }
 
@@ -286,8 +304,11 @@ final class ScoreEditor: Identifiable {
         isFinished = true
         return true
     }
+    /// An imported report goes too, since its exam may be nowhere else.
+    var hasReport: Bool { reports.report(exam.id) != nil }
     func delete() -> Bool {
-        guard scores.delete(exam.id) else { problem = .delete; return false }
+        guard let others = try? reports.changes(removing: exam.id), scores.delete(exam.id, with: others) else { problem = .delete; return false }
+        reports.removed(exam.id)
         isFinished = true
         return true
     }

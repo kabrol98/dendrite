@@ -382,7 +382,7 @@ import UIKit
         #expect(again.gaps.notebook.notebook.entries(.setAside).count == 1 && again.gaps.sharing.memory(on: nil)?.json.contains("coding strand") == false)
     }
 
-    /// With everything about exams filled in by hand, and a name for the tutor. An imported report is saved as the same kind of scores.
+    /// With scores typed by hand, an imported score report, and a name for the tutor.
     @Test func scoresExamsDatesAndNamesNeverGoAlong() async throws {
         let app = try launch(), exams = app.models.exams
         try studied(app)
@@ -394,6 +394,13 @@ import UIKit
         for (section, score) in zip(ExamSection.allCases, [131, 129, 127, 130]) { editor.draft[section] = "\(score)" }
         (editor.draft[right: .sociology], editor.draft[total: .sociology]) = ("737", "797")
         #expect(editor.save())
+        var fixture = ReportFixture()
+        fixture.name = "Zzreport"
+        let file = URL.temporaryDirectory.appending(path: UUID().uuidString + ".pdf")
+        defer { try? FileManager.default.removeItem(at: file) }
+        try fixture.data().write(to: file)
+        #expect(ReportImport(exams, try ReportFile.read(file)).save())
+        #expect(exams.reports.reports.reports.contains { $0.exam.name == "Zzreport" && $0.total == 496 })
         try app.study.store.saveMistake(
             ExamMistake(id: "m", examID: exam.id, section: .bioBiochem, topicID: "enzymes", reason: .reasoningSlip, note: "Zzprivate", logged: clock.now),
             on: LoggedExam(id: exam.id, name: "Zzexam", day: LocalDay("2027-01-02")!))
@@ -410,7 +417,7 @@ import UIKit
         #expect(tutor.prompts.count == 5 && tutor.prompts.allSatisfy { $0.instructions.contains("coding strand") })
         for prompt in tutor.prompts {
             let body = String(decoding: try Prompt.chat(prompt).body(model: "m"), as: UTF8.self), words = Set(body.split { !$0.isLetter && !$0.isNumber }.map { $0.lowercased() })
-            for mark in ["zzexam", "zzivy", "zzprivate", "zzdrawing", "131", "129", "127", "130", "517", "737", "797", "2026", "2027", "december", "january", "march", "percent", "accuracy"] {
+            for mark in ["zzexam", "zzreport", "496", "121", "124", "126", "foundational", "zzivy", "zzprivate", "zzdrawing", "131", "129", "127", "130", "517", "737", "797", "2026", "2027", "december", "january", "march", "percent", "accuracy"] {
                 #expect(!words.contains(mark), "\(mark) in a request")
             }
             #expect(prompt.jpeg == nil && !body.contains("80%") && !body.contains("20%") && !body.contains("1 of 5") && !body.contains("4 of 5"))

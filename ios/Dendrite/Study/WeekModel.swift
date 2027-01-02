@@ -163,6 +163,7 @@ final class WeekModel {
         }
         source.lessons = guided.lessons.map(WeekSource.Lesson.init)
         (source.gaps, source.open, source.hasNote) = (gaps.toPlan, openGap, gaps.notebook.chooseToday())
+        source.reports = exams.reports.reports
         // Old entries no longer matter.
         source.skipped = (saved?.skipped ?? [:]).filter { LocalDay($0.value).map { abs(now.localDay.days(since: $0)) < 30 } ?? false }
         return source
@@ -295,14 +296,17 @@ final class WeekModel {
     /// Why each is there now, by the labels that Progress and the page it opens go by, and the exam of the goal it still counts toward.
     private func shown(_ items: [WeekItem], on day: LocalDay) -> [(why: WeekReasons.Reason, goal: String?)] {
         guard let strengths = gaps.labels, let lessonTopics else { return items.map { (.init(text: $0.why, isNeeded: true), $0.goal) } }
-        let now = study.now(), reasons = WeekReasons(mistakes: exams.mistakes.log, lessonTopics: lessonTopics, now: now)
+        let now = study.now(), reports = exams.reports.reports
+        let reasons = WeekReasons(mistakes: exams.mistakes.log, lessonTopics: lessonTopics, now: now, areas: ReportAreas(reports, on: now.localDay, before: now.localDay))
         // Whatever the plan says: one she brought back today counts again.
         let goals = goals { place in items.contains { Self.counts($0.activity, toward: place) } }
         return items.map { item in
             let goal = goals.first { day < $0.exam.day && Self.counts(item.activity, toward: $0.place) && !$0.open.isDisjoint(with: asks(item.activity, on: day)) }?.exam.name
             // An open one has taken its questions already.
             let canCheck = item.activity == .checkUp && (openSession?.isCheckUp == true || CheckUp.canAsk(strengths, sessions.bank, at: now))
-            return (reasons.reason(for: item, strengths, goal: goal, canCheck: canCheck), goal)
+            // A new check-up goes by today's reports, and an open one was chosen before.
+            let checks = canCheck && openSession == nil ? CheckUp.area(ReportAreas(reports, on: now.localDay), strengths, sessions.bank, at: now) : nil
+            return (reasons.reason(for: item, strengths, goal: goal, canCheck: canCheck, checks: checks), goal)
         }
     }
 
@@ -575,8 +579,8 @@ final class WeekModel {
         guard !isBusy, let syllabus, !isUnreadable else { return }
         isBusy = true
         defer { isBusy = false }
-        let now = study.now(), bank = sessions.bank, strengths = strengths(syllabus)
-        let questions = await Task.detached(priority: .userInitiated) { CheckUp.questions(strengths(), syllabus, bank, at: now) }.value
+        let now = study.now(), bank = sessions.bank, strengths = strengths(syllabus), areas = ReportAreas(exams.reports.reports, on: now.localDay)
+        let questions = await Task.detached(priority: .userInitiated) { CheckUp.questions(strengths(), syllabus, bank, at: now, areas: areas) }.value
         // One that started meanwhile can have taken some of these.
         guard study.generation == generation, openSession == nil, !isInTimedSection else { return }
         guard !questions.isEmpty else {
