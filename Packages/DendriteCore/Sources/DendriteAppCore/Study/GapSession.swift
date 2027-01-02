@@ -19,7 +19,8 @@ public final class QuestionRun {
     /// Runs when the place changes.
     @ObservationIgnored public var onMove: () -> Void = {}
     /// What is saved together with an answer, and when its question was first on screen, if that was before now.
-    @ObservationIgnored var saving: () -> (shown: StudyMoment?, settings: [SettingChange]) = { (nil, []) }
+    /// `nil` if that can't be prepared. Then nothing is saved, and she can check again.
+    @ObservationIgnored var saving: () -> (shown: StudyMoment?, settings: [SettingChange])? = { (nil, []) }
     /// Runs once an answer is saved.
     @ObservationIgnored var onAnswer: () -> Void = {}
 
@@ -52,8 +53,7 @@ public final class QuestionRun {
     }
 
     public func check() {
-        guard answer == nil, let picked, let question else { return }
-        let more = saving()
+        guard answer == nil, let picked, let question, let more = saving() else { return }
         guard practice.save(picked, to: question, in: sessionID, shown: more.shown, with: more.settings) else { return }
         (self.picked, note) = (nil, nil)
         onAnswer()

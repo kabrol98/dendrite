@@ -158,18 +158,24 @@ public final class WorkedMistakeShelf {
 
     fileprivate func isSaved(_ id: String) -> Bool { places.contains { $0.id == id } }
 
-    fileprivate func save(_ place: Place) { change { $0.places = [place] + $0.places.filter { $0.id != place.id } } }
-
-    private func change(_ edit: (inout Saved) -> Void) {
-        guard study.generation == generation else { return }
-        guard var new = saved ?? read() else { study.saveFailed = true; return }
-        edit(&new)
+    /// `false` if that failed. What she did is still kept for the next save, unless it `mustSave`.
+    @discardableResult
+    fileprivate func save(_ place: Place, mustSave: Bool = false) -> Bool {
+        guard study.generation == generation else { return false }
+        guard var new = saved ?? read() else { study.saveFailed = true; return false }
+        new.places = [place] + new.places.filter { $0.id != place.id }
         clear(&new)
         do {
             try study.store.saveSettings(changes(to: new))
             new.damaged = nil
-        } catch { study.saveFailed = true }
+        } catch {
+            study.saveFailed = true
+            if mustSave { return false }
+            saved = new
+            return false
+        }
         saved = new
+        return true
     }
 
     private func changes(to new: Saved) throws -> [SettingChange] {
@@ -198,11 +204,12 @@ public final class WorkedMistakeShelf {
         try? study.store.saveSettings(changes(to: new))
     }
 
-    /// What is saved once this one is answered. `nil` if that isn't known.
+    /// What is saved once this one is answered. `nil` if that isn't known, and then her answer isn't saved either.
     fileprivate func removing(_ id: String) -> (settings: [SettingChange], then: () -> Void)? {
-        guard study.generation == generation, var new = saved else { return nil }
+        guard study.generation == generation else { return nil }
+        guard var new = saved ?? read() else { study.saveFailed = true; return nil }
         new.remove { $0 == id }
-        guard let settings = try? changes(to: new) else { return nil }
+        guard let settings = try? changes(to: new) else { study.saveFailed = true; return nil }
         return (settings, { [weak self] in
             new.damaged = nil
             self?.saved = new
@@ -225,9 +232,9 @@ public final class WorkedMistakeExercise {
         // Her words go in the same step that saves the answer, so that neither a crash nor a full iPad leaves them behind.
         var then: (() -> Void)?
         run.saving = { [weak self] in
-            let removal = shelf.removing(mistake.id)
-            then = removal?.then
-            return (self?.place.asked ?? self?.place.compared, removal?.settings ?? [])
+            guard let removal = shelf.removing(mistake.id) else { return nil }
+            then = removal.then
+            return (self?.place.asked ?? self?.place.compared, removal.settings)
         }
         run.onAnswer = { [weak self] in
             then?()
@@ -249,7 +256,13 @@ public final class WorkedMistakeExercise {
     public var isPickRight: Bool { place.picked == mistake.wrongStep }
 
     public func compare() { if place.step == .find, place.picked != nil { change { ($0.step, $0.compared) = (.compare, shelf.now) } } }
-    public func askQuestion() { if place.step == .compare { change { ($0.step, $0.asked) = (.question, $0.asked ?? shelf.now) } } }
+    /// The question shows only once its time is saved. Otherwise a relaunch would save a later one, and the answer could count too early.
+    public func askQuestion() {
+        guard place.step == .compare else { return }
+        var new = place
+        (new.step, new.asked) = (.question, new.asked ?? shelf.now)
+        if shelf.save(new, mustSave: true) { place = new }
+    }
 
     public func finish() {
         guard run.answer != nil else { return }
@@ -271,11 +284,11 @@ public final class WorkedMistakeExercise {
         if shelf.isSaved(mistake.id) { change { $0.noteID = noteID } } else { place.noteID = noteID }
     }
 
-    /// The note to show once it is over: the one she started from while it is still about this, or else one that the answer sorted out or
-    /// left open, or any open one on the same idea.
+    /// The note to show once it is over: the one she started from while it is still on this idea, whatever its state, or else one that the
+    /// answer sorted out or left open, or any open one on the same idea.
     public func entry(in notebook: MixUpNotebook) -> MixUpNotebook.Entry? {
         func isTried(_ entry: MixUpNotebook.Entry) -> Bool { entry.tries.contains { $0.questionID == mistake.id } }
-        func isAbout(_ entry: MixUpNotebook.Entry) -> Bool { entry.point.ideaID == mistake.ideaID && (entry.state == .open || isTried(entry)) }
-        return place.noteID.flatMap { notebook.entry($0) }.flatMap { isAbout($0) ? $0 : nil } ?? notebook.entries.last(where: isTried) ?? notebook.entries.last(where: isAbout)
+        func isAbout(_ entry: MixUpNotebook.Entry) -> Bool { entry.point.ideaID == mistake.ideaID }
+        return place.noteID.flatMap { notebook.entry($0) }.flatMap { isAbout($0) ? $0 : nil } ?? notebook.entries.last(where: isTried) ?? notebook.entries.last { isAbout($0) && $0.state == .open }
     }
 }

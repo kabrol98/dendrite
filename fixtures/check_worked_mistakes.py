@@ -25,8 +25,11 @@ def whole(value):
 
 
 def plain(text):
-    """To compare two texts: the same with other spaces, capitals or punctuation at the end is the same."""
-    return unpunctuated(re.sub(r"[.!?…]+\s*$", "", str(text).strip())).lower()
+    """To compare two texts: the same with other spaces, capitals or punctuation at the end is the same.
+
+    A plus or minus with a space on one side only can be a sign, as in "5 −2", so it stays apart from "5 − 2"."""
+    text = unpunctuated(re.sub(r"[.!?…]+\s*$", "", str(text).strip())).lower()
+    return re.sub(r" ([+−-]) ", r"\1", re.sub(r" ?([=×÷·*/]) ?", r"\1", text))
 
 
 def by_id(files):
@@ -156,6 +159,7 @@ def self_test(syllabus):
         broken("counted from 1", lambda f, r: r.update(wrong_step=step))
     broken("still in fixed_steps", lambda f, r: r["fixed_steps"].append(r["steps"][1]))
     broken("still in fixed_steps", lambda f, r: r["fixed_steps"].append(" 2 +  3 = 5"))
+    broken("still in fixed_steps", lambda f, r: r["fixed_steps"].append("2+3=5"))
     broken("needs fixed_steps", lambda f, r: r.update(fixed_steps=[]))
     broken("needs 4 options", lambda f, r: r["question"]["options"].pop())
     for key in (4, -1, "b", True):
@@ -176,6 +180,11 @@ def self_test(syllabus):
     broken("same prompt as the question bank", lambda f, r: r.update(problem="In the bank ?"))
     broken("same prompt as wm.", lambda f, r: r.update(problem="What is  9 + 1 × 3"))
     broken("same prompt as wm.", lambda f, r: r.update(problem=r["question"]["prompt"].replace("?", ".")))
+    broken("same prompt as wm.", lambda f, r: r.update(problem="What is 9+1×3?"))
+    for one, other_way in (("8 ÷ 2 − 1 = 3", "8÷2−1=3"), ("x = −2", "x=−2"), ("2 × −3", "2×−3"), ("6 / 2 - 1", "6/2-1"), ("5 − −2", "5−−2")):
+        assert plain(one) == plain(other_way), (one, other_way)
+    for one, another in (("x = −2", "x = 2"), ("5 −2", "5 − 2"), ("2 + 3", "2 − 3"), ("2 × 3", "2 ÷ 3"), ("2 + 3", "23"), ("1.5 + 2", "15 + 2"), ("1 + 0.5", "1 + 5"), ("x′ + 1", "x + 1"), ("2 3", "23")):
+        assert plain(one) != plain(another), (one, another)
     assert plain("Is it −2.5?") != plain("Is it 2.5?") and plain("x′") != plain("x")
     broken("much longer", lambda f, r: r["question"]["options"].__setitem__(1, "11, because 5 × 2 comes first"), warnings)
     broken("over half have wrong step 2", lambda f, r: f[topic].extend([r] * 4), warnings)

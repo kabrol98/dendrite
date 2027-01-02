@@ -186,6 +186,40 @@ import Testing
         #expect(exercise.place.words.isEmpty, "nor in memory")
     }
 
+    /// The list can't be read, from opening the page to checking the answer.
+    @Test func noAnswerIsSavedWhileHerPlaceCannotBeRead() async throws {
+        let store = FailingStore(), app = try await launch(store: store)
+        store.failsToReadSettings = true
+        let shelf = WorkedMistakeShelf(study: app.study, practice: app.models.practice)
+        shelf.open(odd)
+        let exercise = try #require(shelf.exercise)
+        func answer() {
+            exercise.askQuestion()
+            exercise.run.pick("b")
+            exercise.run.check()
+        }
+        exercise.pick(1)
+        exercise.write("kumquat")
+        exercise.compare()
+        app.study.saveFailed = false
+        answer()
+        #expect(try exercise.run.answer == nil && store.bank().uses.isEmpty && app.study.saveFailed)
+        store.failsToReadSettings = false
+        answer()
+        #expect(try store.bank().uses.map(\.optionID) == ["b"] && store.setting(WorkedMistakeShelf.key) == nil)
+    }
+
+    @Test func anAnswerWaitsUntilWhatGoesWithItIsReady() async throws {
+        let app = try await launch(), run = QuestionRun("worked.x", [odd], practice: app.models.practice)
+        run.saving = { nil }
+        run.pick("b")
+        run.check()
+        #expect(run.answer == nil && run.picked == "b" && app.models.practice.bank.record.uses.isEmpty)
+        run.saving = { (nil, []) }
+        run.check()
+        #expect(run.answer?.optionID == "b")
+    }
+
     @Test func wordsLeftBehindAnAnswerAreRemovedAtLaunch() async throws {
         let app = try await launch()
         try finish(app, odd)
@@ -321,6 +355,25 @@ import Testing
         #expect(try note(await launch(), id).state == (isSeen ? .working : .sortedOut))
     }
 
+    /// Otherwise a relaunch would take a later time for the first.
+    @Test func theQuestionShowsOnlyOnceItsTimeIsSaved() async throws {
+        let store = FailingStore(), app = try await launch(store: store), exercise = try open(app, odd)
+        exercise.pick(1)
+        exercise.compare()
+        store.settingsToFail = [WorkedMistakeShelf.key]
+        exercise.askQuestion()
+        #expect(exercise.place.step == .compare && exercise.place.asked == nil && app.study.saveFailed)
+        // Nor when she comes back to it from another one.
+        _ = try open(app, even)
+        let again = try open(app, odd)
+        #expect(again.place.step == .compare && again.place.asked == nil)
+        store.settingsToFail = []
+        clock.advance(days: 1)
+        again.askQuestion()
+        #expect(again.place.step == .question && again.place.asked == clock.now)
+        #expect(try open(await launch(store: store), odd).place.asked == clock.now)
+    }
+
     /// When it comes back in a review.
     @Test func aDoneProblemsQuestionInAReviewIsNotWorkOnANewerNote() async throws {
         let app = try await launch()
@@ -351,6 +404,22 @@ import Testing
         #expect(exercise.entry(in: again.notebook.notebook)?.id == first, "it is over")
         again.notebook.delete(try #require(again.notebook.notebook.entry(first)))
         #expect(exercise.entry(in: again.notebook.notebook)?.id == second, "the other once that one is gone")
+    }
+
+    @Test func theResultNamesThatNoteEvenOnceItIsSortedOut() async throws {
+        let app = try await launch(), first = try addNote(app)
+        clock.advance(days: 3)
+        let exercise = try ask(app, odd, for: first), practice = app.models.practice
+        let other = try #require(practice.bank.unused.first { $0.topicID == "enzymes" && Int($0.id.split(separator: "_").last!)?.isMultiple(of: 2) == false })
+        #expect(practice.save(other.content.keyID, to: other, in: "elsewhere"))
+        app.notebook.refresh()
+        #expect(try note(app, first).state == .sortedOut)
+        let second = try addNote(app)
+        #expect(second != first)
+        exercise.run.pick("b")
+        exercise.run.check()
+        app.notebook.refresh()
+        #expect(exercise.entry(in: app.notebook.notebook)?.id == first, "not the newer one on the same idea")
     }
 
     @Test func hidingTheQuestionTakesItsAnswerOut() async throws {

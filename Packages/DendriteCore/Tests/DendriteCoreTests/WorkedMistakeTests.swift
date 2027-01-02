@@ -137,10 +137,10 @@ private let curriculum = URL(filePath: #filePath).deletingLastPathComponent().ap
 
     // MARK: Her note
 
-    private func note(openedOn day: Int, _ uses: [QuestionUse], shown: StudyMoment? = nil, at now: StudyMoment) throws -> MixUpNotebook.Entry {
+    private func note(openedOn day: Int, _ uses: [QuestionUse], shown: StudyMoment? = nil, hasStart: Bool = true, at now: StudyMoment) throws -> MixUpNotebook.Entry {
         var notebook = MixUpNotebook()
         notebook.add("n", "I add first.", by: .student, on: .init(topicID: "enzymes", subtopic: "Order", ideaID: "enzymes.order"), at: noon(day))
-        notebook.update(from: try bank(uses, shown: shown), idea: { $0 == "wm.enzymes.sum" ? "enzymes.order" : nil }, at: now)
+        notebook.update(from: try bank(uses, shown: hasStart ? shown ?? uses.first?.used : nil), idea: { $0 == "wm.enzymes.sum" ? "enzymes.order" : nil }, at: now)
         return try #require(notebook.entry("n"))
     }
 
@@ -161,5 +161,19 @@ private let curriculum = URL(filePath: #filePath).deletingLastPathComponent().ap
         }
         #expect(try note(openedOn: 1, [answer("b", noon(5))], shown: noon(4), at: noon(5, 1)).state == .sortedOut)
         #expect(try note(openedOn: 3, [answer("b", noon(8))], shown: noon(1), at: noon(8, 1)).state == .open, "seen before the note was made")
+    }
+
+    @Test func anAnswerWhoseStartCannotBeReadDecidesNothing() throws {
+        for option in ["b", "a"] {
+            let entry = try note(openedOn: 1, [answer(option, noon(4))], hasStart: false, at: noon(4, 1))
+            #expect(entry.state == .open && entry.tries.isEmpty)
+        }
+    }
+
+    /// She answered with the clock ahead, and it was then set back.
+    @Test func aLaterReviewIsNotTheFirstAnswerAfterTheClockIsSetBack() throws {
+        let uses = [answer("a", noon(20)), answer("b", noon(8), in: "s")]
+        let entry = try note(openedOn: 1, uses, shown: noon(2), at: noon(20, 1))
+        #expect(entry.state == .open && entry.tries.isEmpty)
     }
 }
