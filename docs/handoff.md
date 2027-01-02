@@ -111,10 +111,19 @@ Expect all four checks and every package and app test to pass. No test contacts 
 
 ## Suggested skills
 
-If they are installed on the new Mac:
+Project skills in `.agents/skills/` (symlinked under `.claude/skills/`):
 
-- `run`: launch an app in the simulator
+- `overnight-commander`: unattended multi-hour / overnight commander runs
+- `content-verify-pipeline`: source-grounded MCAT content authoring, blind checks, and proofreading
+- `ios-playtest-and-rehearsal`: isolated iPad Simulator playtests and TestFlight migration rehearsals
+- `release-train`: archiving, binary sanity checks, and headless TestFlight uploads
+- `planning-offload`: non-blocking roadmap realignment and feature scoping threads
+- `live-llm-eval`: synthetic live-ChatGPT evals and blind transcript grading
+
+Global skills (if installed on the Mac):
+
+- `design-options`: 2–3 distinct clickable HTML mockups before writing UI code
 - `tdd`: feature work on the package
 - `code-review`: before merging larger changes
-- `diagnose`: sign-in or TestFlight failures
+- `diagnosing-bugs`: sign-in or TestFlight failures
 - `handoff`: when the lead thread is replaced

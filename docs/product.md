@@ -20,7 +20,16 @@ The rules behind these are in [learning.md](learning.md).
 
 ## Content rules
 
-Every item is original wording, traced to a trusted source and checked by a separate pass without the answer. Call it "source-checked", never "verified". She can flag any item, which hides it and removes it from her results.
+Every item is original wording, traced to a trusted source and checked by a separate pass without the answer. Call it "source-checked", never "verified". She can flag any item, which hides it and removes it from her results. See [content-standards.md](content-standards.md).
+
+## Settled product principles
+
+- **30 min/day is a soft initial target, not a cap to panic about:** Having deeper syllabus coverage than one student covers at 30 min/day is expected and useful—it lets Dendrite target whichever areas she is weak on and scale smoothly if she studies more. Do not repeatedly re-raise content surplus as a blocker.
+- **No spelling pedantry:** The real MCAT is multiple choice. Typed recall forgives harmless typos while still rejecting ambiguous or distinct scientific terms.
+- **Uniform topic access:** Amino acids, functional groups, equations, and pathways are ordinary topics with specialized exercises; every syllabus topic stays directly reachable from both Recall and Tutor.
+- **Open-ended ChatGPT exploration:** The offline ground-truth library is verified independently, and Sign in with ChatGPT remains an open canvas—keep any creative ideas for leveraging ChatGPT to improve her learning experience on the table rather than encoding rigid limits on what it can do.
+- **Progress sharing consent:** The student agreed to share study progress and flagged items (including for AI-assisted review) to improve the app; tutor chats, drawings, and personal notes remain excluded unless explicitly added.
+- **Non-commercial open-source posture:** Defer any commercial licensing questions until after March 19, 2027. Respect OpenStax non-commercial terms without spending cycles contacting third parties for non-commercial open-source permissions.
 
 ## Milestones
 

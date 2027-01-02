@@ -17,16 +17,117 @@ env:
 
 # Nothing here signs a build, uses a secret or contacts OpenAI.
 jobs:
-  tests:
-    runs-on: xcode-27
-    timeout-minutes: 40
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run_macos: ${{ steps.filter.outputs.run_macos }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Detect changed paths
+        id: filter
+        shell: bash
+        run: |
+          set -euo pipefail
+          run_macos=false
+          changed_files=""
+
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            base="${{ github.event.pull_request.base.sha }}"
+            if ! changed_files="$(git diff --name-only "$base" HEAD)"; then
+              echo "Could not diff against base $base; defaulting to run_macos=true."
+              run_macos=true
+            fi
+          else
+            before="${{ github.event.before }}"
+            if [ -z "$before" ] || [ "$before" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "${before}^{commit}" 2>/dev/null; then
+              echo "Base commit unavailable for push ($before); defaulting to run_macos=true."
+              run_macos=true
+            elif ! changed_files="$(git diff --name-only "$before" "${{ github.sha }}")"; then
+              echo "Could not diff push range; defaulting to run_macos=true."
+              run_macos=true
+            fi
+          fi
+
+          if [ "$run_macos" = "false" ]; then
+            echo "Changed files:"
+            printf '%s\n' "$changed_files"
+            while IFS= read -r file; do
+              [ -z "$file" ] && continue
+              case "$file" in
+                ios/ci_scripts/*)
+                  ;;
+                ios/*|Packages/*|.github/workflows/*)
+                  run_macos=true
+                  break
+                  ;;
+                docs/*|curriculum/*|fixtures/*|scripts/*|.agents/*|.claude/*|.gitignore|LICENSE|*.md)
+                  ;;
+                *)
+                  run_macos=true
+                  break
+                  ;;
+              esac
+            done <<< "$changed_files"
+          fi
+
+          echo "run_macos=$run_macos"
+          echo "run_macos=$run_macos" >> "$GITHUB_OUTPUT"
+
+  content-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           # Brings the release tags, which check_questions.py compares released questions with.
           fetch-depth: 0
-      - run: python3 fixtures/check.py && python3 fixtures/check_amino_acids.py && python3 fixtures/check_functional_groups.py && python3 fixtures/check_cards.py && python3 fixtures/check_questions.py && python3 fixtures/check_questions.py --self-test && python3 fixtures/check_lessons.py && python3 fixtures/check_lessons.py --self-test && python3 fixtures/check_equations.py && python3 fixtures/check_equations.py --self-test && python3 fixtures/check_pathways.py && python3 fixtures/check_pathways.py --self-test && python3 fixtures/check_passages.py && python3 fixtures/check_passages.py --self-test && python3 fixtures/check_ideas.py && python3 fixtures/check_ideas.py --self-test && python3 fixtures/check_search_words.py && python3 fixtures/check_search_words.py --self-test
+      - name: Fixture and curriculum checks
+        run: |
+          python3 fixtures/check.py
+          python3 fixtures/check_amino_acids.py
+          python3 fixtures/check_functional_groups.py
+          python3 fixtures/check_cards.py
+          python3 fixtures/check_questions.py
+          python3 fixtures/check_questions.py --self-test
+          python3 fixtures/check_lessons.py
+          python3 fixtures/check_lessons.py --self-test
+          python3 fixtures/check_equations.py
+          python3 fixtures/check_equations.py --self-test
+          python3 fixtures/check_pathways.py
+          python3 fixtures/check_pathways.py --self-test
+          python3 fixtures/check_passages.py
+          python3 fixtures/check_passages.py --self-test
+          python3 fixtures/check_ideas.py
+          python3 fixtures/check_ideas.py --self-test
+          python3 fixtures/check_search_words.py
+          python3 fixtures/check_search_words.py --self-test
+          python3 fixtures/check_evidence.py --self-test
+      - name: Script unit tests
+        run: |
+          if [ -d scripts ] && find scripts -maxdepth 2 -name 'test_*.py' | grep -q .; then
+            python3 -m unittest discover -s scripts -p 'test_*.py'
+          fi
+
+  tests:
+    needs: changes
+    if: needs.changes.outputs.run_macos == 'true'
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: ~/Library/Caches/Dendrite/SourcePackages
+          key: spm-${{ runner.os }}-${{ hashFiles('Packages/DendriteCore/Package.resolved', 'Packages/DendriteCore/Package.swift') }}
+          restore-keys: |
+            spm-${{ runner.os }}-
       - run: ios/test.sh "iPad Air 11-inch (M4)" app
         # Under the job's limit, so a hang fails here and the logs still show.
         timeout-minutes: 32
@@ -41,23 +142,29 @@ jobs:
           grep -E '✘' ios/DerivedData/app.log || true
           tail -n 60 ios/DerivedData/*.log
 
-  package-tests:
+  package-and-release-build:
+    needs: changes
+    if: needs.changes.outputs.run_macos == 'true'
     runs-on: xcode-27
-    timeout-minutes: 30
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: Packages/DendriteCore/test.sh
-
-  release-build:
-    runs-on: xcode-27
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
         with:
-          persist-credentials: false
-      - working-directory: ios
+          path: |
+            ~/Library/Caches/Dendrite/SourcePackages
+            ~/Library/Caches/org.swift.swiftpm
+          key: spm-pkg-${{ runner.os }}-${{ hashFiles('Packages/DendriteCore/Package.resolved', 'Packages/DendriteCore/Package.swift') }}
+          restore-keys: |
+            spm-pkg-${{ runner.os }}-
+      - name: Package tests
+        run: Packages/DendriteCore/test.sh
+      - name: Release build
+        working-directory: ios
         run: >
           xcodebuild build -quiet -project Dendrite.xcodeproj -scheme Dendrite -configuration Release
-          -destination 'generic/platform=iOS' -derivedDataPath DerivedData/release CODE_SIGNING_ALLOWED=NO
+          -destination 'generic/platform=iOS' -derivedDataPath DerivedData/release
+          -clonedSourcePackagesDirPath "${DENDRITE_SPM_CACHE:-$HOME/Library/Caches/Dendrite/SourcePackages}"
+          CODE_SIGNING_ALLOWED=NO
