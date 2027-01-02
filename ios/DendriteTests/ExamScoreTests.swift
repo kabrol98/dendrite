@@ -410,7 +410,7 @@ import UIKit
     /// Today can stay open all day, and past midnight.
     @Test func anOpenTodayKeepsTheOfferUpToDate() async throws {
         let study = try study(), account = Harness().app(), models = ScreenModels(study: study, account: account)
-        models.tour.finish()
+        models.finishTours()
         let id = try add(models.exams, "Trial", "2026-12-30")
         try add(models.exams, "Next", "2026-12-31")
         let window = try window(CGSize(width: 820, height: 1180), RootView(study: study, account: account, navigation: Navigation(), models: models))
@@ -602,7 +602,7 @@ import UIKit
     @Test(arguments: [CGSize(width: 820, height: 1180), CGSize(width: 1180, height: 820), CGSize(width: 375, height: 800)], [DynamicTypeSize.large, .accessibility5])
     func progressFits(_ size: CGSize, _ type: DynamicTypeSize) throws {
         let study = try study(), account = Harness().app(), models = ScreenModels(study: study, account: account), navigation = Navigation()
-        models.tour.finish()
+        models.finishTours()
         navigation.destination = .progress
         let window = try window(size, RootView(study: study, account: account, navigation: navigation, models: models).dynamicTypeSize(type))
         defer { window.isHidden = true }

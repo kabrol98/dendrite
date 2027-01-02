@@ -833,7 +833,7 @@ import UIKit
         try use(s)
         s.study.topUps.save { $0.isOn = true }
         let account = harness.app(), models = ScreenModels(study: s.study, account: account)
-        models.tour.finish()
+        models.finishTours()
         let window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
         defer { window.isHidden = true }
         window.rootViewController = UIHostingController(rootView: RootView(study: s.study, account: account, models: models))

@@ -27,7 +27,7 @@ import UIKit
         return ScreenModels(study: study, account: Harness().app())
     }
     private func show(_ models: ScreenModels) throws {
-        models.tour.finish()
+        models.finishTours()
         let window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
         window.rootViewController = UIHostingController(rootView: RootView(study: models.practice.study, account: Harness().app(), navigation: navigation, models: models))
         window.makeKeyAndVisible()

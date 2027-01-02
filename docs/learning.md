@@ -424,7 +424,7 @@ From the exam's own day, the student can [import her course's score report](#imp
 
 ## Importing a score report
 
-Progress → **Import a report** first says to open the arrows beside the subjects before saving the PDF, then opens Files. Topics below a subject are read past: only the subjects count. She picks the PDF that her course prints, and a page shows what was read, each number in a field. Nothing is saved before **Save**. The PDF is read on the iPad with PDFKit. It is never sent, copied or kept. No model is involved.
+Progress → **Import a report** first says to open the arrows beside the subjects before saving the PDF, then opens Files. Topics listed below a subject are left out, also one called like a subject, because they stand further in. She picks the PDF that her course prints, and a page shows what was read, each number in a field. Nothing is saved before **Save**. The PDF is read on the iPad with PDFKit. It is never sent, copied or kept. No model is involved.
 
 **What is read.** The exam's name and the day it was taken, not the day it was printed; the total and section scores; right answers by section, subject, foundational concept, skill and difficulty; and changed and flagged answers. Numbers are matched to labels by their place on the page, because the text of these files is in a scrambled order and cut off at the right edge. Charts of time are skipped. Results by what the passage is needed for are drawn as pictures, so only their number of questions can be read. She can type in the rest.
 

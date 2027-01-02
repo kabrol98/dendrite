@@ -51,7 +51,7 @@ extension Tour {
             TourStep(id: "share", title: "Share how it’s going", text: "This is the best way to get Dendrite fixed and improved for you. Once a week is plenty, and right after a practice exam is a good time.", content: .features([
                 TourFeature(id: "share", title: "Share your progress", text: "See what’s included, then choose who gets it. Nothing is sent until you do. Later you’ll find it in Profile.", icon: "square.and.arrow.up", place: .share),
             ])),
-        ] + (rest.isEmpty ? [] : [TourStep(id: "more", title: "Also new", text: "Tap one to open it. You’ll find all of this again in Profile, under What’s new.", content: .features(rest))]), isUpdate: true)
+        ] + (rest.isEmpty ? [] : [TourStep(id: "more", title: "More to try", text: "Tap one to open it. You’ll find all of this again in Profile, under What’s new.", content: .features(rest))]), isUpdate: true)
     }
 
     static let features = Tour(steps: [

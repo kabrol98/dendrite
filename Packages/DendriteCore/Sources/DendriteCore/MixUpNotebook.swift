@@ -156,7 +156,7 @@ public struct MixUpNotebook: Codable, Hashable, Sendable {
             if old.sentence != sentence { (entry.sentence, entry.author) = (sentence, .student) }
             entry.point = point
             guard !old.point.isSame(as: point) else { return }
-            guard entry.state == .sortedOut || !entry.tries.isEmpty else { return }
+            // Also without any tries: an answer from before the move could be taken for one.
             (entry.tries, entry.opened, entry.sortedOut) = ([], now, nil)
             if entry.state == .sortedOut { entry.state = .open }
         }

@@ -143,6 +143,17 @@ private let wording = "You counted the ten as the first step."
         #expect(notebook.entry("n")?.state == .open && notebook.entry("n")?.tries.isEmpty == true)
     }
 
+    /// It was answered before the note was about it.
+    @Test func anAnswerFromBeforeTheMoveDoesNotCount() throws {
+        var notebook = MixUpNotebook(), desk = desk()
+        desk.ideas = ["q2": "t.add"]
+        _ = notebook.add("n", "I lose the ten.", by: .student, on: .init(topicID: "t"), at: noon(1))
+        desk.answer("q2", right: true, noon(4))
+        notebook.correct("n", to: "I lose the ten.", on: .init(topicID: "t", subtopic: "Adding", ideaID: "t.add"), at: noon(5))
+        desk.update(&notebook, noon(5, 1))
+        #expect(notebook.entry("n")?.state == .open && notebook.entry("n")?.tries.isEmpty == true)
+    }
+
     @Test func takingAYesBackNeverOpensMoreThanFit() throws {
         var notebook = notebook()
         notebook.correct("n", to: "I start one too late.", on: .init(topicID: "t", subtopic: "Adding"), at: noon(1, 1))
