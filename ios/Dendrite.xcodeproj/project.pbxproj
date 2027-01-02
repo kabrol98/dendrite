@@ -7,8 +7,10 @@
 		B10000000000000000000020 = {isa = XCLocalSwiftPackageReference; relativePath = ../Packages/DendriteCore; };
 		B10000000000000000000021 = {isa = XCSwiftPackageProductDependency; productName = DendriteCore; };
 		B10000000000000000000022 = {isa = XCSwiftPackageProductDependency; productName = DendriteStoreSQLite; };
+		B10000000000000000000048 = {isa = XCSwiftPackageProductDependency; productName = DendriteAppCore; };
 		B10000000000000000000023 = {isa = PBXBuildFile; productRef = B10000000000000000000021; };
 		B10000000000000000000024 = {isa = PBXBuildFile; productRef = B10000000000000000000022; };
+		B10000000000000000000049 = {isa = PBXBuildFile; productRef = B10000000000000000000048; };
 		B10000000000000000000025 = {isa = PBXFileReference; lastKnownFileType = text.json; name = amino_acids.json; path = ../curriculum/amino_acids.json; sourceTree = SOURCE_ROOT; };
 		B10000000000000000000026 = {isa = PBXFileReference; lastKnownFileType = text.json; name = amino_acid_structures.json; path = ../curriculum/amino_acid_structures.json; sourceTree = SOURCE_ROOT; };
 		B10000000000000000000036 = {isa = PBXFileReference; lastKnownFileType = text.json; name = functional_groups.json; path = ../curriculum/functional_groups.json; sourceTree = SOURCE_ROOT; };
@@ -46,7 +48,7 @@
 		B10000000000000000000005 = {isa = PBXGroup; children = (B10000000000000000000002, B10000000000000000000004, B10000000000000000000029, B1000000000000000000001B, B10000000000000000000006, ); sourceTree = "<group>"; };
 		B10000000000000000000006 = {isa = PBXGroup; children = (B10000000000000000000001, B10000000000000000000003, ); name = Products; sourceTree = "<group>"; };
 		B10000000000000000000007 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		B10000000000000000000008 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (B10000000000000000000023, B10000000000000000000024, ); runOnlyForDeploymentPostprocessing = 0; };
+		B10000000000000000000008 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (B10000000000000000000023, B10000000000000000000024, B10000000000000000000049, ); runOnlyForDeploymentPostprocessing = 0; };
 		B10000000000000000000009 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (B10000000000000000000027, B10000000000000000000028, B10000000000000000000038, B10000000000000000000039, B1000000000000000000003E, B1000000000000000000003F, B1000000000000000000002C, B10000000000000000000045, B10000000000000000000047, B1000000000000000000002D, B1000000000000000000003B, B10000000000000000000041, B10000000000000000000043, ); runOnlyForDeploymentPostprocessing = 0; };
 		B1000000000000000000000A = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 		B1000000000000000000000B = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
@@ -55,7 +57,7 @@
 			isa = PBXNativeTarget; buildConfigurationList = B10000000000000000000011;
 			buildPhases = (B10000000000000000000007, B10000000000000000000008, B10000000000000000000009, ); buildRules = (); dependencies = ();
 			fileSystemSynchronizedGroups = (B10000000000000000000002, B1000000000000000000002E, );
-			packageProductDependencies = (B10000000000000000000021, B10000000000000000000022, );
+			packageProductDependencies = (B10000000000000000000021, B10000000000000000000022, B10000000000000000000048, );
 			name = Dendrite; productName = Dendrite; productReference = B10000000000000000000001; productType = "com.apple.product-type.application";
 		};
 		B1000000000000000000000E = {

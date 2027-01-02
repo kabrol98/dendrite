@@ -6,6 +6,8 @@ Every build connects to the student's real ChatGPT account. Each request follows
 
 To work on the app without an account, launch a Debug build with the argument `-demo` (Xcode: Product → Scheme → Edit Scheme → Arguments). It uses a fake provider inside the app, labeled "demo", and made-up questions for study sessions, with the real sign-in sheet, loopback listener, ID token checks and Keychain. The two use separate Keychain items. Release builds do not contain the fake. Add `-slowchecks` to keep a [check of a drawing](../docs/learning.md#checking-a-drawing-with-chatgpt) waiting, with time to look at it.
 
+Add `-seed <scenario>` alongside `-demo` (Debug builds only; stripped from Release builds) to reset the local database and launch into a deterministic synthetic state for simulator playtesting: `empty` (clean first-launch tour), `v013-history`, `weak-topic`, `exam-tomorrow`, `open-work`, or `long-history` (~2,000 synthetic answers).
+
 ## Build and test
 
 Run from `ios/`:

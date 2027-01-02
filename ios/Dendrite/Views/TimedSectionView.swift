@@ -4,8 +4,8 @@ import SwiftUI
 /// Choosing a timed section, and its results. The section itself takes the whole screen, in `TimedSectionPage`.
 struct TimedSectionView: View {
     let model: TimedSectionModel
-    static func noAnswer(_ count: Int) -> String { "\(questions(count)) had no answer. \(count == 1 ? "It counts as not right and doesn’t" : "They count as not right and don’t") come back." }
-    static let noScore = "There’s no exam score here. These questions haven’t been matched to the real exam’s scale, so a score would be a guess."
+    static func noAnswer(_ count: Int) -> String { TimedSectionModel.noAnswer(count) }
+    static let noScore = TimedSectionModel.noScore
 
     var body: some View {
         Group {
@@ -14,13 +14,6 @@ struct TimedSectionView: View {
         .ignoresTapsAtFirst(model.screen).ignoresTapsAtFirst(model.notice)
         .onAppear { model.appeared() }
         .onChange(of: model.notice) { _, notice in if let notice { AccessibilityNotification.Announcement(notice.text).post() } }
-    }
-}
-
-extension TimedSectionModel {
-    func title(of session: PassageSession) -> String {
-        let length = SectionLength.allCases.first { $0.limitMilliseconds == session.limitMilliseconds }
-        return [ExamSection(rawValue: session.section)?.title, length?.title].compactMap { $0 }.joined(separator: " · ")
     }
 }
 
