@@ -7,6 +7,11 @@ import Testing
 import UIKit
 @testable import Dendrite
 
+extension ScreenModels {
+    /// For tests of the pages behind the tours: the first one, and the one of an update.
+    func finishTours() { tour.finish(); whatsNew.markSeen() }
+}
+
 /// When the tour shows, and that it never changes a setting by itself. Real database files, each test in its own folder.
 @MainActor final class TourTests {
     let clock = StudyClock()

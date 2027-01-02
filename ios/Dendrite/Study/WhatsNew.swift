@@ -10,7 +10,7 @@ struct WhatsNew: Identifiable, Equatable {
 
 extension WhatsNew {
     /// The sets that are shown, oldest first. To show the next one, add it at the end.
-    static let released = [drillsAndChecks, weekAndPassages, examScores]
+    static let released = [drillsAndChecks, weekAndPassages, examScores, scoreReports, tutorMemory]
 
     /// Changes to what the tour covers. They are news only to someone who knew it before.
     private static let changes: Set<String> = ["questions", "weak-first", "more-passages"]
@@ -18,7 +18,7 @@ extension WhatsNew {
     var forNew: [TourFeature] { items.filter { !Self.changes.contains($0.id) } }
 
     static let drillsAndChecks = WhatsNew(id: "drills-and-checks", items: [
-        TourFeature(id: "gaps", title: "Work on one weak topic", text: "Your tutor goes over what you missed with you, then gives you new questions. ChatGPT gets what you missed only after you tap Share and start.", icon: "leaf", place: .tab(.progress)),
+        TourFeature(id: "gaps", title: "Work on one weak topic", text: "Your tutor goes over what you missed with you, then gives you new questions. ChatGPT gets what you missed only once you’ve agreed to what your tutor gets.", icon: "leaf", place: .tab(.progress)),
         TourFeature(id: "drawings", title: "Check my drawing", text: "With ChatGPT connected, you can get a suggested rating for a structure you drew. The first time it asks you, and each check sends only that drawing and its card.", icon: "pencil.and.outline", place: .topic("functional_groups", .draw)),
         TourFeature(id: "equations", title: "Equations", text: "Recall an equation, or work out a problem that gets new numbers each time. This opens Circuits, one of the topics that has them.", icon: "function", place: .topic("circuits", .solve)),
         TourFeature(id: "pathways", title: "Pathways", text: "Put the steps in order, name the enzymes and recall what controls them. This opens Glucose pathways, one of the topics that has them.", icon: "arrow.triangle.branch", place: .topic("glucose_pathways", .order)),
@@ -38,6 +38,15 @@ extension WhatsNew {
     static let examScores = WhatsNew(id: "exam-scores", items: [
         TourFeature(id: "exam-scores", title: "Practice exam scores", text: "Enter your scores after each practice exam, and see each section from one exam to the next in Progress. They stay on this iPad and in its backups.", icon: "chart.xyaxis.line", place: .tab(.progress)),
         TourFeature(id: "more-passages", title: "More science passages", text: "There are now 159, up from 90, so you can do more timed sections before they run out.", icon: "doc.text", place: .practice),
+    ])
+
+    static let scoreReports = WhatsNew(id: "score-reports", items: [
+        TourFeature(id: "score-reports", title: "Import a score report", text: "Choose the PDF of your course’s score report and check what was read, all on this iPad. Progress shows your results by foundational concept, and from the next day Your week also suggests topics from the weakest ones.", icon: "doc.badge.plus", place: .tab(.progress)),
+    ])
+
+    static let tutorMemory = WhatsNew(id: "tutor-memory", items: [
+        TourFeature(id: "tutor-memory", title: "Your tutor’s notebook", text: "When your tutor guesses a mix-up and you say yes, it’s noted on the Tutor page, and a new question comes back to it after a few days. You can change or delete a note, or write your own.", icon: "bookmark", place: .tab(.tutor)),
+        TourFeature(id: "tutor-knows", title: "A tutor that knows where you are", text: "With ChatGPT connected, your tutor can use your notes and how your topics are going, in chats and when you work on a topic. It asks you once, and you can turn it off in Profile.", icon: "text.bubble", place: .tab(.tutor)),
     ])
 }
 
@@ -94,6 +103,10 @@ final class WhatsNewModel {
         let ids = sets.map(\.id)
         if let record, !record.seen.isSuperset(of: ids) { save { $0.seen.formUnion(ids) } }
     }
+
+    /// The notebook's tour, for someone who knew the app before it. Everything else she hasn't seen is its last step.
+    /// That can include what the app came with, if she never opened it.
+    var tourOfUpdate: Tour? { isOffered && record?.installed.contains(WhatsNew.tutorMemory.id) == false ? .notebook(unseen) : nil }
 
     /// If it can't be saved, she only sees the card again next time, so nothing is reported.
     private func save(_ change: (inout WhatsNewRecord) -> Void) {

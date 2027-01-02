@@ -48,6 +48,7 @@ import Testing
     }
 
     private func start(_ gaps: GapModel) async throws -> GapSession {
+        #expect(gaps.sharing.agree())
         #expect(gaps.start(try #require(gaps.material("enzymes")), .tutor))
         let session = try #require(gaps.session)
         session.opened()
@@ -105,22 +106,23 @@ import Testing
         #expect(account.connection == .signedIn(plan: true))
         session.opened(); session.answer("I guessed"); session.tryAgain()
         await session.task?.value
-        #expect(sent.count == count && session.place.sharing != nil, "nothing goes out before she agrees again")
+        #expect(sent.count == count && session.place.sharing != nil && !gaps.sharing.hasAgreed, "nothing goes out before she agrees again")
         // Also not after a relaunch.
         let again = try launch(account).gaps, open = try #require(again.open)
-        open.opened(); open.answer("I guessed"); open.tryAgain()
+        open.opened(); open.answer("I guessed"); open.tryAgain(); open.startAgain()
         await open.task?.value
         #expect(sent.count == count && open.place.sharing != nil)
-        open.share()
+        #expect(again.sharing.agree())
+        open.startAgain()
         await open.task?.value
         #expect(sent.count == count + 1 && open.place.opening != nil)
     }
 
     /// Settings can't be written while this holds.
     private func whileFull(_ work: () async throws -> Void) async throws {
-        for action in ["INSERT", "UPDATE"] { try edit("CREATE TRIGGER full_\(action) BEFORE \(action) ON settings BEGIN SELECT RAISE(ABORT, 'full'); END") }
+        for action in ["INSERT", "UPDATE", "DELETE"] { try edit("CREATE TRIGGER full_\(action) BEFORE \(action) ON settings BEGIN SELECT RAISE(ABORT, 'full'); END") }
         try await work()
-        for action in ["INSERT", "UPDATE"] { try edit("DROP TRIGGER full_\(action)") }
+        for action in ["INSERT", "UPDATE", "DELETE"] { try edit("DROP TRIGGER full_\(action)") }
     }
 
     /// The end of the agreement could not be saved, so the old one is still on the iPad.
@@ -139,8 +141,9 @@ import Testing
         open.opened()
         open.answer("I guessed")
         await open.task?.value
-        #expect(sent.count == count && open.place.sharing == .signedOut && !open.isWaiting)
-        open.share()
+        #expect(sent.count == count && open.place.sharing == .signedOut && !open.isWaiting && again.sharing.hasAgreed && !again.sharing.isOn)
+        #expect(again.sharing.agree())
+        open.startAgain()
         await open.task?.value
         #expect(sent.count == count + 1 && open.place.opening != nil)
         open.answer("I guessed")
@@ -207,6 +210,7 @@ import Testing
         harness.provider.scenario = .success
         try miss(models)
         let gate = stall(path)
+        #expect(gaps.sharing.agree())
         #expect(gaps.start(try #require(gaps.material("enzymes")), .tutor))
         let session = try #require(gaps.session), hidden = session.material.missed[2]
         session.opened()
@@ -224,13 +228,9 @@ import Testing
         let task = session.task
         gate.open()
         await task?.value
-        #expect(sent.isEmpty && !session.isWaiting)
-        if change == .hides {
-            #expect(session.place.sharing == .removed && session.trouble == nil)
-            session.share()
-            await session.task?.value
-            #expect(sent.count == 1 && !sent[0].contains(hidden.prompt))
-        }
+        // Only what is hidden needs nothing from her: the request is made again without it.
+        #expect(sent.count == (change == .hides ? 1 : 0) && !session.isWaiting)
+        if change == .hides { #expect(session.place.sharing == nil && session.trouble == nil && session.place.opening != nil && !sent[0].contains(hidden.prompt)) }
         if change == .opensItElsewhere {
             models.practice.finish()
             session.tryAgain()

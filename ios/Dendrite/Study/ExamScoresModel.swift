@@ -126,17 +126,18 @@ final class ExamScoresModel {
     func result(_ examID: String) -> ExamResult? { scores.result(of: examID) }
 
     /// False if it could not be saved. Then nothing changed.
-    func save(_ result: ExamResult) -> Bool {
+    func save(_ result: ExamResult, with others: [SettingChange] = []) -> Bool {
         guard result.isValid else { return false }
         var updated = scores
         updated.save(result)
-        return write(updated, clearing: result.id)
+        return write(updated, clearing: result.id, with: others)
     }
 
-    func delete(_ examID: String) -> Bool {
+    /// With what has to go in the same step, such as the imported report.
+    func delete(_ examID: String, with others: [SettingChange] = []) -> Bool {
         var updated = scores
         updated.delete(examID)
-        return write(updated, clearing: examID)
+        return write(updated, clearing: examID, with: others)
     }
 
     /// Replaces scores that can't be read. She has confirmed it. If they can be read after all, they stay.
@@ -152,12 +153,39 @@ final class ExamScoresModel {
     }
 
     /// Her entry and the draft it came from are saved together.
-    private func write(_ updated: ExamScores, clearing examID: String) -> Bool {
+    private func write(_ updated: ExamScores, clearing examID: String, with others: [SettingChange] = []) -> Bool {
         guard study.generation == generation, !isUnreadable, var left = savedDrafts else { return false }
         left[examID] = nil
-        do { try study.store.saveSettings([Self.change(updated), Self.change(left)]) } catch { return false }
+        do { try study.store.saveSettings([Self.change(updated), Self.change(left)] + others) } catch { return false }
         (scores, savedDrafts, drafts[examID]) = (updated, left, nil)
         return true
+    }
+
+    /// What she typed and hasn't saved, without what an imported report has. `nil` if nothing of it is left. `result` is what will be saved.
+    private func rest(of typed: ScoreDraft, after result: ExamResult, _ report: ExamResult) -> ScoreDraft? {
+        let saved = ScoreDraft(result)
+        var rest = typed
+        for section in report.sections.keys { rest[section] = saved[section] }
+        for subject in report.subjects.keys { (rest[right: subject], rest[total: subject]) = (saved[right: subject], saved[total: subject]) }
+        return rest == saved ? nil : rest
+    }
+    private static func object(_ draft: ScoreDraft) throws -> Any { try JSONSerialization.jsonObject(with: JSONEncoder().encode(draft)) }
+
+    /// What to save together with an imported report, whose own scores are `report`. `saved` follows once it is.
+    func changes(saving result: ExamResult, from report: ExamResult) throws -> [SettingChange] {
+        guard !isUnreadable, var left = savedDrafts else { throw CocoaError(.fileReadUnknown) }
+        var updated = scores
+        updated.save(result)
+        // An entry that this version can't read stays as it is.
+        if let typed = drafts[result.id] { left[result.id] = try rest(of: typed, after: result, report).map(Self.object) }
+        return [try Self.change(updated), try Self.change(left)]
+    }
+    func saved(_ result: ExamResult, from report: ExamResult) {
+        scores.save(result)
+        guard let typed = drafts[result.id] else { return }
+        let rest = rest(of: typed, after: result, report)
+        drafts[result.id] = rest
+        savedDrafts?[result.id] = rest.flatMap { try? Self.object($0) }
     }
 
     private static func change(_ scores: ExamScores) throws -> SettingChange { (ExamScores.key, scores.results.isEmpty ? nil : try scores.data()) }
@@ -178,7 +206,7 @@ final class ExamScoresModel {
         guard study.generation == generation, !isUnreadable, var updated = savedDrafts else { return false }
         guard draft != drafts[examID] else { return true }
         do {
-            updated[examID] = try draft.map { try JSONSerialization.jsonObject(with: JSONEncoder().encode($0)) }
+            updated[examID] = try draft.map(Self.object)
             try study.store.saveSettings([Self.change(updated)])
         } catch { return false }
         (savedDrafts, drafts[examID]) = (updated, draft)
@@ -218,12 +246,14 @@ extension ExamPlanModel {
     func canEnterScores(_ exam: PracticeExam) -> Bool { !scores.isUnreadable && (exam.day <= today || scores.result(exam.id) != nil) }
 
     /// The exam as it is now, or as it was when its scores were entered.
-    func scoredExam(_ id: String) -> LoggedExam? { exam(id).map { LoggedExam(id: $0.id, name: $0.name, day: $0.day) } ?? scores.result(id)?.exam }
+    func scoredExam(_ id: String) -> LoggedExam? { exam(id).map { LoggedExam(id: $0.id, name: $0.name, day: $0.day) } ?? scores.result(id)?.exam ?? reports.report(id)?.exam }
 
     /// What deleting an exam takes along.
     func deleteWarning(_ id: String) -> String {
         (scores.result(id) == nil ? "Its goals are deleted too." : "The scores you entered for it are deleted too, and so are its goals. This can’t be undone.")
+            + (reports.report(id) == nil ? "" : " The score report you imported for it is deleted too.")
             + " Your answers stay in your history."
+            + (reports.isUnreadable ? " Your imported reports can’t be read, so they are left as they are." : "")
             + (scores.isUnreadable ? " Your saved scores can’t be read, so they are left as they are." : "")
             + (scores.hasDraft(id) ? " The scores you started entering are deleted." : "")
             + (mistakes.draft(for: id) == nil ? "" : " The missed question you started is deleted.")
@@ -232,7 +262,7 @@ extension ExamPlanModel {
 
     /// What replacing a plan that can't be read takes along.
     var newPlanWarning: String {
-        "This deletes the saved exams and goals\(mistakes.hasNewDraft ? ", and any missed question you started" : "")\(scores.hasNewDraft ? ", and any scores you started entering" : ""). Your study history, logged mistakes and scores stay."
+        "This deletes the saved exams and goals\(mistakes.hasNewDraft ? ", and any missed question you started" : "")\(scores.hasNewDraft ? ", and any scores you started entering" : ""). Your study history, logged mistakes, scores and imported reports stay."
     }
 
     /// What to call entering scores that she has started and not saved.
@@ -256,6 +286,7 @@ final class ScoreEditor: Identifiable {
         }
     }
     let scores: ExamScoresModel
+    private let reports: ExamReportsModel
     let exam: LoggedExam
     let original: ExamResult?
     var draft: ScoreDraft { didSet { if draft != oldValue, !isFinished { isKept = scores.keep(hasUnsaved ? draft : nil, for: exam.id) } } }
@@ -268,7 +299,7 @@ final class ScoreEditor: Identifiable {
     /// `nil` for an exam that is gone.
     init?(_ plan: ExamPlanModel, examID: String) {
         guard let exam = plan.scoredExam(examID) else { return nil }
-        (scores, self.exam, original) = (plan.scores, exam, plan.scores.result(examID))
+        (scores, reports, self.exam, original) = (plan.scores, plan.reports, exam, plan.scores.result(examID))
         draft = plan.scores.draft(examID) ?? original.map(ScoreDraft.init) ?? ScoreDraft()
     }
 
@@ -282,12 +313,18 @@ final class ScoreEditor: Identifiable {
     /// True if the sheet is done.
     func save() -> Bool {
         guard canSave else { return false }
-        guard scores.save(result) else { problem = .save; return false }
+        // A report that worked one of these out from the others can't say so any more.
+        let isRescored = result.sections != original?.sections ?? [:]
+        guard let others = isRescored ? try? reports.changes(rescoring: exam.id) : [], scores.save(result, with: others) else { problem = .save; return false }
+        if isRescored { reports.rescored(saved: exam.id) }
         isFinished = true
         return true
     }
+    /// An imported report goes too, since its exam may be nowhere else.
+    var hasReport: Bool { reports.report(exam.id) != nil }
     func delete() -> Bool {
-        guard scores.delete(exam.id) else { problem = .delete; return false }
+        guard let others = try? reports.changes(removing: exam.id), scores.delete(exam.id, with: others) else { problem = .delete; return false }
+        reports.removed(exam.id)
         isFinished = true
         return true
     }

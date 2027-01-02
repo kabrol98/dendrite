@@ -267,6 +267,33 @@ import Testing
     }
 
     /// Most topics have no questions here, and so no label.
+    /// The report counts from the next day, and only among topics without a label.
+    @Test func aScoreReportAddsSuggestionsFromTheNextDay() async throws {
+        try session(launch(full: true), "enzymes", [false, false, false, false, false])
+        clock.advance(days: 2)
+        let models = try launch(full: true), week = models.week
+        await week.update()
+        let plan = try #require(week.plan), labels = models.strengths.strengths?.standings
+        #expect(ReportImport(models.exams, try ReportPDF.read(ReportFixture().data())).save())
+        await week.update()
+        #expect(week.plan == plan && models.strengths.strengths?.standings == labels, "nothing planned for today moves")
+        let checkUp = try #require(plan.items.first { $0.activity == .checkUp }), numbers = "you got 2 of 8 right on Trial 3."
+        #expect(week.rows([checkUp])[0].why.hasSuffix("It includes “Society and culture”, where " + numbers), "its questions are chosen when it starts")
+
+        clock.advance(days: 1)
+        let later = try launch(full: true)
+        await later.week.update()
+        let next = try #require(later.week.plan), rows = later.week.rows(next.items, isToday: false)
+        let added = rows.filter { $0.why.hasPrefix("You got ") }
+        #expect(!added.isEmpty && 2 * added.count <= rows.count && added.allSatisfy { $0.isNeeded && $0.why.contains(" right on Trial 3 in “") })
+        #expect(rows.contains { $0.item.activity.topicID == "enzymes" && $0.why == "You missed 5 of your last 5 questions on this." })
+
+        // Once the report is gone, nothing asks for these.
+        let report = try #require(later.exams.reports.reports.reports.first)
+        #expect(later.exams.reports.delete(report.id))
+        #expect(later.week.plan == next && later.week.rows(added.map(\.item)).allSatisfy { !$0.isNeeded })
+    }
+
     @Test func aCheckUpWithNothingToAskStepsAside() async throws {
         let models = try launch(), week = models.week
         await week.update()

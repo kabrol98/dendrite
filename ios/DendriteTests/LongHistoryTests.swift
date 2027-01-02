@@ -101,7 +101,7 @@ import UIKit
             opened.append(cpu - start)
             start = cpu
             let account = Harness().app(), models = ScreenModels(study: study, account: account), navigation = Navigation()
-            models.tour.finish()
+            models.finishTours()
             let window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
             window.rootViewController = UIHostingController(rootView: RootView(study: study, account: account, navigation: navigation, models: models))
             window.makeKeyAndVisible()

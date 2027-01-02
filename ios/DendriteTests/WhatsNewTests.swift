@@ -121,6 +121,71 @@ import UIKit
         #expect(try ids(launch([one, two])).isEmpty && ids(launch([two, one])).isEmpty)
     }
 
+    // MARK: The update's own tour
+
+    private func shown(_ models: ScreenModels) -> [String] { models.showUpdate(); return models.tour.isShowing ? models.tour.tour.steps.map(\.id) : [] }
+
+    @Test func anUpdateOpensItsTourOnce() throws {
+        let study = try use()
+        study.save(WhatsNewModel.key, WhatsNewRecord(seen: Set(WhatsNew.released.map(\.id)).subtracting(["score-reports", "tutor-memory"])))
+        #expect(try shown(launch(WhatsNew.released)) == ["notebook", "tutor", "share", "more"])
+        let models = try launch(WhatsNew.released)
+        #expect(shown(models).count == 4 && models.tour.step.id == "notebook" && !models.whatsNew.isOffered, "closed on the way, it starts again")
+        for _ in 0..<3 { models.tour.next() }
+        #expect(models.tour.isLast && models.tour.step.features.map(\.id) == ["score-reports"])
+        models.tour.finish()
+        #expect(!models.tour.isShowing && !models.whatsNew.isOffered && shown(models).isEmpty)
+        #expect(try shown(launch(WhatsNew.released)).isEmpty && !launch(WhatsNew.released).whatsNew.isOffered)
+        models.tour.replay()
+        #expect(models.tour.step.content == .welcome && models.tour.number == 1, "Profile has the whole tour")
+    }
+
+    @Test func skippingTheUpdatesTourOrOpeningItsLastPageIsEnough() throws {
+        for (name, act) in [("skip", { $0.finish() }), ("open", { for _ in 0..<3 { $0.next() }; $0.stepAside() })] as [(String, (TourModel) -> Void)] {
+            _ = try use(name)
+            let models = try launch(WhatsNew.released, name)
+            #expect(shown(models).count == 4)
+            act(models.tour)
+            if name == "open" {
+                #expect(models.tour.isAside)
+                models.tour.comeBack()
+                #expect(models.tour.step.id == "more")
+            }
+            #expect(try shown(launch(WhatsNew.released, name)).isEmpty, "\(name)")
+        }
+    }
+
+    /// She installed the version before, and never opened the card with what it came with.
+    @Test func whoeverLeftTheCardAloneStillGetsIt() throws {
+        let before = WhatsNew.released.dropLast(2)
+        try launch(Array(before)).tour.finish()
+        let models = try launch(WhatsNew.released)
+        #expect(models.whatsNew.isForNew && shown(models) == ["notebook", "tutor", "share", "more"])
+        for _ in 0..<3 { models.tour.next() }
+        #expect(Set(models.tour.step.features.map(\.id)).isSuperset(of: ["score-reports", "week", "passages"]))
+    }
+
+    /// Looking at the notebook from the first step leads back to it.
+    @Test func lookingAroundFromTheUpdatesTourLeadsBack() throws {
+        _ = try use()
+        let models = try launch(WhatsNew.released)
+        #expect(!shown(models).isEmpty)
+        models.tour.stepAside()
+        #expect(models.tour.isAside && !models.whatsNew.isOffered)
+        models.tour.comeBack()
+        #expect(models.tour.step.id == "notebook")
+        #expect(try !shown(launch(WhatsNew.released)).isEmpty)
+    }
+
+    @Test func nobodyGetsTwoToursAtOnce() throws {
+        let new = try launch(WhatsNew.released, "new")
+        #expect(shown(new) == Tour.features.steps.map(\.id))
+        new.tour.finish()
+        #expect(shown(new).isEmpty, "someone new gets the card")
+        #expect(try shown(launch(WhatsNew.released, "new")).isEmpty)
+        #expect(try shown({ _ = try use("other"); return try launch([one], "other") }()).isEmpty, "no notebook in it")
+    }
+
     // MARK: Saved values
 
     @Test func aDamagedValueShowsThemOnceMore() throws {
@@ -208,7 +273,8 @@ import UIKit
     @Test func everySetIsPlainAndHasItsOwnID() {
         let sets = WhatsNew.released, items = sets.flatMap(\.items)
         #expect(Set(sets.map(\.id)).count == sets.count && Set(items.map(\.id)).count == items.count)
-        for text in items.map(\.text) { #expect(text.hasSuffix(".") && text.count { ".?!".contains($0) } <= 2 && !text.contains("!"), "\(text)") }
+        let tour = Tour.notebook(items)
+        for text in items.map(\.text) + (tour?.steps.flatMap(\.features).map(\.text) ?? []).filter({ !$0.hasPrefix("See what’s") }) { #expect(text.hasSuffix(".") && text.count { ".?!".contains($0) } <= 2 && !text.contains("!"), "\(text)") }
     }
 
     /// What the notes say about the content, and that each topic has what its button picks.

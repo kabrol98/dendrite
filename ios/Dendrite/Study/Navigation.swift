@@ -18,7 +18,7 @@ enum Destination: String, CaseIterable, Identifiable {
 /// Which screen and sheet are showing. Opening a screen remembers the one before it, so Back always returns there.
 @MainActor @Observable
 final class Navigation {
-    enum Sheet: Hashable, Identifiable { case log, profile, exams, addExams, share, whatsNew, shortcuts, examLog(String), logMistake(String), examScores(String), question(AnsweredQuestion); var id: Self { self } }
+    enum Sheet: Hashable, Identifiable { case log, profile, sharing, exams, addExams, share, whatsNew, shortcuts, examLog(String), logMistake(String), examScores(String), question(AnsweredQuestion), note(NoteDraft); var id: Self { self } }
 
     /// A screen opened from a tab's first page.
     enum Screen: Hashable {
@@ -42,6 +42,8 @@ final class Navigation {
         case guidedLesson(String)
         /// Work on her gaps in one topic: before it starts, the open session, and a few questions to see whether there is a gap.
         case gapStart(String), gap, gapCheck(String)
+        /// What the tutor remembers, and the question for one of those notes.
+        case notebook, comeback(String)
     }
 
     private struct Place { let tab: Destination; var screen: Screen? }
@@ -90,8 +92,9 @@ final class Navigation {
         case .timed: "Timed section"
         case .week: "Your week"
         case .connections: "Topic connections"
+        case .notebook: "Notebook"
         case .lesson(let lesson): lesson.title
-        case .topic, .tutorTopic, .review, .session, .guidedLesson, .gapStart, .gap, .gapCheck: "Back"
+        case .topic, .tutorTopic, .review, .session, .guidedLesson, .gapStart, .gap, .gapCheck, .comeback: "Back"
         }
     }
 
@@ -131,6 +134,24 @@ final class Navigation {
     /// From where it is offered. A session that is at its lesson opens that.
     func continueGap(_ session: GapSession, lesson: GuidedLesson?) {
         open(session.place.step == .lesson ? lesson.map { .guidedLesson($0.id) } ?? .gap : .gap, in: .tutor)
+    }
+
+    func openNotebook() { open(.notebook, in: .tutor) }
+    func openComeback(_ entryID: String) { open(.comeback(entryID), in: .tutor) }
+
+    /// Where unfinished work goes on.
+    func resume(_ work: OpenWork, gaps: GapModel, guided: GuidedLessonShelf) {
+        switch work {
+        case .session: openPractice()
+        case .recall(let id): openSession(id)
+        case .review: openReview()
+        case .passage: openPassages()
+        case .guidedLesson(let id): if let lesson = guided.model(id)?.lesson { open(lesson) }
+        case .gap(let id):
+            gaps.clearNotice()
+            if let session = gaps.open { continueGap(session, lesson: guided.lesson(on: id)) }
+        case .lesson(let lesson): open(lesson)
+        }
     }
 
     private func replace(with new: Screen) {

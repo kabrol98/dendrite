@@ -49,6 +49,7 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `Study/GuidedLessonModel` | [Guided lessons](../docs/learning.md#guided-lessons): loading them, the place in each, and answering |
 | `Study/Lesson`, `Study/OperonLesson` | The two older lessons’ fixed text, answer keys and saved progress |
 | `Study/TutorChat` | A tutor conversation: draft, messages and sending |
+| `Study/TutorMemory`, `Study/TutorSharing` | [What the tutor is told about her](../docs/tutor.md#what-the-tutor-is-told-about-her), and her agreement to it |
 | `Study/TutorModel`, `Study/LessonNextStep` | One older lesson’s answers and conversation, and what to do after it |
 | `Study/QuestionChat`, `Study/TopicChat` | A conversation about one answered session question, or about one topic |
 | `Study/Connectivity` | Whether the iPad is offline, so the chat can say so |
@@ -58,6 +59,7 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `Study/WhatsNew` | [What’s new](#whats-new): what each update added, and who sees it |
 | `Study/ExamPlan`, `Study/PrepGoals` | Practice exams, and the goals suggested before each |
 | `Study/ExamScoresModel` | [Scores from practice exams](../docs/learning.md#practice-exam-scores): saving, what is typed, the wording, and when Today offers it. The limits and the format are in DendriteCore |
+| `Study/ExamReportsModel` | [Importing a score report](../docs/learning.md#importing-a-score-report): reading the file, the page to check it, saving and the wording. `ReportPDF` and `ReportReading` in DendriteCore find the numbers |
 | `Study/MistakeLogModel` | [Questions missed on practice exams](../docs/learning.md#mistakes-on-a-practice-exam) |
 | `Study/SessionGenerator`, `Study/SessionPrompt` | [Makes source-checked questions](../docs/tasks/002-study-sessions.md) |
 | `Study/TopUpModel` | [Adds those questions to the bank](../docs/tasks/007-question-top-ups.md), within a limit |
@@ -67,6 +69,8 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `Study/ProgressShare` | [The two files the student can share](#sharing-progress), built field by field |
 | `Study/GapModel` | [Which topic to work on](../docs/learning.md#working-on-a-gap), and the open session on it |
 | `Study/GapSession`, `Study/GapMaterial` | The steps of that session, and what was missed |
+| `Study/NotebookModel` | [What the tutor remembers](../docs/learning.md#what-the-tutor-remembers): saving notes, and the question that comes back. The rules are in DendriteCore |
+| `Study/TutorOutlook` | Where she is and what to pick up, at the top of the Tutor page |
 | `Study/GapPrompt` | [Its requests, and the checks on each reply](../docs/tutor.md#working-on-a-gap) |
 | `Study/TodayStep` | [The one thing Today suggests](../docs/learning.md#what-today-suggests), and the question after a practice exam |
 | `Study/PracticeChoices` | The order of topics on the session page, and its search |
@@ -106,7 +110,7 @@ The **Study** menu lists the keys of the page that is open: hold Command on iPad
 | Today, a topic, a report | Return does the main button |
 | Tutor chat | Tab goes to the text, Command-Return sends or stops, Escape stops |
 | Tour | Return goes on, but not past the date. Command-. skips, Command-[ goes back |
-| Practice exam scores | Return goes to the next field, Command-Return saves, Escape closes |
+| Practice exam scores and reports | Return goes to the next field, Command-Return saves, Escape closes |
 | Sheet | Escape closes it |
 
 A page passes its keys to `.keys(_:shown:)`, and `Keys.press` decides whether a press counts. Keep these rules when you add one:
@@ -118,7 +122,7 @@ A page passes its keys to `.keys(_:shown:)`, and `Keys.press` decides whether a 
 - Escape only stops or leaves. It never sends, and each key checks again when pressed that it still applies.
 - iPadOS keeps plain arrow keys from the menu, and no unit test shows it. `KeyProbe` takes up and down itself while nothing has the cursor. Try a new key in the simulator.
 - A page under a sheet or an alert gets no keys.
-- Nothing that first sends her data has a key: not **Share and start**, and not **Check my drawing** or its question.
+- Nothing that first sends her data has a key: not **Agree** to what the tutor gets, nor **Start with your tutor**, and not **Check my drawing** or its question.
 - In a timed section, no key ends it, leaves it, or hides the clock. **Start section** has none either, because the clock can't be paused. Escape doesn't end a passage, since that would use up its other questions.
 - Nothing that skips or swaps part of the week has a key.
 - Nothing that deletes, hides or confirms the exam date has a key, nor do **Show answer** on a typed card, which counts as a miss, and **I was right**.
@@ -131,7 +135,9 @@ A page passes its keys to `.keys(_:shown:)`, and `Keys.press` decides whether a 
 - **Resumes** at the step she left. Each setting is saved as she changes it, by the same code as in Profile and Practice exams. The MCAT date is saved only when she confirms it.
 - **Steps aside** when she opens a screen from it. A bar leads back. Doing so from the last step finishes the tour, so the next launch opens on her work. **Done** on the last step leads to Today.
 
-Its place is the setting `tour`. Erasing all data keeps only that it was finished.
+**An update's own tour** (`Tour.notebook`) is shorter and opens once for someone who finished the first tour and hasn't seen that update's notes. Its last step lists whatever else is new. Finishing or skipping it marks the notes as seen, so the card on Today doesn't repeat them. Its place isn't saved. `RootView` starts it, never over a timed section.
+
+The first tour's place is the setting `tour`. Erasing all data keeps only that it was finished.
 
 ## What’s new
 
@@ -152,7 +158,7 @@ Profile → **Share your progress** lists what is included, then opens the iPad'
 | Text | Days used, time in study sessions, results by topic, reviews due, features used, exam mistakes by section, topic and reason, and items marked as looking wrong, including ones ChatGPT wrote, with their ID, text and her optional note of up to 500 characters |
 | JSON, `version` 1 | The same, with each answer's day (science passages included), kind, topic, item ID and result (as in the session's report, so a right answer after seeing it that day is `rightAfterSeeingIt`), each session's day, topic, chosen and spent time, whether it was finished and whether it was a short check-up, each timed section's day, section, time allowed and spent, how many questions counted and how many were right, each logged lesson's day and syllabus topic, and which exam each mistake was on, by order among all her exams |
 
-Left out: tutor chats, drawings, what she typed as answers, topic titles she made up, exam names, dates and notes, practice exam scores and results by subject, her name, the tutor's name, the MCAT date, the plan in Your week with what she skipped or swapped, and anything from sign-in.
+Left out: tutor chats, drawings, what she typed as answers, topic titles she made up, exam names, dates and notes, practice exam scores, results by subject and imported score reports, her name, the tutor's name, the MCAT date, the plan in Your week with what she skipped or swapped, what the tutor remembers, and anything from sign-in.
 
 `SharedProgress` is the whole list of fields. It is filled in one by one, never from the database as a whole. Each line of `ProgressShare.included`, which the screen shows, names the fields it stands for. To add a field, add it there and to the table above, or a test fails.
 
@@ -172,16 +178,20 @@ Practice exams and their goals are one setting, `exam.plan`, with a version numb
 
 Practice exam scores are the setting `exam.scores`, with a version number, and not part of `exam.plan`. So an older version of the app that opens a newer backup keeps the plan and doesn't look at the scores. Each result has its own copy of the exam's name and day. Scores that are damaged or from a newer version are left as they are until she chooses to start over. What is typed but not saved is `exam.scoreDrafts`, and the offers she closed are `today.examScoresDismissed`.
 
+Imported score reports are the setting `exam.reports`, with a version number, so an older version of the app leaves them alone. Section scores and separate subjects from a report are in `exam.scores` only, and both are saved in one step. Reports that are damaged or from a newer version are never overwritten: starting over moves them to `exam.reports.kept.1` (up to 9). The PDF is read where it is, and no copy of it, its text or its name is kept or logged.
+
 The place in each unfinished guided lesson is the setting `lessons.open`, the place in an open passage is `passage.place`, and the clock and place of an open timed section are `timed.place`. Your week is the setting `week.plan`, with a version number. A plan that is damaged or from a newer version is copied to `week.plan.kept.1` (up to 9) before a new one is saved, and the page says so.
 
 Notes on marked items, for sharing, are the setting `share.notes`. Backups hold them too.
 Work on a gap is settings too: the open session with its conversation (`gaps.open`), what she is typing (`gaps.draft`, `gaps.sideDraft`), topics finished today (`gaps.finished`), and when she went over each question or card, also in a passage, a report or a timed section's review (`gaps.discussed`). Its answers are ordinary session answers.
 
+What the tutor remembers is the setting `memory.notebook`, with a version number. One that is damaged or from a newer version is left as it is, and the page says so, until she chooses to start a new one. Then the old one is copied to `memory.notebook.kept.1` (up to 9).
+
 The Keychain holds the tokens, granted scopes, host ID, issued client ID and account subject. Items are device-only and do not sync. The email and name claims are not stored separately, but the retained ID token contains them. **Disconnect** removes the tokens and keeps the identifiers, so the next sign-in reuses the registration. iPadOS may keep Keychain items after the app is deleted, so disconnect first.
 
 The switch and limits for question top-ups are in a separate file, `TopUps/topups.json`, that no backup includes. Restoring leaves it alone, and erasing or signing out only turns the switch off.
 
-A question top-up sends the topic, Dendrite's own cards on it and prompts already in the bank, then the new questions to be checked. A question in one of the two lessons with a chat sends the conversation, the lesson's subject, the tutor's name and style, any attached screenshot and up to three notes from the study history. Those notes leave out answers in guided lessons, which send nothing themselves. From a study session it sends the practice question, its topic, options, answer and explanation, the student's answer and whether they used a hint instead of the notes. A topic chat sends only the topic's name, its conversation, the tutor's name and style, and any attached screenshot. Working on a gap sends [what its start page lists](../docs/tutor.md#working-on-a-gap), after Share and start.
+A question top-up sends the topic, Dendrite's own cards on it and prompts already in the bank, then the new questions to be checked. A question in one of the two lessons with a chat sends the conversation, the lesson's subject, the tutor's name and style, any attached screenshot and up to three notes from the study history. Those notes leave out answers in guided lessons, which send nothing themselves. From a study session it sends the practice question, its topic, options, answer and explanation, the student's answer and whether they used a hint instead of the notes. A topic chat sends only the topic's name, its conversation, the tutor's name and style, and any attached screenshot. Working on a gap sends [what its start page lists](../docs/tutor.md#working-on-a-gap). Once she has agreed, all of these also send [what the tutor remembers](../docs/tutor.md#what-the-tutor-is-told-about-her), and no longer the tutor's name. That she agreed, and on which sign-in, is the setting `tutor.sharing`. Without it, no gap session starts with the tutor.
 
 **Check my drawing** sends a picture of that one drawing, what the card asked, and Dendrite's own answer: its name, structure and rule. Nothing else goes with it, and the first time the app says so and asks. It goes to `gpt-6.1-terra`, or to the tutor's model if that isn't offered. That she agreed is the setting `drawing.checkConsent`. No other ink is ever sent.
 

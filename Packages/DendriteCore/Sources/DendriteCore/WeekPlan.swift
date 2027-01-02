@@ -87,15 +87,17 @@ public struct WeekDay: Codable, Hashable, Identifiable, Sendable {
     public internal(set) var items: [WeekItem]
     /// Today only: work on a gap for which there is no room, there if she has time. It isn't counted in `seconds`.
     public internal(set) var extra: WeekItem?
+    /// Today only: time for one question on something she mixed up before. `nil` without one, and in a plan from before there were any.
+    public internal(set) var note: Int?
     public var day: LocalDay? { LocalDay(id) }
     fileprivate var isSound: Bool {
         // Far above anything real, and small enough to add up.
         let time = 0...86_400, count = 0...100_000
-        return time.contains(reviewSeconds) && count.contains(questions) && count.contains(passages ?? 0)
+        return time.contains(reviewSeconds) && count.contains(questions) && count.contains(passages ?? 0) && time.contains(note ?? 0) && (rest == nil || note == nil)
             && items.count <= (rest == nil ? WeekPlanner.itemsPerDay : 0) && (rest == nil || extra == nil)
             && (items + [extra].compactMap { $0 }).allSatisfy { time.contains($0.seconds) && (1...1_000).contains($0.target) }
     }
-    public var seconds: Int { reviewSeconds + WeekPlanner.seconds(questions: questions, passages: passages ?? 0) + items.reduce(0) { $0 + $1.seconds } }
+    public var seconds: Int { reviewSeconds + WeekPlanner.seconds(questions: questions, passages: passages ?? 0) + items.reduce(0) { $0 + $1.seconds } + (note ?? 0) }
 }
 
 /// The next 7 days, today first.
@@ -106,7 +108,7 @@ public struct WeekPlan: Codable, Hashable, Sendable {
     public var isSound: Bool {
         guard days.count == WeekPlanner.length, let first = days[0].day, Set(items.map(\.id)).count == items.count else { return false }
         return days.enumerated().allSatisfy { index, day in
-            day.id == first.adding(days: index).description && day.isSound && (index == 0 || day.extra == nil)
+            day.id == first.adding(days: index).description && day.isSound && (index == 0 || day.extra == nil && day.note == nil)
         }
     }
     public mutating func removeLater(_ id: String) { for index in days.indices.dropFirst() { days[index].items.removeAll { $0.id == id } } }
@@ -161,14 +163,16 @@ public struct WeekPlanner: Sendable {
         public var goal: (name: String, day: LocalDay)?
         /// Not on the list for any other reason.
         public var isOnlyGoal = false
+        /// Here only because a score report points at its area. It takes what the others leave, and at most as many places as they have.
+        public var isFromReport = false
         /// Days since she last worked on it, not counting today.
         public var daysAgo: Int?
         public init(id: String, name: String, why: String, stages: [Stage]) { (self.id, self.name, self.why, self.stages) = (id, name, why, stages) }
 
         public static func == (a: Topic, b: Topic) -> Bool { a.key == b.key }
         public func hash(into hasher: inout Hasher) { hasher.combine(key) }
-        private struct Key: Hashable { let text: [String?]; let stages: [Stage]; let day: LocalDay?; let isOnlyGoal: Bool; let daysAgo: Int? }
-        private var key: Key { Key(text: [id, name, why, goal?.name], stages: stages, day: goal?.day, isOnlyGoal: isOnlyGoal, daysAgo: daysAgo) }
+        private struct Key: Hashable { let text: [String?]; let stages: [Stage]; let day: LocalDay?; let isOnlyGoal, isFromReport: Bool; let daysAgo: Int? }
+        private var key: Key { Key(text: [id, name, why, goal?.name], stages: stages, day: goal?.day, isOnlyGoal: isOnlyGoal, isFromReport: isFromReport, daysAgo: daysAgo) }
     }
 
     public var today: LocalDay
@@ -181,10 +185,13 @@ public struct WeekPlanner: Sendable {
     public var reviewSeconds: [Int] = [], questions: [Int] = [], passages: [Int] = []
     /// How many questions a check-up would have, or `nil` when none should be suggested.
     public var checkUp: Int?
+    var checkUpWhy = WeekReasons.checkUp()
     /// What she skipped or swapped, and the day.
     public var skipped: [String: String] = [:]
     /// Work on a gap that she started and didn't finish. It comes first today, and no other starts beside it.
     public var open: WeekItem?
+    /// A note of the tutor's comes back today, as one question.
+    public var hasNote = false
 
     public init(today: LocalDay) { self.today = today }
 
@@ -233,22 +240,32 @@ public struct WeekPlanner: Sendable {
             used.insert(open.activity)
             if let topic = topics.firstIndex(where: { $0.id == open.activity.topicID }) { (turns[topic], last[topic]) = (turns[topic] + 1, 0) }
         }
+        // One minute, and only where the day has it left.
+        if hasNote, days[0].rest == nil, Self.questionSeconds <= left(days[0]) { days[0].note = Self.questionSeconds }
+        func place(_ topic: Int, on index: Int, asGoal: Bool) -> Bool {
+            guard days[index].items.count < Self.itemsPerDay, let item = item(topics[topic], on: index, in: days[index], except: used, asGoal: asGoal),
+                  last[topic].map({ index - $0 >= Self.gap(item) }) ?? true else { return false }
+            days[index].items.append(item)
+            used.insert(item.activity)
+            (turns[topic], last[topic]) = (turns[topic] + 1, index)
+            return true
+        }
+        func order(fromReports: Bool) -> [Int] { topics.indices.filter { topics[$0].isFromReport == fromReports }.sorted { (turns[$0], $0) < (turns[$1], $1) } }
         for index in days.indices where days[index].rest == nil {
-            func place(_ topic: Int, asGoal: Bool) {
-                guard days[index].items.count < Self.itemsPerDay, let item = item(topics[topic], on: index, in: days[index], except: used, asGoal: asGoal),
-                      last[topic].map({ index - $0 >= Self.gap(item) }) ?? true else { return }
-                days[index].items.append(item)
-                used.insert(item.activity)
-                (turns[topic], last[topic]) = (turns[topic] + 1, index)
-            }
-            let order = topics.indices.sorted { (turns[$0], $0) < (turns[$1], $1) }
-            for topic in order { place(topic, asGoal: true) }
+            let order = order(fromReports: false)
+            for topic in order { _ = place(topic, on: index, asGoal: true) }
             if !used.contains(.checkUp), days[index].items.count < Self.itemsPerDay, let item = checkUpItem(on: index, in: days[index]) {
                 days[index].items.append(item)
                 used.insert(.checkUp)
             }
-            for topic in order { place(topic, asGoal: false) }
+            for topic in order { _ = place(topic, on: index, asGoal: false) }
             if index == 0, days[0].extra == nil { days[0].extra = extra(order, in: days[0]) }
+        }
+        // Only now, so that a report never takes a place from her own answers, mistakes and goals.
+        var free = days.reduce(0) { $0 + $1.items.count }
+        // Work on a gap that waits for time today comes before these too.
+        for index in days.indices where days[index].rest == nil && !(index == 0 && days[0].extra != nil) {
+            for topic in order(fromReports: true) where free > 0 { if place(topic, on: index, asGoal: false) { free -= 1 } }
         }
         return WeekPlan(days: days)
     }
@@ -278,7 +295,7 @@ public struct WeekPlanner: Sendable {
     private func checkUpItem(on index: Int, in day: WeekDay) -> WeekItem? {
         guard let checkUp, !isSkipped(.checkUp), !isFinal(today.adding(days: index)), checkUp * Self.questionSeconds <= left(day) else { return nil }
         return WeekItem(
-            activity: .checkUp, topic: "", why: WeekReasons.checkUp, goal: nil,
+            activity: .checkUp, topic: "", why: checkUpWhy, goal: nil,
             seconds: checkUp * Self.questionSeconds, target: checkUp, end: nil)
     }
 
@@ -310,6 +327,14 @@ public struct WeekPlanner: Sendable {
 
     // MARK: Changing it
 
+    /// Whether a report may put something in this item's place: for one of its own, or while the others stay at least as many.
+    private func leavesRoomForReports(_ old: WeekItem, in plan: WeekPlan) -> Bool {
+        let fromReports = Set(topics.filter(\.isFromReport).map(\.id))
+        func isFromReport(_ item: WeekItem) -> Bool { item.activity.topicID.map(fromReports.contains) ?? false }
+        let count = plan.items.count(where: isFromReport)
+        return isFromReport(old) || count + 1 <= plan.items.count - count - 1
+    }
+
     /// Puts something else in an item's place, from what isn't in the plan or else from a later day. Nothing else moves. Another
     /// topic goes first, and a topic keeps its distance from its other days as in `plan`. `nil` when nothing fits.
     public func swapping(_ id: String, in plan: WeekPlan) -> WeekPlan? {
@@ -326,7 +351,8 @@ public struct WeekPlanner: Sendable {
         var day = plan.days[index]
         day.items.remove(at: place)
         let taken = Set(day.items.compactMap(\.activity.topicID)), others = Set(plan.items.map(\.activity)).subtracting(later)
-        let free = topics.filter { !taken.contains($0.id) }
+        let canUseReports = leavesRoomForReports(old, in: plan)
+        let free = topics.filter { !taken.contains($0.id) && (canUseReports || !$0.isFromReport) }
         func keepsDistance(_ item: WeekItem, _ topic: Topic) -> Bool {
             let gap = Self.gap(item)
             guard topic.daysAgo.map({ index + $0 >= gap }) ?? true else { return false }

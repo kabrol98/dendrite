@@ -5,6 +5,8 @@ import Observation
 /// A few steps shown one after another. `WhatsNew` lists what later updates added, and shows it after a first tour.
 struct Tour {
     let steps: [TourStep]
+    /// Shown once to someone who knew the app before, instead of the card on Today. Her place in it isn't saved.
+    var isUpdate = false
 }
 
 struct TourStep: Identifiable, Equatable {
@@ -39,6 +41,19 @@ struct TourFeature: Identifiable, Equatable {
 }
 
 extension Tour {
+    /// What came with the notebook, from what she hasn't seen yet. `nil` if the notebook isn't among it.
+    static func notebook(_ unseen: [TourFeature]) -> Tour? {
+        let own = WhatsNew.tutorMemory.items, rest = unseen.filter { !own.contains($0) }
+        guard own.allSatisfy(unseen.contains) else { return nil }
+        return Tour(steps: [
+            TourStep(id: "notebook", title: "Your tutor keeps a notebook", text: "It holds your mix-ups, so you don’t have to remember them. You’ll find it on the Tutor page, and you can come back here after a look.", content: .features(own)),
+            TourStep(id: "tutor", title: "Make your tutor yours", text: "Give it any name you like and pick how it teaches. Its notebook gets the name too. You can change both later in Profile.", content: .tutor),
+            TourStep(id: "share", title: "Share how it’s going", text: "This is the best way to get Dendrite fixed and improved for you. Once a week is plenty, and right after a practice exam is a good time.", content: .features([
+                TourFeature(id: "share", title: "Share your progress", text: "See what’s included, then choose who gets it. Nothing is sent until you do. Later you’ll find it in Profile.", icon: "square.and.arrow.up", place: .share),
+            ])),
+        ] + (rest.isEmpty ? [] : [TourStep(id: "more", title: "More to try", text: "Tap one to open it. You’ll find all of this again in Profile, under What’s new.", content: .features(rest))]), isUpdate: true)
+    }
+
     static let features = Tour(steps: [
         // The first step's words depend on how she got here: `TourModel.Opening`.
         TourStep(id: "welcome", title: "", text: "", content: .welcome),
@@ -80,15 +95,19 @@ final class TourModel {
     }
 
     nonisolated static let key = "tour"
-    let tour: Tour
+    private(set) var tour: Tour
+    private let full: Tour
     private let study: StudyModel
     @ObservationIgnored private let generation: Int
     private(set) var stage: Stage
     private var progress: TourProgress
+    /// Of an update's tour.
+    private var updateStep: String?
+    private var onUpdateSeen: () -> Void = {}
     private let hasStudied: () -> Bool
 
     init(study: StudyModel, tour: Tour = .features, hasStudied: @escaping () -> Bool) {
-        (self.study, self.tour, self.hasStudied) = (study, tour, hasStudied)
+        (self.study, self.tour, full, self.hasStudied) = (study, tour, tour, hasStudied)
         generation = study.generation
         let progress: TourProgress = study.load(Self.key) ?? TourProgress()
         (self.progress, stage) = (progress, progress.isFinished ? .closed : .showing)
@@ -96,7 +115,7 @@ final class TourModel {
 
     var isShowing: Bool { stage == .showing }
     var isAside: Bool { stage == .aside }
-    private var index: Int { tour.steps.firstIndex { $0.id == progress.step } ?? 0 }
+    private var index: Int { tour.steps.firstIndex { $0.id == (tour.isUpdate ? updateStep : progress.step) } ?? 0 }
     var step: TourStep { tour.steps[index] }
     /// Counts from 1.
     var number: Int { index + 1 }
@@ -119,15 +138,27 @@ final class TourModel {
 
     func next() { if !isLast { move(to: index + 1) } }
     func back() { if index > 0 { move(to: index - 1) } }
-    private func move(to index: Int) { save { $0.step = tour.steps[index].id } }
+    private func move(to index: Int) {
+        let id = tour.steps[index].id
+        if tour.isUpdate { updateStep = id } else { save { $0.step = id } }
+    }
+
+    /// Only after the first tour. Closing the app on the way shows it again, from the start.
+    func show(_ update: Tour, onSeen: @escaping () -> Void) {
+        guard stage == .closed else { return }
+        (tour, updateStep, onUpdateSeen, stage) = (update, nil, onSeen, .showing)
+    }
 
     /// The last step's button, and Skip.
     func finish() {
         stage = .closed
+        guard !tour.isUpdate else { onUpdateSeen(); tour = full; return }
         save { $0 = TourProgress(isFinished: true) }
     }
 
     func replay() {
+        if tour.isUpdate { onUpdateSeen() }
+        tour = full
         save { $0 = TourProgress() }
         stage = .showing
     }
@@ -138,7 +169,10 @@ final class TourModel {
         stage = .aside
     }
     /// Opening something from the last step finishes the tour, so the next launch doesn't bring it back. Until then she can return to it.
-    func noteOpened() { if isLast { save { $0.isFinished = true } } }
+    func noteOpened() {
+        guard isLast else { return }
+        if tour.isUpdate { onUpdateSeen() } else { save { $0.isFinished = true } }
+    }
     func comeBack() { if stage == .aside { stage = .showing } }
 
     /// A place that can't be saved only means that the tour starts a little earlier next time, so nothing is reported.

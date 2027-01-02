@@ -6,6 +6,9 @@ struct TutorHome: View {
     let catalog: TopicCatalog
     let guided: GuidedLessonShelf
     let lessons: [TutorModel]
+    let gaps: GapModel
+    let outlook: TutorOutlook
+    let account: AppModel
     @Environment(Navigation.self) private var navigation
     @FocusState private var isSearching: Bool
     @State private var highlighted = 0
@@ -14,7 +17,10 @@ struct TutorHome: View {
         @Bindable var navigation = navigation
         let searches = !navigation.tutorSearch.allSatisfy(\.isWhitespace), found = searches ? catalog.search(navigation.tutorSearch) : []
         Page {
-            if !isSearching { Text("Tutor").font(.display(44, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader) }
+            if !isSearching {
+                Text("Tutor").font(.display(44, relativeTo: .largeTitle)).accessibilityAddTraits(.isHeader)
+                if !searches { OutlookCard(outlook: outlook) }
+            }
             VStack(alignment: .leading, spacing: 14) {
                 if !isSearching { Text("What do you want help with?").font(.display(25)).accessibilityAddTraits(.isHeader) }
                 SearchField(prompt: "Type any topic", text: $navigation.tutorSearch, focus: $isSearching)
@@ -28,11 +34,14 @@ struct TutorHome: View {
             if searches {
                 TopicResults(found: found, highlighted: highlighted, detail: catalog.tutorDetail) { navigation.openTutorTopic($0) }
             } else {
+                if !isSearching { NotebookCard(notebook: gaps.notebook) }
                 SubjectButtons(catalog: catalog)
                 // Every topic's own page has its lesson.
                 LessonsCard(title: "Continue a lesson", shelf: guided, guided: guided.open, lessons: lessons.filter { $0.progress.hasStarted && !$0.isAtEnd })
             }
         }
+        .asksWhatToShare(gaps.sharing, account)
+        .task(id: outlook.week.calendar) { await gaps.notebook.update(); await outlook.week.update() }
         .task(id: navigation.wantsSearch) { if navigation.wantsSearch { (isSearching, navigation.wantsSearch) = (true, false) } }
     }
 }
@@ -120,6 +129,7 @@ struct TutorTopicPage: View {
                 }
             }
         }
+        .asksWhatToShare(gaps.sharing, account)
         .onAppear { catalog.opened(chat.topicID) }
         .confirmationDialog("Clear this chat?", isPresented: $confirmsClear, titleVisibility: .visible) {
             Button("Clear chat", role: .destructive) { chat.clear() }

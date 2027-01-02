@@ -85,6 +85,7 @@ import UIKit
     }
 
     private func start(_ gaps: GapModel, _ way: GapSession.Way = .tutor) async throws -> GapSession {
+        if way == .tutor { #expect(gaps.sharing.agree()) }
         #expect(gaps.start(try #require(gaps.material("enzymes")), way))
         let session = try #require(gaps.session)
         session.opened()
@@ -129,12 +130,12 @@ import UIKit
         #expect(went)
     }
 
-    @Test func noKeySharesOrTriesAgain() async throws {
+    @Test func noKeyTriesAgainOrStartsAgain() async throws {
         tutor.script = [.text("not a reply"), .text("not a reply")]
         let all = try await weak(), session = try await start(all.gaps)
         #expect(session.isStuck && titles(session).isEmpty)
         let count = tutor.prompts.count
-        all.models.practice.hide(session.first.id)
+        all.gaps.turnOffSharing()
         session.tryAgain()
         await session.task?.value
         #expect(session.place.sharing != nil && titles(session).isEmpty && tutor.prompts.count == count)
@@ -143,7 +144,7 @@ import UIKit
     /// The page before a start shares nothing by key either.
     @Test func theStartPageHasNoKeysOfItsOwn() async throws {
         let all = try await weak(), navigation = Navigation(), keys = Keys(), window = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first.map(UIWindow.init))
-        all.models.tour.finish()
+        all.models.finishTours()
         navigation.openGapStart("enzymes")
         window.rootViewController = UIHostingController(rootView: RootView(study: all.study, account: Harness().app(), navigation: navigation, models: all.models).environment(\.keys, keys))
         window.makeKeyAndVisible()
@@ -352,6 +353,8 @@ import UIKit
         let session = try await start(gaps)
         #expect(tutor.prompts == [shown], "the page shows the request itself")
         #expect(GapSharedSheet.exact(shown).contains(shown.instructions))
+        // The rest of a request is in `TutorSharingTests`.
+        let memory = try #require(gaps.sharing.memory(on: material.topic)?.background)
 
         session.answer("I counted wrong")
         await session.task?.value
@@ -367,7 +370,9 @@ import UIKit
 
         let lesson = try #require(material.lesson)
         let bodies = try tutor.prompts.map { String(decoding: try Prompt.chat($0).body(model: "m"), as: UTF8.self) }
-        for body in bodies {
+        #expect(tutor.prompts.allSatisfy { $0.instructions.contains(memory) })
+        let withoutMemory = try tutor.prompts.map { String(decoding: try Prompt.chat(ChatPrompt(instructions: $0.instructions.replacing(memory, with: ""), turns: $0.turns, jpeg: nil, format: $0.format)).body(model: "m"), as: UTF8.self) }
+        for body in withoutMemory {
             #expect(body.contains("\"store\":false") && body.contains("\"strict\":true") && body.contains("How enzymes work") && !body.contains("Ivy") && !body.contains("input_image"))
             // The notes: the missed questions with her answers, the exam reason, and the lesson.
             for item in material.missed { #expect(body.contains(item.prompt) && body.contains(item.explanation) && body.contains(item.chosen ?? "missing")) }
@@ -468,7 +473,7 @@ import UIKit
         _ = gaps
     }
 
-    @Test func nothingIsSentBeforeShareAndStartOrWithoutTheTutor() async throws {
+    @Test func nothingIsSentBeforeSheStartsOrWithoutTheTutor() async throws {
         let (_, _, gaps) = try await weak(lessons: true)
         _ = (gaps.toPlan, gaps.offer(on: "enzymes"), gaps.firstRequest(try #require(gaps.material("enzymes"))))
         let session = try await start(gaps, .alone)
@@ -505,25 +510,58 @@ import UIKit
         models.practice.hide(hidden.id)
         session.answer("I guessed")
         await session.task?.value
-        #expect(tutor.prompts.count == sent && !session.isWaiting && session.place.sharing == .removed && session.place.opening == nil && session.place.pending == nil)
-        #expect(session.material.missed.count == 3 && !session.material.missed.contains(hidden) && GapWording.shareAgain(.removed).contains("left out"))
-        // Nothing goes before she taps, and then without it.
-        session.opened(); session.answer("Hello"); session.tryAgain()
-        #expect(!session.isWaiting)
-        session.share()
+        // The conversation wasn't about it, so it goes on, without a question to her.
+        #expect(tutor.prompts.count == sent + 1 && tutor.names.last == "gap_guess" && session.place.sharing == nil && session.place.guess != nil && !session.hasStartedOver)
+        #expect(session.material.missed.count == 3 && !session.material.missed.contains(hidden) && !tutor.prompts.last!.instructions.contains(hidden.prompt))
+
+        // The one it is about: it starts over by itself with the next one, and her words wait in the box.
+        let first = session.first
+        models.practice.hide(first.id)
+        session.rejectGuess()
+        session.draft = "My own long thought"
+        session.send()
         await session.task?.value
-        #expect(tutor.prompts.count == sent + 1 && !tutor.prompts.last!.instructions.contains(hidden.prompt) && session.place.opening != nil)
+        let last = try #require(tutor.prompts.last)
+        #expect(tutor.prompts.count == sent + 2 && tutor.names.last == "gap_opening" && last.turns.count == 1 && !last.instructions.contains(first.prompt))
+        #expect(session.hasStartedOver && session.place.opening != nil && session.place.guess == nil && session.draft == "My own long thought" && session.place.sharing == nil)
+    }
+
+    /// An idea names the note it rests on, and the notes are numbered.
+    @Test func anIdeaKeepsItsNoteWhenAnotherIsHidden() async throws {
+        let (_, models, gaps) = try await weak()
+        let session = try await start(gaps)
+        session.answer("I guessed")
+        await session.task?.value
+        var fields = MockProvider.goodGapReply("gap_ideas")!, ideas = fields["ideas"] as! [[String: Any]]
+        ideas[0]["about"] = "missed_3"
+        fields["ideas"] = ideas
+        tutor.script = [.fields(fields)]
+        session.confirmGuess()
+        await session.task?.value
+        let note = session.material.missed[2]
+        #expect(session.checkedText.text == note.explanation)
+        models.practice.hide(session.material.missed[1].id)
+        session.answer("Count on from ten")
+        await session.task?.value
+        #expect(session.work.reply != nil && session.idea?.about == "missed_2" && session.checkedText.text == note.explanation && session.material.missed[1] == note)
+        // Without its note, the idea goes too.
+        models.practice.hide(note.id)
+        session.sideDraft = "Why?"
+        session.askAside()
+        await session.task?.value
+        #expect(session.hasStartedOver && session.place.step == .mixUp && session.place.opening != nil && session.sideDraft == "Why?")
     }
 
     /// The silent second try is a request of its own.
     @Test func theSecondTryIsCheckedToo() async throws {
         let (_, models, gaps) = try await weak()
-        let session = try await start(gaps), sent = tutor.prompts.count, hidden = session.material.missed[1].id
+        let session = try await start(gaps), sent = tutor.prompts.count, hidden = session.material.missed[1].id, text = session.material.missed[1].prompt
         tutor.script = [.text("nonsense")]
         tutor.during = { models.practice.hide(hidden) }
         session.answer("I guessed")
         await session.task?.value
-        #expect(tutor.prompts.count == sent + 1 && session.place.sharing == .removed)
+        #expect(tutor.prompts.count == sent + 2 && session.place.guess != nil && tutor.prompts.last!.instructions.contains("could not be used"))
+        #expect(tutor.prompts[sent].instructions.contains(text) && !tutor.prompts.last!.instructions.contains(text))
     }
 
     @Test func aHiddenCardIsLeftOutAndHerMissIsSentNotTheRetry() async throws {
@@ -543,11 +581,11 @@ import UIKit
         open.opened()
         open.answer("I guessed")
         await open.task?.value
-        #expect(tutor.prompts.count == sent && open.place.sharing == .removed && !open.material.missed.contains { $0.isCard })
+        #expect(tutor.prompts.count == sent + 1 && open.place.guess != nil && !open.material.missed.contains { $0.isCard } && !tutor.prompts.last!.instructions.contains("my wrong answer"))
         _ = session
     }
 
-    @Test func changedNotesAreShownAgainAndNewMissesAreNotAdded() async throws {
+    @Test func changedNotesAreSentAsTheyAreNowAndNewMissesAreNotAdded() async throws {
         let (study, models, gaps) = try await weak()
         let session = try await start(gaps), sent = tutor.prompts.count, old = session.material
         let more = try #require(study.starter!.questions.first { question in question.topicID == "enzymes" && models.practice.bank.uses(in: "x").isEmpty && !old.missed.contains { $0.id == question.id } && !models.practice.bank.used { _ in true }.contains(question.id) })
@@ -564,51 +602,57 @@ import UIKit
         again.opened()
         again.answer("I guessed")
         await again.task?.value
-        #expect(tutor.prompts.count == sent + 1 && again.place.sharing == .changed && again.material.missed[0] == first)
+        #expect(tutor.prompts.count == sent + 2 && again.place.sharing == nil && again.place.guess != nil && again.material.missed[0] == first)
+        #expect(tutor.prompts.last!.instructions.contains(first.explanation) && !tutor.prompts.last!.instructions.contains("Old words"))
     }
 
     private enum Box: CaseIterable { case guess, instead, answer, side }
 
     /// Her words come back unsent, in the box of the step that comes next. A side question waits for its own box.
-    @Test(arguments: Box.allCases, [true, false]) private func whatSheSentIntoARestartIsBackInItsBox(_ box: Box, isRemoved: Bool) async throws {
-        let before = try await weak().gaps, session = try await start(before)
-        if box != .guess { session.answer("I guessed"); await session.task?.value }
-        if box == .instead { session.rejectGuess() }
-        if box == .answer || box == .side { session.confirmGuess(); await session.task?.value }
-        #expect(session.place.step == (box == .answer || box == .side ? .fix : .mixUp) && session.place.isGuessWrong == (box == .instead) && (session.place.guess == nil) == (box == .guess))
-        var place = session.place, missed = place.material.missed
-        let first = missed[0]
-        if !isRemoved { missed[0] = MissedItem(id: first.id, isCard: false, prompt: first.prompt, options: first.options, chosen: first.chosen, answer: first.answer, explanation: "Old words") }
-        place.material = GapMaterial(topicID: place.material.topicID, topic: place.material.topic, missed: missed, examReasons: [], lesson: nil)
-        session.stop()
-        let words = "My own long thought", half = "half an answer"
-        #expect(try await launch().study.save(GapSession.key, place))
-        let (_, models, gaps) = try await launch(), open = try #require(gaps.open), count = tutor.prompts.count
-        if isRemoved { models.practice.hide(first.id) }
-        open.opened()
-        if box == .side { (open.draft, open.sideDraft) = (half, words); open.askAside() } else { open.draft = words; open.send() }
-        await open.task?.value
+    @Test(arguments: Box.allCases, [true, false]) private func whatSheSentIntoARestartIsBackInItsBox(_ box: Box, isOff: Bool) async throws {
+        let (_, models, gaps) = try await weak(), open = try await start(gaps)
+        if box != .guess { open.answer("I guessed"); await open.task?.value }
+        if box == .instead { open.rejectGuess() }
+        if box == .answer || box == .side { open.confirmGuess(); await open.task?.value }
+        #expect(open.place.step == (box == .answer || box == .side ? .fix : .mixUp) && open.place.isGuessWrong == (box == .instead) && (open.place.guess == nil) == (box == .guess))
+        let words = "My own long thought", half = "half an answer", count = tutor.prompts.count
+        func sendIt() { if box == .side { (open.draft, open.sideDraft) = (half, words); open.askAside() } else { open.draft = words; open.send() } }
         let step = box == .side ? half : words, side = box == .side ? words : ""
-        #expect(tutor.prompts.count == count && open.place.sharing == (isRemoved ? .removed : .changed) && open.place.step == .mixUp && open.place.pending == nil && open.place.opening == nil)
+        guard isOff else {
+            // What it was about is gone, so the first request goes out again by itself, without them.
+            models.practice.hide(open.first.id)
+            sendIt()
+            await open.task?.value
+            #expect(tutor.prompts.count == count + 1 && tutor.prompts.last == gaps.firstRequest(open.material) && open.place.opening != nil && open.draft == step && open.sideDraft == side)
+            return
+        }
+        // Turned off while it is on its way.
+        tutor.script = [.hang]
+        sendIt()
+        await sent(count + 1)
+        gaps.turnOffSharing()
+        await open.task?.value
+        #expect(tutor.prompts.count == count + 1 && open.place.sharing == .notAgreed && open.place.step == .mixUp && open.place.pending == nil && open.place.opening == nil)
         #expect(open.draft == step && open.sideDraft == side)
 
         // Kept over a relaunch too, and nothing goes out before she agrees, whatever is pressed.
         let relaunched = try await launch().gaps, again = try #require(relaunched.open)
         again.opened()
         await again.prepareToShare()
-        again.send(); again.askAside(); again.tryAgain()
+        again.send(); again.askAside(); again.tryAgain(); again.startAgain()
         await again.task?.value
-        #expect(tutor.prompts.count == count && again.draft == step && again.sideDraft == side)
+        #expect(tutor.prompts.count == count + 1 && again.draft == step && again.sideDraft == side)
 
-        // Agreeing sends the first request as ever, without them.
+        // Then the first request goes as ever, without them.
         let expected = relaunched.firstRequest(again.material)
-        again.share()
+        #expect(relaunched.sharing.agree())
+        again.startAgain()
         await again.task?.value
-        #expect(tutor.prompts.count == count + 1 && tutor.prompts.last == expected && again.place.opening != nil)
+        #expect(tutor.prompts.count == count + 2 && tutor.prompts.last == expected && again.place.opening != nil)
         #expect(again.draft == step && again.sideDraft == side && again.canSend)
         again.send()
         await again.task?.value
-        #expect(tutor.prompts.count == count + 2 && again.place.said == step && again.draft.isEmpty && again.sideDraft == side)
+        #expect(tutor.prompts.count == count + 3 && again.place.said == step && again.draft.isEmpty && again.sideDraft == side)
         again.confirmGuess()
         await again.task?.value
         #expect(again.place.step == .fix && again.sideDraft == side && again.work.asked.isEmpty)
@@ -901,6 +945,7 @@ import UIKit
         for reply in bad.map(GapTutor.Reply.fields) + [.text(""), .text("Sure!"), .text("{\"question\":")] {
             let before = tutor.prompts.count
             tutor.script = [reply, reply]
+            #expect(gaps.sharing.agree())
             #expect(gaps.start(material, .tutor))
             let session = try #require(gaps.session)
             session.opened()
@@ -1134,16 +1179,17 @@ import UIKit
         await after.load()
         let open = try #require(after.open), sent = tutor.prompts.count
         #expect(other.study.discussed == study.discussed && open.place.id == session.place.id)
-        // Agreeing on another iPad, or before the restore, counts for nothing here.
         #expect(open.place.sharing == .restored && open.place.step == .mixUp && open.place.ideas.isEmpty && open.draft.isEmpty && open.material.missed == session.material.missed)
+        #expect(!after.sharing.isOn, "what she agreed to on another iPad doesn't come with the backup")
         open.opened()
-        open.answer("I guessed"); open.tryAgain()
+        open.answer("I guessed"); open.tryAgain(); open.startAgain()
         await open.prepareToShare()
         #expect(!open.isWaiting && tutor.prompts.count == sent)
         // Also not after a relaunch.
         let again = GapModel(study: other.study, practice: models.practice, strengths: models.strengths, guided: models.guided, service: tutor)
         #expect(again.open?.place.sharing == .restored)
-        again.open?.share()
+        #expect(again.sharing.agree())
+        again.open?.startAgain()
         await again.open?.task?.value
         #expect(tutor.prompts.count == sent + 1 && again.open?.place.opening != nil)
         let now = try #require(again.open)
@@ -1171,7 +1217,7 @@ import UIKit
             let open = try #require(again.open)
             #expect(open.material.missed == real.missed && open.material.topic == real.topic && open.material.examReasons.isEmpty && open.place.opening == nil && open.place.said == nil)
             #expect((open.place.sharing == .restored) == (way == .tutor))
-            if way == .tutor { open.share(); await open.task?.value; #expect(!tutor.prompts.last!.instructions.contains("FORGED")) }
+            if way == .tutor { open.startAgain(); await open.task?.value; #expect(!tutor.prompts.last!.instructions.contains("FORGED")) }
         }
     }
 

@@ -34,7 +34,7 @@ import UIKit
 
     private func show(_ study: StudyModel) async throws -> ScreenModels {
         let account = Harness().app(), models = ScreenModels(study: study, account: account)
-        models.tour.finish()
+        models.finishTours()
         window.rootViewController = UIHostingController(rootView: RootView(study: study, account: account, navigation: navigation, models: models).environment(\.keys, keys))
         window.makeKeyAndVisible()
         try await wait { !self.keys.items.isEmpty }
