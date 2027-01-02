@@ -71,6 +71,7 @@ Then open the project, choose the iPad and run. Setting the team in Xcode's Sign
 | `Study/GapSession`, `Study/GapMaterial` | The steps of that session, and what was missed |
 | `Study/NotebookModel` | [What the tutor remembers](../docs/learning.md#what-the-tutor-remembers): saving notes, and the question that comes back. The rules are in DendriteCore |
 | `Study/NotebookNotes`, `NotebookWays` | The notebook's list with the notes the app makes, today's suggestion, and what she can do about each note |
+| `Study/WorkedMistakes` | [Fix Pip's mistake](../docs/learning.md#fix-pips-mistake): which one is offered, her place in it (`worked.open`) and the steps. Reading the files is in DendriteCore |
 | `Study/TutorOutlook` | Where she is and what to pick up, at the top of the Tutor page |
 | `Study/GapPrompt` | [Its requests, and the checks on each reply](../docs/tutor.md#working-on-a-gap) |
 | `Study/TodayStep` | [The one thing Today suggests](../docs/learning.md#what-today-suggests), and the question after a practice exam |

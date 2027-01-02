@@ -17,7 +17,7 @@ extension Preferences {
 
 extension WhatsNew {
     static let workedMistakes = WhatsNew(id: "worked-mistakes", items: [
-        TourFeature(id: "worked-mistakes", title: "Fix Pip’s mistake", text: "Pip is a made-up student. Find the step where their answer goes wrong, then try a question of your own. Look for it on some topics in Tutor and on some notes in your notebook. You can rename Pip in Profile.", icon: "wrench.and.screwdriver", place: .tab(.tutor)),
+        TourFeature(id: "worked-mistakes", title: "Fix Pip’s mistake", text: "Find the step where a made-up student’s answer goes wrong, then try a question of your own. It’s on some topics in Tutor and some notes in your notebook.", icon: "wrench.and.screwdriver", place: .tab(.tutor)),
     ])
 }
 
