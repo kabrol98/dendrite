@@ -17,11 +17,6 @@
       "url": "https://openstax.org/books/biology-2e/pages/15-5-ribosomes-and-protein-synthesis"
     },
     {
-      "id": "os_bio_16_6",
-      "title": "Biology 2e, 16.6 Eukaryotic Translational and Post-translational Gene Regulation",
-      "url": "https://openstax.org/books/biology-2e/pages/16-6-eukaryotic-translational-and-post-translational-gene-regulation"
-    },
-    {
       "id": "wp_codon",
       "title": "Codon usage bias (Wikipedia)",
       "url": "https://en.wikipedia.org/wiki/Codon_usage_bias"
@@ -89,23 +84,23 @@
   ],
   "questions": [
     {
-      "id": "bb.p.slow_codons.q1",
+      "id": "bb.p.slow_codons.q6",
       "topic": "translation",
-      "subtopic": "Steps of translation",
+      "subtopic": "Speed of ribosomes",
       "needs_passage": true,
-      "prompt": "According to Table 1, which process sets the number of chains finished per mRNA each minute?",
+      "prompt": "Assume that all common codons are read at the same speed. About how long does a ribosome spend on each rare codon, on average?",
       "options": {
-        "a": "Release of chains at the stop codon",
-        "b": "Delivery of tRNA to rare codons",
-        "c": "Ribosomes moving along the codons",
-        "d": "Ribosomes starting translation"
+        "a": "0.25 s",
+        "b": "0.5 s",
+        "c": "0.7 s",
+        "d": "2.5 s"
       },
-      "key": "d",
-      "hint": "What happened to this number when ribosomes took longer over each chain?",
-      "explanation": "Rare codons made each ribosome take 50 s instead of 40 s, yet the output stayed at 6 chains per minute. So neither movement along the mRNA nor the wait for scarce tRNA sets the output. Release doesn't either: one chain is finished every 10 s, but a ribosome needs less than a second at the stop codon, and no queue forms. That leaves the rate at which ribosomes start. Slower ribosomes simply spend longer on the mRNA, and 5 are found there instead of 4.",
+      "key": "c",
+      "hint": "How long would the 20 changed codons have taken if they had stayed common?",
+      "explanation": "With only common codons, 200 codons take 40 s, or 0.2 s each. The 20 codons that were changed would then take 4 s. With rare codons there, the chain takes 50 s, which is 10 s more, so the 20 rare codons take 14 s, or 0.7 s each. The answer 0.5 s is only the extra time per rare codon. The answer 0.25 s spreads the 50 s over all 200 codons, and 2.5 s gives all 50 s to the 20 rare ones.",
       "sources": [
-        "os_bio_16_6",
-        "os_bio_15_5"
+        "os_bio_15_5",
+        "wp_codon"
       ]
     },
     {
@@ -131,7 +126,7 @@
       "id": "bb.p.slow_codons.q3",
       "topic": "protein_structure",
       "subtopic": "Folding during synthesis",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "Which explanation for the higher share of working protein from the middle version fits all of Table 1?",
       "options": {
         "a": "The ribosomes sit farther apart, so their growing chains do not touch",
@@ -148,23 +143,23 @@
       ]
     },
     {
-      "id": "bb.p.slow_codons.q4",
+      "id": "bb.p.slow_codons.q7",
       "topic": "translation",
       "subtopic": "Folding during synthesis",
       "needs_passage": true,
-      "prompt": "Another protein of 200 amino acids has a first compact part made of amino acids 1 to 60. If it behaves like the milk protein, where should a slow stretch of 20 codons help folding most?",
+      "prompt": "When a ribosome reaches the first rare codon of the late version, about how much of the second compact part has already come out of the tunnel?",
       "options": {
-        "a": "Codons 30 to 49",
-        "b": "Codons 60 to 79",
-        "c": "Codons 90 to 109",
-        "d": "Codons 130 to 149"
+        "a": "0%",
+        "b": "45%",
+        "c": "65%",
+        "d": "75%"
       },
-      "key": "c",
-      "hint": "Which codon is being read when amino acid 60 leaves the tunnel?",
-      "explanation": "The tunnel hides about 30 amino acids, so amino acid 60 comes out when about codon 90 is being read. A pause that starts there gives the first part time to fold while little of the rest is outside. In the milk protein, the helpful stretch likewise began 30 codons after the end of the first part. At codons 60 to 79, half of the first part is still hidden when the pause begins. Codons 130 to 149 suit the milk protein, whose first part is longer.",
+      "key": "b",
+      "hint": "Find the last amino acid that is outside the tunnel at that moment, and then see where the second part begins.",
+      "explanation": "The late stretch begins at codon 175. The tunnel hides about 30 amino acids, so those up to about number 145 are outside. The second part runs from 101 to 200, so about 45 of its 100 amino acids are out. Leaving out the tunnel gives 75%. Using the end of the stretch, codon 194, gives about 65%. In the middle version, the stretch begins when none of the second part is out.",
       "sources": [
-        "wp_codon",
-        "os_bio_15_5"
+        "os_bio_15_5",
+        "wp_codon"
       ]
     },
     {

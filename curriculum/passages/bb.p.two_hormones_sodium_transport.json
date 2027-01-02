@@ -224,22 +224,21 @@
       ]
     },
     {
-      "id": "bb.p.two_hormones_sodium_transport.q3",
+      "id": "bb.p.two_hormones_sodium_transport.q6",
       "topic": "hormone_action",
-      "subtopic": "Hormone receptors",
+      "subtopic": "Gene expression and hormones",
       "needs_passage": true,
-      "prompt": "Each hormone is attached to beads that are too large to enter cells but leave the hormone free to bind its receptor. Which beads would most likely still raise the current?",
+      "prompt": "Sheets are treated with the inhibitor of RNA synthesis and then given both hormones together. Assume that the inhibitor does not change how long any effect lasts. About what Na⁺ current is expected 4 hours later, in µA/cm²?",
       "options": {
-        "a": "Those with either hormone",
-        "b": "Those with hormone S only",
-        "c": "Those with hormone V only",
-        "d": "Those with neither hormone"
+        "a": "10",
+        "b": "30",
+        "c": "36",
+        "d": "65"
       },
-      "key": "c",
-      "hint": "Which results hint at a receptor on the cell surface, and which at one inside the cell?",
-      "explanation": "V acts within minutes, needs no new RNA and is matched by a release of Ca²⁺. That is how hormones that bind surface receptors tend to act, and such a receptor can be reached from a bead. S is slow and needs new RNA, which fits a hormone that enters the cell and acts on genes through a receptor inside. On a bead, it could not get there.",
+      "key": "b",
+      "hint": "Which of the two hormones still works when no new RNA can be made?",
+      "explanation": "With the inhibitor, hormone V still raised the current to 30 µA/cm², while hormone S had no effect. So with both present, only V should act. Without the inhibitor, the current with V is still 29 at 4 hours in Figure 1, so about 30 is expected if the effect lasts as long here. The value 36 is what S alone gives at that time without the inhibitor, and 65 adds the two lines together. The value 10 would mean that neither hormone works.",
       "sources": [
-        "os_ap_17_2",
         "os_bio_37_2"
       ]
     },

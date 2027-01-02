@@ -152,20 +152,20 @@
       ]
     },
     {
-      "id": "bb.p.cohesin_in_aging_oocytes.q3",
+      "id": "bb.p.cohesin_in_aging_oocytes.q6",
       "topic": "cell_division",
-      "subtopic": "Chromosome separation",
+      "subtopic": "Errors in meiosis I",
       "needs_passage": true,
-      "prompt": "Which event in meiosis I would best explain most of the abnormal eggs from 15-month-old mice?",
+      "prompt": "Suppose that the amount of protein C on the chromosomes were the only thing that set the error rate. If the injected enzyme had left 55% of it, about how many of 200 eggs would have been abnormal?",
       "options": {
-        "a": "Both homologs of a pair moved to the same side",
-        "b": "A pair of homologs crossed over more than once",
-        "c": "The cell failed to divide after the chromosomes had moved",
-        "d": "The sister chromatids of a chromosome separated too early"
+        "a": "10",
+        "b": "20",
+        "c": "35",
+        "d": "50"
       },
-      "key": "d",
-      "hint": "In a normal first division, do sister chromatids travel together or apart?",
-      "explanation": "Sister chromatids should stay joined through meiosis I and part only in meiosis II. An egg with one chromatid too many or too few must have had a pair of sisters come apart early. If both homologs had gone to one side, the egg would have gained or lost a joined pair of sister chromatids, which was seen in only a few eggs. A failed division would have doubled the whole set.",
+      "key": "b",
+      "hint": "At what age do untreated oocytes have this much protein C?",
+      "explanation": "In Figure 1, 55% of protein C is left at 9 months, when 10% of eggs are abnormal, and 10% of 200 is 20. The error rate does not rise evenly as the protein is lost: it is still low at 9 months and climbs steeply later. Assuming an even rise between 3 and 12 months gives about 35. The values 10 and 50 use the error rates at 3 and 12 months.",
       "sources": [
         "os_bio_11_1"
       ]

@@ -72,20 +72,20 @@
   ],
   "questions": [
     {
-      "id": "bb.p.hormone_timing_and_bone.q1",
+      "id": "bb.p.hormone_timing_and_bone.q5",
       "topic": "skeletal_system",
       "subtopic": "Bone remodeling",
       "needs_passage": true,
-      "prompt": "Compared with mice given salt solution, why did mice with the steady pump lose bone?",
+      "prompt": "In the mice given salt solution, suppose that formation and breakdown were each proportional to the surface covered by the cells responsible. How much bone did 1% of surface covered by osteoclasts remove, compared with what 1% covered by osteoblasts built?",
       "options": {
-        "a": "Formation stayed the same, while breakdown rose",
-        "b": "Formation fell, while breakdown rose",
-        "c": "Formation and breakdown both rose, but breakdown rose more",
-        "d": "Formation fell, while breakdown stayed the same"
+        "a": "About the same amount",
+        "b": "About eight times as much",
+        "c": "About three times as much",
+        "d": "About one third as much"
       },
       "key": "c",
-      "hint": "Which cells build bone and which remove it? Look at the change in each.",
-      "explanation": "Osteoblasts build bone, and they covered more of the surface with the pump than with salt solution (20% against 12%). The dye tests showed that formation rises in step with this value. Osteoclasts, which break bone down, covered 18% against 4%, and breakdown rose with them. Bone mass depends on the balance of the two, so it can fall even while more bone is being built.",
+      "hint": "What does the change in bone mass in this group say about total formation and total breakdown?",
+      "explanation": "Bone mass did not change in this group, so formation and breakdown were equal. Osteoblasts covered 12% of the surface and osteoclasts only 4%. For the totals to match, each 1% of osteoclasts had to remove what 3% of osteoblasts built. The answer of eight subtracts the two values instead of dividing them, and one third turns the ratio upside down.",
       "sources": [
         "os_ap_6_3"
       ]
@@ -94,7 +94,7 @@
       "id": "bb.p.hormone_timing_and_bone.q2",
       "topic": "skeletal_system",
       "subtopic": "Signals between bone cells",
-      "needs_passage": true,
+      "needs_passage": false,
       "prompt": "According to the experiments on slices of bone, how does the hormone raise the activity of osteoclasts?",
       "options": {
         "a": "It acts on osteoclasts, which then signal to osteoblasts",
@@ -129,20 +129,20 @@
       ]
     },
     {
-      "id": "bb.p.hormone_timing_and_bone.q4",
+      "id": "bb.p.hormone_timing_and_bone.q6",
       "topic": "endocrine_system",
-      "subtopic": "Timing of hormone release",
+      "subtopic": "Which cells need the receptor",
       "needs_passage": true,
-      "prompt": "Which conclusion about the hormone do the data in Table 1 support?",
+      "prompt": "The steady pump is given to mice in which only the osteoclasts lack the receptor for the hormone. Assume that any response seen in the cell tests would be as strong in these mice as in normal mice, and would change the bone surface covered by osteoclasts in the same way. About what share of the bone surface should osteoclasts cover after six weeks?",
       "options": {
-        "a": "At the same daily dose, its timing decides whether bone is gained or lost",
-        "b": "It lowers bone mass whenever osteoblasts cover more of the surface",
-        "c": "At the same daily dose, its timing changes blood Ca²⁺ but not bone mass",
-        "d": "Its effect on bone mass depends on the daily dose and not on its timing"
+        "a": "4%",
+        "b": "5%",
+        "c": "18%",
+        "d": "20%"
       },
-      "key": "a",
-      "hint": "What was the same in the two hormone groups, and what was different?",
-      "explanation": "Both groups got the same total amount per day, yet one gained 15% and the other lost 12%. Only the pattern of delivery differed between them, so pattern matters. The daily dose can’t explain opposite results. Osteoblasts covered more of the surface in both groups, including the one that gained bone.",
+      "key": "c",
+      "hint": "In the tests on slices of bone, did it matter whether the osteoclasts had the receptor?",
+      "explanation": "On slices of bone, the hormone still raised the activity of osteoclasts that had no receptor, as long as the osteoblasts had one. So, if that response and its effect on coverage are as usual, these mice should match normal mice with the pump, in which osteoclasts covered 18% of the surface. The value 4% would be expected if osteoclasts had to sense the hormone themselves. The value 5% goes with daily injections, and 20% is the osteoblast value.",
       "sources": [
         "os_ap_6_6"
       ]

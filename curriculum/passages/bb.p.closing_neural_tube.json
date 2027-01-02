@@ -96,22 +96,23 @@
   ],
   "questions": [
     {
-      "id": "bb.p.closing_neural_tube.q1",
+      "id": "bb.p.closing_neural_tube.q5",
       "topic": "cytoskeleton",
       "subtopic": "Filaments and cell shape",
       "needs_passage": true,
-      "prompt": "What do the two drugs show about how plate cells change shape?",
+      "prompt": "A second notochord is grafted under one side of the plate in embryos that are also given the microtubule drug. What is the most likely result?",
       "options": {
-        "a": "Actin is needed for both height and narrowing",
-        "b": "Microtubules are needed for both height and narrowing",
-        "c": "Actin is needed for height and microtubules for narrowing",
-        "d": "Microtubules are needed for height and actin for narrowing"
+        "a": "Two hinges form, and most of the tubes stay open",
+        "b": "No hinge forms, and most of the tubes close",
+        "c": "No hinge forms, and most of the tubes stay open",
+        "d": "Two hinges form, and most of the tubes close"
       },
-      "key": "d",
-      "hint": "Compare the height and the width with each drug to the values before treatment.",
-      "explanation": "In Table 1, cells in the actin drug grew from 14 to 29 µm tall, but their outer surfaces stayed 12 µm wide. In the microtubule drug, the surfaces narrowed to 5 µm, but the cells stayed short at 15 µm. Each drug stopped one change and left the other nearly normal. So the two changes depend on different filaments. Both are needed for most tubes to close, since few or none closed with either drug.",
+      "key": "a",
+      "hint": "Which row of the table shows what this drug does on its own, and what does it leave unchanged?",
+      "explanation": "In Table 1, embryos given the microtubule drug still had a hinge, so cells above a notochord can bend without microtubules. A graft should therefore add a second hinge, as it did in normal embryos. Only 3 of 20 tubes closed with the drug, and nothing suggests that an extra hinge would make up for the short cells. It was the actin drug that left embryos with no hinge.",
       "sources": [
-        "os_bio_4_5"
+        "os_bio_4_5",
+        "os_ap_28_2"
       ]
     },
     {
@@ -134,22 +135,23 @@
       ]
     },
     {
-      "id": "bb.p.closing_neural_tube.q3",
+      "id": "bb.p.closing_neural_tube.q6",
       "topic": "embryogenesis",
-      "subtopic": "Signals from the notochord",
+      "subtopic": "Forces that close the tube",
       "needs_passage": true,
-      "prompt": "Which conclusion about the notochord fits all of the results?",
+      "prompt": "Judging by the groups in Table 1, is a hinge needed for most tubes to close, and is it enough by itself?",
       "options": {
-        "a": "It induces the hinge, but most tubes can close without one",
-        "b": "It makes plate cells narrow, and this forms the hinge",
-        "c": "It holds up the plate, and any tissue of that size can replace it",
-        "d": "It induces the hinge, and tubes can't close without one"
+        "a": "It is enough, but it is not needed",
+        "b": "It is needed, but it is not enough",
+        "c": "It is both needed and enough",
+        "d": "It is neither needed nor enough"
       },
-      "key": "a",
-      "hint": "Use both the removal and the graft, and then check how many tubes closed.",
-      "explanation": "With the notochord removed, the hinge was absent, and a grafted notochord produced a second hinge. So it is both needed and sufficient to form a hinge in the plate. But 17 of 20 tubes still closed without one, close to the normal 19. Muscle-forming tissue of the same size had no effect, so simple support doesn't explain the result. Plate cells were as narrow as usual without the notochord.",
+      "key": "d",
+      "hint": "Look for a group with a hinge and open tubes, and for a group with no hinge and closed tubes.",
+      "explanation": "With the notochord removed, the hinge was absent, yet 17 of 20 tubes closed. So most tubes can close without one. With the microtubule drug, or with the future skin removed, the hinge was present, yet only 3 and 2 of 20 closed. So a hinge alone is not enough. The actin group had no hinge and no closed tubes, which could suggest that a hinge is needed, but those cells also failed to narrow.",
       "sources": [
-        "os_ap_28_2"
+        "os_ap_28_2",
+        "os_bio_43_7"
       ]
     },
     {

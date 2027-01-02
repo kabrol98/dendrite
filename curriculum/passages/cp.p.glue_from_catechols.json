@@ -12,16 +12,6 @@
       "url": "https://openstax.org/books/organic-chemistry/pages/17-10-reactions-of-phenols"
     },
     {
-      "id": "os_org_24_3",
-      "title": "Organic Chemistry: 24.3 Basicity of Amines",
-      "url": "https://openstax.org/books/organic-chemistry/pages/24-3-basicity-of-amines"
-    },
-    {
-      "id": "os_org_19_13",
-      "title": "Organic Chemistry: 19.13 Conjugate Nucleophilic Addition to α,β‑Unsaturated Aldehydes and Ketones",
-      "url": "https://openstax.org/books/organic-chemistry/pages/19-13-conjugate-nucleophilic-addition-to-a-b-unsaturated-aldehydes-and-ketones"
-    },
-    {
       "id": "os_chem_17_1",
       "title": "Chemistry 2e: 17.1 Review of Redox Chemistry",
       "url": "https://openstax.org/books/chemistry-2e/pages/17-1-review-of-redox-chemistry"
@@ -103,42 +93,41 @@
   ],
   "questions": [
     {
-      "id": "cp.p.glue_from_catechols.q1",
+      "id": "cp.p.glue_from_catechols.q5",
       "topic": "phenols_and_quinones",
-      "subtopic": "Two roles of one ring",
+      "subtopic": "Share of rings oxidized",
       "needs_passage": true,
-      "prompt": "Why is the joint weaker with 1.0 mol of periodate per mole of catechol than with 0.5 mol?",
+      "prompt": "One part of untreated polymer is mixed with three parts of polymer whose catechols have all been oxidized, and a joint is made at once. If strength depends only on the overall share of catechols oxidized, what strength is expected after a day?",
       "options": {
-        "a": "Most quinones are turned back into catechols",
-        "b": "Few links form between the polymer chains",
-        "c": "Most amines have been used to hold the titanium oxide",
-        "d": "Few catechols remain to hold the titanium oxide"
+        "a": "19 kPa",
+        "b": "45 kPa",
+        "c": "55 kPa",
+        "d": "80 kPa"
       },
-      "key": "d",
-      "hint": "Where did the joint break with this much periodate? Which state of the ring holds the surface?",
-      "explanation": "With 1.0 mol the glue came away whole and left a disk bare, so its hold on the surface failed while the glue itself held together. Full oxidation turns every catechol into a quinone, and the test on single chains shows that oxidized chains hold titanium oxide much less strongly. Too few links between chains would make the glue tear, which is what happened with little or no periodate.",
+      "key": "b",
+      "hint": "Turn the mixture into a single ratio of periodate to catechol.",
+      "explanation": "Three of every four catechols in the mixture are oxidized, which matches 0.75 mol of periodate per mole, and that joint held 45 kPa in Figure 1. Averaging the strengths of the two polymers, 15 and 20 kPa, gives about 19 kPa, but strength doesn't follow a straight line: the mixture has both catechols to hold the surface and quinones to join the chains. The 55 kPa fits the opposite mixture, with one part in four oxidized.",
       "sources": [
         "os_org_17_10"
       ]
     },
     {
-      "id": "cp.p.glue_from_catechols.q2",
+      "id": "cp.p.glue_from_catechols.q6",
       "topic": "phenols_and_quinones",
-      "subtopic": "Blocking the cross-linking reaction",
+      "subtopic": "Reading how a joint fails",
       "needs_passage": true,
-      "prompt": "The polymer is treated so that every amine becomes an amide, RNHCOCH₃, and is then used with 0.5 mol of periodate per mole of catechol. What is the most likely result?",
+      "prompt": "A joint of unknown recipe breaks at 30 kPa after a day, and one of its disks is left bare. About how much periodate was probably used for each mole of catechol?",
       "options": {
-        "a": "A weaker joint, in which the glue leaves one disk bare",
-        "b": "A stronger joint, in which the glue itself tears",
-        "c": "A weaker joint, in which the glue itself tears",
-        "d": "An equally strong joint, since periodate acts only on the catechols"
+        "a": "0.1 mol",
+        "b": "0.4 mol",
+        "c": "0.6 mol",
+        "d": "0.9 mol"
       },
-      "key": "c",
-      "hint": "What does the amine do after periodate has acted? Can the nitrogen of an amide do the same?",
-      "explanation": "Chains are joined when an amine nitrogen uses its lone pair to attack a ring carbon of a quinone. In an amide that lone pair is delocalized into the C=O group, so the nitrogen is a poor nucleophile and few links form. Half of the catechols still hold the surface, so the weak point is the glue itself, as it was without periodate. Periodate does act only on the catechols, but the quinones it makes strengthen the glue only if something adds to them.",
+      "key": "d",
+      "hint": "The same strength can come from two recipes. What tells them apart?",
+      "explanation": "In Figure 1 a strength of 30 kPa lies on both sides of the peak: between 0 and 0.25 mol, and between 0.75 and 1.0 mol. The break decides. With little periodate the glue itself tore and both disks stayed covered. With 0.75 or 1.0 mol the glue came away whole and left one disk bare, because few catechols remained to hold the oxide. So about 0.9 mol fits. At 0.4 or 0.6 mol the joint should hold much more than 30 kPa.",
       "sources": [
-        "os_org_24_3",
-        "os_org_19_13"
+        "os_org_17_10"
       ]
     },
     {

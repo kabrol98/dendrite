@@ -112,20 +112,20 @@
   ],
   "questions": [
     {
-      "id": "bb.p.purine_supply.q1",
+      "id": "bb.p.purine_supply.q6",
       "topic": "metabolic_regulation",
       "subtopic": "Feedback inhibition",
       "needs_passage": true,
-      "prompt": "How does hypoxanthine in the medium lower the output of the long route in normal cells, as seen in Table 1?",
+      "prompt": "Take the output of line F in plain medium as the output of the long route when nothing holds E1 back. By about what percentage do normal cells in plain medium hold the long route below this level?",
       "options": {
-        "a": "It is built into purines in place of the glycine",
-        "b": "It uses up the sugar phosphate that E1 needs",
-        "c": "It is turned into nucleotides, and these inhibit E1",
-        "d": "It binds to E1 by itself and lowers its activity"
+        "a": "11%",
+        "b": "44%",
+        "c": "80%",
+        "d": "89%"
       },
-      "key": "c",
-      "hint": "Compare the effect of hypoxanthine on purified E1 with its effect in lines K and F.",
-      "explanation": "Hypoxanthine has no effect on purified E1, so it doesn't inhibit the enzyme itself. In line K, which can't turn it into nucleotides, it has no effect on the long route either. AMP and GMP do inhibit normal E1, strongly when both are present. Line F shows that this is what matters: it can use hypoxanthine, but its E1 ignores AMP and GMP, and its output hardly falls. If hypoxanthine acted by using up sugar phosphate, line F would be affected too.",
+      "key": "b",
+      "hint": "Compare two values from the same column of Table 1.",
+      "explanation": "In plain medium, line F makes 180 units and normal cells make 100. The difference is 80 out of 180, or about 44%. The bases released inside cells keep some AMP and GMP present even without added hypoxanthine. The value 11% compares line K, at 160, with line F. The value 80% is the further drop in normal cells when hypoxanthine is added, and 89% compares those cells, at 20, with line F.",
       "sources": [
         "os_bio_6_5",
         "wp_purine"
@@ -151,40 +151,39 @@
       ]
     },
     {
-      "id": "bb.p.purine_supply.q3",
-      "topic": "metabolic_regulation",
-      "subtopic": "Feedback inhibition",
+      "id": "bb.p.purine_supply.q7",
+      "topic": "enzyme_control",
+      "subtopic": "Allosteric control",
       "needs_passage": true,
-      "prompt": "Why does line K make more purines by the long route than normal cells do in plain medium?",
+      "prompt": "By what factor does GMP lower the activity of normal E1 when AMP is already present?",
       "options": {
-        "a": "It cannot reuse bases from its own nucleotides, so E1 is less inhibited",
-        "b": "It makes a form of E1 that does not respond to either AMP or GMP",
-        "c": "It divides more quickly, so it needs to make more AMP and GMP",
-        "d": "It takes up more glycine, because the medium has no hypoxanthine"
+        "a": "2",
+        "b": "5",
+        "c": "6",
+        "d": "10"
       },
-      "key": "a",
-      "hint": "Where could hypoxanthine come from if there is none in the medium?",
-      "explanation": "The breakdown of nucleotides releases bases inside the cell. Normal cells return them to the nucleotide pool by the short route, which keeps AMP and GMP high enough to hold E1 back in part. Line K can't do this, so it has to replace the lost purines by the long route, and E1 runs faster with less AMP and GMP around. An E1 that ignores AMP and GMP is the fault in line F. All the lines divide at the same rate. Normal cells also had no hypoxanthine in plain medium.",
+      "key": "c",
+      "hint": "Which two rows of the table differ only in whether GMP was added?",
+      "explanation": "With AMP alone, normal E1 has 60% of its activity. With both, it has 10%, so adding GMP lowers the activity sixfold. Without AMP, GMP lowers it only twofold, from 100% to 50%. So each nucleotide makes the other more effective. The factor 5 is what AMP does when GMP is already present, from 50% to 10%, and 10 is the effect of the two together.",
       "sources": [
-        "os_bio_6_5",
-        "wp_salvage"
+        "os_bio_6_5"
       ]
     },
     {
-      "id": "bb.p.purine_supply.q4",
+      "id": "bb.p.purine_supply.q8",
       "topic": "nucleic_acids",
       "subtopic": "Nucleotide synthesis",
       "needs_passage": true,
-      "prompt": "A compound that blocks a middle step of the long route is added to medium that contains hypoxanthine. Which cells should stop dividing for lack of purines?",
+      "prompt": "Look at the purines made by the long route. When hypoxanthine is added to the medium, how does the gap between line F and normal cells change, in the units of Table 1?",
       "options": {
-        "a": "Normal cells and line F",
-        "b": "All three kinds of cells",
-        "c": "Line F only",
-        "d": "Line K only"
+        "a": "It hardly changes",
+        "b": "It grows almost fivefold",
+        "c": "It nearly doubles",
+        "d": "It shrinks to about half"
       },
-      "key": "d",
-      "hint": "With the long route closed, which cells still have another way to make AMP and GMP?",
-      "explanation": "With the long route blocked, cells depend on the short route, and the medium supplies hypoxanthine for it. Normal cells and line F have a working short route, so both can keep making AMP and GMP. Line K doesn't, so it runs out of purines and can't copy its DNA. Line F's fault lies in the control of E1, which no longer matters once the route is blocked at a later step.",
+      "key": "c",
+      "hint": "Find the gap in each column of the table.",
+      "explanation": "In plain medium the gap is 180 − 100 = 80 units. With hypoxanthine it is 175 − 20 = 155, nearly twice as large. Both kinds of cell turn hypoxanthine into nucleotides, and AMP and GMP then strongly inhibit E1 in normal cells but have little effect on the changed E1 of line F. The output of normal cells does fall fivefold, but the gap between the two does not grow by that factor.",
       "sources": [
         "wp_salvage",
         "os_bio_3_5"

@@ -145,22 +145,23 @@
   ],
   "questions": [
     {
-      "id": "cp.p.two_crystal_forms.q1",
+      "id": "cp.p.two_crystal_forms.q6",
       "topic": "solubility",
-      "subtopic": "Saturated or supersaturated",
+      "subtopic": "Leaving a supersaturated solution",
       "needs_passage": true,
-      "prompt": "How is the solution in the second flask at 4 hours best described?",
+      "prompt": "In the second flask, by how much did the mass of dissolved X in each liter fall between 4 and 24 hours?",
       "options": {
-        "a": "Saturated with respect to form 2 and supersaturated with respect to form 1",
-        "b": "Saturated with respect to both forms, because solid remains in the flask",
-        "c": "Supersaturated with respect to both forms, because its concentration later falls",
-        "d": "Supersaturated with respect to form 2 and saturated with respect to form 1"
+        "a": "0.60 g",
+        "b": "0.66 g",
+        "c": "0.90 g",
+        "d": "1.50 g"
       },
-      "key": "a",
-      "hint": "Compare the concentration at 4 hours with the level at which each form stops dissolving.",
-      "explanation": "In Figure 1 the second flask holds steady at 5.0 mM between 2 and 4 hours while form 2 is still present, so form 2 has reached its own limit. Form 1 is in equilibrium at only 2.0 mM, and 5.0 mM is well above that. The concentration falls later because form 1 starts to crystallize, not because the solution holds more than form 2 allows.",
+      "key": "c",
+      "hint": "Read the two concentrations, then turn the difference into a mass.",
+      "explanation": "In the flask that started with form 2, dissolved X fell from 5.0 mM at 4 hours to 2.0 mM at 24 hours. The difference is 3.0 mmol in each liter, and at 300 g/mol this is 0.90 g. At 4 hours the solution was saturated with form 2 but held more than form 1 allows, and X left it as crystals of form 1 grew. The 1.50 g is all that was dissolved at 4 hours, and 0.60 g is what stayed dissolved.",
       "sources": [
-        "os_chem_11_3"
+        "os_chem_11_3",
+        "os_chem_3_3"
       ]
     },
     {
@@ -184,20 +185,20 @@
       ]
     },
     {
-      "id": "cp.p.two_crystal_forms.q3",
+      "id": "cp.p.two_crystal_forms.q7",
       "topic": "thermodynamics",
-      "subtopic": "Heat of solution and attractions",
+      "subtopic": "Solubility and temperature",
       "needs_passage": true,
-      "prompt": "What do the measurements at 15, 25 and 35 °C suggest about dissolving form 1 in water?",
+      "prompt": "The solubility of form 1 rises by about the same factor for each 10 °C. At about what temperature would form 1 reach the concentration that form 2 held at 25 °C between 2 and 4 hours?",
       "options": {
-        "a": "The energies can't be compared, because warming speeds up dissolving whichever one is larger",
-        "b": "Separating X and making room in the water takes more energy than attractions between X and water release",
-        "c": "The two energies are equal, and X dissolves only because the molecules become more spread out",
-        "d": "Attractions between X and water release more energy than separating X and making room in the water takes"
+        "a": "52 °C",
+        "b": "68 °C",
+        "c": "80 °C",
+        "d": "90 °C"
       },
-      "key": "b",
-      "hint": "Is heat on the side of the crystal or of the solution? How does an equilibrium respond when heat is added?",
-      "explanation": "Solubility rises from 1.4 to 2.0 to 2.8 mM with temperature, so warming shifts the equilibrium toward the solution, and dissolving must absorb heat. That happens when pulling the crystal and the water apart costs more than the new attractions repay. These are equilibrium values, so the speed of dissolving doesn't affect them. If dissolving released heat, solubility would fall on warming.",
+      "key": "a",
+      "hint": "Find the factor from two of the measurements, then apply it step by step.",
+      "explanation": "Form 1 dissolves to 1.4, 2.0 and 2.8 mM at 15, 25 and 35 °C, a factor of 1.4 for each 10 °C. That gives about 3.9 mM at 45 °C and 5.5 mM at 55 °C. Form 2 held 5.0 mM, which form 1 would reach a little above 50 °C. Adding a constant 0.7 mM for each 10 °C gives about 68 °C. Solubility rises with temperature here because dissolving X takes in heat.",
       "sources": [
         "os_chem_11_1",
         "os_chem_13_3"
@@ -223,20 +224,20 @@
       ]
     },
     {
-      "id": "cp.p.two_crystal_forms.q5",
+      "id": "cp.p.two_crystal_forms.q8",
       "topic": "chemical_equilibrium",
-      "subtopic": "Which form is more stable",
+      "subtopic": "Starting the change to the stable form",
       "needs_passage": true,
-      "prompt": "Which result would show that the order of stability has reversed at 60 °C?",
+      "prompt": "In the repeat to which crystals of form 1 were added, how did dissolved X at 3 hours compare with that in the original second flask at the same time?",
       "options": {
-        "a": "At 60 °C, the equilibrium solubilities of both forms are higher than at 25 °C",
-        "b": "At 60 °C, form 2 reaches a steady concentration sooner than form 1 does",
-        "c": "At 60 °C, form 2 gives a higher concentration in the first hour than form 1 does",
-        "d": "At 60 °C, the equilibrium solubility of form 2 is lower than that of form 1"
+        "a": "It was about the same",
+        "b": "It was about 2.5 times as high",
+        "c": "It was about 84% as high",
+        "d": "It was about 40% as high"
       },
       "key": "d",
-      "hint": "At 25 °C, which form is more stable, and how do the two steady concentrations compare?",
-      "explanation": "The more stable crystal holds its molecules at the lower free energy, so it is in equilibrium with a lower concentration. At 25 °C this is form 1, with 2.0 mM against 5.0 mM (Figure 1). A reversal would make form 2 the less soluble one. How fast a form dissolves depends on particle size and stirring as well, so early concentrations don't settle it. Higher solubility of both forms says nothing about their order.",
+      "hint": "When were the crystals added, and how long did the change take after that?",
+      "explanation": "The crystals went in at 2 hours, and within 40 minutes the concentration had fallen to 2.0 mM, where form 1 is at equilibrium. At 3 hours the original flask still held 5.0 mM, since Figure 1 shows 5.0 mM at 2 and 4 hours. So the repeat held 40% as much. The stable state is the same in both flasks. What differs is how soon form 1 starts to grow, and added crystals remove the wait.",
       "sources": [
         "os_chem_11_3",
         "os_chem_16_4"

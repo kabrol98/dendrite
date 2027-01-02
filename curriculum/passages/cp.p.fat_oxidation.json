@@ -227,22 +227,22 @@
       ]
     },
     {
-      "id": "cp.p.fat_oxidation.q4",
+      "id": "cp.p.fat_oxidation.q6",
       "topic": "phenols_and_quinones",
-      "subtopic": "Predicting an induction period",
+      "subtopic": "Supply of radicals and length of protection",
       "needs_passage": true,
-      "prompt": "The run with phenol Y is repeated with the same amount of Y, the same supply of radicals, and the ester that has three C=C bonds. What is expected?",
+      "prompt": "The run with phenol Y is repeated with the same amount of Y, but with radicals supplied twice as fast. Assume that each molecule of Y stops a fixed number of radicals. At about what time should rapid uptake begin?",
       "options": {
-        "a": "Slow uptake until about 3 h, then about 8 mmol/L each hour",
-        "b": "Slow uptake until about 6 h, then about 4 mmol/L each hour",
-        "c": "Slow uptake until about 6 h, then about 8 mmol/L each hour",
-        "d": "Slow uptake until about 3 h, then about 4 mmol/L each hour"
+        "a": "3 h",
+        "b": "4 h",
+        "c": "6 h",
+        "d": "12 h"
       },
-      "key": "c",
-      "hint": "What uses up Y, and does that depend on the fat? What does Table 1 say about the rate once Y is gone?",
-      "explanation": "Y is assumed to be used up at a rate set only by the supply of radicals, which hasn't changed, so it lasts about 6 h again. After that, oxidation runs at the rate of the unprotected ester. Table 1 shows that the ester with three C=C bonds is oxidized twice as fast as the one with two, and the dispersed esters are assumed to follow the same ratio, so the rate is about 2 × 4 = 8 mmol/L each hour.",
+      "key": "a",
+      "hint": "How long did this amount of Y last in the first run?",
+      "explanation": "If each molecule of Y stops a fixed number of radicals, twice the supply uses it up in half the time. In Figure 1, uptake with phenol Y stays slow until about 6 h and then climbs by 8 mmol/L in 2 h, so 0.10 mM lasts about 6 h. With radicals supplied twice as fast it should last about 3 h. What sets this time is the number of radicals to be stopped.",
       "sources": [
-        "os_org_27_1"
+        "os_org_17_9"
       ]
     },
     {

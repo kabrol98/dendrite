@@ -144,42 +144,42 @@
   ],
   "questions": [
     {
-      "id": "bb.p.malate_coupled_reaction.q1",
-      "topic": "bioenergetics",
-      "subtopic": "Equilibrium constants",
+      "id": "bb.p.malate_coupled_reaction.q6",
+      "topic": "enzymes",
+      "subtopic": "Enzymes and equilibrium",
       "needs_passage": true,
-      "prompt": "Using tube 1, what is the approximate equilibrium constant of the MDH reaction at pH 7.0, leaving H⁺ out of the expression?",
+      "prompt": "In the repeat of tube 1 with twice as much MDH, about how much NADH should have been present at 0.5 minutes?",
       "options": {
-        "a": "1 × 10⁻⁸",
-        "b": "1 × 10⁻⁵",
-        "c": "1 × 10⁻³",
-        "d": "1 × 10⁻²"
+        "a": "3.8 µM",
+        "b": "7.6 µM",
+        "c": "9.6 µM",
+        "d": "15.2 µM"
       },
-      "key": "b",
-      "hint": "How much oxaloacetate forms along with each NADH? Put every concentration in the same unit.",
-      "explanation": "NADH levels off at 10 µM in Figure 1, and one oxaloacetate forms with each NADH, so both are 1 × 10⁻⁵ M. Malate stays near 1 × 10⁻² M and NAD⁺ near 1 × 10⁻³ M. The constant is (10⁻⁵ × 10⁻⁵) ÷ (10⁻² × 10⁻³) = 10⁻¹⁰ ÷ 10⁻⁵ = 1 × 10⁻⁵. Counting only one of the two products in the numerator would give 1.",
+      "key": "c",
+      "hint": "With twice the enzyme, each stage of the reaction is reached in half the time. Which point on the curve does that lead to?",
+      "explanation": "With twice the enzyme, the same curve is run through in half the time. The level at 0.5 minutes should match the level at 1 minute in tube 1, which is 9.6 µM in Figure 1. Doubling 7.6 µM gives 15.2 µM, but that is above the final level of 10 µM, which more enzyme can’t change. Halving 7.6 µM to get 3.8 µM applies the change in time to the amount.",
       "sources": [
-        "os_chem_16_4",
-        "os_org_29_7"
+        "os_chem_13_3"
       ]
     },
     {
-      "id": "bb.p.malate_coupled_reaction.q2",
-      "topic": "bioenergetics",
-      "subtopic": "Equilibrium and free energy",
+      "id": "bb.p.malate_coupled_reaction.q7",
+      "topic": "citric_acid_cycle",
+      "subtopic": "Linked reactions",
       "needs_passage": true,
-      "prompt": "Using the measurements made at the end of the run, which statement best describes the MDH reaction in tube 2 at 10 minutes?",
+      "prompt": "Assume that hardly any oxaloacetate builds up in tube 2. About how much acetyl CoA was left in it at 6 minutes?",
       "options": {
-        "a": "It is near equilibrium, with less oxaloacetate than in tube 1",
-        "b": "It is running backward, since NADH is higher than in tube 1",
-        "c": "It is far from equilibrium because MDH has lost its activity",
-        "d": "It is far from equilibrium and still moving forward quickly"
+        "a": "10 µM",
+        "b": "25 µM",
+        "c": "75 µM",
+        "d": "90 µM"
       },
-      "key": "a",
-      "hint": "Multiply the NADH and oxaloacetate levels in each tube and compare.",
-      "explanation": "In tube 1 at equilibrium, NADH and oxaloacetate are both 10 µM, and their product is 100 µM². In tube 2, NADH is about 101 µM and oxaloacetate about 1 µM, so the product is again about 100 µM². Tube 2 still has about 9.9 mM malate and 0.90 mM NAD⁺. Its reaction quotient is about 1.1 × 10⁻⁵, close to the equilibrium constant. High NADH alone cannot tell us the direction. MDH was still active at 10 minutes.",
+      "key": "b",
+      "hint": "If oxaloacetate does not build up, what happens to each one that forms along with NADH?",
+      "explanation": "In Figure 1, tube 2 had made 74 µM NADH by 6 minutes. One oxaloacetate forms with each NADH. If hardly any builds up, about 74 µM was joined to acetyl CoA. That leaves about 26 of the 100 µM acetyl CoA, which is closest to 25. The answer 75 µM is the amount used. The answer 90 µM comes from using the 10 µM NADH of tube 1 in place of the value for tube 2.",
       "sources": [
-        "os_chem_16_4"
+        "os_bio_7_3",
+        "os_org_29_7"
       ]
     },
     {
