@@ -74,6 +74,9 @@ public final class GapModel {
     /// What the made-up student got wrong, for her to put right.
     @ObservationIgnored public private(set) lazy var worked = WorkedMistakeShelf(study: study, practice: practice)
 
+    /// What she can explain to that student.
+    @ObservationIgnored public private(set) lazy var teach = TeachShelf(study: study, practice: practice, service: service)
+
     /// Whether the tutor may be told that, and everything else a session sends.
     @ObservationIgnored public private(set) lazy var sharing = TutorSharing(study: study, practice: practice, service: service, gaps: self)
 
@@ -276,7 +279,10 @@ public final class GapModel {
     public func closed() { if open != nil { notice = "Saved. Continue any time." } }
     /// The notice was read, or is old.
     public func clearNotice() { notice = nil }
-    public func cancelReplies() { session?.stop() }
+    public func cancelReplies() {
+        session?.stop()
+        teach.stop()
+    }
 
     // MARK: Too little to go on
 

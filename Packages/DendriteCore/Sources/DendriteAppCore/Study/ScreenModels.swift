@@ -46,6 +46,7 @@ import Foundation
     public func share() -> ProgressShare { ProgressShare(study: study, sessions: practice, plan: plan, exams: exams) }
     public lazy var gaps: GapModel = {
         let gaps = GapModel(study: study, practice: practice, strengths: strengths, guided: guided, service: account)
+        gaps.teach.canReach = { [account, network] in account.connection == .signedIn(plan: true) && !network.isOffline }
         account.onAccessGone = { [weak gaps] in gaps?.endSharing() }
         return gaps
     }()

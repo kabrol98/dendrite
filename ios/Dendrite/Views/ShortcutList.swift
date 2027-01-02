@@ -18,6 +18,7 @@ struct ShortcutList: View {
         group("Recall cards", ["Return": "Type, check or show the answer, then go on", "1 to 3": "Rate it", "Space": "Go on", "Escape": "Leave the field, then stop"]),
         group("Putting steps in order", ["1 to 9": "Pick a step", "Up, Down": "Move it", "Return": "Check"]),
         group("Work on a weak topic", ["1 to 3": "Send a quick reply", "Command-Return": "Send what you typed", "Return": "The main button", "Escape": "Stop a reply, then close"]),
+        group("Explaining a topic", ["Command-Return": "Send what you typed", "Return": "See how it went, or leave", "Escape": "Stop a reply, then go back"]),
         group("Tutor chat", ["Tab": "Go to the text", "Command-Return": "Send or stop", "Escape": "Stop"]),
         group("Practice exam scores and reports", ["Return": "Next field", "Command-Return": "Save", "Escape": "Leave the field, then close"]),
         group("Today, Your week, topics and reports", ["Return": "The main button, or the first thing to do"]),

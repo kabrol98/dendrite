@@ -11,6 +11,8 @@ public struct StarterBank: Sendable {
     public var released: [String: ReleasedQuestion] = [:]
     /// What the made-up student got wrong, each with its own question. None if the files are broken.
     public var worked: [WorkedMistake] = []
+    /// What she can explain to them. A broken file costs only its own topic.
+    public var teach: [TeachTopic] = []
     /// Everything to save in the question bank.
     public var allQuestions: [BankQuestion] { questions + worked.map(\.question) }
 
@@ -20,6 +22,7 @@ public struct StarterBank: Sendable {
         var bank = questionBank()
         bank?.addShippedPassages()
         bank?.addShippedWorkedMistakes()
+        bank?.addShippedTeachTopics()
         return bank
     }
 

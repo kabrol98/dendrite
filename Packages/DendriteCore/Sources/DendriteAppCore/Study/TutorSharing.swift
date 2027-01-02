@@ -76,7 +76,7 @@ public final class TutorSharing {
 }
 
 /// The words about everything the tutor gets. Change them together with `TutorMemory`, `GapPrompt` and the chats' `instructions`.
-/// If something is added, raise `TutorSharing.version`, so that she is asked again.
+/// If something is added that goes only with her agreement, raise `TutorSharing.version`, so that she is asked again.
 public enum TutorSharingWords {
     public static let title = "What your tutor gets"
     public static let intro = "Your tutor can help more if it knows where you are. If you agree, Dendrite sends this to ChatGPT, along with what you write."
@@ -86,9 +86,10 @@ public enum TutorSharingWords {
         ("From \(notebook)", memory),
         ("What you ask about", "The topic or lesson, or the question with your answer and its explanation. In the two lessons with a chat, also up to three notes on what you studied."),
         ("What you missed, when you work on a gap", "The questions and cards you missed on that topic, your answers, why you missed it on practice exams, and Dendrite’s own notes on it."),
+        ("What you explain to your made-up student", "What you write there, the topic’s name, and Dendrite’s own points and questions on it. Nothing from your notes or your progress."),
         ("Your conversation", "What you and your tutor write, screenshots you attach, and your tutor’s style."),
     ] }
     public static let never = "other notes the app makes, such as from a score report or a practice exam, exam scores and score reports, exam names, dates and notes, drawings, or your tutor’s name, unless you write them in a note or a message yourself. Checking a drawing asks you separately."
     public static let when = "It goes to OpenAI through your ChatGPT plan, and only when you use your tutor. You agree once. That holds until you turn it off in Profile, disconnect ChatGPT or sign in again. If you change or delete a note, the next message has it that way."
-    public static let without = "Without this, you can still chat, and your notes stay on this iPad. Working on a gap then goes on without your tutor."
+    public static let without = "Without this, you can still chat and explain topics to your made-up student, and your notes stay on this iPad. Working on a gap then goes on without your tutor."
 }

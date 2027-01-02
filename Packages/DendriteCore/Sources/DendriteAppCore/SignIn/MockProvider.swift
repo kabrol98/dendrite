@@ -146,9 +146,9 @@ public final class MockProvider: Transport {
             (status, chunks) = (code, [body])
         } else if scenario == .revoked {
             (status, chunks) = (401, [Self.json(["error": ["code": "subscription_sharing_invalid_user"]])])
-        } else if scenario == .rateLimit || gapReplies == .limit && Self.schemaName(request)?.hasPrefix("gap_") == true {
+        } else if scenario == .rateLimit || gapReplies == .limit && Self.schemaName(request).map({ $0.hasPrefix("gap_") || $0 == TeachPrompt.schemaName }) == true {
             (status, chunks) = (429, [Self.json(["error": ["code": "subscription_sharing_usage_limit_exceeded"]])])
-        } else if let text = gapReply(to: request) {
+        } else if let text = gapReply(to: request) ?? teachReply(to: request) {
             if gapReplies == .slow { try await Task.sleep(for: .seconds(60)) }
             chunks = [Self.event(["type": "response.output_text.delta", "delta": text])]
             if scenario != .interruptedStream { chunks.append(Self.event(["type": "response.completed", "response": ["status": "completed"]])) }
@@ -214,6 +214,32 @@ public final class MockProvider: Transport {
         case .good, .once, .limit, .slow: break
         }
         return String(decoding: Self.json(reply), as: UTF8.self)
+    }
+
+    // MARK: Teach Pip
+
+    /// Judges by the words she shares with each point, sentence by sentence, and takes an opposite for a mistake. Good enough to try the screens.
+    private func teachReply(to request: URLRequest) -> String? {
+        struct Point: Decodable { let key, text: String; let question: String?; let covered: Bool }
+        guard Self.schemaName(request) == TeachPrompt.schemaName, let body = (try? JSONSerialization.jsonObject(with: request.httpBody ?? Data())) as? [String: Any], let instructions = body["instructions"] as? String,
+              let json = instructions.components(separatedBy: TeachPrompt.marker).last?.components(separatedBy: "\n\n").first, let points = try? JSONDecoder().decode([Point].self, from: Data(json.utf8)) else { return nil }
+        gapRequests += 1
+        if gapReplies == .twice || gapReplies == .once && !gapRequests.isMultiple(of: 2) { return "Sure! Here is the next question." }
+        let said = (body["input"] as? [[String: Any]] ?? []).filter { $0["role"] as? String == "user" }.compactMap { turn in
+            turn["content"] as? String ?? (turn["content"] as? [[String: Any]])?.compactMap { $0["text"] as? String }.joined(separator: " ")
+        }
+        func sentences(_ text: String) -> [String] { text.split(whereSeparator: { ".!?\n".contains($0) }).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty } }
+        func best(_ text: String, _ messages: [String], _ share: Double, except: [String] = []) -> String? {
+            messages.flatMap(sentences).filter { !except.contains($0) }.map { ($0, OwnWords.share(of: text, in: $0)) }.filter { $0.1 >= share }.max { $0.1 < $1.1 }?.0
+        }
+        let opposites = [("negative", "positive"), ("positive", "negative"), ("lowers", "raises"), ("raises", "lowers")]
+        let wrong = points.compactMap { point in
+            best(point.text, said.suffix(1), 0.25).flatMap { words in opposites.contains { point.text.contains($0) && !words.contains($0) && words.contains($1) } ? ["point": point.key, "words": words] : nil }
+        }
+        let missed = Set(wrong.compactMap { $0["point"] })
+        let covered = points.filter { !$0.covered && !missed.contains($0.key) }.compactMap { point in best(point.text, said, 0.5, except: wrong.compactMap { $0["words"] }).map { ["point": point.key, "words": $0] } }
+        let next = points.first { point in point.question != nil && !covered.contains { $0["point"] == point.key } }?.key ?? TeachTopics.none
+        return String(decoding: Self.json(["covered": covered, "wrong": Array(wrong.prefix(1)), "next": next] as [String: Any]), as: UTF8.self)
     }
 
     /// The events of a finished answer, with its message item.

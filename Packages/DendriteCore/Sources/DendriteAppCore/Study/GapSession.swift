@@ -466,10 +466,10 @@ public final class GapSession {
         }
     }
 
-    private static func trouble(_ failure: Failure) -> Trouble {
+    static func trouble(_ failure: Failure, limit: String = limitText) -> Trouble {
         switch failure.kind {
         case .busy: .message(failure.message)
-        case .provider(let error) where error.rawCode == "subscription_sharing_usage_limit_exceeded": .message(limitText)
+        case .provider(let error) where error.rawCode == "subscription_sharing_usage_limit_exceeded": .message(limit)
         default: .noAnswer
         }
     }

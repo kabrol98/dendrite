@@ -47,6 +47,8 @@ public final class Navigation {
         case notebook(String? = nil), comeback(String)
         /// The made-up student's worked answer to put right, by its ID, and the note she started it from.
         case workedMistake(String, noteID: String? = nil)
+        /// A topic to explain to them.
+        case teach(String)
     }
 
     public struct NotebookPlace: Equatable {
@@ -120,7 +122,7 @@ public final class Navigation {
         case .connections: "Topic connections"
         case .notebook: notebookTitle
         case .lesson(let lesson): lesson.title
-        case .topic, .tutorTopic, .review, .session, .guidedLesson, .gapStart, .gap, .gapCheck, .comeback, .workedMistake: "Back"
+        case .topic, .tutorTopic, .review, .session, .guidedLesson, .gapStart, .gap, .gapCheck, .comeback, .workedMistake, .teach: "Back"
         }
     }
 
@@ -170,6 +172,11 @@ public final class Navigation {
     }
     public func openComeback(_ entryID: String) { open(.comeback(entryID), in: destination) }
     public func open(_ mistake: WorkedMistake, for noteID: String? = nil) { open(.workedMistake(mistake.id, noteID: noteID), in: destination) }
+
+    public func openTeach(_ topicID: String, _ shelf: TeachShelf) {
+        shelf.begin(topicID)
+        open(.teach(topicID), in: destination)
+    }
 
     /// Where unfinished work goes on.
     public func resume(_ work: OpenWork, gaps: GapModel, guided: GuidedLessonShelf) {

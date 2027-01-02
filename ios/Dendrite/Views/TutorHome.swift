@@ -124,6 +124,7 @@ struct TutorTopicPage: View {
                             }
                             WorkedMistakeRow(shelf: gaps.worked, topicID: chat.topicID)
                             PracticeQuestionsRow(practice: practice, catalog: catalog, topicID: chat.topicID)
+                            TeachRow(shelf: gaps.teach, topicID: chat.topicID)
                         }
                     }
                     .card()

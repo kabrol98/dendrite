@@ -1,0 +1,128 @@
+import DendriteCore
+import Foundation
+import SwiftUI
+import Testing
+import UIKit
+@testable import Dendrite
+
+/// "Teach Pip" on screen and with the app's own files. What it does is tested in the package.
+@MainActor final class TeachTests {
+    private final class Replies: TutorService {
+        var texts: [String] = []
+        var signInID: String?
+        func reply(to chat: ChatPrompt, willSend: @escaping @MainActor () throws -> Void, onText: @escaping @MainActor (String) -> Void) async throws {
+            try willSend()
+            if texts.isEmpty { throw CancellationError() }
+            onText(texts.removeFirst())
+        }
+    }
+    private let replies = Replies()
+
+    private func launch() async throws -> (study: StudyModel, models: ScreenModels, shelf: TeachShelf, account: AppModel) {
+        var starter = try StarterBank.demo()
+        starter.teach = try #require(StarterBank.standard()).teach
+        let study = try StudyModel(store: InMemoryStudyStore(), deck: StudyModel.bundledDeck(), starter: starter, factCards: CardLibrary.bundled(nil)), account = Harness().app()
+        let models = ScreenModels(study: study, account: account)
+        await models.guided.load()
+        account.signIn()
+        await account.task?.value
+        return (study, models, TeachShelf(study: study, practice: models.practice, service: replies), account)
+    }
+
+    @Test func theAppHasTheShippedTopicsAndTheirLessons() async throws {
+        let app = try await launch(), topics = app.study.starter?.teach ?? []
+        #expect(topics.count == 3 && app.models.gaps.teach.offer(on: "alcohols") != nil, "connected in the demo")
+        for topic in topics {
+            let lesson = try #require(app.models.guided.lesson(on: topic.id)), titles = lesson.steps.map(\.title)
+            for point in topic.points { #expect(titles.contains(point.step), "\(point.id)") }
+        }
+    }
+
+    private struct Control { let (label, frame, isButton): (String, CGRect, Bool) }
+
+    /// What VoiceOver reaches, in its order, on a page that is given the height it needs.
+    private func controls(_ page: some View, _ width: CGFloat) throws -> [Control] {
+        typealias Switch = @convention(c) (Bool) -> Void
+        if let library = dlopen("/usr/lib/libAccessibility.dylib", RTLD_NOW), let symbol = dlsym(library, "_AXSSetAutomationEnabled") { unsafeBitCast(symbol, to: Switch.self)(true) }
+        let window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
+        defer { window.isHidden = true }
+        window.frame = CGRect(x: 0, y: 0, width: width, height: 12_000)
+        window.rootViewController = UIHostingController(rootView: page.environment(Navigation()).environment(Connectivity()).dynamicTypeSize(.accessibility5))
+        window.makeKeyAndVisible()
+        for _ in 0..<6 { window.layoutIfNeeded(); RunLoop.main.run(until: .now + 0.05) }
+        var (found, seen): ([Control], Set<ObjectIdentifier>) = ([], [])
+        func visit(_ object: NSObject, _ depth: Int) {
+            guard depth < 80, seen.insert(ObjectIdentifier(object)).inserted else { return }
+            if object.isAccessibilityElement { found.append(Control(label: object.accessibilityLabel ?? "", frame: window.convert(object.accessibilityFrame, from: nil), isButton: object.accessibilityTraits.contains(.button))) }
+            let count = object.accessibilityElementCount()
+            if count != NSNotFound, count > 0 { for index in 0..<count { (object.accessibilityElement(at: index) as? NSObject).map { visit($0, depth + 1) } } }
+            for child in object.accessibilityElements ?? [] { (child as? NSObject).map { visit($0, depth + 1) } }
+            if let view = object as? UIView { view.subviews.forEach { visit($0, depth + 1) } }
+        }
+        visit(window, 0)
+        return found
+    }
+
+    /// Each button is there by name, large enough, inside the page and clear of the others. The texts come in this order.
+    private func expect(_ controls: [Control], _ names: [String], order: [String], _ width: CGFloat) {
+        let buttons = controls.filter(\.isButton), labels = controls.map(\.label).joined(separator: "\n")
+        for name in names { #expect(buttons.contains { $0.label == name && $0.frame.height >= 43.5 && $0.frame.width >= 43.5 }, "\(name) in \(buttons.map(\.label))") }
+        for control in controls { #expect(control.frame.minX >= -0.5 && control.frame.maxX <= width + 0.5 && control.frame.maxY <= 12_000, "\(control.label) \(control.frame)") }
+        for (index, one) in buttons.enumerated() { for other in buttons[(index + 1)...] { #expect(!one.frame.insetBy(dx: 1, dy: 1).intersects(other.frame), "\(one.label) and \(other.label)") } }
+        let places = order.map { labels.range(of: $0)?.lowerBound }
+        #expect(!places.contains(nil) && zip(places, places.dropFirst()).allSatisfy { $0! < $1! }, "\(order) in \(labels)")
+    }
+
+    /// The longest topic, at the largest text, on a narrow window and a wide one.
+    @Test(arguments: [CGFloat(375), 820, 1180]) func everyStepFitsAndReads(_ width: CGFloat) async throws {
+        let app = try await launch(), id = "enzyme_control"
+        let page = TeachPage(shelf: app.shelf, guided: app.models.guided, account: app.account, topicID: id)
+        app.shelf.open(id)
+        let exercise = try #require(app.shelf.exercise(id)), site = try #require(exercise.topic.point("competitive_site"))
+        var found = try controls(page, width)
+        expect(found, ["Back", "Send"], order: ["Teach Pip", exercise.topic.opening, "microphone", "Demo mode"], width)
+        #expect(!found.contains { $0.label.contains("see the points") }, "nothing to compare yet")
+        replies.texts = [#"{"covered":[{"point":"competitive_site","words":"sits in the active site"}],"wrong":[{"point":"noncompetitive_rates","words":"Km goes up for both"}],"next":"none"}"#]
+        exercise.draft = "It sits in the active site. Km goes up for both."
+        exercise.send()
+        await exercise.task?.value
+        found = try controls(page, width)
+        expect(found, ["Send", "Stop and see the points"], order: [exercise.topic.opening, "You said: It sits", "not sure about this part", "microphone"], width)
+        exercise.draft = "I don't know"
+        exercise.send()
+        await exercise.task?.value
+        expect(try controls(page, width), ["Try again", "Next question", "Edit what you wrote", "See the points"], order: ["You said: I don't know", "didn’t answer"], width)
+        exercise.finish()
+        found = try controls(page, width)
+        expect(found, ["Back", "Done", "In the lesson: \(site.step)"], order: ["Here’s how it went", "You covered", site.text, "Not covered yet", "Km goes up for both", "The right version"], width)
+    }
+
+    /// The real root view in both directions. Nothing is wider than the screen.
+    @Test(arguments: [CGSize(width: 820, height: 1180), CGSize(width: 1180, height: 820)], [DynamicTypeSize.large, .accessibility5])
+    func itFitsTheScreen(_ size: CGSize, _ type: DynamicTypeSize) async throws {
+        let app = try await launch(), navigation = Navigation(), window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
+        defer { window.isHidden = true }
+        app.models.finishTours()
+        window.rootViewController = UIHostingController(rootView: RootView(study: app.study, account: app.account, navigation: navigation, models: app.models).dynamicTypeSize(type))
+        window.frame = CGRect(origin: .zero, size: size)
+        window.makeKeyAndVisible()
+        func update() { for _ in 0..<5 { window.layoutIfNeeded(); RunLoop.main.run(until: .now + 0.05) } }
+        func widest(_ view: UIView) -> CGFloat { max((view as? UIScrollView)?.contentSize.width ?? 0, view.subviews.map(widest).max() ?? 0) }
+        let shelf = app.models.gaps.teach
+        navigation.openTeach("alcohols", shelf)
+        update()
+        let exercise = try #require(shelf.exercise("alcohols"), "its page opened it")
+        #expect(widest(window) <= size.width)
+        exercise.draft = "A strong base takes the hydrogen from the alcohol's oxygen and leaves an alkoxide ion."
+        exercise.send()
+        await exercise.task?.value
+        update()
+        #expect(widest(window) <= size.width && exercise.place.covered.map(\.point) == ["alkoxide"], "the demo judges sensibly")
+        exercise.finish()
+        update()
+        #expect(widest(window) <= size.width && exercise.isOver)
+    }
+}
+
+extension TeachShelf: @retroactive CustomTestReflectable { public nonisolated var customTestMirror: Mirror { Mirror(self, children: []) } }
+extension TeachExercise: @retroactive CustomTestReflectable { public nonisolated var customTestMirror: Mirror { Mirror(self, children: []) } }

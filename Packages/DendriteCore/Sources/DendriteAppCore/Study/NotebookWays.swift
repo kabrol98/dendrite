@@ -18,6 +18,8 @@ import Foundation
             /// A question on each topic of an area that nobody knows enough about.
             case area(Int)
             case timed, passages
+            /// By its topic.
+            case teach(String)
         }
         public let title, detail: String
         public let kind: Kind
@@ -44,6 +46,16 @@ import Foundation
     /// `rows` are those of `TopicStrengthModel.Overview`, by ID.
     public func ways(_ note: NotebookNote, _ rows: [String: TopicStrengthModel.Row]) -> [Way] {
         guard note.state.isOpen else { return [] }
+        return practiceWays(note, rows) + teach(note.topicID)
+    }
+
+    /// Last, since it checks nothing and needs her ChatGPT.
+    private func teach(_ topicID: String?) -> [Way] {
+        guard let topicID, let topic = gaps.teach.offer(on: topicID) else { return [] }
+        return [Way(title: gaps.teach.title, detail: gaps.teach.detail(topic), kind: .teach(topicID))]
+    }
+
+    private func practiceWays(_ note: NotebookNote, _ rows: [String: TopicStrengthModel.Row]) -> [Way] {
         let row = note.topicID.flatMap { rows[$0] }
         switch note.source {
         case .entry(let entry):
@@ -120,6 +132,7 @@ import Foundation
         case .passages:
             passages.closeResults()
             navigation.openPassages()
+        case .teach(let id): navigation.openTeach(id, gaps.teach)
         }
     }
 }

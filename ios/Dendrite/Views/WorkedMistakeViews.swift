@@ -38,7 +38,7 @@ struct StudentNameSection: View {
                 }
             }
         } header: { Text("The student you help") } footer: {
-            Text("A made-up student whose mistakes you put right. Their name stays on this iPad and in its backups.")
+            Text("A made-up student whose mistakes you put right, and who asks you to explain things. Their name stays on this iPad and in its backups.")
         }
     }
 }

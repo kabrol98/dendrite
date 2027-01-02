@@ -526,7 +526,7 @@ import Testing
     }
 
     @Test func whatsNewTellsOfIt() {
-        #expect(WhatsNew.released.last?.id == "worked-mistakes" && WhatsNew.workedMistakes.forNew.count == 1)
+        #expect(WhatsNew.released.contains { $0.id == "worked-mistakes" } && WhatsNew.workedMistakes.forNew.count == 1)
     }
 
     // MARK: With the notebook

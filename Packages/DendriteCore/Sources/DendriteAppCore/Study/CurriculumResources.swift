@@ -3,7 +3,7 @@ import Foundation
 /// Where bundled curriculum JSON files live.
 ///
 /// In the iOS app, curriculum files ship inside `Bundle.main` (with `cards/*.json` flattened at the bundle root, and
-/// `questions`, `passages`, `lessons`, `ideas` and `worked-mistakes` as subdirectories). On macOS (`swift test` and `DendriteEval`),
+/// `questions`, `passages`, `lessons`, `ideas`, `worked-mistakes` and `teach` as subdirectories). On macOS (`swift test` and `DendriteEval`),
 /// files can be loaded directly from a `curriculum/` directory on disk.
 public enum CurriculumResources {
     public enum Source: Sendable, Equatable {
