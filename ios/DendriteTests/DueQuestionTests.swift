@@ -72,21 +72,12 @@ import UIKit
         }
     }
 
-    /// Presses a button as VoiceOver does. SwiftUI only builds that tree while something asks for it.
-    private func tap(_ label: String, in window: UIWindow) throws {
-        typealias Switch = @convention(c) (Bool) -> Void
-        if let library = dlopen("/usr/lib/libAccessibility.dylib", RTLD_NOW), let symbol = dlsym(library, "_AXSSetAutomationEnabled") { unsafeBitCast(symbol, to: Switch.self)(true) }
+    /// Presses a button as VoiceOver does.
+    private func tap(_ label: String, in window: UIWindow) async throws {
+        try await ScreenReader.turnOn()
         update(window)
-        var seen: Set<ObjectIdentifier> = []
-        func find(_ object: NSObject, _ depth: Int) -> NSObject? {
-            guard depth < 80, seen.insert(ObjectIdentifier(object)).inserted else { return nil }
-            if object.isAccessibilityElement, object.accessibilityLabel == label, object.accessibilityTraits.contains(.button) { return object }
-            let count = object.accessibilityElementCount(), indexed = count == NSNotFound ? [] : (0..<max(0, count)).compactMap { object.accessibilityElement(at: $0) as? NSObject }
-            let children = indexed + (object.accessibilityElements ?? []).compactMap { $0 as? NSObject } + ((object as? UIView)?.subviews ?? [])
-            for child in children { if let found = find(child, depth + 1) { return found } }
-            return nil
-        }
-        let button = try #require(find(window, 0), "\(label)")
+        _ = ScreenReader.settled(window)
+        let button = try #require(ScreenReader.objects(in: window).first { $0.isAccessibilityElement && $0.accessibilityLabel == label && $0.accessibilityTraits.contains(.button) }, "\(label)")
         #expect(button.accessibilityActivate())
     }
 
@@ -134,7 +125,7 @@ import UIKit
         update(window)
         func bars(_ view: UIView) -> [UINavigationBar] { ((view as? UINavigationBar).map { [$0] } ?? []) + view.subviews.flatMap(bars) }
         #expect(window.rootViewController?.presentedViewController.flatMap { bars($0.view).first?.topItem?.title } == "Missed question")
-        try tap("Done", in: window)
+        try await tap("Done", in: window)
         try await wait(for: "the form to close") { navigation.sheet == nil && window.rootViewController?.presentedViewController == nil }
         #expect(navigation.destination == .today && mistakes.count(exam.id) == 0)
 
